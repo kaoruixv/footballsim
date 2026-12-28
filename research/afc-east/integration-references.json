@@ -1,0 +1,1679 @@
+{
+  "research/db150/logos/new/0391f775c54b3912197c.png": {
+    "evidence": {
+      "path": "logos/singapore/Hougang_United_FC.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "39196af967b967f6d520220ad713aeb1b11e48e9a8b5b1028263dc05497bda54",
+    "id": "0391f775c54b3912197c",
+    "name": "Hougang United",
+    "page": "https://football-logos.cc/singapore/hougang-united",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "06e4db4e39cb7e1387865675b1d4f42fcb5c9f77784b5b14f029b05b6d56a990",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/singapore/Hougang_United_FC.svg"
+  },
+  "research/db150/logos/new/0453bbe46bd39656b290.png": {
+    "evidence": {
+      "path": "logos/australia/Marconi_Stallions.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "67576c1a80b48eb7fb2d3c0a4973f40241a2ec7f76768d12255f9cbfd5d66ac7",
+    "id": "0453bbe46bd39656b290",
+    "name": "Marconi Stallions",
+    "page": "https://football-logos.cc/australia/marconi-stallions",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "2fa6c2e4c97c592ab7e39edc27764d7bc1110c5099eed16485eb5d78d128d55b",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/australia/Marconi_Stallions.svg"
+  },
+  "research/db150/logos/new/053e26479a09a4aadfa6.png": {
+    "evidence": {
+      "path": "logos/singapore/Lion_City_Sailors_FC.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "9761c760e5ff6fef5a71818c7c0e0cf52359006d12116c52713503249288a211",
+    "id": "053e26479a09a4aadfa6",
+    "name": "Lion City Sailors FC",
+    "page": "https://football-logos.cc/singapore/lion-city-sailors",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "272e3d5076c14bfd5918f40498791acecb8ce23b8591ecc6b5698b9bb9fe31b6",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/singapore/Lion_City_Sailors_FC.svg"
+  },
+  "research/db150/logos/new/05cd4b414ea487d117b7.png": {
+    "evidence": {
+      "path": "logos/vietnam/Hải_Phòng.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "20b4fc136250cf1056ea213a0121dd7bd0dbd5a3325c11e4b410de4b1c83c9d8",
+    "id": "05cd4b414ea487d117b7",
+    "name": "Haiphong",
+    "page": "https://football-logos.cc/vietnam/hai-phong",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "f2eead39af8bf820ae67d94b15d26b31f2312fd675db4ee5d3b9f448ac2f5963",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/vietnam/H%E1%BA%A3i_Ph%C3%B2ng.svg"
+  },
+  "research/db150/logos/new/0662347a49aea2e579c0.png": {
+    "evidence": {},
+    "file_sha256": "f5cf5d04c225196a23bd6e3181adb3d79d4ca0401d3a8a4c6fc4528cb3cd71ce",
+    "id": "0662347a49aea2e579c0",
+    "name": "FC Basara Hyogo",
+    "page": "FC BASARA HYOGO - サッカーの試合速報・日程・結果・ニュース・メンバー・選手一覧 | Player! (https://web.playerapp.tokyo/team/25994)",
+    "region": "web",
+    "rights": "no documented grant. Private identification only pending rights and trademark review.",
+    "source_sha256": "eeb4c7035fb00a92e8fc888eddba672240c83566f82ff0a3cab2751cf00c6824",
+    "type": "club",
+    "url": "https://content.ookami.me/assets/teams/basara-81ea09cd2c38f9ecd283e685963a1114ad21a305de1a0b6dc6e7c8a5fa8648dc%40optimized.png"
+  },
+  "research/db150/logos/new/075144d31ed943b3bd02.png": {
+    "evidence": {},
+    "file_sha256": "bc87cda181741d4bf74ab45564075b1d3c37d6d70d4323a482c469dea8e62738",
+    "id": "075144d31ed943b3bd02",
+    "name": "Ise-Shima",
+    "page": "【公式】FC.ISE-SHIMA｜本気～時は来た いざJFLへ～ (https://fc-iseshima.org/)",
+    "region": "web",
+    "rights": "no documented grant. Private identification only pending rights and trademark review.",
+    "source_sha256": "a1ca2e1d17218e541c671b74350e20afb59ebeadb67451244febd763199838f5",
+    "type": "club",
+    "url": "https://content.ookami.me/assets/teams/fcise-f97fde23658fba23fedd51d2bd20628d6a02cf01a56b585f8b9cea15107d132a%40optimized.png"
+  },
+  "research/db150/logos/new/078e175f77540add2ddd.png": {
+    "evidence": {},
+    "file_sha256": "6831f10b6c067cda3665c43e33578b8bdb3995cb48f31bd946195ab5f2d4a583",
+    "id": "078e175f77540add2ddd",
+    "name": "Tokyo United",
+    "page": "東京ユナイテッドFC - サッカーの試合速報・日程・結果・ニュース・メンバー・選手一覧 | Player! (https://web.playerapp.tokyo/team/1386)",
+    "region": "web",
+    "rights": "no documented grant. Private identification only pending rights and trademark review.",
+    "source_sha256": "6d69404f37179d20d9e3101de66a781fdae5c2ba55149b50cb765141760c3a61",
+    "type": "club",
+    "url": "https://content.ookami.me/assets/teams/tokyounited-3d27e2ddb30f1d9a8e09ac2e5c30a420aea17d2b999fb02bffad9d37b377f221%40optimized.png"
+  },
+  "research/db150/logos/new/07af0a87db9a0a708bd8.png": {
+    "evidence": {},
+    "file_sha256": "5b97f48dfd2d139b213696c6178690b0eeb7475f4522e6a7471be40aeec6b1e5",
+    "id": "07af0a87db9a0a708bd8",
+    "name": "Yonago Genki SC",
+    "page": "bonera Official Site | ボネーラ 公式サイト (https://bonera.jp/)",
+    "region": "web",
+    "rights": "no documented grant. Private identification only pending rights and trademark review.",
+    "source_sha256": "9b6d1984f05e74939c39c881e4fe8b391b19ba0e84cec3b0c4785aefb3122bd9",
+    "type": "club",
+    "url": "https://bonera.jp/images/logo_yonagogenki.png"
+  },
+  "research/db150/logos/new/07da2f6312391ad9dd44.png": {
+    "evidence": {
+      "path": "logos/vietnam/Khatoco_Khánh_Hòa.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "d331be7016651e165a7bad6a2bc9ff828de70df14cfcd15d7b3a582892a285f9",
+    "id": "07da2f6312391ad9dd44",
+    "name": "Khatoco Khanh Hoa",
+    "page": "https://football-logos.cc/vietnam/khatoco-khanh-hoa",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "5d6b938d5788df26ab8bdb19d3c22b0fe7e6d288fb691f6d23dd58c9663db981",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/vietnam/Khatoco_Kh%C3%A1nh_H%C3%B2a.svg"
+  },
+  "research/db150/logos/new/0c737ff2a81d40fefe06.png": {
+    "evidence": {
+      "path": "logos/south-korea/Gimhae_FC_2008.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "ee7df84aae380dadf9a32fe45d153d05c1489b8e3387b8da059809b051cd86d9",
+    "id": "0c737ff2a81d40fefe06",
+    "name": "Gimhae FC 2008",
+    "page": "https://football-logos.cc/south-korea/gimhae",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "a3af127bd1f2986d311fb5717ca7cbfcb7d97017217480e7e3dafb32c1ee7628",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/south-korea/Gimhae_FC_2008.svg"
+  },
+  "research/db150/logos/new/0d4e7469b2252c79395b.png": {
+    "evidence": {
+      "path": "logos/japan/Jubilo_Iwata.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "c982cffd289416f9e0a6b84e1c7fe49bb2c55b55ed34df2f8ec9ba279cf06943",
+    "id": "0d4e7469b2252c79395b",
+    "name": "Júbilo Iwata",
+    "page": "https://football-logos.cc/japan/jubilo-iwata",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "c49f8f2c409c8ea4ee638a63742708c44b2bf1a8c73c78ff3af20fac29a603dd",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/japan/Jubilo_Iwata.svg"
+  },
+  "research/db150/logos/new/0db078e1761472331d9b.png": {
+    "evidence": {
+      "path": "logos/australia/Sydney_United_58_FC.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "3cc4af193becf28e67945ac3cdaf6fa143827f91287bdd92edc0d0b79ec05433",
+    "id": "0db078e1761472331d9b",
+    "name": "Sydney United 58",
+    "page": "https://football-logos.cc/australia/sydney-united-58-fc",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "c52110a7e1cbd8fbde01a9ad501e9e81ec4ade5325d71a000ec9185530a3879d",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/australia/Sydney_United_58_FC.svg"
+  },
+  "research/db150/logos/new/0f90e4c9c7cdd5842ec8.png": {
+    "evidence": {
+      "path": "logos/japan/Renofa_Yamaguchi_FC.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "0b6a65e49f8e7a82a51b91a8cc894b18be8636827043dd1eb361426ce7f60265",
+    "id": "0f90e4c9c7cdd5842ec8",
+    "name": "Renofa Yamaguchi",
+    "page": "https://football-logos.cc/japan/renofa-yamaguchi",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "44911704023f1764ecb6128df4882879c6e4218cb4813fb53fe2919e28594ebf",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/japan/Renofa_Yamaguchi_FC.svg"
+  },
+  "research/db150/logos/new/106d0e0f68eba26775dd.png": {
+    "evidence": {
+      "path": "logos/hong-kong/Kitchee.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "9ce7f946cf2745773dcfe4a249928c4fc5afc7725d3ea97a84e33e01df49e024",
+    "id": "106d0e0f68eba26775dd",
+    "name": "Kitchee",
+    "page": "https://football-logos.cc/hong-kong/kitchee",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "b2ff6c05dfc4ab0208bd8af07c94ab5152623fb5237cf9a72c2be6b89f4ad796",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/hong-kong/Kitchee.svg"
+  },
+  "research/db150/logos/new/1ab2e65988fbbbfa3475.png": {
+    "evidence": {
+      "path": "logos/japan/Gainare_Tottori.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "adaf12b49a30a6c2863d4fdb8a549c4cb6ddf7fc81fa48cd0d446a5f0fa2eed6",
+    "id": "1ab2e65988fbbbfa3475",
+    "name": "Gainare Tottori",
+    "page": "https://football-logos.cc/japan/gainare-tottori",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "0692e980736396b720c60f8a1c8b547d9acbc1f2aa3b69ad34014a47090dff69",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/japan/Gainare_Tottori.svg"
+  },
+  "research/db150/logos/new/1b68a6219874f7c69b24.png": {
+    "evidence": {
+      "path": "logos/thailand/Pattani_FC.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "bf85d53ed3d99eebb5fd087b42386a0d9916fd820b089dd52d2a6bc4a9b0cb4c",
+    "id": "1b68a6219874f7c69b24",
+    "name": "Pattani",
+    "page": "https://football-logos.cc/thailand/pattani-fc",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "e00ed73cb83087279b4aadbb676868a51730227c20ea236806788f93187257b9",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/thailand/Pattani_FC.svg"
+  },
+  "research/db150/logos/new/1d94bee27f421622e993.png": {
+    "evidence": {
+      "path": "logos/china/Shenzhen_Juniors.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "23eb7e5a53f3d4d2f76b601d09455a58acedf7e9fdf5fe2bf849b728da93c18e",
+    "id": "1d94bee27f421622e993",
+    "name": "Shenzhen Juniors",
+    "page": "https://football-logos.cc/china/shenzhen-juniors",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "aa945187b66d334834d235db4eaa4e19e03ef7f6d63cc53da895a12bc3a25052",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/china/Shenzhen_Juniors.svg"
+  },
+  "research/db150/logos/new/1df7870ff2899d4c7726.png": {
+    "evidence": {
+      "path": "logos/indonesia/Gresik_United.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "87737e9b429acaa811cec3e17ceb44258376359079f52432a418e7c5f3bf231a",
+    "id": "1df7870ff2899d4c7726",
+    "name": "Gresik United",
+    "page": "https://football-logos.cc/indonesia/gresik-united",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "601dfb06b009e5a8c97d1f2551a8b6bdafedaad6e438c88ce5b158551bcdac8f",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/indonesia/Gresik_United.svg"
+  },
+  "research/db150/logos/new/259c892262e82521363b.png": {
+    "evidence": {
+      "path": "logos/indonesia/Persikabo_1973.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "89f6c3e9d654dca93c2c8bf38bb9c0badfb29a94a9928bd7f4613dc5282c283f",
+    "id": "259c892262e82521363b",
+    "name": "Persikabo 1973",
+    "page": "https://football-logos.cc/indonesia/persikabo-1973",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "9b8f5fc3c702c46a374e658f9d0abaff3e0274c7ae77e0ef63a27b1a86cd4ae6",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/indonesia/Persikabo_1973.svg"
+  },
+  "research/db150/logos/new/311abdcfee01b9460837.png": {
+    "evidence": {
+      "path": "logos/south-korea/Yongin_FC.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "26a0672ef80157607d514c628459cd256beaf0c10ae7c08bd33785bf23316a6f",
+    "id": "311abdcfee01b9460837",
+    "name": "Yongin FC",
+    "page": "https://football-logos.cc/south-korea/yongin",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "4b42fc5856b9740f8aab5cc8c3d4a2a515ea3d7b54a7bd5a5bab0fc9291f9137",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/south-korea/Yongin_FC.svg"
+  },
+  "research/db150/logos/new/316201701ed076c6925f.png": {
+    "evidence": {
+      "path": "logos/vietnam/Hoàng_Anh_Gia_Lai.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "fc75d15d0f4c23ee11b03bf6faf7fe0b18ddbd88723c87e646c666c9e8993078",
+    "id": "316201701ed076c6925f",
+    "name": "Hoang Anh Gia Lai",
+    "page": "https://football-logos.cc/vietnam/hoang-anh-gia-lai",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "6be8133d054f9cb7d8eb85f6a1d779696f5f48abeba4435b14645ce23fdeef3a",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/vietnam/Ho%C3%A0ng_Anh_Gia_Lai.svg"
+  },
+  "research/db150/logos/new/33f8dfbc7fdaba7d29a5.png": {
+    "evidence": {
+      "path": "logos/japan/Sagan_Tosu.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "b998b4af461704ace7eca0abb9d665cd791eb65096f94e01b16b8b44f10ce705",
+    "id": "33f8dfbc7fdaba7d29a5",
+    "name": "Sagan Tosu",
+    "page": "https://football-logos.cc/japan/sagan-tosu",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "d1146701d806bf449eb412a079dedffd4d1ca696e4b81aea56f5fdd29ee0f4c9",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/japan/Sagan_Tosu.svg"
+  },
+  "research/db150/logos/new/38ed3190c507ed42931d.png": {
+    "evidence": {
+      "path": "logos/hong-kong/Kowloon_City.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "c3e4e40b7888d63df168223674d414a967717df1ad66b395d9a38c33b33a298c",
+    "id": "38ed3190c507ed42931d",
+    "name": "Kowloon City",
+    "page": "https://football-logos.cc/hong-kong/kowloon-city",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "5bcd9fe62311d1f6f336b68c2d64cc4ae27340aef7c32ec95d147602eb31be24",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/hong-kong/Kowloon_City.svg"
+  },
+  "research/db150/logos/new/3a97e6d34d591d2d72c5.png": {
+    "evidence": {
+      "path": "logos/vietnam/Hà_Nội.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "14a69b746a66da9ccfc3ea367edf81eacd2ed5e6bd00ba7e97ea3e39862c0717",
+    "id": "3a97e6d34d591d2d72c5",
+    "name": "Hanoi FC",
+    "page": "https://football-logos.cc/vietnam/ha-noi",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "a6efbea1ac23dba51c765357f538d27b2f18ed1f6a6115c1b7235982b1ebf685",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/vietnam/H%C3%A0_N%E1%BB%99i.svg"
+  },
+  "research/db150/logos/new/3c4b6d36935fcfda00fc.png": {
+    "evidence": {
+      "path": "logos/singapore/Tampines_Rovers_FC.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "a9b00ef0589724897aab9687755f672ad98f1e774c0b8e58b66f3d2b7ef59739",
+    "id": "3c4b6d36935fcfda00fc",
+    "name": "Tampines Rovers FC",
+    "page": "https://football-logos.cc/singapore/tampines-rovers",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "99619d8de2b5406af077f870524db35b615349992ba76ae6c74c9ce37cf21c62",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/singapore/Tampines_Rovers_FC.svg"
+  },
+  "research/db150/logos/new/4822172ef2421c1409fe.png": {
+    "evidence": {
+      "path": "logos/south-korea/Chungnam_Asan_FC.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "4b36b45b8d54186a42c9d34e84971c9e7310cf5b67705c4d76b27589637b91f4",
+    "id": "4822172ef2421c1409fe",
+    "name": "Chungnam Asan",
+    "page": "https://football-logos.cc/south-korea/chungnam-asan",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "6cba70611aeb84e59d9968873aea5caa462ce80e9c145e828fe0416d7681c934",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/south-korea/Chungnam_Asan_FC.svg"
+  },
+  "research/db150/logos/new/48f724234fdf48014d7d.png": {
+    "evidence": {
+      "path": "logos/vietnam/SHB_Đà_Nẵng.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "5638a87d30cb6288fcac343aeeab1317c4bbdbcd7c7370b758f705e6e6233bc3",
+    "id": "48f724234fdf48014d7d",
+    "name": "SHB Da Nang",
+    "page": "https://football-logos.cc/vietnam/shb-da-nang",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "1ad2ce864097432ada3103760cc9f98067347bc7fd20971c5ea091ce54b23c95",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/vietnam/SHB_%C4%90%C3%A0_N%E1%BA%B5ng.svg"
+  },
+  "research/db150/logos/new/4943cc7186b6739ed9e1.png": {
+    "evidence": {
+      "path": "logos/japan/Vanraure_Hachinohe.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "1e33f77a2b58a8ad835c998f399f5987bd941ddd26718d78b854df591283f1ff",
+    "id": "4943cc7186b6739ed9e1",
+    "name": "Vanraure Hachinohe",
+    "page": "https://football-logos.cc/japan/vanraure-hachinohe",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "3c7da0d2f1f58c75312234cf14ba7e9c0a079851187bb1853aef40e9b44f1949",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/japan/Vanraure_Hachinohe.svg"
+  },
+  "research/db150/logos/new/497bd5c8875bf3ab91f4.png": {
+    "evidence": {
+      "path": "logos/south-korea/Jeonnam_Dragons.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "a3916e6d5325140dee29a245cc236737794799d04a15490196d94ae99f120cd4",
+    "id": "497bd5c8875bf3ab91f4",
+    "name": "Jeonnam Dragons",
+    "page": "https://football-logos.cc/south-korea/jeonnam-dragons",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "dfbeb71d8da38ba450d88302ab11325aa36e0b0601a42c2f7540d8438462a68e",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/south-korea/Jeonnam_Dragons.svg"
+  },
+  "research/db150/logos/new/4a852fb34441b212304a.png": {
+    "evidence": {
+      "path": "logos/indonesia/FC_Bekasi_City.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "f00f38cdf9a9ba30a18e60eb1a748d618096814091ac1c3e7a15864cb2c9d042",
+    "id": "4a852fb34441b212304a",
+    "name": "Bekasi City",
+    "page": "https://football-logos.cc/indonesia/fc-bekasi-city",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "1cf4f1d5e4cbcb5f5dc80698800ba1f44fc6a6e1eeb77d8ec70153e838ac8cc0",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/indonesia/FC_Bekasi_City.svg"
+  },
+  "research/db150/logos/new/4c80a03920738c3c7ed1.png": {
+    "evidence": {
+      "path": "logos/thailand/Sisaket_United.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "f794258f1b0b30c01c46836b0b9473472ff542588b0fad8723c21cd5f568994f",
+    "id": "4c80a03920738c3c7ed1",
+    "name": "Sisaket United",
+    "page": "https://football-logos.cc/thailand/sisaket-united",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "b32f7a98d9eb4858759254471f6836700efc0ddd8dfe35d2efd6805be304e90e",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/thailand/Sisaket_United.svg"
+  },
+  "research/db150/logos/new/4ccdcee2dca22d0cf064.png": {
+    "evidence": {
+      "path": "logos/australia/South_Melbourne.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "7e621eed0ce214901c4cdcba9373d996416cda629e00d8c54b1a9b3d536b74a8",
+    "id": "4ccdcee2dca22d0cf064",
+    "name": "South Melbourne FC",
+    "page": "https://football-logos.cc/australia/south-melbourne",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "c2295221eddb647376c6b1282500acd57fa7114c41dfe7b6e0d77995659c5049",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/australia/South_Melbourne.svg"
+  },
+  "research/db150/logos/new/4cf7f2847636cc65d37c.png": {
+    "evidence": {
+      "path": "logos/vietnam/Long_An.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "74057b7eafc0c07d61e3e5657bd5f9842a97a79973a954374520d7dfc048a184",
+    "id": "4cf7f2847636cc65d37c",
+    "name": "Long An",
+    "page": "https://football-logos.cc/vietnam/long-an",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "8944d9348f086e2a9d0eac29ec8fee0511aa76b969dc2229492b450e6a988634",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/vietnam/Long_An.svg"
+  },
+  "research/db150/logos/new/4ff5deda440b7008cb0d.png": {
+    "evidence": {
+      "path": "logos/japan/Kataller_Toyama.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "c820818766810228657cf3d20dae9294af0d3bdbaa0d63265e9b45b37e9a9144",
+    "id": "4ff5deda440b7008cb0d",
+    "name": "Kataller Toyama",
+    "page": "https://football-logos.cc/japan/kataller-toyama",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "491ce8e0c10ff89f2189adde397250b75970fd47e81920a978b6e449282510e2",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/japan/Kataller_Toyama.svg"
+  },
+  "research/db150/logos/new/524098941c6d6c44b08a.png": {
+    "evidence": {
+      "path": "logos/indonesia/Garudayaksa_FC.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "aa967d7fde62f0d24dbf853b841170746b6f3b3b96049f3e7189dae9cc986f82",
+    "id": "524098941c6d6c44b08a",
+    "name": "Garudayaksa",
+    "page": "https://football-logos.cc/indonesia/garudayaksa-fc",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "0aa21d402c904e16bea58391ad1363e2c40276c9c9d573d5870196d1814bfac5",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/indonesia/Garudayaksa_FC.svg"
+  },
+  "research/db150/logos/new/52dc3e5a725a013aae7a.png": {
+    "evidence": {
+      "path": "logos/south-korea/Suwon_Samsung_Bluewings.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "df8372f6ada0fed7720438dbad6f189fcc7f67932b6c6439c1c043cda8d89c00",
+    "id": "52dc3e5a725a013aae7a",
+    "name": "Suwon Samsung Bluewings",
+    "page": "https://football-logos.cc/south-korea/suwon-bluewings",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "5a33b63394b5d90485a5ec91bd9eeb962d69b4872d4b01b58687033a5919b641",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/south-korea/Suwon_Samsung_Bluewings.svg"
+  },
+  "research/db150/logos/new/53d6166cd52986edcdd3.png": {
+    "evidence": {
+      "path": "logos/japan/Ventforet_Kofu.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "b9dac0bbff4bedc7f12d16c5b59786bdd8a30b41491a62c798483215c249092d",
+    "id": "53d6166cd52986edcdd3",
+    "name": "Ventforet Kofu",
+    "page": "https://football-logos.cc/japan/ventforet-kofu",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "2bcf3264f371718479f8cab36627dd3beec9cc2efe0442489ece9c0d185af4f9",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/japan/Ventforet_Kofu.svg"
+  },
+  "research/db150/logos/new/545610eb173ff6764619.png": {
+    "evidence": {
+      "path": "logos/indonesia/Kendal_Tornado_FC.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "ff0cee6d4a48eee2ac7ea1b5cebdd552b02596a035a2f460f056f079dcc33481",
+    "id": "545610eb173ff6764619",
+    "name": "Kendal Tornado",
+    "page": "https://football-logos.cc/indonesia/kendal-tornado",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "21b69d41e369229ee4ac22310085a3acb2bfb170adfe6a53673819c1c67bfab7",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/indonesia/Kendal_Tornado_FC.svg"
+  },
+  "research/db150/logos/new/572540da49f5c932aa42.png": {
+    "evidence": {
+      "path": "logos/south-korea/Cheonan_City_FC.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "55c74391cf579e8120681ffd70a9d8d20172f7183efb60f2f7e965c979c26ff6",
+    "id": "572540da49f5c932aa42",
+    "name": "Cheonan City",
+    "page": "https://football-logos.cc/south-korea/cheonan-city",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "93571ad2913c1aca3047fdd96688c9c21f014649f6776736bc1ffa29a853505b",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/south-korea/Cheonan_City_FC.svg"
+  },
+  "research/db150/logos/new/5a7fa0cd1f5b08b4ab54.png": {
+    "evidence": {
+      "path": "logos/thailand/Ratchaburi_FC.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "4f703cb8023974a1841d2efc61a19c0d15c6d7eba2884ecd603d89d292ba199d",
+    "id": "5a7fa0cd1f5b08b4ab54",
+    "name": "Ratchaburi FC",
+    "page": "https://football-logos.cc/thailand/ratchaburi-fc",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "dd867d217da06915f752647151595e854b2e1a3ab7c1ad9ce6efc9b936eb127b",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/thailand/Ratchaburi_FC.svg"
+  },
+  "research/db150/logos/new/5f73573dcb88f70c3553.png": {
+    "evidence": {
+      "path": "logos/japan/Tegevajaro_Miyazaki.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "6d5fd9d0f2550586a4c017f64fb6e1f1e5e84698b02b6646a15cd3adf98c3c14",
+    "id": "5f73573dcb88f70c3553",
+    "name": "Tegevajaro Miyazaki",
+    "page": "https://football-logos.cc/japan/tegevajaro-miyazaki",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "c224f1f267939940d3719326aa17cda06c5a43e7f2f6a7635a9513174df53c59",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/japan/Tegevajaro_Miyazaki.svg"
+  },
+  "research/db150/logos/new/6298572a2c93cc36ffc5.png": {
+    "evidence": {
+      "path": "logos/vietnam/Thái_Nguyên.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "fc868748570ac7ea3bd794e93b5c43ad5ebb79e29cb9310ac8ddf671faa510f8",
+    "id": "6298572a2c93cc36ffc5",
+    "name": "Thai Nguyen",
+    "page": "https://football-logos.cc/vietnam/thai-nguyen",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "3731e9a86010025cc537b5c8b8c0db09cf07ae8f8c8cea7ae8fa349329bfa1af",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/vietnam/Th%C3%A1i_Nguy%C3%AAn.svg"
+  },
+  "research/db150/logos/new/651da5d9dd090d655306.png": {
+    "evidence": {
+      "path": "logos/japan/Roasso_Kumamoto.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "23b59102e9f662a53ec9662e4d8321ea4c194c0b277fa642fb87f8c963dedc5f",
+    "id": "651da5d9dd090d655306",
+    "name": "Roasso Kumamoto",
+    "page": "https://football-logos.cc/japan/roasso-kumamoto",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "234919e24949bdcb9d8e92e685c75be9fef0832ac1acbfcc5d4cdd1fb067f307",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/japan/Roasso_Kumamoto.svg"
+  },
+  "research/db150/logos/new/670f1146872b6050f269.png": {
+    "evidence": {
+      "path": "logos/japan/Iwaki_FC.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "482962d1be1f6004d596fcbd52ebc78712bf9916057cc1169c3606e4a6e1b238",
+    "id": "670f1146872b6050f269",
+    "name": "Iwaki FC",
+    "page": "https://football-logos.cc/japan/iwaki-fc",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "c926ef83b95f47e00181295ecc06426b9aa851288399692bdfeaaf3cc8a6437a",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/japan/Iwaki_FC.svg"
+  },
+  "research/db150/logos/new/6924c1fe7072496477a7.png": {
+    "evidence": {
+      "path": "logos/hong-kong/Lee_Man_FC.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "3ccb1f5447c5d31128d1a98c0f6682835482e03e2b2591a3656b27698f88403a",
+    "id": "6924c1fe7072496477a7",
+    "name": "Lee Man",
+    "page": "https://football-logos.cc/hong-kong/lee-man-fc",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "ba823bb09099f7659990f8dcf86671fb11ac6fff2ce23d91cbb7800f03a68f8d",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/hong-kong/Lee_Man_FC.svg"
+  },
+  "research/db150/logos/new/7294748504f66ab17f75.png": {
+    "evidence": {
+      "path": "logos/vietnam/Công_an_Hà_Nội.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "d31464099574562599b27453bbe28e5640510c6edb98e50f2af87ff00ef22934",
+    "id": "7294748504f66ab17f75",
+    "name": "Cong An Ha Noi FC",
+    "page": "https://football-logos.cc/vietnam/cong-an-ha-noi",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "b7b9dd3005b4cee018155903236c30ecbcea4277bb60e44306bbbc930826742f",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/vietnam/C%C3%B4ng_an_H%C3%A0_N%E1%BB%99i.svg"
+  },
+  "research/db150/logos/new/733dbd9bf004ab080f84.png": {
+    "evidence": {
+      "path": "logos/thailand/Sukhothai_FC.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "8bd371145fc2d58ff086672ce7be9c7567f47684c30f203483bdebab14cb4a7f",
+    "id": "733dbd9bf004ab080f84",
+    "name": "Sukhothai",
+    "page": "https://football-logos.cc/thailand/sukhothai-fc",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "80333cb3b7ad647855dfee1847ac259e9f4b92e6d7a2f4a8f7b205444135ab59",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/thailand/Sukhothai_FC.svg"
+  },
+  "research/db150/logos/new/7348181754c07e98c264.png": {
+    "evidence": {
+      "path": "logos/japan/RB_Omiya_Ardija.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "9036bb1c2c301c4ee4a5e6d6b16606c1a1ee7fecdf09319961a206fabfbd13f0",
+    "id": "7348181754c07e98c264",
+    "name": "RB Omiya Ardija",
+    "page": "https://football-logos.cc/japan/rb-omiya-ardija",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "733aad9ab3652290e7224098471574dd0c971f78f1d6f683c521a5072f503005",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/japan/RB_Omiya_Ardija.svg"
+  },
+  "research/db150/logos/new/73bb5691f2373a4b5a35.png": {
+    "evidence": {
+      "path": "logos/japan/Kochi_United_SC.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "165175c9d165b40a308705f86a1c7645dea15486aa8730b9cac29c9983938c07",
+    "id": "73bb5691f2373a4b5a35",
+    "name": "Kochi United",
+    "page": "https://football-logos.cc/japan/kochi-united",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "9227330edea49f7408183a46f9249d4760045fced5f4e793e8008e5b746bae6e",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/japan/Kochi_United_SC.svg"
+  },
+  "research/db150/logos/new/75e5a4ea8c0fffb160d8.png": {
+    "evidence": {
+      "path": "logos/south-korea/Hwaseong_FC.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "1dcaf4ed89a9f9e4c7df3ad8a35e182ffc2ccb415be7eb2c2d0049b30f18a226",
+    "id": "75e5a4ea8c0fffb160d8",
+    "name": "Hwaseong FC",
+    "page": "https://football-logos.cc/south-korea/hwaseong",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "add77e88a6aaef3cc579adec35a0043c3a8a672d6f8e678b02f5633064cec6d3",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/south-korea/Hwaseong_FC.svg"
+  },
+  "research/db150/logos/new/7bb4cf6b7e6e532080a9.png": {
+    "evidence": {
+      "path": "logos/japan/AC_Nagano_Parceiro.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "09b9071a0525742e02ae9aad6fdee8a75c8fe4ece5fde6f9c549819f570e078e",
+    "id": "7bb4cf6b7e6e532080a9",
+    "name": "Nagano Parceiro",
+    "page": "https://football-logos.cc/japan/ac-nagano-parceiro",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "9cc1fe2577acdf8ebfad0052eff8e28917b336443d000d335c4f51c08eabb3da",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/japan/AC_Nagano_Parceiro.svg"
+  },
+  "research/db150/logos/new/823e778ac2c4ec777085.png": {
+    "evidence": {
+      "path": "logos/vietnam/Sông_Lam_Nghệ_An.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "2e8ed2f69f238ebf610d4736b692f3e5974fad1d5a368d68f94a35a886fab7ca",
+    "id": "823e778ac2c4ec777085",
+    "name": "Song Lam Nghe An",
+    "page": "https://football-logos.cc/vietnam/song-lam-nghe-an",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "04d3b56b2085e7c220493d838dcd0b0e9f5aea55261610f0aaea85a7218c720d",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/vietnam/S%C3%B4ng_Lam_Ngh%E1%BB%87_An.svg"
+  },
+  "research/db150/logos/new/8a8431d89db3ce18c378.png": {
+    "evidence": {
+      "path": "logos/indonesia/RANS_Nusantara_FC.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "1fee4073e5873eccf2307a44870e0c85af0adf039ff1efcafeebb24c0bdc108c",
+    "id": "8a8431d89db3ce18c378",
+    "name": "RANS Nusantara",
+    "page": "https://football-logos.cc/indonesia/rans-nusantara-fc",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "5e5f7a356612402e4659a3170ca8946d9ccec37e805dd24ee165e490c42833fe",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/indonesia/RANS_Nusantara_FC.svg"
+  },
+  "research/db150/logos/new/8b37e7367799e8929588.png": {
+    "evidence": {
+      "path": "logos/japan/Fujieda_MYFC.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "d1980180735bef3a689e2f7e953cab33f6592aaa29a437a2b9c517dd54ef7de8",
+    "id": "8b37e7367799e8929588",
+    "name": "Fujieda MYFC",
+    "page": "https://football-logos.cc/japan/fujieda-myfc",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "8a05eab7eb746fff046e59ed8fa3d77029c38fbb9c2d76142db456eea385deb4",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/japan/Fujieda_MYFC.svg"
+  },
+  "research/db150/logos/new/8c1d73e3908af86aefdb.png": {
+    "evidence": {
+      "path": "logos/japan/Ehime_FC.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "aab5269b0dfeea5b571b1edd8f8f4dbb9ad6be210eea191191940efc6cd163bc",
+    "id": "8c1d73e3908af86aefdb",
+    "name": "Ehime FC",
+    "page": "https://football-logos.cc/japan/ehime-fc",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "a2a70957876d988a27d0dcb3dcca53e8127505e2bd9c4cc918c6e6bbb54e1f95",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/japan/Ehime_FC.svg"
+  },
+  "research/db150/logos/new/8d25f4e5cc6bd9397af7.png": {
+    "evidence": {
+      "path": "logos/singapore/Young_Lions.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "b6892d2bd4aac8fd1d63cf5717faf581900458c0ac797e303682050e36367df2",
+    "id": "8d25f4e5cc6bd9397af7",
+    "name": "Young Lions",
+    "page": "https://football-logos.cc/singapore/young-lions",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "667cf13740a0207a2b264635c6338a65d2b1c847eb12a95bda7cb7af6ec70010",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/singapore/Young_Lions.svg"
+  },
+  "research/db150/logos/new/8dc518d17a6779374029.png": {
+    "evidence": {
+      "path": "logos/south-korea/Busan_IPark.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "77a03c726b36badace2156436e009c29594e2d25a2a894dde2501eb381fffb44",
+    "id": "8dc518d17a6779374029",
+    "name": "Busan IPark",
+    "page": "https://football-logos.cc/south-korea/busan-ipark",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "b110d84063b12c616b93214c27ea50cc4ab11c9f1f4dbd9998775f285ca3187e",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/south-korea/Busan_IPark.svg"
+  },
+  "research/db150/logos/new/8dfdb1b9e549a853d3c4.png": {
+    "evidence": {
+      "path": "logos/australia/Preston_Lions.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "4aabe542109e423566f600e9557e242d5f0d48857841b35dbeaf76692d39ba51",
+    "id": "8dfdb1b9e549a853d3c4",
+    "name": "Preston Lions",
+    "page": "https://football-logos.cc/australia/preston-lions",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "01e3cbdc6576dbe721d39b4944f249a089cca8ea6c1be3b094b45b08662ac16e",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/australia/Preston_Lions.svg"
+  },
+  "research/db150/logos/new/8e50fe2bdb4280c2a794.png": {
+    "evidence": {
+      "path": "logos/south-korea/Gyeongnam_FC.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "0f6a4b718ae7d3e566f044267ebcdfb09b9e39bddbe84c6f0911a0671e5b2bd9",
+    "id": "8e50fe2bdb4280c2a794",
+    "name": "Gyeongnam FC",
+    "page": "https://football-logos.cc/south-korea/gyeongnam",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "f5f0f249ac2f003e005795cb9d590b638a963eeedc5a441fd2ce2751b7f9de35",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/south-korea/Gyeongnam_FC.svg"
+  },
+  "research/db150/logos/new/9258abf250d26a7140c9.png": {
+    "evidence": {
+      "path": "logos/japan/FC_Imabari.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "526b80af2ead18576ab431beed59dc5f1bfbeba8a2187b5e27a45ab541d8c36f",
+    "id": "9258abf250d26a7140c9",
+    "name": "FC Imabari",
+    "page": "https://football-logos.cc/japan/fc-imabari",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "a33062ae9fdbf0275765fcb4270b5a8957075d4e30439c2f0a2642861c9cdf48",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/japan/FC_Imabari.svg"
+  },
+  "research/db150/logos/new/94f6598afcaca48c6a67.png": {
+    "evidence": {
+      "path": "logos/japan/FC_Gifu.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "7a3b3904fc2e8142f81bd34b784f7213d4396114251e657a83f232c27e5f13cc",
+    "id": "94f6598afcaca48c6a67",
+    "name": "FC Gifu",
+    "page": "https://football-logos.cc/japan/fc-gifu",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "3303cada5e038178ebf8068763034fdaf771cf9d4b2b504b5875cceb789d9f07",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/japan/FC_Gifu.svg"
+  },
+  "research/db150/logos/new/965bc7420784619278a6.png": {
+    "file_sha256": "3bbd580f1742357a7f5f6ceb0a4023cf9e9f92d82ae786653b895c6e0b95a753",
+    "id": "965bc7420784619278a6",
+    "name": "Artista Asama",
+    "page": "アルティスタ浅間【公式】 (@artista_asama) on X (https://x.com/artista_asama)",
+    "preview_sha256": "dd2840514df4d880ea68eb233e42b8ca4e1024f093df155cd4d4599f88fa3385",
+    "type": "club",
+    "url": "https://pbs.twimg.com/profile_images/972008576070774784/KesOEOK8.jpg"
+  },
+  "research/db150/logos/new/9c9bdef6d3eb4ac85133.png": {
+    "evidence": {
+      "path": "logos/japan/Kagoshima_United_FC.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "1c0966d91239d760d0385a01438ff2b3e48270878c22c48312f2873175d2557a",
+    "id": "9c9bdef6d3eb4ac85133",
+    "name": "Kagoshima United",
+    "page": "https://football-logos.cc/japan/kagoshima-united",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "6ef5968f9357a723d7f109586e78ce4728b1ac5f98debe6bb122cd04ac0c338f",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/japan/Kagoshima_United_FC.svg"
+  },
+  "research/db150/logos/new/9d9324b5e26b31d1f1a8.png": {
+    "evidence": {
+      "path": "logos/japan/Vegalta_Sendai.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "43f3e28783adb45cffecbb4e65aecf92a079b2720ea8dad632c1068d39beac20",
+    "id": "9d9324b5e26b31d1f1a8",
+    "name": "Vegalta Sendai",
+    "page": "https://football-logos.cc/japan/vegalta-sendai",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "3d172d2c297a221dc261a97329568c96fd3e5e8130d148278da38db8cde08b28",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/japan/Vegalta_Sendai.svg"
+  },
+  "research/db150/logos/new/a14147508f5ce1efa095.png": {
+    "evidence": {
+      "path": "logos/australia/Macarthur_FC.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "fecc8cadbfe68630dead5cc9e5ee1f531d09ccae43705aee320bc80867134122",
+    "id": "a14147508f5ce1efa095",
+    "name": "Macarthur FC",
+    "page": "https://football-logos.cc/australia/macarthur-fc",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "00a88a8fb79be4b4a7fcefd3370f020e1dd30bc6d1219fe65c6986bfad14055b",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/australia/Macarthur_FC.svg"
+  },
+  "research/db150/logos/new/a201fc643009a730bcb6.png": {
+    "evidence": {
+      "path": "logos/vietnam/Hưng_Yên.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "0610d8d43713cfc8559a94e0e3e07449a4415c41e0874a4220a91dba51b3cd23",
+    "id": "a201fc643009a730bcb6",
+    "name": "Hung Yen",
+    "page": "https://football-logos.cc/vietnam/hung-yen",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "2c93da91860d501e8001753f4185b8fe3c4a294835200b2e7c5479db894dc1ff",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/vietnam/H%C6%B0ng_Y%C3%AAn.svg"
+  },
+  "research/db150/logos/new/a20667e3ab9f33750419.png": {
+    "file_sha256": "d55db622dcf3064877c0fdd42625f73fe65d1d158f38b83d6ca8aae115d74691",
+    "id": "a20667e3ab9f33750419",
+    "name": "ASC Hokkaidō",
+    "page": "【公式】ASC北海道 (@asc_hokkaido) on X (https://x.com/asc_hokkaido)",
+    "preview_sha256": "c02e3b92b5b8160e2126b2545646dd1e5f8b8c6f863316502c1d700bc3219326",
+    "type": "club",
+    "url": "https://pbs.twimg.com/profile_images/2017925820552245248/HmhSUbKV.jpg"
+  },
+  "research/db150/logos/new/a484b589acaedb75b58a.png": {
+    "file_sha256": "759c8b44c83a722a19751b9be48142c461662382ff6c5374c31bb1056433abdf",
+    "id": "a484b589acaedb75b58a",
+    "name": "Yokohama F. Marinos",
+    "page": "2026 PLAYER / STAFF | TEAM | YOKOHAMA F.MARINOS ENGLISH SITE | 横浜F・マリノス 公式サイト (https://www.f-marinos.com/en/team/)",
+    "preview_sha256": "fad2f9240ee157789ac9e7cf798fe43ec0cc3700ad724d827ad76ea4d290528d",
+    "type": "club",
+    "url": "https://www.f-marinos.com/img/logo_marinos.png"
+  },
+  "research/db150/logos/new/a5b5d6d99bf4cae697ba.png": {
+    "evidence": {
+      "path": "logos/japan/Zweigen_Kanazawa.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "aed603ea72dfce5324778f2423e879066bba55f4ab8fb8bbcda41d6a5f70cb6a",
+    "id": "a5b5d6d99bf4cae697ba",
+    "name": "Zweigen Kanazawa",
+    "page": "https://football-logos.cc/japan/zweigen-kanazawa",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "e0324c148f8af1fe261f05e5993386744eb0a9dbb9fbeed5bb4b2368864917b0",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/japan/Zweigen_Kanazawa.svg"
+  },
+  "research/db150/logos/new/a5f2c9b38fd1d6b0e037.png": {
+    "evidence": {
+      "path": "logos/japan/SC_Sagamihara.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "4d8e4e531e18d655e6463325faf69a1e7c3c30c00f8f934f8b27fe4a3602edc1",
+    "id": "a5f2c9b38fd1d6b0e037",
+    "name": "SC Sagamihara",
+    "page": "https://football-logos.cc/japan/sc-sagamihara",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "52e06e27d509333ebb26e589eb798d1202a66866b1cb6ef45e8232d1d4479e85",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/japan/SC_Sagamihara.svg"
+  },
+  "research/db150/logos/new/a608cdec39c90cf2a807.png": {
+    "evidence": {
+      "path": "logos/vietnam/Bắc_Ninh.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "43ccc4a08ae837ed3d30e3f087e8663bcd31e3dded816b2514762e9619336b4a",
+    "id": "a608cdec39c90cf2a807",
+    "name": "Bac Ninh",
+    "page": "https://football-logos.cc/vietnam/bac-ninh",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "bb2b40684010ac487428cd5ba0130eda76983ec7fc4e5e665a131af6a5cb4d64",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/vietnam/B%E1%BA%AFc_Ninh.svg"
+  },
+  "research/db150/logos/new/a661b4bf76a66c8c0bf6.png": {
+    "evidence": {
+      "path": "logos/vietnam/Thể_Công_–_Viettel.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "0e817d849b788b013a7efe5387196302867a3e243dfe49e983f23b6a139c4a2b",
+    "id": "a661b4bf76a66c8c0bf6",
+    "name": "The Cong-Viettel",
+    "page": "https://football-logos.cc/vietnam/the-cong-viettel",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "868eea0b7cd76767766878184f9e2241b08db4468bf17e12b5b16024b6d5249a",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/vietnam/Th%E1%BB%83_C%C3%B4ng_%E2%80%93_Viettel.svg"
+  },
+  "research/db150/logos/new/a7582fc8401ae66aa2b9.png": {
+    "evidence": {
+      "path": "logos/japan/Thespa_Gunma.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "10c59c2eba92ff1b8eb3b614836bb4ef52014b43106ebb25d8d1ea7eaef64233",
+    "id": "a7582fc8401ae66aa2b9",
+    "name": "Thespa Gunma",
+    "page": "https://football-logos.cc/japan/thespa-gunma",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "ac945a2c800c74fb19b4af2dbf4354b25e8641240e2000d806f05fdf34aab23b",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/japan/Thespa_Gunma.svg"
+  },
+  "research/db150/logos/new/a9fc116eace823a52706.png": {
+    "evidence": {
+      "path": "logos/hong-kong/Tai_Po.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "757f96c3a114f1102bfe67cbe0e54b2f5de5933f464ddca00a9ec29921597f2d",
+    "id": "a9fc116eace823a52706",
+    "name": "Tai Po FC",
+    "page": "https://football-logos.cc/hong-kong/tai-po",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "e743816af6f15bd4ef013fa9c54a50800fbdbe334a2d2470252d7460814e3963",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/hong-kong/Tai_Po.svg"
+  },
+  "research/db150/logos/new/aaa9bd6e250a283b1fb5.png": {
+    "evidence": {
+      "path": "logos/japan/Montedio_Yamagata.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "78580bc38a73e28dfc8871f0c2b6de1a3f3667a5c399e16de2b1ae0c0dafd7b7",
+    "id": "aaa9bd6e250a283b1fb5",
+    "name": "Montedio Yamagata",
+    "page": "https://football-logos.cc/japan/montedio-yamagata",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "3f152e11b56ecef483c96cc952a22010a0d50bad8e234a741aebe0f0acb2ee68",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/japan/Montedio_Yamagata.svg"
+  },
+  "research/db150/logos/new/ac0bb94f051ec0174973.png": {
+    "evidence": {
+      "path": "logos/vietnam/Quy_Nhơn_United.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "87c2c5bca21404773d076ded912aee26079794532245e44994e713babaf5a0e0",
+    "id": "ac0bb94f051ec0174973",
+    "name": "Quy Nhon United",
+    "page": "https://football-logos.cc/vietnam/quy-nhon-united",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "faa422ff2038d15ebbe4654d23537852074a103d3c29cd8756b8ef547a3c7ec3",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/vietnam/Quy_Nh%C6%A1n_United.svg"
+  },
+  "research/db150/logos/new/ad816a83854eb76e68f2.png": {
+    "evidence": {
+      "path": "logos/thailand/PT_Prachuap_FC.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "532e6e2c9b7b2dda220147c1c9d6454ee1a17d25155db1db60bb0cdb8f511cba",
+    "id": "ad816a83854eb76e68f2",
+    "name": "PT Prachuap",
+    "page": "https://football-logos.cc/thailand/prachuap-fc",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "90ff5f54bdbdcd929f47e98ff154160c1c508c244a3ef06bb72b012d8a7d7ab0",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/thailand/PT_Prachuap_FC.svg"
+  },
+  "research/db150/logos/new/ad82db64f91030dba522.png": {
+    "file_sha256": "d34ab9af82e63c72685cbd806718ac71a958b8ef74a4b9ceaf8fbe8335215397",
+    "id": "ad82db64f91030dba522",
+    "name": "Arterivo Wakayama",
+    "page": "アルテリーヴォ和歌山について | 日本 | アルテリーヴォ和歌山 (https://supporter.arterivo.com/about)",
+    "preview_sha256": "b62818f0efbb85b9d0b50103098993a7d1a94cd1c0374e9f7e9eb63d0560529b",
+    "type": "club",
+    "url": "https://static.wixstatic.com/media/4966ae_d1814d924d624b71888da9fe62274c26~mv2.jpg/v1/fit/w_2500%2Ch_1330%2Cal_c/4966ae_d1814d924d624b71888da9fe62274c26~mv2.jpg"
+  },
+  "research/db150/logos/new/b1f67bcb92ff81b5a4c1.png": {
+    "evidence": {
+      "path": "logos/south-korea/Chungbuk_Cheongju_FC.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "a4c2d44b97c13b89d9ae6342c39e8c37a34204cfbff8e71112a4e557a80442a7",
+    "id": "b1f67bcb92ff81b5a4c1",
+    "name": "Chungbuk Cheongju",
+    "page": "https://football-logos.cc/south-korea/chungbuk-cheongju",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "9a1ef2eb1b6a4824b74efc81147bc57af81ab5a1f31c5c946453654aa7a5fb2f",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/south-korea/Chungbuk_Cheongju_FC.svg"
+  },
+  "research/db150/logos/new/b2e2e7cdd18fc15991c7.png": {
+    "evidence": {
+      "path": "logos/hong-kong/North_District.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "64ff4fcc9ab9d3ff0958693fee8590adc7829afc9e173e0567fd844b003b7855",
+    "id": "b2e2e7cdd18fc15991c7",
+    "name": "North District",
+    "page": "https://football-logos.cc/hong-kong/north-district",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "0813c923156b0177a1685f7d7ded97e366cd801309b55ffc1be60bbc276f6f97",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/hong-kong/North_District.svg"
+  },
+  "research/db150/logos/new/b30c2f4a0fbf284e539a.png": {
+    "evidence": {
+      "path": "logos/japan/Matsumoto_Yamaga_FC.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "7d588b2a3cac833a6fd61800bf0448d330bae861965a9896ab30c4292947c13b",
+    "id": "b30c2f4a0fbf284e539a",
+    "name": "Matsumoto Yamaga",
+    "page": "https://football-logos.cc/japan/matsumoto-yamaga",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "8e5d8ed7a4afc5a21aad7d7fe577503646b93de8783ab1186e76d9e574126cb4",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/japan/Matsumoto_Yamaga_FC.svg"
+  },
+  "research/db150/logos/new/b42a8209fb16bef6bd45.png": {
+    "evidence": {
+      "path": "logos/indonesia/Sumsel_United_FC.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "ce4709be5b8ac12797d563f4247a2e58a5fbc0cff2c6248a7b8272d9040967ae",
+    "id": "b42a8209fb16bef6bd45",
+    "name": "Sumsel United",
+    "page": "https://football-logos.cc/indonesia/sumsel-united-fc",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "3fc37c98fa4585d5f4d8c731865d2b947a05bde5214c8846081c544089ff73fa",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/indonesia/Sumsel_United_FC.svg"
+  },
+  "research/db150/logos/new/bbff8bbe7483678827fb.png": {
+    "evidence": {
+      "path": "logos/japan/Kamatamare_Sanuki.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "351c9b537a8a05a5083fb50e93580d428bbf6a35241748c222a0a61243fc2a83",
+    "id": "bbff8bbe7483678827fb",
+    "name": "Kamatamare Sanuki",
+    "page": "https://football-logos.cc/japan/kamatamare-sanuki",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "7af2f732da9d8016a079d8eb04d0085ca6ceeaee668a101da06456a1646701a3",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/japan/Kamatamare_Sanuki.svg"
+  },
+  "research/db150/logos/new/bc22bf64771fb390fe06.png": {
+    "evidence": {
+      "path": "logos/thailand/Rayong_FC.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "2d6ce18a81a8d1348491feb417e291802118d4d61a15419c1b1eecf8f83b8250",
+    "id": "bc22bf64771fb390fe06",
+    "name": "Rayong",
+    "page": "https://football-logos.cc/thailand/rayong-fc",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "a4257423713ca768982181762f7c11d5cd46f57ae8fe89cc79ae86678b0d77a9",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/thailand/Rayong_FC.svg"
+  },
+  "research/db150/logos/new/bfb175bd04f3d5f31183.png": {
+    "evidence": {
+      "path": "logos/singapore/Geylang_International_FC.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "7a05ab89d789758be9ead165d1d388800b52b030e4c8a69a1b0b78759ada7f3d",
+    "id": "bfb175bd04f3d5f31183",
+    "name": "Geylang International",
+    "page": "https://football-logos.cc/singapore/geylang-international",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "56d9e5361ca6cf6defce0fdde58832191745ed4a05ffa508ec4a7ae5b3694914",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/singapore/Geylang_International_FC.svg"
+  },
+  "research/db150/logos/new/c3e87c51a338953524c5.png": {
+    "evidence": {
+      "path": "logos/japan/Giravanz_Kitakyushu.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "8ecb0548980faec995b99c60dad2730b4a814574e67bc8eb47d3d195d9130c4c",
+    "id": "c3e87c51a338953524c5",
+    "name": "Giravanz Kitakyushu",
+    "page": "https://football-logos.cc/japan/giravanz-kitakyushu",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "dd0a608e6a90ae999b9e1ba10bcf148eacc81246ab58f3fb41d340a58505435a",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/japan/Giravanz_Kitakyushu.svg"
+  },
+  "research/db150/logos/new/c704725bdaddcc090586.png": {
+    "evidence": {
+      "path": "logos/australia/Wollongong_Wolves.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "dd19da15fac72949e7bc712929b530929c95e9483365d71d9de0a41d3b4b78c3",
+    "id": "c704725bdaddcc090586",
+    "name": "Wollongong Wolves",
+    "page": "https://football-logos.cc/australia/wollongong-wolves",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "d7c444e4a65f2a2c3cae1db7ec05239ce9706def8c8fa70657b2315b08b884b4",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/australia/Wollongong_Wolves.svg"
+  },
+  "research/db150/logos/new/c948bac88920799aff99.png": {
+    "evidence": {
+      "path": "logos/indonesia/Sriwijaya_FC.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "ced89986ead3f9afda5665eeb6edb84daa9586eccb2113417cfcc6f7d1fd4f53",
+    "id": "c948bac88920799aff99",
+    "name": "Sriwijaya",
+    "page": "https://football-logos.cc/indonesia/sriwijaya-fc",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "97d8365e9e9623b8fb0df1a3ebe5f8da9c16f57a3f3ac53afb25d51cac4907ea",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/indonesia/Sriwijaya_FC.svg"
+  },
+  "research/db150/logos/new/ca13d3187eb123b08094.png": {
+    "evidence": {
+      "path": "logos/japan/Tochigi_SC.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "b42acc02fd6199e2d23c8a2c0185fa31a5a0dbcf79d7722fe0b6385e8f2fb649",
+    "id": "ca13d3187eb123b08094",
+    "name": "Tochigi SC",
+    "page": "https://football-logos.cc/japan/tochigi-sc",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "3bc3862abcf93d777f02af9c0ff22a097f891644ac6ad8eeb71e1ead21df1265",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/japan/Tochigi_SC.svg"
+  },
+  "research/db150/logos/new/cbe0b220711d3cb4378e.png": {
+    "file_sha256": "1b884c48ba25068d2ccdb68e37d772d53f376b854f0eb1c4f80be27c49f8b977",
+    "id": "cbe0b220711d3cb4378e",
+    "name": "Asuka FC",
+    "page": "2025シーズン 順位表 | ヴィアティン三重公式サイト｜三重県にＪリーグを！！ (https://www.veertien.jp/fc/ranking_2025)",
+    "preview_sha256": "738e0a53975c47a039205c0764f01a5239f39a4e1dc238ada7944d92546de4cc",
+    "type": "club",
+    "url": "https://www.veertien.jp/fc/img/jfl2025/16.png"
+  },
+  "research/db150/logos/new/cccc415cf73d0b32079f.png": {
+    "evidence": {
+      "path": "logos/singapore/Balestier_Khalsa_FC.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "87d523b360d37a58c86919d9598ac62ae7407cf0fa39f94c2658c9d227669514",
+    "id": "cccc415cf73d0b32079f",
+    "name": "Balestier Khalsa",
+    "page": "https://football-logos.cc/singapore/balestier-khalsa",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "5226c06e18ea8918ccf2b7b2c5ef3bfd2f120b660923f30f8e3bd3489f0831fb",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/singapore/Balestier_Khalsa_FC.svg"
+  },
+  "research/db150/logos/new/cf2402dea5f9addbc859.png": {
+    "evidence": {
+      "path": "logos/japan/Blaublitz_Akita.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "101a06c97afcd15f03d06654710878744a727809a35e6a67f6640e89388eca42",
+    "id": "cf2402dea5f9addbc859",
+    "name": "Blaublitz Akita",
+    "page": "https://football-logos.cc/japan/blaublitz-akita",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "d848444bfc703194a4b6f3f644f48733054b4dac39ca5ef209c7d394e390da51",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/japan/Blaublitz_Akita.svg"
+  },
+  "research/db150/logos/new/d029ddf6cb49ddc467db.png": {
+    "evidence": {
+      "path": "logos/vietnam/Ninh_Bình.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "e20770bfe033fbd3c8115b475b4863c7d8db17dbfa1e3b2cb9806e2641acb062",
+    "id": "d029ddf6cb49ddc467db",
+    "name": "Ninh Binh",
+    "page": "https://football-logos.cc/vietnam/ninh-binh",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "68ed3f1992778f62e7b123890728a8c5a25fcaef32a00be1543026fb6c1f5b59",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/vietnam/Ninh_B%C3%ACnh.svg"
+  },
+  "research/db150/logos/new/d2e8f32d20e649adc6a5.png": {
+    "evidence": {
+      "path": "logos/vietnam/Lâm_Đồng.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "b9f4bc4a612a8f396430c527311a8623acfd66c5fb5c580f1e5b657f29538a68",
+    "id": "d2e8f32d20e649adc6a5",
+    "name": "Lam Dong",
+    "page": "https://football-logos.cc/vietnam/lam-dong",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "29597ba3337d3c07f2ff83c89f6dfa81a6ffc1f99333d0b466ea808cabe82d48",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/vietnam/L%C3%A2m_%C4%90%E1%BB%93ng.svg"
+  },
+  "research/db150/logos/new/d310dd51ab0fcab64e8b.png": {
+    "evidence": {
+      "path": "logos/japan/Reilac_Shiga_FC.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "e35fb713422acaef1dc24f9ceb1bd2ed4fb8f547e5183e7ff3b5cb90a98d7518",
+    "id": "d310dd51ab0fcab64e8b",
+    "name": "Reilac Shiga",
+    "page": "https://football-logos.cc/japan/reilac-shiga",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "40ccdd1b252a17471726936b8f1be3635f2ad6dfa52b26c65a76418c2fb524ef",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/japan/Reilac_Shiga_FC.svg"
+  },
+  "research/db150/logos/new/d36072d9dd82870aac5c.png": {
+    "evidence": {
+      "path": "logos/india/Delhi_FC.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "39117824f07099ce60067f0a62833d2a0c30b0ec699c733c477de77cac2916ab",
+    "id": "d36072d9dd82870aac5c",
+    "name": "Delhi",
+    "page": "https://football-logos.cc/india/delhi-fc",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "91eb1596b5eb3342105b52c90730926197b264f3a0d229b33918808e3e61d6ce",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/india/Delhi_FC.svg"
+  },
+  "research/db150/logos/new/d8c71b689f14b2c962e9.png": {
+    "evidence": {
+      "path": "logos/thailand/Uthai_Thani_FC.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "3606ed6b29b39d8bfa8e55db2821f2aa3f5c8ec39646b844de7ccd3202e296b5",
+    "id": "d8c71b689f14b2c962e9",
+    "name": "Uthai Thani",
+    "page": "https://football-logos.cc/thailand/uthai-thani-fc",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "0a713ffadfe8f207ac0d1cf89d5d86e92781ed8d2437a1bdf39cbbf9d9a1b416",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/thailand/Uthai_Thani_FC.svg"
+  },
+  "research/db150/logos/new/da0468eae7e1d829f0db.png": {
+    "evidence": {
+      "path": "logos/thailand/Rasisalai_United.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "04c03b9a6611807cbde4beda9895d198072e536bd3c5cb1d687bdd4619086b71",
+    "id": "da0468eae7e1d829f0db",
+    "name": "Rasisalai United",
+    "page": "https://football-logos.cc/thailand/rasisalai-united",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "60ed7a863dbce6aaadc7ea34f82beebf7adcc38f8354f0809883b3ebe6ce748c",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/thailand/Rasisalai_United.svg"
+  },
+  "research/db150/logos/new/ddbb66743e4528d76932.png": {
+    "evidence": {
+      "path": "logos/thailand/Ayutthaya_United.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "dea5811990f28737037c57c55191ecc55f70ef2446782098337691415c5742b2",
+    "id": "ddbb66743e4528d76932",
+    "name": "Ayutthaya United",
+    "page": "https://football-logos.cc/thailand/ayutthaya-united",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "b7c7ea66cd9a5da1ed5555dde767aff893baad7f1e3ff93e828607766b08ff35",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/thailand/Ayutthaya_United.svg"
+  },
+  "research/db150/logos/new/deb00ba75d8e1767115b.png": {
+    "evidence": {
+      "path": "logos/south-korea/Seongnam_FC.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "5b26e3cec96cf9cbf71c0cc31c91e57b6de7403a0ea9d9691c06be215db8486f",
+    "id": "deb00ba75d8e1767115b",
+    "name": "Seongnam FC",
+    "page": "https://football-logos.cc/south-korea/seongnam",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "7941806ce4c4e0548ef8888bd6f5a9486c51272ef40f0435bf315e4010513bcb",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/south-korea/Seongnam_FC.svg"
+  },
+  "research/db150/logos/new/e0206cacefec4055eefe.png": {
+    "evidence": {
+      "path": "logos/china/Wenzhou_FC.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "cc4de962601454d7ab693078574f7daaf21827be2d8d5337ec052e6250175594",
+    "id": "e0206cacefec4055eefe",
+    "name": "Wenzhou",
+    "page": "https://football-logos.cc/china/wenzhou-fc",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "b6da15ca29493fd139057848c8e3b22265630f7def3683dd8a191790ae63506a",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/china/Wenzhou_FC.svg"
+  },
+  "research/db150/logos/new/e30ef22c6cb8638e823b.png": {
+    "evidence": {
+      "path": "logos/indonesia/Barito_Putera.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "c61df9c9f12b54fea8d9b378994c59d38a9b084cc728bee2cd30ae48999e0e06",
+    "id": "e30ef22c6cb8638e823b",
+    "name": "Barito Putera",
+    "page": "https://football-logos.cc/indonesia/barito-putera",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "63c34e62adfad7b283d7cc8cd2516b0fdd2546512bd19fafa50460e8c28ef4d6",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/indonesia/Barito_Putera.svg"
+  },
+  "research/db150/logos/new/e34f0e86c481e8d95fcc.png": {
+    "evidence": {
+      "path": "logos/south-korea/Gimpo_FC.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "54817039e06f2c7e53e9f30d644e2dbe6062a866bcecd374600218a6a39f573e",
+    "id": "e34f0e86c481e8d95fcc",
+    "name": "Gimpo FC",
+    "page": "https://football-logos.cc/south-korea/gimpo",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "3d7bdede4ff80919c5cba1c1b44a95865a7d7e23a9a242b33a11b77bde6ebcca",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/south-korea/Gimpo_FC.svg"
+  },
+  "research/db150/logos/new/e40defcd4abc445cdec2.png": {
+    "evidence": {
+      "path": "logos/south-korea/Ansan_Greeners_FC.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "219035a0eb3ecd07e7e82f34d294fae0cc5a48863346de826f06b8b1e806144d",
+    "id": "e40defcd4abc445cdec2",
+    "name": "Ansan Greeners",
+    "page": "https://football-logos.cc/south-korea/ansan-greeners",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "08ccb687575b079ac440f7b39ac569ccb87031e549cf47a3bcbaac709b7f56d4",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/south-korea/Ansan_Greeners_FC.svg"
+  },
+  "research/db150/logos/new/e42230b07b3f7528e361.png": {
+    "evidence": {
+      "path": "logos/australia/Gold_Coast_United.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "73d09c9315f28f0bcd42ac5967f5b4978bb66836ed1be84989e9db535e2d73d6",
+    "id": "e42230b07b3f7528e361",
+    "name": "Gold Coast United",
+    "page": "https://football-logos.cc/australia/gold-coast-united",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "0e5a97875c49ee2739d876055389d57d91d98c4bbe7ea5eb57cad360f2ab004e",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/australia/Gold_Coast_United.svg"
+  },
+  "research/db150/logos/new/e8fb2660e34a2437953c.png": {
+    "evidence": {
+      "path": "logos/japan/Fukushima_United_FC.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "3d26e6ff2daeb44c0fb415d109253c05350f893605e37f142d880934c5be39a2",
+    "id": "e8fb2660e34a2437953c",
+    "name": "Fukushima United",
+    "page": "https://football-logos.cc/japan/fukushima-united",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "c69c7b800c3ca2b3d89fe0718cdcbedbdc9b7b44db0f14f39fb20caf0c1dbdfa",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/japan/Fukushima_United_FC.svg"
+  },
+  "research/db150/logos/new/ebaf66cfe2f80adfc573.png": {
+    "evidence": {
+      "path": "logos/thailand/Lamphun_Warriors.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "4a709c22a7c8af4b09c3c7cd4e2944bec54596b324a864c8529e73e6536ca009",
+    "id": "ebaf66cfe2f80adfc573",
+    "name": "Lamphun Warriors",
+    "page": "https://football-logos.cc/thailand/lamphun-warriors",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "b56cbc251f4233d1234b27fc1b66ab8b4ba3ba33ecd880c642ac7e0a89372cd2",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/thailand/Lamphun_Warriors.svg"
+  },
+  "research/db150/logos/new/ebd96a5ff7eb77c50c13.png": {
+    "evidence": {
+      "path": "logos/south-korea/Seoul_E-Land_FC.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "5100773cc048e34d97c1601a83e90c6c2ad2cc3d18f3d1fb83cfd1e51f82e993",
+    "id": "ebd96a5ff7eb77c50c13",
+    "name": "Seoul E-Land",
+    "page": "https://football-logos.cc/south-korea/seoul-e-land",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "a3ae3cb7861e7838b32eae69f8af445e59c20aaa70983cbcaa8f3b7477b55c5c",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/south-korea/Seoul_E-Land_FC.svg"
+  },
+  "research/db150/logos/new/eedf2ba4e885f04b2448.png": {
+    "file_sha256": "fddf5c6ea1e0116f984729218a86b80302de45eade578fc34f45c2252270571a",
+    "id": "eedf2ba4e885f04b2448",
+    "name": "Urawa Red Diamonds",
+    "page": "AFCチャンピオンズリーグ2023/24 | URAWA RED DIAMONDS OFFICIAL WEBSITE (https://www.urawa-reds.co.jp/game/special/acl2023_24/)",
+    "preview_sha256": "75bd56d3eaf6146b3a2208527b5b1c5acb8896ff0286c2e52db691aa2ff902ae",
+    "type": "club",
+    "url": "https://www.urawa-reds.co.jp/game/special/acl2023_24/assets/images/emblem.png"
+  },
+  "research/db150/logos/new/f0fb32193b46d753d9d4.png": {
+    "evidence": {
+      "path": "logos/vietnam/Hồng_Lĩnh_Hà_Tĩnh.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "f8aa2379a2d41f87c3a50041cab302885007998ad81c30645996087e4180c04a",
+    "id": "f0fb32193b46d753d9d4",
+    "name": "Hong Linh Ha Tinh",
+    "page": "https://football-logos.cc/vietnam/hong-linh-ha-tinh",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "aa71c103ecb31c5487243cfb3c7d6b545b746822295ea035fe4cf3f2b18668b2",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/vietnam/H%E1%BB%93ng_L%C4%A9nh_H%C3%A0_T%C4%A9nh.svg"
+  },
+  "research/db150/logos/new/f3486c1e6ae595f93c50.png": {
+    "evidence": {
+      "path": "logos/india/FC_Bengaluru_United.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "1ce98b788773b0d695f81788eea5145684d1f379ae592e8958a2e53c16f7214c",
+    "id": "f3486c1e6ae595f93c50",
+    "name": "Bengaluru United",
+    "page": "https://football-logos.cc/india/fc-bengaluru-united",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "a15ef64072486f39f0131be0fbe19939c1de405616e8040bf1cb105f96d41935",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/india/FC_Bengaluru_United.svg"
+  },
+  "research/db150/logos/new/f5aaab4c4ff1a6af2a70.png": {
+    "evidence": {
+      "path": "logos/japan/Hokkaido_Consadole_Sapporo.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "a10ba1ffeae6cbe69c939bf16b3c2b98d8b8b312b0754481ec593810e7cc90f8",
+    "id": "f5aaab4c4ff1a6af2a70",
+    "name": "Hokkaido Consadole Sapporo",
+    "page": "https://football-logos.cc/japan/hokkaido-consadole-sapporo",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "a089dba9b0604357e9052ebd5ea5b5b39af5df4e40bbe5533d3124849ae126b6",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/japan/Hokkaido_Consadole_Sapporo.svg"
+  },
+  "research/db150/logos/new/f5e9c48915c62d60896e.png": {
+    "evidence": {
+      "path": "logos/hong-kong/Eastern_District.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "ffa0e0e8a810a91011461ab9c1750382300763f1aea39ee41c0ccc5c3ae7f6c0",
+    "id": "f5e9c48915c62d60896e",
+    "name": "Eastern District",
+    "page": "https://football-logos.cc/hong-kong/eastern-district",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "f09e785a6e8f229d2252faa048d3d4e9a619817ffd1b75df50a468b45ae5a671",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/hong-kong/Eastern_District.svg"
+  },
+  "research/db150/logos/new/f925a4f41917d090d0f6.png": {
+    "evidence": {
+      "path": "logos/singapore/Tanjong_Pagar_United_FC.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "c6dc2ae5f23738dfaeaf320abe292fba1e9e846eb584d4a47a9cea86f59ee629",
+    "id": "f925a4f41917d090d0f6",
+    "name": "Tanjong Pagar United",
+    "page": "https://football-logos.cc/singapore/tanjong-pagar-united",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "a4295b55da3beff614d3b9bd09ca6711c93cfe2e81ec5bfda8b05bdea8b5598e",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/singapore/Tanjong_Pagar_United_FC.svg"
+  },
+  "research/db150/logos/new/fc378e0df3368dbe5397.png": {
+    "evidence": {
+      "path": "logos/indonesia/Adhyaksa_FC_Banten.svg",
+      "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+    },
+    "file_sha256": "e77df07d714e6494ccfd2c3ed76a703ca15c8237ad9af1450b3328f94b7405f0",
+    "id": "fc378e0df3368dbe5397",
+    "name": "Adhyaksa Banten",
+    "page": "https://football-logos.cc/indonesia/adhyaksa-fc-banten",
+    "region": "JoseArroyave",
+    "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+    "source_sha256": "017afd5d1e23be552b5aba64c841c0404d7d0dfd44fb26fac285a70c42d168b5",
+    "type": "club",
+    "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/indonesia/Adhyaksa_FC_Banten.svg"
+  }
+}

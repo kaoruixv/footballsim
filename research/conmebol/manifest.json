@@ -3,11 +3,11 @@
     "r6_clubs": 92,
     "r6_memberships": 129,
     "r6_qualifications": 109,
-    "clubs": 1460,
-    "new_ids": 1368,
-    "memberships": 1600,
-    "linked_2025": 422,
-    "historical_only": 10,
+    "clubs": 1464,
+    "new_ids": 1372,
+    "memberships": 1602,
+    "linked_2025": 460,
+    "historical_only": 12,
     "archived_access": 91,
     "rankings": 185,
     "venue_rows": 839,
@@ -33,7 +33,8 @@
       "conmebol_bra3": 20,
       "conmebol_bra4": 64,
       "conmebol_arg3m": 21,
-      "conmebol_arg4m": 27
+      "conmebol_arg4m": 27,
+      "conmebol_arg3f": 38
     },
     "venue_clubs": 816,
     "bolivia_feed": {
@@ -1280,18 +1281,19 @@
       "name": "Liga Nacional Masculina",
       "key": "VEN3",
       "edition": "2026",
-      "rows": 5,
+      "rows": 7,
       "expected": null,
       "scope": "amateur",
       "field_check": "partial",
       "sources": [
+        "VF",
         "VN",
         "VN2",
         "VN3"
       ],
       "groups": {},
       "statuses": {
-        "listed": 5
+        "listed": 7
       },
       "stadium_rows": 0
     }
@@ -1376,13 +1378,29 @@
       "state": "SP",
       "source": "hBRA4",
       "club_id": "19630a8a9e01c61b1c46"
+    },
+    {
+      "comp": "ARG3f",
+      "name": "Club Crucero del Norte",
+      "city": "Santa Inés",
+      "state": "",
+      "source": "rssarg",
+      "club_id": "57c90b8b5cbb38246925"
+    },
+    {
+      "comp": "ARG3f",
+      "name": "Gutiérrez Sport Club",
+      "city": "General Gutiérrez",
+      "state": "",
+      "source": "rssarg",
+      "club_id": "b9f9eff9c167d5325fdd"
     }
   ],
   "complete": false,
   "limitations": [
     "VEN3 partial, COL3 field discrepancy",
     "Brazilian state and Bolivian feeder rows are evidence of participation only",
-    "Ecuador provincial fields unresolved",
+    "Ecuador provincial evidence tracked separately",
     "No snapshot cutoff or future licences inferred",
     "No crest rights or observed Elo"
   ]

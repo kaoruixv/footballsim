@@ -123,7 +123,8 @@ for i,c in clubs.items():
         b = (root / c['crestReference']).read_bytes()
         assert hashlib.sha1(b'blob '+str(len(b)).encode()+bytes([0])+b).hexdigest() == ref['gitBlob']
         blobs += 1
-assert licences == m['licensingRecords'] == 195 and blobs == m['identicalCrests'] == 799
+assert sum(len(v) for v in read_file('decisions.json').values()) == 195
+assert licences == m['licensingRecords'] == 268 and blobs == m['identicalCrests'] == 799
 from urllib.parse import unquote
 for row in data['memberships']:
     if 'seasonGround' in row:
@@ -138,3 +139,58 @@ for name,code in [('Melilla B','ESP.6.melilla'),('Portmany','ESP.6.ibiza'),('SV 
     assert h[dates[1]]['division']==code and h[dates[0]]['division']!=code
 assert clubs['r3-GER.5-SV%20Tasmania%20Berlin']['continuityId']=='c71abb7cb66162cd1f26'
 print('PASS 166 initial reviews, all feeder group counts, season parents, licensing, V8, grounds and crest provenance')
+
+observations = 0
+grounds = 0
+for i,c in clubs.items():
+    for date,ratings in c.get('ratingObservations', {}).items():
+        assert date in c['placements']
+        for provider,observation in ratings.items():
+            domain = {'clubElo':'https://clubelo.com/', 'eloFootball':'https://www.elofootball.com/'}[provider]
+            assert observation['url'].startswith(domain)
+            assert observation['date'] < date and 0 < observation['value'] < 4000
+            observations += 1
+    for date,decision in c.get('licensingDecision', {}).items():
+        for ground in decision.get('declaredGrounds', []):
+            assert c['country']=='POR' and date==dates[0]
+            assert ground['ground'] and ground['city'] and ground['category'] in [1,2,3]
+            grounds += 1
+assert grounds == 50 and observations == m['supplementaryRatings'] == 780
+assert 'ratingObservations' not in clubs['west-NED-ff8ed0595a38dba8cc8d']
+assert clubs['ea852021eb9961f0e8ae']['ratingObservations'][dates[0]]['eloFootball']['name']=='Feyenoord'
+assert len(read_file('venue-supplement.json')) == 989
+for r in data['memberships']:
+    if 'venueObservation' in r:
+        v=r['venueObservation']
+        assert v['ground'] and v['url'].startswith('https://')
+        assert v['capacity'] is None or 100<=v['capacity']<120000
+        assert ('2025' if r['group'].startswith(dates[0]) else '2026') in v['url']
+logo = read_file('logos/manifest.json')
+assert logo['regionalData']==m['importSha256'] and logo['clubs'].keys()==clubs.keys()
+assert not logo['rights']['publicRelease']
+for i,row in logo['clubs'].items():
+    if row['method']=='parent':
+        f=clubs[i]['family']
+        assert f['kind'] in ('B','C','youth') and row['parent']==clubs[f['parent']]['continuityId']
+    if row['asset']:
+        assert row['asset'] in logo['assets']
+    elif 'crestReference' in clubs[i]:
+        assert row['heldBaselineReference']==clubs[i]['crestReference']
+pairs = read_file('logos/trophy-pairs.json')
+assert len(pairs) == logo['summary']['reviewedTrophyPairs'] == 53
+seen_pairs = {}
+for i,row in logo['clubs'].items():
+    if 'preferredAsset' not in row:
+        assert 'pairReview' not in row
+        continue
+    name = row['pairReview']
+    decision = pairs[name]
+    assert row['method'] == 'direct' and not row.get('review')
+    assert row['preferredAsset'] == decision[decision['prefer']] in logo['assets']
+    seen_pairs.setdefault(name, []).append((clubs[i]['continuityId'], row['asset']))
+assert seen_pairs.keys() == pairs.keys()
+for name, records in seen_pairs.items():
+    assert len(records) == 2 and len({k for k, h in records}) == 1
+    assert {h for k, h in records} == {pairs[name]['january'], pairs[name]['july']}
+assert {g.split('/')[1] for g in data['groups']} <= logo['competitions'].keys()
+print('PASS supplementary ratings, declared grounds, season venues, logo links and rights holds')

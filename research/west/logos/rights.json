@@ -1,0 +1,37 @@
+{
+  "publicRelease": false,
+  "usage": "Private research. No trademark permission inferred from a download, mirror licence or copyright tag. Obtain owner clearance before public integration.",
+  "credits": "Logos from https://football-logos.cc/ via https://github.com/JoseArroyave/football-logos. Preserve credit and LICENSE-JoseArroyave.txt. No commercial, promotional or endorsement use.",
+  "references": {
+    "download": "https://football-logos.cc/license/",
+    "clubPermissions": "https://www.premierleague.com/en/news/102426",
+    "uefa": "https://documents.uefa.com/r/Regulations-of-the-UEFA-Champions-League-2026/27/Article-12-Intellectual-property-rights-Online?contentId=ZBkKT0jYEJiLYuoBX_66zQ",
+    "bundesligaSite": "https://commonground.bundesliga.com/rechtliche-hinweise/"
+  },
+  "discoveryOnly": {
+    "ESP.5": [
+      "https://commons.wikimedia.org/wiki/File%3ATercera_Federaci%C3%B3n.svg",
+      "Commons simple logo claim, check edition and marks"
+    ],
+    "GER.5.oberliga-baden-württemberg": [
+      "https://commons.wikimedia.org/wiki/File%3AOberliga_Baden-Wuerttemberg_Logo.svg",
+      "Commons simple logo claim, check edition and marks"
+    ],
+    "FRA.5": [
+      "https://commons.wikimedia.org/wiki/File%3AChampionnat_National_3.png",
+      "2024, AgorahillsCW, CC BY-SA 4.0 claim, check renaming and rights"
+    ],
+    "ITA.SerieDCup": [
+      "https://commons.wikimedia.org/wiki/File%3ACoppa_Italia_Serie_D_Logo_2026.svg",
+      "August 2026, after both snapshots"
+    ],
+    "POR.4": [
+      "https://commons.wikimedia.org/wiki/File%3ACampeonato_de_Portugal_logo.png",
+      "2013 attribution lead, CC BY-SA 4.0 claim, confirm edition"
+    ],
+    "r3-GER.5-Halstenbek-Rellingen": [
+      "https://commons.wikimedia.org/wiki/File%3ALogo_sv_halstenbek-rellingen.gif",
+      "CC0 claim, trademark and original file still unverified"
+    ]
+  }
+}

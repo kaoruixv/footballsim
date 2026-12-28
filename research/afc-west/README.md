@@ -2,6 +2,8 @@
 
 Standalone research overlay for FootballSim global-v1 at 7d6f040e. The import target is a staging database. No changes to game packs, save data, fixtures, competition draws or ratings are included.
 
+See the separate [logo and venue supplement](logos/README.md) for private review assets, rights holds and the tier audit.
+
 ## Use
 
 Load [regional.json](regional.json) with [coverage.json](coverage.json). Check the supplied SHA-256 values against the payload and the R6 runtime JSON before importing. From this directory run `python3 build.py` to compare the committed files with the inputs, then `python3 verify.py` to stage the import into an in-memory SQLite database. Use `python3 build.py --write` only after editing the research inputs.

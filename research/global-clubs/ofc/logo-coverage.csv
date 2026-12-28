@@ -1,0 +1,54 @@
+association,band,sourced_clubs,unresolved_clubs,unresolved_competitions
+ASA,T1,0,11,1
+ASA,continental,0,2,0
+AUS,professional,0,1,1
+COK,T1,0,6,1
+COK,continental,0,2,0
+FIJ,T1,1,10,1
+FIJ,T2,0,10,3
+FIJ,continental,1,1,0
+FIJ,cup,1,8,4
+FIJ,professional,0,1,0
+KIR,T1,0,8,1
+KIR,split L2,0,6,1
+NCL,T1,0,10,1
+NCL,T2,0,36,6
+NCL,continental,0,2,0
+NCL,cup,0,4,1
+NZL,T1,1,14,2
+NZL,continental,0,2,0
+NZL,cup,0,4,1
+NZL,professional,0,3,0
+NZL,regional,1,35,3
+NZL,regional feeder,1,46,5
+OFC,continental,0,0,1
+OFC,professional,0,0,1
+PNG,T1,0,16,1
+PNG,continental,0,3,0
+PNG,cup,0,12,1
+PNG,professional,0,1,0
+PNG,regional,0,6,2
+SAM,T1,0,10,1
+SAM,continental,0,2,0
+SOL,T1,0,12,1
+SOL,continental,0,2,0
+SOL,professional,1,0,0
+SOL,regional,0,10,1
+TAH,Moorea,0,9,1
+TAH,T1,0,16,1
+TAH,T2,0,7,1
+TAH,continental,0,3,0
+TAH,cup,0,21,3
+TAH,professional,0,1,0
+TAH,regional,0,14,3
+TGA,T1,0,8,1
+TGA,continental,0,2,0
+TUV,T1,1,6,1
+VAN,Port Vila T1,0,6,1
+VAN,Port Vila T2,0,6,1
+VAN,Port Vila T3,0,12,2
+VAN,Port Vila T4,0,6,1
+VAN,T1,0,12,1
+VAN,continental,0,2,0
+VAN,cup,0,8,2
+VAN,professional,0,1,0

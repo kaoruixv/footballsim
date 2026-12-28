@@ -1,0 +1,117 @@
+{
+ "ENG.IsthmianLeagueCup": {
+  "title": "Velocity Cup",
+  "note": "League membership and actual opt-ins required. Wingate & Finchley won in 2025/26.",
+  "sources": [
+   "https://www.isthmian.co.uk/articles/wingate-winners"
+  ]
+ },
+ "ENG.EssexSeniorCup": {
+  "title": "Essex Senior Cup",
+  "note": "County affiliation and accepted sides required. Billericay Town and Great Wakering Rovers reached the 2025/26 final.",
+  "sources": [
+   "https://essex-county-football-association.sumupstore.com/category/county-cup-finals-2025-26"
+  ]
+ },
+ "ENG.NationalLeagueCup": {
+  "title": "National League Cup",
+  "note": "Invited U21 teams require distinct IDs. Do not substitute senior sides.",
+  "sources": [
+   "https://www.thenationalleague.org.uk/news/2026/november/03/how-to-watch-and-follow-all-the-national-league-cup-action-this-evening/"
+  ]
+ },
+ "WAL.AmateurTrophy": {
+  "title": "FAW Amateur Trophy",
+  "note": "251 entrants in 2026/27. First national draw at R4 with 16 teams.",
+  "sources": [
+   "https://faw.cymru/news/faw-amateur-trophy-round-four-draw/"
+  ]
+ },
+ "SCO.JuniorCup": {
+  "title": "Scottish Junior Cup",
+  "note": "Check association membership and entry lists. Junior is a football grade.",
+  "sources": [
+   "https://www.scottishjuniorfa.com/scottish-community-fa/history/history-of-junior-cup/"
+  ]
+ },
+ "FRA.CoupeBretagne": {
+  "title": "Coupe de Bretagne",
+  "note": "Check delayed entry following elimination from Coupe de France and local exemptions.",
+  "sources": [
+   "https://foot56.fff.fr/wp-content/uploads/sites/93/bsk-pdf-manager/1efef118e3ac566abb5a161c01e50ad5.pdf#page=3"
+  ]
+ },
+ "GER.StateCups": {
+  "title": "Landespokale",
+  "note": "Separate tournaments. Apply DFB replacement rules for ineligible second teams before national cup admission. Verify additional berths separately.",
+  "sources": [
+   "https://www.sportschau.de/fussball/amateurfussball/finaltag-der-amateure-2026-alle-spiele-im-ueberblick%2Cfinaltag-der-amateure-2026-paarungen-ergebnisse-100.html",
+   "https://assets.dfb.de/uploads/000/318/257/original_Heft_04_Spielordnung_Schiedsrichterordnung_20250401.pdf#page=78"
+  ],
+  "regions": [
+   "Hamburg",
+   "Bremen",
+   "Berlin",
+   "Brandenburg",
+   "Thüringen",
+   "Schleswig-Holstein",
+   "Baden",
+   "Niedersachsen",
+   "Mecklenburg-Vorpommern",
+   "Südbaden",
+   "Südwest",
+   "Rheinland",
+   "Sachsen-Anhalt",
+   "Württemberg",
+   "Niederrhein",
+   "Mittelrhein",
+   "Sachsen",
+   "Hessen",
+   "Bayern",
+   "Saarland",
+   "Westfalen"
+  ]
+ },
+ "NED.DistrictCup.Noord": {
+  "title": "Districtsbeker Noord",
+  "note": "Confirm standard men’s entries and national qualification separately.",
+  "sources": [
+   "https://www.knvb.nl/nieuws/districtsnieuws/district-noord/72282/informatie-bekercompetitie-noord-2026%E2%80%9927-veldvoetbal"
+  ]
+ },
+ "NED.DistrictCup.Oost": {
+  "title": "Districtsbeker Oost",
+  "note": "Men’s standard category A semifinalists qualify for the first KNVB Cup qualifying round.",
+  "sources": [
+   "https://www.knvb.nl/node/72608"
+  ]
+ },
+ "NED.DistrictCup.ZuidI": {
+  "title": "Districtsbeker ZuidI",
+  "note": "Confirm standard men’s entries and national qualification separately.",
+  "sources": [
+   "https://www.knvb.nl/node/65219"
+  ]
+ },
+ "NED.DistrictCup.ZuidII": {
+  "title": "Districtsbeker ZuidII",
+  "note": "Confirm standard men’s entries and national qualification separately.",
+  "sources": [
+   "https://www.knvb.nl/node/68176"
+  ]
+ },
+ "NED.DistrictCup.WestI": {
+  "title": "Districtsbeker WestI",
+  "note": "Confirm standard men’s entries and national qualification separately.",
+  "sources": [
+   "https://www.knvb.nl/downloads/sites/bestand/knvb/29974/competitieaanbod-veld-west1#page=3"
+  ]
+ },
+ "NED.DistrictCup.WestII": {
+  "title": "Districtsbeker WestII",
+  "note": "Confirm standard men’s entries and national qualification separately.",
+  "sources": [
+   "https://www.knvb.nl/downloads/sites/bestand/knvb/29975/competitieaanbod-veld-west2#page=3"
+  ]
+ }
+}

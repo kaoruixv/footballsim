@@ -1099,3 +1099,19 @@
 {"club_id": "7fceac5f7ed55eaef016", "association_code": "USA", "canonical_name": "Virginia Dream FC", "seed_id": "gc_28db4910-a9cd-5920-9d1f-cad12f622f8e", "source": 94}
 {"club_id": "b7bee8ad9198154a8fb9", "association_code": "USA", "canonical_name": "West Chester United SC", "seed_id": "gc_5b6708b7-567d-55e6-83e2-d45f603bfc7a", "source": 94}
 {"club_id": "19fe5265ad8ab04ec555", "association_code": "USA", "canonical_name": "Westchester SC", "seed_id": "gc_b8db91ed-65e3-5287-a3ee-2d1a7e5e2703", "source": 2}
+{"club_id": "0dfe55245b6591087d6c", "association_code": "HON", "canonical_name": "Ocote FC", "seed_id": "db150:0dfe55245b6591087d6c", "source": 134}
+{"club_id": "1c203463725f77c6c963", "association_code": "CRC", "canonical_name": "Municipal Liberia (LINAFA)", "seed_id": "db150:1c203463725f77c6c963", "source": 135}
+{"club_id": "295e700e630a41dab640", "association_code": "CRC", "canonical_name": "A.D. Belén Fútbol", "seed_id": "db150:295e700e630a41dab640", "source": 136}
+{"club_id": "eef4686bd68312a890c7", "association_code": "HON", "canonical_name": "Real Juventud", "seed_id": "gc_fb765825-78cb-5ec2-8018-acfc13e02eed", "source": 130}
+{"club_id": "28b5f1f4876ae42865db", "association_code": "HON", "canonical_name": "Parma FC", "seed_id": "gc_b032fc07-6547-544f-ae1d-93fb6c6b1d41", "source": 130}
+{"club_id": "8085bc77a49897c451c5", "association_code": "HON", "canonical_name": "Bucaneros", "seed_id": "gc_5f03867e-7b13-5fe9-ba17-f050c2cac0ce", "source": 130}
+{"club_id": "40db787aaf4cfd3af201", "association_code": "HON", "canonical_name": "Los Mercenarios", "seed_id": "gc_df84abdc-28c0-563f-b345-07050a77d9a5", "source": 130}
+{"club_id": "73c17e4338d432524171", "association_code": "HON", "canonical_name": "Warrior of God", "seed_id": "gc_dcece903-a4c9-5f2c-b1c8-3e875c3f2e88", "source": 130}
+{"club_id": "8288d6153bcf440e266c", "association_code": "HON", "canonical_name": "Bayer FC", "seed_id": "gc_306c56b4-0798-56e5-b886-e25bb7876514", "source": 130}
+{"club_id": "fd07adae26702ea7450e", "association_code": "HON", "canonical_name": "Vecindad", "seed_id": "gc_d809a19e-bedb-5dc9-ae02-b1ccb3259d60", "source": 130}
+{"club_id": "d71d21633641e6d98ecc", "association_code": "HON", "canonical_name": "Jurassic Park", "seed_id": "gc_5fedd0fe-fa1a-5107-ae4c-b9acef2002be", "source": 130}
+{"club_id": "ed5ee66e6cbc0186fa09", "association_code": "HON", "canonical_name": "Atlético San Antonio", "seed_id": "gc_8ef4aba2-488b-5f9a-a66f-2b1cbc2c1bc7", "source": 150}
+{"club_id": "9533e31f76fc5d825c1e", "association_code": "JAM", "canonical_name": "Progressive FC", "seed_id": "gc_e8aca4b0-93dd-54fa-a2ef-73179e371200", "source": 152}
+{"club_id": "49865ab72134a40365bf", "association_code": "JAM", "canonical_name": "Holland PYC", "seed_id": "gc_858be07e-e704-5e6f-999b-57b986a2f982", "source": 152}
+{"club_id": "25cbde39523a4ee8bf4e", "association_code": "DOM", "canonical_name": "Santa Fe FC", "seed_id": "gc_f26eccd7-e380-5ef4-9106-800255fc6c41", "source": 153}
+{"club_id": "89bdbd48d3b605df2f89", "association_code": "HON", "canonical_name": "Sol Atlético", "seed_id": "gc_0fea9713-678f-52a9-8009-a59e44517e02", "source": 197}

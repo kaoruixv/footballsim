@@ -1,0 +1,1159 @@
+{
+  "groups": [
+    {
+      "id": "van_pv_l1_a",
+      "role": "feeder",
+      "tier": 3,
+      "edition": "2025/26",
+      "src": "a5",
+      "teams": [
+        "Amicale CV FC",
+        "Mauwia FC",
+        "Black Diamond FC",
+        "Varona FC",
+        "Taut Iamak FC",
+        "Shalom FC"
+      ],
+      "scope": "Pool A",
+      "to": "van_pv_premier",
+      "advanced": "Mauwia FC"
+    },
+    {
+      "id": "van_pv_l1_b",
+      "role": "feeder",
+      "tier": 3,
+      "edition": "2025/26",
+      "src": "a5",
+      "teams": [
+        "Shepherds United FC",
+        "Lakotau FC",
+        "Seveners United FC",
+        "Threeland FC",
+        "Pele FC",
+        "AS Tewalu FC"
+      ],
+      "scope": "Pool B",
+      "to": "van_pv_premier",
+      "advanced": "Lakotau FC"
+    },
+    {
+      "id": "van_pv_l2",
+      "role": "feeder",
+      "tier": 4,
+      "edition": "2025/26",
+      "src": "a5",
+      "teams": [
+        "Tanauta",
+        "Mala",
+        "Siaraga",
+        "Beverly Hills United",
+        "Vanuatu Academy",
+        "Maan Ksakes"
+      ],
+      "scope": "listed field",
+      "to": null,
+      "advanced": "Tanauta",
+      "target_options": [
+        "van_pv_l1_a",
+        "van_pv_l1_b"
+      ]
+    },
+    {
+      "id": "van_pv_opening",
+      "role": "archive",
+      "tier": null,
+      "edition": "2026/27",
+      "src": "vfo",
+      "teams": [
+        "Tafea FC",
+        "North Efate United FC",
+        "Naka FC",
+        "Galaxy FC",
+        "Ifira Black Bird FC",
+        "Yatel FC"
+      ],
+      "scope": "Super opening cup",
+      "to": null,
+      "advanced": ""
+    },
+    {
+      "id": "van_pv_premier_opening",
+      "role": "archive",
+      "tier": null,
+      "edition": "2026/27",
+      "src": "vfo",
+      "teams": [
+        "Tupuji Imere FC",
+        "Erakor Golden Star FC"
+      ],
+      "scope": "one match",
+      "to": null,
+      "advanced": ""
+    },
+    {
+      "id": "sol_auki",
+      "role": "regional",
+      "tier": null,
+      "edition": "2026",
+      "src": "a4",
+      "teams": [
+        "Aoke United",
+        "Ailako United",
+        "North West United",
+        "South Siders",
+        "Midwest",
+        "Bablack",
+        "Central United",
+        "Kwaiafa Kings",
+        "W4 United",
+        "Riverandors"
+      ],
+      "scope": "observed field",
+      "to": null,
+      "advanced": ""
+    },
+    {
+      "id": "png_lfa",
+      "role": "regional",
+      "tier": null,
+      "edition": "2025",
+      "src": "lt",
+      "teams": [
+        "Asi Dua FC",
+        "Bumayong FC"
+      ],
+      "scope": "finalists",
+      "to": null,
+      "advanced": ""
+    },
+    {
+      "id": "png_lfa",
+      "role": "regional",
+      "tier": null,
+      "edition": "2026",
+      "src": "pm",
+      "teams": [
+        "Panamex FC",
+        "027 GY FC"
+      ],
+      "scope": "finalists",
+      "to": null,
+      "advanced": ""
+    },
+    {
+      "id": "png_pmsa",
+      "role": "regional",
+      "tier": null,
+      "edition": "2026",
+      "src": "pf",
+      "teams": [
+        "Keleiruna",
+        "Mungkas"
+      ],
+      "scope": "finalists",
+      "to": null,
+      "advanced": ""
+    },
+    {
+      "id": "tah_l2",
+      "role": "feeder",
+      "tier": 2,
+      "edition": "2026/27",
+      "src": "tcl",
+      "teams": [
+        "AS Tefana Reserves",
+        "AS Tamarii Punaruu Reserves",
+        "AS Central Sport Reserves",
+        "AS Teva i Uta"
+      ],
+      "scope": "Phase 2 named entrants only",
+      "to": null,
+      "advanced": ""
+    },
+    {
+      "id": "tah_raiatea",
+      "role": "regional",
+      "tier": null,
+      "edition": "2025/26",
+      "src": "a2",
+      "teams": [
+        "AS Samine A",
+        "Team Terapu",
+        "AS Samine B",
+        "Faaaha Nui F",
+        "TRM",
+        "Opoa"
+      ],
+      "scope": "completed field",
+      "to": null,
+      "advanced": ""
+    },
+    {
+      "id": "tah_marquesas_north",
+      "role": "regional",
+      "tier": null,
+      "edition": "2025/26",
+      "src": "a2",
+      "teams": [
+        "AS Jeunesse Marquisienne",
+        "AS Poumaka",
+        "AS Saint-Etienne",
+        "AS Hoata Nui"
+      ],
+      "scope": "completed field",
+      "to": null,
+      "advanced": ""
+    },
+    {
+      "id": "tah_marquesas_south",
+      "role": "regional",
+      "tier": null,
+      "edition": "2025/26",
+      "src": "a2",
+      "teams": [
+        "AS Kaoha Club",
+        "AS Domina",
+        "AS Team Faehiri",
+        "AS Team Tahuata"
+      ],
+      "scope": "listed field",
+      "to": null,
+      "advanced": ""
+    },
+    {
+      "id": "tah_marquesas",
+      "role": "archive",
+      "tier": null,
+      "edition": "2025/26",
+      "src": "a2",
+      "teams": [
+        "AS Jeunesse Marquisienne",
+        "AS Domina",
+        "AS Kaoha Club",
+        "AS Poumaka"
+      ],
+      "scope": "semifinalists",
+      "to": null,
+      "advanced": ""
+    },
+    {
+      "id": "tah_cup",
+      "role": "archive",
+      "tier": null,
+      "edition": "2026",
+      "src": "a2",
+      "teams": [
+        "AS Dragon",
+        "AS Central Sport",
+        "AS Jeunes Tahitiens",
+        "AS Excelsior",
+        "AS Pirae",
+        "AS Tamarii Punaruu",
+        "AS Vénus",
+        "AS Pueu",
+        "AS Taiarapu FC",
+        "AS Tiare Tahiti",
+        "AS Tiare Hinano",
+        "AS Tiare Anani",
+        "AS Tamarii Tapuhute",
+        "AS Mira",
+        "AS Tefana",
+        "AS Tohie'a FC"
+      ],
+      "scope": "round of 16",
+      "to": null,
+      "advanced": ""
+    },
+    {
+      "id": "tah_moorea_cup",
+      "role": "archive",
+      "tier": null,
+      "edition": "2025/26",
+      "src": "a2",
+      "teams": [
+        "AS Mira Reserves",
+        "AS Tohie'a FC",
+        "AS Tiare Tahiti",
+        "AS Tiare Hinano"
+      ],
+      "scope": "semifinalists",
+      "to": null,
+      "advanced": ""
+    },
+    {
+      "id": "fij_cvc",
+      "role": "super_cup",
+      "tier": null,
+      "edition": "2026",
+      "src": "cvc",
+      "teams": [
+        "Rewa FC",
+        "Labasa"
+      ],
+      "scope": "listed field",
+      "to": null,
+      "advanced": ""
+    },
+    {
+      "id": "nzl_chatham",
+      "role": "archive",
+      "tier": null,
+      "edition": "2026",
+      "src": "nz1",
+      "teams": [
+        "Fencibles United",
+        "Nelson Suburbs",
+        "Napier City Rovers",
+        "Cashmere Technical"
+      ],
+      "scope": "semifinalists",
+      "to": null,
+      "advanced": ""
+    }
+  ],
+  "sources": {
+    "ka": [
+      "https://www.kickalgor.com/2026/10/17/september-3q-2026-ofc-ranking-oceania/",
+      ""
+    ],
+    "rank": [
+      "https://footballdatabase.com/ranking/oceania/1",
+      ""
+    ],
+    "rank2": [
+      "https://footballdatabase.com/ranking/oceania/2",
+      ""
+    ],
+    "s26": [
+      "https://theislandsun.com.sb/four-match-weekend/",
+      ""
+    ],
+    "pf": [
+      "https://www.thenational.com.pg/keleiruna-are-pmsa-champions/",
+      ""
+    ],
+    "pm": [
+      "https://www.thenational.com.pg/my-blog-page/page/235/?PageSpeed=noscript",
+      ""
+    ],
+    "lt": [
+      "https://www.thenational.com.pg/asi-dua-win-lfa-title-after-extra-time-thriller/",
+      ""
+    ],
+    "fmat": [
+      "https://www.fijifootball.com.fj/competition-list/extra-premier-league-2026-2729072397/",
+      ""
+    ],
+    "fviti": [
+      "https://www.fijifootball.com.fj/competition-list/extra-senior-league-2026-viti-levu-zone-2729717217/",
+      ""
+    ],
+    "fva": [
+      "https://www.fijifootball.com.fj/competition-list/extra-senior-league-2026-vanua-levu--2729716897/",
+      ""
+    ],
+    "vfo": [
+      "https://oceaniafootballcenter.org/2026/10/13/football-returns-to-port-vila-as-pvfa-opening-cup-launches-2026-27-season-in-vanuatu/",
+      ""
+    ],
+    "nzt": [
+      "https://aucklandfc.co.nz/news/auckland-stadiums-celebrates-multi-year-deal-with-go-media-and-auckland-fc/",
+      ""
+    ],
+    "nzw": [
+      "https://wellingtonphoenix.com/news/20th-season-fixtures-released/",
+      ""
+    ],
+    "soc": [
+      "https://www.oceaniafootball.com/competition-list/ofc-mens-champions-league-2026-qualifying-2729130817/nukuhetulu-fc-vaivase-tai-fc-3-5-2729666204/",
+      ""
+    ],
+    "ocstad": [
+      "https://www.oceaniafootball.com/ofc-pro-league-2026/",
+      ""
+    ],
+    "nz1": [
+      "https://www.nzfootball.co.nz/newsarticle/168382?newsfeedId=1948707",
+      ""
+    ],
+    "tcl": [
+      "https://www.ftf.pf/cms/wp-content/uploads/2026/09/Reglements-generaux-saison-2026-2027-annexe-3-Reglement-Championnats-seniors-hommes-de-Tahiti.pdf#page=4",
+      ""
+    ],
+    "tac": [
+      "https://tps.ftf.pf/games/21129",
+      ""
+    ],
+    "cvc": [
+      "https://www.fijifootball.com.fj/rewa-take-first-leg-advantage-over-labasa/",
+      ""
+    ],
+    "stad2": [
+      "https://www.oceaniafootball.com/ofc-pro-league-round-1-preview/",
+      ""
+    ],
+    "stad3": [
+      "https://www.oceaniafootball.com/ofc-pro-league-round-4-confirmed-for-honiara/",
+      ""
+    ],
+    "stad4": [
+      "https://www.oceaniafootball.com/competition-list/ofc-mens-champions-league-2026-qualifying-2729130817/pago-youth-tupapa-maraerenga-fc-2729666205/",
+      ""
+    ]
+  },
+  "ratings": [
+    [
+      "Auckland City FC",
+      "FootballDatabase",
+      "2026-08-09",
+      1551,
+      "rank"
+    ],
+    [
+      "Hekari United FC",
+      "FootballDatabase",
+      "2026-08-09",
+      1372,
+      "rank"
+    ],
+    [
+      "Eastern Suburbs",
+      "FootballDatabase",
+      "2026-08-09",
+      1359,
+      "rank"
+    ],
+    [
+      "AS Magenta",
+      "FootballDatabase",
+      "2026-08-09",
+      1340,
+      "rank"
+    ],
+    [
+      "Auckland FC",
+      "FootballDatabase",
+      "2026-08-09",
+      1323,
+      "rank"
+    ],
+    [
+      "Lautoka",
+      "FootballDatabase",
+      "2026-08-09",
+      1303,
+      "rank"
+    ],
+    [
+      "Suva",
+      "FootballDatabase",
+      "2026-08-09",
+      1278,
+      "rank"
+    ],
+    [
+      "Hienghène Sport",
+      "FootballDatabase",
+      "2026-08-09",
+      1275,
+      "rank"
+    ],
+    [
+      "Ba FC",
+      "FootballDatabase",
+      "2026-08-09",
+      1272,
+      "rank"
+    ],
+    [
+      "AS Tefana",
+      "FootballDatabase",
+      "2026-08-09",
+      1263,
+      "rank"
+    ],
+    [
+      "Galaxy FC",
+      "FootballDatabase",
+      "2026-08-09",
+      1261,
+      "rank"
+    ],
+    [
+      "Ifira Black Bird FC",
+      "FootballDatabase",
+      "2026-08-09",
+      1260,
+      "rank"
+    ],
+    [
+      "Central Coast FC",
+      "FootballDatabase",
+      "2026-08-09",
+      1251,
+      "rank"
+    ],
+    [
+      "AS Tiga Sport",
+      "FootballDatabase",
+      "2026-08-09",
+      1245,
+      "rank"
+    ],
+    [
+      "Marist FC",
+      "FootballDatabase",
+      "2026-08-09",
+      1243,
+      "rank"
+    ],
+    [
+      "Erakor Golden Star FC",
+      "FootballDatabase",
+      "2026-08-09",
+      1243,
+      "rank"
+    ],
+    [
+      "Tafea FC",
+      "FootballDatabase",
+      "2026-08-09",
+      1239,
+      "rank"
+    ],
+    [
+      "Malampa Revivors FC",
+      "FootballDatabase",
+      "2026-08-09",
+      1236,
+      "rank"
+    ],
+    [
+      "Nikao Sokattak FC",
+      "FootballDatabase",
+      "2026-08-09",
+      1235,
+      "rank"
+    ],
+    [
+      "Rewa FC",
+      "FootballDatabase",
+      "2026-08-09",
+      1232,
+      "rank"
+    ],
+    [
+      "Puaikura FC",
+      "FootballDatabase",
+      "2026-08-09",
+      1232,
+      "rank"
+    ],
+    [
+      "Agmark FC Morobe Wawens",
+      "FootballDatabase",
+      "2026-08-09",
+      1229,
+      "rank"
+    ],
+    [
+      "AS Manu Ura",
+      "FootballDatabase",
+      "2026-08-09",
+      1228,
+      "rank"
+    ],
+    [
+      "Vaivase-tai FC",
+      "FootballDatabase",
+      "2026-08-09",
+      1225,
+      "rank"
+    ],
+    [
+      "Hamilton Wanderers",
+      "FootballDatabase",
+      "2026-08-09",
+      1221,
+      "rank"
+    ],
+    [
+      "AS Lössi",
+      "FootballDatabase",
+      "2026-08-09",
+      1218,
+      "rank"
+    ],
+    [
+      "Auckland City FC",
+      "the KA continental points",
+      "2026-Q3",
+      30.096,
+      "ka"
+    ],
+    [
+      "Bula FC",
+      "the KA continental points",
+      "2026-Q3",
+      9.084,
+      "ka"
+    ],
+    [
+      "Vanuatu United FC",
+      "the KA continental points",
+      "2026-Q3",
+      6.58,
+      "ka"
+    ],
+    [
+      "Solomon Kings FC",
+      "the KA continental points",
+      "2026-Q3",
+      5.533,
+      "ka"
+    ],
+    [
+      "AS Pirae",
+      "the KA continental points",
+      "2026-Q3",
+      4.874,
+      "ka"
+    ],
+    [
+      "Central Coast FC",
+      "the KA continental points",
+      "2026-Q3",
+      2.06,
+      "ka"
+    ],
+    [
+      "AS Tiga Sport",
+      "the KA continental points",
+      "2026-Q3",
+      0.301,
+      "ka"
+    ],
+    [
+      "AS Magenta",
+      "the KA continental points",
+      "2026-Q3",
+      0.275,
+      "ka"
+    ],
+    [
+      "Rewa FC",
+      "the KA continental points",
+      "2026-Q3",
+      0.067,
+      "ka"
+    ],
+    [
+      "Ifira Black Bird FC",
+      "the KA continental points",
+      "2026-Q3",
+      0.037,
+      "ka"
+    ],
+    [
+      "Galaxy FC",
+      "the KA continental points",
+      "2026-Q3",
+      4.642,
+      "ka"
+    ],
+    [
+      "PNG Hekari FC",
+      "the KA continental points",
+      "2026-Q3",
+      3.079,
+      "ka"
+    ],
+    [
+      "Lae City FC",
+      "the KA continental points",
+      "2026-Q3",
+      0.778,
+      "ka"
+    ],
+    [
+      "Vaivase-tai FC",
+      "the KA continental points",
+      "2026-Q3",
+      0.441,
+      "ka"
+    ],
+    [
+      "Tupapa Maraerenga FC",
+      "the KA continental points",
+      "2026-Q3",
+      0.403,
+      "ka"
+    ],
+    [
+      "Pago Youth FC",
+      "the KA continental points",
+      "2026-Q3",
+      0.098,
+      "ka"
+    ],
+    [
+      "Nukuhetulu FC",
+      "the KA continental points",
+      "2026-Q3",
+      0.054,
+      "ka"
+    ],
+    [
+      "Suva",
+      "the KA continental points",
+      "2026-Q3",
+      0.047,
+      "ka"
+    ],
+    [
+      "Hienghène Sport",
+      "the KA continental points",
+      "2026-Q3",
+      0.016,
+      "ka"
+    ],
+    [
+      "AS Mont-Dore",
+      "FootballDatabase",
+      "2026-02-22",
+      1215,
+      "rank2"
+    ],
+    [
+      "Nadi",
+      "FootballDatabase",
+      "2026-02-22",
+      1208,
+      "rank2"
+    ],
+    [
+      "Lupe ole Soaga",
+      "FootballDatabase",
+      "2026-02-22",
+      1180,
+      "rank2"
+    ],
+    [
+      "Kiwi FC",
+      "FootballDatabase",
+      "2026-02-22",
+      1178,
+      "rank2"
+    ],
+    [
+      "Tupapa Maraerenga FC",
+      "FootballDatabase",
+      "2026-02-22",
+      1170,
+      "rank2"
+    ]
+  ],
+  "venues": [
+    [
+      "Rewa FC",
+      "Ratu Cakobau Park",
+      "Nausori",
+      "fmat",
+      "league_host"
+    ],
+    [
+      "Suva",
+      "HFC Bank Stadium",
+      "Suva",
+      "fmat",
+      "league_host"
+    ],
+    [
+      "Nadroga",
+      "Lawaqa Park",
+      "Fiji",
+      "fmat",
+      "league_host"
+    ],
+    [
+      "Nadi",
+      "Prince Charles Park",
+      "Nadi",
+      "fmat",
+      "league_host"
+    ],
+    [
+      "Nasinu",
+      "Uprising Resort Ground",
+      "Navua",
+      "fmat",
+      "league_host"
+    ],
+    [
+      "Rakiraki",
+      "Ra Sports Ground",
+      "Fiji",
+      "fviti",
+      "league_host"
+    ],
+    [
+      "Tavua",
+      "Garvey Park",
+      "Fiji",
+      "fviti",
+      "league_host"
+    ],
+    [
+      "Lami|Northland Tailevu",
+      "Fiji FA Academy",
+      "Suva",
+      "fviti",
+      "league_host"
+    ],
+    [
+      "Nadogo|Dreketi|Taveuni|Savusavu|Seaqaqa|Bua",
+      "Subrail Park",
+      "Labasa",
+      "fva",
+      "shared_league_venue"
+    ],
+    [
+      "Auckland FC",
+      "Go Media Stadium",
+      "Auckland",
+      "nzt",
+      "A-League home"
+    ],
+    [
+      "Wellington Phoenix",
+      "Hnry Stadium",
+      "Wellington",
+      "nzw",
+      "2026/27 A-League home"
+    ],
+    [
+      "Marist FC|SOSA FC|Ghupo Wantoks FC|Green Shield FC|KOSSA FC|Honiara City FC|Malaita Kingz FC|Southern United",
+      "Lawson Tama Stadium",
+      "Honiara",
+      "s26",
+      "round_8_scheduled"
+    ],
+    [
+      "Keleiruna|Mungkas",
+      "Sir John Guise Stadium",
+      "Port Moresby",
+      "pf",
+      "PMSA final"
+    ],
+    [
+      "Galaxy FC|Rocky FC|M3 United FC|Whitesands FC|Classic FC|Police FC",
+      "Freshwater Stadium",
+      "Port Vila",
+      "a5",
+      "VFF group or finals"
+    ],
+    [
+      "Classic FC|Police FC|LLC FC|Vanuabulu FC",
+      "Welkins Memorial Park",
+      "Lakatoro",
+      "a5",
+      "VFF group B"
+    ],
+    [
+      "Tupuji Imere FC|Erakor Golden Star FC",
+      "Freshwater Stadium",
+      "Port Vila",
+      "vfo",
+      "Opening Cup"
+    ],
+    [
+      "Nukuhetulu FC|Vaivase-tai FC",
+      "Samoa Football HQ - Field 1",
+      "Apia",
+      "soc",
+      "OFC qualifying"
+    ],
+    [
+      "Auckland FC|South Melbourne FC",
+      "Eden Park",
+      "Auckland",
+      "ocstad",
+      "Pro League final"
+    ],
+    [
+      "AS Tefana|AS Tohie'a FC",
+      "CTF (FTF)",
+      "Tahiti",
+      "tac",
+      "Coupe de Polynésie R16"
+    ],
+    [
+      "Essor Dumbéa|AS Kunié|Horizon Patho|FC Belep Mont-Dore",
+      "Stade Numa Daly",
+      "Nouméa",
+      "a3",
+      "Coupe de Calédonie semifinal"
+    ],
+    [
+      "Tavua|Seaqaqa",
+      "Govind Park",
+      "Ba",
+      "f2",
+      "promotion playoff"
+    ],
+    [
+      "Auckland FC|South Melbourne FC|South Island United|Bula FC|Solomon Kings FC|PNG Hekari FC|Tahiti United|Vanuatu United FC",
+      "National Stadium",
+      "Honiara",
+      "stad3",
+      "Pro League round 4 scheduled"
+    ],
+    [
+      "Auckland FC|South Melbourne FC|South Island United|Bula FC|Solomon Kings FC|PNG Hekari FC|Tahiti United|Vanuatu United FC",
+      "Eden Park",
+      "Auckland",
+      "stad2",
+      "Pro League opening weekend scheduled"
+    ],
+    [
+      "Pago Youth FC|Tupapa Maraerenga FC",
+      "Samoa Football HQ - Field 1",
+      "Apia",
+      "stad4",
+      "OFC qualifying"
+    ]
+  ],
+  "logos": [
+    {
+      "name": "Ba FC",
+      "author": "Unknown, via FC Shirts United",
+      "license": "PD-textlogo",
+      "scope": "club",
+      "page": "https://commons.wikimedia.org/wiki/File%3ABa_FC_Logo.png",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Ba_FC_Logo.png",
+      "file": "assets/ba-fc-logo.png",
+      "sha256": "c42a31eef1034564f626a6af2cda78e06f09897e8609f9576826687d47baaee1"
+    },
+    {
+      "name": "Solomon Kings FC",
+      "author": "Solomon Kings FC",
+      "license": "PD-textlogo",
+      "scope": "club",
+      "page": "https://commons.wikimedia.org/wiki/File%3ASolomon_Kings_FC_logo.png",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Solomon_Kings_FC_logo.png",
+      "file": "assets/solomon-kings-fc-logo.png",
+      "sha256": "207c8009d8bc0ba12c2e728a971798fe04c057cc3fcdb998c0edbdb85d63ca01"
+    },
+    {
+      "name": "fij_premier",
+      "author": "Unknown, via Fiji Times",
+      "license": "PD-textlogo",
+      "scope": "Digicel era only",
+      "page": "https://commons.wikimedia.org/wiki/File%3ADigicel_Premier_League_logo.png",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Digicel_Premier_League_logo.png",
+      "file": "assets/digicel-premier-league-logo.png",
+      "sha256": "4fd88cafa377b82ceebbb2974232f5b9684a80f9c374ead042e458f216584e83"
+    },
+    {
+      "name": "Birkenhead United",
+      "author": "Birkenhead United AFC",
+      "license": "PD-textlogo",
+      "scope": "club",
+      "page": "https://commons.wikimedia.org/wiki/File%3ABirkenhead_United_AFC.png",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/07/Birkenhead_United_AFC.png",
+      "file": "assets/birkenhead-united-afc.png",
+      "sha256": "f813af0ba8377d47a2a2a3f2caa69d66e555b7dcd6830f140b6ac9c64dff6aaa"
+    },
+    {
+      "name": "FC Nelson",
+      "author": "GeorgeMate720",
+      "license": "CC0-1.0",
+      "scope": "club",
+      "page": "https://commons.wikimedia.org/wiki/File%3AFC-Nelson-Logo-%282011-Present%29.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/12/FC-Nelson-Logo-%282011-Present%29.jpg",
+      "file": "assets/fc-nelson.png",
+      "sha256": "c629b9556dadb041b5763f95c90c711b8019e9d60a7fa730f44b3e3e396600a5"
+    },
+    {
+      "name": "Tofaga",
+      "author": "Dutch Support Tuvalu",
+      "license": "CC0-1.0",
+      "scope": "associate",
+      "page": "https://commons.wikimedia.org/wiki/File%3ATofaga_new_version.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Tofaga_new_version.jpg",
+      "file": "assets/tofaga-new-version.png",
+      "sha256": "203fbc580df03e07141d007e0e15e3c246eb4f58f39223408a9be29bfb97a22e"
+    },
+    {
+      "name": "tuv_independence",
+      "author": "Dutch Support Tuvalu",
+      "license": "CC-BY-SA-1.0",
+      "scope": "2011 archive",
+      "page": "https://commons.wikimedia.org/wiki/File%3AIndependence-cup-logo.png",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Independence-cup-logo.png",
+      "file": "assets/independence-cup-logo.png",
+      "sha256": "a67059dadd828575525c06f8228013165ac4af5ad0d047a894eb6ab1f5b2a8bd"
+    }
+  ],
+  "integration": {
+    "commit": "ac143c5f31a3809b73c8de4c199a13179934d101",
+    "rows": [
+      {
+        "id": "012bcc01f6b2c8187b7f",
+        "name": "Ferrymead Bays U20",
+        "method": "parent",
+        "owner": "b8ecde5eb117cbb8255a",
+        "review": "",
+        "path": "research/db150/logos/new/b8ecde5eb117cbb8255a.png",
+        "sha256": "4687ea72289862a2f95096bbdb496ea9087a6b27088dfb70fb93609b78cb2042",
+        "url": "https://sportsgroundproduction.blob.core.windows.net/cms/9637/logo.png?ts=637721972819470000",
+        "rights": "no documented redistribution grant",
+        "page": "Ferrymead Bays Football Club - Home (https://www.ferrymeadbaysfootball.co.nz/)"
+      },
+      {
+        "id": "5112dae6624a3051cf31",
+        "name": "Dunedin City Royals Reserves",
+        "method": "parent",
+        "owner": "700ddc308b7f0829a32a",
+        "review": "",
+        "path": "research/db150/logos/new/700ddc308b7f0829a32a.png",
+        "sha256": "0dd070e52817eb78f08593f16282602a22f52757355d2b17cf4763038f8ed33f",
+        "url": "https://prodcdn.sporty.co.nz/cms/27552/208773/menulogo_wo.png?v=639064497915130000",
+        "rights": "no documented redistribution grant",
+        "page": "Dunedin City Royals FC - HOME (https://www.sporty.co.nz/dunedincityroyalsfc)"
+      },
+      {
+        "id": "65d671d8cf4e2f05ffd1",
+        "name": "Ellerslie",
+        "method": "direct",
+        "owner": "65d671d8cf4e2f05ffd1",
+        "review": "",
+        "path": "research/db150/logos/new/65d671d8cf4e2f05ffd1.png",
+        "sha256": "9013c6e29ca7d5e4ecda79fe11d0e1e3c8bd37243311994b413d9eafeecd6a5a",
+        "url": "https://pbs.twimg.com/profile_images/1374844129046319106/b0yDXh6z.jpg",
+        "rights": "no documented redistribution grant",
+        "page": "Northern Rovers FC (@northernrovers) on X (https://x.com/northernrovers)"
+      },
+      {
+        "id": "65dbcfb74d0d24de25c1",
+        "name": "Christchurch United",
+        "method": "direct",
+        "owner": "65dbcfb74d0d24de25c1",
+        "review": "",
+        "path": "research/db150/logos/new/65dbcfb74d0d24de25c1.png",
+        "sha256": "96798619d272d6b678d46f2ac53c722f7188e417ce095a4e6ef3e3083476374a",
+        "url": "https://static.tildacdn.one/tild3633-6263-4435-b730-383239336232/CUFC_LOGO_FN_BYRpdf.png",
+        "rights": "no documented redistribution grant",
+        "page": "Christchurch United FC — One Club. Every Generation. (https://cufc.co.nz/)"
+      },
+      {
+        "id": "700ddc308b7f0829a32a",
+        "name": "Dunedin City Royals",
+        "method": "direct",
+        "owner": "700ddc308b7f0829a32a",
+        "review": "",
+        "path": "research/db150/logos/new/700ddc308b7f0829a32a.png",
+        "sha256": "0dd070e52817eb78f08593f16282602a22f52757355d2b17cf4763038f8ed33f",
+        "url": "https://prodcdn.sporty.co.nz/cms/27552/208773/menulogo_wo.png?v=639064497915130000",
+        "rights": "no documented redistribution grant",
+        "page": "Dunedin City Royals FC - HOME (https://www.sporty.co.nz/dunedincityroyalsfc)"
+      },
+      {
+        "id": "7d03336f59291e618be6",
+        "name": "Auckland City FC",
+        "method": "direct",
+        "owner": "7d03336f59291e618be6",
+        "review": "",
+        "path": "research/db150/logos/new/7d03336f59291e618be6.png",
+        "sha256": "01ef46d1f386d02f6b6c2c5234ea016cd8e3178a00d8ce6dbcb35bc52aece1ed",
+        "url": "https://assets.footylogos.com/previews/auckland-city-fc-logo-footylogos-1200.webp",
+        "rights": "no documented redistribution grant",
+        "page": "Auckland City FC: escudo en PNG y SVG | FootyLogos (https://www.footylogos.com/es/logos/auckland-city-fc)"
+      },
+      {
+        "id": "81f1c4805d37ccd59f8d",
+        "name": "Cambridge",
+        "method": "direct",
+        "owner": "81f1c4805d37ccd59f8d",
+        "review": "",
+        "path": "research/db150/logos/new/81f1c4805d37ccd59f8d.png",
+        "sha256": "71725646129e67c8310a9f916215f51045899f14ad790abd0828e816177875d6",
+        "url": "https://prodcdn.sporty.co.nz/cms/10081/logo.png?ts=2191101735",
+        "rights": "no documented redistribution grant",
+        "page": "Cambridge Football - Home (https://www.sporty.co.nz/cambridgefc)"
+      },
+      {
+        "id": "8ae488dab0c78870376e",
+        "name": "Cashmere Technical Reserves",
+        "method": "parent",
+        "owner": "d656919cc005bdd134c7",
+        "review": "",
+        "path": "research/db150/logos/new/d656919cc005bdd134c7.png",
+        "sha256": "187ca7dc053bb38a61393ae5c9ef2be1af5cb599a7eb5a3215fdac4c3bf2bf1d",
+        "url": "https://prodcdn.sporty.co.nz/cms/8789/61436/61437/1973c0d6-2890-49cd-920c-c807c08b7bfc_wo.png?t=637582308457770000",
+        "rights": "no documented redistribution grant",
+        "page": "Mainland Football - Our Clubs (https://www.mainlandfootball.co.nz/community-1/our-clubs-1)"
+      },
+      {
+        "id": "9b7123b671d7e7fa5019",
+        "name": "Christchurch United U20",
+        "method": "parent",
+        "owner": "65dbcfb74d0d24de25c1",
+        "review": "",
+        "path": "research/db150/logos/new/65dbcfb74d0d24de25c1.png",
+        "sha256": "96798619d272d6b678d46f2ac53c722f7188e417ce095a4e6ef3e3083476374a",
+        "url": "https://static.tildacdn.one/tild3633-6263-4435-b730-383239336232/CUFC_LOGO_FN_BYRpdf.png",
+        "rights": "no documented redistribution grant",
+        "page": "Christchurch United FC — One Club. Every Generation. (https://cufc.co.nz/)"
+      },
+      {
+        "id": "b8ecde5eb117cbb8255a",
+        "name": "Ferrymead Bays",
+        "method": "direct",
+        "owner": "b8ecde5eb117cbb8255a",
+        "review": "",
+        "path": "research/db150/logos/new/b8ecde5eb117cbb8255a.png",
+        "sha256": "4687ea72289862a2f95096bbdb496ea9087a6b27088dfb70fb93609b78cb2042",
+        "url": "https://sportsgroundproduction.blob.core.windows.net/cms/9637/logo.png?ts=637721972819470000",
+        "rights": "no documented redistribution grant",
+        "page": "Ferrymead Bays Football Club - Home (https://www.ferrymeadbaysfootball.co.nz/)"
+      },
+      {
+        "id": "d656919cc005bdd134c7",
+        "name": "Cashmere Technical",
+        "method": "direct",
+        "owner": "d656919cc005bdd134c7",
+        "review": "",
+        "path": "research/db150/logos/new/d656919cc005bdd134c7.png",
+        "sha256": "187ca7dc053bb38a61393ae5c9ef2be1af5cb599a7eb5a3215fdac4c3bf2bf1d",
+        "url": "https://prodcdn.sporty.co.nz/cms/8789/61436/61437/1973c0d6-2890-49cd-920c-c807c08b7bfc_wo.png?t=637582308457770000",
+        "rights": "no documented redistribution grant",
+        "page": "Mainland Football - Our Clubs (https://www.mainlandfootball.co.nz/community-1/our-clubs-1)"
+      },
+      {
+        "id": "aus_aleague",
+        "path": "public/competition-logos/aus_aleague.png",
+        "sha256": "96d7a05dbbadcb025e32fda44377356105fd60e567ecfa189fb62888f8b99b25",
+        "url": "https://www.thesportsdb.com/images/media/honour/logo/64h2721658772817.png",
+        "rights": "no documented redistribution grant",
+        "page": "Honour Listings  - TheSportsDB.com (https://www.thesportsdb.com/honour.php?h=Australian_A-League_Premiers)"
+      },
+      {
+        "id": "nzl_championship",
+        "path": "public/competition-logos/nzl_championship.png",
+        "sha256": "df0b4d61e2b705d76fd86f4486e0c6f3730e7d51983d83194fb4126b118a2b0f",
+        "url": "https://prodcdn.sporty.co.nz/cms/14667/290891/1438145/b027edc2-da82-48a8-a37c-7826ecdc5aeb_wo.png?t=638538914461570000",
+        "rights": "no documented redistribution grant",
+        "page": "NZ Football - Introducing the National League (https://www.nzfootball.co.nz/competitions/football/introducing-the-national-league-1)"
+      },
+      {
+        "id": "ofc_pro",
+        "path": "public/competition-logos/ofc_pro.png",
+        "sha256": "9b33b01a4370e9d8b8f5acb48b4da3b74205e1c50766c873ecf1f253222159b3",
+        "url": "https://live-production.wcms.abc-cdn.net.au/7c6b92d12ac81dc099f8a48aa28b9614?cropH=638&cropW=1134&height=485&imformat=generic&impolicy=wcms_crop_resize&width=862&xPos=0&yPos=0",
+        "rights": "no documented redistribution grant",
+        "page": "OFC Pro League to launch four new Pacific football franchises - ABC Pacific (https://www.abc.net.au/pacific/programs/pacificbeat/ofc-pro-league-to-launch-four-new-pacific-franchises/105733216)"
+      }
+    ]
+  }
+}

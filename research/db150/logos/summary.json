@@ -7,29 +7,29 @@
   },
   "clubs": {
     "alias": 2,
-    "direct": 4483,
-    "missing": 14904,
-    "parent": 355
+    "direct": 4430,
+    "missing": 15561,
+    "parent": 358
   },
   "competition_codes": {
     "baseline": 301,
     "cup": 34,
     "event": 1,
     "league": 240,
-    "missing": 388,
+    "missing": 444,
     "organizer": 231,
     "shared-league": 1
   },
-  "flagged_mapped": 0,
+  "flagged_mapped": 53,
   "leads": {
-    "afc-east": 710,
+    "afc-east": 736,
     "afc-west/regional": 238,
     "caf": 255,
     "concacaf": 502,
     "conmebol/archive": 91,
     "ofc": 8,
     "uefa-east": 960,
-    "west": 1104
+    "west": 1103
   },
   "reviewed": 167
 }

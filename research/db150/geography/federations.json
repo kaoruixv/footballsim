@@ -1,0 +1,25 @@
+{
+  "scope": "German competition jurisdictions. Join by zero-based pool in each dated oberligaMembers list. Regional competition evidence does not confirm a particular district membership.",
+  "membershipSource": "../../R3-OBERLIGA.md",
+  "pools": [
+    {"regional":"Norddeutscher FV","operator":"Niedersächsischer FV"},
+    {"regional":"Norddeutscher FV","operator":"Bremer FV"},
+    {"regional":"Norddeutscher FV","operator":"Hamburger FV"},
+    {"regional":"Norddeutscher FV","operator":"Schleswig-Holsteinischer FV"},
+    {"regional":"Westdeutscher FV","operator":"Fußball- und Leichtathletik-Verband Westfalen"},
+    {"regional":"Westdeutscher FV","operator":"FV Niederrhein"},
+    {"regional":"Westdeutscher FV","operator":"FV Mittelrhein"},
+    {"regional":"Regionalliga Südwest","operator":"Hessischer FV"},
+    {"regional":"Regionalliga Südwest","jurisdictions":["Baden","Südbaden","Württemberg"]},
+    {"regional":"Regionalliga Südwest","jurisdictions":["Rheinland","Saarland","Südwest"]},
+    {"regional":"Nordostdeutscher FV","group":"Nord"},
+    {"regional":"Nordostdeutscher FV","group":"Süd"},
+    {"regional":"Bayerischer FV","group":"Nord"},
+    {"regional":"Bayerischer FV","group":"Süd"}
+  ],
+  "2026-07-01": {
+    "basis":"Promoted to Regionalliga West from these Landesverband competitions",
+    "source":"https://wdfv.de/der-wdfv/aktuelles/1076/teilnehmerfeld-der-regionalliga-west-202627-steht-fest",
+    "priorPool":{"2443cf06a6b74b25433a":4,"b2fa77014a2e3c6b234a":4,"9bec410e20ff233a7a74":5,"685b0e56e615debdc3cb":6}
+  }
+}

@@ -1,0 +1,138 @@
+state	name	venue	capacity
+AM	Amazonas	Carlos Zamith	5000
+AM	Manaus	Arena da Amazônia	44000
+AM	Manauara	Carlos Zamith	5000
+AM	Nacional Futebol Clube (Amazonas)	Arena da Amazônia	44000
+AM	São Raimundo	Colina	10000
+AM	Princesa do Solimões	Gilbertão	8000
+AM	Parintins	Chicão	4000
+AM	Itacoatiara	Estádio Floro de Mendonça	5000
+BA	Atlético de Alagoinhas	Carneirão	16000
+BA	Bahia	Arena Fonte Nova	50025
+BA	Bahia de Feira	Arena Cajueiro	5000
+BA	Barcelona de Ilhéus	Arena Cajueiro	5000
+BA	Galícia	Pituaçu	32157
+BA	Jacuipense	Pituaçu	32157
+BA	Jequié	Waldomirão	5000
+BA	Juazeirense	Adauto Moraes	8000
+BA	Porto	Agnaldo Bento	4000
+BA	Vitória	Barradão	30618
+CE	Ceará	Arena Castelão	63904
+CE	Ferroviário	Presidente Vargas	20700
+CE	Floresta	Presidente Vargas	20700
+CE	Fortaleza	Arena Castelão	63904
+CE	Horizonte	Domingão	10500
+CE	Iguatu	Morenão	3300
+CE	Maracanã	Almir Dutra	18000
+CE	Maranguape	Moraisão	5000
+CE	Quixadá	Abilhão	5000
+CE	Tirol	Presidente Vargas	20700
+GO	ABECAT	Luiz Benedito	2000
+GO	Anapolina	Jonas Duarte	10707
+GO	Anápolis	Jonas Duarte	10707
+GO	Aparecidense	Aníbal B. de Toledo	4800
+GO	Atlético Goianiense	Antônio Accioly	12500
+GO	Centro Oeste	Jaime Guerra	2500
+GO	CRAC	Genervino da Fonseca	8500
+GO	Goiás	Serrinha	14525
+GO	Goiatuba	Divino Garcia Rosa	15000
+GO	Inhumas	Zico Brandão	3000
+GO	Jataiense	Arapucão	30000
+GO	Vila Nova	OBA	11788
+MG	América Mineiro	Independência	23019
+MG	Athletic Club	Arena Sicredi	6000
+MG	Atlético Mineiro	Arena MRV	46000
+MG	Betim	Arena Urbsan	3600
+MG	Cruzeiro	Mineirão	61846
+MG	Democrata-GV	Mamudão	8675
+MG	Itabirito	Castor Cifuentes	5160
+MG	North	Arena Credinor	5000
+MG	Pouso Alegre	Manduzão	26000
+MG	Tombense	Almeidão	6555
+MG	Uberlândia	Parque do Sabiá	53350
+MG	URT	Arena DB	5000
+PA	Águia de Marabá	Zinho de Oliveira	5500
+PA	Amazônia Independente	Dedecão	1000
+PA	Bragantino	Estrelão	3000
+PA	Cametá	Parque do Bacurau	8000
+PA	Capitão Poço	Gavião Real	3500
+PA	Castanhal	Modelão	5000
+PA	Paysandu	Curuzu	16200
+PA	Remo	Banpará Baenão	13792
+PA	Santa Rosa	Abelardo Conduru	3500
+PA	São Francisco	Colosso do Tapajós	8500
+PA	São Raimundo	Panterão	3000
+PA	Tuna Luso	Francisco Vasques	6500
+PB	Atlético de Cajazeiras	Perpetão	10000
+PB	Botafogo-PB	Almeidão	20000
+PB	Campinense	Amigão	20000
+PB	Confiança	Toca do Papão	1500
+PB	Esporte de Patos	José Cavalcanti	8000
+PB	Nacional	José Cavalcanti	8000
+PB	Pombal	Pereirão	4000
+PB	Serra Branca	Amigão	20000
+PB	Sousa	Marizão	12000
+PB	Treze	Amigão	20000
+PE	Decisão	SESC Goiana	6100
+PE	Jaguar	Arena de Pernambuco	44300
+PE	Maguary	Arthur Tavares	4000
+PE	Náutico	Aflitos	19800
+PE	Retrô	Arena de Pernambuco	44300
+PE	Santa Cruz	Arena de Pernambuco	44300
+PE	Sport	Ilha do Retiro	32500
+PE	Vitória das Tabocas	Arena de Pernambuco	44300
+RJ	Bangu Atlético Clube	Moça Bonita	9024
+RJ	Boavista Sport Club	Elcyr Resende	4315
+RJ	Botafogo de Futebol e Regatas	Nilton Santos	44661
+RJ	Clube de Regatas do Flamengo	Maracanã	78838
+RJ	Fluminense Football Club	Maracanã	78838
+RJ	Madureira Esporte Clube	Conselheiro Galvão	5014
+RJ	Maricá Futebol Clube	João Saldanha	1850
+RJ	Nova Iguaçu Futebol Clube	Jânio Moraes	1810
+RJ	Associação Atlética Portuguesa	Luso-Brasileiro	5044
+RJ	Sampaio Corrêa Futebol e Esporte	Lourival Gomes	1800
+RJ	Club de Regatas Vasco da Gama	São Januário	21880
+RJ	Volta Redonda Futebol Clube	Raulino de Oliveira	18230
+RS	Avenida	Eucaliptos	3600
+RS	Caxias	Centenário	22132
+RS	Grêmio	Arena do Grêmio	55662
+RS	Guarany de Bagé	Estrela D'Alva	10000
+RS	Internacional	Beira-Rio	50128
+RS	Internacional de Santa Maria	Baixada Melancólica	6523
+RS	Juventude	Alfredo Jaconi	19924
+RS	Monsoon	Francisco Noveletto	10646
+RS	Novo Hamburgo	Estádio do Vale	5196
+RS	São José	Passo d'Areia	10646
+RS	São Luiz	19 de Outubro	5217
+RS	Ypiranga	Colosso da Lagoa	22000
+RR	Atlético Roraima	Canarinho	4556
+RR	Baré	Canarinho	4556
+RR	GAS	Canarinho	4556
+RR	Monte Roraima	Canarinho	4556
+RR	Náutico	Canarinho	4556
+RR	Atlético Progresso	Canarinho	4556
+RR	Atlético Rio Negro	Canarinho	4556
+RR	River	Canarinho	4556
+RR	São Raimundo	Canarinho	4556
+SC	Avaí	Ressacada	17800
+SC	Barra	Arena Barra FC	5500
+SC	Brusque	Augusto Bauer	5000
+SC	Camboriú	Orlando Scarpelli	19584
+SC	Carlos Renaux	Augusto Bauer	5000
+SC	Chapecoense	Arena Condá	20089
+SC	Concórdia	Domingos Machado de Lima	5000
+SC	Criciúma	Heriberto Hülse	19300
+SC	Figueirense	Orlando Scarpelli	19584
+SC	Joinville	Arena Joinville	17515
+SC	Marcílio Dias	Gigantão das Avenidas	6010
+SC	Santa Catarina	Alfredo João Krieck	2959
+SE	América de Propriá	Durval Feitosa	2000
+SE	Atlético Gloriense	Editon Oliveira	3000
+SE	Confiança	Arena Batistão	15575
+SE	Desportiva Aracaju	Arena Batistão	15575
+SE	Dorense	Ariston Azevedo	3000
+SE	Falcon	Arena Batistão	15575
+SE	Guarany-SE	Caio Feitosa	3000
+SE	Itabaiana	Etelvino Mendonça	12000
+SE	Lagarto	Barretão	8000
+SE	Sergipe	João Hora	6000

@@ -1,0 +1,511 @@
+{
+ "januaryAllocation": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2024-25/nls/nls-2-to-4-club-allocations-2025-26.ashx#page=1",
+ "julyAllocation": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx#page=1",
+ "clubs": {
+  "bracknelltown": {
+   "allocationName": "Bracknell Town",
+   "january": "2f0535e47aac5af74712",
+   "july": "47c051ab63a416edc3cd",
+   "from": "ENG.7.southern-south",
+   "to": "ENG.7.southern-south"
+  },
+  "brentwoodtown": {
+   "allocationName": "Brentwood Town",
+   "january": "8355e7b22939c4031817",
+   "july": "177a955e073bc14797df",
+   "from": "ENG.7.isthmian",
+   "to": "ENG.7.isthmian"
+  },
+  "afctelfordunited": {
+   "allocationName": "AFC Telford United",
+   "january": "db17e2de4fbf88cc9c66",
+   "july": "dd1bb5350efb9d468819",
+   "from": "ENG.6.national-league-north",
+   "to": "ENG.6.national-league-north"
+  },
+  "afcwhyteleafe": {
+   "allocationName": "AFC Whyteleafe",
+   "january": "8e13f55868629b30aa72",
+   "july": "be6040f40bcb02ab72a3",
+   "from": "ENG.8.isthmian-south-east",
+   "to": "ENG.7.isthmian",
+   "source": "https://www.isthmian.co.uk/articles/leafe-move-to-flamingo-park"
+  },
+  "alfretontown": {
+   "allocationName": "Alfreton Town",
+   "january": "f6d43cd965b588cd7451",
+   "july": "44837b63fddea708c5fa",
+   "from": "ENG.6.national-league-north",
+   "to": "ENG.7.northern-premier-league"
+  },
+  "bromsgrovesporting": {
+   "allocationName": "Bromsgrove Sporting",
+   "january": "11f50e00e31a9984b7bb",
+   "july": "14a9ab91661953274e1e",
+   "from": "ENG.7.southern-central",
+   "to": "ENG.7.southern-central"
+  },
+  "burgesshilltown": {
+   "allocationName": "Burgess Hill Town",
+   "january": "271188552cda29bd819c",
+   "july": "1deb3e6308740dc217ed",
+   "from": "ENG.7.isthmian",
+   "to": "ENG.7.isthmian"
+  },
+  "ashtonunited": {
+   "allocationName": "Ashton United",
+   "january": "7d629b813dbef39e9949",
+   "july": "92ee8df1ccf7fdb5a7ac",
+   "from": "ENG.7.northern-premier-league",
+   "to": "ENG.7.northern-premier-league"
+  },
+  "carshaltonathletic": {
+   "allocationName": "Carshalton Athletic",
+   "january": "3223a6ae2d3a5d7a7d1f",
+   "july": "ac5a404e34397e1f8e56",
+   "from": "ENG.7.isthmian",
+   "to": "ENG.7.isthmian"
+  },
+  "banburyunited": {
+   "allocationName": "Banbury United",
+   "january": "7a6014909dcb404900f2",
+   "july": "97d0af2873b3b79f4e43",
+   "from": "ENG.7.southern-central",
+   "to": "ENG.7.southern-central"
+  },
+  "chelmsfordcity": {
+   "allocationName": "Chelmsford City",
+   "january": "c8b61445f777f6602313",
+   "july": "77d666d3a8725e1a99cd",
+   "from": "ENG.6.national-league-south",
+   "to": "ENG.6.national-league-south"
+  },
+  "chertseytown": {
+   "allocationName": "Chertsey Town",
+   "january": "2929f696abb04b0ddcb4",
+   "july": "846a3c621343c08d0199",
+   "from": "ENG.7.southern-south",
+   "to": "ENG.7.southern-south"
+  },
+  "cheshamunited": {
+   "allocationName": "Chesham United",
+   "january": "d92d4fae5ef5a5696825",
+   "july": "b3b951b3792c3587c313",
+   "from": "ENG.6.national-league-south",
+   "to": "ENG.6.national-league-south"
+  },
+  "basingstoketown": {
+   "allocationName": "Basingstoke Town",
+   "january": "cc5dc465a1743726b811",
+   "july": "7c4608af17158a86daeb",
+   "from": "ENG.7.southern-south",
+   "to": "ENG.7.southern-south"
+  },
+  "bathcity": {
+   "allocationName": "Bath City",
+   "january": "08cdd5fbe304782420af",
+   "july": "7e33dfe7227b7aaede64",
+   "from": "ENG.6.national-league-south",
+   "to": "ENG.7.southern-south"
+  },
+  "chichestercity": {
+   "allocationName": "Chichester City",
+   "january": "490b57cae21652df3ecc",
+   "july": "b8991a371af29a614b83",
+   "from": "ENG.7.isthmian",
+   "to": "ENG.7.southern-south"
+  },
+  "chippenhamtown": {
+   "allocationName": "Chippenham Town",
+   "january": "ac7b69f0f985ee6c266a",
+   "july": "253e1190272a4de12b0a",
+   "from": "ENG.6.national-league-south",
+   "to": "ENG.7.southern-south"
+  },
+  "cleethorpestown": {
+   "allocationName": "Cleethorpes Town",
+   "january": "94d5d082acf2f5e5310b",
+   "july": "bc13496982dd0e703929",
+   "from": "ENG.7.northern-premier-league",
+   "to": "ENG.7.northern-premier-league"
+  },
+  "bedfordtown": {
+   "allocationName": "Bedford Town",
+   "january": "399d6a3604728046b1e7",
+   "july": "68da64bf30432b3062a0",
+   "from": "ENG.6.national-league-north",
+   "to": "ENG.6.national-league-north"
+  },
+  "billericaytown": {
+   "allocationName": "Billericay Town",
+   "january": "cd7ecbe935484fb16c27",
+   "july": "0a0589eff77e92c160bb",
+   "from": "ENG.7.isthmian",
+   "to": "ENG.6.national-league-south"
+  },
+  "dagenhamandredbridge": {
+   "allocationName": "Dagenham & Redbridge",
+   "january": "e9fde128089ebc1b56f8",
+   "july": "aa1474f3ab18297d8be4",
+   "from": "ENG.6.national-league-south",
+   "to": "ENG.6.national-league-south"
+  },
+  "dorkingwanderers": {
+   "allocationName": "Dorking Wanderers",
+   "january": "fbaa17302ca00c769c6a",
+   "july": "cf5430aa4c60f6840266",
+   "from": "ENG.6.national-league-south",
+   "to": "ENG.6.national-league-south"
+  },
+  "doverathletic": {
+   "allocationName": "Dover Athletic",
+   "january": "cd095a9a30d21d486ae1",
+   "july": "495e93631a82592b7c35",
+   "from": "ENG.6.national-league-south",
+   "to": "ENG.6.national-league-south"
+  },
+  "eastbourneborough": {
+   "allocationName": "Eastbourne Borough",
+   "january": "e7ad66585a2c8163d814",
+   "july": "6abc540856bd59a40a05",
+   "from": "ENG.6.national-league-south",
+   "to": "ENG.7.isthmian"
+  },
+  "eveshamunited": {
+   "allocationName": "Evesham United",
+   "january": "a404eff47cd4553d2d9c",
+   "july": "ab74dc7b6338938983cd",
+   "from": "ENG.7.southern-south",
+   "to": "ENG.7.southern-south"
+  },
+  "farnhamtown": {
+   "allocationName": "Farnham Town",
+   "january": "7a807341d02665befa5a",
+   "july": "4860c0d34782d1d608cd",
+   "from": "ENG.7.southern-south",
+   "to": "ENG.6.national-league-south"
+  },
+  "fcunitedofmanchester": {
+   "allocationName": "FC United of Manchester",
+   "january": "0386d3e386a1dbd9884a",
+   "july": "95dacb81bd5fcd0d97ac",
+   "from": "ENG.7.northern-premier-league",
+   "to": "ENG.7.northern-premier-league"
+  },
+  "folkestoneinvicta": {
+   "allocationName": "Folkestone Invicta",
+   "january": "7da24ea3870ee6138940",
+   "july": "77e51e6158394285e228",
+   "from": "ENG.7.isthmian",
+   "to": "ENG.6.national-league-south"
+  },
+  "frometown": {
+   "allocationName": "Frome Town",
+   "january": "0537ff45cd4843d9c5b0",
+   "july": "6524ef9b6ea953f9337d",
+   "from": "ENG.8.southern-south",
+   "to": "ENG.7.southern-south"
+  },
+  "gainsboroughtrinity": {
+   "allocationName": "Gainsborough Trinity",
+   "january": "2bc339beef94028f3d40",
+   "july": "bccd0ef368cdc7bfd553",
+   "from": "ENG.7.northern-premier-league",
+   "to": "ENG.7.northern-premier-league"
+  },
+  "gloucestercity": {
+   "allocationName": "Gloucester City",
+   "january": "23277871c30a07304d11",
+   "july": "a6e1e3d610379482e80a",
+   "from": "ENG.7.southern-south",
+   "to": "ENG.7.southern-south"
+  },
+  "gosportborough": {
+   "allocationName": "Gosport Borough",
+   "january": "cc45ea89b4f3d1ffc553",
+   "july": "9e73e1f0c81bd39ca3fe",
+   "from": "ENG.7.southern-south",
+   "to": "ENG.7.southern-south"
+  },
+  "halesowentown": {
+   "allocationName": "Halesowen Town",
+   "january": "f8f9bc85be43cc0fbcbd",
+   "july": "49f46ce4a2bced867dae",
+   "from": "ENG.7.southern-central",
+   "to": "ENG.7.southern-central"
+  },
+  "hamptonandrichmondborough": {
+   "allocationName": "Hampton & Richmond Borough",
+   "january": "69f9290387d5d1d756f8",
+   "july": "7f7085c8ea670910e434",
+   "from": "ENG.6.national-league-south",
+   "to": "ENG.6.national-league-south"
+  },
+  "hanwelltown": {
+   "allocationName": "Hanwell Town",
+   "january": "f19fe5907addd773b243",
+   "july": "8f88316e320780f666d1",
+   "from": "ENG.7.southern-south",
+   "to": "ENG.7.southern-south"
+  },
+  "hanworthvilla": {
+   "allocationName": "Hanworth Villa",
+   "january": "9ba3645190ee851f9088",
+   "july": "d7c4695c76710dc78198",
+   "from": "ENG.8.isthmian-south-central",
+   "to": "ENG.7.southern-south"
+  },
+  "harboroughtown": {
+   "allocationName": "Harborough Town",
+   "january": "9e868ca23e19e73cb473",
+   "july": "d823ff4d200254bb2d85",
+   "from": "ENG.7.southern-central",
+   "to": "ENG.6.national-league-north"
+  },
+  "havantandwaterlooville": {
+   "allocationName": "Havant & Waterlooville",
+   "january": "47e7867d3aea2cfee45a",
+   "july": "516e8e7eb6c40c420aa2",
+   "from": "ENG.7.southern-south",
+   "to": "ENG.7.southern-south"
+  },
+  "hednesfordtown": {
+   "allocationName": "Hednesford Town",
+   "january": "519879fba66d2f261fd7",
+   "july": "e7ec2135761145770415",
+   "from": "ENG.7.northern-premier-league",
+   "to": "ENG.6.national-league-north"
+  },
+  "hemelhempsteadtown": {
+   "allocationName": "Hemel Hempstead Town",
+   "january": "8e6013387d79fdc4f7a3",
+   "july": "c5c8c02a0cd67b84f2bc",
+   "from": "ENG.6.national-league-south",
+   "to": "ENG.6.national-league-south"
+  },
+  "hitchintown": {
+   "allocationName": "Hitchin Town",
+   "january": "c551eaea0ea60545b683",
+   "july": "bbfcf8eeb3ef9c19fab2",
+   "from": "ENG.8.southern-central",
+   "to": "ENG.7.southern-central"
+  },
+  "hornchurch": {
+   "allocationName": "Hornchurch",
+   "january": "2b529eff23cb9ca1bc58",
+   "july": "46f248ae14f8175f21f6",
+   "from": "ENG.6.national-league-south",
+   "to": "ENG.5"
+  },
+  "hydeunited": {
+   "allocationName": "Hyde United",
+   "january": "4f5acd36b8f6ca8e676f",
+   "july": "d45d183269311b2dbf30",
+   "from": "ENG.7.northern-premier-league",
+   "to": "ENG.7.northern-premier-league"
+  },
+  "ilkestontown": {
+   "allocationName": "Ilkeston Town",
+   "january": "3bea6e65919b23957295",
+   "july": "f51d666ecd0a90a941fa",
+   "from": "ENG.7.northern-premier-league",
+   "to": "ENG.7.northern-premier-league"
+  },
+  "ketteringtown": {
+   "allocationName": "Kettering Town",
+   "january": "a6dd844c8e3b73351b20",
+   "july": "d3878fc079b31c18998e",
+   "from": "ENG.7.southern-central",
+   "to": "ENG.7.southern-central"
+  },
+  "kingslynntown": {
+   "allocationName": "King's Lynn Town",
+   "january": "6213fc6bb1cbe1c327a2",
+   "july": "6213fc6bb1cbe1c327a2",
+   "from": "ENG.6.national-league-north",
+   "to": "ENG.6.national-league-north",
+   "source": "https://kltown.co.uk/internal/club-history",
+   "displayName": "King's Lynn Town FC"
+  },
+  "lancastercity": {
+   "allocationName": "Lancaster City",
+   "january": "00281cc52ca69017b054",
+   "july": "50112dbe27e8b2a220b1",
+   "from": "ENG.7.northern-premier-league",
+   "to": "ENG.7.northern-premier-league"
+  },
+  "leektown": {
+   "allocationName": "Leek Town",
+   "january": "bfac725874ad8d790d37",
+   "july": "d9b89aba25e4918692f8",
+   "from": "ENG.7.northern-premier-league",
+   "to": "ENG.7.northern-premier-league"
+  },
+  "maldonandtiptree": {
+   "allocationName": "Maldon & Tiptree",
+   "january": "a4e033afaeecf0edf371",
+   "july": "f66b7b87c8d4bde76817",
+   "from": "ENG.8.isthmian-north",
+   "to": "ENG.7.isthmian"
+  },
+  "needhammarket": {
+   "allocationName": "Needham Market",
+   "january": "73b08b0538ea07f10142",
+   "july": "a3d9f3666d5610eded31",
+   "from": "ENG.7.southern-central",
+   "to": "ENG.7.southern-central"
+  },
+  "northferriby": {
+   "allocationName": "North Ferriby",
+   "january": "17750bc65d274654965c",
+   "july": "17750bc65d274654965c",
+   "from": "ENG.8.northern-east",
+   "to": "ENG.8.northern-east",
+   "source": "https://northferribyfc.co.uk/news/the-phoenix-rises",
+   "displayName": "North Ferriby FC"
+  },
+  "peterboroughsports": {
+   "allocationName": "Peterborough Sports",
+   "january": "ee8c73fe05aac2b774ba",
+   "july": "d2104da7b12d8953b346",
+   "from": "ENG.6.national-league-north",
+   "to": "ENG.7.southern-central"
+  },
+  "pooletown": {
+   "allocationName": "Poole Town",
+   "january": "d6ea3d41eef36b6f8256",
+   "july": "9f20c2858dea4aefe90f",
+   "from": "ENG.7.southern-south",
+   "to": "ENG.7.southern-south"
+  },
+  "racingclubwarwick": {
+   "allocationName": "Racing Club Warwick",
+   "january": "61aa564eb93e8b1cf483",
+   "july": "e7b172cdab3254350851",
+   "from": "ENG.8.northern-midlands",
+   "to": "ENG.7.southern-central"
+  },
+  "redditchunited": {
+   "allocationName": "Redditch United",
+   "january": "74afc8f8b3d1927b2ff7",
+   "july": "f280b01c813ae91123e3",
+   "from": "ENG.7.southern-central",
+   "to": "ENG.7.southern-central"
+  },
+  "rushallolympic": {
+   "allocationName": "Rushall Olympic",
+   "january": "007c6546419346be4aa6",
+   "july": "ea8e8709de1238ceaebe",
+   "from": "ENG.7.northern-premier-league",
+   "to": "ENG.7.southern-central"
+  },
+  "sloughtown": {
+   "allocationName": "Slough Town",
+   "january": "0ede87907d2f358ffb5b",
+   "july": "ac119e393f8607f917dd",
+   "from": "ENG.6.national-league-south",
+   "to": "ENG.6.national-league-south"
+  },
+  "spennymoortown": {
+   "allocationName": "Spennymoor Town",
+   "january": "f192ecc3eff409f01f9c",
+   "july": "c5c348f71f90dce3b331",
+   "from": "ENG.6.national-league-north",
+   "to": "ENG.6.national-league-north"
+  },
+  "stanwayrovers": {
+   "allocationName": "Stanway Rovers Community",
+   "january": "a9cecdef0b9d1e728934",
+   "july": "15ead78d16a94ac0f7f6",
+   "from": "ENG.8.isthmian-north",
+   "to": "ENG.7.isthmian",
+   "source": "https://www.isthmian.co.uk/articles/two-in-a-row-for-rovers"
+  },
+  "stocktontown": {
+   "allocationName": "Stockton Town",
+   "january": "6d0bb58267c7c1afef8d",
+   "july": "8642463e4bd0e6a64a55",
+   "from": "ENG.7.northern-premier-league",
+   "to": "ENG.7.northern-premier-league"
+  },
+  "stratfordtown": {
+   "allocationName": "Stratford Town",
+   "january": "254b2c5aa8e6169ae84a",
+   "july": "edcd75a3f00bb5601db6",
+   "from": "ENG.7.southern-central",
+   "to": "ENG.7.southern-central"
+  },
+  "tauntontown": {
+   "allocationName": "Taunton Town",
+   "january": "cebe6797f30808d7f059",
+   "july": "094f3f4a83bc5a6af014",
+   "from": "ENG.7.southern-south",
+   "to": "ENG.7.southern-south"
+  },
+  "tonbridgeangels": {
+   "allocationName": "Tonbridge Angels",
+   "january": "15d9fcf08d4a8e6617be",
+   "july": "e28f970d6130b431ada7",
+   "from": "ENG.6.national-league-south",
+   "to": "ENG.6.national-league-south"
+  },
+  "warringtontown": {
+   "allocationName": "Warrington Town",
+   "january": "becba34e90ef013ee68d",
+   "july": "81c6670e556285af043f",
+   "from": "ENG.7.northern-premier-league",
+   "to": "ENG.7.northern-premier-league"
+  },
+  "wellingunited": {
+   "allocationName": "Welling United",
+   "january": "a48fb837d15e9353cd1e",
+   "july": "6757baeb244477c9e013",
+   "from": "ENG.7.isthmian",
+   "to": "ENG.7.isthmian"
+  },
+  "whitbytown": {
+   "allocationName": "Whitby Town",
+   "january": "bec7d9afcde70a033583",
+   "july": "f53d82b50ec11ed3ce88",
+   "from": "ENG.7.northern-premier-league",
+   "to": "ENG.7.northern-premier-league"
+  },
+  "wimbornetown": {
+   "allocationName": "Wimborne Town",
+   "january": "fc1c6512fc863c004eb9",
+   "july": "031cda4249e71d2e7ce8",
+   "from": "ENG.7.southern-south",
+   "to": "ENG.7.southern-south"
+  },
+  "wingateandfinchley": {
+   "allocationName": "Wingate & Finchley",
+   "january": "128078897f818399a6a4",
+   "july": "ebde74774ab53806f89b",
+   "from": "ENG.7.isthmian",
+   "to": "ENG.7.isthmian"
+  },
+  "worcestercity": {
+   "allocationName": "Worcester City",
+   "january": "c46fdd134057edb35152",
+   "july": "4f42e917222d9f8b974c",
+   "from": "ENG.7.southern-central",
+   "to": "ENG.7.southern-central"
+  },
+  "worksoptown": {
+   "allocationName": "Worksop Town",
+   "january": "651b11ee89ffb72ce56f",
+   "july": "9aec323e52ceb8806630",
+   "from": "ENG.6.national-league-north",
+   "to": "ENG.6.national-league-north"
+  },
+  "nuneatontown": {
+   "allocationName": "Nuneaton Town",
+   "january": "west-ENG-00532bc5ea35a777ad35",
+   "july": "cbd5ac62b976eca19a71",
+   "from": "ENG.9.ucls",
+   "to": "ENG.8.northern-midlands",
+   "source": "https://www.nuneatontownfc.co.uk/about",
+   "displayName": "Nuneaton Town FC"
+  }
+ }
+}

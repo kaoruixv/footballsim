@@ -126,6 +126,12 @@ for x in read('history'):
         pending.append(dict(x,club_id=uid))
     hist.append(dict(club_id=uid,competition_id=c,edition='2025',source_name=x['name'],sources=[x['source']]+([c] if x['name'] in ("La Equidad","Atlético Vinotinto") else [])))
 
+# Explicit Federal A links distinguish the two Gimnasias and Sarmientos.
+for row in read('arg-results'):
+    if row['comp']=='ARG3f' and row['club_id']:
+        assert clubs[row['club_id']]['association_code']=='ARG'
+        hist.append(dict(club_id=row['club_id'],competition_id='ARG3f',edition='2025',
+                         source_name=row['source_name'],sources=['rssarg']))
 assert len(hist)==len({x['club_id'] for x in hist})
 
 assert not {x['club_id'] for x in hist}.intersection(m['club_id'] for m in base['memberships'] if m['competition_id'] in ('arg_lpf','bra_seriea') and m['edition']=='2025')
@@ -209,5 +215,5 @@ if ids!=fixed:dump('ids',ids)
 dump('archive',data)
 dump('manifest',dict(audit=audit,competitions=catalog,historical_only=pending,complete=False,
     limitations=['VEN3 partial, COL3 field discrepancy','Brazilian state and Bolivian feeder rows are evidence of participation only',
-    'Ecuador provincial fields unresolved','No snapshot cutoff or future licences inferred','No crest rights or observed Elo']))
+    'Ecuador provincial evidence tracked separately','No snapshot cutoff or future licences inferred','No crest rights or observed Elo']))
 print("PASS", {k:v for k,v in audit.items() if isinstance(v,int)})

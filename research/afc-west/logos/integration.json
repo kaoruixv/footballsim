@@ -1,0 +1,82 @@
+{
+  "commit": "45f5b7b0d5937c8b6ba178df162316c56a0c401b",
+  "assets": {
+    "ksa_pro": {
+      "path": "public/competition-logos/ksa_pro.png",
+      "file_sha256": "7719d9346b12d05e220dfd397cb9d9c8463827ca28d7c258e7be95c53112c93a",
+      "name": "ksa_pro",
+      "page": "File:Saudi Pro League Logo.svg - Wikimedia Commons (https://commons.wikimedia.org/wiki/File%3ASaudi_Pro_League_Logo.svg)",
+      "preview_sha256": "26045e24e755e01e93988c8d462c17395c23466961e736052e63aaee35c1115c",
+      "type": "league",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Saudi_Pro_League_Logo.svg/3840px-Saudi_Pro_League_Logo.svg.png"
+    },
+    "qat_t1": {
+      "path": "public/competition-logos/qat_t1.png",
+      "file_sha256": "ab253476397673d685a4429bc91db0a43cfc53debf62c9c0f3fef55e1d4aae64",
+      "name": "qat_t1",
+      "page": "Qatar Stars League Logo (https://in.pinterest.com/pin/255931191320728563/)",
+      "preview_sha256": "f142c4c0220f43b827431b8699c61c479c505a5b317053dd9cf108518214818f",
+      "type": "league",
+      "url": "https://i.pinimg.com/736x/c3/56/b0/c356b06bc8681c2b9cb89a389c1eb0a2.jpg"
+    },
+    "uae_t1": {
+      "path": "public/competition-logos/uae_t1-fa.png",
+      "file_sha256": "47944322da0229411faa38f44eff5c5f6c939391aa6725335a7e0a7b9afa3725",
+      "name": "uae_t1",
+      "page": "رابطة المحترفين تبحث خطط موسم 2026 2027 | صحيفة الخليج (https://www.alkhaleej.ae/2026-04-03/%D8%B1%D8%A7%D8%A8%D8%B7%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D8%AA%D8%B1%D9%81%D9%8A%D9%86-%D8%AA%D8%A8%D8%AD%D8%AB-%D8%AE%D8%B7%D8%B7-%D9%85%D9%88%D8%B3%D9%85-2026-2027-6388066/%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9-%D9%85%D8%AD%D9%84%D9%8A/%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9)",
+      "preview_sha256": "170766fc2e194adaf814d5329cf440b765e805807fad36977b13b90ae14aa6df",
+      "type": "organizer",
+      "url": "https://www.alkhaleej.ae/uploads/imported_images/2026-04/7806152.jpeg"
+    },
+    "2caea6e15e2f979f0c67": {
+      "path": "research/db150/logos/new/2caea6e15e2f979f0c67.png",
+      "file_sha256": "ca37e25dc46a69748612714c58358142cf9f1bf286fac7d80ff67b1b72c979da",
+      "id": "2caea6e15e2f979f0c67",
+      "name": "Baynounah SC",
+      "page": "Home | Baynounah Sports Club (https://www.baynounahsc.ae/)",
+      "preview_sha256": "7e3b637dcf04d9730c819c7cf2816c3bdc5798cf5e5cc70d45a3c6505d2ad6ba",
+      "type": "club",
+      "url": "https://www.baynounahsc.ae/favicon.ico"
+    },
+    "7de9979dfbd6b9f5f51e": {
+      "path": "research/db150/logos/new/7de9979dfbd6b9f5f51e.png",
+      "file_sha256": "5d92f8a7283e6fe00f3bca14d96c844eb200661db40d6f3cc0477501eae57672",
+      "id": "7de9979dfbd6b9f5f51e",
+      "name": "Al Nassr FC",
+      "page": "متجر النصر السعودي (https://store.alnassr.sa/)",
+      "preview_sha256": "f920915ded54398a524b98f3325c6ae7561f7586c63f49609b6740c8120b17fc",
+      "type": "club",
+      "url": "https://media.zid.store/502314bf-8ec9-4016-b379-96b335ef94c9/238abaed-ff15-4721-ae24-75f60ee2d6db.png"
+    },
+    "aae17fb15d59f2447392": {
+      "path": "research/db150/logos/new/aae17fb15d59f2447392.png",
+      "file_sha256": "07fc45636239ee32d3579f16a5f3f9e717512063369c65f2d063e077e8c3baeb",
+      "id": "aae17fb15d59f2447392",
+      "name": "Al Rams SCC",
+      "page": "Hosn News (https://hosnnews.com/news.php?id=70199)",
+      "preview_sha256": "80376291895d220abe79d19c1387ebb093088f16125fd749934b60ccbd43d495",
+      "type": "club",
+      "url": "https://ajmannews.ae/images/news/i_972861.jpeg"
+    },
+    "d1024588b3e83c6b133b": {
+      "path": "research/db150/logos/new/d1024588b3e83c6b133b.png",
+      "file_sha256": "93081cefca3814261c2aab5c94a0650543a3681bcb74d667842e183868d2475f",
+      "id": "d1024588b3e83c6b133b",
+      "name": "Al Ansar",
+      "page": "متجر نادي الأنصار (https://alansarksa.com/)",
+      "preview_sha256": "6713042f47b4c49b1553b650adcf553cb6c8cf1c136c88af76de412714fe8d29",
+      "type": "club",
+      "url": "https://cdn.salla.sa/aeEDXX/35fkS6SmJeWZvqnFyoXHicJvGv5VLw5YTvJa8scZ.png"
+    },
+    "e0f984e160ad82a55dae": {
+      "path": "research/db150/logos/new/e0f984e160ad82a55dae.png",
+      "file_sha256": "a2f8744ffa8960fd3cd78f1d94d0c37fb9133fe43124a7bec35f1e5b420464d0",
+      "id": "e0f984e160ad82a55dae",
+      "name": "Al Hilal SFC",
+      "page": "الاتحاد السعودي لكرة القدم (https://www.saff.com.sa/championship.php?id=342)",
+      "preview_sha256": "19d4d43900443988a4c250246aa4bc082ec191175f800e0b3196348149737a47",
+      "type": "club",
+      "url": "https://www.saff.com.sa/uploadcenter/saffteamsmall1661266882.png"
+    }
+  }
+}

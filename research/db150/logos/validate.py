@@ -56,8 +56,14 @@ assert set(decisions)=={k for k, in db.execute('SELECT club_id FROM crest_decisi
 for k,sha,stored,review in db.execute("""SELECT club_id,selected_sha256,sha256,review
         FROM crest_decision JOIN crest USING(club_id) JOIN artwork USING(path)"""):
     assert sha==stored==decisions[k]['selected'] and not review, k
-assert not db.execute("""SELECT c.club_id FROM crest c JOIN crest_decision d ON c.owner=d.club_id
-    WHERE c.method='parent' AND d.reason!='conflicting-art'""").fetchall()
+confirmed = json.loads((d.parent/'identity-decisions.json').read_text())['reserves']
+for child, owner, reason in db.execute("""SELECT c.club_id,c.owner,d.reason FROM crest c JOIN crest_decision d ON c.owner=d.club_id
+    WHERE c.method='parent' AND d.reason!='conflicting-art'"""):
+    assert reason=='resolved-alias' and confirmed[child]['parent']==owner, (child,owner,reason)
+resolved_parents={r['parent'] for r in confirmed.values()} | {
+    r['parent'] for r in json.loads((d.parent/'identity-decisions.json').read_text())['distinct']
+    if r.get('parent') and r['parent'] in decisions and decisions[r['parent']]['reason']=='alias'}
+assert {k for k, in db.execute("SELECT club_id FROM crest_decision WHERE reason='resolved-alias'")}==resolved_parents
 packed = {}
 for path,sha,url,rights,key,size in db.execute('SELECT path,sha256,url,rights,webp,webp_bytes FROM artwork'):
     b = (root/path).read_bytes()

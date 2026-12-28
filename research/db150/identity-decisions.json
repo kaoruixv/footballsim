@@ -1,0 +1,148 @@
+{
+  "redirects": {
+    "230ae4240ef8b32ac8dd": {
+      "target": "77cbff1d53d8057260ff",
+      "reason": "Same association, spelling, competition and 2026/27 field in regional and prior central records; keep prior canonical ID.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Singapore_Football_League",
+        "https://en.wikipedia.org/wiki/Singapore_Football_League"
+      ]
+    },
+    "1fc570d6b42cb521b337": {
+      "target": "fea759b683e2028f3354",
+      "reason": "2026 competition preview explicitly identifies legal club 成都顶耀锦城 and continuity from 2025. 蜀锦 is match label.",
+      "sources": [
+        "https://sports.sina.cn/2026-04-04/detail-inhtketp5832828.d.html?wm=3049_0015",
+        "https://zh.wikipedia.org/wiki/2026年中国足球协会会员协会冠军联赛"
+      ],
+      "release_held": true
+    },
+    "32514bb3d3eb77b47684": {
+      "target": "bb31f3c56b56ffd0a2ed",
+      "reason": "2026 match announcement names 广州联增城澳体 and credits 广州联澳体会 official club; provincial FA confirms original name.",
+      "sources": [
+        "https://news.zhibo8.com/zuqiu/2026-06-09/6a27b6ed93410native.htm",
+        "https://www.gdfa.gd.cn/news/1407"
+      ],
+      "release_held": true
+    },
+    "3790a44de5f065d4c67b": {
+      "target": "db88a60e0521993004ae",
+      "reason": "2026 entrant 青海西宁昆仑 is continuing third year; same 2025 finals place.",
+      "sources": [
+        "https://cbgc.scol.com.cn/news/7400294",
+        "https://zh.wikipedia.org/wiki/2026年中国足球协会会员协会冠军联赛"
+      ],
+      "release_held": true
+    },
+    "ba495877f865489d38c7": {
+      "target": "e950adc6b61a39955713",
+      "reason": "Club statement confirms participation in both 2025 and 2026; 2026 entry list uses 泉盛联合 and match table 泉盛山大.",
+      "sources": [
+        "https://weibo.com/2/detail/5341543596295811",
+        "https://zh.wikipedia.org/wiki/2026年中国足球协会会员协会冠军联赛"
+      ],
+      "release_held": true
+    },
+    "1c9a68e05f9971a8b12f": {
+      "target": "b0da2f2e7ebc40a17acd",
+      "reason": "2026 match record explicitly gives full name 北京通州鹏瑞通程; both reports confirm continuity from 2025.",
+      "sources": [
+        "https://finance.sina.com.cn/jjxw/2026-05-19/doc-inhyksxt2328856.shtml",
+        "https://www.jingcai.com/live/detail-4514103",
+        "https://news.bjd.com.cn/2026/04/14/11687183.shtml"
+      ],
+      "release_held": true
+    },
+    "97c1e638a525b93af12a": {
+      "target": "323c4cbe41c50d7f2530",
+      "reason": "BFF names the 2025 and 2026 Premier League entrants BFF Academy; the same May 5 2026 fixture is named BFF Academy U19 by ScoresFeed and BFF Academy by RSSSF. Retain the 2025 academy key, not an independent senior club or assumed continuity of its players.",
+      "sources": [
+        "https://bhutanfootball.org/paro-fc-crowned-champions-as-the-bob-bhutan-premier-league-2025-concludes/",
+        "https://bhutanfootball.org/bob-premier-league-2026-brings-together-clubs/",
+        "https://www.rsssf.org/tablesb/bhutan2026.html",
+        "https://www.scoresfeed.com/bhutan-national-league/bff-academy-u-19-vs-ugyen-academy-2026-05-05/live-scores/"
+      ],
+      "release_held": true,
+      "eligibility": "development-review; no independent senior promotion or continental rights inferred"
+    }
+  },
+  "reserves": {
+    "648176bcc2b304c740ff": {
+      "parent": "364472eabcaf90cecacd",
+      "source": "https://dbu.dk/turneringer-og-resultater/love-og-regler/landsdaekkende-turneringer/turneringspropositioner/propositioner-for-danmarksserien/",
+      "reason": "Pinned regional membership explicitly identifies B team and excludes promotion. Keep independent ID; no first-team merger."
+    },
+    "c8a1b30d1f98735e70df": {
+      "parent": "896d4edfd452ebeb7864",
+      "source": "https://dbu.dk/turneringer-og-resultater/love-og-regler/landsdaekkende-turneringer/turneringspropositioner/propositioner-for-danmarksserien/",
+      "reason": "Pinned regional membership explicitly identifies B team and excludes promotion. Keep independent ID; no first-team merger."
+    },
+    "cf022c5d32fa74597e7a": {
+      "parent": "ac9ae7a5d37af4122228",
+      "source": "https://dbu.dk/turneringer-og-resultater/love-og-regler/landsdaekkende-turneringer/turneringspropositioner/propositioner-for-danmarksserien/",
+      "reason": "Pinned regional membership explicitly identifies B team and excludes promotion. Keep independent ID; no first-team merger."
+    },
+    "ca28315017b32687cc4b": {
+      "parent": "f1ac3c5dfb0751f3834f",
+      "source": "https://dbu.dk/turneringer-og-resultater/love-og-regler/landsdaekkende-turneringer/turneringspropositioner/propositioner-for-danmarksserien/",
+      "reason": "Pinned regional membership explicitly identifies B team and excludes promotion. Keep independent ID; no first-team merger."
+    }
+  },
+  "distinct": [
+    {
+      "ids": [
+        "76155c9f89e09856e4ec",
+        "9592689471a21681bf94"
+      ],
+      "labels": [
+        "Trostianets (Sumy)",
+        "Trostianets (Volyn)"
+      ],
+      "sources": [
+        "https://old.pfl.ua/teams/5187-trostyanets",
+        "https://aafu.org.ua/teams/fk-trostyanets-volynska-oblast",
+        "https://aafu.org.ua/news/chempionat-aafu/1470",
+        "https://aafu.org.ua/news/chempionat-aafu/1553"
+      ],
+      "reason": "Separate official professional and amateur registrations in Sumy and Volyn oblasts."
+    },
+    {
+      "ids": [
+        "a0c9d7ddbf7742eeb4b1",
+        "a8014ac797fee2a3cf3c"
+      ],
+      "labels": [
+        "CREDOBUS MOSONMAGYARÓVÁR",
+        "CREDOBUS MOSONMAGYARÓVÁR II"
+      ],
+      "parent": "a0c9d7ddbf7742eeb4b1",
+      "reserve": "a8014ac797fee2a3cf3c",
+      "sources": [
+        "https://www.magyarfutball.hu/hu/csapat/5167",
+        "https://www.magyarfutball.hu/hu/csapat/40/merkozesek/bajnoki/2026-2027",
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Megyei_Bajnoks%C3%A1g_I",
+        "https://adatbank.mlsz.hu/league/67/8/33888/3.html"
+      ],
+      "reason": "National senior and documented county second team. Reserve eligibility review remains; no crest inheritance inferred."
+    },
+    {
+      "ids": [
+        "f051aebbacac2fb1c339",
+        "d27554fa140ed6b50c0e"
+      ],
+      "labels": [
+        "Næsby BK",
+        "Næsby BK (Fyns Serien)"
+      ],
+      "parent": "f051aebbacac2fb1c339",
+      "reserve": "d27554fa140ed6b50c0e",
+      "sources": [
+        "https://www.naesbyboldklub.dk/senior/fyns-serien/",
+        "https://www.dbu.dk/resultater/pulje/470917",
+        "https://www.dbufyn.dk/resultater/hold/1310_501649/kampprogram"
+      ],
+      "reason": "Club website lists separate Fyns Serien senior squad; DBU lists it during same dates as first team in national third division. Keep distinct team IDs and reserve eligibility review."
+    }
+  ]
+}

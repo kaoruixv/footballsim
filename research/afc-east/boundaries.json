@@ -1,8 +1,8 @@
 {
   "policy": "Evidence only. No automatic movement, international eligibility or calendar activation. League sources resolve through coverage and region. Other keys resolve through evidence.references.",
   "phase1": {
-    "JPN": {"depth":4,"feeder":5,"edge":"Nine regional first divisions feed the Regional Champions League. JFL entry depends on application and playoff conditions. JFL to J3 requires admission. Keep spring 2026 vision tournaments and JFL Cup separate from the normal seasons.","references":["edition184","jreg","jEm"]},
-    "KOR": {"depth":4,"feeder":5,"edge":"Treat K5 as an amateur database only at the K4 boundary. Do not turn a championship into an automatic promotion. The K2/K3 playoff was cancelled in 2026 after licence review. K3/K4 movement must be edition-specific.","references":["kreg","korReg","korCup"]},
+    "JPN": {"depth":4,"feeder":5,"edge":"Nine regional first divisions feed the Regional Champions League. 2025 champion admitted and runner-up admitted after a playoff. For 2026/27 the December amendment retains all JFL clubs at the regional boundary and admits both approved 2026 qualifiers for an 18-team 2027/28 JFL. Do not extrapolate. JFL to J3 requires admission. Keep spring 2026 vision tournaments and JFL Cup separate from the normal seasons.","references":["edition184","jreg","jEm","jcl25","jcl26","jfl25","jfl26","jflChange"]},
+    "KOR": {"depth":4,"feeder":5,"edge":"K5 has 15 divisions in 2025 including combined Sejong/Chungnam, then 16 in 2026. K5/K6/K7 sporting movement stays within the amateur system. Do not turn a championship into an automatic promotion. The K2/K3 playoff was cancelled in 2026 after licence review. K3/K4 movement must be edition-specific.","references":["kreg","korReg","korCup","k5rules25","k5field25","k5field26","k5final25","k5final26","k567"]},
     "CHN": {"depth":3,"feeder":4,"edge":"CMAL regional entry precedes national finals. The 2026 top three can seek League Two entry and fourth has a separate youth playoff route. Do not treat all regional winners as promoted. Keep invited Macau U23 distinct from clubs.","references":["cn","cfa2025","chinaCup"]},
     "THA": {"depth":2,"feeder":3,"edge":"T2 includes playoff access. Six T3 regions have a subsequent championship stage. Verify licensing and replacement orders each year. See 2026/27 T3 team changes for Nara and Trat.","references":["t1"]},
     "MAS": {"depth":2,"feeder":3,"edge":"Separate sporting results from licensing and invitations. Exclude ineligible second teams from automatic access. Kelantan Red Warrior and Kelantan The Real Warriors are different entities. DPMM retains BRU affiliation.","references":["ms"]},
@@ -15,15 +15,15 @@
     "SGP":"SFL1 is a parallel archive. No automatic link to SPL. Check guest and development eligibility.",
     "HKG":"First Division admission requires review. Sha Tin went up from outside first place. Do not promote by rank alone.",
     "PHI":"PFL only. No verified national second-tier route. Copa Paulino Alcantara history does not establish a current edition.",
-    "CAM":"League 2 reported not held in 2025/26. No verified 2026/27 feeder list.",
-    "LAO":"League 2 membership incomplete. Two predecessors of the merged Pinkeo side do not constitute a complete feeder list.",
+    "CAM":"League 2 reported not held in 2025/26. Five entries sourced for 2026/27.",
+    "LAO":"Eight 2026 Lao League 2 regions reported by LFF (54 entries). Regional champions have a Prime Minister Cup route, not automatic promotion. Keep FC Chanthabouly and Pinkeo 2010 separate from their merged successor. Other provinces unconfirmed.",
     "MYA":"MNL2 archive includes promotion and replacement context. Exclude dissolved clubs from automatic carryover.",
     "BRU":"Invitation from district competition documented. Premier League return and participants need confirmation.",
     "TLS":"First and second levels in both calendar years. Promotion groups changed.",
     "MAC":"Both levels in 2025 and 2026. Do not merge Macau U23 with a domestic senior team.",
     "TPE":"Second division has reserve restrictions and a playoff. Use the 2025/26 RSSSF table.",
     "MNG":"SP Falcons results annulled. Erchim withdrew before the top flight. Deren-2 ineligible for promotion.",
-    "GUM":"Haya and Lagu archived separately. No automatic movement inferred. 2025 academy results annulled.",
+    "GUM":"Haya and Lagu in both calendar years. No automatic movement. 2025 academy results annulled. Tumon FC alias per https://guamfa.com/tumon-typhoons-fc/",
     "NMI":"Research only. No matching national registry code. Spring and fall are distinct editions.",
     "PRK":"Twelve reported teams from the participants section. Incomplete results and no verified second-tier roster.",
     "BAN":"BFL and Championship League. AFC exclusions can pass entry down the table.",
@@ -33,6 +33,6 @@
     "SRI":"2026 Super League and 2025/26 Champions League. No automatic movement assumed across the restart.",
     "PAK":"No verified stable national league roster in this window. No placeholder entries."
   },
-  "gaps":["2025 K5 regional membership beyond the 16 championship finalists","Primary confirmation of secondary rosters, aliases, invitation and licensing decisions","Full Phase 2 feeder, cup and year-by-year history","Complete venue histories, licensed crests and comparable observed club ratings","Registry mapping for Northern Mariana Islands"],
+  "gaps":["Primary confirmation of secondary rosters, aliases, invitation and licensing decisions","Full Phase 2 feeder, cup and year-by-year history","Complete venue histories, licensed crests and comparable observed club ratings","Registry mapping for Northern Mariana Islands"],
   "identity_review":[["CHN","成都顶耀锦城","成都顶耀蜀锦"],["CHN","广州联澳体会","广州联增城澳体"],["CHN","青海昆仑","青海西宁昆仑"],["CHN","北京通州鹏瑞","北京鹏瑞通程"],["CHN","济南泉盛联合","济南泉盛山大"],["BHU","BFF Academy U-19","BFF Academy FC"]]
 }

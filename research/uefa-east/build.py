@@ -107,7 +107,7 @@ for ix,date in enumerate(DATES):
                                exclusionSource=blocked[n]['source'])
                 elif origin=='R3':
                     row.update(eligibility='R3-pool-only')
-                elif f or re.search(r'(?:^|[ -])(?:II|III|2|B|U21|U23)(?:[ .-]|$)',n):
+                elif f or (a=='GRE' and n.endswith(' Β')) or re.search(r'(?:^|[ -])(?:II|III|2|B|U21|U23)(?:[ .-]|$)',n):
                     row.update(eligibility='check-team-level')
                 # DBU §7.3. Apply only the exact same-season Herre-DM overlaps.
                 if a=='DEN' and tier==5 and n in {'Hvidovre IF','Esbjerg fB','Aarhus Fremad','Hobro IK'}:
@@ -167,6 +167,16 @@ for ix,date in enumerate(DATES):
                 season=['2026-spring','2026-autumn'][ix]
             record(code,t,g['group'],'R3' if r3 else 'research',g['source'],ids,blocked,
                    season=season,evidence='retrospective-only',status='hold')
+            if g.get('qualification'):
+                divisions[-1]['phase']='joint-qualification'
+                for row in rows[-len(ids):]:
+                    assert row['promotion'] is None
+                    row['eligibility']='qualification-only'
+            venues=g.get('venues',{})
+            assert venues.keys()<=set(g['clubs'])
+            for row in rows[-len(ids):] if venues else ():
+                if row['name'] in venues:
+                    row.update(groundObservation=venues[row['name']],stadiumEvidence=True)
         ds=divisions[pos:]
         rs=rows[start:]
         # Only unique, exact same-association matches can receive retrospective evidence.
@@ -189,7 +199,7 @@ for ix,date in enumerate(DATES):
             playoffObserved=sum(x['eligibility']=='observed-playoff' for x in rs),
             excluded=sum(x['promotion'] is False for x in rs),unresolved=sum(x['promotion'] is None for x in rs),releaseReady=False))
 assert sum('legacyId' in x for x in rows)==86+88+71+113
-assert len(grounds)==sum('groundObservation' in x for x in rows)
+assert len(grounds)+sum(len(g.get('venues',{})) for g in groups)==sum('groundObservation' in x for x in rows)
 assert len(manifest)==34 and len({(d['start'],d['code']) for d in divisions})==len(divisions)
 assert all(r['targetGroups'] and r['total']==r['coreClubs']+r['feederClubs']+
            sum(x['count'] for x in divisions if x['start']==r['start'] and x['association']==r['association']

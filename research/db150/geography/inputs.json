@@ -1,0 +1,8 @@
+{
+  "commit": "a57f9387eb87996d4db8ff922884a9643712a310",
+  "files": {
+    "scripts/clubProfileObservations.json": "2416220a9513844e0984a4ca7ce9fd748f29614452e33f1bfac33161898762ef",
+    "src/engine/club/areaByClub.json": "d28b24354595d09a6850e7f731176b006e5e339a8300d6204cb0e6bac63032f6",
+    "research/geography/federations.json": "557ac80160304b7d9cdf67106b077f426cf9161e7294968f2cee8a858e6dc03d"
+  }
+}

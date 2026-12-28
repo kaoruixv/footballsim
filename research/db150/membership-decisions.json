@@ -1,0 +1,195 @@
+[
+  {
+    "start": "2026-01-01",
+    "host": "ARG",
+    "club_id": "013bef097b21ff1a2648",
+    "exclude": "conmebol_arg3f",
+    "retain": "conmebol_arg4f",
+    "transition_date": "2026-02-15",
+    "sources": [
+      "https://www.afa.com.ar/es/posts/arbitros-y-cronograma-para-el-torneo-regional-amateur",
+      "https://www.tycsports.com/al-angulo/los-ocho-equipos-que-van-por-el-ascenso-en-el-regional-amateur-id713175.html"
+    ],
+    "note": "Promotion took place after January cutoff; Federal A retained for July."
+  },
+  {
+    "start": "2026-01-01",
+    "host": "ARG",
+    "club_id": "330611ee4bf0b5643d7a",
+    "exclude": "conmebol_arg3f",
+    "retain": "conmebol_arg4f",
+    "transition_date": "2026-02-15",
+    "sources": [
+      "https://www.afa.com.ar/es/posts/arbitros-y-cronograma-para-el-torneo-regional-amateur",
+      "https://www.tycsports.com/al-angulo/los-ocho-equipos-que-van-por-el-ascenso-en-el-regional-amateur-id713175.html"
+    ],
+    "note": "Promotion took place after January cutoff; Federal A retained for July."
+  },
+  {
+    "start": "2026-01-01",
+    "host": "ARG",
+    "club_id": "513cebdf69d611884fa1",
+    "exclude": "conmebol_arg3f",
+    "retain": "conmebol_arg4f",
+    "transition_date": "2026-02-15",
+    "sources": [
+      "https://www.afa.com.ar/es/posts/arbitros-y-cronograma-para-el-torneo-regional-amateur",
+      "https://www.tycsports.com/al-angulo/los-ocho-equipos-que-van-por-el-ascenso-en-el-regional-amateur-id713175.html"
+    ],
+    "note": "Promotion took place after January cutoff; Federal A retained for July."
+  },
+  {
+    "start": "2026-01-01",
+    "host": "ARG",
+    "club_id": "bb51d3a4bf9794105afc",
+    "exclude": "conmebol_arg3f",
+    "retain": "conmebol_arg4f",
+    "transition_date": "2026-02-15",
+    "sources": [
+      "https://www.afa.com.ar/es/posts/arbitros-y-cronograma-para-el-torneo-regional-amateur",
+      "https://www.tycsports.com/al-angulo/los-ocho-equipos-que-van-por-el-ascenso-en-el-regional-amateur-id713175.html"
+    ],
+    "note": "Promotion took place after January cutoff; Federal A retained for July."
+  },
+  {
+    "start": "2026-07-01",
+    "host": "JAM",
+    "club_id": "2539b1adb7b2b3e8095e",
+    "exclude": "jam2",
+    "retain": "jam1",
+    "transition_date": "2026-05-26",
+    "sources": [
+      "https://www.jamaicaobserver.com/2026/05/26/humble-lion-return-jpl-tru-juice-make-maiden-entry/"
+    ],
+    "note": "Both earned promotion by publication date; do not keep former championship placement in July."
+  },
+  {
+    "start": "2026-07-01",
+    "host": "JAM",
+    "club_id": "bf74c1eee460355b2994",
+    "exclude": "jam2",
+    "retain": "jam1",
+    "transition_date": "2026-05-26",
+    "sources": [
+      "https://www.jamaicaobserver.com/2026/05/26/humble-lion-return-jpl-tru-juice-make-maiden-entry/"
+    ],
+    "note": "Both earned promotion by publication date; do not keep former championship placement in July."
+  },
+  {
+    "start": "2026-07-01",
+    "host": "MDV",
+    "club_id": "14915a7d2ff8310e5762",
+    "exclude": "mdv_regional",
+    "retain": "mdv_dpl",
+    "transition_date": "2026-06-25",
+    "sources": [
+      "https://boalha.mv/competitions/16",
+      "https://staging.edition.mv/news/53632"
+    ],
+    "note": "Qualification finished June 25; all three qualified for new premier league. Retain regional observations in archive."
+  },
+  {
+    "start": "2026-07-01",
+    "host": "MDV",
+    "club_id": "3dc9a8226c853d52b9a8",
+    "exclude": "mdv_regional",
+    "retain": "mdv_dpl",
+    "transition_date": "2026-06-25",
+    "sources": [
+      "https://boalha.mv/competitions/16",
+      "https://staging.edition.mv/news/53632"
+    ],
+    "note": "Qualification finished June 25; all three qualified for new premier league. Retain regional observations in archive."
+  },
+  {
+    "start": "2026-07-01",
+    "host": "MDV",
+    "club_id": "a91ae8d5ad5bd3d2ccf8",
+    "exclude": "mdv_regional",
+    "retain": "mdv_dpl",
+    "transition_date": "2026-06-25",
+    "sources": [
+      "https://boalha.mv/competitions/16",
+      "https://staging.edition.mv/news/53632"
+    ],
+    "note": "Qualification finished June 25; all three qualified for new premier league. Retain regional observations in archive."
+  },
+  {
+    "start": "2026-07-01",
+    "host": "VIE",
+    "club_id": "09df6f71f21fb90bd0d4",
+    "exclude": "vie_second",
+    "retain": "vie_v2",
+    "transition_date": "2026-06-13",
+    "sources": [
+      "https://www.youtube.com/watch?v=NR6WNmgAAuQ",
+      "https://www.vietnam.vn/en/sacombank-nha-tai-tro-chinh-giai-hang-nhat-quoc-gia-va-cup-quoc-gia-trong-mua-giai-2026-2027"
+    ],
+    "note": "Hue promoted June 13; July placement in new second tier."
+  },
+  {
+    "start": "2026-07-01",
+    "host": "VIE",
+    "club_id": "d2e8f32d20e649adc6a5",
+    "exclude": "vie_second",
+    "retain": "vie_v2",
+    "transition_date": "2026-06-16",
+    "sources": [
+      "https://www.vff.org.vn/vck-giai-hang-nhi-quoc-gia-2026-lam-dong-gianh-ve-thang-hang-cuoi-cung/"
+    ],
+    "note": "Lam Dong promoted June 16."
+  },
+  {
+    "start": "2026-01-01",
+    "host": "YEM",
+    "club_id": "72a860871f90c2cf24bd",
+    "exclude": "yem_t1",
+    "retain": "yem_t2",
+    "transition_date": "2026-01-04",
+    "sources": [
+      "https://www.newsyemen.net/news102698.html",
+      "https://rsssf.org/tablesy/yemen2026.html"
+    ],
+    "note": "Promotion confirmed by January 4 report after January 1; top-flight season starts April 30."
+  },
+  {
+    "start": "2026-01-01",
+    "host": "YEM",
+    "club_id": "a24ad5306911864b2992",
+    "exclude": "yem_t1",
+    "retain": "yem_t2",
+    "transition_date": "2026-01-02",
+    "sources": [
+      "https://www.alsahwa-yemen.net/p-86755",
+      "https://www.hadhramaut.info/view/141231.aspx",
+      "https://rsssf.org/tablesy/yemen2026.html"
+    ],
+    "note": "Clinched qualification December 30 but second-division group closed January 2, after cutoff. Retain active competition at January 1, not future top-flight edition."
+  },
+  {
+    "start": "2026-01-01",
+    "host": "YEM",
+    "club_id": "d15bb9210d8887c06454",
+    "exclude": "yem_t1",
+    "retain": "yem_t2",
+    "transition_date": "2026-01-10",
+    "sources": [
+      "https://www.hadhramaut.info/view/141284.aspx",
+      "https://rsssf.org/tablesy/yemen2026.html"
+    ],
+    "note": "Group winner and promotion confirmed January 10 after cutoff."
+  },
+  {
+    "start": "2026-01-01",
+    "host": "YEM",
+    "club_id": "f5653d1aaafa8aee9cf7",
+    "exclude": "yem_t1",
+    "retain": "yem_t2",
+    "transition_date": "2026-01-04",
+    "sources": [
+      "https://www.newsyemen.net/news102698.html",
+      "https://rsssf.org/tablesy/yemen2026.html"
+    ],
+    "note": "Promotion confirmed by January 4 report after January 1; top-flight season starts April 30."
+  }
+]

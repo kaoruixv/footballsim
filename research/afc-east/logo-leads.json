@@ -1,0 +1,54 @@
+{
+  "afc_acle": {
+    "status": "organizer_reference_no_license",
+    "url": "https://www.the-afc.com/en/club/afc_champions_league_elite.html/"
+  },
+  "afc_acl2": {
+    "status": "organizer_reference_no_license",
+    "url": "https://www.the-afc.com/en/club/afc_champions_league_two.html/news/afc-champions-league-two-202627%E2%84%A2-acltwo-set-knockout-stage-draw"
+  },
+  "afc_acgl": {
+    "status": "organizer_reference_no_license",
+    "url": "https://www.the-afc.com/en/club/afc_challenge_league.html/news/challengeleague-road-to-glory-paved"
+  },
+  "aff_club": {
+    "status": "organizer_reference_no_license",
+    "url": "https://aseanutdfc.com/asean-club-championship/about"
+  },
+  "mas_fa_cup": {
+    "status": "organizer_reference_no_license",
+    "url": "https://www.malaysianfootballleague.com/Content/Post/Watch/4968"
+  },
+  "mas_sumbangsih": {
+    "status": "organizer_reference_no_license",
+    "url": "https://www.malaysianfootballleague.com/Content/Post/Watch/3791"
+  },
+  "jpn_emperor": {
+    "status": "organizer_reference_no_license",
+    "url": "https://www.jfa.jp/eng/match/emperorscup_2026/"
+  },
+  "ind_super_cup": {
+    "status": "organizer_reference_no_license",
+    "url": "https://www.the-aiff.com/article/aiff-super-cup-2025-26-fc-goa-three-time-champions"
+  },
+  "jpn_j1": {
+    "url": "https://commons.wikimedia.org/wiki/File:J1_league_logo_26.svg",
+    "status": "rejected_low_contrast_render",
+    "edition": "2026/27"
+  },
+  "jpn_j2": {
+    "url": "https://commons.wikimedia.org/wiki/File:J2_league_logo_2026.svg",
+    "status": "rejected_low_contrast_render",
+    "edition": "2026/27"
+  },
+  "jpn_j3": {
+    "url": "https://commons.wikimedia.org/wiki/File:J3_league_logo_2026.svg",
+    "status": "rejected_low_contrast_render",
+    "edition": "2026/27"
+  },
+  "jpn_regional.shikoku": {
+    "url": "https://commons.wikimedia.org/wiki/File:Shikoku_Soccer_League.svg",
+    "status": "rejected_low_contrast_render",
+    "edition": null
+  }
+}

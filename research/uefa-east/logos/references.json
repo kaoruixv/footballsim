@@ -1,0 +1,3354 @@
+{
+ "competitions": {
+  "bih-1.png": "https://www.sofascore.com/api/v1/unique-tournament/222/image",
+  "bih-2-fbih.png": "https://www.sofascore.com/api/v1/unique-tournament/716/image",
+  "bih-2-rs.png": "https://www.sofascore.com/api/v1/unique-tournament/715/image",
+  "bih-3-fbih-centar.png": "https://www.sofascore.com/api/v1/unique-tournament/16328/image",
+  "bul-1.png": "https://www.sofascore.com/api/v1/unique-tournament/247/image",
+  "bul-2.png": "https://www.sofascore.com/api/v1/unique-tournament/1135/image",
+  "bul-3-ne.png": "https://www.sofascore.com/api/v1/unique-tournament/16577/image",
+  "bul-cup.png": "https://www.sofascore.com/api/v1/unique-tournament/365/image",
+  "cro-1.png": "https://www.sofascore.com/api/v1/unique-tournament/170/image",
+  "cro-2.png": "https://www.sofascore.com/api/v1/unique-tournament/724/image",
+  "cro-3.png": "https://www.sofascore.com/api/v1/unique-tournament/19122/image",
+  "cro-cup.png": "https://www.sofascore.com/api/v1/unique-tournament/307/image",
+  "cze-1.png": "https://www.sofascore.com/api/v1/unique-tournament/172/image",
+  "cze-2.png": "https://www.sofascore.com/api/v1/unique-tournament/205/image",
+  "cze-3-a.png": "https://www.sofascore.com/api/v1/unique-tournament/9387/image",
+  "cze-cup.png": "https://www.sofascore.com/api/v1/unique-tournament/282/image",
+  "den-1.png": "https://www.sofascore.com/api/v1/unique-tournament/39/image",
+  "den-2.png": "https://www.sofascore.com/api/v1/unique-tournament/47/image",
+  "den-3.png": "https://www.sofascore.com/api/v1/unique-tournament/65/image",
+  "den-4.png": "https://www.sofascore.com/api/v1/unique-tournament/17072/image",
+  "den-cup.png": "https://www.sofascore.com/api/v1/unique-tournament/76/image",
+  "gre-1.png": "https://www.sofascore.com/api/v1/unique-tournament/185/image",
+  "gre-2.png": "https://www.sofascore.com/api/v1/unique-tournament/186/image",
+  "hun-1.png": "https://www.sofascore.com/api/v1/unique-tournament/187/image",
+  "hun-2.png": "https://www.sofascore.com/api/v1/unique-tournament/1339/image",
+  "hun-3-ne.png": "https://www.sofascore.com/api/v1/unique-tournament/16676/image",
+  "hun-cup.png": "https://www.sofascore.com/api/v1/unique-tournament/305/image",
+  "isl-1.png": "https://www.sofascore.com/api/v1/unique-tournament/188/image",
+  "isl-2.png": "https://www.sofascore.com/api/v1/unique-tournament/675/image",
+  "isl-cup.png": "https://www.sofascore.com/api/v1/unique-tournament/504/image",
+  "nor-1.png": "https://www.sofascore.com/api/v1/unique-tournament/20/image",
+  "nor-2.png": "https://www.sofascore.com/api/v1/unique-tournament/22/image",
+  "nor-3-1.png": "https://www.sofascore.com/api/v1/unique-tournament/11085/image",
+  "nor-cup.png": "https://www.sofascore.com/api/v1/unique-tournament/29/image",
+  "pol-1.png": "https://www.sofascore.com/api/v1/unique-tournament/202/image",
+  "pol-2.png": "https://www.sofascore.com/api/v1/unique-tournament/229/image",
+  "pol-3.png": "https://www.sofascore.com/api/v1/unique-tournament/515/image",
+  "pol-4-1.png": "https://www.sofascore.com/api/v1/unique-tournament/11316/image",
+  "pol-4-2.png": "https://www.sofascore.com/api/v1/unique-tournament/11317/image",
+  "pol-4-3.png": "https://www.sofascore.com/api/v1/unique-tournament/11318/image",
+  "pol-4-4.png": "https://www.sofascore.com/api/v1/unique-tournament/11319/image",
+  "pol-cup.png": "https://www.sofascore.com/api/v1/unique-tournament/281/image",
+  "rou-1.png": "https://www.sofascore.com/api/v1/unique-tournament/152/image",
+  "rou-2.png": "https://www.sofascore.com/api/v1/unique-tournament/562/image",
+  "rus-1.png": "https://www.sofascore.com/api/v1/unique-tournament/203/image",
+  "rus-2.png": "https://www.sofascore.com/api/v1/unique-tournament/204/image",
+  "srb-1.png": "https://www.sofascore.com/api/v1/unique-tournament/210/image",
+  "srb-2.png": "https://www.sofascore.com/api/v1/unique-tournament/721/image",
+  "srb-cup.png": "https://www.sofascore.com/api/v1/unique-tournament/314/image",
+  "svk-1.png": "https://www.sofascore.com/api/v1/unique-tournament/211/image",
+  "svk-2.png": "https://www.sofascore.com/api/v1/unique-tournament/224/image",
+  "svk-3-stred.png": "https://www.sofascore.com/api/v1/unique-tournament/27670/image",
+  "svk-cup.png": "https://www.sofascore.com/api/v1/unique-tournament/303/image",
+  "swe-1.png": "https://www.sofascore.com/api/v1/unique-tournament/40/image",
+  "swe-2.png": "https://www.sofascore.com/api/v1/unique-tournament/46/image",
+  "swe-3-norra.png": "https://www.sofascore.com/api/v1/unique-tournament/68/image",
+  "tur-1.png": "https://www.sofascore.com/api/v1/unique-tournament/52/image",
+  "tur-2.png": "https://www.sofascore.com/api/v1/unique-tournament/98/image",
+  "uefa-co.png": "https://media.api-sports.io/football/leagues/848.png",
+  "uefa-el.png": "https://media.api-sports.io/football/leagues/3.png",
+  "ukr-1.png": "https://www.sofascore.com/api/v1/unique-tournament/218/image",
+  "ukr-2.png": "https://www.sofascore.com/api/v1/unique-tournament/691/image",
+  "ukr-cup.png": "https://www.sofascore.com/api/v1/unique-tournament/312/image"
+ },
+ "database": "88cf9287d7fe4f2b6b8ba94a588aa20c0bda75c2",
+ "elo": "f8a79ae870185e617e38fa26f934da7c11be42de",
+ "external": {
+  "public/competition-logos/aj0_0-ajf.png": {
+   "evidence": {},
+   "file_sha256": "28e6933a1bf2e7327c2ace4fb8e26c5c0566deaba6847c0954dd0a5024459a4a",
+   "name": "ROU.4.gorj",
+   "page": "Asociatia Judeteana de Fotbal Prahova | frf-ajf.ro (https://www.frf-ajf.ro/prahova)",
+   "region": "web",
+   "rights": "no documented grant. Private identification only pending rights and trademark review.",
+   "source_sha256": "a5cd55dfa6d673f18faa94f511c00539a1a316361471d34ac85b7809e1492e06",
+   "targets": [
+    "ROU.4.gorj"
+   ],
+   "type": "organizer",
+   "url": "https://www.frf-ajf.ro/images/sigle/gj.png",
+   "webp": "6542e2f50e2904e33d093fc5513e4b52c7acee2db9a33e3c0073ae30ac20b77e"
+  },
+  "public/competition-logos/aj10_0-ajf.png": {
+   "evidence": {},
+   "file_sha256": "fac1b78d81da789eae790476c05efc840031f9adf04aeb5cf2f0facc9efd36ce",
+   "name": "ROU.4.buz%C4%83u",
+   "page": "Asociatia Judeteana de Fotbal Buzau - LIGA A 4-A 2022-2023: INFORMAȚII COMPLETE | frf-ajf.ro (https://www.frf-ajf.ro/buzau/stiri/comunicate-ajf-1/liga-a-4-a-2022-2023-informaii-complete-21676.html)",
+   "region": "web",
+   "rights": "no documented grant. Private identification only pending rights and trademark review.",
+   "source_sha256": "cf71571522a6b2cb9810ccd16a0d43cc9bfa6bbe8035a4064c1886e268521449",
+   "targets": [
+    "ROU.4.buz%C4%83u"
+   ],
+   "type": "league",
+   "url": "https://www.frf-ajf.ro/upload/poze_news/bz/th_21676.jpg",
+   "webp": "a194a16047f38dc99daa0fe1e734694b13ab00c0a64ffa7b8c393eb653d00c99"
+  },
+  "public/competition-logos/aj11_0-ajf.png": {
+   "evidence": {},
+   "file_sha256": "5338d3b66f0a48f4014547c186f7696da1c00e60026daa597038346d7bc5f9ce",
+   "name": "ROU.4.c%C4%83l%C4%83ra%C8%99i",
+   "page": "AJF Călărași | Rezultate Liga a IV-a (etapa 11) (https://obiectiv-online.ro/ajf-calarasi-rezultate-liga-a-iv-a-etapa-11/)",
+   "region": "web",
+   "rights": "no documented grant. Private identification only pending rights and trademark review.",
+   "source_sha256": "734d961084c3dd390fef4118949ab7599df8f3f4c2a7d98d1ba0e99d37702854",
+   "targets": [
+    "ROU.4.c%C4%83l%C4%83ra%C8%99i"
+   ],
+   "type": "organizer",
+   "url": "https://obiectiv-online.ro/wp-content/uploads/2023/10/AJF-Calarasi.jpg",
+   "webp": "ca4126472cc43cecd97343fb02dfa7f44072588e8c119639a197ce6af8e9be44"
+  },
+  "public/competition-logos/aj12_0-ajf.png": {
+   "evidence": {},
+   "file_sha256": "de5c5ea1aa7106758a6aa4afa8fb3dbe4a341a63694dfa67f34185594826c5fb",
+   "name": "ROU.4.cara%C8%99-severin",
+   "page": "Asociatia Judeteana de Fotbal Caras-Severin - Hotărâri Comitet Executiv - 12 mai 2025 | frf-ajf.ro (https://www.frf-ajf.ro/caras-severin/stiri/comunicate-ajf-1/hotrri-comitet-executiv-12-mai-2025-25688.html)",
+   "region": "web",
+   "rights": "no documented grant. Private identification only pending rights and trademark review.",
+   "source_sha256": "24eb6e0a8966fff33bf64d635644f577a3993aed9344b48c54265c5462eaf130",
+   "targets": [
+    "ROU.4.cara%C8%99-severin"
+   ],
+   "type": "organizer",
+   "url": "https://www.frf-ajf.ro/upload/poze_news/cs/th_25688.jpg",
+   "webp": "3fc87555b096ffb94bd1ca52585dd6bece69ab188de773c6f15b33082b3ac44b"
+  },
+  "public/competition-logos/aj3_0-ajf.png": {
+   "evidence": {},
+   "file_sha256": "9c42fb58a8234cd0fc87bfdd5db73a210bb62823a023d61892a468fe1548ddec",
+   "name": "ROU.4.bac%C4%83u",
+   "page": "Asociatia Judeteana de Fotbal Bacau | frf-ajf.ro (https://www.frf-ajf.ro/bacau)",
+   "region": "web",
+   "rights": "no documented grant. Private identification only pending rights and trademark review.",
+   "source_sha256": "02b3c21855a23e888f5e6b50164c2c5eed8a138b0ba97d26d65ff219c714e306",
+   "targets": [
+    "ROU.4.bac%C4%83u"
+   ],
+   "type": "organizer",
+   "url": "https://www.frf-ajf.ro/images/sigle/bc.png",
+   "webp": "e0881ec01ce135a92b334810378ff9582f75c00ce2d7589b90cf8cb2d3e95b98"
+  },
+  "public/competition-logos/aj5_0-ajf.png": {
+   "evidence": {},
+   "file_sha256": "ec5e20f5d7e764cd14d28f021b087a522012a90c4fc4d142497bd015c431ccea",
+   "name": "ROU.4.bistri%C8%9Ba-n%C4%83s%C4%83ud",
+   "page": "Portalul Asociatiilor Judetene de Fotbal | frf-ajf.ro (https://www.frf-ajf.ro/)",
+   "region": "web",
+   "rights": "no documented grant. Private identification only pending rights and trademark review.",
+   "source_sha256": "df413118a2a4a791091f8512fdd88a00406e23ec4abf0135e1f9345d5fecc8c6",
+   "targets": [
+    "ROU.4.bistri%C8%9Ba-n%C4%83s%C4%83ud"
+   ],
+   "type": "organizer",
+   "url": "https://www.frf-ajf.ro/images/sigle/bn.png",
+   "webp": "9fc9117b9b0b023fdb0b50b5bdd30de7c6d599ca50b6636b9a66fd2d5e344cd6"
+  },
+  "public/competition-logos/aj8_0-ajf.png": {
+   "evidence": {},
+   "file_sha256": "7376a9ada762414ad951dcadd68290a7da6a61dc7bbc9bcfe8878c524b008b3f",
+   "name": "ROU.4.bra%C8%99ov",
+   "page": "Fotbal. Alegeri pentru șefia AJF | Ştiri locale | Radio Braşov FM (https://www.radiobrasovfm.ro/sport/stiri-locale/fotbal-alegeri-pentru-sefia-ajf-id214270.html)",
+   "region": "web",
+   "rights": "no documented grant. Private identification only pending rights and trademark review.",
+   "source_sha256": "a933fe154300007c6acd1489446a5580fd9a3bd8a5c39bdd584b363379b0c977",
+   "targets": [
+    "ROU.4.bra%C8%99ov"
+   ],
+   "type": "organizer",
+   "url": "https://www.radiobrasovfm.ro/uploads/modules/news/0/2026/3/18/214270/177383202226dbd160.jpg",
+   "webp": "ea4b1017715bf317dd6482f80d378bda893038150e37cc879c105b39cc71b105"
+  },
+  "public/competition-logos/aj9_0-ajf.png": {
+   "evidence": {},
+   "file_sha256": "c3a72170b79e48537886093c0f0f76f26a6a8003b0ba28d92e2e89b24b24778d",
+   "name": "ROU.4.bucharest",
+   "page": "Reacție explozivă după decizia instanței de a radia AMFB! „Rapid, adevăratul Rapid, a fost dezafiliat și nu poți să-ți bați joc de un club cu o așa tradiție, să faci tot ce vrei doar pe interese”. EXCLUSIV (https://www.prosport.ro/fotbal-intern/reactie-exploziva-dupa-decizia-instantei-de-a-radia-amfb-rapid-adevaratul-rapid-a-fost-dezafiliat-si-nu-poti-sa-ti-bati-joc-de-un-club-cu-o-asa-traditie-sa-faci-tot-ce-vrei-doar-pe-intere-19995246)",
+   "region": "web",
+   "rights": "no documented grant. Private identification only pending rights and trademark review.",
+   "source_sha256": "607323a06de40377d9714f983623b2d99964605d47642f08e6b89b028ac8cc3c",
+   "targets": [
+    "ROU.4.bucharest"
+   ],
+   "type": "organizer",
+   "url": "https://www.prosport.ro/wp-content/uploads/2024/09/Reactie-exploziva-dupa-decizia-instantei-de-a-radia-AMFB.jpg",
+   "webp": "d0db38d05299fd6d5d3cd8b4655f81c45cc670d5b29267c1a09a9fc7987d7f77"
+  },
+  "public/competition-logos/bih-fa.png": {
+   "file_sha256": "a151346734fff34185835f21278ba8795ecaa94e0af10ca8540c366b2f2ee32d",
+   "name": "BIH.Cup",
+   "page": "1200px-Football-Association-of-Bosnia-and-Herzegovina-logo-svg hosted at ImgBB — ImgBB (https://ibb.co/DLk4vF7)",
+   "preview_sha256": "e94e00efbd1cd2893c2f47fc3c441f634b1fe7c642be23d51a39f15ce4ec8491",
+   "targets": [
+    "BIH.Cup"
+   ],
+   "type": "organizer",
+   "url": "https://i.ibb.co/pnZ2MT3/1200px-Football-Association-of-Bosnia-and-Herzegovina-logo-svg.png",
+   "webp": "07cf6a243bb25918145dc02a9139c6a4b6ff2d05b7ad45485fe559b371eefce9"
+  },
+  "public/competition-logos/bul-fa.png": {
+   "file_sha256": "2daa45081d448aa348cf969881c45610db6d0c557819617f659a086d8cf60e1c",
+   "name": "BUL.Supercup",
+   "page": "Bulgarian Football Union (https://bfunion.bg/?lang=en)",
+   "preview_sha256": "c1cb92fcd56f7be037f33fc41963d3f33b06a529fd49b192535a34853d7612c2",
+   "targets": [
+    "BUL.Supercup"
+   ],
+   "type": "organizer",
+   "url": "https://bfunion.bg/uploads/2022-03-04/size1/image_1646388130_92928.jpeg",
+   "webp": "f861fc3f64c09312fea927bfd01c510acf447482cf7f78134d894a95ffceb912"
+  },
+  "public/competition-logos/den-fyn-regional.png": {
+   "evidence": {},
+   "file_sha256": "df60c84fd2bd81626786d06a760b7f07a48d6ba11c8f9f62bb3c894a1761874d",
+   "name": "DEN.6.fyn",
+   "page": "Stillinger og resultater (https://www.dbu.dk/resultater/pulje/462529)",
+   "region": "web",
+   "rights": "no documented grant. Private identification only pending rights and trademark review.",
+   "source_sha256": "465b4f5b58fd5c44726ae2ca06651a97e3de07be5a4f7dc128209bc9ec9e032b",
+   "targets": [
+    "DEN.6.fyn"
+   ],
+   "type": "organizer",
+   "url": "https://file.dbu.dk/images/club/1531/DBU_Fyn2.png",
+   "webp": "2a15361b56955dfed941e200ed1caebaa0bfd7cb845b528923512a827d4dc887"
+  },
+  "public/competition-logos/den-jylland-regional.png": {
+   "evidence": {},
+   "file_sha256": "4db907f3841022b6559cafa2be7a270ba3faf7605611b52e47520d34db716b03",
+   "name": "DEN.6.jylland%201 DEN.6.jylland%202",
+   "page": "Downloads (https://www.dbujylland.dk/om-dbu-jylland/presse/downloads/)",
+   "region": "web",
+   "rights": "no documented grant. Private identification only pending rights and trademark review.",
+   "source_sha256": "7a8f9ffb8f35afc25e283567344fb5222ac919866e21cbc692f7ab1425e0dc79",
+   "targets": [
+    "DEN.6.jylland%201",
+    "DEN.6.jylland%202"
+   ],
+   "type": "organizer",
+   "url": "https://www.dbujylland.dk/media/ceap2tyt/logo_jylland_vertikal_positiv_uden-tagline_rgb-2x.png?height=0&v=1d9ae5236ee2bb0&width=1280",
+   "webp": "6d1b1607a1b67fe19f9b92cb9c992e0bdfc35857911548a69ae3cf1e878e07e5"
+  },
+  "public/competition-logos/den-koebenhavn-regional.png": {
+   "evidence": {},
+   "file_sha256": "aab875b7b243578b56c3587197c002cdbac521a4c5d0405dfaf237a51f0e0be1",
+   "name": "DEN.6.k%C3%B8benhavn",
+   "page": "File:DBU København logo 2011.svg - Wikimedia Commons (https://commons.wikimedia.org/wiki/File%3ADBU_K%C3%B8benhavn_logo_2011.svg)",
+   "region": "web",
+   "rights": "no documented grant. Private identification only pending rights and trademark review.",
+   "source_sha256": "f2476b2a0fb7194b9e59e53014bd5725be1422c451857c9b8b561dcf8b554061",
+   "targets": [
+    "DEN.6.k%C3%B8benhavn"
+   ],
+   "type": "organizer",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/DBU_K%C3%B8benhavn_logo_2011.svg/960px-DBU_K%C3%B8benhavn_logo_2011.svg.png",
+   "webp": "c65c3ef1ddf0b39c51a59b3cc887a30f5bb627acb5da03c32f053fd49b8df3ef"
+  },
+  "public/competition-logos/den-sjaelland-regional.png": {
+   "evidence": {},
+   "file_sha256": "7d4b9015362a000e8e91f958aa970941115d4362838954778294c8a2e2c44296",
+   "name": "DEN.6.sj%C3%A6lland%201 DEN.6.sj%C3%A6lland%202 DEN.6.sj%C3%A6lland%20promotion DEN.6.sj%C3%A6lland%20relegation%201 DEN.6.sj%C3%A6lland%20relegation%202",
+   "page": "Stillinger og resultater (https://www.dbu.dk/resultater/hold/254589_189661/kampprogram)",
+   "region": "web",
+   "rights": "no documented grant. Private identification only pending rights and trademark review.",
+   "source_sha256": "2abfe9dd18f74bcb26443f7228e075dfce88fa711cdb1537ac3ea80f95f906ec",
+   "targets": [
+    "DEN.6.sj%C3%A6lland%201",
+    "DEN.6.sj%C3%A6lland%202",
+    "DEN.6.sj%C3%A6lland%20promotion",
+    "DEN.6.sj%C3%A6lland%20relegation%201",
+    "DEN.6.sj%C3%A6lland%20relegation%202"
+   ],
+   "type": "organizer",
+   "url": "https://file.dbu.dk/images/club/1727/dbus_logo.png",
+   "webp": "b1aa9758a7f7ed9061b99ae610a40941846697d96734462c3e1ea7d1325d97e1"
+  },
+  "public/competition-logos/den50-organizer.png": {
+   "file_sha256": "17026f7bd025631c9bc711e17c30ab23bc916f99e6955fc1bc3ac6f69f11da6b",
+   "name": "DEN.5.1 DEN.5.2 DEN.5.3 DEN.5.4",
+   "page": "File:Dansk boldspil union logo.svg - Wikimedia Commons (https://commons.wikimedia.org/wiki/File%3ADansk_boldspil_union_logo.svg)",
+   "preview_sha256": "70938793e42e4d5603377139bba4dd60ca84b69ad614bb3d04161fcdadb857ad",
+   "targets": [
+    "DEN.5.1",
+    "DEN.5.2",
+    "DEN.5.3",
+    "DEN.5.4"
+   ],
+   "type": "organizer",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Dansk_boldspil_union_logo.svg/2048px-Dansk_boldspil_union_logo.svg.png",
+   "webp": "d0899decbd74dfb44a842a12c505c69d4d1be3ca20fdd7b799144e33f6d2d625"
+  },
+  "public/competition-logos/gre-cup.png": {
+   "file_sha256": "b9226aba7ce58710c3b2b9ea6f2aa1b01cee4c8f9f9b6c8d55c1eaede8004baa",
+   "name": "GRE.Cup",
+   "page": "Κύπελλο Ελλάδας betsson: Πρόγραμμα play-offs Ioanninagoal.gr || Sports News || Αθλητικό portal στα Ιωάννινα (https://ioanninagoal.gr/blog/genika-10/20395-kupello-elladas-betsson-programma-play-offs)",
+   "preview_sha256": "a6c5f42c0e844ef6a6c5c8ce7687b8e262ccebb40b2c420c67a08da72e51007c",
+   "targets": [
+    "GRE.Cup"
+   ],
+   "type": "cup",
+   "url": "https://ioanninagoal.gr/img/article/image/2025/12/kypello_elladas_2024_25_bet-0.png",
+   "webp": "42522311349d52d851bc088e6fccb119039264261a7dad39ea8c3ca933f80c62"
+  },
+  "public/competition-logos/gre-fa.png": {
+   "file_sha256": "a14364b8ee6e6f620161acd25a16e42b2d5d24a204e0992998e3d543d31add26",
+   "name": "GRE.Supercup",
+   "page": "OnsOranje (https://www.onsoranje.nl/teams/185184/programma/wedstrijd/334659)",
+   "preview_sha256": "b7627dcf0cf4889be1dac0bc6a6c38049e3a4e56177d69a75f5c33e4d8ede672",
+   "targets": [
+    "GRE.Supercup"
+   ],
+   "type": "organizer",
+   "url": "https://sassets.knvb.nl/sites/onsoranje.nl/files/teams/lyrn58f.png",
+   "webp": "1496565016c33235dd2665a364bae9cf4e4840ca7e5cc5ed91259359727f2bf3"
+  },
+  "public/competition-logos/gre3-groups.png": {
+   "file_sha256": "14cd592a1767ae08642d870937edb78ad952d5adbc3c9d4a5ad2ef9dcfe7ab1e",
+   "name": "GRE.3.1 GRE.3.10 GRE.3.2 GRE.3.3 GRE.3.4 GRE.3.5 GRE.3.6 GRE.3.7 GRE.3.8 GRE.3.9",
+   "page": "Επανορισμός αγώνων Γ΄ Εθνικής (1ος όμιλος) | ΕΠΟ - Ελληνική Ομοσπονδία Ποδοσφαίρου (https://www.epo.gr/el/arthra/epanorismos-agonon-g-ethnikis-1os-omilos)",
+   "preview_sha256": "673e1e28aef5173810ed2100eec1cf9fb41cc418ad89dc1d48b65da016c577ea",
+   "targets": [
+    "GRE.3.1",
+    "GRE.3.10",
+    "GRE.3.2",
+    "GRE.3.3",
+    "GRE.3.4",
+    "GRE.3.5",
+    "GRE.3.6",
+    "GRE.3.7",
+    "GRE.3.8",
+    "GRE.3.9"
+   ],
+   "type": "league",
+   "url": "https://www.epo.gr/sites/default/files/styles/1282x721/public/epo/media/2022/3/ff9891ef-9c4b-4764-86e1-783a5bf0178b.jpg?h=fd9571d6&itok=78KCbUAc",
+   "webp": "8b28f1c4100e97821a754f8ece81e4525f5ce6041f4854b1b5085956c9a87021"
+  },
+  "public/competition-logos/hun-fa.png": {
+   "file_sha256": "e627812b0743e3a55f643f523563d5be93856fe17c494d4e8f730e3038ef5eca",
+   "name": "HUN.AmateurCup",
+   "page": "Hungarian Football Federation Logo PNG, SVG (https://football-logos.cc/hungary/hungarian-football-federation/)",
+   "preview_sha256": "5f8a3a13c3e3fc0e618cf5c572d9095c081be1b04cc99f2a7ce7f5972f26db15",
+   "targets": [
+    "HUN.AmateurCup"
+   ],
+   "type": "organizer",
+   "url": "https://assets.football-logos.cc/logos/hungary/1500x1500/hungarian-football-federation.63792d30.png",
+   "webp": "4fb8fd6318306a3463975ab0ee638a89383f70682c8c623d38e32b2aa9335953"
+  },
+  "public/competition-logos/isl-fa.png": {
+   "file_sha256": "e09e53363850aea3ac7d575d25944f9300b9474103a7f89bfdf85648a858b1a7",
+   "name": "ISL.LeagueCupA ISL.Supercup ISL.3 ISL.4",
+   "page": "Football Association of Iceland - KSI Logo PNG Vector (CDR) Free Download (https://seeklogo.com/vector-logo/323403/football-association-of-iceland-ksi)",
+   "preview_sha256": "4aa94e6fe59fdfdfe51949f81639dfc64600f3c02493aea52140dceab0cd8e46",
+   "targets": [
+    "ISL.3",
+    "ISL.4",
+    "ISL.LeagueCupA",
+    "ISL.Supercup"
+   ],
+   "type": "organizer",
+   "url": "https://seeklogo.com/images/F/football-association-of-iceland-logo-2189185D6D-seeklogo.com.png",
+   "webp": "5a3cc80af6cd5db40860b5189ce534f4e52a68a885392083e265a05b80ed4075"
+  },
+  "public/competition-logos/nor4-groups.png": {
+   "file_sha256": "b9f0d5713dd4113ac327f30708ed7702ae547d1ecf32e0615562bb5497918c19",
+   "name": "NOR.4.1 NOR.4.2 NOR.4.3 NOR.4.4 NOR.4.5 NOR.4.6",
+   "page": "Spjelkavik IL | Kampbillett (https://www.kampbillett.no/)",
+   "preview_sha256": "6691010a64f5788035dbfa480f6a6452674f2510e988dc78a52ca176c237b22e",
+   "targets": [
+    "NOR.4.1",
+    "NOR.4.2",
+    "NOR.4.3",
+    "NOR.4.4",
+    "NOR.4.5",
+    "NOR.4.6"
+   ],
+   "type": "league",
+   "url": "https://static.wixstatic.com/media/1be202_ee692b2b5bd44555925e82b2262c0dfc~mv2.png/v1/fill/w_651%2Ch_645%2Cal_c%2Cq_90%2Cenc_auto/1be202_ee692b2b5bd44555925e82b2262c0dfc~mv2.png",
+   "webp": "a632ce05f2a61e16f81d3da490673b61d940097c163c3b627dc31d8841dc7410"
+  },
+  "public/competition-logos/pol-supercup.png": {
+   "file_sha256": "69bd762c2279c40dde4b0f1f8192ec66b7d8b2e145ca118d77823d498c9fac18",
+   "name": "POL.Supercup",
+   "page": "Jagiellonia zdoby�a Superpuchar Polski - Aktualno�ci - PolskaPilka.net (https://www.polskapilka.net/aktualnosci/51414/jagiellonia-zdobyla-superpuchar-polski/)",
+   "preview_sha256": "e7d2ef537a51673ae6b1e2a674f8244754b9a2ff30739b8d7aaf976861166a00",
+   "targets": [
+    "POL.Supercup"
+   ],
+   "type": "cup",
+   "url": "https://www.polskapilka.net/images/news/51414.gif",
+   "webp": "92f9834699daab8beb9fa81753ce0184d7490c713d8361d8349945a86c98891b"
+  },
+  "public/competition-logos/rou-cup.png": {
+   "file_sha256": "94b46c3f011442cd8cbca32f272b96863c852030f96586f11ffff84053ef71cc",
+   "name": "ROU.Cup",
+   "page": "Asociatia Judeteana de Fotbal Buzau - CUPA ROMANIEI | frf-ajf.ro (https://www.frf-ajf.ro/buzau/stiri/comunicate-ajf-1/cupa-romaniei-17257.html)",
+   "preview_sha256": "2d50dc3ab347441d379e815a8dd643cf2e0c1c0d168716d48cae7c9301f552d5",
+   "targets": [
+    "ROU.Cup"
+   ],
+   "type": "cup",
+   "url": "https://www.frf-ajf.ro/upload/bz/images/cupa_romaniei_logo-1.jpg",
+   "webp": "2f1ac129dfe4f0316e7005fe09951f7df356e81156ca1feac0405a12207959cb"
+  },
+  "public/competition-logos/rou-fa.png": {
+   "file_sha256": "b2356fee579b77ccc1416955c40c44a67c02eb8c1277b7f65b8a5c2ee8020f32",
+   "name": "ROU.Supercup",
+   "page": " (https://www.frfcoach.ro/infopage/informatie/over-rinus/contact)",
+   "preview_sha256": "f088a556c3471c2ad4a78ad5b2f2a81b9cc4803a2ad6a798a8c7337822ae0f6e",
+   "targets": [
+    "ROU.Supercup"
+   ],
+   "type": "organizer",
+   "url": "https://cdn.frfcoach.ro/images/user/Romanian_Football_Federation_logo_2019.svg.png",
+   "webp": "49944587bf95d51ebd3455b576d889a2cb4f8bf97c82e085029d29387512ef5f"
+  },
+  "public/competition-logos/rou3-groups.png": {
+   "file_sha256": "637748990fc8f83d91445fc0e2312d0195f354fd4a9df2393378f0122eaf7e4d",
+   "name": "ROU.3.1 ROU.3.2 ROU.3.3 ROU.3.4 ROU.3.5 ROU.3.6 ROU.3.7 ROU.3.8",
+   "page": "Romanian Liga III Seria III 2025-2026 Schedule | TheSportsDB (https://www.thesportsdb.com/season/5823-romanian-liga-iii-seria-iii/2025-2026)",
+   "preview_sha256": "3028ad5e80b65da1afd7dde3ef6d3f4c0bc3fd2a27926b2e4564d3130b5e70b2",
+   "targets": [
+    "ROU.3.1",
+    "ROU.3.2",
+    "ROU.3.3",
+    "ROU.3.4",
+    "ROU.3.5",
+    "ROU.3.6",
+    "ROU.3.7",
+    "ROU.3.8"
+   ],
+   "type": "league",
+   "url": "https://r2.thesportsdb.com/images/media/league/badge/8ayz881770566020.png",
+   "webp": "e98c93b239acf0df97cc7990db912a18322b99669869ed3383b720e2fb11da15"
+  },
+  "public/competition-logos/rus-cup.png": {
+   "file_sha256": "cc1878e344a830cda6d28a84b9f75ee9cbeedee4b61e63cd9a61c9d13a13250d",
+   "name": "RUS.Cup",
+   "page": "Московское «Динамо» обыграло «Ахмат» в матче FONBET Кубка России - Российский футбольный союз (https://rfs.ru/news/224942)",
+   "preview_sha256": "abe1d0331081447ef00a6f6ca6b4bdd97fca4e3d5013d6393bdd3f00c3996a92",
+   "targets": [
+    "RUS.Cup"
+   ],
+   "type": "cup",
+   "url": "https://www.rfs.ru/s3wl/websiterfs/news/224942/6a993a9d80407_1600x900.png",
+   "webp": "cd8a321abc12cc7d3bc4abac39662a6fa9f81c2237a739f10e2ef0874443bdc7"
+  },
+  "public/competition-logos/rus-supercup.png": {
+   "file_sha256": "a7376e62a6bfb23165798b40a20c26341abb647ec7434644caaa8110a2ad0cbd",
+   "name": "RUS.Supercup",
+   "page": "Айдентика и матчевая графика для OLIMPBET Суперкубка России по футболу 2022 — Special'One (https://specialone.ru/projects/supercup-identity-match-graphics)",
+   "preview_sha256": "27b9c5171029a851b03ad969733aa499c38b5bf955a936bb31a1288345c81cce",
+   "targets": [
+    "RUS.Supercup"
+   ],
+   "type": "cup",
+   "url": "https://s3.specialone.ru/specialone-site/projects-media/supercup-identity-match-graphics-02.webp",
+   "webp": "96bfb95151850bf163389ca857939e3c371b2b1cfb840b2def11140e458f8712"
+  },
+  "public/competition-logos/rus3-groups.png": {
+   "file_sha256": "70ae3f824b21135bfb11dd4c0520376dbf600d7e252fcd49d8ecee4318f2431f",
+   "name": "RUS.3.gold RUS.3.silver",
+   "page": "Russia FNL 2 Division A Gold Group 2025-2026 Schedule | TheSportsDB (https://www.thesportsdb.com/season/5492-russia-fnl-2-division-a-gold-group/2025-2026)",
+   "preview_sha256": "d869673d89cf6e59a5b5bc6dfa153b8773f72f0b01fcc95cd20ae6ff6b4904bc",
+   "targets": [
+    "RUS.3.gold",
+    "RUS.3.silver"
+   ],
+   "type": "league",
+   "url": "https://r2.thesportsdb.com/images/media/league/badge/7ff8zp1721950164.png",
+   "webp": "e7f3cc7df23259614e7f93059ea85429cba2bbda72d2db3cfe6d9f2fa4faa138"
+  },
+  "public/competition-logos/rus4-groups.png": {
+   "file_sha256": "cf76572a2002351f5f87e6df047a9bf7c9e6d2c02f0232583c97306d2ba74807",
+   "name": "RUS.4.1 RUS.4.2 RUS.4.3 RUS.4.4",
+   "page": "Вторая лига России по футболу 2025 (дивизион «Б») — история, участники и победители, рекорды (https://ru.ruwiki.ru/wiki/%D0%92%D1%82%D0%BE%D1%80%D0%B0%D1%8F_%D0%BB%D0%B8%D0%B3%D0%B0_%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8_%D0%BF%D0%BE_%D1%84%D1%83%D1%82%D0%B1%D0%BE%D0%BB%D1%83_2025_%28%D0%B4%D0%B8%D0%B2%D0%B8%D0%B7%D0%B8%D0%BE%D0%BD_%C2%AB%D0%91%C2%BB%29)",
+   "preview_sha256": "32689ece05ac12865d739126ef2e19596850b06cec28f2e9f82cd57f70e888bf",
+   "targets": [
+    "RUS.4.1",
+    "RUS.4.2",
+    "RUS.4.3",
+    "RUS.4.4"
+   ],
+   "type": "league",
+   "url": "https://cdn.ruwiki.ru/ruwiki/files/thumb/f/f3/Russian_Second_League_Division_B_Logo.svg/1200px-Russian_Second_League_Division_B_Logo.svg.png",
+   "webp": "5acc2a1f88943042231a32493e6eda5db70484f0ccb1d26eb269444690da43c9"
+  },
+  "public/competition-logos/srb-beograd-regional.png": {
+   "evidence": {},
+   "file_sha256": "a848a5ad907c7e27619f96d6a0196a9425da93f522036be9f57e712b25d9f6ed",
+   "name": "SRB.3.srpska-liga-beograd SRB.4.beogradska-zona",
+   "page": "Fsb Logo PNG Vectors Free Download (https://seeklogo.com/free-vector-logos/fsb)",
+   "region": "web",
+   "rights": "no documented grant. Private identification only pending rights and trademark review.",
+   "source_sha256": "eda1e1d5a2c52cec458ba1f6cf30f427513254b9a4f79c07754b7544f01f8f15",
+   "targets": [
+    "SRB.3.srpska-liga-beograd",
+    "SRB.4.beogradska-zona"
+   ],
+   "type": "organizer",
+   "url": "https://seeklogo.com/images/F/FSB-logo-BF18C1E56E-seeklogo.com.gif",
+   "webp": "1d8578a9003c3cd250141eae0772e6e6bcc4c1c958f9bcf9d6d9d38c40da135a"
+  },
+  "public/competition-logos/srb-vojvodina-regional.png": {
+   "evidence": {},
+   "file_sha256": "8d81aa2a5bffab4eec2e254d8024b29e26b79c88c07bcb3c56d91d0a4651d599",
+   "name": "SRB.3.srpska-liga-vojvodina SRB.4.vojvodjanska-liga-istok SRB.4.vojvodjanska-liga-jug SRB.4.vojvodjanska-liga-sever",
+   "page": "vojvođanska liga - jug - Vesti iz Sombora - SOinfo.org - Sombor 24/7 (https://www.soinfo.org/vesti/tag/vojvo%C4%91anska%20liga%20-%20jug/)",
+   "region": "web",
+   "rights": "no documented grant. Private identification only pending rights and trademark review.",
+   "source_sha256": "b2ac63d53e43d6a97e421992ac701dcf2293047476283c2e0b918a2b75a22d78",
+   "targets": [
+    "SRB.3.srpska-liga-vojvodina",
+    "SRB.4.vojvodjanska-liga-istok",
+    "SRB.4.vojvodjanska-liga-jug",
+    "SRB.4.vojvodjanska-liga-sever"
+   ],
+   "type": "organizer",
+   "url": "https://img.soinfo.org/5ea89dbdf813b7e99e0f66b1.png",
+   "webp": "40b8d43ccddaa9d135258dd928c11451025626bd398b1400356881c1f9a6b5e0"
+  },
+  "public/competition-logos/svk-bfz-regional.png": {
+   "evidence": {},
+   "file_sha256": "5080e3c55e798c6b88ee5a7d867bfc5447fcfe509104023bab678abd88d929d2",
+   "name": "SVK.4.bfz",
+   "page": "TJ Malinovo - ŠK Svätý Jur | V. liga BFZ 8. kolo | SPORTNET (https://sportnet.sme.sk/futbalnet/z/bfz/zapas/686f4e5d35a9a4cf023a9cd1/)",
+   "region": "web",
+   "rights": "no documented grant. Private identification only pending rights and trademark review.",
+   "source_sha256": "07283386ef33a51e6396cc1312addba502412ee4b2bb940e415830d1d79293dc",
+   "targets": [
+    "SVK.4.bfz"
+   ],
+   "type": "organizer",
+   "url": "https://api.sportnet.online/data/ppo/BFZ/7871724c-8250-46f4-b2d4-439624765e3e.jpeg",
+   "webp": "f80f2775b2fd0a559a091521744615fa33ad10fb6a72f69392303bf49cad43cc"
+  },
+  "public/competition-logos/svk-vsfz-regional.png": {
+   "evidence": {},
+   "file_sha256": "ef569bba2a6730aa54fb06d79a3787aa97f22e1217b2558501b780d2ddf78ca3",
+   "name": "SVK.4.vsfz",
+   "page": "VSFZ Admin (https://admin.vsfz.sk/)",
+   "region": "web",
+   "rights": "no documented grant. Private identification only pending rights and trademark review.",
+   "source_sha256": "e76a903d80b0b46379d0946d4ebe0267d6f2ed92141c96b38e063e9a8c217d8a",
+   "targets": [
+    "SVK.4.vsfz"
+   ],
+   "type": "organizer",
+   "url": "https://admin.vsfz.sk/logo.png",
+   "webp": "4031e829b8889ed5f5d0d47609db4eeec20d608790b022d5ad11605d8277a79c"
+  },
+  "public/competition-logos/svk-zsfz-regional.png": {
+   "evidence": {},
+   "file_sha256": "ae8a82183e86e882fc6fd99c53c1fc01974cf391cc709a3fc5afebfaf56f7003",
+   "name": "SVK.4.zsfz",
+   "page": "kvalifikácia výberov ObFZ U14 o Pohár predsedu ZsFZ sk. JV | SPORTNET (https://sportnet.sme.sk/futbalnet/z/zsfz/spravy/kvalifikacia-vyberov-obfz-u14-o-pohar-predsedu-zsfz-sk-jv/)",
+   "region": "web",
+   "rights": "no documented grant. Private identification only pending rights and trademark review.",
+   "source_sha256": "89961ce824b9fe8e04970a826e791d3af7a82653118d934bf4e9ba3d0ff71bd9",
+   "targets": [
+    "SVK.4.zsfz"
+   ],
+   "type": "organizer",
+   "url": "https://mediamanager.ws/media/csm/z/s/f/ZsFZ/98/0b/980b47f5-8d43-4c67-b18e-4493b9a3c3ec.jpg",
+   "webp": "9becd116b1bc951844349d4753eec979275dc3d605e2a13dda695d52956f6edc"
+  },
+  "public/competition-logos/sw0-organizer.png": {
+   "file_sha256": "0306868741c388f6bd0542fc7ea8b9c2f30bdebd46a2036c7fbaf9bb428862b1",
+   "name": "SWE.4.norra%20g%C3%B6taland SWE.4.norra%20svealand SWE.4.norrland SWE.4.s%C3%B6dra%20g%C3%B6taland SWE.4.s%C3%B6dra%20svealand SWE.4.v%C3%A4stra%20g%C3%B6taland SWE.5.mellersta%20g%C3%B6taland SWE.5.mellersta%20norrland SWE.5.mellersta%20svealand SWE.5.nord%C3%B6stra%20g%C3%B6taland SWE.5.nordv%C3%A4stra%20g%C3%B6taland SWE.5.norra%20norrland SWE.5.norra%20svealand SWE.5.s%C3%B6dra%20g%C3%B6taland SWE.5.s%C3%B6dra%20norrland SWE.5.s%C3%B6dra%20svealand SWE.5.syd%C3%B6stra%20g%C3%B6taland SWE.5.sydv%C3%A4stra%20g%C3%B6taland",
+   "page": "Svenska Fotbollförbundet | Kontakt (https://www.mynewsdesk.com/se/svenska_fotbollforbundet/contact_people)",
+   "preview_sha256": "32690dbe291ea32aa230e90f34a836fca969d4eb8759963c3188d7b4abde128c",
+   "targets": [
+    "SWE.4.norra%20g%C3%B6taland",
+    "SWE.4.norra%20svealand",
+    "SWE.4.norrland",
+    "SWE.4.s%C3%B6dra%20g%C3%B6taland",
+    "SWE.4.s%C3%B6dra%20svealand",
+    "SWE.4.v%C3%A4stra%20g%C3%B6taland",
+    "SWE.5.mellersta%20g%C3%B6taland",
+    "SWE.5.mellersta%20norrland",
+    "SWE.5.mellersta%20svealand",
+    "SWE.5.nord%C3%B6stra%20g%C3%B6taland",
+    "SWE.5.nordv%C3%A4stra%20g%C3%B6taland",
+    "SWE.5.norra%20norrland",
+    "SWE.5.norra%20svealand",
+    "SWE.5.s%C3%B6dra%20g%C3%B6taland",
+    "SWE.5.s%C3%B6dra%20norrland",
+    "SWE.5.s%C3%B6dra%20svealand",
+    "SWE.5.syd%C3%B6stra%20g%C3%B6taland",
+    "SWE.5.sydv%C3%A4stra%20g%C3%B6taland"
+   ],
+   "type": "organizer",
+   "url": "https://mnd-assets.mynewsdesk.com/image/upload/c_limit%2Cdpr_auto%2Cf_auto%2Cq_auto%3Agood%2Cw_600/xy6jgmwzluh35zny3jbs",
+   "webp": "446b716cd67d49b0825548e0805f953aa33e8859ed06117c779ca1306fb95da8"
+  },
+  "public/competition-logos/swe-cup.png": {
+   "file_sha256": "16b20a8a27a255283e5bd351acbabcafe3ffbac34d954aaaf60623c7b3b9f690",
+   "name": "SWE.Cup",
+   "page": "Resultados Copa Suecia hoy - Resultados de Fútbol (https://www.resultados-futbol.com/copa_suecia2025/grupo0/minutoaminuto)",
+   "preview_sha256": "8ed7c9e837c0d401a1230afdc64601540ba087907468a5d48e664ff2b1483ed5",
+   "targets": [
+    "SWE.Cup"
+   ],
+   "type": "cup",
+   "url": "https://cdn.resfu.com/media/img/league_logos/copa-sueca.png",
+   "webp": "1f62b6bb411de4b22be61686bfb50c596a673b5aa03a8f147a2ea79e7b0fad2d"
+  },
+  "public/competition-logos/trfa2-organizer.png": {
+   "file_sha256": "65b253c53b0e2766173b54e5112dc3a7d0e53f8eede92c6e08bd280d021fc46e",
+   "name": "TUR.5.1 TUR.5.10 TUR.5.11 TUR.5.12 TUR.5.2 TUR.5.3 TUR.5.4 TUR.5.5 TUR.5.6 TUR.5.7 TUR.5.8 TUR.5.9",
+   "page": "Turkish Football Federation Logo Vector File Free Download | Logowik (https://logowik.com/turkish-football-federation-vector-logo-7895.html)",
+   "preview_sha256": "767d68bef50155dde61603ccc2805845ba3d8d912f63bc9d523150352d8018ad",
+   "targets": [
+    "TUR.5.1",
+    "TUR.5.10",
+    "TUR.5.11",
+    "TUR.5.12",
+    "TUR.5.2",
+    "TUR.5.3",
+    "TUR.5.4",
+    "TUR.5.5",
+    "TUR.5.6",
+    "TUR.5.7",
+    "TUR.5.8",
+    "TUR.5.9"
+   ],
+   "type": "organizer",
+   "url": "https://logowik.com/content/uploads/images/turkish-football-federation2956.jpg",
+   "webp": "1ba01a405c6842eba69e1139c12dc3062e3f093b7f11d99ffdca79ed9fdf560f"
+  },
+  "public/competition-logos/tur-cup.png": {
+   "file_sha256": "becd16373fdb209f4fb4f727e7a514487fa600ab10151c5ad7adbc8e11d67b9d",
+   "name": "TUR.Cup",
+   "page": "Ziraat Türkiye Kupası Logo PNG Vector (AI) Free Download (https://seeklogo.com/vector-logo/369948/ziraat-turkiye-kupasi)",
+   "preview_sha256": "424edffafe56f0f7d7dab48c774626a832d0b461969cf8701d59635e19a4c239",
+   "targets": [
+    "TUR.Cup"
+   ],
+   "type": "cup",
+   "url": "https://images.seeklogo.com/logo-png/36/1/ziraat-turkiye-kupasi-logo-png_seeklogo-369948.png",
+   "webp": "134cab5890ff65cdc10675883d7b1aedadd92b29c2b9c725793d940cb6f4b879"
+  },
+  "public/competition-logos/tur-supercup.png": {
+   "file_sha256": "0e900b8769fad82c435f52acddcae51e559da297277ff89bc8c37cb2493a8165",
+   "name": "TUR.Supercup",
+   "page": "TFF Logo Kullanımları - Lig Logoları TFF (https://www.tff.org/Default.aspx?pageId=1314)",
+   "preview_sha256": "e824f4f9b234c13b95ac6e7a9b4ae2f80f6f89783ae40d2aa65fa6b750409312",
+   "targets": [
+    "TUR.Supercup"
+   ],
+   "type": "cup",
+   "url": "https://www.tff.org/Resources/TFF/Images/Kupalar/SuperKupa/2026/turkcell-super-kupa-2026-dikey.jpg",
+   "webp": "59d9adfa6ab9f9051d40e88edafdb533b72a4ddb8767e0a796819a02dbbfb795"
+  },
+  "public/competition-logos/tur3-groups.png": {
+   "file_sha256": "7e8caa4a06d7b9cfe897a8977e1d431726f652f2150382d6d5381b61238c6649",
+   "name": "TUR.3.red TUR.3.white",
+   "page": "Tff 2. Lig Maçları Hangi Kanalda, Saat Kaçta? - Spor Ekranı (https://www.sporekrani.com/home/league/tff-2.-lig)",
+   "preview_sha256": "c2b3049c1b30829efc319417ad11e341e105b298a700034b7e1efab10ab2964c",
+   "targets": [
+    "TUR.3.red",
+    "TUR.3.white"
+   ],
+   "type": "league",
+   "url": "https://img.yayinekrani.com/leagues/iLm7GE3LBBJRPlaDMzbldVBy8WVhSzR7v3se7hTy.png",
+   "webp": "951ea8494cf3da38382f4a89022369bd781d32ba6721508e97c2d2626fe0420d"
+  },
+  "public/competition-logos/tur4-groups.png": {
+   "file_sha256": "c61f026ded74853e1394e850ca1a7b59ffd02d09abd00057c7b4f3b1ac623d09",
+   "name": "TUR.4.1 TUR.4.2 TUR.4.3 TUR.4.4",
+   "page": "Nesine 3. Lig (@tff3lig_resmi) on X (https://x.com/tff3lig_resmi)",
+   "preview_sha256": "8a8ef0a2fbeaf3bf4081c27a2d32a1dea14d8e6760f0ab2d183c4cf146570aff",
+   "targets": [
+    "TUR.4.1",
+    "TUR.4.2",
+    "TUR.4.3",
+    "TUR.4.4"
+   ],
+   "type": "league",
+   "url": "https://pbs.twimg.com/profile_images/2024087048991465472/k3f0JxUO_400x400.jpg",
+   "webp": "fe3737184dd5be1970f6bd5194f68f611d576f2c1da0edbda164265aac795ec8"
+  },
+  "public/competition-logos/ukr3-groups.png": {
+   "file_sha256": "dfc8c1921b750c940d8e0890ec0dbceeac39b39dca2b1de50e6e75e3520eeba3",
+   "name": "UKR.3.a UKR.3.b",
+   "page": "Рішення Центральної ради ПФЛ щодо матчу плейоф за участю Чернігова і Руха-2 ⚽ Професіональна футбольна ліга України (https://pfl.ua/news/1183)",
+   "preview_sha256": "b8b91a823d186505c3af081a2285b047758ae1b9221958b13467b6ca66344f2f",
+   "targets": [
+    "UKR.3.a",
+    "UKR.3.b"
+   ],
+   "type": "league",
+   "url": "https://pfl.ua/upload/news/2025/682df761f1aa1_Logo_lion_2LEAGE_GREEN.jpg",
+   "webp": "5e2455a32044d4f16dd188f1d07c966b9a811c68442400ac9f8e5f4a8eea70d0"
+  },
+  "research/db150/logos/new/002784af990b1c628feb.png": {
+   "evidence": {},
+   "file_sha256": "495272f16dcec931664af6cf2a1159bfedfa435a075e0afb6eba648291c69610",
+   "id": "002784af990b1c628feb",
+   "name": "Izgrev 93 (Tsarevets)",
+   "page": "Изгрев 93 (Царевец) | bgclubs.eu (https://bgclubs.eu/teams/Izgrev93%28Tsarevets%29)",
+   "region": "web",
+   "rights": "no documented grant. Private identification only pending rights and trademark review.",
+   "source_sha256": "61dcafad2f06a43b81b7fd3c8417129d9259b26df4b0848ce9040960b6a3b3fa",
+   "targets": [
+    "002784af990b1c628feb"
+   ],
+   "type": "club",
+   "url": "https://media.bgclubs.eu/images/logos/10336.png",
+   "webp": "505703c8401968ff085beacb96cdfae1eb1f3f2fcbbcb8ae3aae27d88ad5ab73"
+  },
+  "research/db150/logos/new/004d83569328b4aa77cb.png": {
+   "evidence": {},
+   "file_sha256": "cd0a84976f54a05967c1569e6c184381e231b114f2291fb392a67d34007f5a0c",
+   "id": "004d83569328b4aa77cb",
+   "name": "OFK Straldzha (Straldzha)",
+   "page": "ОФК Стралджа (Стралджа) | bgclubs.eu (https://bgclubs.eu/teams/OFKStraldzha%28Straldzha%29)",
+   "region": "web",
+   "rights": "no documented grant. Private identification only pending rights and trademark review.",
+   "source_sha256": "14c3177bf085729ba78cb79a411469afa537ef8c72366f90ea4f36b11b6718d6",
+   "targets": [
+    "004d83569328b4aa77cb"
+   ],
+   "type": "club",
+   "url": "https://media.bgclubs.eu/images/logos/10636.png",
+   "webp": "f7f91e53d18681794c44d222b25ecd71e2816f6a304d07a54ddf59fcf351a9ea"
+  },
+  "research/db150/logos/new/0052421021c299c9da31.png": {
+   "evidence": {},
+   "file_sha256": "cc31afe504cdb058837d4c3bb96bde76a8398a256fd42cb92b46fd5fcb7a386b",
+   "id": "0052421021c299c9da31",
+   "name": "Avântul Glodeanu-Siliștea",
+   "page": "Asociatia Judeteana de Fotbal Buzau | frf-ajf.ro (https://www.frf-ajf.ro/buzau/echipe/acs-gloria-vadu-pasii-10036.html/competitii)",
+   "region": "web",
+   "rights": "no documented grant. Private identification only pending rights and trademark review.",
+   "source_sha256": "d24a5a9646e4aaacda1b06471de6fe75af6e11f8e4fb6562e63c66fa9aabe9d6",
+   "targets": [
+    "0052421021c299c9da31"
+   ],
+   "type": "club",
+   "url": "https://www.frf-ajf.ro/upload/echipe/11600.jpg",
+   "webp": "65613e687e1facde2fc1675908261a1e3be39f6517f8c0493f1c80e0f24fba73"
+  },
+  "research/db150/logos/new/008535c7f87e64389dc3.png": {
+   "evidence": {},
+   "file_sha256": "9ba4c80c39e7d7f830890bb03c27ffc4a95e29d7a2c927fafe5f7264038e44c6",
+   "id": "008535c7f87e64389dc3",
+   "name": "Ghergheleu",
+   "page": "Asociatia Judeteana de Fotbal Vaslui | frf-ajf.ro (https://www.frf-ajf.ro/vaslui/competitii-fotbal/liga-5-vaslui-ii-est-6138/viitorul-vleni-5948.html)",
+   "region": "web",
+   "rights": "no documented grant. Private identification only pending rights and trademark review.",
+   "source_sha256": "6bc5bd6369432c4b31a6d8da9be1082c8e7d7b821161c6a88a02c3cefe0d1f25",
+   "targets": [
+    "008535c7f87e64389dc3"
+   ],
+   "type": "club",
+   "url": "https://www.frf-ajf.ro/upload/echipe/6924.jpg",
+   "webp": "7ad10da6069324e45f816ccc51a217c0bfa3d85f44221119461055337ca516b0"
+  },
+  "research/db150/logos/new/0098b6e9dbfcafbd5562.png": {
+   "evidence": {},
+   "file_sha256": "a7f575bbc9316abda6f9b00148e0fa3ab5ebdd4cfe76727b62ed29bf1d37b658",
+   "id": "0098b6e9dbfcafbd5562",
+   "name": "Beloslav 1918 (Beloslav)",
+   "page": "Белослав 1918 (Белослав) | bgclubs.eu (https://bgclubs.eu/teams/Beloslav1918%28Beloslav%29)",
+   "region": "web",
+   "rights": "no documented grant. Private identification only pending rights and trademark review.",
+   "source_sha256": "f04e9b3db74b1bd09ec41bcc7ccb9da13cf43a1ec6b152456985aa6f4c7bbade",
+   "targets": [
+    "0098b6e9dbfcafbd5562"
+   ],
+   "type": "club",
+   "url": "https://media.bgclubs.eu/images/logos/oldlogos/11023/0f95c8dce4986320fb58ed7e169a7a92.png",
+   "webp": "6ddef886b1aa92f45e940fa5850251f3c4a42b6bb9831f5d2dfc9a608721e1b1"
+  },
+  "research/db150/logos/new/01be43f4d1a38e7fae33.png": {
+   "evidence": {},
+   "file_sha256": "2f114871e7e93d8f372c4978afd18d50bf7836a84d209309e975a7416065eff8",
+   "id": "01be43f4d1a38e7fae33",
+   "name": "Tântava",
+   "page": "Asociatia Judeteana de Fotbal Giurgiu | frf-ajf.ro (https://www.frf-ajf.ro/giurgiu/echipe/afc-tacircntava-2-9459.html/jucatori)",
+   "region": "web",
+   "rights": "no documented grant. Private identification only pending rights and trademark review.",
+   "source_sha256": "75d78ae0082b0448e2b73a08e6bb29c986deec38cb746bead13b4e85dc2f3e15",
+   "targets": [
+    "01be43f4d1a38e7fae33"
+   ],
+   "type": "club",
+   "url": "https://www.frf-ajf.ro/upload/echipe/9459.jpg",
+   "webp": "2b700227ef2fcb9cf1188028169feeb00c6884abd610c556e01b7b47d4c0f82d"
+  },
+  "research/db150/logos/new/01e4a02fefef38ef956d.png": {
+   "file_sha256": "0dab2c5932677b847643770ba1dff092ebd3f0152fa4d8eacdc76d79fed1e20a",
+   "id": "01e4a02fefef38ef956d",
+   "name": "Mrągowia Mrągowo",
+   "page": "MKS Mrągowia Mrągowo Logo PNG Vector (EPS) Free Download (https://seeklogo.com/vector-logo/197729/mks-mragowia-mragowo)",
+   "preview_sha256": "da664118dd21e6e5ba3944209de8ea385a0926701459227c8e207dc99460de8c",
+   "targets": [
+    "01e4a02fefef38ef956d"
+   ],
+   "type": "club",
+   "url": "https://images.seeklogo.com/logo-png/19/1/mks-mragowia-mragowo-logo-png_seeklogo-197729.png",
+   "webp": "a52d475ac2d70f96c4e8dfdf8341193f015c61ced01dea206c093d1a0e116ea7"
+  },
+  "research/db150/logos/new/01eef07144bc2578fea3.png": {
+   "evidence": {},
+   "file_sha256": "0eaaa544ec2deca2982de9995a305bfb58db867dccdea89278bc1cc8e33a49f1",
+   "id": "01eef07144bc2578fea3",
+   "name": "ΑΟ ΝΕΩΝ ΤΡΙΠΟΛΗΣ",
+   "page": "Νέοι Τρίπολης: «Ο αγώνας με την Τεγέα περνάει σε δεύτερη μοίρα, Γιώργο είμαστε δίπλα σου» | Arcadia Portal (https://www.arcadiaportal.gr/news/neoi-tripolis-o-agonas-me-tin-tegea-pernaei-se-deyteri-moira-giorgo-eimaste-dipla-soy)",
+   "region": "web",
+   "rights": "no documented grant. Private identification only pending rights and trademark review.",
+   "source_sha256": "183a5fd2f3136900d6a0ebcdfef163620e549de3fc23d7df205e173d3082cc2c",
+   "targets": [
+    "01eef07144bc2578fea3"
+   ],
+   "type": "club",
+   "url": "https://www.arcadiaportal.gr/sites/default/files/field/image/neoi_tripolis_logo.jpg",
+   "webp": "62959a5e5576310718efc81299260498d0d862fec07328b3f5127ff4ab7a4e5e"
+  },
+  "research/db150/logos/new/02653fbbd3a8982fcae0.png": {
+   "evidence": {
+    "path": "logos/turkey/1461_Trabzon_FK.svg",
+    "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+   },
+   "file_sha256": "a1666a2e892a8aa9b347649ab2e2915a3caa8421e5f0ed8887d38f01606919c5",
+   "id": "02653fbbd3a8982fcae0",
+   "name": "1461 Trabzon",
+   "page": "https://football-logos.cc/turkey/1461-trabzon",
+   "region": "JoseArroyave",
+   "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+   "source_sha256": "06d4631a07e7982f2a9bd4a9af02d1e59225689cc03b18c4a36ebf6fd202237b",
+   "targets": [
+    "02653fbbd3a8982fcae0"
+   ],
+   "type": "club",
+   "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/turkey/1461_Trabzon_FK.svg",
+   "webp": "500f5b38e45c2d712381851e91a4d5bcb143249ea5113955dfa00f521047271c"
+  },
+  "research/db150/logos/new/029400e3346679527441.png": {
+   "evidence": {},
+   "file_sha256": "682ce474f721d6189c16c6970c3421f95c3b4b0d2dcede44e896869efc1fca35",
+   "id": "029400e3346679527441",
+   "name": "ΑΤΡΟΜΗΤΟΣ ΜΕΤ/ΣΗΣ",
+   "page": "As Atromitos Logo PNG Vectors Free Download (https://seeklogo.com/free-vector-logos/as-atromitos)",
+   "region": "web",
+   "rights": "no documented grant. Private identification only pending rights and trademark review.",
+   "source_sha256": "cc0d02e113ca49cde55cd35ee6754b706a8beb6c62157b9fd7f78bfecd9f0f5a",
+   "targets": [
+    "029400e3346679527441"
+   ],
+   "type": "club",
+   "url": "https://images.seeklogo.com/logo-png/62/1/as-atromitos-metamorfosis-logo-png_seeklogo-625285.png",
+   "webp": "10b4c45098e49d9673cbc05f7e8c3ffe7addf7d7819cd9e000bd5192bd26b829"
+  },
+  "research/db150/logos/new/0298d88dd1a85932efd2.png": {
+   "evidence": {},
+   "file_sha256": "99fbfda6bd782facfb8e60616e582ae82ef5d432716f83532a307e27a9c08b0b",
+   "id": "0298d88dd1a85932efd2",
+   "name": "Unia Turza Śląska",
+   "page": "Search: unia Logo PNG Vectors Free Download (https://seeklogo.com/search?q=unia)",
+   "region": "web",
+   "rights": "no documented grant. Private identification only pending rights and trademark review.",
+   "source_sha256": "efea153faad8a13e7359e12646f80a30282b1f3955e7446ed296b16b90ae91fd",
+   "targets": [
+    "0298d88dd1a85932efd2"
+   ],
+   "type": "club",
+   "url": "https://images.seeklogo.com/logo-png/32/1/lks-unia-turza-slaska-logo-png_seeklogo-321291.png",
+   "webp": "701fe147d333ef462c46f89d4f957b3805bcb04f4b53e38f316ff7809b1ab13c"
+  },
+  "research/db150/logos/new/02a44d85d934b5c53aec.png": {
+   "evidence": {},
+   "file_sha256": "f069cc054db01a1f6350982c43499ffe9cb9c0cc438ab21b6b64a1644d654c0e",
+   "id": "02a44d85d934b5c53aec",
+   "name": "MANİSASPOR",
+   "page": "Manisaspor logo, Vector Logo of Manisaspor brand free download (eps, ai, png, cdr) formats (https://www.logotypes101.com/logo/manisaspor)",
+   "region": "web",
+   "rights": "no documented grant. Private identification only pending rights and trademark review.",
+   "source_sha256": "837ac4517c775897f17196ac7bfe8e9766c8b26283a4c0576c5a245e761afe85",
+   "targets": [
+    "02a44d85d934b5c53aec"
+   ],
+   "type": "club",
+   "url": "https://www.logotypes101.com/logos/611/51B4D3BBDD5B5E08295C84EBCCE18E9E/logo_manisaspor_con.png",
+   "webp": "e02db6fca5ea8fad41131b1461ed12b7f2f03178f310c747c1208fdbe5045b83"
+  },
+  "research/db150/logos/new/03039d97c33278563a8e.png": {
+   "evidence": {},
+   "file_sha256": "7bed1bf56ec6e64c2d6e23b4720382a672ca06c11188c7f0f7fe4f5e38e596d6",
+   "id": "03039d97c33278563a8e",
+   "name": "Pravets (Pravets)",
+   "page": "Правец (Правец) | bgclubs.eu (https://bgclubs.eu/teams/Pravets%28Pravets%29)",
+   "region": "web",
+   "rights": "no documented grant. Private identification only pending rights and trademark review.",
+   "source_sha256": "52c817334d006d6be286d7ca11bfe9567256e5bd28a96599f85c50afa23f4694",
+   "targets": [
+    "03039d97c33278563a8e"
+   ],
+   "type": "club",
+   "url": "https://media.bgclubs.eu/images/logos/oldlogos/10368/f5f66c11b4e0e5da6cd1f1b26109c407.png",
+   "webp": "b0244f7ddde317a7cfb7ff1fcd4ba20f4c2f7f8f0638854f799ae6b87be6e0bc"
+  },
+  "research/db150/logos/new/037d42e728f79e7ff8db.png": {
+   "evidence": {},
+   "file_sha256": "fcf1745e050ea3c5bcb673e3c67cc67aace7460eb4a08943fb91d22beca99a4d",
+   "id": "037d42e728f79e7ff8db",
+   "name": "Polonia Golina",
+   "page": "Baza Herbów Wielkopolskiego ZPN (https://wielkopolskizpn.pl/baza-herbow-wielkopolskiego-zpn)",
+   "region": "web",
+   "rights": "no documented grant. Private identification only pending rights and trademark review.",
+   "source_sha256": "3f5bc0eae464640bfdf0d9ee8accea41cbfe86e293a53e25c0ac179c0449d731",
+   "targets": [
+    "037d42e728f79e7ff8db"
+   ],
+   "type": "club",
+   "url": "https://wielkopolskizpn.pl/files/document/314/fc-polonia-golina-png-951.png",
+   "webp": "3b6c54a834bc83f9c427c84783594a149a7369305d08b71a74120b3bafcccaed"
+  },
+  "research/db150/logos/new/039f0fdcf0110bfce0f4.png": {
+   "evidence": {},
+   "file_sha256": "4aa0f6d21e85067130b4c57e972d913bdeda570847da493aa623849ac6229c3f",
+   "id": "039f0fdcf0110bfce0f4",
+   "name": "Ustrem 2020 (Pet mogili)",
+   "page": "Устрем 2020 (Пет могили) | bgclubs.eu (https://bgclubs.eu/teams/Ustrem2020%28Petmogili%29)",
+   "region": "web",
+   "rights": "no documented grant. Private identification only pending rights and trademark review.",
+   "source_sha256": "75a68a08a4b44be25d4f3d0290007de0505cfd03275ac0c37a07796c7063f5f4",
+   "targets": [
+    "039f0fdcf0110bfce0f4"
+   ],
+   "type": "club",
+   "url": "https://media.bgclubs.eu/images/logos/11026.png",
+   "webp": "218f0a5ba490c5bac7e867a960e83fec68ff47b5b529b016516a6bc87c17e780"
+  },
+  "research/db150/logos/new/043272ac696d2b437757.png": {
+   "evidence": {},
+   "file_sha256": "b4d176179a61e9af7cd97815fb724039168163187076b6ec6ff6bdfe800aa97b",
+   "id": "043272ac696d2b437757",
+   "name": "Piast Iłowa",
+   "page": "ks piast ai | UIDownload (https://www.uidownload.com/es/vector-ddxhj)",
+   "region": "web",
+   "rights": "no documented grant. Private identification only pending rights and trademark review.",
+   "source_sha256": "975bedcd1002d660e563847fd8c3adf3b8cb37234d5e1cf4209929f3e29d13e8",
+   "targets": [
+    "043272ac696d2b437757"
+   ],
+   "type": "club",
+   "url": "https://u7.uidownload.com/vector/448/1013/vector-mlks-piast-ilowa-svg-eps.jpg",
+   "webp": "8a9bd09d6808cab2469e3e2b6db7c3b61825377d696ba6029883f3864d8b5ab1"
+  },
+  "research/db150/logos/new/04a5d58dc0354424b1d3.png": {
+   "evidence": {},
+   "file_sha256": "e3726775cea988441240121b5dbcd3455d1184699393d2dc8f5e20516c1388f4",
+   "id": "04a5d58dc0354424b1d3",
+   "name": "Watra Białka Tatrzańska",
+   "page": "LKS Watra Białka Tatrzańska Logo PNG Vector (SVG) Free Download (https://seeklogo.com/vector-logo/234663/lks-watra-bialka-tatrzanska)",
+   "region": "web",
+   "rights": "no documented grant. Private identification only pending rights and trademark review.",
+   "source_sha256": "693a1c693284ce2eaabd1085361c80a99a4d26d7b289f8d3f4506d454317e5a7",
+   "targets": [
+    "04a5d58dc0354424b1d3"
+   ],
+   "type": "club",
+   "url": "https://images.seeklogo.com/logo-png/23/1/lks-watra-bialka-tatrzanska-logo-png_seeklogo-234663.png",
+   "webp": "5766ea7eca54407b02085368a900b00d66804a9a8be47a3895904bf3c179e290"
+  },
+  "research/db150/logos/new/0565a684fa763c654e4d.png": {
+   "evidence": {},
+   "file_sha256": "9815ed4070c6a2afb2c5e2b393725c2eb9fd5f80923dc8d40bb3074196a72e1d",
+   "id": "0565a684fa763c654e4d",
+   "name": "Lublinianka Lublin",
+   "page": "WKS Lublinianka Lublin logo, Vector Logo of WKS Lublinianka Lublin brand free download (eps, ai, png, cdr) formats (https://www.logotypes101.com/logo/wks-lublinianka-lublin)",
+   "region": "web",
+   "rights": "no documented grant. Private identification only pending rights and trademark review.",
+   "source_sha256": "63c0ef6f5f26eb07ba05dfd20e6ad811fa7fc9a185fad1a79a3594d1a2c99a73",
+   "targets": [
+    "0565a684fa763c654e4d"
+   ],
+   "type": "club",
+   "url": "https://www.logotypes101.com/logos/872/EF02A8273F5E5A3C6322DA4C78F92F99/WKS_Lublinianka_Lublin.png",
+   "webp": "04d41217bebb9384f8b4f0b8dcd5adea1e441706560a747e81f7b74df3d5003f"
+  },
+  "research/db150/logos/new/05e8677b303af2e6328b.png": {
+   "evidence": {},
+   "file_sha256": "e9f82302d5b80f0bfc239b49705fc714ef36375e2e563f6634dda1c551331c71",
+   "id": "05e8677b303af2e6328b",
+   "name": "Chemik Police",
+   "page": "Główna (https://www.chemik.police.pl/)",
+   "region": "web",
+   "rights": "no documented grant. Private identification only pending rights and trademark review.",
+   "source_sha256": "1d348bb649fe54b8bd7b576a6551685da685de0f1bd4eeb62220bb194e48a8ee",
+   "targets": [
+    "05e8677b303af2e6328b"
+   ],
+   "type": "club",
+   "url": "https://www.chemik.police.pl/images/Chemik_strona900x600.jpg",
+   "webp": "1395baf00c9ff7657c155952f84945c2db85da3649740793cb3a251084164af0"
+  },
+  "research/db150/logos/new/0f02f5615d3f5243da97.png": {
+   "evidence": {},
+   "file_sha256": "fddb00ab7845bca7b135b8e012e809dd689f2260948a1007552b358d85f43437",
+   "id": "0f02f5615d3f5243da97",
+   "name": "KAYSERİ ŞEKERSPOR",
+   "page": "PGL’de 2026-2027 sezonu grupları belli oldu: Kayseri Şekerspor ve Kocasinan Şimşekspor 3. grupta (https://12punto.com.tr/spor/pglde-2026-2027-sezonu-gruplari-belli-oldu-kayseri-sekerspor-ve-kocasinan-simsekspor-3-grupta-154057)",
+   "region": "web",
+   "rights": "no documented grant. Private identification only pending rights and trademark review.",
+   "source_sha256": "c05926cec5f0c2cb73aaaab6874727d2e9d0eda3372a3be23bc82c939b91b478",
+   "targets": [
+    "0f02f5615d3f5243da97"
+   ],
+   "type": "club",
+   "url": "https://i.12punto.com.tr/Archive/2026/10/1/101016230-pglde-2026-2027-sezonu-gruplari-belli-oldu-kayseri-sekerspor-ve-kocasinan-simsekspor-3.-grupta-govde-0.jpg",
+   "webp": "d78270faff619e9fb505a5ba6612d1b53d9d5b4297e699172768833798bf5eaa"
+  },
+  "research/db150/logos/new/108438d6555a57c0a6f4.png": {
+   "evidence": {},
+   "file_sha256": "e636ac1cfb2e290410101283e672b213a74b4f96000145cc234a89ab24e70b67",
+   "id": "108438d6555a57c0a6f4",
+   "name": "GENÇLİK MİMAR SİNAN SPOR",
+   "page": "FutbolLogo.Com - Türkiye'nin En Büyük Futbol Kulüpleri Logo Arşivi (https://www.futbollogo.com/takim.php?id=3735)",
+   "region": "web",
+   "rights": "no documented grant. Private identification only pending rights and trademark review.",
+   "source_sha256": "d27585693d5ad4ed6f8c046073aa364b5e5d87042b0489f272399d884a6abc3e",
+   "targets": [
+    "108438d6555a57c0a6f4"
+   ],
+   "type": "club",
+   "url": "https://www.futbollogo.com/resimler/logolar/genclikmimarsinansk.png",
+   "webp": "ada1c76e6325766f544f829a059c8bda61467f7020e91a9d934b1570f01dc0f3"
+  },
+  "research/db150/logos/new/10da34a499dcff368511.png": {
+   "evidence": {},
+   "file_sha256": "5d5a344cc13b747371f5994aa2977f9b34ea415078dc93e8382e304479ea73ac",
+   "id": "10da34a499dcff368511",
+   "name": "BALIKESİR YILDIZ SPOR",
+   "page": "Balıkesir Yıldız Spor Logo PNG Vector (EPS,  PDF) Free Download (https://seeklogo.com/vector-logo/630868/balikesir-yildiz-spor)",
+   "region": "web",
+   "rights": "no documented grant. Private identification only pending rights and trademark review.",
+   "source_sha256": "6f9b65b2fb20346bc361f4684c1a70d9dc9f8d239ebfc17c325c4d6306dd5759",
+   "targets": [
+    "10da34a499dcff368511"
+   ],
+   "type": "club",
+   "url": "https://images.seeklogo.com/logo-png/63/1/balikesir-yildiz-spor-logo-png_seeklogo-630868.png",
+   "webp": "5f82d47b653460b676681bd20af3f064e9a317eda75fc5422d215933927789e3"
+  },
+  "research/db150/logos/new/1136231cbea9dafecdb9.png": {
+   "evidence": {},
+   "file_sha256": "39a40813e64da898d91eed595da6ddad9a291b581626020101540bd28dabe6a3",
+   "id": "1136231cbea9dafecdb9",
+   "name": "KOCA SİNAN ŞİMŞEK SPOR",
+   "page": "FutbolLogo.Com - Türkiye'nin En Büyük Futbol Kulüpleri Logo Arşivi (https://www.futbollogo.com/takim.php?id=3046)",
+   "region": "web",
+   "rights": "no documented grant. Private identification only pending rights and trademark review.",
+   "source_sha256": "7c2b42810b426685816de9ab06d1dcc230557b3a3c392d564de77082ee34b578",
+   "targets": [
+    "1136231cbea9dafecdb9"
+   ],
+   "type": "club",
+   "url": "https://www.futbollogo.com/resimler/logolar/kocasinansimsekspor.png",
+   "webp": "68bb3cbfb43cbf2ae8715b6420eb6616ef55baaa9b271d4b8353829e36d6aeb8"
+  },
+  "research/db150/logos/new/129de11dfd8946c34634.png": {
+   "evidence": {
+    "path": "logos/turkey/Karacabey_Belediye_Spor.svg",
+    "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+   },
+   "file_sha256": "8796a48936877c4b308dd6664f894c0c55f4364efd895ee3947d6e6a7be725e1",
+   "id": "129de11dfd8946c34634",
+   "name": "Karacabey Belediyespor",
+   "page": "https://football-logos.cc/turkey/karacabey-belediye-spor",
+   "region": "JoseArroyave",
+   "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+   "source_sha256": "d5a1f0600ed452bd112bb88715d3c8cc1f0e42ffcdabc75e641f04de36760056",
+   "targets": [
+    "129de11dfd8946c34634"
+   ],
+   "type": "club",
+   "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/turkey/Karacabey_Belediye_Spor.svg",
+   "webp": "b417eceb9fd6c6c635cd5c96b646ee8dd44b34dce7c6728f0b92f8adf5611628"
+  },
+  "research/db150/logos/new/15df39bc5eab77bf8092.png": {
+   "evidence": {
+    "path": "logos/iceland/Höttur.svg",
+    "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+   },
+   "file_sha256": "83fbf299c4dae348aa0c4cb677943fbc32ea53e2ca7d1726093dae8e71044589",
+   "id": "15df39bc5eab77bf8092",
+   "name": "Höttur",
+   "page": "https://football-logos.cc/iceland/hottur",
+   "region": "JoseArroyave",
+   "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+   "source_sha256": "2ea72cbc1afcd243209feaf828b6f24b08ea4d864fae4d12a08ce287446ef375",
+   "targets": [
+    "15df39bc5eab77bf8092"
+   ],
+   "type": "club",
+   "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/iceland/H%C3%B6ttur.svg",
+   "webp": "b8626855db3ddb375831b56a408875efd339e89a0c378dc879791246059d6d42"
+  },
+  "research/db150/logos/new/1e1e35b091b3b445710f.png": {
+   "evidence": {
+    "path": "logos/turkey/Şanlıurfaspor.svg",
+    "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+   },
+   "file_sha256": "f1f2d4867d2b37f5160d923b4866c04a3b81393c1f47a90ebd85a931df15ce73",
+   "id": "1e1e35b091b3b445710f",
+   "name": "Şanlıurfaspor",
+   "page": "https://football-logos.cc/turkey/sanliurfaspor",
+   "region": "JoseArroyave",
+   "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+   "source_sha256": "05cc4a535f5fe5b55b21bb84c58ef6188b7e8592cc63491bf51a828ec57f8fb1",
+   "targets": [
+    "1e1e35b091b3b445710f"
+   ],
+   "type": "club",
+   "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/turkey/%C5%9Eanl%C4%B1urfaspor.svg",
+   "webp": "de79434055fef015e8bf8ac53d1e8feb92c742d7cef14c430600c8f697886fff"
+  },
+  "research/db150/logos/new/21c1cbfec3db39bf3f93.png": {
+   "evidence": {
+    "path": "logos/turkey/Ankara_Demirspor.svg",
+    "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+   },
+   "file_sha256": "453b703a5f1f2f0e3977b02c658b5c90fe421e403903f4f28a282ce61b14ce2b",
+   "id": "21c1cbfec3db39bf3f93",
+   "name": "Ankara Demirspor",
+   "page": "https://football-logos.cc/turkey/ankara-demirspor",
+   "region": "JoseArroyave",
+   "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+   "source_sha256": "5bc4e1c03ea123c69841abe3700e8092dfb96939ec436b4eb3b5886257de9a06",
+   "targets": [
+    "21c1cbfec3db39bf3f93"
+   ],
+   "type": "club",
+   "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/turkey/Ankara_Demirspor.svg",
+   "webp": "fade3e6d0383baff82771063289f8baa5529e4a8b374aca95dfd13ac2f0ad3ca"
+  },
+  "research/db150/logos/new/293fba098d7229ac07c2.png": {
+   "file_sha256": "7834712408e2b6eac84ba85002b194b3d2c954728a30a9cea53d913617858ab4",
+   "id": "293fba098d7229ac07c2",
+   "name": "AKS Strzegom",
+   "page": "Strzegom Logo PNG Vectors Free Download (https://seeklogo.com/free-vector-logos/strzegom)",
+   "preview_sha256": "87afc42b4d4c7afa1991deb2f975676cae71f825eb7d5455737458c2e588e7c5",
+   "targets": [
+    "293fba098d7229ac07c2"
+   ],
+   "type": "club",
+   "url": "https://images.seeklogo.com/logo-png/50/1/aks-strzegom-logo-png_seeklogo-509841.png",
+   "webp": "cfd20150fcd8166ed4c5bb4bbd85c5dd40a2ea62a1c75b2d6355b79c93ac7075"
+  },
+  "research/db150/logos/new/2b7fb8b09ee6583a2374.png": {
+   "evidence": {
+    "path": "logos/turkey/Aliağa_FK.svg",
+    "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+   },
+   "file_sha256": "614623a3e602b123219d11feb17cf07bf2e9520177875de04603e159cabc1ab3",
+   "id": "2b7fb8b09ee6583a2374",
+   "name": "Aliağa",
+   "page": "https://football-logos.cc/turkey/aliaga-fk",
+   "region": "JoseArroyave",
+   "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+   "source_sha256": "1ec790f8332088788e8322a2d67172946251c0b921542fab850eac4ef4ea3ec2",
+   "targets": [
+    "2b7fb8b09ee6583a2374"
+   ],
+   "type": "club",
+   "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/turkey/Alia%C4%9Fa_FK.svg",
+   "webp": "f66748dcf3b0a9b645d4b51cbb079b7f2de0abc405c7bab5e977408c1769b0bf"
+  },
+  "research/db150/logos/new/2c625f090789f6454cb3.png": {
+   "evidence": {
+    "path": "logos/sweden/IFK_Mora_FK.svg",
+    "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+   },
+   "file_sha256": "4c211699daad1ff8a3fedadce7b60cf20965724df918a382aa27ea0234ae30e8",
+   "id": "2c625f090789f6454cb3",
+   "name": "IFK Mora FK",
+   "page": "https://football-logos.cc/sweden/ifk-mora-fk",
+   "region": "JoseArroyave",
+   "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+   "source_sha256": "2482657b15584b89c8518a3b2d0be6038c87ceff7d15c78ef71502d9eae63bf3",
+   "targets": [
+    "2c625f090789f6454cb3"
+   ],
+   "type": "club",
+   "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/sweden/IFK_Mora_FK.svg",
+   "webp": "6fc4afc05fa00f4c9419432779b1be002e16570348c85c9bee2b5a745d2a19ad"
+  },
+  "research/db150/logos/new/3135921fd4968c0b2be4.png": {
+   "evidence": {
+    "path": "logos/turkey/Kırklarelispor.svg",
+    "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+   },
+   "file_sha256": "f638fdab5f6e13195c7d47dd54ec798f4d18d223c77e05064daad16f4fbd0d1e",
+   "id": "3135921fd4968c0b2be4",
+   "name": "Kırklarelispor",
+   "page": "https://football-logos.cc/turkey/kirklarelispor",
+   "region": "JoseArroyave",
+   "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+   "source_sha256": "948648d4c2fba21e36521c758d43af76a33ee9fbcf0a04f5429f578aac92b351",
+   "targets": [
+    "3135921fd4968c0b2be4"
+   ],
+   "type": "club",
+   "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/turkey/K%C4%B1rklarelispor.svg",
+   "webp": "21e1aa1dfa67ea7197a337f833e25505b8a85e1fcebb7571af91b5ee4b2a4106"
+  },
+  "research/db150/logos/new/34c1b4f11bb79077a354.png": {
+   "evidence": {
+    "path": "logos/turkey/Diyarbakırspor.svg",
+    "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+   },
+   "file_sha256": "63523deee6f808e7dd769a5561a58ad6842052e61369e52a4c482e956d4d686c",
+   "id": "34c1b4f11bb79077a354",
+   "name": "DİYARBAKIRSPOR",
+   "page": "https://football-logos.cc/turkey/diyarbakirspor",
+   "region": "JoseArroyave",
+   "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+   "source_sha256": "28583439b0a411045ea65bddd3d1b9296fe5cd1829ae55d4e379418b876e02de",
+   "targets": [
+    "34c1b4f11bb79077a354"
+   ],
+   "type": "club",
+   "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/turkey/Diyarbak%C4%B1rspor.svg",
+   "webp": "17de81aee302d7276afc6b21a5f74364201cacacb95f112010fddedc9c3e7fe5"
+  },
+  "research/db150/logos/new/36bffbec56b8e669b403.png": {
+   "evidence": {
+    "path": "logos/turkey/Güzide_Gebzespor.svg",
+    "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+   },
+   "file_sha256": "deeb70dfc3671a89e9d317710c947edb922921fc128695e4335aa077079e10e1",
+   "id": "36bffbec56b8e669b403",
+   "name": "Güzide Gebzespor",
+   "page": "https://football-logos.cc/turkey/guzide-gebzespor",
+   "region": "JoseArroyave",
+   "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+   "source_sha256": "39c0e04279a385a911f80a9e84f18bd7e8b208765f267b0a504bc33f6c47159b",
+   "targets": [
+    "36bffbec56b8e669b403"
+   ],
+   "type": "club",
+   "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/turkey/G%C3%BCzide_Gebzespor.svg",
+   "webp": "b4836e3b644b467a206d1e75ba729a840209a68e51ade8332935e6f7dcd85de1"
+  },
+  "research/db150/logos/new/4aaaa8637932e303264e.png": {
+   "evidence": {
+    "path": "logos/iceland/DalvíkReynir.svg",
+    "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+   },
+   "file_sha256": "731cb78500ca836abeb86eb074d02160a6badd52bff4765a23ed8d5abee0ab95",
+   "id": "4aaaa8637932e303264e",
+   "name": "Dalvík/Reynir",
+   "page": "https://football-logos.cc/iceland/dalvik-reynir",
+   "region": "JoseArroyave",
+   "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+   "source_sha256": "8a1e94263e612160aef76e087b5166be906f4584200aa47642d267c8578b56f4",
+   "targets": [
+    "4aaaa8637932e303264e"
+   ],
+   "type": "club",
+   "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/iceland/Dalv%C3%ADkReynir.svg",
+   "webp": "1443663f18b6ff00561f30da0ea54f291d7cd0129dcff495ec0d72d063bb2126"
+  },
+  "research/db150/logos/new/4b34c3283dd1da9433db.png": {
+   "evidence": {
+    "path": "logos/turkey/Somaspor.svg",
+    "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+   },
+   "file_sha256": "6aab6c8f313b02383af4e857c266b06a7d4c87bdf45eab876152f1289fecb9cd",
+   "id": "4b34c3283dd1da9433db",
+   "name": "Somaspor",
+   "page": "https://football-logos.cc/turkey/somaspor",
+   "region": "JoseArroyave",
+   "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+   "source_sha256": "5881e60b9dcd8842d022e8d673a37ea526b8afda560746efd826d4b285f3208f",
+   "targets": [
+    "4b34c3283dd1da9433db"
+   ],
+   "type": "club",
+   "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/turkey/Somaspor.svg",
+   "webp": "12d44b85d9aeb92df9594487d8bc4abc80b8e1234c61dd9cb16cf434e0df5dab"
+  },
+  "research/db150/logos/new/4bac0c751dd663510708.png": {
+   "evidence": {
+    "path": "logos/turkey/68_Aksaray_Belediyespor.svg",
+    "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+   },
+   "file_sha256": "6d6f5c51438ce84ef273159d01b3d561e2b99e0634ae6e200519388c39242982",
+   "id": "4bac0c751dd663510708",
+   "name": "68 Aksaray Belediyespor",
+   "page": "https://football-logos.cc/turkey/68-aksaray-belediyespor",
+   "region": "JoseArroyave",
+   "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+   "source_sha256": "81793034db5bb8487b549220c8aa8d8059f99ecfad670ad58c677e639914de95",
+   "targets": [
+    "4bac0c751dd663510708"
+   ],
+   "type": "club",
+   "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/turkey/68_Aksaray_Belediyespor.svg",
+   "webp": "d3204e17eb8183b4bdfdb1f267569e7eb5f50d70046233957ab5ae18e416366b"
+  },
+  "research/db150/logos/new/4e2b3df0d640e5d717cc.png": {
+   "evidence": {
+    "path": "logos/turkey/Sebat_Gençlik_Spor.svg",
+    "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+   },
+   "file_sha256": "3c8e6d57066573497b5aa643c8bf204256bd3ffbd07d6e88ebdca2603b8657ef",
+   "id": "4e2b3df0d640e5d717cc",
+   "name": "Sebat Gençlikspor",
+   "page": "https://football-logos.cc/turkey/sebat-genclik-spor",
+   "region": "JoseArroyave",
+   "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+   "source_sha256": "f9e4296894ae007654053c997153928cb73dd18e0ad7640b84227ec09b642be3",
+   "targets": [
+    "4e2b3df0d640e5d717cc"
+   ],
+   "type": "club",
+   "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/turkey/Sebat_Gen%C3%A7lik_Spor.svg",
+   "webp": "7ed93688fce25b471cfdf20c897c88ba893e6dfdc080a15743e21034efc259c2"
+  },
+  "research/db150/logos/new/4e3aa438819462377010.png": {
+   "evidence": {
+    "path": "logos/turkey/Aydınspor.svg",
+    "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+   },
+   "file_sha256": "3923c2a90500af570ba4f58fb24fb804df0ddef549e723913ad731a91f20f1bd",
+   "id": "4e3aa438819462377010",
+   "name": "AYDINSPOR",
+   "page": "https://football-logos.cc/turkey/aydinspor",
+   "region": "JoseArroyave",
+   "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+   "source_sha256": "8993fa70053ffa89920ae94d7fe81057a776b324f39ffbb32e34554ce2404b8a",
+   "targets": [
+    "4e3aa438819462377010"
+   ],
+   "type": "club",
+   "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/turkey/Ayd%C4%B1nspor.svg",
+   "webp": "c2b1e79f1c32eab63b8e62169d62a295da4d827d7ba2d73ecd60231538e8e999"
+  },
+  "research/db150/logos/new/52b9c306c29a96273a02.png": {
+   "evidence": {
+    "path": "logos/sweden/Vallentuna_BK.svg",
+    "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+   },
+   "file_sha256": "8d6d78e20611244aa875692f19aac1084cb8958df8fd864d72aac006f09f24d4",
+   "id": "52b9c306c29a96273a02",
+   "name": "Vallentuna BK",
+   "page": "https://football-logos.cc/sweden/vallentuna-bk",
+   "region": "JoseArroyave",
+   "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+   "source_sha256": "df90d2cdf33e480de85aa0c7eaf3e26030fbce51a86765c2a82d221237e7f6c1",
+   "targets": [
+    "52b9c306c29a96273a02"
+   ],
+   "type": "club",
+   "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/sweden/Vallentuna_BK.svg",
+   "webp": "b7dbc651de1ecb4832c8ae0f95a81f96d4f0baf4ffaf3870221f120a4849f8d7"
+  },
+  "research/db150/logos/new/54a238d730677386ca1b.png": {
+   "evidence": {
+    "path": "logos/turkey/Menemen_FK.svg",
+    "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+   },
+   "file_sha256": "2baccf82e3efca08a9a4dc43ac33ba61e50d6b97e67a91b0ae2069ba41127dad",
+   "id": "54a238d730677386ca1b",
+   "name": "Menemen",
+   "page": "https://football-logos.cc/turkey/menemen-fk",
+   "region": "JoseArroyave",
+   "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+   "source_sha256": "939d7910d7e5c2aff723c435972a37dac8724fd8b838cb5a2262cfe772d365d4",
+   "targets": [
+    "54a238d730677386ca1b"
+   ],
+   "type": "club",
+   "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/turkey/Menemen_FK.svg",
+   "webp": "2b305defbd3a4262106bcf8cfa0a7e0f7863ad203908d181176e6093c4e5a76a"
+  },
+  "research/db150/logos/new/590f1d5dc3874ac2fd75.png": {
+   "evidence": {
+    "path": "logos/turkey/52_Orduspor_FK.svg",
+    "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+   },
+   "file_sha256": "2489ed40853f2886ab6fe108c2511ef59ea561c681ea504f78fe739c236aef35",
+   "id": "590f1d5dc3874ac2fd75",
+   "name": "52 Orduspor",
+   "page": "https://football-logos.cc/turkey/52-orduspor",
+   "region": "JoseArroyave",
+   "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+   "source_sha256": "251efc9fcbb2af9e9094f82112c44dd38f9ccf984c44a6befb21f2c2a97c782b",
+   "targets": [
+    "590f1d5dc3874ac2fd75"
+   ],
+   "type": "club",
+   "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/turkey/52_Orduspor_FK.svg",
+   "webp": "7a501033b01c78a34c9c0ba784b70a36ea8c1e950c3675a78a01eb8a38d9749f"
+  },
+  "research/db150/logos/new/5c5c67a35aed1ef2abd4.png": {
+   "evidence": {
+    "path": "logos/turkey/Erzincanspor.svg",
+    "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+   },
+   "file_sha256": "94514c0f4c465772c6adc40fbfdaaad38437100c9babe42ed106c89f27b94661",
+   "id": "5c5c67a35aed1ef2abd4",
+   "name": "Erzincanspor",
+   "page": "https://football-logos.cc/turkey/erzincanspor",
+   "region": "JoseArroyave",
+   "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+   "source_sha256": "e91e54aba335c9f65af7300880c29677965321eae1f32987f7d597bfbe3b84f5",
+   "targets": [
+    "5c5c67a35aed1ef2abd4"
+   ],
+   "type": "club",
+   "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/turkey/Erzincanspor.svg",
+   "webp": "9da14471b6cb335f4869c993ad29e80d213f0037e01f0527d9f97617068676d4"
+  },
+  "research/db150/logos/new/5dd67ebb8f99dcd830a4.png": {
+   "evidence": {
+    "path": "logos/turkey/Fethiyespor.svg",
+    "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+   },
+   "file_sha256": "401baece4b96d20b426f589a03a3e0e6e2d01dcc72c06c201996ee20b037a4f2",
+   "id": "5dd67ebb8f99dcd830a4",
+   "name": "Fethiyespor",
+   "page": "https://football-logos.cc/turkey/fethiyespor",
+   "region": "JoseArroyave",
+   "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+   "source_sha256": "3d838d59346e8ac987110cc010a2d418bb5f9ef87de253f16a363c99401ba825",
+   "targets": [
+    "5dd67ebb8f99dcd830a4"
+   ],
+   "type": "club",
+   "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/turkey/Fethiyespor.svg",
+   "webp": "0a086f463d766bbb59e6f8a0d7dd01dff8bc73435e1bfb9dce2fb9a5df807c07"
+  },
+  "research/db150/logos/new/607ddac5166a32f6aa2f.png": {
+   "evidence": {
+    "path": "logos/norway/Gamle_Oslo_FK.svg",
+    "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+   },
+   "file_sha256": "0d64665143cb5b985ea7412c89dfe3524bff69e9362a4e3e2f1796f4f25a3912",
+   "id": "607ddac5166a32f6aa2f",
+   "name": "Gamle Oslo",
+   "page": "https://football-logos.cc/norway/gamle-oslo-fk",
+   "region": "JoseArroyave",
+   "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+   "source_sha256": "612441e915cbcc155d2e7ee344ecb147386385c72dd63fb2ace478d1e3c21e63",
+   "targets": [
+    "607ddac5166a32f6aa2f"
+   ],
+   "type": "club",
+   "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/norway/Gamle_Oslo_FK.svg",
+   "webp": "2add653a9288a7c7a2913d1aa883d2b4205db5ef3cd74cde6eba678dadd09dda"
+  },
+  "research/db150/logos/new/64f8439c28239140f95e.png": {
+   "evidence": {
+    "path": "logos/turkey/Elazığspor.svg",
+    "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+   },
+   "file_sha256": "526e510705dead2e87125d97b61dff938e246d6f80bab07c1a7758a86f588f24",
+   "id": "64f8439c28239140f95e",
+   "name": "Elazığspor",
+   "page": "https://football-logos.cc/turkey/elazigspor",
+   "region": "JoseArroyave",
+   "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+   "source_sha256": "dc27bead89e6ac0594a36594a7cfc8cd3adeca12567957c6d8cc987a8c15e9d9",
+   "targets": [
+    "64f8439c28239140f95e"
+   ],
+   "type": "club",
+   "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/turkey/Elaz%C4%B1%C4%9Fspor.svg",
+   "webp": "c64c694a9403543f74cf41677dccbb7b47501e1dd3d23656efaa49c66ff9ac3e"
+  },
+  "research/db150/logos/new/71192c3efae0403a3df7.png": {
+   "evidence": {
+    "path": "logos/russia/FC_Astrakhan.svg",
+    "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+   },
+   "file_sha256": "df00094d27d4b8878ce4141124874125cc4173907aefbdb8fe4b1b4b012e8819",
+   "id": "71192c3efae0403a3df7",
+   "name": "Astrakhan",
+   "page": "https://football-logos.cc/russia/fc-astrakhan",
+   "region": "JoseArroyave",
+   "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+   "source_sha256": "36adb8163d31833a2821527e948409dd80f408aaf38c6aa4e01a74e6654d85f0",
+   "targets": [
+    "71192c3efae0403a3df7"
+   ],
+   "type": "club",
+   "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/russia/FC_Astrakhan.svg",
+   "webp": "760ab3c6a4ee0bd75964a1338c4b29da98b62486a4340195bd3ea8496323f9b0"
+  },
+  "research/db150/logos/new/71a5388ec4be1ce4f961.png": {
+   "evidence": {
+    "path": "logos/turkey/Adana_01_FK.svg",
+    "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+   },
+   "file_sha256": "e3f098c7e94fb6974fb0389dc553e9deae7eb86b35fabdb53aacaed8381ac07d",
+   "id": "71a5388ec4be1ce4f961",
+   "name": "Adana 01",
+   "page": "https://football-logos.cc/turkey/adana-01",
+   "region": "JoseArroyave",
+   "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+   "source_sha256": "8066ab788c95ac81631c773a6c7ae81fd089b6140bcd8242ee0cf203b7ae5a1a",
+   "targets": [
+    "71a5388ec4be1ce4f961"
+   ],
+   "type": "club",
+   "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/turkey/Adana_01_FK.svg",
+   "webp": "167fd335231d456d9ae68dc83f21f80e6c4a115c06e5a907c3af43fbd513e5bf"
+  },
+  "research/db150/logos/new/792b72a120b60b356604.png": {
+   "evidence": {
+    "path": "logos/russia/FC_Dynamo_Bryansk.svg",
+    "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+   },
+   "file_sha256": "601d398b99014e8aabe20112383172f8b5e5edab25bb27a9d545f26c7566e8ca",
+   "id": "792b72a120b60b356604",
+   "name": "Dynamo Bryansk",
+   "page": "https://football-logos.cc/russia/fc-dynamo-bryansk",
+   "region": "JoseArroyave",
+   "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+   "source_sha256": "d0283b6ae173b82565177331e78c64b28fb76019cf3a42f0ec345ff2e62e78ad",
+   "targets": [
+    "792b72a120b60b356604"
+   ],
+   "type": "club",
+   "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/russia/FC_Dynamo_Bryansk.svg",
+   "webp": "93f0ab08a2d40729750d946489971a4b0fe1a1e13f9d8c69d35d0d62e5884946"
+  },
+  "research/db150/logos/new/7a9f4fd5dee89fbe297c.png": {
+   "evidence": {
+    "path": "logos/turkey/Beyoğlu_Yeni_Çarşı_FK.svg",
+    "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+   },
+   "file_sha256": "9571abcbf0a4e7ba6d798bdbec23309729ecc9254a7adbbd0c33ed841e14d7f2",
+   "id": "7a9f4fd5dee89fbe297c",
+   "name": "Beyoğlu Yeni Çarşı",
+   "page": "https://football-logos.cc/turkey/beyoglu-yeni-carsi",
+   "region": "JoseArroyave",
+   "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+   "source_sha256": "da084910d445c4d2db243104277e785794bf21c4e572f3598e2c38a3270b5fb2",
+   "targets": [
+    "7a9f4fd5dee89fbe297c"
+   ],
+   "type": "club",
+   "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/turkey/Beyo%C4%9Flu_Yeni_%C3%87ar%C5%9F%C4%B1_FK.svg",
+   "webp": "a0caf8da52cdbe44ce7c1fcf510a462d415351e76d3d1bc17fbd601faec44b38"
+  },
+  "research/db150/logos/new/82321d81e2b02f68394c.png": {
+   "evidence": {
+    "path": "logos/turkey/Muşspor.svg",
+    "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+   },
+   "file_sha256": "9620e8c5a77e0266a75f296e2cfd184453fe25394d435fca05d79f255d5c3b80",
+   "id": "82321d81e2b02f68394c",
+   "name": "Muşspor",
+   "page": "https://football-logos.cc/turkey/musspor",
+   "region": "JoseArroyave",
+   "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+   "source_sha256": "d4ea47b78804bc048df9b8fab27ce4d3ddbdc29daeba20d6dc35c8b4a7e6d0d0",
+   "targets": [
+    "82321d81e2b02f68394c"
+   ],
+   "type": "club",
+   "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/turkey/Mu%C5%9Fspor.svg",
+   "webp": "565b97dd377f469f0636a0f4a0ef4de9f441f6277fae25a12e8ae910d220f5cd"
+  },
+  "research/db150/logos/new/89026af147e991f0720f.png": {
+   "file_sha256": "82f091bd497f0161c4bfea87f365b3f38636e452ae4024da4ac380d4658bf96b",
+   "id": "89026af147e991f0720f",
+   "name": "AKS SMS Łódź",
+   "page": "AKS SMS Łódź | GKS Bełchatów (https://gks.net.pl/klub/aks-sms-lodz/)",
+   "preview_sha256": "9c13f332ecae2a1c81b2fe428784e25549df04854de927f3a3e4e0e188516cfe",
+   "targets": [
+    "89026af147e991f0720f"
+   ],
+   "type": "club",
+   "url": "https://gks.net.pl/wp-content/uploads/2022/08/aks-sms-lodz-logo.png",
+   "webp": "510e520fd052b3e3ddb3420d1e604ea4cd25b19fca05668a7fc923743baab778"
+  },
+  "research/db150/logos/new/90c5711a7cbf5df5a9a9.png": {
+   "evidence": {
+    "path": "logos/turkey/Ankaraspor.svg",
+    "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+   },
+   "file_sha256": "c0e17f23ecb003bf218a79bde3614fc6ee939ebc79e06a74e0fd5dcd71cca2c2",
+   "id": "90c5711a7cbf5df5a9a9",
+   "name": "Ankaraspor",
+   "page": "https://football-logos.cc/turkey/ankaraspor",
+   "region": "JoseArroyave",
+   "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+   "source_sha256": "b8d1aadc56cfc8f252565849494b9a7e22f8e67e475726d3c5fb3008a7e0cfd7",
+   "targets": [
+    "90c5711a7cbf5df5a9a9"
+   ],
+   "type": "club",
+   "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/turkey/Ankaraspor.svg",
+   "webp": "8e32f919104b0553f5f616dae58a7f7e2444a9da49b0c79c4e5e5d36147b71da"
+  },
+  "research/db150/logos/new/9acfffece6384572340c.png": {
+   "evidence": {
+    "path": "logos/norway/Djerv_1919.svg",
+    "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+   },
+   "file_sha256": "023f7926d2b61b3d3e03453ebd8134d17428839616d8e380243b5937672b263c",
+   "id": "9acfffece6384572340c",
+   "name": "Djerv 1919",
+   "page": "https://football-logos.cc/norway/djerv-1919",
+   "region": "JoseArroyave",
+   "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+   "source_sha256": "08222b61acf588df04e04e0a2ec26cc1dafb85aa534ff8c5c2f54073cfd3d3f6",
+   "targets": [
+    "9acfffece6384572340c"
+   ],
+   "type": "club",
+   "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/norway/Djerv_1919.svg",
+   "webp": "216192ec1d51ef0f721300e26e131ca042d667eca316ae28508ce15291075b53"
+  },
+  "research/db150/logos/new/a63a339da1862c3fa319.png": {
+   "evidence": {
+    "path": "logos/turkey/12_Bingölspor.svg",
+    "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+   },
+   "file_sha256": "994964d034ee024694751f0913cde79bda20e15929a3d43c05056d850922ed99",
+   "id": "a63a339da1862c3fa319",
+   "name": "12 Bingölspor",
+   "page": "https://football-logos.cc/turkey/12-bingolspor",
+   "region": "JoseArroyave",
+   "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+   "source_sha256": "da797ff14823102c8bb3a2fd6a87f306469b9f0dc5f65d3f7015ff395ac888c5",
+   "targets": [
+    "a63a339da1862c3fa319"
+   ],
+   "type": "club",
+   "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/turkey/12_Bing%C3%B6lspor.svg",
+   "webp": "23629bdf3455c11ccbe5a7fcd7ac0613a362a6cd626f8d519648d978f39e5fd6"
+  },
+  "research/db150/logos/new/ac3bb963df0fbc13e210.png": {
+   "evidence": {
+    "path": "logos/turkey/İnegölspor.svg",
+    "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+   },
+   "file_sha256": "2f0f2c401f30a50af4bcb974358bb405b8d5fbe2928d75bf6b0030867149011b",
+   "id": "ac3bb963df0fbc13e210",
+   "name": "İnegölspor",
+   "page": "https://football-logos.cc/turkey/inegolspor",
+   "region": "JoseArroyave",
+   "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+   "source_sha256": "6a7b7eaf389764c59cbbf6dcfb218fbfd34c728e9fd66ac5a3ad9d9dfa96d058",
+   "targets": [
+    "ac3bb963df0fbc13e210"
+   ],
+   "type": "club",
+   "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/turkey/%C4%B0neg%C3%B6lspor.svg",
+   "webp": "6c32cb5fe55cffa82717f36fcb59878979368777e58f38f68e348f3af942e681"
+  },
+  "research/db150/logos/new/af9ea2163461d97aa7db.png": {
+   "evidence": {
+    "path": "logos/turkey/Kahramanmaraş_İstiklalspor.svg",
+    "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+   },
+   "file_sha256": "487b176d4692222ff6b522097131bd3a7c2669c956f5d570f5a6cf3734a1a511",
+   "id": "af9ea2163461d97aa7db",
+   "name": "Kahramanmaraş İstiklalspor",
+   "page": "https://football-logos.cc/turkey/kahramanmaras-istiklalspor",
+   "region": "JoseArroyave",
+   "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+   "source_sha256": "f18964c04372415ef4545b684a9f9007caf7256c3c34caedc4f930de0e3c8268",
+   "targets": [
+    "af9ea2163461d97aa7db"
+   ],
+   "type": "club",
+   "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/turkey/Kahramanmara%C5%9F_%C4%B0stiklalspor.svg",
+   "webp": "8145f611c6a580516778ae7614a0586d4d03085eb484b2eb15f4ed03e5ca3940"
+  },
+  "research/db150/logos/new/b05da8d95ad8cd67a711.png": {
+   "evidence": {
+    "path": "logos/turkey/Çorluspor_1947.svg",
+    "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+   },
+   "file_sha256": "54d405a90350316eda733f73aefdb2a6255a2fb5f998d2f6c5cbd62143b17d18",
+   "id": "b05da8d95ad8cd67a711",
+   "name": "Çorluspor 1947",
+   "page": "https://football-logos.cc/turkey/corluspor-1947",
+   "region": "JoseArroyave",
+   "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+   "source_sha256": "7968a89e2f6f5d8d602bfa867a49762f02798135436452cdcec2c1e5ba886f2a",
+   "targets": [
+    "b05da8d95ad8cd67a711"
+   ],
+   "type": "club",
+   "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/turkey/%C3%87orluspor_1947.svg",
+   "webp": "e8682cca8892d65913afa5cc0f0f10eb6d6ef7137347600b6e528e0387d632a1"
+  },
+  "research/db150/logos/new/b14c5958eafdf8f7f5ac.png": {
+   "evidence": {
+    "path": "logos/turkey/Kütahyaspor.svg",
+    "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+   },
+   "file_sha256": "ff4788cd597f7670292056015811139e350e595318f4c7b57a5518ae995e9f90",
+   "id": "b14c5958eafdf8f7f5ac",
+   "name": "Kütahyaspor",
+   "page": "https://football-logos.cc/turkey/kutahyaspor",
+   "region": "JoseArroyave",
+   "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+   "source_sha256": "6f86389db90e8069245c525b83e3605937caef31cb446fd2c427cdc196f0739d",
+   "targets": [
+    "b14c5958eafdf8f7f5ac"
+   ],
+   "type": "club",
+   "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/turkey/K%C3%BCtahyaspor.svg",
+   "webp": "656e9c96a38f6cc60760f4b2754d967644942120eebd63f2a1d009d932e3664a"
+  },
+  "research/db150/logos/new/b637214c3bb390d9bb7c.png": {
+   "evidence": {
+    "path": "logos/norway/Alta_IF.svg",
+    "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+   },
+   "file_sha256": "87b62eb45cb0fd07dbfc7b57dce8fdf03767627caaf0d63b8e96ef6f19e8c52c",
+   "id": "b637214c3bb390d9bb7c",
+   "name": "Alta",
+   "page": "https://football-logos.cc/norway/alta-if",
+   "region": "JoseArroyave",
+   "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+   "source_sha256": "89d89605e0eb8138611371fd2f5fe4bc251036f8599308bbb253685966c1f54c",
+   "targets": [
+    "b637214c3bb390d9bb7c"
+   ],
+   "type": "club",
+   "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/norway/Alta_IF.svg",
+   "webp": "2eb2c462ac39555495e1047a12e296e931b77f2ae3bff9795446fad18a066c57"
+  },
+  "research/db150/logos/new/b63ca54e3a0ec13d8e19.png": {
+   "evidence": {
+    "path": "logos/sweden/Syrianska_FC.svg",
+    "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+   },
+   "file_sha256": "2841bbf73696b52858d0459107a44228e7834b54a612cf34128618f30b123cd6",
+   "id": "b63ca54e3a0ec13d8e19",
+   "name": "Syrianska FC",
+   "page": "https://football-logos.cc/sweden/syrianska-fc",
+   "region": "JoseArroyave",
+   "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+   "source_sha256": "e5830ab4b5895834e2c8b6a8c5bbf3648804ba5d7bd0883d6184c8ed73273bed",
+   "targets": [
+    "b63ca54e3a0ec13d8e19"
+   ],
+   "type": "club",
+   "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/sweden/Syrianska_FC.svg",
+   "webp": "77a567a099eaf484822976128936f841171b359b101bdc2efda8c1953aad98b6"
+  },
+  "research/db150/logos/new/b751fb7c4caeee07745d.png": {
+   "evidence": {
+    "path": "logos/sweden/Torns_IF.svg",
+    "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+   },
+   "file_sha256": "28d355f8c64284094fb178a15edfba25ff170a55884c08980a273dcd05a7a2b2",
+   "id": "b751fb7c4caeee07745d",
+   "name": "Torns IF",
+   "page": "https://football-logos.cc/sweden/torns-if",
+   "region": "JoseArroyave",
+   "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+   "source_sha256": "c4f7e3b082bf51661fd6caf9f9d31076a6f561a73c3da1c9ad64a30249b08d0e",
+   "targets": [
+    "b751fb7c4caeee07745d"
+   ],
+   "type": "club",
+   "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/sweden/Torns_IF.svg",
+   "webp": "7a72b233d89dc5fb7c56c841a7339aa37b8e2fec2609ade85cca94955d9b7167"
+  },
+  "research/db150/logos/new/baf411ecc843ba2e9656.png": {
+   "evidence": {
+    "path": "logos/turkey/Erbaaspor.svg",
+    "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+   },
+   "file_sha256": "f4bdb2b56e3001ba0b6d660b7764ea0566b89ddcc821f16db81a96a92663d105",
+   "id": "baf411ecc843ba2e9656",
+   "name": "Erbaaspor",
+   "page": "https://football-logos.cc/turkey/erbaaspor",
+   "region": "JoseArroyave",
+   "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+   "source_sha256": "ee61b231b3b5f853ee65d7dc759bb8069a05749abc9db4477a218b809fcd5c93",
+   "targets": [
+    "baf411ecc843ba2e9656"
+   ],
+   "type": "club",
+   "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/turkey/Erbaaspor.svg",
+   "webp": "ebe8fcf0d40ae2e75624fd1cb55217693da09611175110a9b5f5a71a0494e0c8"
+  },
+  "research/db150/logos/new/cec43af6b48c15a07da2.png": {
+   "evidence": {
+    "path": "logos/denmark/VSK_Aarhus.svg",
+    "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+   },
+   "file_sha256": "c09e0cea21595350ef255c373b2214bd9a2657cb0fbea8b4d04e1d813d904f12",
+   "id": "cec43af6b48c15a07da2",
+   "name": "VSK Aarhus",
+   "page": "https://football-logos.cc/denmark/vsk-aarhus",
+   "region": "JoseArroyave",
+   "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+   "source_sha256": "c1a51f7046cda55e3623c161d0f5c491b813c0a3a60aa9d9a5452cce26bf88aa",
+   "targets": [
+    "cec43af6b48c15a07da2"
+   ],
+   "type": "club",
+   "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/denmark/VSK_Aarhus.svg",
+   "webp": "f38538cc4d8cef9dd94d0b278190083a5c391d372693af0434ddd9f6bba44dda"
+  },
+  "research/db150/logos/new/cff105a2c6714de7c6c5.png": {
+   "evidence": {
+    "path": "logos/turkey/İskenderunspor.svg",
+    "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+   },
+   "file_sha256": "e77d08a968919ba109d1df2ac16a62556ec4bd3f8fc6b427802417a834c3b4df",
+   "id": "cff105a2c6714de7c6c5",
+   "name": "İskenderunspor",
+   "page": "https://football-logos.cc/turkey/iskenderunspor",
+   "region": "JoseArroyave",
+   "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+   "source_sha256": "1c86c20c04f4b5bf23b436f670b8b39b44d3ab9cd103573e667823390fc7d618",
+   "targets": [
+    "cff105a2c6714de7c6c5"
+   ],
+   "type": "club",
+   "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/turkey/%C4%B0skenderunspor.svg",
+   "webp": "aa6ad1e333dbe92d9b736c4f87c2633650326f60604d7860f9ed3e4773bf06bd"
+  },
+  "research/db150/logos/new/d15267fd0d777481d25a.png": {
+   "evidence": {
+    "path": "logos/russia/Khimik_Dzerzhinsk.svg",
+    "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+   },
+   "file_sha256": "a0d4f9efb56a8113f3ee4538681c51e0347720b8d885287f799b3d0f369165ed",
+   "id": "d15267fd0d777481d25a",
+   "name": "Khimik Dzerzhinsk",
+   "page": "https://football-logos.cc/russia/khimik-dzerzhinsk",
+   "region": "JoseArroyave",
+   "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+   "source_sha256": "48dbae33c751584a83c49d0ceb9d08149c85c5b79d3151e48a12996123f1ecb9",
+   "targets": [
+    "d15267fd0d777481d25a"
+   ],
+   "type": "club",
+   "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/russia/Khimik_Dzerzhinsk.svg",
+   "webp": "05c6f269e6318c9cd2ce88e031eb3a9724c1664d3ad878f33af787204bc8cc95"
+  },
+  "research/db150/logos/new/d627cc9162394506d091.png": {
+   "evidence": {
+    "path": "logos/turkey/Kastamonuspor.svg",
+    "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+   },
+   "file_sha256": "e8d3370af694551a207fbed03b9cfbc73f8057e7cd1346b6a35ea3b04d63802d",
+   "id": "d627cc9162394506d091",
+   "name": "Kastamonuspor",
+   "page": "https://football-logos.cc/turkey/kastamonuspor",
+   "region": "JoseArroyave",
+   "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+   "source_sha256": "084debc156c76a50e8a511cfb97638557df39b7fdfc709007d3ffdb5f246a691",
+   "targets": [
+    "d627cc9162394506d091"
+   ],
+   "type": "club",
+   "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/turkey/Kastamonuspor.svg",
+   "webp": "ebc90db824c1ec3ea7387428aa77376f523f21aca9dd8110779e84c4d09d5264"
+  },
+  "research/db150/logos/new/e3ba74c0f49cbabb8b70.png": {
+   "evidence": {
+    "path": "logos/sweden/IFK_Trelleborg.svg",
+    "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+   },
+   "file_sha256": "15486951c1cdcd8920dd7b5e9a1a8b6e3c05b814a1d5f99b8922e75b5635197a",
+   "id": "e3ba74c0f49cbabb8b70",
+   "name": "IFK Trelleborg FK",
+   "page": "https://football-logos.cc/sweden/ifk-trelleborg",
+   "region": "JoseArroyave",
+   "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+   "source_sha256": "1880ee5dbcf4b785d516994fee8ddb7fa3fbcb137ccd2a44d614be03f804e3a6",
+   "targets": [
+    "e3ba74c0f49cbabb8b70"
+   ],
+   "type": "club",
+   "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/sweden/IFK_Trelleborg.svg",
+   "webp": "48f29d1293215e56b3435a868314b411d0e76054840d68a080e9e01438c0ab4b"
+  },
+  "research/db150/logos/new/e5830f88f9eef80ac2f4.png": {
+   "evidence": {
+    "path": "logos/russia/Spartak_Nalchik.svg",
+    "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+   },
+   "file_sha256": "b431f892bb219e7ca65ceda97e4aa4229a9fe2b848f42eacbde5dca17dc01f18",
+   "id": "e5830f88f9eef80ac2f4",
+   "name": "Spartak Nalchik",
+   "page": "https://football-logos.cc/russia/spartak-nalchik",
+   "region": "JoseArroyave",
+   "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+   "source_sha256": "7175f8a3d9c206171d01a0aa74bb0ec0264327ec38a81b7fdd332a253932d51a",
+   "targets": [
+    "e5830f88f9eef80ac2f4"
+   ],
+   "type": "club",
+   "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/russia/Spartak_Nalchik.svg",
+   "webp": "67e8b3b6de1bedfda0d4d9bb21ae5d95f9972c7e0bd48feb71c0d41eda935e98"
+  },
+  "research/db150/logos/new/e77a896c130978e30395.png": {
+   "evidence": {
+    "path": "logos/denmark/BK_Skjold.svg",
+    "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+   },
+   "file_sha256": "3dab4b000dc5add571687cd09fb069a97e5ae4cf31d7e02739382f4457fbf2c3",
+   "id": "e77a896c130978e30395",
+   "name": "Bk. Skjold",
+   "page": "https://football-logos.cc/denmark/bk-skjold",
+   "region": "JoseArroyave",
+   "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+   "source_sha256": "332a31273074868503a988b4ec19e35c1f8c36135f12b7b00d1f6fa4c251ac62",
+   "targets": [
+    "e77a896c130978e30395"
+   ],
+   "type": "club",
+   "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/denmark/BK_Skjold.svg",
+   "webp": "36ef09580e0d39fea9aa6543d11619a78518b34361f74a8fb3a9af621d0b6630"
+  },
+  "research/db150/logos/new/f1c13fd1b07f082b6864.png": {
+   "evidence": {
+    "path": "logos/turkey/Arnavutköy_Belediyespor.svg",
+    "ref": "5ab11fed47427b3003f4b276554491fe683387b1"
+   },
+   "file_sha256": "dc0b7aba821f613896bde0ffcbe5a472162e6f68d52d6238ce79cb535c65ce45",
+   "id": "f1c13fd1b07f082b6864",
+   "name": "Arnavutköy Belediyespor",
+   "page": "https://football-logos.cc/turkey/arnavutkoy-belediyespor",
+   "region": "JoseArroyave",
+   "rights": "Credit football-logos.cc via JoseArroyave. Noncommercial research only, trademark review required. Private identification only pending rights and trademark review.",
+   "source_sha256": "10e3b4a88e0dcab335de7065db04206e8f2f2a2181eae63d9836157a37bc450c",
+   "targets": [
+    "f1c13fd1b07f082b6864"
+   ],
+   "type": "club",
+   "url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/turkey/Arnavutk%C3%B6y_Belediyespor.svg",
+   "webp": "8d1a81d4ddb94a035791e18611754e526f86fa578c5ce58c5bc85e53bfc416aa"
+  }
+ },
+ "holds": {
+  "0e99761e2fadb3e19280": "alias",
+  "101e3b7b3e0ffc97a079": "alias",
+  "117a4c71cf87ac9661e0": "parent-review",
+  "18d34acc5ba8771df2bb": "alias",
+  "1a8650fe31ba9d9067f4": "identity,profile",
+  "1b39a8d091607af1dfaf": "alias",
+  "2d1c127023b56b635026": "alias",
+  "2ff22ac7e9e986a34400": "alias",
+  "37f6378c8310bb167ba3": "alias",
+  "3d4659f1631de216bd31": "parent-review",
+  "3f1a2465a966c04ef912": "alias",
+  "42c2d918ac7df9c0c962": "alias",
+  "435711f1d4fb3903bfb5": "alias",
+  "460937b5053844a43b09": "parent-review",
+  "541b32ab6bd7dae67636": "alias",
+  "549c7173495715309043": "alias",
+  "566657189b341d8f25c0": "alias",
+  "648176bcc2b304c740ff": "alias,parent-review",
+  "6836594e66d4c6af4bbb": "identity,profile",
+  "6c0c2d5ea077135ef528": "identity,profile",
+  "74e1a405e1647d74a978": "alias",
+  "76155c9f89e09856e4ec": "alias",
+  "7d23bd75c0445e0b1d8c": "identity,profile",
+  "7f4691920a4fc1dcaf25": "identity,profile",
+  "9592689471a21681bf94": "alias",
+  "98554406d4039638260d": "parent-review",
+  "a0c9d7ddbf7742eeb4b1": "alias",
+  "a26cc9791298d836c318": "alias",
+  "a8014ac797fee2a3cf3c": "alias",
+  "c2b525127004eaee663a": "alias",
+  "c8a1b30d1f98735e70df": "alias,parent-review",
+  "ca28315017b32687cc4b": "alias,parent-review",
+  "cf022c5d32fa74597e7a": "alias,parent-review",
+  "d27554fa140ed6b50c0e": "alias",
+  "edab4b714488c4ee5324": "alias",
+  "fcaa120e7c7969e5d026": "alias"
+ },
+ "parents": {
+  "01efb196de62711b47bd": "6258ba38ee3e332cb2e6",
+  "03761dc7722ba5cda641": "4d778ac33cae8073736e",
+  "0594fff05ac3e65f6b07": "a91e832f03310eb9f71b",
+  "070bcd3fe317b50500af": "5c3bf4abc7d94dcbc5fc",
+  "071d9ce3f33a89338fee": "501e53fad36bbc2dd4b1",
+  "17ca15eddc305ffd260d": "97531ddb266c07209636",
+  "23514cbe779d97be8f3a": "282dc6ec81178d5207b6",
+  "274cc0a43e556f9de308": "8d86de0534b3447db0cf",
+  "28ca986f9acc7e63230f": "389627da7bb157b81c9d",
+  "29b4dbd5b215d60699a1": "4cc01f46cfabcc7aa53d",
+  "2ac8873b648a242b4188": "f7181761e06558d2db80",
+  "38f0b470ea930b451688": "024e640e4935c934995c",
+  "4b830230f7872fd2784d": "1914c0bbeb8ab6fd9ed6",
+  "4ef892a73de384042afa": "8c9291fc39b6102cfc86",
+  "5bc326b8afd0480c4496": "6b2d78d61899b45f632c",
+  "65f4922da740ccce11f5": "3373162bf93ea2b759de",
+  "6aa63c8fa9cd193de524": "d5e6aad7de3c4ba7ef9a",
+  "71a7cceae7423660fb18": "98d97332963378041ae0",
+  "7204c896e7cf7f18ef0b": "cf5dbf08576df02d83d2",
+  "75aeb140facb7eb341d4": "86d2e8e07a994860f9c6",
+  "75e81eaf7b461eab1ccb": "a28c185da21363794be5",
+  "766b9ad55b41e2a37eae": "8e516b20b44fbfbc98ae",
+  "767535d1cdb5a1bef0c1": "6f2617d4a30b77c0d91b",
+  "76945dc434229438b82f": "2abb852f3e594cce8660",
+  "77b8f48fa573537fdcda": "90cce893aef10aa78693",
+  "7cea8828b9510ebb0e0d": "dd204db8a409452f9b4c",
+  "8031cd38905ab6c04a10": "7fcbc64422b1881dc423",
+  "809f2e91844d28a3d5e5": "6a84c428a4e9d42331ef",
+  "8fa59bf4c44f58865a05": "00e7e3273bc254f7d244",
+  "9394dfecb9b64a4b8dc8": "aaae5e5b8cfbe6413560",
+  "96c3ffe6a0648f11f121": "d907c21c54f78853f251",
+  "9e46df5d453590ed8572": "a2697bb5e585a6753149",
+  "9e65086c7743bfe0652d": "5488046f5ce9e5183840",
+  "9f6b7f769c3ed36c90aa": "69f279875aa326562e88",
+  "a04285eff29f494cde7a": "3cc498e9d1320926f00d",
+  "a30c817af50eae5bbba5": "574ce50536e5387fd92d",
+  "a4bedfc0568de9511ab1": "5125d2452cf36ae8871d",
+  "af4af28ecd1d12cf3010": "3fb7b4832bfd0c4dbcf0",
+  "b7b06606722b6de4243d": "677158f13318e424cd02",
+  "c2cccef87890ae29bf1f": "774e170cd2d513145bf5",
+  "c97da8fae5487b4cce94": "787c009b54322686d8f9",
+  "cf3e3546d23b63713a22": "289346931200fee79361",
+  "d33d35abbfeb58bd45ed": "9b6daaebc986987f587c",
+  "d87da73f53154931c190": "2066acdd498685420c6a",
+  "da5301e6ee902160e88d": "a52a8a22f11ed5d82c5d",
+  "e05e6dd85522ff3ab414": "7d4a3bf5a8d67f153cda",
+  "e64afb9b40ceb1cae95a": "5aa1e1d146f68109e83b",
+  "e726b49c022f89fb3102": "75af8b8e84729cad6ccf",
+  "e8aacc7a9ed77a9f4a4d": "16ee3dbc655da3951066",
+  "ec3e9ec3aa9704b6b0f0": "b174f1288cdd42af8b88",
+  "f417fa87854d49c81c4b": "21dd48d0acee441594f1",
+  "f57567b2d729ccecefb0": "c7744a0d4b71353cf72b",
+  "f8d126bb9491e837cba4": "4391e81c62ded7e844c4",
+  "fb8c73346a2b38840907": "de612a925d338d7efc07",
+  "fccab971490e3f1374ba": "516e4151dbbba2941527",
+  "fd519ebf8f65f38c25f4": "5318c47be1e8208820c8",
+  "fe395e0782ccfdcba293": "192ed3d2435341b1da03"
+ },
+ "review": [
+  {
+   "association": "SRB",
+   "linkedClub": "6836594e66d4c6af4bbb",
+   "linkedName": "FK Javor Ivanjica",
+   "providerLabel": "FK Javor-Matis Ivanjica",
+   "requestedClub": "79a113d2b87c000de4c6",
+   "requestedName": "Javor (Ivanjica)",
+   "status": "identity_review_required"
+  },
+  {
+   "association": "SRB",
+   "linkedClub": "6836594e66d4c6af4bbb",
+   "linkedName": "FK Javor Ivanjica",
+   "providerLabel": "Javor Matis",
+   "requestedClub": "79a113d2b87c000de4c6",
+   "requestedName": "Javor (Ivanjica)",
+   "status": "identity_review_required"
+  },
+  {
+   "association": "SRB",
+   "linkedClub": "937d6346adcc46f3cff5",
+   "linkedName": "Macva Sabac",
+   "providerLabel": "Macva Sabac",
+   "requestedClub": "6eaf6a6bb4db5508a32d",
+   "requestedName": "Mačva",
+   "status": "identity_review_required"
+  },
+  {
+   "association": "SVK",
+   "linkedClub": "7d23bd75c0445e0b1d8c",
+   "linkedName": "1. FC Tatran Prešov",
+   "providerLabel": "Tatran",
+   "requestedClub": "29612f3186f7fb4278ed",
+   "requestedName": "FC Tatran Prešov",
+   "status": "identity_review_required"
+  },
+  {
+   "association": "UKR",
+   "linkedClub": "5c882267b62b09b63c68",
+   "linkedName": "Bukovyna Chernivtsi",
+   "providerLabel": "Bukovyna Chernivtsi",
+   "requestedClub": "b1ad7eb0e7a8bf76cfff",
+   "requestedName": "Bukovyna",
+   "status": "identity_review_required"
+  },
+  {
+   "association": "UKR",
+   "linkedClub": "5c882267b62b09b63c68",
+   "linkedName": "Bukovyna Chernivtsi",
+   "providerLabel": "Bukovyna Chernivtsi",
+   "requestedClub": "b1ad7eb0e7a8bf76cfff",
+   "requestedName": "Bukovyna",
+   "status": "identity_review_required"
+  },
+  {
+   "association": "UKR",
+   "linkedClub": "7f4691920a4fc1dcaf25",
+   "linkedName": "FC Chornomorets Odesa",
+   "providerLabel": "Chornomorets Odesa",
+   "requestedClub": "53a4839f8a649c7bd0a9",
+   "requestedName": "Ch. Odesa",
+   "status": "identity_review_required"
+  },
+  {
+   "association": "UKR",
+   "linkedClub": "7f4691920a4fc1dcaf25",
+   "linkedName": "FC Chornomorets Odesa",
+   "providerLabel": "Chornomorets Odesa",
+   "requestedClub": "53a4839f8a649c7bd0a9",
+   "requestedName": "Ch. Odesa",
+   "status": "identity_review_required"
+  },
+  {
+   "association": "UKR",
+   "linkedClub": "1a8650fe31ba9d9067f4",
+   "linkedName": "FC Metalist Kharkiv",
+   "providerLabel": "Metalist 1925 Kharkiv",
+   "requestedClub": "ed7e8226d30b1bc282e2",
+   "requestedName": "Metalist'25",
+   "status": "identity_review_required"
+  },
+  {
+   "association": "UKR",
+   "linkedClub": "6c0c2d5ea077135ef528",
+   "linkedName": "FC Olexandriya",
+   "providerLabel": "Olexandriya",
+   "requestedClub": "1b57248f50246b7cc502",
+   "requestedName": "Olexandrija",
+   "status": "identity_review_required"
+  },
+  {
+   "association": "UKR",
+   "linkedClub": "6c0c2d5ea077135ef528",
+   "linkedName": "FC Olexandriya",
+   "providerLabel": "FC Oleksandriya",
+   "requestedClub": "1b57248f50246b7cc502",
+   "requestedName": "Olexandrija",
+   "status": "identity_review_required"
+  }
+ ],
+ "selection": {
+  "008c89a6384b8fc06717": {
+   "association": "SRB",
+   "candidates": [
+    "65180a8dfa91e10246fd577f796d62b7d79a47f23da2547b56486d2a9ed3dd92"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "OFK Vrsac",
+   "name": "OFK Vršac",
+   "reason": "shared",
+   "selected": "65180a8dfa91e10246fd577f796d62b7d79a47f23da2547b56486d2a9ed3dd92",
+   "shared": [
+    "008c89a6384b8fc06717",
+    "1d88489a7b5a7bd01451"
+   ]
+  },
+  "00ae0c620b23f8769e7c": {
+   "association": "CRO",
+   "candidates": [
+    "e7143dd2dc95890d7a371ccf54967447fc1d1c368bc5026b7dc37e19829fd082"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "HNK Cibalia Vinkovci",
+   "name": "HNK Cibalia",
+   "reason": "shared",
+   "selected": "e7143dd2dc95890d7a371ccf54967447fc1d1c368bc5026b7dc37e19829fd082",
+   "shared": [
+    "00ae0c620b23f8769e7c",
+    "62f8b5b9e5f3cfcce469"
+   ]
+  },
+  "03478534f3014258fac7": {
+   "association": "SVK",
+   "candidates": [
+    "e5334f76b74707b4e65d58423ddaede342d0d1bada45d16f354fbd81310836e4"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "Banik Lehota pod Vtacnikom",
+   "name": "Lehota p. Vtáčnikom",
+   "reason": "shared",
+   "selected": "e5334f76b74707b4e65d58423ddaede342d0d1bada45d16f354fbd81310836e4",
+   "shared": [
+    "03478534f3014258fac7",
+    "eb20932eb5afb7e1e131"
+   ]
+  },
+  "0735cd66cdd429379b67": {
+   "association": "POL",
+   "candidates": [
+    "9e86aa063cbcb92adcea79d8bca000cf26ddc8df808f57f81ba34343bbe4c4d8"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "Chojniczanka Chojnice",
+   "name": "Chojniczanka Chojnice",
+   "reason": "shared",
+   "selected": "9e86aa063cbcb92adcea79d8bca000cf26ddc8df808f57f81ba34343bbe4c4d8",
+   "shared": [
+    "0735cd66cdd429379b67",
+    "855547cb51fd4dc17f60"
+   ]
+  },
+  "097646590121cec27ecc": {
+   "association": "BIH",
+   "candidates": [
+    "5bfc432699fa65862743cb032322bd3f35bc0c2baae529cc58a59eb4132f21bb"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "FK BSK Banja Luka",
+   "name": "FK BSK (Banja Luka)",
+   "reason": "shared",
+   "selected": "5bfc432699fa65862743cb032322bd3f35bc0c2baae529cc58a59eb4132f21bb",
+   "shared": [
+    "097646590121cec27ecc",
+    "e6743c695e42387a7dc8"
+   ]
+  },
+  "0bd0809a12d5cbe490e1": {
+   "association": "ROU",
+   "candidates": [
+    "826f861b50b0c11f50ee3c6d5384f915448a4e575cdc08210bf3db429e576a94"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "FC Bihor 1902",
+   "name": "FC Bihor Oradea",
+   "reason": "shared",
+   "selected": "826f861b50b0c11f50ee3c6d5384f915448a4e575cdc08210bf3db429e576a94",
+   "shared": [
+    "0bd0809a12d5cbe490e1",
+    "32ce99b86662ea42aebd"
+   ]
+  },
+  "0cf7761dbcbfd963aca4": {
+   "association": "HUN",
+   "candidates": [
+    "1cd99357dddc32aea4da972aa0c7981eb1151696bc23352a14824ba5dfa253db"
+   ],
+   "decision": "Senior and reserve use the same club mark. Retain separate squad IDs.",
+   "label": "SZEGED-CSANÁD GROSICS AKADÉMIA",
+   "name": "Szeged 2011",
+   "reason": "shared",
+   "selected": "1cd99357dddc32aea4da972aa0c7981eb1151696bc23352a14824ba5dfa253db",
+   "shared": [
+    "0cf7761dbcbfd963aca4",
+    "b119c7fc2bc2818a090b",
+    "d83b7b200b14f7765df6"
+   ]
+  },
+  "0ec27ce2e36f0d1ca752": {
+   "association": "ROU",
+   "candidates": [
+    "65f3ab409239832c36a5cb4f30adcf1477f5aae0511a75ef942853e47999517f"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "CSC 1599 Selimbar",
+   "name": "CS Comunal 1599 Șelimbăr",
+   "reason": "shared",
+   "selected": "65f3ab409239832c36a5cb4f30adcf1477f5aae0511a75ef942853e47999517f",
+   "shared": [
+    "0ec27ce2e36f0d1ca752",
+    "3935757a5193506371c6"
+   ]
+  },
+  "17504fa1b983fc9705ed": {
+   "association": "CZE",
+   "candidates": [
+    "5dc37d9609ec491b8e34955fd2856b0163fb07cfefa30ecc4dfed4858030a1b5"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "FK Trinec",
+   "name": "Trinec",
+   "reason": "shared",
+   "selected": "5dc37d9609ec491b8e34955fd2856b0163fb07cfefa30ecc4dfed4858030a1b5",
+   "shared": [
+    "17504fa1b983fc9705ed",
+    "679f9d9571c4caf4a2dc"
+   ]
+  },
+  "1b57248f50246b7cc502": {
+   "association": "UKR",
+   "candidates": [
+    "45ff5b672bba6670329c8b2d12acdb6f4cb3a1dae573b06fe7f2cfcdaa5678e0"
+   ],
+   "decision": "Provider label and badge support this ID only. Do not propagate to the disputed identity.",
+   "label": "Olexandrija",
+   "name": "Olexandrija",
+   "reason": "identity",
+   "selected": "45ff5b672bba6670329c8b2d12acdb6f4cb3a1dae573b06fe7f2cfcdaa5678e0",
+   "shared": []
+  },
+  "1d88489a7b5a7bd01451": {
+   "association": "SRB",
+   "candidates": [
+    "65180a8dfa91e10246fd577f796d62b7d79a47f23da2547b56486d2a9ed3dd92"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "OFK Vrsac",
+   "name": "Vršac",
+   "reason": "shared",
+   "selected": "65180a8dfa91e10246fd577f796d62b7d79a47f23da2547b56486d2a9ed3dd92",
+   "shared": [
+    "008c89a6384b8fc06717",
+    "1d88489a7b5a7bd01451"
+   ]
+  },
+  "1dc36f99f8302be50dfe": {
+   "association": "CRO",
+   "candidates": [
+    "fa7f4e11312c1efc312a60781186dc186d2b5ca5cc55964b88d3982872195eeb"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "NK Jadran Luka Ploce",
+   "name": "Jadran Ploče",
+   "reason": "shared",
+   "selected": "fa7f4e11312c1efc312a60781186dc186d2b5ca5cc55964b88d3982872195eeb",
+   "shared": [
+    "1dc36f99f8302be50dfe",
+    "4a076b0ce8af768e6d3b"
+   ]
+  },
+  "1fc880864f8dd5e8e906": {
+   "association": "ROU",
+   "candidates": [
+    "debdbf04328206ca5078b116878698eb8e66dfe231c375fdd2c7ecee8f0d4dfa"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "ACSM Resita",
+   "name": "Resita",
+   "reason": "shared",
+   "selected": "debdbf04328206ca5078b116878698eb8e66dfe231c375fdd2c7ecee8f0d4dfa",
+   "shared": [
+    "1fc880864f8dd5e8e906",
+    "26556f228a2abdc520ee"
+   ]
+  },
+  "20ae5c879c157a725b79": {
+   "association": "POL",
+   "candidates": [
+    "eb2e51022f8060d04ab453d1fc75d6304a09e2021f1016a48dc3acbb86e7f18c"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "Olimpia Grudziadz",
+   "name": "Olimpia Grudziądz",
+   "reason": "shared",
+   "selected": "eb2e51022f8060d04ab453d1fc75d6304a09e2021f1016a48dc3acbb86e7f18c",
+   "shared": [
+    "20ae5c879c157a725b79",
+    "b39b846843775ee01a1c"
+   ]
+  },
+  "26556f228a2abdc520ee": {
+   "association": "ROU",
+   "candidates": [
+    "debdbf04328206ca5078b116878698eb8e66dfe231c375fdd2c7ecee8f0d4dfa"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "ACSM Resita",
+   "name": "CS Muncitoresc Reșița",
+   "reason": "shared",
+   "selected": "debdbf04328206ca5078b116878698eb8e66dfe231c375fdd2c7ecee8f0d4dfa",
+   "shared": [
+    "1fc880864f8dd5e8e906",
+    "26556f228a2abdc520ee"
+   ]
+  },
+  "285b655c51729177299b": {
+   "association": "POL",
+   "candidates": [
+    "8e153fb9f0d54e775673cf844df47d538ae967c9953339deef527b758fc498b1"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "Resovia Rzeszow",
+   "name": "R. Rzeszow",
+   "reason": "shared",
+   "selected": "8e153fb9f0d54e775673cf844df47d538ae967c9953339deef527b758fc498b1",
+   "shared": [
+    "285b655c51729177299b",
+    "ee4e2c6980ed005ca3b4"
+   ]
+  },
+  "29612f3186f7fb4278ed": {
+   "association": "SVK",
+   "candidates": [
+    "1614beb5511fa7673c8d4eeb662384523e2903799f6bfff2f4507b478c2c395f"
+   ],
+   "decision": "Provider label and badge support this ID only. Do not propagate to the disputed identity.",
+   "label": "Tatran Presov",
+   "name": "FC Tatran Prešov",
+   "reason": "identity",
+   "selected": "1614beb5511fa7673c8d4eeb662384523e2903799f6bfff2f4507b478c2c395f",
+   "shared": []
+  },
+  "2982a57f25472056a161": {
+   "association": "ROU",
+   "candidates": [
+    "c85e3134cbb74ed5e9861c7891d7887bedaa140976553ba8d01a422ab8c825b0"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "CSM Slatina",
+   "name": "CSM Slatina",
+   "reason": "shared",
+   "selected": "c85e3134cbb74ed5e9861c7891d7887bedaa140976553ba8d01a422ab8c825b0",
+   "shared": [
+    "2982a57f25472056a161",
+    "7b0e0c8a13e8c1bcdfc6"
+   ]
+  },
+  "2dffaed7c0589eaf5804": {
+   "association": "ROU",
+   "candidates": [
+    "da809ef43d919760b4d3f8b746d0c390ae926da5877602b716adf0113d110feb"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "Gloria Bistrita",
+   "name": "CS Gloria 2018 Bistrița",
+   "reason": "shared",
+   "selected": "da809ef43d919760b4d3f8b746d0c390ae926da5877602b716adf0113d110feb",
+   "shared": [
+    "2dffaed7c0589eaf5804",
+    "ea13fa1f19593c6c86c6"
+   ]
+  },
+  "2ef7dbc04d49c1157059": {
+   "association": "BUL",
+   "candidates": [
+    "c442c96c67e060056b113efb8d3df2a3d8099fdc1c9a7282a2c24e5b0097021b"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "Fratria ",
+   "name": "Fratriya (Benkovski)",
+   "reason": "shared",
+   "selected": "c442c96c67e060056b113efb8d3df2a3d8099fdc1c9a7282a2c24e5b0097021b",
+   "shared": [
+    "2ef7dbc04d49c1157059",
+    "81cb6449c4862edeee46"
+   ]
+  },
+  "32ce99b86662ea42aebd": {
+   "association": "ROU",
+   "candidates": [
+    "826f861b50b0c11f50ee3c6d5384f915448a4e575cdc08210bf3db429e576a94"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "FC Bihor 1902",
+   "name": "Bihor Oradea",
+   "reason": "shared",
+   "selected": "826f861b50b0c11f50ee3c6d5384f915448a4e575cdc08210bf3db429e576a94",
+   "shared": [
+    "0bd0809a12d5cbe490e1",
+    "32ce99b86662ea42aebd"
+   ]
+  },
+  "364472eabcaf90cecacd": {
+   "association": "DEN",
+   "candidates": [
+    "e7408bdc05edbcc5d334e1b5f895b6c2faf01bd5199678b5ff893bb1c900eac6"
+   ],
+   "decision": "Provider label and badge match this senior club. No alias merge or automatic reserve reuse.",
+   "label": "Hvidovre IF",
+   "name": "Hvidovre IF",
+   "reason": "alias",
+   "selected": "e7408bdc05edbcc5d334e1b5f895b6c2faf01bd5199678b5ff893bb1c900eac6",
+   "shared": []
+  },
+  "3935757a5193506371c6": {
+   "association": "ROU",
+   "candidates": [
+    "65f3ab409239832c36a5cb4f30adcf1477f5aae0511a75ef942853e47999517f"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "CSC 1599 Selimbar",
+   "name": "CSC 1599 Șelimbăr",
+   "reason": "shared",
+   "selected": "65f3ab409239832c36a5cb4f30adcf1477f5aae0511a75ef942853e47999517f",
+   "shared": [
+    "0ec27ce2e36f0d1ca752",
+    "3935757a5193506371c6"
+   ]
+  },
+  "40bae3307b58d9add0f0": {
+   "association": "CRO",
+   "candidates": [
+    "1cebc0140072787adb58ef6a692eb06c3e3ea2b1c83c90bd71ff4ce762c283fd"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "NK Karlovac 1919",
+   "name": "Karlovac 1919",
+   "reason": "shared",
+   "selected": "1cebc0140072787adb58ef6a692eb06c3e3ea2b1c83c90bd71ff4ce762c283fd",
+   "shared": [
+    "40bae3307b58d9add0f0",
+    "d606da3944d12a0e58d8"
+   ]
+  },
+  "4636fc7fb9c7a448173c": {
+   "association": "CRO",
+   "candidates": [
+    "205181ffe97082f6a66e9fa32c36c53371fb7e086e9a39a373b3783cb6a9b937"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "NK Kustosija Zagreb",
+   "name": "Kustosija",
+   "reason": "shared",
+   "selected": "205181ffe97082f6a66e9fa32c36c53371fb7e086e9a39a373b3783cb6a9b937",
+   "shared": [
+    "4636fc7fb9c7a448173c",
+    "e06e266055e7ca85ddee"
+   ]
+  },
+  "4a076b0ce8af768e6d3b": {
+   "association": "CRO",
+   "candidates": [
+    "fa7f4e11312c1efc312a60781186dc186d2b5ca5cc55964b88d3982872195eeb"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "NK Jadran Luka Ploce",
+   "name": "Jadran LP",
+   "reason": "shared",
+   "selected": "fa7f4e11312c1efc312a60781186dc186d2b5ca5cc55964b88d3982872195eeb",
+   "shared": [
+    "1dc36f99f8302be50dfe",
+    "4a076b0ce8af768e6d3b"
+   ]
+  },
+  "53a4839f8a649c7bd0a9": {
+   "association": "UKR",
+   "candidates": [
+    "d19a5183801c8f703dd7d63fd71aebb651a115957a085ae1a2ca4ede55616106"
+   ],
+   "decision": "Provider label and badge support this ID only. Do not propagate to the disputed identity.",
+   "label": "Chornomorets Odesa",
+   "name": "Ch. Odesa",
+   "reason": "identity",
+   "selected": "d19a5183801c8f703dd7d63fd71aebb651a115957a085ae1a2ca4ede55616106",
+   "shared": []
+  },
+  "579f365b822c299682d5": {
+   "association": "DEN",
+   "candidates": [
+    "851433e3f2178b10c01714c75aa4a90dc754a828f271d411a69c20cf6d16ed40"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "Middelfart Boldklub",
+   "name": "Middelfart",
+   "reason": "shared",
+   "selected": "851433e3f2178b10c01714c75aa4a90dc754a828f271d411a69c20cf6d16ed40",
+   "shared": [
+    "579f365b822c299682d5",
+    "7a18b8a2c674f438fcb6"
+   ]
+  },
+  "5c882267b62b09b63c68": {
+   "association": "UKR",
+   "candidates": [
+    "676ba8eae20cd8d91bce771b958b24638c9509fbb7c8292a8025494927f48131"
+   ],
+   "decision": "Independently sourced mark visually agrees with the linked badge. Profile and identity holds remain in force.",
+   "label": "Bukovyna Chernivtsi",
+   "name": "Bukovyna Chernivtsi",
+   "reason": "identity,profile",
+   "selected": "676ba8eae20cd8d91bce771b958b24638c9509fbb7c8292a8025494927f48131",
+   "shared": []
+  },
+  "62f8b5b9e5f3cfcce469": {
+   "association": "CRO",
+   "candidates": [
+    "e7143dd2dc95890d7a371ccf54967447fc1d1c368bc5026b7dc37e19829fd082"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "HNK Cibalia Vinkovci",
+   "name": "Cibalia Vinkovci",
+   "reason": "shared",
+   "selected": "e7143dd2dc95890d7a371ccf54967447fc1d1c368bc5026b7dc37e19829fd082",
+   "shared": [
+    "00ae0c620b23f8769e7c",
+    "62f8b5b9e5f3cfcce469"
+   ]
+  },
+  "679f9d9571c4caf4a2dc": {
+   "association": "CZE",
+   "candidates": [
+    "5dc37d9609ec491b8e34955fd2856b0163fb07cfefa30ecc4dfed4858030a1b5"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "FK Trinec",
+   "name": "FK Třinec",
+   "reason": "shared",
+   "selected": "5dc37d9609ec491b8e34955fd2856b0163fb07cfefa30ecc4dfed4858030a1b5",
+   "shared": [
+    "17504fa1b983fc9705ed",
+    "679f9d9571c4caf4a2dc"
+   ]
+  },
+  "67d34182d877e025c812": {
+   "association": "SVK",
+   "candidates": [
+    "97b7b7168c3b99ea02504fae7c14ee1ae8b55c653edff9b42ed40cfe6d799a0f"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "Tatran Liptovsky Mikulas",
+   "name": "Liptovský Mikuláš",
+   "reason": "shared",
+   "selected": "97b7b7168c3b99ea02504fae7c14ee1ae8b55c653edff9b42ed40cfe6d799a0f",
+   "shared": [
+    "67d34182d877e025c812",
+    "6e29ddf9d0abc8ebf3a0"
+   ]
+  },
+  "6e29ddf9d0abc8ebf3a0": {
+   "association": "SVK",
+   "candidates": [
+    "97b7b7168c3b99ea02504fae7c14ee1ae8b55c653edff9b42ed40cfe6d799a0f"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "Tatran Liptovsky Mikulas",
+   "name": "MFK Tatran Liptovský Mikuláš",
+   "reason": "shared",
+   "selected": "97b7b7168c3b99ea02504fae7c14ee1ae8b55c653edff9b42ed40cfe6d799a0f",
+   "shared": [
+    "67d34182d877e025c812",
+    "6e29ddf9d0abc8ebf3a0"
+   ]
+  },
+  "6eaf6a6bb4db5508a32d": {
+   "association": "SRB",
+   "candidates": [
+    "b2d2f458a44ab19f10803b0575ff162b7d465e516a198e9a1cb886fc196b0ad9"
+   ],
+   "decision": "Provider label and badge support this ID only. Do not propagate to the disputed identity.",
+   "label": "Mačva",
+   "name": "Mačva",
+   "reason": "identity",
+   "selected": "b2d2f458a44ab19f10803b0575ff162b7d465e516a198e9a1cb886fc196b0ad9",
+   "shared": []
+  },
+  "716212d40480b1700b21": {
+   "association": "SVK",
+   "candidates": [
+    "d470db363459d345c1723d6c561db50f83ec7a680e3ae41ddb0eaeabd6033bf7"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "Dynamo Malzenice",
+   "name": "Malženice",
+   "reason": "shared",
+   "selected": "d470db363459d345c1723d6c561db50f83ec7a680e3ae41ddb0eaeabd6033bf7",
+   "shared": [
+    "716212d40480b1700b21",
+    "735dd6cf98e2ead5f607"
+   ]
+  },
+  "735dd6cf98e2ead5f607": {
+   "association": "SVK",
+   "candidates": [
+    "d470db363459d345c1723d6c561db50f83ec7a680e3ae41ddb0eaeabd6033bf7"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "Dynamo Malzenice",
+   "name": "OFK Dynamo Malženice",
+   "reason": "shared",
+   "selected": "d470db363459d345c1723d6c561db50f83ec7a680e3ae41ddb0eaeabd6033bf7",
+   "shared": [
+    "716212d40480b1700b21",
+    "735dd6cf98e2ead5f607"
+   ]
+  },
+  "75c11afc705816cbf94a": {
+   "association": "BUL",
+   "candidates": [
+    "184b4b572278ab24aa6b88edeb846e80d5d660e1efcaba084520598e0ae0ec96"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "Yantra Gabrovo",
+   "name": "Jantra 2019 (Gabrovo)",
+   "reason": "shared",
+   "selected": "184b4b572278ab24aa6b88edeb846e80d5d660e1efcaba084520598e0ae0ec96",
+   "shared": [
+    "75c11afc705816cbf94a",
+    "fecc2440f3dbe472ea06"
+   ]
+  },
+  "79a113d2b87c000de4c6": {
+   "association": "SRB",
+   "candidates": [
+    "55b9829fbb97269cda3295664367a12cd0fd943818000c0b535c9f036f9ef93f"
+   ],
+   "decision": "Provider label and badge support this ID only. Do not propagate to the disputed identity.",
+   "label": "FK Javor-Matis Ivanjica",
+   "name": "Javor (Ivanjica)",
+   "reason": "identity",
+   "selected": "55b9829fbb97269cda3295664367a12cd0fd943818000c0b535c9f036f9ef93f",
+   "shared": []
+  },
+  "7a18b8a2c674f438fcb6": {
+   "association": "DEN",
+   "candidates": [
+    "851433e3f2178b10c01714c75aa4a90dc754a828f271d411a69c20cf6d16ed40"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "Middelfart Boldklub",
+   "name": "Middelfart BK",
+   "reason": "shared",
+   "selected": "851433e3f2178b10c01714c75aa4a90dc754a828f271d411a69c20cf6d16ed40",
+   "shared": [
+    "579f365b822c299682d5",
+    "7a18b8a2c674f438fcb6"
+   ]
+  },
+  "7b0e0c8a13e8c1bcdfc6": {
+   "association": "ROU",
+   "candidates": [
+    "c85e3134cbb74ed5e9861c7891d7887bedaa140976553ba8d01a422ab8c825b0"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "CSM Slatina",
+   "name": "Slatina",
+   "reason": "shared",
+   "selected": "c85e3134cbb74ed5e9861c7891d7887bedaa140976553ba8d01a422ab8c825b0",
+   "shared": [
+    "2982a57f25472056a161",
+    "7b0e0c8a13e8c1bcdfc6"
+   ]
+  },
+  "81cb6449c4862edeee46": {
+   "association": "BUL",
+   "candidates": [
+    "c442c96c67e060056b113efb8d3df2a3d8099fdc1c9a7282a2c24e5b0097021b"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "Fratria",
+   "name": "Fratria",
+   "reason": "shared",
+   "selected": "c442c96c67e060056b113efb8d3df2a3d8099fdc1c9a7282a2c24e5b0097021b",
+   "shared": [
+    "2ef7dbc04d49c1157059",
+    "81cb6449c4862edeee46"
+   ]
+  },
+  "824f60db8660a87c37bd": {
+   "association": "BUL",
+   "candidates": [
+    "e52be3a4e1bf0845509f0ba6c5be2ee0f51d76e20fadfae5ed102510e8e8a7e8"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "Sportist Svoge",
+   "name": "Sportist Svoge",
+   "reason": "shared",
+   "selected": "e52be3a4e1bf0845509f0ba6c5be2ee0f51d76e20fadfae5ed102510e8e8a7e8",
+   "shared": [
+    "824f60db8660a87c37bd",
+    "baabcbbcbfd3142ac8d6"
+   ]
+  },
+  "83f7f4c726e7eef4d0f1": {
+   "association": "ROU",
+   "candidates": [
+    "4875c8c39e55d4a1740780180336515ce8e40adc2e091e2945c939da1bbba522"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "CSM Olimpia Satu Mare",
+   "name": "Olimpia Satu Mare",
+   "reason": "shared",
+   "selected": "4875c8c39e55d4a1740780180336515ce8e40adc2e091e2945c939da1bbba522",
+   "shared": [
+    "83f7f4c726e7eef4d0f1",
+    "a6ee890f5744d05e9c5d"
+   ]
+  },
+  "855547cb51fd4dc17f60": {
+   "association": "POL",
+   "candidates": [
+    "9e86aa063cbcb92adcea79d8bca000cf26ddc8df808f57f81ba34343bbe4c4d8"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "Chojniczanka Chojnice",
+   "name": "Chojniczanka",
+   "reason": "shared",
+   "selected": "9e86aa063cbcb92adcea79d8bca000cf26ddc8df808f57f81ba34343bbe4c4d8",
+   "shared": [
+    "0735cd66cdd429379b67",
+    "855547cb51fd4dc17f60"
+   ]
+  },
+  "896d4edfd452ebeb7864": {
+   "association": "DEN",
+   "candidates": [
+    "96067d7f4d0ec0a55ee7f8917c7f13cacd8e536c1da6b868d6220f8d82e94bdc"
+   ],
+   "decision": "Provider label and badge match this senior club. No alias merge or automatic reserve reuse.",
+   "label": "Esbjerg fB",
+   "name": "Esbjerg fB",
+   "reason": "alias",
+   "selected": "96067d7f4d0ec0a55ee7f8917c7f13cacd8e536c1da6b868d6220f8d82e94bdc",
+   "shared": []
+  },
+  "937d6346adcc46f3cff5": {
+   "association": "SRB",
+   "candidates": [
+    "a34a0ceb46671ca370dad345c21c8a7d90e5e0ef286199633cb4fd4902a40628"
+   ],
+   "decision": "Independently sourced mark visually agrees with the linked badge. Profile and identity holds remain in force.",
+   "label": "Macva Sabac",
+   "name": "Macva Sabac",
+   "reason": "identity,profile",
+   "selected": "a34a0ceb46671ca370dad345c21c8a7d90e5e0ef286199633cb4fd4902a40628",
+   "shared": []
+  },
+  "96ec1f4f1fb80415880d": {
+   "association": "BUL",
+   "candidates": [
+    "14f2eb277f248d68e6b8e33859b3d92e35ec258dbfb2a493a446b62ce8876d87"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "Chernomorets 1919 Burgas",
+   "name": "Chernomorets 1919",
+   "reason": "shared",
+   "selected": "14f2eb277f248d68e6b8e33859b3d92e35ec258dbfb2a493a446b62ce8876d87",
+   "shared": [
+    "96ec1f4f1fb80415880d",
+    "c5f35c8b2f73c9633834"
+   ]
+  },
+  "980c4a0deac4cb43647d": {
+   "association": "ROU",
+   "candidates": [
+    "bd6ed332b30f582a75335beac8d0a552019ce72a9deef46374dffe8e56aea13a"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "AFC Metalul Buzau",
+   "name": "AFC Metalul Buzău",
+   "reason": "shared",
+   "selected": "bd6ed332b30f582a75335beac8d0a552019ce72a9deef46374dffe8e56aea13a",
+   "shared": [
+    "980c4a0deac4cb43647d",
+    "9e2f6d40942e99ca6480"
+   ]
+  },
+  "9adfa5e932df3fa7e83d": {
+   "association": "SVK",
+   "candidates": [
+    "a5f31a713a79d135b3cf4592abe13e68259a34b610cb09c35e6bd2f6a598d418"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "MFK Bytca",
+   "name": "Bytča",
+   "reason": "shared",
+   "selected": "a5f31a713a79d135b3cf4592abe13e68259a34b610cb09c35e6bd2f6a598d418",
+   "shared": [
+    "9adfa5e932df3fa7e83d",
+    "eee50a7e63e2ea3d46d1"
+   ]
+  },
+  "9e2f6d40942e99ca6480": {
+   "association": "ROU",
+   "candidates": [
+    "bd6ed332b30f582a75335beac8d0a552019ce72a9deef46374dffe8e56aea13a"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "AFC Metalul Buzau",
+   "name": "Metalul Buzău",
+   "reason": "shared",
+   "selected": "bd6ed332b30f582a75335beac8d0a552019ce72a9deef46374dffe8e56aea13a",
+   "shared": [
+    "980c4a0deac4cb43647d",
+    "9e2f6d40942e99ca6480"
+   ]
+  },
+  "9e84804a6d7ef06923ab": {
+   "association": "ROU",
+   "candidates": [
+    "5b7160d5e103386e3702c244f777e5b3f265c0cbaa9d90356fd96db7385737ec"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "FC Bacau",
+   "name": "ACS FC Bacău",
+   "reason": "shared",
+   "selected": "5b7160d5e103386e3702c244f777e5b3f265c0cbaa9d90356fd96db7385737ec",
+   "shared": [
+    "9e84804a6d7ef06923ab",
+    "d733e2a355c8ae0586b9"
+   ]
+  },
+  "a6ee890f5744d05e9c5d": {
+   "association": "ROU",
+   "candidates": [
+    "4875c8c39e55d4a1740780180336515ce8e40adc2e091e2945c939da1bbba522"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "CSM Olimpia Satu Mare",
+   "name": "CSM Olimpia Satu Mare",
+   "reason": "shared",
+   "selected": "4875c8c39e55d4a1740780180336515ce8e40adc2e091e2945c939da1bbba522",
+   "shared": [
+    "83f7f4c726e7eef4d0f1",
+    "a6ee890f5744d05e9c5d"
+   ]
+  },
+  "a76e3fa82518558dc061": {
+   "association": "SRB",
+   "candidates": [
+    "68b34111691550c8dd77845acc227dbc2acf24a9a2078943fbde124e2f6d5d21"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "FK Borac 1926 Cacak",
+   "name": "Borac 1926",
+   "reason": "shared",
+   "selected": "68b34111691550c8dd77845acc227dbc2acf24a9a2078943fbde124e2f6d5d21",
+   "shared": [
+    "a76e3fa82518558dc061",
+    "d131a2581e0bf332b7e9"
+   ]
+  },
+  "a91e1cec059d421aa5aa": {
+   "association": "POL",
+   "candidates": [
+    "57ac79930d3b69fd4f8f1dbb9ac7bd053dbee70cc247193edc7f423c0b9f7285"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "Stal Stalowa Wola",
+   "name": "Stal Stalowa Wola",
+   "reason": "shared",
+   "selected": "57ac79930d3b69fd4f8f1dbb9ac7bd053dbee70cc247193edc7f423c0b9f7285",
+   "shared": [
+    "a91e1cec059d421aa5aa",
+    "dbebe4496b0d7d13c767"
+   ]
+  },
+  "ac9ae7a5d37af4122228": {
+   "association": "DEN",
+   "candidates": [
+    "90a9128a29993870ac2d20644637dd1784caf556f4034560733f31cdcfd30bc0"
+   ],
+   "decision": "Provider label and badge match this senior club. No alias merge or automatic reserve reuse.",
+   "label": "Aarhus Fremad",
+   "name": "Aarhus Fremad",
+   "reason": "alias",
+   "selected": "90a9128a29993870ac2d20644637dd1784caf556f4034560733f31cdcfd30bc0",
+   "shared": []
+  },
+  "aefea8d0978328934c76": {
+   "association": "CRO",
+   "candidates": [
+    "e6a7329df154a00984cfb8677f7562bda54c91c7e05f0637dc9684587bd6fc20"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "NK Dubrava Zagreb",
+   "name": "Dubrava Zagreb",
+   "reason": "shared",
+   "selected": "e6a7329df154a00984cfb8677f7562bda54c91c7e05f0637dc9684587bd6fc20",
+   "shared": [
+    "aefea8d0978328934c76",
+    "c73e8e25069903aa7ab9"
+   ]
+  },
+  "b119c7fc2bc2818a090b": {
+   "association": "HUN",
+   "candidates": [
+    "1cd99357dddc32aea4da972aa0c7981eb1151696bc23352a14824ba5dfa253db"
+   ],
+   "decision": "Senior and reserve use the same club mark. Retain separate squad IDs.",
+   "label": "SZEGED-CSANÁD GROSICS AKADÉMIA",
+   "name": "Szeged-Csanád Grosics Ak.",
+   "reason": "shared",
+   "selected": "1cd99357dddc32aea4da972aa0c7981eb1151696bc23352a14824ba5dfa253db",
+   "shared": [
+    "0cf7761dbcbfd963aca4",
+    "b119c7fc2bc2818a090b",
+    "d83b7b200b14f7765df6"
+   ]
+  },
+  "b1ad7eb0e7a8bf76cfff": {
+   "association": "UKR",
+   "candidates": [
+    "66bf7aac09b0e5c4e796b414e07cf39ff64667f7d75b78f08eb84d03555f9683"
+   ],
+   "decision": "Provider label and badge support this ID only. Do not propagate to the disputed identity.",
+   "label": "Bukovyna Chernivtsi",
+   "name": "Bukovyna",
+   "reason": "identity",
+   "selected": "66bf7aac09b0e5c4e796b414e07cf39ff64667f7d75b78f08eb84d03555f9683",
+   "shared": []
+  },
+  "b1b859c0b520c72dee6c": {
+   "association": "BUL",
+   "candidates": [
+    "ea3d9778edf432e66f1b2dfd267acfa729f4e064415d62f743285dbb1ed114f2"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "Lokomotiv Gorna Oryahovitsa",
+   "name": "Lokomotiv Gorna",
+   "reason": "shared",
+   "selected": "ea3d9778edf432e66f1b2dfd267acfa729f4e064415d62f743285dbb1ed114f2",
+   "shared": [
+    "b1b859c0b520c72dee6c",
+    "b882eafb99b253973069"
+   ]
+  },
+  "b39b846843775ee01a1c": {
+   "association": "POL",
+   "candidates": [
+    "eb2e51022f8060d04ab453d1fc75d6304a09e2021f1016a48dc3acbb86e7f18c"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "Olimpia Grudziadz",
+   "name": "Ol. Grudziadz",
+   "reason": "shared",
+   "selected": "eb2e51022f8060d04ab453d1fc75d6304a09e2021f1016a48dc3acbb86e7f18c",
+   "shared": [
+    "20ae5c879c157a725b79",
+    "b39b846843775ee01a1c"
+   ]
+  },
+  "b882eafb99b253973069": {
+   "association": "BUL",
+   "candidates": [
+    "ea3d9778edf432e66f1b2dfd267acfa729f4e064415d62f743285dbb1ed114f2"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "Lokomotiv Gorna Oryahovitsa",
+   "name": "Lokomotiv (Gorna Orjahovitsa)",
+   "reason": "shared",
+   "selected": "ea3d9778edf432e66f1b2dfd267acfa729f4e064415d62f743285dbb1ed114f2",
+   "shared": [
+    "b1b859c0b520c72dee6c",
+    "b882eafb99b253973069"
+   ]
+  },
+  "baabcbbcbfd3142ac8d6": {
+   "association": "BUL",
+   "candidates": [
+    "e52be3a4e1bf0845509f0ba6c5be2ee0f51d76e20fadfae5ed102510e8e8a7e8"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "Sportist Svoge",
+   "name": "Sportist 2009 (Svoge)",
+   "reason": "shared",
+   "selected": "e52be3a4e1bf0845509f0ba6c5be2ee0f51d76e20fadfae5ed102510e8e8a7e8",
+   "shared": [
+    "824f60db8660a87c37bd",
+    "baabcbbcbfd3142ac8d6"
+   ]
+  },
+  "c5f35c8b2f73c9633834": {
+   "association": "BUL",
+   "candidates": [
+    "14f2eb277f248d68e6b8e33859b3d92e35ec258dbfb2a493a446b62ce8876d87"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "Chernomorets 1919 Burgas",
+   "name": "Chernomorets 1919 (Burgas)",
+   "reason": "shared",
+   "selected": "14f2eb277f248d68e6b8e33859b3d92e35ec258dbfb2a493a446b62ce8876d87",
+   "shared": [
+    "96ec1f4f1fb80415880d",
+    "c5f35c8b2f73c9633834"
+   ]
+  },
+  "c73e8e25069903aa7ab9": {
+   "association": "CRO",
+   "candidates": [
+    "e6a7329df154a00984cfb8677f7562bda54c91c7e05f0637dc9684587bd6fc20"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "NK Dubrava Zagreb",
+   "name": "Dubrava",
+   "reason": "shared",
+   "selected": "e6a7329df154a00984cfb8677f7562bda54c91c7e05f0637dc9684587bd6fc20",
+   "shared": [
+    "aefea8d0978328934c76",
+    "c73e8e25069903aa7ab9"
+   ]
+  },
+  "d131a2581e0bf332b7e9": {
+   "association": "SRB",
+   "candidates": [
+    "68b34111691550c8dd77845acc227dbc2acf24a9a2078943fbde124e2f6d5d21"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "FK Borac 1926 Cacak",
+   "name": "Borac 1926 (Čačak)",
+   "reason": "shared",
+   "selected": "68b34111691550c8dd77845acc227dbc2acf24a9a2078943fbde124e2f6d5d21",
+   "shared": [
+    "a76e3fa82518558dc061",
+    "d131a2581e0bf332b7e9"
+   ]
+  },
+  "d4ee541510a72902fcdd": {
+   "association": "CRO",
+   "candidates": [
+    "ed0bed65c9155bb1a35b9a6d5099e895e5d228234cabb532704534e025456952"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "HNK Orijent Rijeka",
+   "name": "Orijent",
+   "reason": "shared",
+   "selected": "ed0bed65c9155bb1a35b9a6d5099e895e5d228234cabb532704534e025456952",
+   "shared": [
+    "d4ee541510a72902fcdd",
+    "fbb89bee25d5f8f62533"
+   ]
+  },
+  "d606da3944d12a0e58d8": {
+   "association": "CRO",
+   "candidates": [
+    "1cebc0140072787adb58ef6a692eb06c3e3ea2b1c83c90bd71ff4ce762c283fd"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "NK Karlovac 1919",
+   "name": "NK Karlovac",
+   "reason": "shared",
+   "selected": "1cebc0140072787adb58ef6a692eb06c3e3ea2b1c83c90bd71ff4ce762c283fd",
+   "shared": [
+    "40bae3307b58d9add0f0",
+    "d606da3944d12a0e58d8"
+   ]
+  },
+  "d733e2a355c8ae0586b9": {
+   "association": "ROU",
+   "candidates": [
+    "5b7160d5e103386e3702c244f777e5b3f265c0cbaa9d90356fd96db7385737ec"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "FC Bacau",
+   "name": "Bacau",
+   "reason": "shared",
+   "selected": "5b7160d5e103386e3702c244f777e5b3f265c0cbaa9d90356fd96db7385737ec",
+   "shared": [
+    "9e84804a6d7ef06923ab",
+    "d733e2a355c8ae0586b9"
+   ]
+  },
+  "d83b7b200b14f7765df6": {
+   "association": "HUN",
+   "candidates": [
+    "1cd99357dddc32aea4da972aa0c7981eb1151696bc23352a14824ba5dfa253db"
+   ],
+   "decision": "Senior and reserve use the same club mark. Retain separate squad IDs.",
+   "label": "SZEGED-CSANÁD GROSICS AK. II.",
+   "name": "Szeged-Cs. Grosics Ak. II",
+   "reason": "shared",
+   "selected": "1cd99357dddc32aea4da972aa0c7981eb1151696bc23352a14824ba5dfa253db",
+   "shared": [
+    "0cf7761dbcbfd963aca4",
+    "b119c7fc2bc2818a090b",
+    "d83b7b200b14f7765df6"
+   ]
+  },
+  "dbebe4496b0d7d13c767": {
+   "association": "POL",
+   "candidates": [
+    "57ac79930d3b69fd4f8f1dbb9ac7bd053dbee70cc247193edc7f423c0b9f7285"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "Stal Stalowa Wola",
+   "name": "S. Wola",
+   "reason": "shared",
+   "selected": "57ac79930d3b69fd4f8f1dbb9ac7bd053dbee70cc247193edc7f423c0b9f7285",
+   "shared": [
+    "a91e1cec059d421aa5aa",
+    "dbebe4496b0d7d13c767"
+   ]
+  },
+  "e06e266055e7ca85ddee": {
+   "association": "CRO",
+   "candidates": [
+    "205181ffe97082f6a66e9fa32c36c53371fb7e086e9a39a373b3783cb6a9b937"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "NK Kustosija Zagreb",
+   "name": "Kustošija Zagreb",
+   "reason": "shared",
+   "selected": "205181ffe97082f6a66e9fa32c36c53371fb7e086e9a39a373b3783cb6a9b937",
+   "shared": [
+    "4636fc7fb9c7a448173c",
+    "e06e266055e7ca85ddee"
+   ]
+  },
+  "e6743c695e42387a7dc8": {
+   "association": "BIH",
+   "candidates": [
+    "5bfc432699fa65862743cb032322bd3f35bc0c2baae529cc58a59eb4132f21bb"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "FK BSK Banja Luka",
+   "name": "BSK Banja Luka",
+   "reason": "shared",
+   "selected": "5bfc432699fa65862743cb032322bd3f35bc0c2baae529cc58a59eb4132f21bb",
+   "shared": [
+    "097646590121cec27ecc",
+    "e6743c695e42387a7dc8"
+   ]
+  },
+  "e9a01e6deeeaa6e0d77b": {
+   "association": "SRB",
+   "candidates": [
+    "87bab8ff3ce3b01db8afe4366f2e2164b2c9eb61a77417b8726d70440bcff544"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "FK Zemun",
+   "name": "Zemun",
+   "reason": "shared",
+   "selected": "87bab8ff3ce3b01db8afe4366f2e2164b2c9eb61a77417b8726d70440bcff544",
+   "shared": [
+    "e9a01e6deeeaa6e0d77b",
+    "fcbe193077e23d894a50"
+   ]
+  },
+  "ea13fa1f19593c6c86c6": {
+   "association": "ROU",
+   "candidates": [
+    "da809ef43d919760b4d3f8b746d0c390ae926da5877602b716adf0113d110feb"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "Gloria Bistrita",
+   "name": "Gloria Bistrița",
+   "reason": "shared",
+   "selected": "da809ef43d919760b4d3f8b746d0c390ae926da5877602b716adf0113d110feb",
+   "shared": [
+    "2dffaed7c0589eaf5804",
+    "ea13fa1f19593c6c86c6"
+   ]
+  },
+  "eb20932eb5afb7e1e131": {
+   "association": "SVK",
+   "candidates": [
+    "e5334f76b74707b4e65d58423ddaede342d0d1bada45d16f354fbd81310836e4"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "Banik Lehota pod Vtacnikom",
+   "name": "OFK Baník Lehota pod Vtáčnikom",
+   "reason": "shared",
+   "selected": "e5334f76b74707b4e65d58423ddaede342d0d1bada45d16f354fbd81310836e4",
+   "shared": [
+    "03478534f3014258fac7",
+    "eb20932eb5afb7e1e131"
+   ]
+  },
+  "ed7e8226d30b1bc282e2": {
+   "association": "UKR",
+   "candidates": [
+    "412b0deeec33b1271dc547f4cea99e9489ee7c8501b546bc6dea3c63638fb16f"
+   ],
+   "decision": "Provider label and badge support this ID only. Do not propagate to the disputed identity.",
+   "label": "Metalist'25",
+   "name": "Metalist'25",
+   "reason": "identity",
+   "selected": "412b0deeec33b1271dc547f4cea99e9489ee7c8501b546bc6dea3c63638fb16f",
+   "shared": []
+  },
+  "ee4e2c6980ed005ca3b4": {
+   "association": "POL",
+   "candidates": [
+    "8e153fb9f0d54e775673cf844df47d538ae967c9953339deef527b758fc498b1"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "Resovia Rzeszow",
+   "name": "Resovia Rzeszów",
+   "reason": "shared",
+   "selected": "8e153fb9f0d54e775673cf844df47d538ae967c9953339deef527b758fc498b1",
+   "shared": [
+    "285b655c51729177299b",
+    "ee4e2c6980ed005ca3b4"
+   ]
+  },
+  "eee50a7e63e2ea3d46d1": {
+   "association": "SVK",
+   "candidates": [
+    "a5f31a713a79d135b3cf4592abe13e68259a34b610cb09c35e6bd2f6a598d418"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "MFK Bytca",
+   "name": "MFK Bytča",
+   "reason": "shared",
+   "selected": "a5f31a713a79d135b3cf4592abe13e68259a34b610cb09c35e6bd2f6a598d418",
+   "shared": [
+    "9adfa5e932df3fa7e83d",
+    "eee50a7e63e2ea3d46d1"
+   ]
+  },
+  "f051aebbacac2fb1c339": {
+   "association": "DEN",
+   "candidates": [
+    "251e5ce65392d4d48f63b0dda0c9216078323731ee29103883327959a66b4b7e"
+   ],
+   "decision": "Provider label and badge match this senior club. No alias merge or automatic reserve reuse.",
+   "label": "Naesby Boldklub",
+   "name": "Næsby BK",
+   "reason": "alias",
+   "selected": "251e5ce65392d4d48f63b0dda0c9216078323731ee29103883327959a66b4b7e",
+   "shared": []
+  },
+  "f1ac3c5dfb0751f3834f": {
+   "association": "DEN",
+   "candidates": [
+    "3bee3c2f2a1104629b75f9720fa1fdd59ab0eda0aa46e2f1c231dc9298af627d"
+   ],
+   "decision": "Provider label and badge match this senior club. No alias merge or automatic reserve reuse.",
+   "label": "Hobro IK",
+   "name": "Hobro IK",
+   "reason": "alias",
+   "selected": "3bee3c2f2a1104629b75f9720fa1fdd59ab0eda0aa46e2f1c231dc9298af627d",
+   "shared": []
+  },
+  "fbb89bee25d5f8f62533": {
+   "association": "CRO",
+   "candidates": [
+    "ed0bed65c9155bb1a35b9a6d5099e895e5d228234cabb532704534e025456952"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "HNK Orijent Rijeka",
+   "name": "Orijent Rijeka",
+   "reason": "shared",
+   "selected": "ed0bed65c9155bb1a35b9a6d5099e895e5d228234cabb532704534e025456952",
+   "shared": [
+    "d4ee541510a72902fcdd",
+    "fbb89bee25d5f8f62533"
+   ]
+  },
+  "fcbe193077e23d894a50": {
+   "association": "SRB",
+   "candidates": [
+    "87bab8ff3ce3b01db8afe4366f2e2164b2c9eb61a77417b8726d70440bcff544"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "FK Zemun",
+   "name": "Zemun (Zemun)",
+   "reason": "shared",
+   "selected": "87bab8ff3ce3b01db8afe4366f2e2164b2c9eb61a77417b8726d70440bcff544",
+   "shared": [
+    "e9a01e6deeeaa6e0d77b",
+    "fcbe193077e23d894a50"
+   ]
+  },
+  "fecc2440f3dbe472ea06": {
+   "association": "BUL",
+   "candidates": [
+    "184b4b572278ab24aa6b88edeb846e80d5d660e1efcaba084520598e0ae0ec96"
+   ],
+   "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+   "label": "Yantra Gabrovo",
+   "name": "Yantra",
+   "reason": "shared",
+   "selected": "184b4b572278ab24aa6b88edeb846e80d5d660e1efcaba084520598e0ae0ec96",
+   "shared": [
+    "75c11afc705816cbf94a",
+    "fecc2440f3dbe472ea06"
+   ]
+  }
+ }
+}

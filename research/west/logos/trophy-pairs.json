@@ -1,0 +1,334 @@
+{
+  "bracknelltown": {
+    "january": "fab53775398f86fd09282dee651f1ad3f8307f44209932c4bbef0d6c867c2fe1",
+    "july": "bf46414b6709c4a519f21e56ca0f8c09df536b404558df95d4442f91a56e2827",
+    "prefer": "january",
+    "reason": "Bird, ball, two stars and shield agree."
+  },
+  "brentwoodtown": {
+    "january": "f6ea1a2edd97ff9664abebd30903f84aaf517e7d2740448ef63d1ba98757b002",
+    "july": "2b512f1f8ad119849131171f7db535035af199beede688fe90480743b461b795",
+    "prefer": "july",
+    "reason": "Stag, red supporters, bird and blue scroll agree."
+  },
+  "afcwhyteleafe": {
+    "january": "8ca638a1ee9a1dc090b5e753623e0337c1eace5e39caed38c876d1ecc849af61",
+    "july": "2a7ab92044f759e0c7a6dfb7bc8bb383050a3eca9810477270a929bce95bcd1e",
+    "prefer": "january",
+    "reason": "Green roundel, star ball and Belief scroll agree."
+  },
+  "alfretontown": {
+    "january": "2738406ccb1dbcc4718778034ad4106833e25987a9052bd8927e5497028c8c9b",
+    "july": "6ee7cb3ed68cfef47d8ba11b8ee72d0a908e16aaf78a2c255bd08798084c0810",
+    "prefer": "january",
+    "reason": "Crown, red profile and boxed wordmark agree."
+  },
+  "burgesshilltown": {
+    "january": "2ef7a566b95bde7baa0fdb4064b571336e25d8b249a073c5aa1c11f00297ac41",
+    "july": "b962381baabdaa463b28fca4f7c444f2b818372eb8794d772f06d6c10dff025d",
+    "prefer": "july",
+    "reason": "Yellow bird, helmet and quartered arms agree."
+  },
+  "ashtonunited": {
+    "january": "9e4bc7474c18874f1d63f9bfa413c0398e7c315723545cc836f94809212f83f2",
+    "july": "19ac9ec8427c303b97e79506c4c02c414f47ff7669df08d5e209b1ffbc6adb44",
+    "prefer": "july",
+    "reason": "Use league rendering for the motto below the star and helmet."
+  },
+  "carshaltonathletic": {
+    "january": "96ff92efd7e0d77ff304bf33189ac3627b830e29a94fd9164a3729f7bc4fcdac",
+    "july": "d2648438256ed59fc34684a4a9b37aaa481ee0be91ab722b9d4a66eb00bec6e1",
+    "prefer": "july",
+    "reason": "Use league robin with CAFC lettering. The isolated bird is a secondary lockup."
+  },
+  "banburyunited": {
+    "january": "d4f4907f66f654c6f813dffb31818abe535c051161ca783c44eb5e98895bf9ba",
+    "july": "c176c82eb2e9d5721426ef500c44587993ce2dfaa76ba3cdf2fb1ede5f7ff83c",
+    "prefer": "january",
+    "reason": "Yellow cross, aircraft and split year agree."
+  },
+  "chelmsfordcity": {
+    "january": "f7f63ead9fab8aad7328780bab22217cfa8a1d0af0cb0a307fad42c6d5d85168",
+    "july": "49981c61ad5a10d4e4d7763d216b604f2564181e885c378bfd3ced281580ba95",
+    "prefer": "january",
+    "reason": "Castle, crossed swords and wavy water agree."
+  },
+  "cheshamunited": {
+    "january": "314fff3f426534c34aefe5e5a3c96bbf7ecba649f69f6c00f875da5b4b5c09cb",
+    "july": "a56be567e99ff88a0da2d9cd2b3939830739c3820758cf2e3dd037e6401ecb07",
+    "prefer": "january",
+    "reason": "Green checks, ship and name scroll agree."
+  },
+  "basingstoketown": {
+    "january": "215c397284e00b2f3abf89622b171970f65b68c13c511bc398dbec589d86c128",
+    "july": "1dbd71b5b04b1c92425190dc465f6b7c694929e1d57dceaa4755cfefd86ba148",
+    "prefer": "january",
+    "reason": "Yellow elephant shield and top banner agree."
+  },
+  "chippenhamtown": {
+    "january": "41633e1c133fb538edc847d32db1fd3e38c60b67dfc3449c26729be20a135186",
+    "july": "b32193916858b06e3dddf16910eefec03817e73ce705dd0cf72c14da2b1d7b52",
+    "prefer": "january",
+    "reason": "CTFC roundel and Pride & Passion script agree. Prefer the flat version."
+  },
+  "cleethorpestown": {
+    "january": "a87af6d19b98e12dc3dd677e83f4532b4b32c2319c429ade5bda4a0ad0d53908",
+    "july": "30d243395cbec39b6bdf5421512d2108050b9e65418eeb48c1c5e1dffc5e8faf",
+    "prefer": "january",
+    "reason": "Three birds on diagonal stripe and dated ribbon agree."
+  },
+  "bedfordtown": {
+    "january": "6ee8dd804e9fae6b23b2cf446308b17fd4f84b54bcb2aa2608be545b8cb004b6",
+    "july": "feac66d25dc716c7a327fbc3b9fde0dcd1e50a9c950ccdf0e5a2b106e9448402",
+    "prefer": "january",
+    "reason": "Winged football and silver ribbon agree despite shading differences."
+  },
+  "eveshamunited": {
+    "january": "ca4f5f028dead01fba816cce8d948dbf768a5aa945caeecb5205a02badb14c4c",
+    "july": "f91482f759cad03a60acd8242c957febf4d2bd2cd541b692d5e72f1dead4f1da",
+    "prefer": "july",
+    "reason": "Robin, tower and EUFC quarters agree."
+  },
+  "fcunitedofmanchester": {
+    "january": "e201ac6b7e01012d2d2680dd2e899169c3aaca9971570b20b2816830feeb79d6",
+    "july": "18e92edfe75625d6efda304115fa8d51513add2056716f4fb9feebc028ddcce8",
+    "prefer": "july",
+    "reason": "Use the league raster. The SVG clipping path lost the ship and stripes in AppKit preview."
+  },
+  "frometown": {
+    "january": "616717ec08cdc48e66d6e095ef295d5f4eb4b5ba669deaf50bf1c2b64cfaba41",
+    "july": "eb048ea9fc4c8930fa1ea851fd1b0434bb9a28364aa949b06d88c2a552d3a0c9",
+    "prefer": "july",
+    "reason": "Use the league robin. The SVG gradient produced a diagonal overlay in AppKit preview."
+  },
+  "gainsboroughtrinity": {
+    "january": "bfa95564d2822f788c32771d09d17de4ca1d0fa853269057dd8c51e486a966b9",
+    "july": "84fd62d56ebb7cbc5675353614bc05f3ee4874d8923f61e1e0a0c4bce0ce3a26",
+    "prefer": "january",
+    "reason": "White cross, yellow trefoil and lower banner agree."
+  },
+  "gloucestercity": {
+    "january": "abc277b023fac9dc67ad8316f2445dbc538d7688177cf7fec81a9ab7da227b60",
+    "july": "f0ee5a3c6608da93934835a52c3ebb5361f008f78a24ee0d211dbffb26640007",
+    "prefer": "january",
+    "reason": "Use the round refreshed skyline with split year and Prorsum Semper. Retain the earlier shaped badge as an alternate.",
+    "references": [
+      "https://www.gloucestercityafc.com/post/a-fresh-look-for-a-new-chapter"
+    ]
+  },
+  "halesowentown": {
+    "january": "8f4c7f4e2b44779df002bb971ed1bb142f614a0c77ab703017f97975600fd30a",
+    "july": "c8202b41b74e5e0e43c5de598a8b195bddf86733086edf378afd7d69d34ab361",
+    "prefer": "january",
+    "reason": "Use the two-star blue tower variant for both starts. Star positions may vary across kit and stationery.",
+    "references": [
+      "https://ht-fc.co.uk/replica-shirts/",
+      "https://ht-fc.co.uk/printable-mens-fixtures/?export_fixtures_pdf=1795031508#page=1"
+    ]
+  },
+  "hamptonandrichmondborough": {
+    "january": "33a5781af72729751a8bdcfd3d9de1cf70c1f50d61b49cbab41e03c9dfa81ee8",
+    "july": "ac7ddb083a304fa1f077258e0178dfd1ac4fd0339633cd4dc9f06583a7644431",
+    "prefer": "january",
+    "reason": "Four quadrants, bridge and central H&R match."
+  },
+  "hanwelltown": {
+    "january": "9d5191ccda7d3c99a3fb8955ff092b8b3899180ba428fc71fe1439b144ae7c3d",
+    "july": "73d12ecf8465c46e00d33b4965b5d24af9f589e1a71c7baa6888666589cc9265",
+    "prefer": "january",
+    "reason": "Crossed swords and initials beneath a black crown match."
+  },
+  "hanworthvilla": {
+    "january": "028559ba03aed57be96400cb649c5ce206db0c93e9fe9b382a46421377efe059",
+    "july": "59180d8240e095b426f43db6095b8aeb2185560e9aaa688286d39964cb8a07aa",
+    "prefer": "january",
+    "reason": "Black and white bars and red V agree."
+  },
+  "havantandwaterlooville": {
+    "january": "fd96431d8d04a867c512c871126c07378be975a5501f60c5c1ee0b2531df84cb",
+    "july": "b7844a5f637d08de6e8f9e34405c9e956a93e6ef333614a6e5175a6d5e53c6b1",
+    "prefer": "january",
+    "reason": "Blue and yellow quarters with HWFC agree."
+  },
+  "hednesfordtown": {
+    "january": "c9fa0fea18d4a4fb457906136d096775cd7d1c010e17cc42cef0564aeae87574",
+    "july": "9f9c9e9573c712a010d62c03c4ea3471ae1377ff57e3cd6a2bd665f6b00cb8ad",
+    "prefer": "january",
+    "reason": "Crossed keys and founding date agree."
+  },
+  "hemelhempsteadtown": {
+    "january": "ef3263784461b41ae22b3e0382f6f57d43eff861881244f55b1d17549f62bafe",
+    "july": "49c3ee369d1d06921f0977591854a035cfa9c89c57f33d05860b42098b1eeb14",
+    "prefer": "january",
+    "reason": "Portrait, split year and red lettering agree."
+  },
+  "hitchintown": {
+    "january": "1802471e8af307d6db67b9ffa48b20d83f3716a74fb9c0eae0c3d2c3143eb305",
+    "july": "56dde07b1396fd309deef7aca4a97f73fed1b86b54885a93b1524a35553eb4e2",
+    "prefer": "january",
+    "reason": "Canary, yellow lettering and pointed base agree."
+  },
+  "hornchurch": {
+    "january": "ed4befda1b568875bd98c78ec06fc8cf976de1747763365c6c9284cd2c97d4e7",
+    "july": "7669b6fd9695c897de848acfef8b5e6a3678b0321374511c800c654369caef29",
+    "prefer": "january",
+    "reason": "Red saltire, gold ornaments and ribbon agree."
+  },
+  "hydeunited": {
+    "january": "d9caca21071f7133097e242bc3ff50b053acd535c873898bee966ccf2381a2cb",
+    "july": "5347e1c016b565bea9bceea1bc35547885f3ca89dac44d8bfb627d154f871c45",
+    "prefer": "january",
+    "reason": "Red lion above yellow and red arms agrees."
+  },
+  "ilkestontown": {
+    "january": "9eef7541ee1351dc12fd81382fe820e91fb9c4dd51347f19f3d4ce322e166994",
+    "july": "41c26f77a0ca1e800f9ef33a91b7202d9fd563bf5b22f0222e6f5a0632497ce2",
+    "prefer": "january",
+    "reason": "Two birds and black and white shield agree."
+  },
+  "ketteringtown": {
+    "january": "499e2d75707cdbc42086a83b48cd10a062100e38c81ce0ee1f993425773184d9",
+    "july": "5d87701cd41f27f391a4bcf4222942eeffd2c812e510c42a935bbef514fef853",
+    "prefer": "january",
+    "reason": "Red cross motifs, lion and pointed scroll agree."
+  },
+  "lancastercity": {
+    "january": "76a6ae3e4fdb144a43e2dd1cc8a8d475c8caa8f4b12c3eade08b93d47aee0b8f",
+    "july": "b6599f5e9e7abbc91c55598d3e1ef0a47cea4f393c3d0ba167133b0718d04334",
+    "prefer": "january",
+    "reason": "Castle, rose and 1911 ring agree."
+  },
+  "leektown": {
+    "january": "7c26c14771584cf0c40f88a1a015fa5e0f2c1ca40af91849e16d430c1c977d3a",
+    "july": "a975b831a10bcc10a1667756cb93545c000573477361e8a127654d8474d783f9",
+    "prefer": "july",
+    "reason": "Use the Northern Premier League yellow-banner version. Preserve the blue rendering as an alternative.",
+    "references": [
+      "https://www.thenpl.co.uk/clubs/leek-town",
+      "https://www.nantwichtownfc.co.uk/wp-content/uploads/2024/02/Nantwich-Town-vs-Leek-Town-03.02.2024.pdf#page=15"
+    ]
+  },
+  "maldonandtiptree": {
+    "january": "cd55886862021cf3b50c1ee16dd6c05b238995aea65669b6746ce170941b94bc",
+    "july": "a5133daf28192021978fb97b07bdd27a8b26ed28fff25ba17263079b51690f16",
+    "prefer": "january",
+    "reason": "MT monogram, ball and side stars agree. Prefer transparent surround."
+  },
+  "needhammarket": {
+    "january": "85200285394677ff60d020a5c8251618c1435d6a404d3521d9f630aa3963ec11",
+    "july": "3e13ea16a93beb3a108608f4a9d9462a10e4be0b3ed6a51fb0a63434e080097f",
+    "prefer": "january",
+    "reason": "Trees, black animals and red shield agree."
+  },
+  "peterboroughsports": {
+    "january": "2789f3479cf12f1b8d3e3951788b0ed1339cf06fb1a681c544a94149556ce1dc",
+    "july": "68c63ba75eee25e71d0526d3cb527eac53e316bf8ab8e51c6bf26ecd23cc5b97",
+    "prefer": "january",
+    "reason": "Black PB monogram and vertical stripes agree."
+  },
+  "pooletown": {
+    "january": "0f411355b80972ccd35ad19180f4fc6af32e24fcb0c77f57c16c769602bbf491",
+    "july": "65c2bd6216e7f7b58e40f2338a0cb0ea09095b83a530bcc6b31d50dbbe9ae262",
+    "prefer": "january",
+    "reason": "Dolphins and ball agree. Prefer the filled centre."
+  },
+  "racingclubwarwick": {
+    "january": "fd748fa4b54f2563e23df01ca9b6b8ce5c647ee1d5fca1f74d2ca85090d704b3",
+    "july": "6fc996f0671e8136e5b49b18afb2644bd58d6aba7b7223b2eaa3203eab4c9175",
+    "prefer": "january",
+    "reason": "Winged horse over black ball agrees."
+  },
+  "redditchunited": {
+    "january": "9a0dfe46b7015c3133ba969a51cbad44fc0024732a0ddcabe8740e7ee1cb2c53",
+    "july": "81e08c2e71ec6d3616448f567c75fe7b035591c473e9af352ed18a0dfa201ab2",
+    "prefer": "january",
+    "reason": "Bird, shield and 1891 ring agree."
+  },
+  "rushallolympic": {
+    "january": "5aba04ec02d02326c4b63804f40e6236d80b94e79cf77611814d9dd3e408b1c4",
+    "july": "b46b6193b3d2d19842ea7caca4b55e0c5151446ca61b835a23996b0e597139a9",
+    "prefer": "july",
+    "reason": "Use the league white flame on black for contrast. Inverse variant retained."
+  },
+  "sloughtown": {
+    "january": "c9aa02d39e06a65f5c11315eab4967645029eca00bb0b397aa48526fc6764a59",
+    "july": "94bccb0b86be08214d3f1643bd434a068836d8f8aa30cc3c4d35bdd11a78ef9d",
+    "prefer": "january",
+    "reason": "Quartered arms and Serve With Honour ring agree."
+  },
+  "spennymoortown": {
+    "january": "b5c63bc2d1ef15644ab420608e941171b0f5058e39569c7b6f524828fa418958",
+    "july": "4a31d02c8724b62c37e1b0e33c084b33faa8eafa86a4f0a1f44cbbde3709d7f9",
+    "prefer": "january",
+    "reason": "Orange and black arms and lower banner agree."
+  },
+  "stanwayrovers": {
+    "january": "38df2b09cdd11d013eaec5abb62e9ea3a36248e4542cda42a8b60e98d64e541f",
+    "july": "a9cef4ba79510c158f07e2dab03f159665b87c445c6bef3dfe5987c84556c878",
+    "prefer": "january",
+    "reason": "White rose on black with yellow lettering ring agrees."
+  },
+  "stocktontown": {
+    "january": "8d7dda3be15061c14b88754d02fc151d24154d734ac7dfe5dced3776eb4119b1",
+    "july": "cb3cfdac45aad3463232069b0d8012a41d0df5bdf214b660d9de391eb96c0806",
+    "prefer": "january",
+    "reason": "Castle, date and motto on blue ground agree."
+  },
+  "stratfordtown": {
+    "january": "dc86663156d10b3c99c0bfd3d5b5003c579364dee70bfadc8a9bd88a98b12f58",
+    "july": "74a98762bc78ae89b9f2db7770e4ee68a4de582c47b60cd392b47f2baedb157d",
+    "prefer": "january",
+    "reason": "Blue shield, orange stripes and Dauntless ribbon agree."
+  },
+  "tauntontown": {
+    "january": "42a24e79ca524a547c253687a7f1ad8ec40dde463c9ff3ad0fdd0b8cf9aa79aa",
+    "july": "55116fd968df9cba0b69e0ff1fab21ee84683ac3ee1abf6f9d6b3a647983d348",
+    "prefer": "january",
+    "reason": "Peacock silhouette, ball and maroon roundel agree."
+  },
+  "tonbridgeangels": {
+    "january": "2b99d81537e5d9afc341e9c9567662c9e75a3b8fd9421c5a0f50102a9baf74f9",
+    "july": "5d4ecb29160fd5b5c4d46460f77833e88d794cf310eb82440ed541f272ab9ca6",
+    "prefer": "january",
+    "reason": "Angel, wings and central ball agree."
+  },
+  "warringtontown": {
+    "january": "c9c0fc0e4aff49bdcb0d778f1a3acb570646a891d6608de84efc26bcd5c0f365",
+    "july": "3be6bb3958ae79f5b01e3c414cbcbdcc18c368d23a7828630e7fd91c89fbc980",
+    "prefer": "july",
+    "reason": "Three gold vessels and blue ornament agree."
+  },
+  "whitbytown": {
+    "january": "2f26d23868d651471fb4b23ccc64bb75879e2229741342d6ddd02bdb4a3ef8ff",
+    "july": "8b31b131257571da378cae7dd21af094106a563dcf8733dda550e92b23199d03",
+    "prefer": "july",
+    "reason": "Use the league ammonite shield as the permanent mark. Preserve the 1926–2026 rose as commemorative only. No effective kit date inferred.",
+    "references": [
+      "https://www.whitbytownfc.com/news/vice-presidents-club-launched-to-mark-100-years-of-whitby-town-2960271.html"
+    ]
+  },
+  "wimbornetown": {
+    "january": "ba552ef2a21cc62fdbe51cee93cd04e8a610b9217cb260c5950358a60523d8c2",
+    "july": "ef9ef74ec5bc60f16de04fd6d9de42cb28e83e93ee3942b046b097488043d372",
+    "prefer": "january",
+    "reason": "Two birds and ball above WTFC agree."
+  },
+  "wingateandfinchley": {
+    "january": "89d56442e0a075ab84a5a7de99ffefbd7d0e81240edb330fe6c26a3b0a24581a",
+    "july": "280d5ff8b9ae5db67be2743aaad3c2a177a96a478cc1c35a4babd302ce395451",
+    "prefer": "january",
+    "reason": "Quartered roundel with birds, star and tree agrees. Prefer transparent surround."
+  },
+  "worcestercity": {
+    "january": "5ef4b85c240e910be7ccc6a760aa80d7948543421714bbc31e32487c73232919",
+    "july": "a0a71914bbb507e2c6a1973fbb5e7eb710a1181781bb73fa722f758e351c5d55",
+    "prefer": "january",
+    "reason": "Faithful scroll, black bend and 1902 agree."
+  },
+  "worksoptown": {
+    "january": "da2cf4af518c3498d6ac77196efdfe8b1e99d7e0c018a96efd3ba5769bd8a894",
+    "july": "d13e7d82959a9244068aa3d082c1584865c62e521aa58ecfe2ad9ae5e5baf5a0",
+    "prefer": "january",
+    "reason": "Tiger head and split year on dark roundel agree."
+  }
+}

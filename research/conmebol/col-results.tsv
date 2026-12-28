@@ -1,0 +1,222 @@
+club_id	group	name	city_entry	region	city	link	points	played	wins	draws	losses	gf	ga
+adef7d6fe84870e09a4c	1	Total Soccer	Total Soccer	Antioquia	La Ceja	normalized	29	14	9	2	3	36	24
+aaeca87184821b1ee8bb	1	Envigado F. C. "B"	Envigado F. C. "B"	Antioquia	Envigado	normalized	26	14	8	2	4	25	11
+bd500efabe664081a4ab	1	Alianza Platanera	Alianza Platanera	Antioquia	Medellín	normalized	25	14	8	1	5	21	21
+dcab3aecd5318d03b2fe	1	Segovia F. C.	Segovia F. C.	Antioquia	Segovia	normalized	22	14	6	4	4	30	29
+80c8673bd7549bd1e12b	1	Barcelona Real Caribe	Barcelona Real Caribe	Antioquia	Medellín	normalized	21	14	6	3	5	23	18
+045bb7c03291f2ca51f3	1	Deportivo Rionegro	Deportivo Rionegro	Antioquia	Rionegro	normalized	20	14	6	2	6	34	26
+a5859b59203b214e08b3	1	Futurama F. C.	Futurama F. C.	Antioquia	Marinilla	normalized	10	14	3	1	10	14	34
+18155a42363d540a0377	1	Colo Colo	Colo Colo	Antioquia	Itagüí	normalized	7	14	2	1	11	9	29
+4659ce2247f38f9c8bd5	2	Soccer Law	Soccer Law	Antioquia	Medellín	normalized	31	14	9	4	1	24	10
+130f0f35d924fe3c306e	2	Medellín City	Medellín City	Antioquia	Copacabana	normalized	28	14	8	4	2	26	14
+0c59e88cb4cc4e3099aa	2	Atlético Urabaense	Atlético Urabaense	Antioquia	Medellín	normalized	23	14	7	2	5	25	17
+06d97f5905f7446580e2	2	Praxis	Praxis	Antioquia	Barbosa	normalized	20	14	6	2	6	24	23
+139c342bce62f4787416	2	Embajadores F. C.	C. D. Embajadores	Antioquia	Medellín	alias	20	14	5	5	4	18	13
+419c08ca5ffdb415463e	2	C. D. Habilidosos	Habilidosos F. C.	Antioquia	Medellín	alias	14	14	4	2	8	17	29
+88e0eac516196f792c3b	2	C. D. El Carmen de Viboral	C. D. El Carmen de Viboral	Antioquia	El Carmen de Viboral	normalized	10	14	2	4	8	14	24
+2d630929470754e473c9	2	Politécnico Jaime Isaza Cadavid	Politécnico Jaime Isaza Cadavid	Antioquia	Medellín	normalized	9	14	2	3	9	16	33
+7882dfe369a138c3b96f	3	Atlético San Juan	Atlético San Juan	Chocó	Istmina	normalized	31	14	10	1	3	23	15
+b0ff2dcff87daed06ca1	3	Nueva Generación Tadó	Nueva Generación Tadó	Chocó	Tadó	normalized	30	14	9	3	2	27	13
+5248ffa5cc12340af016	3	Unión Chocó	Unión Chocó	Chocó	Quibdó	normalized	29	14	9	2	3	22	12
+2571c5e787d67398d2bb	3	Atrato River	Atrato River	Chocó	El Atrato	normalized	23	13	7	2	4	19	16
+7959b3ffd4ddbdca5038	3	Linaje	Linaje	Chocó	Quibdó	normalized	20	13	6	2	5	18	18
+437d2eadd54d968fefa0	3	Corporación Integral Paz Por Cértegui	Corporación Paz Integral Por Certegui	Chocó	Cértegui	alias	18	14	5	3	6	14	23
+110e4d2e091b71b06813	3	Oro y Platino	Oro y Platino	Chocó	Condoto	normalized	0	12	0	0	12	0	12
+c27a071955f272a5480d	3	Los Paye	Los Paye	Chocó	Quibdó	normalized	0	12	0	0	12	0	14
+67758b7a4696f27c9514	4	C. D. Real Sport	C. D. Real Sport	Quindío	Calarcá	normalized	27	12	8	3	1	27	13
+ed4f967f4730018c8711	4	La Cantera	La Cantera	Risaralda	Dosquebradas	normalized	24	12	7	3	2	26	10
+f39ceb6a7b491ed826f6	4	Deportivo Pereira "B"	Deportivo Pereira "B"	Risaralda	Pereira	normalized	23	12	7	2	3	31	17
+3b92fc560e78a9ce49f9	4	Academia Manizales	Academia Manizales	Caldas	Manizales	normalized	17	12	5	2	5	23	12
+01aaaa39484f22b6c3e1	4	Casitas F. C.	Casitas F. C.	Caldas	Marmato	normalized	11	12	3	2	7	17	29
+912e26cab12d014810c6	4	Atlético Cafetero	Atlético Cafetero	Quindío	Armenia	normalized	7	12	1	4	7	18	44
+a2346671907fc0571c93	4	Soccer Quality	Soccer Quality	Caldas	Manizales	normalized	6	12	2	0	10	12	29
+9babc66f083adaa3fc2b	5	Tigres del Quindío	Tigres del Quindío	Quindío	Armenia	normalized	24	10	8	0	2	24	14
+e97409ba0ca1b7f2ac14	5	Acción Cívica	Acción Cívica	Risaralda	Dosquebradas	normalized	20	10	6	2	2	13	6
+d6ff37c99f7fd4ed96ee	5	Academia Harlen Santiago	Academia Harlen Santiago	Caldas	Manizales	normalized	16	10	5	1	4	16	16
+8560db61c7b8da906fd7	5	Academia F. C.	Academia F. C.	Risaralda	Santa Rosa de Cabal	group_inference	10	10	3	1	6	17	19
+9e39f17e33521cdda559	5	Fair Play Colombia	Fair Play Colombia	Risaralda	Pereira	normalized	10	10	3	1	6	12	18
+3798129eeece1b6929f2	5	Club Deportivo Gama	Club Deportivo Gama	Caldas	Riosucio	normalized	7	10	2	1	7	9	18
+3f6a8641e7bb56076e11	6	Locos por el Fútbol	Locos por el Fútbol	Cauca	Popayán	normalized	38	14	12	2	0	34	11
+2c70b6e095a5663180a1	6	Once Cauca	Once Cauca	Cauca	Popayán	normalized	29	14	8	5	1	31	18
+aae2dd8402cddab37ce3	6	Atlético Cauca	Atlético Cauca	Cauca	Popayán	normalized	26	14	7	5	2	29	19
+a8e66308e8d5c11efdf5	6	Tigres Timbío	Tigres Timbío	Cauca	Timbío	normalized	20	14	5	5	4	16	15
+1a3360dab86394961423	6	Cauca F. C.	Cauca F. C.	Cauca	Timbío	normalized	16	14	4	4	6	17	21
+2aca9a0e8f3b3b0c5c6d	6	Sport Cauca	Sport Cauca	Cauca	Popayán	normalized	14	14	4	2	8	20	29
+20b49aa7f6e7a5151858	6	Depor Cauca	Depor Cauca	Cauca	Timbío	normalized	13	14	4	1	9	18	36
+692947f4062aa6337e47	6	Independiente Popayán	Independiente Popayán	Cauca	Popayán	normalized	0	14	0	0	14	0	16
+b30360f7f98fe179fd2e	7	Allianz Palmira	Allianz Palmira	Valle del Cauca	Palmira	normalized	35	16	10	5	1	45	13
+1356ceb32bca328ba3fc	7	Fútbol Paz	Fútbol Paz	Valle del Cauca	Cali	normalized	34	16	10	4	2	37	14
+cd7e583b820ec0944ebf	7	Magia F. C.	Magia F. C.	Valle del Cauca	Buga	normalized	32	16	9	5	2	35	22
+758320f66a74f9efd300	7	Oros del Pacífico	Oros del Pacífico	Valle del Cauca	Buenaventura	normalized	29	16	9	2	5	27	19
+3f8e02c2329f8113c5c4	7	Talentos GV	Talentos GV	Valle del Cauca	Tuluá	normalized	27	16	8	3	5	27	20
+1901554dc7967e9c867d	7	Semillas Tuluá	Semillas Tuluá	Valle del Cauca	Tuluá	normalized	23	15	7	2	6	19	15
+c6f2ff7a193beabfb3b0	7	Racing Guacarí	Racing Guacarí	Valle del Cauca	Guacarí	normalized	10	16	3	1	12	22	57
+7226e450da4f1abc0703	7	Aston Villa	Aston Villa	Valle del Cauca	Cali	normalized	7	15	2	1	12	10	33
+f098c9b0434b5d1e54da	7	Norte del Valle	Norte del Valle	Valle del Cauca	Sevilla	normalized	4	16	1	1	14	6	35
+ae7eaf901674aa029919	8	Inter de Palmira "B"	Inter de Palmira "B"	Valle del Cauca	Palmira	normalized	33	14	10	3	1	30	9
+5dfa57b660c303fb95a6	8	Yumbo F. C.	Yumbo F. C.	Valle del Cauca	Yumbo	normalized	28	14	9	1	4	23	14
+a657d42ff209c6ed169f	8	Evolución Deportiva	Evolución Deportiva	Valle del Cauca	Florida	normalized	25	14	7	4	3	24	16
+aa3a88d0c704a94d91f6	8	Sultana F. C.	Sultana F. C.	Valle del Cauca	Cali	normalized	24	14	7	3	4	25	17
+9919354a0ad9a2daff18	8	Internacional F. C.	Internacional F. C.	Valle del Cauca	Cali	normalized	15	14	4	3	7	12	23
+1ba590b567227bf888c0	8	Candelaria F. C.	Candelaria F. C.	Valle del Cauca	Candelaria	normalized	13	14	3	4	7	13	18
+4c20eef652f9d8ea8a99	8	Atlético Puerto Tejada	Puerto Tejada F. C.	Cauca	Puerto Tejada	review	12	14	3	3	8	16	23
+5e3c7d8a06200adf84f4	8	Estrellas Del Sur	Estrellas del Sur	Valle del Cauca	Cali	normalized	7	14	2	1	11	12	35
+65bd8fee1811c5d1cd27	9	Union Pacifico Sur	Union Pacifico Sur	Nariño	Tumaco	normalized	44	20	12	8	0	38	7
+4289d096183d47e2fdb9	9	Estudiantes F. C.	Estudiantes F. C.	Nariño	Pasto	normalized	41	20	12	5	3	31	18
+baa4925ac6870894f81d	9	Atletico Tumaco	Atlético Tumaco	Nariño	Tumaco	normalized	40	20	12	4	4	32	15
+d8d6a1b8a9218219933c	9	Wil Nariño	Wil Nariño	Nariño	Pasto	normalized	38	20	11	5	4	37	18
+acbc12bfd5fae5feef3f	9	Deportivo Guaitarilla	Deportivo Guaitarilla	Nariño	Guaitarilla	normalized	37	20	10	7	3	31	16
+f814af303097d7d1cb63	9	Leones de Nariño	Leones de Nariño	Nariño	Pasto	normalized	26	20	7	5	8	32	34
+d9c08b63c3bd7debf848	9	Deportivo La Sabana	Deportivo La Sabana	Nariño	Túquerres	normalized	24	20	6	6	8	24	26
+57f7e5ca034d0641492d	9	Academia F. C.	Academia F. C.	Nariño	Pasto	group_inference	21	20	6	3	11	24	43
+ec6c42cc9bd2af73bea2	9	Túquerres F. C.	Túquerres F. C.	Nariño	Túquerres	normalized	17	20	5	2	13	19	40
+b7f59d6fd551c02313e3	9	Boca Juniors Nariño	Boca Juniors Nariño	Nariño	Pasto	normalized	17	20	5	2	13	11	36
+5603c5171541d6e93d22	9	Amenaza Verde	Amenaza Verde	Nariño	Barbacoas	normalized	1	20	0	1	19	8	34
+9b3f80d6cedc8f73fd57	10	Kanto League	Kanto League	Bogotá	Bogotá	normalized	47	18	15	2	1	83	8
+afb55f05e6963ce1d208	10	Tigres F. C.	Tigres F. C.	Bogotá	Bogotá	normalized	45	18	14	3	1	77	7
+4d31e78a839e51961ee7	10	Professional F. C.	Professional F. C.	Bogotá	Bogotá	normalized	41	18	12	5	1	64	8
+bad6d31fb8de9db9d4e6	10	Juventus Academy	Juventus Academy	Bogotá	Bogotá	normalized	34	18	11	1	6	73	23
+f3095683ba0e5d67add5	10	Depor Distrito Capital	Depor Distrito Capital	Bogotá	Bogotá	normalized	26	18	8	2	8	33	34
+e7f66877797de4ad4785	10	Federal F. C.	Federal F. C.	Bogotá	Bogotá	normalized	22	18	6	4	8	32	41
+89129827d306d1381385	10	Cardenales Gold	Cardenales Gold	Bogotá	Bogotá	normalized	19	18	5	4	9	38	31
+d7985b38cbdfc8187e30	10	City Club United	City Club United	Bogotá	Bogotá	normalized	14	18	3	5	10	24	36
+ba57c7d968312aeaa413	10	La Masía	La Masia	Bogotá	Bogotá	normalized	8	18	2	2	14	28	51
+40fab901685f3990e845	10	Asociación Cristiana Deportiva	Asociación Cristiana Deportiva	Bogotá	Bogotá	normalized	0	18	0	0	18	6	219
+8ef6068aab1dec3eea0f	11	Maracaneiros	Maracaneiros	Bogotá	Bogotá	normalized	46	18	15	1	2	70	11
+5b5580371ff4de532ee1	11	Dilex	Dilex	Bogotá	Bogotá	normalized	38	18	12	2	4	45	18
+78fbec6cf99399c16a83	11	Distrito Élite	Distrito Élite	Bogotá	Bogotá	normalized	31	18	8	7	3	47	25
+b9fc2356b5a84916cb1d	11	Cóndor F. C.	Cóndor F. C.	Bogotá	Bogotá	normalized	30	18	8	6	4	38	23
+2d547ec3f055ea7608ba	11	B&O Los Embajadores	B&O Los Embajadores	Bogotá	Bogotá	normalized	27	18	8	3	7	36	27
+3c5655702cd07e4e92cf	11	Inter de Bogotá	Inter de Bogotá	Bogotá	Bogotá	normalized	27	18	8	3	7	39	32
+3c1dfb4d328cdc2438b1	11	Alianza F. C.	Alianza F. C.	Bogotá	Bogotá	normalized	18	18	5	3	10	25	29
+acdd5d141b145c0fe3a6	11	Real Cundinamarca "B"	Real Cundinamarca "B"	Bogotá	Bogotá	normalized	18	18	4	6	8	37	34
+b8ca4bded5828c80641f	11	Estrella Roja	Estrella Roja	Bogotá	Bogotá	normalized	16	18	3	7	8	29	39
+29b8fcab668cc08fe8cf	11	Comando Galáctico	Comando Galáctico	Bogotá	Bogotá	normalized	0	18	0	0	18	7	135
+17729528d539cb98d0e4	12	Fair Play	Fair Play	Bogotá	Bogotá	normalized	43	18	13	4	1	56	15
+bd0e0c161566534c822a	12	Civil United	Civil United	Bogotá	Bogotá	normalized	40	18	12	4	2	45	14
+23d0daad4ccd0fe83286	12	Lyon F. C.	Lyon F. C.	Bogotá	Bogotá	normalized	39	18	13	0	5	41	20
+5ab564c9d36ece0fa5eb	12	FL Clan F. C.	FL Clan F. C.	Bogotá	Bogotá	normalized	33	18	10	3	5	38	29
+a14f2ebd6889da8eca73	12	Belhorizon F. C.	Belhorizon F. C.	Bogotá	Bogotá	normalized	26	18	8	2	8	37	46
+74feee742eea42f81e22	12	Academia Francesa	Academia Francesa	Bogotá	Bogotá	normalized	25	18	7	4	7	34	29
+1c233d71b0527143c6c7	12	Verona F. C.	Verona F. C.	Bogotá	Bogotá	normalized	17	18	4	5	9	25	34
+7697d110cac172694713	12	Bogotá City	Bogotá City	Bogotá	Bogotá	normalized	16	18	5	1	12	32	45
+c19b47ec39bcd8ba0d93	12	Compartir Bogotá	Compartir Bogotá	Bogotá	Bogotá	normalized	13	18	4	1	13	25	41
+10a26fcf82c950f264d9	12	Atlético Salitre	Atlético Salitre	Bogotá	Bogotá	normalized	5	18	1	2	15	6	66
+799dab96f656db476f96	13	Alianza Nacional	Alianza Nacional	Boyacá	Nobsa	normalized	31	14	9	4	1	35	15
+9d90fe19fbe2ad7cc78c	13	C. D. Santoto	C. D. Santoto	Boyacá	Tunja	normalized	30	14	9	3	2	28	10
+1846e4b8cd7f0b134faf	13	Patriotas "B"	Patriotas "B"	Boyacá	Tunja	normalized	29	14	8	5	1	27	11
+d40bca4b008501fb66df	13	Lanceros F. C.	Lanceros F. C.	Boyacá	Tunja	normalized	22	14	7	1	6	26	19
+70b3aabaa40a95904776	13	Real Juventud	Barbosa Real Juventud	Santander	Barbosa	review	22	14	7	1	6	15	19
+1b13529a74e1a799d839	13	Goleiros Boyacá	Goleiros Boyacá	Boyacá	Chiquinquirá	normalized	13	14	3	4	7	13	25
+e726277beea2e61f3414	13	Caciques Boyacá F. C.	Caciques Boyacá F. C.	Boyacá	Tuta	normalized	11	14	3	2	9	18	31
+e2ba4ecb8f40d0a829b2	13	La Once F. C.	La Once F. C.	Boyacá	Duitama	normalized	0	14	0	0	14	9	41
+90c1253bbb12b1c52ede	14	Academia Blanco y Negro	Academia Blanco y Negro	Cundinamarca	Chía	normalized	45	18	14	3	1	41	7
+94c5919870ff7eeb50b6	14	Universidad de Cundinamarca	Universidad de Cundinamarca	Cundinamarca	Fusagasugá	normalized	39	18	13	0	5	40	20
+d26368151655a375da70	14	Atlético Flamengo	Atlético Flamengo	Cundinamarca	Cota	normalized	39	18	12	3	3	36	10
+bd4b459939d44c032fc1	14	Boca Juniors Tabio	Boca Juniors Tabio	Cundinamarca	Tabio	normalized	32	18	9	5	4	28	17
+c75728858f2da5e22892	14	Sabana Norte	Sabana Norte	Cundinamarca	Chía	normalized	25	18	7	4	7	20	21
+2dabda4ad2da9e5364ed	14	Águilas F. C.	Águilas F. C.	Cundinamarca	Soacha	normalized	20	18	6	2	10	24	32
+df129137eb85f209baba	14	La Juventus NBA	La Juventus NBA	Cundinamarca	Sibaté	normalized	20	17	5	5	7	22	25
+c8604256085ece24cf97	14	Academia Dorada F. C.	Academia Dorada F. C.	Cundinamarca	Soacha	normalized	19	18	5	4	9	26	43
+21171b98af886806806d	14	Super Mundial F. C.	Super Mundial F. C.	Cundinamarca	Soacha	normalized	7	16	2	1	13	7	45
+305970ff2d10770e7291	14	Cantera Ilusión Soacha	Cantera Ilusión Soacha	Cundinamarca	Soacha	normalized	4	17	1	1	15	5	28
+775abec5856ddef82d90	15	Bicentenario F. C.	Bicentenario F. C.	Casanare	Yopal	normalized	25	12	8	1	3	32	20
+c4b26ce0be794b859e2e	15	Unitrópico F. C.	Unitrópico F. C.	Casanare	Yopal	normalized	21	12	7	0	5	21	19
+725cf1ce356a6ef574de	15	Real Abogados	Real Abogados	Meta	Villavicencio	normalized	21	12	6	3	3	25	17
+abec6335119c3637815f	15	Atletico Real Paz	Atlético Real Paz	Casanare	Paz de Ariporo	normalized	20	12	6	2	4	34	33
+e243858cf711186cd5a9	15	ACES Internacional	ACES Internacional	Meta	Villavicencio	normalized	15	12	4	3	5	26	29
+8cb91b0a18c71fc66082	15	Alzate’s Premier	Alzate’s Premier	Meta	Villavicencio	normalized	13	12	4	1	7	32	32
+6228015b1272f4a274e3	15	Alianza Llanos	Alianza Llanos	Meta	Villavicencio	normalized	5	12	1	2	9	16	36
+a7b711021688ef2986db	16	Sporting Caquetá	Sporting Caquetá	Caquetá	Florencia	normalized	46	20	14	4	2	48	17
+67efc74ff1cf10ee4acd	16	Fiorentina F. C.	Fiorentina F. C.	Caquetá	Florencia	normalized	43	20	13	4	3	53	16
+4281568d8c9d1298ab10	16	Aston Huila	Aston Huila	Huila	Neiva	normalized	41	20	12	5	3	46	23
+37efceeb2536d1c2d857	16	Talento Real	Talento Real	Tolima	Ibagué	normalized	36	20	11	3	6	43	30
+045e9006c53177f31621	16	Talentos Neiva	Talentos Neiva	Huila	Neiva	normalized	34	20	10	4	6	42	28
+86e9a68c03d6288e3848	16	Pitalito F. C. - Ney Sport	Pitalito F. C. - Ney Sport	Huila	Pitalito	normalized	31	20	9	4	7	47	26
+c720e19f2363b78b3c07	16	Villa de las Palmas	Villa de las Palmas	Tolima	Purificación	normalized	22	20	6	4	10	21	36
+19c1985c4a4808f91f12	16	Club Garzagol	Club Garzagol	Tolima	Ibagué	normalized	19	20	6	1	13	20	38
+639568113e78ce7e1e73	16	Deportivo Neiva	DeporNeiva	Huila	Neiva	alias	17	20	5	2	13	22	55
+aaf6bfbbaf613ac284fb	16	Alianza Tolima	Alianza Tolima	Tolima	Ibagué	normalized	12	19	3	3	13	13	46
+bface097b15f1a3c3be4	16	Real Honda	Real Honda	Tolima	Honda	normalized	8	19	2	2	15	11	51
+028b8e5015746a2de0c4	17	Uniautonóma F. C.	Uniautonóma F. C.	Atlántico	Barranquilla	normalized	22	8	7	1	0	35	5
+539da186c962407dff25	17	Real Sabanalarga	Real Sabanalarga	Atlántico	Sabanalarga	normalized	13	8	4	1	3	12	15
+13e4fdba283ab738cfb0	17	Vecinos F. C.	Vecinos F. C.	Atlántico	Barranquilla	normalized	13	8	3	4	1	14	11
+b6d535ac5e518f8c8c89	17	Caribe Sport	Caribe Sport	Atlántico	Barranquilla	normalized	7	8	2	1	5	13	14
+ec08687a45834f898444	17	Risaralda	Risaralda	Atlántico	Barranquilla	normalized	1	8	0	1	7	6	35
+f780ae1acbe2dbd6e95c	18	Santa Lucía F. C.	Santa Lucía F. C.	Atlántico	Santa Lucía	normalized	24	10	7	3	0	28	9
+a256a7d90b432066fff8	18	Mengao Baranoa F. C.	Mengao Baranoa F. C.	Atlántico	Baranoa	normalized	18	10	5	3	2	13	7
+97619a683e3de13d1f5b	18	Deportivo Suan	Deportivo Suan	Atlántico	Suan	normalized	13	10	4	1	5	16	22
+10358163a93add78a674	18	Central Campo de la Cruz	Central Campo de la Cruz	Atlántico	Campo de la Cruz	normalized	12	10	3	3	4	13	16
+152eb0ed6e9c149f554c	18	Baranoa Sport	Baranoa Sport	Atlántico	Baranoa	normalized	8	10	1	5	4	13	19
+58ebcdb633609a3c7a64	18	Alianza Caribe F. C.	Alianza Caribe F. C.	Atlántico	Barranquilla	normalized	6	10	1	3	6	10	20
+80bfa6b597881a726876	19	Balón Pie Positivo	Balón Pie Positivo	Bolívar	Cartagena de Indias	normalized	26	10	8	2	0	40	8
+af832c2fd994afa02eee	19	Atletico Juan Martin	Atlético Juan Martin	Bolívar	San Juan Nepomuceno	normalized	22	10	7	1	2	23	11
+8b908d112e6e286d096b	19	Guerrero M. V. F. C.	Guerrero M. V. F. C.	Bolívar	San Jacinto	normalized	17	10	5	2	3	15	13
+ed13586eb8ddc9ecc738	19	Juventud 2000	Juventud 2000	Bolívar	San Jacinto	normalized	16	10	5	1	4	23	18
+f560237d1a47c99e6523	19	Academia Cartagenera	Academia Cartagenera	Bolívar	Cartagena de Indias	normalized	4	10	1	1	8	8	34
+f8f9833580550c9e4b18	19	Fantasia Cartagena	Fantasia Cartagena	Bolívar	Cartagena de Indias	normalized	1	10	0	1	9	4	29
+ea317bc78c9e60e19001	20	Equipo Azul	Equipo Azul	Cesar	Valledupar	normalized	40	16	13	1	2	70	9
+6bbe4c2d6b36571b02b2	20	Atletico Curumaní	Atlético Curumaní	Cesar	Curumaní	normalized	31	16	9	4	3	40	13
+93903c344358c01ee991	20	Real Bosconia	Real Bosconia	Cesar	Bosconia	normalized	31	16	9	4	3	37	15
+5f74c222e42bbd866422	20	Atlético FM	Atlético FM	Cesar	Becerril	normalized	28	16	8	4	4	32	12
+b943e71e0e03960d7abc	20	Codazzi F. C.	Codazzi F. C.	Cesar	Agustín Codazzi	normalized	25	16	8	1	7	36	23
+9631021f28a0e96f3268	20	Javier Araujo J10	Javier Araujo J10	Cesar	Agustín Codazzi	normalized	23	16	7	2	7	31	24
+30561bd424841d8b2a1c	20	Nápoles Becerril	Nápoles	Cesar	Becerril	alias	21	16	5	6	5	34	27
+1961f14709aafcb7b07c	20	Gremio Vallenato	Gremio Vallenato	Cesar	Valledupar	normalized	6	16	2	0	14	16	96
+cda9e4d466fc054885ad	20	Centella Vallenata	Centella Vallenata	Cesar	Valledupar	normalized	1	16	0	1	15	7	82
+b7f137ac26001f1c5795	21	Oro Negro	Oro Negro	La Guajira	Albania	normalized	27	10	9	0	1	19	8
+3aab5707d6ad06c2766b	21	Deportivo JM	Deportivo JM	La Guajira	El Molino	normalized	21	10	7	0	3	18	12
+7a7c4b3b5ded1afd600b	21	Alianza Guajira	Alianza Guajira	La Guajira	Riohacha	normalized	18	10	6	0	4	16	11
+256362ea2676564abfcb	21	Flamengo F. C.	Flamengo F. C.	La Guajira	Riohacha	group_inference	9	10	3	0	7	12	21
+42500eab59eabdaaab90	21	Maicao Wayaakui	Maicao Wayaakui	La Guajira	Maicao	normalized	9	10	3	0	7	9	19
+5f1eafd0344ee275c422	21	Imagen Dental	Imagen Dental	La Guajira	Riohacha	normalized	6	10	2	0	8	7	10
+d7f1d4cc4715ba368cc5	22	Atlético Aracataca	Atlético Aracataca	Magdalena	Aracataca	normalized	39	18	12	3	3	49	18
+9e3f1845bd6e5d6bdf0e	22	Deportivo Quique	Deportivo Quique	Magdalena	Ciénaga	normalized	39	18	12	3	3	51	23
+922ad0ec2e4ebd8a5412	22	Real Afro Sport	Real Afro Sport	Magdalena	Aracataca	normalized	39	18	12	3	3	43	21
+c94ff0f85d33ea9f71c9	22	Unión Magdalena "B"	Unión Magdalena "B"	Magdalena	Santa Marta	normalized	35	18	10	5	3	42	20
+817503f83b6a404e3603	22	Deportivo Santa Marta	Deportivo Santa Marta	Magdalena	Santa Marta	normalized	28	18	8	4	6	33	29
+409c3804273f353133d5	22	Deportivo Manzanares	Deportivo Manzanares	Magdalena	Santa Marta	normalized	23	18	7	2	9	33	38
+f11ff0c4e76f034af15b	22	Alianza Cataquera	Alianza Cataquera	Magdalena	Aracataca	normalized	18	18	4	6	8	29	36
+826fb7cf695ef26412de	22	Healthy People Quilmes	Healthy People Quilmes	Magdalena	Santa Marta	normalized	14	18	3	5	10	22	43
+aa8524ab1bc45add86a1	22	F. C. Bastidas	F. C. Bastidas	Magdalena	Santa Marta	normalized	12	18	3	3	12	26	44
+3c68a5c10a49015b0084	22	Juventus Santa Marta	Juventus Santa Marta	Magdalena	Santa Marta	normalized	6	18	2	0	16	11	67
+b6b85bef6f94a2f9084c	23	Rey Pelé	Rey Pelé	Córdoba	Montería	normalized	29	14	8	5	1	25	7
+f61af06c8e15d839feff	23	C. D. Bahía Caribe	Bahía Caribe	Antioquia	Apartadó	review	28	14	9	1	4	37	9
+f0c2417268ed0c8fc4ef	23	Sabaneros F. C.	Sabaneros F. C.	Sucre	Sincelejo	normalized	26	14	8	2	4	24	14
+aba75cff3616acf7ad2c	23	Once Sucre	Once Sucre	Sucre	Sincelejo	normalized	23	14	7	2	5	22	14
+f60dd5ac14dd40190d1e	23	Ciudadela El Cortijo	Ciudadela El Cortijo	Sucre	Sincelejo	normalized	19	14	5	4	5	12	19
+5f9aec50045eb473ecb3	23	Deportivo Buenavista	Deportivo Buenavista	Sucre	Buenavista	normalized	17	14	4	5	5	21	27
+fe6e163d73a614b4bf8c	23	Nuevo Mocari	Nuevo Mocari	Córdoba	Montería	normalized	9	14	2	3	9	14	39
+b8615f40e62c5aeb6274	23	Flamengo F. C.	Flamengo F. C.	Sucre	Sincelejo	group_inference	5	14	1	2	11	10	36
+025a46362d16470c1fc2	24	Atlético Jireh	Atlético Jireh	Sucre	Coveñas	normalized	26	12	7	5	0	26	9
+295dbb59fec8b1e870be	24	Juventud Magangué	Juventud Magangué	Bolívar	Magangué	normalized	24	12	7	3	2	21	9
+c345b2c2c0006b5136e2	24	San Pedro F. C.	San Pedro F. C.	Sucre	San Pedro	normalized	22	12	6	4	2	16	11
+a9ddb32c745e7ff37a4b	24	Real Mompox	Real Mompox	Bolívar	Mompox	normalized	19	12	5	4	3	24	16
+301bd79fc28f42bc6e9c	24	Athletic Club Bolívar	Athletic Club Bolívar	Bolívar	Cicuco	normalized	11	12	2	5	5	13	25
+ac1b79993e5996602f65	24	Sampués F. C.	Sampués F. C.	Sucre	Sampués	normalized	8	12	2	2	8	17	30
+8ae3aed6a00923c1b935	24	Amigos de Corozal	Amigos de Corozal	Sucre	Corozal	normalized	3	12	1	0	11	4	21
+00a14a10a6f4f3c94f60	25	Ciamen	Ciamen	Norte de Santander	Cúcuta	normalized	40	18	12	4	2	32	15
+7a05909bba2390f6abec	25	Internacional Patios	Internacional Patios	Norte de Santander	Los Patios	normalized	33	18	8	9	1	34	11
+7fc0c09622248eb60003	25	Cúcuta F. C.	Cúcuta F. C.	Norte de Santander	Cúcuta	normalized	32	18	8	8	2	37	21
+d4506e9b5c375fea2283	25	Atlético Chapinero	Atlético Chapinero	Norte de Santander	Cúcuta	normalized	31	18	8	7	3	37	15
+e7499b0726311b88d1c1	25	Pamplona F. C.	Pamplona F. C.	Norte de Santander	Pamplona	normalized	28	18	7	7	4	28	16
+49b5aed3656a821828df	25	Flamengo	Flamengo	Norte de Santander	Cúcuta	normalized	21	18	6	3	9	23	26
+d525cebfc4e03894222c	25	Santander del Norte	Santander del Norte	Norte de Santander	Cúcuta	normalized	18	18	4	6	8	22	35
+4c42ffd2237aca158eea	25	La Provincia F. C.	La Provincia F. C.	Norte de Santander	Chinácota	normalized	16	18	4	4	10	18	36
+8b4f33f09ee66e74dd35	25	Olimpicas Fútbol	Olímpicas Fútbol	Norte de Santander	Cúcuta	normalized	14	18	4	2	12	17	33
+bb27d028315d8dae6fdc	25	C. D. F. Nacional	CDF Nacional	Norte de Santander	San Cayetano	normalized	10	18	2	4	12	12	52
+7719ebfe16199fe7ee5d	26	Florida F. C.	Florida F. C.	Santander	Floridablanca	normalized	32	14	10	2	2	46	17
+81131371943b543ae277	26	Zarzal F. C.	Zarzal F. C.	Santander	Barrancabermeja	normalized	32	14	10	2	2	31	11
+64e90463ca6d26cfb228	26	Real Aguachica	Real Aguachica	Cesar	Aguachica	normalized	31	14	10	1	3	36	17
+5c033e08d4d8c5a3329b	26	Atlético Bucaramanga "B"	Atlético Bucaramanga "B"	Santander	Bucaramanga	normalized	30	14	9	3	2	46	9
+af6e136022a127439e69	26	Training Fit Soccer	Training Fit Soccer	Santander	Barrancabermeja	normalized	20	14	6	2	6	31	31
+338736feb8cbb534d85f	26	Deportivo Ferry	Deportivo Ferry	Santander	Bucaramanga	normalized	9	14	3	0	11	19	30
+6682a881107dc4afcf5e	26	Atlético Santander	Atlético Santander	Santander	Floridablanca	normalized	6	14	2	0	12	14	65
+00791a2d67926ec8ac18	26	Atlético San Felipe	Atlético San Felipe	Santander	Girón	normalized	3	14	1	0	13	14	57
+efcbac5158bb598f685b	27	C. D. Olympic	Deportivo Olympic	Santander	Floridablanca	alias	30	12	9	3	0	46	12
+22a483f31ef916f9610f	27	Real Santander "B"	Real Santander "B"	Santander	Piedecuesta	normalized	27	12	8	3	1	30	11
+dfcb1c3bad86df8a683d	27	Academia Aguachica	Academia Aguachica	Cesar	Aguachica	normalized	20	11	6	2	3	18	10
+252d16d7bec26e302d53	27	Los Delfines	Los Delfines	Santander	Bucaramanga	normalized	17	12	5	2	5	24	18
+2ce2153aeb0d3a92ba48	27	PSD Panteras	PSD Panteras	Santander	Bucaramanga	normalized	10	11	2	4	5	14	21
+24f657d3b5394fea2463	27	Petrus F. C.	Deportivo Petrus F. C.	Santander	Piedecuesta	alias	6	12	2	0	10	10	40
+f85043231ec0032933cd	27	C. D. 54:2	Deportivo 54:2	Santander	Floridablanca	alias	5	12	1	2	9	5	35

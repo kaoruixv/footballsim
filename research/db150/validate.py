@@ -75,17 +75,31 @@ for start in dates:
                      WHERE ref LIKE 'west:%' AND role='feeder' AND start=?""",start)==183
     assert scalar("SELECT count(*) FROM membership WHERE competition='gum_lagu' AND start=?",start)==7
 caf_fields={'ALG':[16,32,96],'TUN':[16,28,56],'EGY':[20,20,69],'MAR':[16,16,16],
-            'RSA':[16,16,34],'ANG':[16,23],'CIV':[16,28],'COD':[26,45],'NGA':[20,34],
+            'RSA':[16,16,204],'ANG':[16,23],'CIV':[16,28],'COD':[26,45],'NGA':[20,34],
             'GHA':[18,48],'TAN':[16,16],'ZAM':[20,20],'SEN':[16,16],'SDN':[26,0]}
 for host,fields in caf_fields.items():
     for tier,n in enumerate(fields,1):
         role='feeder' if tier==len(fields) else 'league'
         assert scalar("""SELECT count(DISTINCT club_id) FROM membership
                          WHERE host=? AND start=? AND role=? AND tier=?""",host,dates[1],role,str(tier))==n,host
-links=read('db150/addition-ids')
+for start,n in zip(dates,[197,204]):
+    assert scalar("SELECT count(DISTINCT club_id) FROM membership WHERE host='RSA' AND tier='3' AND start=?",start)==n
+    for host,tier,n in [('ENG',8,176),('ITA',4,162),('BRA',1,20),('BRA',2,20),('BRA',3,20),('BRA',4,96)]:
+        role='feeder' if host=='BRA' and tier>2 else 'league'
+        assert scalar("SELECT count(DISTINCT club_id) FROM membership WHERE host=? AND start=? AND tier=? AND role=?",
+                      host,start,str(tier),role)==n,(host,tier)
+assert not scalar("SELECT count(*) FROM membership WHERE host='BRA' AND role='league' AND tier NOT IN ('1','2')")
+assert not scalar("SELECT count(*) FROM membership WHERE competition IN ('png_lfa','png_pmsa','sol_auki')")
+south=read('conmebol/supplement')
+assert scalar("SELECT count(*) FROM observation WHERE ref LIKE 'south-extra:%'")==len(south['feeder_evidence'])
+assert not scalar("SELECT count(*) FROM evidence_rows WHERE status='unconfirmed'")
+assert scalar("SELECT count(*) FROM observation WHERE ref LIKE 'south-extra:%' AND status='unconfirmed'")==49
+assert scalar("SELECT count(*) FROM observation WHERE ref LIKE 'pacific-extra:%'")==len(read('global-clubs/ofc/supplement')['memberships'])
+delta=read('caf/regional-delta')
+links=read('db150/addition-ids') | delta['addition_ids']
 expected={}
 mapped=set()
-for j,r in enumerate(read('db150/additions')):
+for j,r in enumerate(read('db150/additions')+delta['additions']):
     assert r['url'].startswith('https://') and r['note']
     a='BOL' if r['c']=='conmebol_bol3' else r['c'][:3].upper()
     assert len(set(r['clubs']))==len(r['clubs'])
@@ -120,4 +134,24 @@ for row in csv.DictReader((out/'coverage.csv').open()):
     seen.add(k)
 assert counts.keys() <= seen
 assert all((*k[:3],s) in seen for k in seen for s in dates)
+# Independently verify that every adjudicated membership preserves its source row.
+decisions=read('db150/membership-decisions')
+assert scalar('SELECT count(*) FROM membership_decision')==len(decisions)
+for r in decisions:
+    args=(r['start'],r['club_id'],r['exclude'])
+    assert not scalar('SELECT count(*) FROM membership WHERE start=? AND club_id=? AND competition=?',*args),r
+    assert scalar('SELECT count(*) FROM observation JOIN identity USING(raw_id) WHERE club_id=? AND competition=?',r['club_id'],r['exclude'])
+    assert scalar('SELECT count(*) FROM membership WHERE start=? AND club_id=? AND competition=?',r['start'],r['club_id'],r['retain'])
+assert not scalar('SELECT count(*) FROM overlap')
+identity_review=read('db150/identity-decisions')
+for i,r in identity_review['redirects'].items():
+    assert ids[i]==r['target'] and ids[r['target']]==r['target']
+    assert not scalar('SELECT count(*) FROM held WHERE raw_id=?',i)
+for i,r in identity_review['reserves'].items():
+    assert ids[i]==i and ids[r['parent']]==r['parent'] and i!=r['parent']
+    assert scalar('SELECT count(*) FROM identity_resolution WHERE raw_id=? AND disposition=?',i,'reserve-no-promotion')==1
+for r in identity_review['distinct']:
+    for i in r['ids']:
+        assert ids[i]==i and not scalar('SELECT count(*) FROM held WHERE raw_id=?',i)
+        assert scalar('SELECT count(*) FROM identity_resolution WHERE raw_id=?',i)==1
 print('PASS regional row counts, baseline IDs, integrity, snapshot separation, special pathways and',len(seen),'coverage rows')

@@ -71,7 +71,8 @@ def identify(a,n):
 def source(url):
     check(url.startswith('https://'),url)
     sid='east_'+hashlib.sha256(url.encode()).hexdigest()[:12]
-    sources[sid]=dict(url=url,accessed_at=DATE,source_kind='official' if 'www.jfl.or.jp/' in url else 'secondary')
+    sources[sid]=dict(url=url,accessed_at=DATE,source_kind='official' if url.startswith(('https://www.jfl.or.jp/', 'https://laoff.org.la/',
+         'https://www.jfa.jp/', 'https://www.kfa.or.kr/', 'https://www.jffms.jp/')) else 'secondary')
     return sid
 
 for x in editions:
@@ -79,7 +80,7 @@ for x in editions:
     host=comp[:3].upper()
     level=depth.get(host,1)
     role='parallel' if tier is None else 'feeder' if tier>level else 'target'
-    if comp in ('jpn_jfl_cup','jpn_vision1','jpn_vision23','kor_k5_championship','bhu_qualifier'):
+    if comp in ('jpn_regional_cl','jpn_jfl_cup','jpn_vision1','jpn_vision23','kor_k5_championship','bhu_qualifier'):
         role='special'
     sid=source(x['url'])
     common=dict(competition_id=comp,edition=edition,group=group)
@@ -92,6 +93,8 @@ for x in editions:
         cid=club['club_id']
         before=existing.get((comp,edition,cid))
         ids=[sid]
+        if x.get('draw'):
+            ids.append(source(x['draw']))
         if status=='annulled' and x.get('additional'):
             ids.append(source(x['additional']))
         active+=not status
@@ -122,6 +125,49 @@ normal={(x['competition_id'],x['edition']) for x in coverage if x['role'] in ('t
 unique([r for r in memberships if (r['competition_id'],r['edition']) in normal],
        lambda r:(r['edition'],r['club_id']))
 evidence=json.loads((HERE/'evidence.json').read_text())
+# Championship appearances reference existing season memberships. No promotion edges.
+feeder={(r['competition_id'],r['edition'],r['club_id']):r for r in memberships
+        if r['competition_id'] in ('kor_k5','jpn_regional')}
+qualifiers=[]
+for r in memberships:
+    comp,year,cid=r['competition_id'],r['edition'],r['club_id']
+    if comp not in ('kor_k5_championship','jpn_regional_cl'):
+        continue
+    japan=comp=='jpn_regional_cl'
+    origin='jpn_regional' if japan else 'kor_k5'
+    entry=feeder[origin,year,cid]
+    name=entry['source_name']
+    if japan:
+        extras={'2025':{'Veroskronos Tsuno':'zensha_1','FC Basara Hyogo':'zensha_2','Vonds Ichihara':'zensha_3'},
+                '2026':{'Aries Toshima FC':'zensha_1','Nankatsu SC':'zensha_2','Blancdieu Hirosaki':'rotating_runner_up'}}
+        route=extras[year].get(name,'regional_representative')
+        rule='jcl'+year[-2:]
+    else:
+        route='regional_runner_up' if year=='2025' and name=='연수 송도' else 'regional_winner'
+        rule='k5rules25' if year=='2025' else 'kreg'
+    qualifiers.append(dict(competition_id=comp,edition=year,group=r['group'],club_id=cid,
+        origin=origin,region=entry['group'],route=route,rule=rule,known_by=DATE,
+        source_ids=list(dict.fromkeys(entry['source_ids']+r['source_ids']))))
+
+# Published final placements, kept separate from future league membership.
+outcomes=[]
+for comp,year,names,ref in [
+    ('kor_k5_championship','2025',['양천 TNT','인천서구 서곶'],'k5final25'),
+    ('kor_k5_championship','2026',['양천 TNT','안성 시민'],'k5final26'),
+    ('jpn_regional_cl','2025',['J-Lease','Vonds Ichihara'],'jfl25'),
+    ('jpn_regional_cl','2026',['Veroskronos Tsuno','Aries Toshima FC'],'jfl26')]:
+    for rank,name in enumerate(names,1):
+        cid=clubs[comp[:3].upper(),name]['club_id']
+        check(any(q['competition_id']==comp and q['edition']==year and
+                  q['club_id']==cid for q in qualifiers),name)
+        row=dict(competition_id=comp,edition=year,club_id=cid,rank=rank,
+                 references=[ref],known_by=DATE)
+        if comp=='jpn_regional_cl':
+            row.update(admitted_to='jpn_jfl',admission_edition={'2025':'2026/27','2026':'2027/28'}[year],
+                       via_playoff=year=='2025' and rank==2)
+            if year=='2026':
+                row['references'].append('jflChange')
+        outcomes.append(row)
 nominations=[]
 elite={r['club_id']:r['qualification_id'] for r in R6['qualifications']
        if r['source_ids']=='afc27' and r['club_id'] in {c['club_id'] for c in clubs.values()}}
@@ -151,6 +197,31 @@ for comp,e,g,n,p,w,d,l in csv.reader((HERE/'results.tsv').open(),delimiter='\t')
         known_by=DATE,source_id=row['source_ids'][0]))
 unique(performance,lambda r:(r['competition_id'],r['edition'],r['club_id']))
 check(all(v['w']==v['l'] and v['d']%2==0 for v in balances.values()),'unbalanced table')
+# Dated ground evidence joins one membership. Undated club references stay unassigned.
+for line in (HERE/'grounds.jsonl').read_text().splitlines():
+    cid, edition, location, stadium, capacity, url, *coords = json.loads(line)
+    matches=[m for m in memberships if m['club_id']==cid and m['edition']==edition]
+    check(any(c['club_id']==cid for c in clubs.values()) and stadium and
+          (capacity is None or capacity>0), cid, stadium)
+    check(len(matches)==int(edition is not None),cid,edition)
+    row=matches[0] if matches else {}
+    if coords:
+        lat,lon=coords
+        check(row.get('competition_id')=='tha_t3' and 5<lat<21 and 97<lon<106,coords)
+    venues.append(dict(competition_id=row.get('competition_id'),edition=edition,
+        group=row.get('group'),club_id=cid,location=location,stadium=stadium,
+        capacity=capacity,source_id=source(url),known_by=DATE,
+        basis='season_table' if edition else 'undated_club_reference',
+        latitude=round(lat,6) if coords else None,longitude=round(lon,6) if coords else None))
+unique(venues,lambda v:(v['club_id'],v['edition'],v['competition_id'],v['stadium']))
+# Provider points stay outside the engine rating field and both save anchors.
+ratings=[]
+for a,n,label,points,as_of,url in csv.reader((HERE/'ratings.tsv').open(),delimiter='\t'):
+    check(url.startswith('https://footballdatabase.com/ranking/') and
+          '2026-07-01'<as_of<=DATE and 0<int(points)<3000,(a,n))
+    ratings.append(dict(club_id=clubs[a,n]['club_id'],provider='FootballDatabase',
+        source_name=label,points=int(points),as_of=as_of,known_by=DATE,source_id=source(url)))
+unique(ratings,lambda r:(r['club_id'],r['as_of']))
 for x in coverage:
     group=[r for r in memberships if all(r[k]==x[k] for k in ('competition_id','edition','group'))]
     x['venues']=sum(1 for v in venues if all(v[k]==x[k] for k in ('competition_id','edition','group')))
@@ -181,12 +252,16 @@ counts=Counter(r['identity_status'] for r in clubs.values())
 print(counts,len(memberships),'memberships',len(venues),'venues',len(sources),'sources')
 print('Unmatched R6', [n for a,n in base if a in {x['host'] for x in coverage} and (a,n) not in clubs])
 data=dict(schema='afc-east-research-v1',base_sha256=hashlib.sha256(DB.read_bytes()).hexdigest(),
-          evidence=evidence,performance=performance,nominations=nominations,clubs=list(clubs.values()),memberships=memberships,venues=venues,sources=sources)
+          evidence=evidence,feeder_qualifications=qualifiers,feeder_outcomes=outcomes,
+          rating_observations=ratings,performance=performance,nominations=nominations,clubs=list(clubs.values()),memberships=memberships,venues=venues,sources=sources)
 stage_ids={r['club_id'] for r in memberships if r['action']=='stage'}
-manifest=dict(as_of=DATE,actions=Counter(r['action'] for r in memberships),
+manifest=dict(as_of=DATE,feeder_qualifications=len(qualifiers),feeder_outcomes=len(outcomes),
+              actions=Counter(r['action'] for r in memberships),
               new_r6_candidates=sum(by_id[c]['identity_status']=='candidate' for c in stage_ids),
               competition_editions=len({(x['competition_id'],x['edition']) for x in coverage}),
-              venues_with_capacity=sum(v['capacity'] is not None for v in venues),boundaries=boundaries,performance_rows=len(performance),observed_ratings=0,crest_assets=0,nominations=len(nominations),cups=len(evidence["cups"]),clubs=len(clubs),identities=counts,memberships=len(memberships),
+              venues_with_capacity=sum(v['capacity'] is not None for v in venues),boundaries=boundaries,performance_rows=len(performance),performance_clubs=len({r['club_id'] for r in performance}),
+              observed_ratings=len(ratings),crest_assets=sum(a['kind']=='crest' for a in json.loads((HERE/'asset-sources.json').read_text())),
+              logo_manifest='logo-manifest.json' ,nominations=len(nominations),cups=len(evidence["cups"]),clubs=len(clubs),identities=counts,memberships=len(memberships),
               referenced=sum(r['action']=='reference' for r in memberships),venues=len(venues),
               venues_clubs=len(set(r['club_id'] for r in venues)),sources=len(sources),coverage=coverage)
 for path,doc in [(output,data),(HERE/'coverage.json',manifest)]:

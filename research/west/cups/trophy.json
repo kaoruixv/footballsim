@@ -1,0 +1,4448 @@
+{
+ "competition": "ENG.FATrophy",
+ "snapshots": {
+  "2026-01-01": {
+   "entrants": [
+    {
+     "name": "AFC Croydon Athletic",
+     "membershipId": "087c8ce67472da369167",
+     "clubId": "087c8ce67472da369167",
+     "division": "ENG.8.isthmian-south-east"
+    },
+    {
+     "name": "Brackley Town FC",
+     "membershipId": "1bc31265f994a86c2720",
+     "clubId": "1bc31265f994a86c2720",
+     "division": "ENG.5"
+    },
+    {
+     "name": "AFC Dunstable",
+     "membershipId": "779f4f32e597cd11c3f6",
+     "clubId": "779f4f32e597cd11c3f6",
+     "division": "ENG.8.southern-central"
+    },
+    {
+     "name": "Bracknell Town FC",
+     "membershipId": "2f0535e47aac5af74712",
+     "clubId": "2f0535e47aac5af74712",
+     "division": "ENG.7.southern-south"
+    },
+    {
+     "name": "AFC Fylde",
+     "membershipId": "f70c6728a5ed3f9a226c",
+     "clubId": "f70c6728a5ed3f9a226c",
+     "division": "ENG.6.national-league-north"
+    },
+    {
+     "name": "Bradford (Park Avenue) FC",
+     "membershipId": "9dd46296a82c129febf6",
+     "clubId": "9dd46296a82c129febf6",
+     "division": "ENG.8.northern-east"
+    },
+    {
+     "name": "AFC Portchester",
+     "membershipId": "b844ea44c4d3bdfbe4c9",
+     "clubId": "b844ea44c4d3bdfbe4c9",
+     "division": "ENG.8.isthmian-south-central"
+    },
+    {
+     "name": "Braintree Town FC",
+     "membershipId": "6ba75df9ad257e2804b4",
+     "clubId": "6ba75df9ad257e2804b4",
+     "division": "ENG.5"
+    },
+    {
+     "name": "AFC Rushden & Diamonds",
+     "membershipId": "9bd42503efc08b9934cf",
+     "clubId": "9bd42503efc08b9934cf",
+     "division": "ENG.8.northern-midlands"
+    },
+    {
+     "name": "Brantham Athletic FC",
+     "membershipId": "5cddca0916137d546a09",
+     "clubId": "5cddca0916137d546a09",
+     "division": "ENG.8.isthmian-north"
+    },
+    {
+     "name": "AFC Sudbury",
+     "membershipId": "7f4ac766765f025b9dad",
+     "clubId": "7f4ac766765f025b9dad",
+     "division": "ENG.7.southern-central"
+    },
+    {
+     "name": "Brentwood Town FC",
+     "membershipId": "8355e7b22939c4031817",
+     "clubId": "8355e7b22939c4031817",
+     "division": "ENG.7.isthmian"
+    },
+    {
+     "name": "AFC Telford United",
+     "membershipId": "db17e2de4fbf88cc9c66",
+     "clubId": "db17e2de4fbf88cc9c66",
+     "division": "ENG.6.national-league-north"
+    },
+    {
+     "name": "Bridlington Town AFC",
+     "membershipId": "4983956d59d4b3b39ad6",
+     "clubId": "4983956d59d4b3b39ad6",
+     "division": "ENG.8.northern-east"
+    },
+    {
+     "name": "AFC Totton",
+     "membershipId": "5bf57046d0d0ea42e99b",
+     "clubId": "5bf57046d0d0ea42e99b",
+     "division": "ENG.6.national-league-south"
+    },
+    {
+     "name": "Brighouse Town AFC",
+     "membershipId": "cd0844a7ce603114f479",
+     "clubId": "cd0844a7ce603114f479",
+     "division": "ENG.8.northern-east"
+    },
+    {
+     "name": "AFC Whyteleafe",
+     "membershipId": "8e13f55868629b30aa72",
+     "clubId": "8e13f55868629b30aa72",
+     "division": "ENG.8.isthmian-south-east"
+    },
+    {
+     "name": "Brightlingsea Regent FC",
+     "membershipId": "4c09b78698e8f7d4219f",
+     "clubId": "4c09b78698e8f7d4219f",
+     "division": "ENG.8.isthmian-north"
+    },
+    {
+     "name": "Aldershot Town FC",
+     "membershipId": "26ac55cbd6053a115326",
+     "clubId": "26ac55cbd6053a115326",
+     "division": "ENG.5"
+    },
+    {
+     "name": "Bristol Manor Farm FC",
+     "membershipId": "b4433f217d80a7169e1a",
+     "clubId": "b4433f217d80a7169e1a",
+     "division": "ENG.8.southern-south"
+    },
+    {
+     "name": "Alfreton Town FC",
+     "membershipId": "f6d43cd965b588cd7451",
+     "clubId": "f6d43cd965b588cd7451",
+     "division": "ENG.6.national-league-north"
+    },
+    {
+     "name": "Brixham AFC",
+     "membershipId": "84f640b79eb0b211650f",
+     "clubId": "84f640b79eb0b211650f",
+     "division": "ENG.8.southern-south"
+    },
+    {
+     "name": "Altrincham FC",
+     "membershipId": "a3bb95fa0f0c5638cd55",
+     "clubId": "a3bb95fa0f0c5638cd55",
+     "division": "ENG.5"
+    },
+    {
+     "name": "Broadbridge Heath FC",
+     "membershipId": "b02394890bc943727d59",
+     "clubId": "b02394890bc943727d59",
+     "division": "ENG.8.isthmian-south-east"
+    },
+    {
+     "name": "Alvechurch FC",
+     "membershipId": "23724d32160a04f9679c",
+     "clubId": "23724d32160a04f9679c",
+     "division": "ENG.7.southern-central"
+    },
+    {
+     "name": "Bromsgrove Sporting FC",
+     "membershipId": "11f50e00e31a9984b7bb",
+     "clubId": "11f50e00e31a9984b7bb",
+     "division": "ENG.7.southern-central"
+    },
+    {
+     "name": "Anstey Nomads FC",
+     "membershipId": "03036ced3ca0eae46674",
+     "clubId": "03036ced3ca0eae46674",
+     "division": "ENG.8.northern-midlands"
+    },
+    {
+     "name": "Burgess Hill Town FC",
+     "membershipId": "271188552cda29bd819c",
+     "clubId": "271188552cda29bd819c",
+     "division": "ENG.7.isthmian"
+    },
+    {
+     "name": "Ascot United FC",
+     "membershipId": "30138311c69b92a9df43",
+     "clubId": "30138311c69b92a9df43",
+     "division": "ENG.8.isthmian-south-central"
+    },
+    {
+     "name": "Bury FC",
+     "membershipId": "70b12423decc89cb243f",
+     "clubId": "70b12423decc89cb243f",
+     "division": "ENG.8.northern-west"
+    },
+    {
+     "name": "Ashford United FC",
+     "membershipId": "2a458d5ddefd75919e3c",
+     "clubId": "2a458d5ddefd75919e3c",
+     "division": "ENG.8.isthmian-south-east"
+    },
+    {
+     "name": "Bury Town FC",
+     "membershipId": "4ffe9f3875f7b62cc7b5",
+     "clubId": "4ffe9f3875f7b62cc7b5",
+     "division": "ENG.7.southern-central"
+    },
+    {
+     "name": "Ashington FC",
+     "membershipId": "da275d325bb0daa84d1f",
+     "clubId": "da275d325bb0daa84d1f",
+     "division": "ENG.8.northern-east"
+    },
+    {
+     "name": "Buxton FC",
+     "membershipId": "8f6875c15191063f1b1b",
+     "clubId": "8f6875c15191063f1b1b",
+     "division": "ENG.6.national-league-north"
+    },
+    {
+     "name": "Ashton United FC",
+     "membershipId": "7d629b813dbef39e9949",
+     "clubId": "7d629b813dbef39e9949",
+     "division": "ENG.7.northern-premier-league"
+    },
+    {
+     "name": "Cambridge City FC",
+     "membershipId": "8059421d07a23bd4b27a",
+     "clubId": "8059421d07a23bd4b27a",
+     "division": "ENG.8.isthmian-north"
+    },
+    {
+     "name": "Atherton Collieries FC",
+     "membershipId": "86edcf0aa34753d26fae",
+     "clubId": "86edcf0aa34753d26fae",
+     "division": "ENG.8.northern-west"
+    },
+    {
+     "name": "Canvey Island FC",
+     "membershipId": "1a7fec27ecc2968df1a6",
+     "clubId": "1a7fec27ecc2968df1a6",
+     "division": "ENG.7.isthmian"
+    },
+    {
+     "name": "Aveley FC",
+     "membershipId": "a9bde856905b7b982d04",
+     "clubId": "a9bde856905b7b982d04",
+     "division": "ENG.7.isthmian"
+    },
+    {
+     "name": "Carlisle United AFC",
+     "membershipId": "f7c3b7c310fa529ae742",
+     "clubId": "f7c3b7c310fa529ae742",
+     "division": "ENG.5"
+    },
+    {
+     "name": "Avro FC",
+     "membershipId": "4e9551f714a0742aca39",
+     "clubId": "4e9551f714a0742aca39",
+     "division": "ENG.8.northern-west"
+    },
+    {
+     "name": "Carlton Town FC",
+     "membershipId": "c1fe14194ac65f5585df",
+     "clubId": "c1fe14194ac65f5585df",
+     "division": "ENG.8.northern-midlands"
+    },
+    {
+     "name": "Aylesbury United FC",
+     "membershipId": "3e23b4063402862a0fdb",
+     "clubId": "3e23b4063402862a0fdb",
+     "division": "ENG.8.southern-central"
+    },
+    {
+     "name": "Carshalton Athletic FC",
+     "membershipId": "3223a6ae2d3a5d7a7d1f",
+     "clubId": "3223a6ae2d3a5d7a7d1f",
+     "division": "ENG.7.isthmian"
+    },
+    {
+     "name": "Bamber Bridge FC",
+     "membershipId": "0c191a0ba096e2ca7399",
+     "clubId": "0c191a0ba096e2ca7399",
+     "division": "ENG.7.northern-premier-league"
+    },
+    {
+     "name": "Chasetown FC",
+     "membershipId": "443db7c1039e837af4ea",
+     "clubId": "443db7c1039e837af4ea",
+     "division": "ENG.8.northern-west"
+    },
+    {
+     "name": "Banbury United FC",
+     "membershipId": "7a6014909dcb404900f2",
+     "clubId": "7a6014909dcb404900f2",
+     "division": "ENG.7.southern-central"
+    },
+    {
+     "name": "Chatham Town FC",
+     "membershipId": "0aeccc602a099f045c62",
+     "clubId": "0aeccc602a099f045c62",
+     "division": "ENG.7.isthmian"
+    },
+    {
+     "name": "Barton Rovers FC",
+     "membershipId": "b0cbcb0263a4453802e1",
+     "clubId": "b0cbcb0263a4453802e1",
+     "division": "ENG.8.southern-central"
+    },
+    {
+     "name": "Chelmsford City FC",
+     "membershipId": "c8b61445f777f6602313",
+     "clubId": "c8b61445f777f6602313",
+     "division": "ENG.6.national-league-south"
+    },
+    {
+     "name": "Barwell FC",
+     "membershipId": "10c5d1eb6664059ecd72",
+     "clubId": "10c5d1eb6664059ecd72",
+     "division": "ENG.7.southern-central"
+    },
+    {
+     "name": "Chertsey Town FC",
+     "membershipId": "2929f696abb04b0ddcb4",
+     "clubId": "2929f696abb04b0ddcb4",
+     "division": "ENG.7.southern-south"
+    },
+    {
+     "name": "Basford United FC",
+     "membershipId": "aa6dfdb0a607ba573019",
+     "clubId": "aa6dfdb0a607ba573019",
+     "division": "ENG.8.northern-midlands"
+    },
+    {
+     "name": "Chesham United FC",
+     "membershipId": "d92d4fae5ef5a5696825",
+     "clubId": "d92d4fae5ef5a5696825",
+     "division": "ENG.6.national-league-south"
+    },
+    {
+     "name": "Bashley FC",
+     "membershipId": "0bf42655593b53271b5d",
+     "clubId": "0bf42655593b53271b5d",
+     "division": "ENG.8.southern-south"
+    },
+    {
+     "name": "Cheshunt FC",
+     "membershipId": "a7fd28f7369ed995472c",
+     "clubId": "a7fd28f7369ed995472c",
+     "division": "ENG.7.isthmian"
+    },
+    {
+     "name": "Basingstoke Town FC",
+     "membershipId": "cc5dc465a1743726b811",
+     "clubId": "cc5dc465a1743726b811",
+     "division": "ENG.7.southern-south"
+    },
+    {
+     "name": "Chester FC",
+     "membershipId": "56b9757c6f1bec3ecfc6",
+     "clubId": "56b9757c6f1bec3ecfc6",
+     "division": "ENG.6.national-league-north"
+    },
+    {
+     "name": "Bath City FC",
+     "membershipId": "08cdd5fbe304782420af",
+     "clubId": "08cdd5fbe304782420af",
+     "division": "ENG.6.national-league-south"
+    },
+    {
+     "name": "Chichester City FC",
+     "membershipId": "490b57cae21652df3ecc",
+     "clubId": "490b57cae21652df3ecc",
+     "division": "ENG.7.isthmian"
+    },
+    {
+     "name": "Beaconsfield Town FC",
+     "membershipId": "2f759e4d44a4762bbd61",
+     "clubId": "2f759e4d44a4762bbd61",
+     "division": "ENG.8.southern-central"
+    },
+    {
+     "name": "Chippenham Town FC",
+     "membershipId": "ac7b69f0f985ee6c266a",
+     "clubId": "ac7b69f0f985ee6c266a",
+     "division": "ENG.6.national-league-south"
+    },
+    {
+     "name": "Beckenham Town FC",
+     "membershipId": "94c548ef600c33baf9f8",
+     "clubId": "94c548ef600c33baf9f8",
+     "division": "ENG.8.isthmian-south-east"
+    },
+    {
+     "name": "Chorley FC",
+     "membershipId": "c858e9258e507545f4e8",
+     "clubId": "c858e9258e507545f4e8",
+     "division": "ENG.6.national-league-north"
+    },
+    {
+     "name": "Bedfont Sports Club FC",
+     "membershipId": "e9959a83cc01c4ff6d97",
+     "clubId": "e9959a83cc01c4ff6d97",
+     "division": "ENG.8.isthmian-south-central"
+    },
+    {
+     "name": "Cleethorpes Town FC",
+     "membershipId": "94d5d082acf2f5e5310b",
+     "clubId": "94d5d082acf2f5e5310b",
+     "division": "ENG.7.northern-premier-league"
+    },
+    {
+     "name": "Bedford Town FC",
+     "membershipId": "399d6a3604728046b1e7",
+     "clubId": "399d6a3604728046b1e7",
+     "division": "ENG.6.national-league-north"
+    },
+    {
+     "name": "Clitheroe FC",
+     "membershipId": "4f52e95e5052eab79cf9",
+     "clubId": "4f52e95e5052eab79cf9",
+     "division": "ENG.8.northern-west"
+    },
+    {
+     "name": "Bedworth United FC",
+     "membershipId": "ff5eba7174bca224dc22",
+     "clubId": "ff5eba7174bca224dc22",
+     "division": "ENG.8.northern-midlands"
+    },
+    {
+     "name": "Coleshill Town FC",
+     "membershipId": "4c748c2c578f0c6964b3",
+     "clubId": "4c748c2c578f0c6964b3",
+     "division": "ENG.8.northern-midlands"
+    },
+    {
+     "name": "Belper Town FC",
+     "membershipId": "8993e3ddcd8df48dec60",
+     "clubId": "8993e3ddcd8df48dec60",
+     "division": "ENG.8.northern-midlands"
+    },
+    {
+     "name": "Concord Rangers FC",
+     "membershipId": "47a2e7617047b7896e2e",
+     "clubId": "47a2e7617047b7896e2e",
+     "division": "ENG.8.isthmian-north"
+    },
+    {
+     "name": "Berkhamsted FC",
+     "membershipId": "c25d0579d52aad57fad3",
+     "clubId": "c25d0579d52aad57fad3",
+     "division": "ENG.7.southern-south"
+    },
+    {
+     "name": "Congleton Town FC",
+     "membershipId": "f4b7268faa5236a29871",
+     "clubId": "f4b7268faa5236a29871",
+     "division": "ENG.8.northern-west"
+    },
+    {
+     "name": "Bideford AFC",
+     "membershipId": "9af238f03a814a4f906a",
+     "clubId": "9af238f03a814a4f906a",
+     "division": "ENG.8.southern-south"
+    },
+    {
+     "name": "Consett AFC",
+     "membershipId": "7870c34ec557c692c034",
+     "clubId": "7870c34ec557c692c034",
+     "division": "ENG.8.northern-east"
+    },
+    {
+     "name": "Biggleswade FC",
+     "membershipId": "be6784e425394efbfbee",
+     "clubId": "be6784e425394efbfbee",
+     "division": "ENG.8.southern-central"
+    },
+    {
+     "name": "Corby Town FC",
+     "membershipId": "7c53da9b6d0a2953b5f3",
+     "clubId": "7c53da9b6d0a2953b5f3",
+     "division": "ENG.8.northern-midlands"
+    },
+    {
+     "name": "Biggleswade Town FC",
+     "membershipId": "43e909fc70a03ec629c0",
+     "clubId": "43e909fc70a03ec629c0",
+     "division": "ENG.8.southern-central"
+    },
+    {
+     "name": "Coventry Sphinx FC",
+     "membershipId": "0408daf6cca2b35d380e",
+     "clubId": "0408daf6cca2b35d380e",
+     "division": "ENG.8.northern-midlands"
+    },
+    {
+     "name": "Billericay Town FC",
+     "membershipId": "cd7ecbe935484fb16c27",
+     "clubId": "cd7ecbe935484fb16c27",
+     "division": "ENG.7.isthmian"
+    },
+    {
+     "name": "Cray Valley (PM) FC",
+     "membershipId": "a889792160f8e401da1d",
+     "clubId": "a889792160f8e401da1d",
+     "division": "ENG.7.isthmian"
+    },
+    {
+     "name": "Binfield FC",
+     "membershipId": "66de787d6d3e1f9afc55",
+     "clubId": "66de787d6d3e1f9afc55",
+     "division": "ENG.8.isthmian-south-central"
+    },
+    {
+     "name": "Cray Wanderers FC",
+     "membershipId": "633f5beaa44301a5b997",
+     "clubId": "633f5beaa44301a5b997",
+     "division": "ENG.7.isthmian"
+    },
+    {
+     "name": "Bishop Auckland FC",
+     "membershipId": "5f5cd2a86eb827a07fa3",
+     "clubId": "5f5cd2a86eb827a07fa3",
+     "division": "ENG.8.northern-east"
+    },
+    {
+     "name": "Crowborough Athletic FC",
+     "membershipId": "45fa0f467a053e880be0",
+     "clubId": "45fa0f467a053e880be0",
+     "division": "ENG.8.isthmian-south-east"
+    },
+    {
+     "name": "Bishop's Cleeve FC",
+     "membershipId": "e69bf919726fd877bb90",
+     "clubId": "e69bf919726fd877bb90",
+     "division": "ENG.8.southern-south"
+    },
+    {
+     "name": "Curzon Ashton FC",
+     "membershipId": "d6a8d3760e5b17262e0f",
+     "clubId": "d6a8d3760e5b17262e0f",
+     "division": "ENG.6.national-league-north"
+    },
+    {
+     "name": "Bishop's Stortford FC",
+     "membershipId": "f3e1566b50cf0e0446d8",
+     "clubId": "f3e1566b50cf0e0446d8",
+     "division": "ENG.7.southern-central"
+    },
+    {
+     "name": "Dagenham & Redbridge FC",
+     "membershipId": "e9fde128089ebc1b56f8",
+     "clubId": "e9fde128089ebc1b56f8",
+     "division": "ENG.6.national-league-south"
+    },
+    {
+     "name": "Blyth Spartans AFC",
+     "membershipId": "6a51c20c8c59b9c9cc0a",
+     "clubId": "6a51c20c8c59b9c9cc0a",
+     "division": "ENG.8.northern-east"
+    },
+    {
+     "name": "Darlaston Town FC",
+     "membershipId": "3b89dde6aef5c717a29b",
+     "clubId": "3b89dde6aef5c717a29b",
+     "division": "ENG.8.northern-west"
+    },
+    {
+     "name": "Blyth Town FC",
+     "membershipId": "054ceaeaf3383ad83161",
+     "clubId": "054ceaeaf3383ad83161",
+     "division": "ENG.8.northern-east"
+    },
+    {
+     "name": "Darlington FC",
+     "membershipId": "508da5b1cd73f5d98aa4",
+     "clubId": "508da5b1cd73f5d98aa4",
+     "division": "ENG.6.national-league-north"
+    },
+    {
+     "name": "Bognor Regis Town FC",
+     "membershipId": "8496aa5c0e53fa2b089d",
+     "clubId": "8496aa5c0e53fa2b089d",
+     "division": "ENG.8.isthmian-south-central"
+    },
+    {
+     "name": "Dartford FC",
+     "membershipId": "6fdf2013df0c59db833a",
+     "clubId": "6fdf2013df0c59db833a",
+     "division": "ENG.7.isthmian"
+    },
+    {
+     "name": "Boldmere St Michaels FC",
+     "membershipId": "c75d3f8fb3707b7234cc",
+     "clubId": "c75d3f8fb3707b7234cc",
+     "division": "ENG.8.northern-midlands"
+    },
+    {
+     "name": "Deal Town FC",
+     "membershipId": "b7ff490c6bb8353d8c1b",
+     "clubId": "b7ff490c6bb8353d8c1b",
+     "division": "ENG.8.isthmian-south-east"
+    },
+    {
+     "name": "Bootle FC",
+     "membershipId": "a123d045903c40fe1919",
+     "clubId": "a123d045903c40fe1919",
+     "division": "ENG.8.northern-west"
+    },
+    {
+     "name": "Didcot Town FC",
+     "membershipId": "9e76415cab7cf4382d2d",
+     "clubId": "9e76415cab7cf4382d2d",
+     "division": "ENG.8.southern-south"
+    },
+    {
+     "name": "Boreham Wood FC",
+     "membershipId": "0e4129cebf813163fe65",
+     "clubId": "0e4129cebf813163fe65",
+     "division": "ENG.5"
+    },
+    {
+     "name": "Dorchester Town FC",
+     "membershipId": "95f9efd6c821c8fdb68f",
+     "clubId": "95f9efd6c821c8fdb68f",
+     "division": "ENG.7.southern-south"
+    },
+    {
+     "name": "Boston United FC",
+     "membershipId": "9dce37ca7d404fd8393f",
+     "clubId": "9dce37ca7d404fd8393f",
+     "division": "ENG.5"
+    },
+    {
+     "name": "Dorking Wanderers FC",
+     "membershipId": "fbaa17302ca00c769c6a",
+     "clubId": "fbaa17302ca00c769c6a",
+     "division": "ENG.6.national-league-south"
+    },
+    {
+     "name": "Bourne Town FC",
+     "membershipId": "cda7865317e6a146dbce",
+     "clubId": "cda7865317e6a146dbce",
+     "division": "ENG.8.northern-midlands"
+    },
+    {
+     "name": "Dover Athletic FC",
+     "membershipId": "cd095a9a30d21d486ae1",
+     "clubId": "cd095a9a30d21d486ae1",
+     "division": "ENG.6.national-league-south"
+    },
+    {
+     "name": "Bowers & Pitsea FC",
+     "membershipId": "bb0812f71b57b14b88b3",
+     "clubId": "bb0812f71b57b14b88b3",
+     "division": "ENG.8.isthmian-north"
+    },
+    {
+     "name": "Downham Town FC",
+     "membershipId": "c367435fcb4204b9e892",
+     "clubId": "c367435fcb4204b9e892",
+     "division": "ENG.8.isthmian-north"
+    },
+    {
+     "name": "Dulwich Hamlet FC",
+     "membershipId": "277ef5cd9066d04c43d8",
+     "clubId": "277ef5cd9066d04c43d8",
+     "division": "ENG.7.isthmian"
+    },
+    {
+     "name": "Dunston FC",
+     "membershipId": "9cbfa565d29c96139a27",
+     "clubId": "9cbfa565d29c96139a27",
+     "division": "ENG.8.northern-east"
+    },
+    {
+     "name": "East Grinstead Town FC",
+     "membershipId": "18bd826878c42dd5ff3f",
+     "clubId": "18bd826878c42dd5ff3f",
+     "division": "ENG.8.isthmian-south-east"
+    },
+    {
+     "name": "Eastbourne Borough FC",
+     "membershipId": "e7ad66585a2c8163d814",
+     "clubId": "e7ad66585a2c8163d814",
+     "division": "ENG.6.national-league-south"
+    },
+    {
+     "name": "Eastbourne Town FC",
+     "membershipId": "ac426721cb8d40ea4354",
+     "clubId": "ac426721cb8d40ea4354",
+     "division": "ENG.8.isthmian-south-east"
+    },
+    {
+     "name": "Eastleigh FC",
+     "membershipId": "ed38c4c7e43a35740a7e",
+     "clubId": "ed38c4c7e43a35740a7e",
+     "division": "ENG.5"
+    },
+    {
+     "name": "Ebbsfleet United FC",
+     "membershipId": "10f461860bd90950c712",
+     "clubId": "10f461860bd90950c712",
+     "division": "ENG.6.national-league-south"
+    },
+    {
+     "name": "Egham Town FC",
+     "membershipId": "8a0d29bd1bc16be9337a",
+     "clubId": "8a0d29bd1bc16be9337a",
+     "division": "ENG.8.isthmian-south-central"
+    },
+    {
+     "name": "Emley AFC",
+     "membershipId": "ba93a1acf301c4b667d6",
+     "clubId": "ba93a1acf301c4b667d6",
+     "division": "ENG.8.northern-east"
+    },
+    {
+     "name": "Enfield FC",
+     "membershipId": "b3e2b9febb2e2afb0473",
+     "clubId": "b3e2b9febb2e2afb0473",
+     "division": "ENG.8.southern-central"
+    },
+    {
+     "name": "Enfield Town FC",
+     "membershipId": "a440ea2c9ba59efced4b",
+     "clubId": "a440ea2c9ba59efced4b",
+     "division": "ENG.6.national-league-south"
+    },
+    {
+     "name": "Erith Town FC",
+     "membershipId": "52bcf363eea9e288fa3f",
+     "clubId": "52bcf363eea9e288fa3f",
+     "division": "ENG.8.isthmian-south-east"
+    },
+    {
+     "name": "Evesham United FC",
+     "membershipId": "a404eff47cd4553d2d9c",
+     "clubId": "a404eff47cd4553d2d9c",
+     "division": "ENG.7.southern-south"
+    },
+    {
+     "name": "Exmouth Town FC",
+     "membershipId": "b042a7365883f3ac9836",
+     "clubId": "b042a7365883f3ac9836",
+     "division": "ENG.8.southern-south"
+    },
+    {
+     "name": "Falmouth Town AFC",
+     "membershipId": "d30e385a264d3a7e56d8",
+     "clubId": "d30e385a264d3a7e56d8",
+     "division": "ENG.8.southern-south"
+    },
+    {
+     "name": "Fareham Town FC",
+     "membershipId": "1aef61b97e39af4e2870",
+     "clubId": "1aef61b97e39af4e2870",
+     "division": "ENG.8.isthmian-south-central"
+    },
+    {
+     "name": "Farnborough FC",
+     "membershipId": "80e4461b033ffaadc761",
+     "clubId": "80e4461b033ffaadc761",
+     "division": "ENG.6.national-league-south"
+    },
+    {
+     "name": "Farnham Town FC",
+     "membershipId": "7a807341d02665befa5a",
+     "clubId": "7a807341d02665befa5a",
+     "division": "ENG.7.southern-south"
+    },
+    {
+     "name": "Faversham Town FC",
+     "membershipId": "6eb31a27c6881b852b5f",
+     "clubId": "6eb31a27c6881b852b5f",
+     "division": "ENG.8.isthmian-south-east"
+    },
+    {
+     "name": "FC Halifax Town",
+     "membershipId": "33e01a61d336c36ba544",
+     "clubId": "33e01a61d336c36ba544",
+     "division": "ENG.5"
+    },
+    {
+     "name": "FC United of Manchester",
+     "membershipId": "0386d3e386a1dbd9884a",
+     "clubId": "0386d3e386a1dbd9884a",
+     "division": "ENG.7.northern-premier-league"
+    },
+    {
+     "name": "Felixstowe & Walton United FC",
+     "membershipId": "4266cf45bd69e31090e8",
+     "clubId": "4266cf45bd69e31090e8",
+     "division": "ENG.8.isthmian-north"
+    },
+    {
+     "name": "Flackwell Heath FC",
+     "membershipId": "10e97b50c2cf07fa05db",
+     "clubId": "10e97b50c2cf07fa05db",
+     "division": "ENG.8.southern-central"
+    },
+    {
+     "name": "Folkestone Invicta FC",
+     "membershipId": "7da24ea3870ee6138940",
+     "clubId": "7da24ea3870ee6138940",
+     "division": "ENG.7.isthmian"
+    },
+    {
+     "name": "Forest Green Rovers FC",
+     "membershipId": "995914c9cd65e4c46172",
+     "clubId": "995914c9cd65e4c46172",
+     "division": "ENG.5"
+    },
+    {
+     "name": "Frome Town FC",
+     "membershipId": "0537ff45cd4843d9c5b0",
+     "clubId": "0537ff45cd4843d9c5b0",
+     "division": "ENG.8.southern-south"
+    },
+    {
+     "name": "Gainsborough Trinity FC",
+     "membershipId": "2bc339beef94028f3d40",
+     "clubId": "2bc339beef94028f3d40",
+     "division": "ENG.7.northern-premier-league"
+    },
+    {
+     "name": "Garforth Town FC",
+     "membershipId": "aa036fc37e34fafd6378",
+     "clubId": "aa036fc37e34fafd6378",
+     "division": "ENG.8.northern-east"
+    },
+    {
+     "name": "Gateshead FC",
+     "membershipId": "fc79f6fab5ff8a9cae5e",
+     "clubId": "fc79f6fab5ff8a9cae5e",
+     "division": "ENG.5"
+    },
+    {
+     "name": "Gloucester City FC",
+     "membershipId": "23277871c30a07304d11",
+     "clubId": "23277871c30a07304d11",
+     "division": "ENG.7.southern-south"
+    },
+    {
+     "name": "Gorleston FC",
+     "membershipId": "7b4c11d7dc1fbc1ea88e",
+     "clubId": "7b4c11d7dc1fbc1ea88e",
+     "division": "ENG.8.isthmian-north"
+    },
+    {
+     "name": "Gosport Borough FC",
+     "membershipId": "cc45ea89b4f3d1ffc553",
+     "clubId": "cc45ea89b4f3d1ffc553",
+     "division": "ENG.7.southern-south"
+    },
+    {
+     "name": "Grays Athletic FC",
+     "membershipId": "7488ba9ebe17ce7f5422",
+     "clubId": "7488ba9ebe17ce7f5422",
+     "division": "ENG.8.isthmian-north"
+    },
+    {
+     "name": "Grimsby Borough FC",
+     "membershipId": "961c4be15364e7ddb566",
+     "clubId": "961c4be15364e7ddb566",
+     "division": "ENG.8.northern-east"
+    },
+    {
+     "name": "Guiseley AFC",
+     "membershipId": "78bc7167375f12ad0def",
+     "clubId": "78bc7167375f12ad0def",
+     "division": "ENG.7.northern-premier-league"
+    },
+    {
+     "name": "Hadley FC",
+     "membershipId": "30675161071dd922bee2",
+     "clubId": "30675161071dd922bee2",
+     "division": "ENG.8.southern-central"
+    },
+    {
+     "name": "Halesowen Town FC",
+     "membershipId": "f8f9bc85be43cc0fbcbd",
+     "clubId": "f8f9bc85be43cc0fbcbd",
+     "division": "ENG.7.southern-central"
+    },
+    {
+     "name": "Hallam FC",
+     "membershipId": "f368539d637cea7792f0",
+     "clubId": "f368539d637cea7792f0",
+     "division": "ENG.8.northern-east"
+    },
+    {
+     "name": "Hampton & Richmond Borough FC",
+     "membershipId": "69f9290387d5d1d756f8",
+     "clubId": "69f9290387d5d1d756f8",
+     "division": "ENG.6.national-league-south"
+    },
+    {
+     "name": "Hanwell Town FC",
+     "membershipId": "f19fe5907addd773b243",
+     "clubId": "f19fe5907addd773b243",
+     "division": "ENG.7.southern-south"
+    },
+    {
+     "name": "Hanworth Villa FC",
+     "membershipId": "9ba3645190ee851f9088",
+     "clubId": "9ba3645190ee851f9088",
+     "division": "ENG.8.isthmian-south-central"
+    },
+    {
+     "name": "Harborough Town FC",
+     "membershipId": "9e868ca23e19e73cb473",
+     "clubId": "9e868ca23e19e73cb473",
+     "division": "ENG.7.southern-central"
+    },
+    {
+     "name": "Harrow Borough FC",
+     "membershipId": "035cccf583e75fec04b7",
+     "clubId": "035cccf583e75fec04b7",
+     "division": "ENG.8.isthmian-south-central"
+    },
+    {
+     "name": "Hartlepool United FC",
+     "membershipId": "967221d67754caf48410",
+     "clubId": "967221d67754caf48410",
+     "division": "ENG.5"
+    },
+    {
+     "name": "Hartley Wintney FC",
+     "membershipId": "d5df2c3aad38a648e342",
+     "clubId": "d5df2c3aad38a648e342",
+     "division": "ENG.8.isthmian-south-central"
+    },
+    {
+     "name": "Hartpury University FC",
+     "membershipId": "5f2f347825beedbe8be6",
+     "clubId": "5f2f347825beedbe8be6",
+     "division": "ENG.8.southern-south"
+    },
+    {
+     "name": "Hashtag United FC",
+     "membershipId": "a9d641fb20f3b8ace377",
+     "clubId": "a9d641fb20f3b8ace377",
+     "division": "ENG.7.isthmian"
+    },
+    {
+     "name": "Hassocks FC",
+     "membershipId": "ba3e787eed8e0d4320a0",
+     "clubId": "ba3e787eed8e0d4320a0",
+     "division": "ENG.8.isthmian-south-east"
+    },
+    {
+     "name": "Hastings United FC",
+     "membershipId": "74cbc21b13554919ec64",
+     "clubId": "74cbc21b13554919ec64",
+     "division": "ENG.8.isthmian-south-east"
+    },
+    {
+     "name": "Havant & Waterlooville FC",
+     "membershipId": "47e7867d3aea2cfee45a",
+     "clubId": "47e7867d3aea2cfee45a",
+     "division": "ENG.7.southern-south"
+    },
+    {
+     "name": "Hayes & Yeading United FC",
+     "membershipId": "a301c2b7509deccc86bc",
+     "clubId": "a301c2b7509deccc86bc",
+     "division": "ENG.8.isthmian-south-central"
+    },
+    {
+     "name": "Heaton Stannington FC",
+     "membershipId": "1c52688ae62476a5de43",
+     "clubId": "1c52688ae62476a5de43",
+     "division": "ENG.8.northern-east"
+    },
+    {
+     "name": "Hebburn Town FC",
+     "membershipId": "048d143067eea9c7cbeb",
+     "clubId": "048d143067eea9c7cbeb",
+     "division": "ENG.7.northern-premier-league"
+    },
+    {
+     "name": "Hednesford Town FC",
+     "membershipId": "519879fba66d2f261fd7",
+     "clubId": "519879fba66d2f261fd7",
+     "division": "ENG.7.northern-premier-league"
+    },
+    {
+     "name": "Hemel Hempstead Town FC",
+     "membershipId": "8e6013387d79fdc4f7a3",
+     "clubId": "8e6013387d79fdc4f7a3",
+     "division": "ENG.6.national-league-south"
+    },
+    {
+     "name": "Hendon FC",
+     "membershipId": "0d822ba4f9c1f7b39ac4",
+     "clubId": "0d822ba4f9c1f7b39ac4",
+     "division": "ENG.8.isthmian-south-central"
+    },
+    {
+     "name": "Hereford FC",
+     "membershipId": "3077672f2a80c2739536",
+     "clubId": "3077672f2a80c2739536",
+     "division": "ENG.6.national-league-north"
+    },
+    {
+     "name": "Herne Bay FC",
+     "membershipId": "bc7439db83e6b85c49cd",
+     "clubId": "bc7439db83e6b85c49cd",
+     "division": "ENG.8.isthmian-south-east"
+    },
+    {
+     "name": "Hertford Town FC",
+     "membershipId": "952dd59e6e860a123bfd",
+     "clubId": "952dd59e6e860a123bfd",
+     "division": "ENG.8.southern-central"
+    },
+    {
+     "name": "Heybridge Swifts FC",
+     "membershipId": "f3db7b68f41efa086daf",
+     "clubId": "f3db7b68f41efa086daf",
+     "division": "ENG.8.isthmian-north"
+    },
+    {
+     "name": "Hitchin Town FC",
+     "membershipId": "c551eaea0ea60545b683",
+     "clubId": "c551eaea0ea60545b683",
+     "division": "ENG.8.southern-central"
+    },
+    {
+     "name": "Hornchurch FC",
+     "membershipId": "2b529eff23cb9ca1bc58",
+     "clubId": "2b529eff23cb9ca1bc58",
+     "division": "ENG.6.national-league-south"
+    },
+    {
+     "name": "Horndean FC",
+     "membershipId": "da586c0f005194ed5a11",
+     "clubId": "da586c0f005194ed5a11",
+     "division": "ENG.8.isthmian-south-central"
+    },
+    {
+     "name": "Horsham FC",
+     "membershipId": "dcf456afa02515873516",
+     "clubId": "dcf456afa02515873516",
+     "division": "ENG.6.national-league-south"
+    },
+    {
+     "name": "Hungerford Town FC",
+     "membershipId": "5a4e7f3d5ecf9ae4305c",
+     "clubId": "5a4e7f3d5ecf9ae4305c",
+     "division": "ENG.7.southern-south"
+    },
+    {
+     "name": "Hyde United FC",
+     "membershipId": "4f5acd36b8f6ca8e676f",
+     "clubId": "4f5acd36b8f6ca8e676f",
+     "division": "ENG.7.northern-premier-league"
+    },
+    {
+     "name": "Ilkeston Town FC",
+     "membershipId": "3bea6e65919b23957295",
+     "clubId": "3bea6e65919b23957295",
+     "division": "ENG.7.northern-premier-league"
+    },
+    {
+     "name": "Jersey Bulls FC",
+     "membershipId": "e6478d3b52a8625f3d59",
+     "clubId": "e6478d3b52a8625f3d59",
+     "division": "ENG.8.isthmian-south-east"
+    },
+    {
+     "name": "Kettering Town FC",
+     "membershipId": "a6dd844c8e3b73351b20",
+     "clubId": "a6dd844c8e3b73351b20",
+     "division": "ENG.7.southern-central"
+    },
+    {
+     "name": "Kidderminster Harriers FC",
+     "membershipId": "7a6bab9d2d4f34db933b",
+     "clubId": "7a6bab9d2d4f34db933b",
+     "division": "ENG.6.national-league-north"
+    },
+    {
+     "name": "Kidsgrove Athletic FC",
+     "membershipId": "ba4ab17c60a7b6bb535e",
+     "clubId": "ba4ab17c60a7b6bb535e",
+     "division": "ENG.8.northern-west"
+    },
+    {
+     "name": "King's Lynn Town FC",
+     "membershipId": "6213fc6bb1cbe1c327a2",
+     "clubId": "6213fc6bb1cbe1c327a2",
+     "division": "ENG.6.national-league-north"
+    },
+    {
+     "name": "Kingstonian FC",
+     "membershipId": "79c4fc6ee99f5f652a43",
+     "clubId": "79c4fc6ee99f5f652a43",
+     "division": "ENG.8.isthmian-south-central"
+    },
+    {
+     "name": "Lancaster City FC",
+     "membershipId": "00281cc52ca69017b054",
+     "clubId": "00281cc52ca69017b054",
+     "division": "ENG.7.northern-premier-league"
+    },
+    {
+     "name": "Larkhall Athletic FC",
+     "membershipId": "4a6826f4c38f459e5ff1",
+     "clubId": "4a6826f4c38f459e5ff1",
+     "division": "ENG.8.southern-south"
+    },
+    {
+     "name": "Leamington FC",
+     "membershipId": "f29e109fe70451fcf9e9",
+     "clubId": "f29e109fe70451fcf9e9",
+     "division": "ENG.6.national-league-north"
+    },
+    {
+     "name": "Leatherhead FC",
+     "membershipId": "3c63ac2a84d1c2c91970",
+     "clubId": "3c63ac2a84d1c2c91970",
+     "division": "ENG.8.isthmian-south-central"
+    },
+    {
+     "name": "Leek Town FC",
+     "membershipId": "bfac725874ad8d790d37",
+     "clubId": "bfac725874ad8d790d37",
+     "division": "ENG.7.northern-premier-league"
+    },
+    {
+     "name": "Leighton Town FC",
+     "membershipId": "58ba4bfe6a2c73373f80",
+     "clubId": "58ba4bfe6a2c73373f80",
+     "division": "ENG.8.southern-central"
+    },
+    {
+     "name": "Leiston FC",
+     "membershipId": "87eca6b17cd0f14c56a5",
+     "clubId": "87eca6b17cd0f14c56a5",
+     "division": "ENG.7.southern-central"
+    },
+    {
+     "name": "Leverstock Green FC",
+     "membershipId": "f7185826216582c3d51b",
+     "clubId": "f7185826216582c3d51b",
+     "division": "ENG.8.southern-central"
+    },
+    {
+     "name": "Lewes FC",
+     "membershipId": "e13588b4bfc1024777c4",
+     "clubId": "e13588b4bfc1024777c4",
+     "division": "ENG.7.isthmian"
+    },
+    {
+     "name": "Lichfield City FC",
+     "membershipId": "240342d2159c21b805b6",
+     "clubId": "240342d2159c21b805b6",
+     "division": "ENG.8.northern-midlands"
+    },
+    {
+     "name": "Lincoln United FC",
+     "membershipId": "bacfc4491f773c59ccff",
+     "clubId": "bacfc4491f773c59ccff",
+     "division": "ENG.8.northern-east"
+    },
+    {
+     "name": "Littlehampton Town FC",
+     "membershipId": "876fffef689ae7243414",
+     "clubId": "876fffef689ae7243414",
+     "division": "ENG.8.isthmian-south-central"
+    },
+    {
+     "name": "London Lions FC",
+     "membershipId": "65b5c38f977c4b99bd7d",
+     "clubId": "65b5c38f977c4b99bd7d",
+     "division": "ENG.8.southern-central"
+    },
+    {
+     "name": "Long Eaton United FC",
+     "membershipId": "1bafc411c61a34db1cba",
+     "clubId": "1bafc411c61a34db1cba",
+     "division": "ENG.8.northern-midlands"
+    },
+    {
+     "name": "Loughborough Students FC",
+     "membershipId": "cb16ca3969d847561695",
+     "clubId": "cb16ca3969d847561695",
+     "division": "ENG.8.northern-midlands"
+    },
+    {
+     "name": "Lower Breck FC",
+     "membershipId": "e4ec626a3dc03bc5cf64",
+     "clubId": "e4ec626a3dc03bc5cf64",
+     "division": "ENG.8.northern-west"
+    },
+    {
+     "name": "Lowestoft Town FC",
+     "membershipId": "aff0ff54907aebf80edd",
+     "clubId": "aff0ff54907aebf80edd",
+     "division": "ENG.8.isthmian-north"
+    },
+    {
+     "name": "Macclesfield FC",
+     "membershipId": "072419c5f869989ba59c",
+     "clubId": "072419c5f869989ba59c",
+     "division": "ENG.6.national-league-north"
+    },
+    {
+     "name": "Maidenhead United FC",
+     "membershipId": "0a65e1aa63849c713985",
+     "clubId": "0a65e1aa63849c713985",
+     "division": "ENG.6.national-league-south"
+    },
+    {
+     "name": "Maidstone United FC",
+     "membershipId": "ad0844afcef29089facd",
+     "clubId": "ad0844afcef29089facd",
+     "division": "ENG.6.national-league-south"
+    },
+    {
+     "name": "Maldon & Tiptree FC",
+     "membershipId": "a4e033afaeecf0edf371",
+     "clubId": "a4e033afaeecf0edf371",
+     "division": "ENG.8.isthmian-north"
+    },
+    {
+     "name": "Malvern Town FC",
+     "membershipId": "a4cb055aa85058e76b37",
+     "clubId": "a4cb055aa85058e76b37",
+     "division": "ENG.8.southern-south"
+    },
+    {
+     "name": "Margate FC",
+     "membershipId": "d33deb58725c8109f7df",
+     "clubId": "d33deb58725c8109f7df",
+     "division": "ENG.8.isthmian-south-east"
+    },
+    {
+     "name": "Marine FC",
+     "membershipId": "e2e5016e97f7638f582b",
+     "clubId": "e2e5016e97f7638f582b",
+     "division": "ENG.6.national-league-north"
+    },
+    {
+     "name": "Marlow FC",
+     "membershipId": "4c3ccdac7ed8e9057ec4",
+     "clubId": "4c3ccdac7ed8e9057ec4",
+     "division": "ENG.8.southern-central"
+    },
+    {
+     "name": "Matlock Town FC",
+     "membershipId": "78e217674efe1330a35d",
+     "clubId": "78e217674efe1330a35d",
+     "division": "ENG.8.northern-east"
+    },
+    {
+     "name": "Melksham Town FC",
+     "membershipId": "860e6b584a4c002b921d",
+     "clubId": "860e6b584a4c002b921d",
+     "division": "ENG.8.southern-south"
+    },
+    {
+     "name": "Merstham FC",
+     "membershipId": "25a3cbe0262b70ece727",
+     "clubId": "25a3cbe0262b70ece727",
+     "division": "ENG.8.isthmian-south-east"
+    },
+    {
+     "name": "Merthyr Town FC",
+     "membershipId": "82b3516fc352993e85e6",
+     "clubId": "82b3516fc352993e85e6",
+     "division": "ENG.6.national-league-north"
+    },
+    {
+     "name": "Metropolitan Police FC",
+     "membershipId": "972accb71035b6745249",
+     "clubId": "972accb71035b6745249",
+     "division": "ENG.8.isthmian-south-central"
+    },
+    {
+     "name": "Mickleover FC",
+     "membershipId": "f87c38715371fc708c63",
+     "clubId": "f87c38715371fc708c63",
+     "division": "ENG.8.northern-midlands"
+    },
+    {
+     "name": "Mildenhall Town FC",
+     "membershipId": "8398b2aa682fa9e19df3",
+     "clubId": "8398b2aa682fa9e19df3",
+     "division": "ENG.8.isthmian-north"
+    },
+    {
+     "name": "Milton Keynes Irish FC",
+     "membershipId": "6c3dc4818a2583f39f3c",
+     "clubId": "6c3dc4818a2583f39f3c",
+     "division": "ENG.8.southern-central"
+    },
+    {
+     "name": "Moneyfields FC",
+     "membershipId": "6aec7cfb2b1dbffee4f3",
+     "clubId": "6aec7cfb2b1dbffee4f3",
+     "division": "ENG.8.isthmian-south-central"
+    },
+    {
+     "name": "Morecambe FC",
+     "membershipId": "08ed46317bcce0cf097a",
+     "clubId": "08ed46317bcce0cf097a",
+     "division": "ENG.5"
+    },
+    {
+     "name": "Morpeth Town FC",
+     "membershipId": "6144f7ca7236e638bae6",
+     "clubId": "6144f7ca7236e638bae6",
+     "division": "ENG.7.northern-premier-league"
+    },
+    {
+     "name": "Mossley AFC",
+     "membershipId": "edbf0b25c453d16dfe89",
+     "clubId": "edbf0b25c453d16dfe89",
+     "division": "ENG.8.northern-west"
+    },
+    {
+     "name": "Mousehole FC",
+     "membershipId": "70f90e35a04558121447",
+     "clubId": "70f90e35a04558121447",
+     "division": "ENG.8.southern-south"
+    },
+    {
+     "name": "Nantwich Town FC",
+     "membershipId": "ecee32a697db01d02b85",
+     "clubId": "ecee32a697db01d02b85",
+     "division": "ENG.8.northern-west"
+    },
+    {
+     "name": "Needham Market FC",
+     "membershipId": "73b08b0538ea07f10142",
+     "clubId": "73b08b0538ea07f10142",
+     "division": "ENG.7.southern-central"
+    },
+    {
+     "name": "Newcastle Town FC",
+     "membershipId": "0cc2ec4b51700278bbe9",
+     "clubId": "0cc2ec4b51700278bbe9",
+     "division": "ENG.8.northern-west"
+    },
+    {
+     "name": "Newmarket Town FC",
+     "membershipId": "dbc1d66f5a17869a6554",
+     "clubId": "dbc1d66f5a17869a6554",
+     "division": "ENG.8.isthmian-north"
+    },
+    {
+     "name": "Newton Aycliffe FC",
+     "membershipId": "918bbd6629c6e5eab0e6",
+     "clubId": "918bbd6629c6e5eab0e6",
+     "division": "ENG.8.northern-east"
+    },
+    {
+     "name": "North Ferriby FC",
+     "membershipId": "17750bc65d274654965c",
+     "clubId": "17750bc65d274654965c",
+     "division": "ENG.8.northern-east"
+    },
+    {
+     "name": "Northwood FC",
+     "membershipId": "f72e2315506ebf1bdcbe",
+     "clubId": "f72e2315506ebf1bdcbe",
+     "division": "ENG.8.southern-central"
+    },
+    {
+     "name": "Ossett United FC",
+     "membershipId": "5d233d6f3af1c053f91f",
+     "clubId": "5d233d6f3af1c053f91f",
+     "division": "ENG.8.northern-east"
+    },
+    {
+     "name": "Oxford City FC",
+     "membershipId": "3ca6451119373b8dd88e",
+     "clubId": "3ca6451119373b8dd88e",
+     "division": "ENG.6.national-league-north"
+    },
+    {
+     "name": "Peterborough Sports FC",
+     "membershipId": "ee8c73fe05aac2b774ba",
+     "clubId": "ee8c73fe05aac2b774ba",
+     "division": "ENG.6.national-league-north"
+    },
+    {
+     "name": "Plymouth Parkway FC",
+     "membershipId": "ad3e73322a8c245d16ba",
+     "clubId": "ad3e73322a8c245d16ba",
+     "division": "ENG.7.southern-south"
+    },
+    {
+     "name": "Pontefract Collieries FC",
+     "membershipId": "16ec512ad71f332595fb",
+     "clubId": "16ec512ad71f332595fb",
+     "division": "ENG.8.northern-east"
+    },
+    {
+     "name": "Poole Town FC",
+     "membershipId": "d6ea3d41eef36b6f8256",
+     "clubId": "d6ea3d41eef36b6f8256",
+     "division": "ENG.7.southern-south"
+    },
+    {
+     "name": "Portishead Town FC",
+     "membershipId": "c5da9c1bf0facec04f44",
+     "clubId": "c5da9c1bf0facec04f44",
+     "division": "ENG.8.southern-south"
+    },
+    {
+     "name": "Potters Bar Town FC",
+     "membershipId": "1d04a48db0cba14bb08c",
+     "clubId": "1d04a48db0cba14bb08c",
+     "division": "ENG.7.isthmian"
+    },
+    {
+     "name": "Prescot Cables FC",
+     "membershipId": "fc3becdd382b3a75ded4",
+     "clubId": "fc3becdd382b3a75ded4",
+     "division": "ENG.7.northern-premier-league"
+    },
+    {
+     "name": "Quorn FC",
+     "membershipId": "7c6caa9eb877217f6d15",
+     "clubId": "7c6caa9eb877217f6d15",
+     "division": "ENG.7.southern-central"
+    },
+    {
+     "name": "Racing Club Warwick FC",
+     "membershipId": "61aa564eb93e8b1cf483",
+     "clubId": "61aa564eb93e8b1cf483",
+     "division": "ENG.8.northern-midlands"
+    },
+    {
+     "name": "Radcliffe FC",
+     "membershipId": "6e055cd6d96d22e48ec3",
+     "clubId": "6e055cd6d96d22e48ec3",
+     "division": "ENG.6.national-league-north"
+    },
+    {
+     "name": "Ramsgate FC",
+     "membershipId": "442e2767dd28c027c12f",
+     "clubId": "442e2767dd28c027c12f",
+     "division": "ENG.7.isthmian"
+    },
+    {
+     "name": "Rayners Lane FC",
+     "membershipId": "5461ca1943447bfba3b2",
+     "clubId": "5461ca1943447bfba3b2",
+     "division": "ENG.8.southern-central"
+    },
+    {
+     "name": "Raynes Park Vale FC",
+     "membershipId": "1548e0259b957a227858",
+     "clubId": "1548e0259b957a227858",
+     "division": "ENG.8.isthmian-south-central"
+    },
+    {
+     "name": "Real Bedford FC",
+     "membershipId": "7f170793f1859d7b7d20",
+     "clubId": "7f170793f1859d7b7d20",
+     "division": "ENG.7.southern-central"
+    },
+    {
+     "name": "Redbridge FC",
+     "membershipId": "a6bc5b07aef2c6f48b43",
+     "clubId": "a6bc5b07aef2c6f48b43",
+     "division": "ENG.8.isthmian-north"
+    },
+    {
+     "name": "Redcar Athletic FC",
+     "membershipId": "ca1a6d6d338062e60f3a",
+     "clubId": "ca1a6d6d338062e60f3a",
+     "division": "ENG.8.northern-east"
+    },
+    {
+     "name": "Redditch United FC",
+     "membershipId": "74afc8f8b3d1927b2ff7",
+     "clubId": "74afc8f8b3d1927b2ff7",
+     "division": "ENG.7.southern-central"
+    },
+    {
+     "name": "Rochdale AFC",
+     "membershipId": "29a6cfc2c4c4fa8af014",
+     "clubId": "29a6cfc2c4c4fa8af014",
+     "division": "ENG.5"
+    },
+    {
+     "name": "Royston Town FC",
+     "membershipId": "3a3be605d7c64d6b4af3",
+     "clubId": "3a3be605d7c64d6b4af3",
+     "division": "ENG.7.southern-central"
+    },
+    {
+     "name": "Rugby Borough FC",
+     "membershipId": "79294c2d2f211b043a83",
+     "clubId": "79294c2d2f211b043a83",
+     "division": "ENG.8.northern-midlands"
+    },
+    {
+     "name": "Rugby Town FC",
+     "membershipId": "32b738931ed031e95a8d",
+     "clubId": "32b738931ed031e95a8d",
+     "division": "ENG.8.northern-midlands"
+    },
+    {
+     "name": "Runcorn Linnets FC",
+     "membershipId": "efab11260942451c2f52",
+     "clubId": "efab11260942451c2f52",
+     "division": "ENG.8.northern-west"
+    },
+    {
+     "name": "Rushall Olympic FC",
+     "membershipId": "007c6546419346be4aa6",
+     "clubId": "007c6546419346be4aa6",
+     "division": "ENG.7.northern-premier-league"
+    },
+    {
+     "name": "Salisbury FC",
+     "membershipId": "9dba389e3be1c1028076",
+     "clubId": "9dba389e3be1c1028076",
+     "division": "ENG.6.national-league-south"
+    },
+    {
+     "name": "Scarborough Athletic FC",
+     "membershipId": "22efbfd36fa7605d28ec",
+     "clubId": "22efbfd36fa7605d28ec",
+     "division": "ENG.6.national-league-north"
+    },
+    {
+     "name": "Scunthorpe United FC",
+     "membershipId": "c5cb1a08f260ba50fe3f",
+     "clubId": "c5cb1a08f260ba50fe3f",
+     "division": "ENG.5"
+    },
+    {
+     "name": "Sevenoaks Town FC",
+     "membershipId": "e3bf0ae2a520e32c7f89",
+     "clubId": "e3bf0ae2a520e32c7f89",
+     "division": "ENG.8.isthmian-south-east"
+    },
+    {
+     "name": "Shaftesbury FC",
+     "membershipId": "70d71e6ecf3e7273205b",
+     "clubId": "70d71e6ecf3e7273205b",
+     "division": "ENG.8.southern-south"
+    },
+    {
+     "name": "Sheppey United FC",
+     "membershipId": "33b1fbfe77ff3d976c24",
+     "clubId": "33b1fbfe77ff3d976c24",
+     "division": "ENG.8.isthmian-south-east"
+    },
+    {
+     "name": "Shepshed Dynamo FC",
+     "membershipId": "88acc0e5619bd1b90059",
+     "clubId": "88acc0e5619bd1b90059",
+     "division": "ENG.8.northern-midlands"
+    },
+    {
+     "name": "Shifnal Town FC",
+     "membershipId": "ea19c73eb153e1c94686",
+     "clubId": "ea19c73eb153e1c94686",
+     "division": "ENG.8.northern-west"
+    },
+    {
+     "name": "Sholing FC",
+     "membershipId": "968e80f997634b259c56",
+     "clubId": "968e80f997634b259c56",
+     "division": "ENG.7.southern-south"
+    },
+    {
+     "name": "Silsden AFC",
+     "membershipId": "de596d62e2ae99a967d3",
+     "clubId": "de596d62e2ae99a967d3",
+     "division": "ENG.8.northern-east"
+    },
+    {
+     "name": "Sittingbourne FC",
+     "membershipId": "9f858234dcff06e35f11",
+     "clubId": "9f858234dcff06e35f11",
+     "division": "ENG.8.isthmian-south-east"
+    },
+    {
+     "name": "Slough Town FC",
+     "membershipId": "0ede87907d2f358ffb5b",
+     "clubId": "0ede87907d2f358ffb5b",
+     "division": "ENG.6.national-league-south"
+    },
+    {
+     "name": "Solihull Moors FC",
+     "membershipId": "3e24e33634e7d13f53fe",
+     "clubId": "3e24e33634e7d13f53fe",
+     "division": "ENG.5"
+    },
+    {
+     "name": "South Park (Reigate) FC",
+     "membershipId": "a41e02ffe65be00a5f3c",
+     "clubId": "a41e02ffe65be00a5f3c",
+     "division": "ENG.8.isthmian-south-central"
+    },
+    {
+     "name": "South Shields FC",
+     "membershipId": "fa96bd53a08f0481e439",
+     "clubId": "fa96bd53a08f0481e439",
+     "division": "ENG.6.national-league-north"
+    },
+    {
+     "name": "Southall FC",
+     "membershipId": "90e5d7e7da1fb3303502",
+     "clubId": "90e5d7e7da1fb3303502",
+     "division": "ENG.8.isthmian-south-central"
+    },
+    {
+     "name": "Southend United FC",
+     "membershipId": "e93e8540dafee678aa96",
+     "clubId": "e93e8540dafee678aa96",
+     "division": "ENG.5"
+    },
+    {
+     "name": "Southport FC",
+     "membershipId": "82cbc1a0171efdd2368a",
+     "clubId": "82cbc1a0171efdd2368a",
+     "division": "ENG.6.national-league-north"
+    },
+    {
+     "name": "Spalding United FC",
+     "membershipId": "c72cc4f3a97b4aacd08c",
+     "clubId": "c72cc4f3a97b4aacd08c",
+     "division": "ENG.7.southern-central"
+    },
+    {
+     "name": "Spennymoor Town FC",
+     "membershipId": "f192ecc3eff409f01f9c",
+     "clubId": "f192ecc3eff409f01f9c",
+     "division": "ENG.6.national-league-north"
+    },
+    {
+     "name": "Sporting Club Inkberrow FC",
+     "membershipId": "f1f55d8808c1bcef20ac",
+     "clubId": "f1f55d8808c1bcef20ac",
+     "division": "ENG.8.southern-south"
+    },
+    {
+     "name": "Sporting Khalsa FC",
+     "membershipId": "10348628ac19d679c545",
+     "clubId": "10348628ac19d679c545",
+     "division": "ENG.8.northern-west"
+    },
+    {
+     "name": "St Albans City FC",
+     "membershipId": "7df224799db963d3ce74",
+     "clubId": "7df224799db963d3ce74",
+     "division": "ENG.7.isthmian"
+    },
+    {
+     "name": "St Ives Town FC",
+     "membershipId": "03574574e297cee7c2b1",
+     "clubId": "03574574e297cee7c2b1",
+     "division": "ENG.7.southern-central"
+    },
+    {
+     "name": "St Neots Town FC",
+     "membershipId": "84d3b363c73ccaf95c9c",
+     "clubId": "84d3b363c73ccaf95c9c",
+     "division": "ENG.8.northern-midlands"
+    },
+    {
+     "name": "Stafford Rangers FC",
+     "membershipId": "a88bcc749fb5102c2adc",
+     "clubId": "a88bcc749fb5102c2adc",
+     "division": "ENG.8.northern-west"
+    },
+    {
+     "name": "Stalybridge Celtic FC",
+     "membershipId": "7c6b1f9be3a6573f9815",
+     "clubId": "7c6b1f9be3a6573f9815",
+     "division": "ENG.8.northern-west"
+    },
+    {
+     "name": "Stamford AFC",
+     "membershipId": "d2822339f29374f11f6f",
+     "clubId": "d2822339f29374f11f6f",
+     "division": "ENG.7.southern-central"
+    },
+    {
+     "name": "Stanway Rovers FC",
+     "membershipId": "a9cecdef0b9d1e728934",
+     "clubId": "a9cecdef0b9d1e728934",
+     "division": "ENG.8.isthmian-north"
+    },
+    {
+     "name": "Stocksbridge Park Steels FC",
+     "membershipId": "32da49f5a05acedaff46",
+     "clubId": "32da49f5a05acedaff46",
+     "division": "ENG.7.northern-premier-league"
+    },
+    {
+     "name": "Stockton Town FC",
+     "membershipId": "6d0bb58267c7c1afef8d",
+     "clubId": "6d0bb58267c7c1afef8d",
+     "division": "ENG.7.northern-premier-league"
+    },
+    {
+     "name": "Stotfold FC",
+     "membershipId": "cb28d2160c48294abe89",
+     "clubId": "cb28d2160c48294abe89",
+     "division": "ENG.8.southern-central"
+    },
+    {
+     "name": "Stourbridge FC",
+     "membershipId": "4796c041217d3d625a17",
+     "clubId": "4796c041217d3d625a17",
+     "division": "ENG.7.southern-central"
+    },
+    {
+     "name": "Stratford Town FC",
+     "membershipId": "254b2c5aa8e6169ae84a",
+     "clubId": "254b2c5aa8e6169ae84a",
+     "division": "ENG.7.southern-central"
+    },
+    {
+     "name": "Sutton Coldfield Town FC",
+     "membershipId": "d0601ae7d301ad39c9d0",
+     "clubId": "d0601ae7d301ad39c9d0",
+     "division": "ENG.8.northern-midlands"
+    },
+    {
+     "name": "Sutton United FC",
+     "membershipId": "cb8b204820df97f15b9d",
+     "clubId": "cb8b204820df97f15b9d",
+     "division": "ENG.5"
+    },
+    {
+     "name": "Swindon Supermarine FC",
+     "membershipId": "e4466530c2c024e8fafa",
+     "clubId": "e4466530c2c024e8fafa",
+     "division": "ENG.8.southern-south"
+    },
+    {
+     "name": "Takeley FC",
+     "membershipId": "b5d9c1c5b62b3b3cf7e3",
+     "clubId": "b5d9c1c5b62b3b3cf7e3",
+     "division": "ENG.8.isthmian-north"
+    },
+    {
+     "name": "Tamworth FC",
+     "membershipId": "0d40dc0bdd1ef711d40a",
+     "clubId": "0d40dc0bdd1ef711d40a",
+     "division": "ENG.5"
+    },
+    {
+     "name": "Taunton Town FC",
+     "membershipId": "cebe6797f30808d7f059",
+     "clubId": "cebe6797f30808d7f059",
+     "division": "ENG.7.southern-south"
+    },
+    {
+     "name": "Tavistock AFC",
+     "membershipId": "4e8a8dae361ec6c0caef",
+     "clubId": "4e8a8dae361ec6c0caef",
+     "division": "ENG.8.southern-south"
+    },
+    {
+     "name": "Thame United FC",
+     "membershipId": "73f6ceb2ab909a7f05d1",
+     "clubId": "73f6ceb2ab909a7f05d1",
+     "division": "ENG.8.southern-central"
+    },
+    {
+     "name": "Three Bridges FC",
+     "membershipId": "2b430e612255a4e91cc1",
+     "clubId": "2b430e612255a4e91cc1",
+     "division": "ENG.8.isthmian-south-east"
+    },
+    {
+     "name": "Tilbury FC",
+     "membershipId": "a919a90ab9eb2288eef2",
+     "clubId": "a919a90ab9eb2288eef2",
+     "division": "ENG.8.isthmian-north"
+    },
+    {
+     "name": "Tiverton Town FC",
+     "membershipId": "f8e465bdd47c15f178b4",
+     "clubId": "f8e465bdd47c15f178b4",
+     "division": "ENG.7.southern-south"
+    },
+    {
+     "name": "Tonbridge Angels FC",
+     "membershipId": "15d9fcf08d4a8e6617be",
+     "clubId": "15d9fcf08d4a8e6617be",
+     "division": "ENG.6.national-league-south"
+    },
+    {
+     "name": "Torquay United FC",
+     "membershipId": "d773f799be19a36297f5",
+     "clubId": "d773f799be19a36297f5",
+     "division": "ENG.6.national-league-south"
+    },
+    {
+     "name": "Trafford FC",
+     "membershipId": "ef9b88338cca2fe6c30a",
+     "clubId": "ef9b88338cca2fe6c30a",
+     "division": "ENG.8.northern-west"
+    },
+    {
+     "name": "Truro City FC",
+     "membershipId": "e9773494dfbb60861e9f",
+     "clubId": "e9773494dfbb60861e9f",
+     "division": "ENG.5"
+    },
+    {
+     "name": "Uxbridge FC",
+     "membershipId": "d5ea4cbd93fef46bea7e",
+     "clubId": "d5ea4cbd93fef46bea7e",
+     "division": "ENG.7.southern-south"
+    },
+    {
+     "name": "Vauxhall Motors FC",
+     "membershipId": "120208733e85e12bf3b6",
+     "clubId": "120208733e85e12bf3b6",
+     "division": "ENG.8.northern-west"
+    },
+    {
+     "name": "VCD Athletic FC",
+     "membershipId": "39b4b6af94849840b293",
+     "clubId": "39b4b6af94849840b293",
+     "division": "ENG.8.isthmian-south-east"
+    },
+    {
+     "name": "Waltham Abbey FC",
+     "membershipId": "2ea725149665c74aae92",
+     "clubId": "2ea725149665c74aae92",
+     "division": "ENG.8.isthmian-north"
+    },
+    {
+     "name": "Walthamstow FC",
+     "membershipId": "72d1654d68cfe27d0bb2",
+     "clubId": "72d1654d68cfe27d0bb2",
+     "division": "ENG.8.isthmian-north"
+    },
+    {
+     "name": "Walton & Hersham FC",
+     "membershipId": "0e13a17f67626dfb852e",
+     "clubId": "0e13a17f67626dfb852e",
+     "division": "ENG.7.southern-south"
+    },
+    {
+     "name": "Ware FC",
+     "membershipId": "031b50e621a339f28851",
+     "clubId": "031b50e621a339f28851",
+     "division": "ENG.8.southern-central"
+    },
+    {
+     "name": "Warrington Rylands FC",
+     "membershipId": "6d1c2e8010ca36acb987",
+     "clubId": "6d1c2e8010ca36acb987",
+     "division": "ENG.7.northern-premier-league"
+    },
+    {
+     "name": "Warrington Town FC",
+     "membershipId": "becba34e90ef013ee68d",
+     "clubId": "becba34e90ef013ee68d",
+     "division": "ENG.7.northern-premier-league"
+    },
+    {
+     "name": "Wealdstone FC",
+     "membershipId": "0a4edcfc7a05e01539d7",
+     "clubId": "0a4edcfc7a05e01539d7",
+     "division": "ENG.5"
+    },
+    {
+     "name": "Welling United FC",
+     "membershipId": "a48fb837d15e9353cd1e",
+     "clubId": "a48fb837d15e9353cd1e",
+     "division": "ENG.7.isthmian"
+    },
+    {
+     "name": "Wellingborough Town FC",
+     "membershipId": "0ece79a9b33c6a0dc748",
+     "clubId": "0ece79a9b33c6a0dc748",
+     "division": "ENG.8.northern-midlands"
+    },
+    {
+     "name": "Welwyn Garden City FC",
+     "membershipId": "08b09def8a5756a9f554",
+     "clubId": "08b09def8a5756a9f554",
+     "division": "ENG.8.southern-central"
+    },
+    {
+     "name": "Westbury United FC",
+     "membershipId": "8c26332f56d3205aa451",
+     "clubId": "8c26332f56d3205aa451",
+     "division": "ENG.8.southern-south"
+    },
+    {
+     "name": "Westfield FC",
+     "membershipId": "3f18999d5c97b31e6a9c",
+     "clubId": "3f18999d5c97b31e6a9c",
+     "division": "ENG.8.isthmian-south-central"
+    },
+    {
+     "name": "Weston Super Mare FC",
+     "membershipId": "a37d218281f4c468acf2",
+     "clubId": "a37d218281f4c468acf2",
+     "division": "ENG.6.national-league-south"
+    },
+    {
+     "name": "Weymouth FC",
+     "membershipId": "8605eb1a20969d592e86",
+     "clubId": "8605eb1a20969d592e86",
+     "division": "ENG.7.southern-south"
+    },
+    {
+     "name": "Whitby Town FC",
+     "membershipId": "bec7d9afcde70a033583",
+     "clubId": "bec7d9afcde70a033583",
+     "division": "ENG.7.northern-premier-league"
+    },
+    {
+     "name": "Whitehawk FC",
+     "membershipId": "0bc517c3125f67ce9458",
+     "clubId": "0bc517c3125f67ce9458",
+     "division": "ENG.7.isthmian"
+    },
+    {
+     "name": "Widnes FC",
+     "membershipId": "80076588c2c9fdf6a941",
+     "clubId": "80076588c2c9fdf6a941",
+     "division": "ENG.7.northern-premier-league"
+    },
+    {
+     "name": "Willand Rovers FC",
+     "membershipId": "52af028605f39a113d41",
+     "clubId": "52af028605f39a113d41",
+     "division": "ENG.8.southern-south"
+    },
+    {
+     "name": "Wimborne Town FC",
+     "membershipId": "fc1c6512fc863c004eb9",
+     "clubId": "fc1c6512fc863c004eb9",
+     "division": "ENG.7.southern-south"
+    },
+    {
+     "name": "Winchester City FC",
+     "membershipId": "3af9d613d4300b01678d",
+     "clubId": "3af9d613d4300b01678d",
+     "division": "ENG.8.southern-south"
+    },
+    {
+     "name": "Wingate & Finchley FC",
+     "membershipId": "128078897f818399a6a4",
+     "clubId": "128078897f818399a6a4",
+     "division": "ENG.7.isthmian"
+    },
+    {
+     "name": "Witham Town FC",
+     "membershipId": "f59b3d3e924783ce38dd",
+     "clubId": "f59b3d3e924783ce38dd",
+     "division": "ENG.8.isthmian-north"
+    },
+    {
+     "name": "Witton Albion FC",
+     "membershipId": "5eef11d2d718a16e3058",
+     "clubId": "5eef11d2d718a16e3058",
+     "division": "ENG.8.northern-west"
+    },
+    {
+     "name": "Woking FC",
+     "membershipId": "8705a4ec9f9df665005c",
+     "clubId": "8705a4ec9f9df665005c",
+     "division": "ENG.5"
+    },
+    {
+     "name": "Worcester City FC",
+     "membershipId": "c46fdd134057edb35152",
+     "clubId": "c46fdd134057edb35152",
+     "division": "ENG.7.southern-central"
+    },
+    {
+     "name": "Workington AFC",
+     "membershipId": "b2ac0c1b9a795d535357",
+     "clubId": "b2ac0c1b9a795d535357",
+     "division": "ENG.7.northern-premier-league"
+    },
+    {
+     "name": "Worksop Town FC",
+     "membershipId": "651b11ee89ffb72ce56f",
+     "clubId": "651b11ee89ffb72ce56f",
+     "division": "ENG.6.national-league-north"
+    },
+    {
+     "name": "Worthing FC",
+     "membershipId": "645c28874e680c34e423",
+     "clubId": "645c28874e680c34e423",
+     "division": "ENG.6.national-league-south"
+    },
+    {
+     "name": "Wroxham FC",
+     "membershipId": "0684e380cb4df7aa3620",
+     "clubId": "0684e380cb4df7aa3620",
+     "division": "ENG.8.isthmian-north"
+    },
+    {
+     "name": "Wythenshawe Town FC",
+     "membershipId": "fa36b9afd38543507d49",
+     "clubId": "fa36b9afd38543507d49",
+     "division": "ENG.8.northern-west"
+    },
+    {
+     "name": "Yate Town FC",
+     "membershipId": "e26d6dbdc8a7fd9ce284",
+     "clubId": "e26d6dbdc8a7fd9ce284",
+     "division": "ENG.7.southern-south"
+    },
+    {
+     "name": "Yeovil Town FC",
+     "membershipId": "7e073ff83091c4f367f6",
+     "clubId": "7e073ff83091c4f367f6",
+     "division": "ENG.5"
+    },
+    {
+     "name": "York City FC",
+     "membershipId": "c70d55a969107f863b4c",
+     "clubId": "c70d55a969107f863b4c",
+     "division": "ENG.5"
+    }
+   ],
+   "round4HomeAwayClubIds": [
+    [
+     "08cdd5fbe304782420af",
+     "e93e8540dafee678aa96"
+    ],
+    [
+     "0e13a17f67626dfb852e",
+     "1bc31265f994a86c2720"
+    ],
+    [
+     "8705a4ec9f9df665005c",
+     "072419c5f869989ba59c"
+    ],
+    [
+     "7e073ff83091c4f367f6",
+     "23724d32160a04f9679c"
+    ],
+    [
+     "ed38c4c7e43a35740a7e",
+     "82cbc1a0171efdd2368a"
+    ],
+    [
+     "e2e5016e97f7638f582b",
+     "23277871c30a07304d11"
+    ],
+    [
+     "7a6bab9d2d4f34db933b",
+     "08ed46317bcce0cf097a"
+    ],
+    [
+     "0aeccc602a099f045c62",
+     "f7c3b7c310fa529ae742"
+    ],
+    [
+     "0a4edcfc7a05e01539d7",
+     "e9fde128089ebc1b56f8"
+    ],
+    [
+     "2b529eff23cb9ca1bc58",
+     "db17e2de4fbf88cc9c66"
+    ],
+    [
+     "10f461860bd90950c712",
+     "995914c9cd65e4c46172"
+    ],
+    [
+     "3077672f2a80c2739536",
+     "f70c6728a5ed3f9a226c"
+    ],
+    [
+     "0d40dc0bdd1ef711d40a",
+     "29a6cfc2c4c4fa8af014"
+    ],
+    [
+     "33e01a61d336c36ba544",
+     "03036ced3ca0eae46674"
+    ],
+    [
+     "3c63ac2a84d1c2c91970",
+     "dcf456afa02515873516"
+    ],
+    [
+     "c5cb1a08f260ba50fe3f",
+     "4f52e95e5052eab79cf9"
+    ]
+   ]
+  },
+  "2026-07-01": {
+   "entrants": [
+    {
+     "name": "1874 Northwich FC",
+     "membershipId": "39d4685df7e7e84862ac",
+     "clubId": "39d4685df7e7e84862ac",
+     "division": "ENG.8.northern-west",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "AFC Croydon Athletic",
+     "membershipId": "087c8ce67472da369167",
+     "clubId": "087c8ce67472da369167",
+     "division": "ENG.8.isthmian-south-east",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "AFC Fylde",
+     "membershipId": "f70c6728a5ed3f9a226c",
+     "clubId": "f70c6728a5ed3f9a226c",
+     "division": "ENG.5",
+     "entry": "R3"
+    },
+    {
+     "name": "AFC Portchester",
+     "membershipId": "b844ea44c4d3bdfbe4c9",
+     "clubId": "b844ea44c4d3bdfbe4c9",
+     "division": "ENG.8.isthmian-south-central",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "AFC Rushden & Diamonds",
+     "membershipId": "9bd42503efc08b9934cf",
+     "clubId": "9bd42503efc08b9934cf",
+     "division": "ENG.8.northern-midlands",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "AFC Stoneham",
+     "membershipId": "f5c7256a2f7c5236fa38",
+     "clubId": "f5c7256a2f7c5236fa38",
+     "division": "ENG.8.isthmian-south-central",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "AFC Sudbury",
+     "membershipId": "7f4ac766765f025b9dad",
+     "clubId": "7f4ac766765f025b9dad",
+     "division": "ENG.8.isthmian-north",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "AFC Telford United",
+     "membershipId": "dd1bb5350efb9d468819",
+     "clubId": "db17e2de4fbf88cc9c66",
+     "division": "ENG.6.national-league-north",
+     "entry": "R2"
+    },
+    {
+     "name": "AFC Totton",
+     "membershipId": "5bf57046d0d0ea42e99b",
+     "clubId": "5bf57046d0d0ea42e99b",
+     "division": "ENG.6.national-league-south",
+     "entry": "R2"
+    },
+    {
+     "name": "AFC Whyteleafe",
+     "membershipId": "be6040f40bcb02ab72a3",
+     "clubId": "8e13f55868629b30aa72",
+     "division": "ENG.7.isthmian",
+     "entry": "Q3"
+    },
+    {
+     "name": "Aldershot Town FC",
+     "membershipId": "26ac55cbd6053a115326",
+     "clubId": "26ac55cbd6053a115326",
+     "division": "ENG.5",
+     "entry": "R3"
+    },
+    {
+     "name": "Alfreton Town FC",
+     "membershipId": "44837b63fddea708c5fa",
+     "clubId": "f6d43cd965b588cd7451",
+     "division": "ENG.7.northern-premier-league",
+     "entry": "Q3"
+    },
+    {
+     "name": "Altrincham FC",
+     "membershipId": "a3bb95fa0f0c5638cd55",
+     "clubId": "a3bb95fa0f0c5638cd55",
+     "division": "ENG.5",
+     "entry": "R3"
+    },
+    {
+     "name": "Alvechurch FC",
+     "membershipId": "23724d32160a04f9679c",
+     "clubId": "23724d32160a04f9679c",
+     "division": "ENG.7.southern-central",
+     "entry": "Q3"
+    },
+    {
+     "name": "Anstey Nomads FC",
+     "membershipId": "03036ced3ca0eae46674",
+     "clubId": "03036ced3ca0eae46674",
+     "division": "ENG.7.southern-central",
+     "entry": "Q3"
+    },
+    {
+     "name": "Ascot United FC",
+     "membershipId": "30138311c69b92a9df43",
+     "clubId": "30138311c69b92a9df43",
+     "division": "ENG.8.isthmian-south-central",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Ashford Town (Middx) FC",
+     "membershipId": "b40dc348be3b78206ed9",
+     "clubId": "b40dc348be3b78206ed9",
+     "division": "ENG.8.isthmian-south-central",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Ashford United FC",
+     "membershipId": "2a458d5ddefd75919e3c",
+     "clubId": "2a458d5ddefd75919e3c",
+     "division": "ENG.8.isthmian-south-east",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Ashington FC",
+     "membershipId": "da275d325bb0daa84d1f",
+     "clubId": "da275d325bb0daa84d1f",
+     "division": "ENG.8.northern-east",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Ashton United FC",
+     "membershipId": "92ee8df1ccf7fdb5a7ac",
+     "clubId": "7d629b813dbef39e9949",
+     "division": "ENG.7.northern-premier-league",
+     "entry": "Q3"
+    },
+    {
+     "name": "Atherton Collieries FC",
+     "membershipId": "86edcf0aa34753d26fae",
+     "clubId": "86edcf0aa34753d26fae",
+     "division": "ENG.8.northern-west",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Aveley FC",
+     "membershipId": "a9bde856905b7b982d04",
+     "clubId": "a9bde856905b7b982d04",
+     "division": "ENG.7.isthmian",
+     "entry": "Q3"
+    },
+    {
+     "name": "Avro FC",
+     "membershipId": "4e9551f714a0742aca39",
+     "clubId": "4e9551f714a0742aca39",
+     "division": "ENG.7.northern-premier-league",
+     "entry": "Q3"
+    },
+    {
+     "name": "Aylesbury United FC",
+     "membershipId": "3e23b4063402862a0fdb",
+     "clubId": "3e23b4063402862a0fdb",
+     "division": "ENG.8.southern-central",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Bamber Bridge FC",
+     "membershipId": "0c191a0ba096e2ca7399",
+     "clubId": "0c191a0ba096e2ca7399",
+     "division": "ENG.7.northern-premier-league",
+     "entry": "Q3"
+    },
+    {
+     "name": "Banbury United FC",
+     "membershipId": "97d0af2873b3b79f4e43",
+     "clubId": "7a6014909dcb404900f2",
+     "division": "ENG.7.southern-central",
+     "entry": "Q3"
+    },
+    {
+     "name": "Barnstaple Town FC",
+     "membershipId": "fc4eb95134183110d705",
+     "clubId": "fc4eb95134183110d705",
+     "division": "ENG.8.southern-south",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Barrow AFC",
+     "membershipId": "6c564f0d14f3785aa628",
+     "clubId": "6c564f0d14f3785aa628",
+     "division": "ENG.5",
+     "entry": "R3"
+    },
+    {
+     "name": "Barton Rovers FC",
+     "membershipId": "b0cbcb0263a4453802e1",
+     "clubId": "b0cbcb0263a4453802e1",
+     "division": "ENG.8.southern-central",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Barwell FC",
+     "membershipId": "10c5d1eb6664059ecd72",
+     "clubId": "10c5d1eb6664059ecd72",
+     "division": "ENG.8.northern-midlands",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Basford United FC",
+     "membershipId": "aa6dfdb0a607ba573019",
+     "clubId": "aa6dfdb0a607ba573019",
+     "division": "ENG.8.northern-midlands",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Basingstoke Town FC",
+     "membershipId": "7c4608af17158a86daeb",
+     "clubId": "cc5dc465a1743726b811",
+     "division": "ENG.7.southern-south",
+     "entry": "Q3"
+    },
+    {
+     "name": "Bath City FC",
+     "membershipId": "7e33dfe7227b7aaede64",
+     "clubId": "08cdd5fbe304782420af",
+     "division": "ENG.7.southern-south",
+     "entry": "Q3"
+    },
+    {
+     "name": "Beaconsfield Town FC",
+     "membershipId": "2f759e4d44a4762bbd61",
+     "clubId": "2f759e4d44a4762bbd61",
+     "division": "ENG.8.southern-central",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Bedfont Sports Club FC",
+     "membershipId": "e9959a83cc01c4ff6d97",
+     "clubId": "e9959a83cc01c4ff6d97",
+     "division": "ENG.8.isthmian-south-central",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Bedford Town FC",
+     "membershipId": "68da64bf30432b3062a0",
+     "clubId": "399d6a3604728046b1e7",
+     "division": "ENG.6.national-league-north",
+     "entry": "R2"
+    },
+    {
+     "name": "Bedworth United FC",
+     "membershipId": "ff5eba7174bca224dc22",
+     "clubId": "ff5eba7174bca224dc22",
+     "division": "ENG.8.northern-midlands",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Belper Town FC",
+     "membershipId": "8993e3ddcd8df48dec60",
+     "clubId": "8993e3ddcd8df48dec60",
+     "division": "ENG.8.northern-midlands",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Berkhamsted FC",
+     "membershipId": "c25d0579d52aad57fad3",
+     "clubId": "c25d0579d52aad57fad3",
+     "division": "ENG.7.southern-south",
+     "entry": "Q3"
+    },
+    {
+     "name": "Beverley Town FC",
+     "membershipId": "e00bcc10180d55369e24",
+     "clubId": "e00bcc10180d55369e24",
+     "division": "ENG.8.northern-east",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Bideford AFC",
+     "membershipId": "9af238f03a814a4f906a",
+     "clubId": "9af238f03a814a4f906a",
+     "division": "ENG.8.southern-south",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Biggleswade FC",
+     "membershipId": "be6784e425394efbfbee",
+     "clubId": "be6784e425394efbfbee",
+     "division": "ENG.8.southern-central",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Biggleswade Town FC",
+     "membershipId": "43e909fc70a03ec629c0",
+     "clubId": "43e909fc70a03ec629c0",
+     "division": "ENG.8.southern-central",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Billericay Town FC",
+     "membershipId": "0a0589eff77e92c160bb",
+     "clubId": "cd7ecbe935484fb16c27",
+     "division": "ENG.6.national-league-south",
+     "entry": "R2"
+    },
+    {
+     "name": "Binfield FC",
+     "membershipId": "66de787d6d3e1f9afc55",
+     "clubId": "66de787d6d3e1f9afc55",
+     "division": "ENG.8.isthmian-south-central",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Bishop's Cleeve FC",
+     "membershipId": "e69bf919726fd877bb90",
+     "clubId": "e69bf919726fd877bb90",
+     "division": "ENG.8.southern-south",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Bishop's Stortford FC",
+     "membershipId": "f3e1566b50cf0e0446d8",
+     "clubId": "f3e1566b50cf0e0446d8",
+     "division": "ENG.7.southern-central",
+     "entry": "Q3"
+    },
+    {
+     "name": "Blyth Spartans AFC",
+     "membershipId": "6a51c20c8c59b9c9cc0a",
+     "clubId": "6a51c20c8c59b9c9cc0a",
+     "division": "ENG.8.northern-east",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Bognor Regis Town FC",
+     "membershipId": "8496aa5c0e53fa2b089d",
+     "clubId": "8496aa5c0e53fa2b089d",
+     "division": "ENG.8.isthmian-south-central",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Boldmere St Michaels FC",
+     "membershipId": "c75d3f8fb3707b7234cc",
+     "clubId": "c75d3f8fb3707b7234cc",
+     "division": "ENG.8.northern-midlands",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Bootle FC",
+     "membershipId": "a123d045903c40fe1919",
+     "clubId": "a123d045903c40fe1919",
+     "division": "ENG.8.northern-west",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Boreham Wood FC",
+     "membershipId": "0e4129cebf813163fe65",
+     "clubId": "0e4129cebf813163fe65",
+     "division": "ENG.5",
+     "entry": "R3"
+    },
+    {
+     "name": "Boston Town FC",
+     "membershipId": "d23053f3adff5465847e",
+     "clubId": "d23053f3adff5465847e",
+     "division": "ENG.8.northern-midlands",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Boston United FC",
+     "membershipId": "9dce37ca7d404fd8393f",
+     "clubId": "9dce37ca7d404fd8393f",
+     "division": "ENG.5",
+     "entry": "R3"
+    },
+    {
+     "name": "Bourne Town FC",
+     "membershipId": "cda7865317e6a146dbce",
+     "clubId": "cda7865317e6a146dbce",
+     "division": "ENG.8.northern-midlands",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Bowers & Pitsea FC",
+     "membershipId": "bb0812f71b57b14b88b3",
+     "clubId": "bb0812f71b57b14b88b3",
+     "division": "ENG.8.isthmian-north",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Brackley Town FC",
+     "membershipId": "1bc31265f994a86c2720",
+     "clubId": "1bc31265f994a86c2720",
+     "division": "ENG.6.national-league-north",
+     "entry": "R2"
+    },
+    {
+     "name": "Bracknell Town FC",
+     "membershipId": "47c051ab63a416edc3cd",
+     "clubId": "2f0535e47aac5af74712",
+     "division": "ENG.7.southern-south",
+     "entry": "Q3"
+    },
+    {
+     "name": "Bradford (Park Avenue) FC",
+     "membershipId": "9dd46296a82c129febf6",
+     "clubId": "9dd46296a82c129febf6",
+     "division": "ENG.8.northern-east",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Braintree Town FC",
+     "membershipId": "6ba75df9ad257e2804b4",
+     "clubId": "6ba75df9ad257e2804b4",
+     "division": "ENG.6.national-league-south",
+     "entry": "R2"
+    },
+    {
+     "name": "Brentwood Town FC",
+     "membershipId": "177a955e073bc14797df",
+     "clubId": "8355e7b22939c4031817",
+     "division": "ENG.7.isthmian",
+     "entry": "Q3"
+    },
+    {
+     "name": "Bridlington Town AFC",
+     "membershipId": "4983956d59d4b3b39ad6",
+     "clubId": "4983956d59d4b3b39ad6",
+     "division": "ENG.8.northern-east",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Brightlingsea Regent FC",
+     "membershipId": "4c09b78698e8f7d4219f",
+     "clubId": "4c09b78698e8f7d4219f",
+     "division": "ENG.8.isthmian-north",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Bristol Manor Farm FC",
+     "membershipId": "b4433f217d80a7169e1a",
+     "clubId": "b4433f217d80a7169e1a",
+     "division": "ENG.8.southern-south",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Broadbridge Heath FC",
+     "membershipId": "b02394890bc943727d59",
+     "clubId": "b02394890bc943727d59",
+     "division": "ENG.8.isthmian-south-east",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Bromsgrove Sporting FC",
+     "membershipId": "14a9ab91661953274e1e",
+     "clubId": "11f50e00e31a9984b7bb",
+     "division": "ENG.7.southern-central",
+     "entry": "Q3"
+    },
+    {
+     "name": "Buckhurst Hill FC",
+     "membershipId": "d175d806004061b0c588",
+     "clubId": "d175d806004061b0c588",
+     "division": "ENG.8.isthmian-north",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Burgess Hill Town FC",
+     "membershipId": "1deb3e6308740dc217ed",
+     "clubId": "271188552cda29bd819c",
+     "division": "ENG.7.isthmian",
+     "entry": "Q3"
+    },
+    {
+     "name": "Bury FC",
+     "membershipId": "70b12423decc89cb243f",
+     "clubId": "70b12423decc89cb243f",
+     "division": "ENG.7.northern-premier-league",
+     "entry": "Q3"
+    },
+    {
+     "name": "Bury Town FC",
+     "membershipId": "4ffe9f3875f7b62cc7b5",
+     "clubId": "4ffe9f3875f7b62cc7b5",
+     "division": "ENG.7.southern-central",
+     "entry": "Q3"
+    },
+    {
+     "name": "Buxton FC",
+     "membershipId": "8f6875c15191063f1b1b",
+     "clubId": "8f6875c15191063f1b1b",
+     "division": "ENG.6.national-league-north",
+     "entry": "R2"
+    },
+    {
+     "name": "Cambridge City FC",
+     "membershipId": "8059421d07a23bd4b27a",
+     "clubId": "8059421d07a23bd4b27a",
+     "division": "ENG.8.isthmian-north",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Canvey Island FC",
+     "membershipId": "1a7fec27ecc2968df1a6",
+     "clubId": "1a7fec27ecc2968df1a6",
+     "division": "ENG.8.isthmian-north",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Carlisle United AFC",
+     "membershipId": "f7c3b7c310fa529ae742",
+     "clubId": "f7c3b7c310fa529ae742",
+     "division": "ENG.5",
+     "entry": "R3"
+    },
+    {
+     "name": "Carlton Town FC",
+     "membershipId": "c1fe14194ac65f5585df",
+     "clubId": "c1fe14194ac65f5585df",
+     "division": "ENG.8.northern-midlands",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Carshalton Athletic FC",
+     "membershipId": "ac5a404e34397e1f8e56",
+     "clubId": "3223a6ae2d3a5d7a7d1f",
+     "division": "ENG.7.isthmian",
+     "entry": "Q3"
+    },
+    {
+     "name": "Chasetown FC",
+     "membershipId": "443db7c1039e837af4ea",
+     "clubId": "443db7c1039e837af4ea",
+     "division": "ENG.8.northern-west",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Chatham Town FC",
+     "membershipId": "0aeccc602a099f045c62",
+     "clubId": "0aeccc602a099f045c62",
+     "division": "ENG.7.isthmian",
+     "entry": "Q3"
+    },
+    {
+     "name": "Chelmsford City FC",
+     "membershipId": "77d666d3a8725e1a99cd",
+     "clubId": "c8b61445f777f6602313",
+     "division": "ENG.6.national-league-south",
+     "entry": "R2"
+    },
+    {
+     "name": "Chertsey Town FC",
+     "membershipId": "846a3c621343c08d0199",
+     "clubId": "2929f696abb04b0ddcb4",
+     "division": "ENG.7.southern-south",
+     "entry": "Q3"
+    },
+    {
+     "name": "Chesham United FC",
+     "membershipId": "b3b951b3792c3587c313",
+     "clubId": "d92d4fae5ef5a5696825",
+     "division": "ENG.6.national-league-south",
+     "entry": "R2"
+    },
+    {
+     "name": "Cheshunt FC",
+     "membershipId": "a7fd28f7369ed995472c",
+     "clubId": "a7fd28f7369ed995472c",
+     "division": "ENG.7.isthmian",
+     "entry": "Q3"
+    },
+    {
+     "name": "Chester FC",
+     "membershipId": "56b9757c6f1bec3ecfc6",
+     "clubId": "56b9757c6f1bec3ecfc6",
+     "division": "ENG.6.national-league-north",
+     "entry": "R2"
+    },
+    {
+     "name": "Chichester City FC",
+     "membershipId": "b8991a371af29a614b83",
+     "clubId": "490b57cae21652df3ecc",
+     "division": "ENG.7.southern-south",
+     "entry": "Q3"
+    },
+    {
+     "name": "Chippenham Town FC",
+     "membershipId": "253e1190272a4de12b0a",
+     "clubId": "ac7b69f0f985ee6c266a",
+     "division": "ENG.7.southern-south",
+     "entry": "Q3"
+    },
+    {
+     "name": "Chorley FC",
+     "membershipId": "c858e9258e507545f4e8",
+     "clubId": "c858e9258e507545f4e8",
+     "division": "ENG.6.national-league-north",
+     "entry": "R2"
+    },
+    {
+     "name": "Cleethorpes Town FC",
+     "membershipId": "bc13496982dd0e703929",
+     "clubId": "94d5d082acf2f5e5310b",
+     "division": "ENG.7.northern-premier-league",
+     "entry": "Q3"
+    },
+    {
+     "name": "Clitheroe FC",
+     "membershipId": "4f52e95e5052eab79cf9",
+     "clubId": "4f52e95e5052eab79cf9",
+     "division": "ENG.8.northern-west",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Cobham FC",
+     "membershipId": "ec59e7f35b4ee41a42c7",
+     "clubId": "ec59e7f35b4ee41a42c7",
+     "division": "ENG.8.isthmian-south-central",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Coleshill Town FC",
+     "membershipId": "4c748c2c578f0c6964b3",
+     "clubId": "4c748c2c578f0c6964b3",
+     "division": "ENG.8.northern-midlands",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Concord Rangers FC",
+     "membershipId": "47a2e7617047b7896e2e",
+     "clubId": "47a2e7617047b7896e2e",
+     "division": "ENG.8.isthmian-north",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Congleton Town FC",
+     "membershipId": "f4b7268faa5236a29871",
+     "clubId": "f4b7268faa5236a29871",
+     "division": "ENG.8.northern-west",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Consett AFC",
+     "membershipId": "7870c34ec557c692c034",
+     "clubId": "7870c34ec557c692c034",
+     "division": "ENG.8.northern-east",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Corby Town FC",
+     "membershipId": "7c53da9b6d0a2953b5f3",
+     "clubId": "7c53da9b6d0a2953b5f3",
+     "division": "ENG.8.northern-midlands",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Coventry United FC",
+     "membershipId": "6302006f2b1daa5b08ba",
+     "clubId": "6302006f2b1daa5b08ba",
+     "division": "ENG.8.northern-midlands",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Cray Valley (PM) FC",
+     "membershipId": "a889792160f8e401da1d",
+     "clubId": "a889792160f8e401da1d",
+     "division": "ENG.8.isthmian-south-east",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Cray Wanderers FC",
+     "membershipId": "633f5beaa44301a5b997",
+     "clubId": "633f5beaa44301a5b997",
+     "division": "ENG.7.isthmian",
+     "entry": "Q3"
+    },
+    {
+     "name": "Crowborough Athletic FC",
+     "membershipId": "45fa0f467a053e880be0",
+     "clubId": "45fa0f467a053e880be0",
+     "division": "ENG.8.isthmian-south-east",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Curzon Ashton FC",
+     "membershipId": "d6a8d3760e5b17262e0f",
+     "clubId": "d6a8d3760e5b17262e0f",
+     "division": "ENG.7.northern-premier-league",
+     "entry": "Q3"
+    },
+    {
+     "name": "Dagenham & Redbridge FC",
+     "membershipId": "aa1474f3ab18297d8be4",
+     "clubId": "e9fde128089ebc1b56f8",
+     "division": "ENG.6.national-league-south",
+     "entry": "R2"
+    },
+    {
+     "name": "Darlington FC",
+     "membershipId": "508da5b1cd73f5d98aa4",
+     "clubId": "508da5b1cd73f5d98aa4",
+     "division": "ENG.6.national-league-north",
+     "entry": "R2"
+    },
+    {
+     "name": "Dartford FC",
+     "membershipId": "6fdf2013df0c59db833a",
+     "clubId": "6fdf2013df0c59db833a",
+     "division": "ENG.7.isthmian",
+     "entry": "Q3"
+    },
+    {
+     "name": "Deal Town FC",
+     "membershipId": "b7ff490c6bb8353d8c1b",
+     "clubId": "b7ff490c6bb8353d8c1b",
+     "division": "ENG.8.isthmian-south-east",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Didcot Town FC",
+     "membershipId": "9e76415cab7cf4382d2d",
+     "clubId": "9e76415cab7cf4382d2d",
+     "division": "ENG.8.southern-central",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Dorchester Town FC",
+     "membershipId": "95f9efd6c821c8fdb68f",
+     "clubId": "95f9efd6c821c8fdb68f",
+     "division": "ENG.8.southern-south",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Dorking Wanderers FC",
+     "membershipId": "cf5430aa4c60f6840266",
+     "clubId": "fbaa17302ca00c769c6a",
+     "division": "ENG.6.national-league-south",
+     "entry": "R2"
+    },
+    {
+     "name": "Dover Athletic FC",
+     "membershipId": "495e93631a82592b7c35",
+     "clubId": "cd095a9a30d21d486ae1",
+     "division": "ENG.6.national-league-south",
+     "entry": "R2"
+    },
+    {
+     "name": "Dulwich Hamlet FC",
+     "membershipId": "277ef5cd9066d04c43d8",
+     "clubId": "277ef5cd9066d04c43d8",
+     "division": "ENG.7.isthmian",
+     "entry": "Q3"
+    },
+    {
+     "name": "Dunston FC",
+     "membershipId": "9cbfa565d29c96139a27",
+     "clubId": "9cbfa565d29c96139a27",
+     "division": "ENG.8.northern-east",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Eastbourne Borough FC",
+     "membershipId": "6abc540856bd59a40a05",
+     "clubId": "e7ad66585a2c8163d814",
+     "division": "ENG.7.isthmian",
+     "entry": "Q3"
+    },
+    {
+     "name": "Eastbourne Town FC",
+     "membershipId": "ac426721cb8d40ea4354",
+     "clubId": "ac426721cb8d40ea4354",
+     "division": "ENG.8.isthmian-south-east",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Horley Town FC",
+     "membershipId": "28ed866a196e5be8a2f9",
+     "clubId": "28ed866a196e5be8a2f9",
+     "division": "ENG.8.isthmian-south-east",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Eastleigh FC",
+     "membershipId": "ed38c4c7e43a35740a7e",
+     "clubId": "ed38c4c7e43a35740a7e",
+     "division": "ENG.5",
+     "entry": "R3"
+    },
+    {
+     "name": "Hornchurch FC",
+     "membershipId": "46f248ae14f8175f21f6",
+     "clubId": "2b529eff23cb9ca1bc58",
+     "division": "ENG.5",
+     "entry": "R3"
+    },
+    {
+     "name": "Ebbsfleet United FC",
+     "membershipId": "10f461860bd90950c712",
+     "clubId": "10f461860bd90950c712",
+     "division": "ENG.6.national-league-south",
+     "entry": "R2"
+    },
+    {
+     "name": "Horsham FC",
+     "membershipId": "24fd849764229ce4b86f",
+     "clubId": "dcf456afa02515873516",
+     "division": "ENG.6.national-league-south",
+     "entry": "R2"
+    },
+    {
+     "name": "Egham Town FC",
+     "membershipId": "8a0d29bd1bc16be9337a",
+     "clubId": "8a0d29bd1bc16be9337a",
+     "division": "ENG.8.isthmian-south-central",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Hungerford Town FC",
+     "membershipId": "5a4e7f3d5ecf9ae4305c",
+     "clubId": "5a4e7f3d5ecf9ae4305c",
+     "division": "ENG.8.southern-south",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Emley AFC",
+     "membershipId": "ba93a1acf301c4b667d6",
+     "clubId": "ba93a1acf301c4b667d6",
+     "division": "ENG.7.northern-premier-league",
+     "entry": "Q3"
+    },
+    {
+     "name": "Hyde United FC",
+     "membershipId": "d45d183269311b2dbf30",
+     "clubId": "4f5acd36b8f6ca8e676f",
+     "division": "ENG.7.northern-premier-league",
+     "entry": "Q3"
+    },
+    {
+     "name": "Enfield Town FC",
+     "membershipId": "a440ea2c9ba59efced4b",
+     "clubId": "a440ea2c9ba59efced4b",
+     "division": "ENG.7.isthmian",
+     "entry": "Q3"
+    },
+    {
+     "name": "Ilkeston Town FC",
+     "membershipId": "f51d666ecd0a90a941fa",
+     "clubId": "3bea6e65919b23957295",
+     "division": "ENG.7.northern-premier-league",
+     "entry": "Q3"
+    },
+    {
+     "name": "Erith Town FC",
+     "membershipId": "52bcf363eea9e288fa3f",
+     "clubId": "52bcf363eea9e288fa3f",
+     "division": "ENG.8.isthmian-south-east",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Jersey Bulls FC",
+     "membershipId": "e6478d3b52a8625f3d59",
+     "clubId": "e6478d3b52a8625f3d59",
+     "division": "ENG.8.isthmian-south-central",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Evesham United FC",
+     "membershipId": "ab74dc7b6338938983cd",
+     "clubId": "a404eff47cd4553d2d9c",
+     "division": "ENG.7.southern-south",
+     "entry": "Q3"
+    },
+    {
+     "name": "Kettering Town FC",
+     "membershipId": "d3878fc079b31c18998e",
+     "clubId": "a6dd844c8e3b73351b20",
+     "division": "ENG.7.southern-central",
+     "entry": "Q3"
+    },
+    {
+     "name": "Exmouth Town FC",
+     "membershipId": "b042a7365883f3ac9836",
+     "clubId": "b042a7365883f3ac9836",
+     "division": "ENG.8.southern-south",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Kidderminster Harriers FC",
+     "membershipId": "7a6bab9d2d4f34db933b",
+     "clubId": "7a6bab9d2d4f34db933b",
+     "division": "ENG.5",
+     "entry": "R3"
+    },
+    {
+     "name": "Fakenham Town FC",
+     "membershipId": "d5c90e528e0e93429211",
+     "clubId": "d5c90e528e0e93429211",
+     "division": "ENG.8.isthmian-north",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Kidsgrove Athletic FC",
+     "membershipId": "ba4ab17c60a7b6bb535e",
+     "clubId": "ba4ab17c60a7b6bb535e",
+     "division": "ENG.8.northern-west",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Falmouth Town AFC",
+     "membershipId": "d30e385a264d3a7e56d8",
+     "clubId": "d30e385a264d3a7e56d8",
+     "division": "ENG.8.southern-south",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "King's Lynn Town FC",
+     "membershipId": "6213fc6bb1cbe1c327a2",
+     "clubId": "6213fc6bb1cbe1c327a2",
+     "division": "ENG.6.national-league-north",
+     "entry": "R2"
+    },
+    {
+     "name": "Farnborough FC",
+     "membershipId": "80e4461b033ffaadc761",
+     "clubId": "80e4461b033ffaadc761",
+     "division": "ENG.6.national-league-south",
+     "entry": "R2"
+    },
+    {
+     "name": "Kingstonian FC",
+     "membershipId": "79c4fc6ee99f5f652a43",
+     "clubId": "79c4fc6ee99f5f652a43",
+     "division": "ENG.8.isthmian-south-central",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Farnham Town FC",
+     "membershipId": "4860c0d34782d1d608cd",
+     "clubId": "7a807341d02665befa5a",
+     "division": "ENG.6.national-league-south",
+     "entry": "R2"
+    },
+    {
+     "name": "Lancaster City FC",
+     "membershipId": "50112dbe27e8b2a220b1",
+     "clubId": "00281cc52ca69017b054",
+     "division": "ENG.7.northern-premier-league",
+     "entry": "Q3"
+    },
+    {
+     "name": "Faversham Town FC",
+     "membershipId": "6eb31a27c6881b852b5f",
+     "clubId": "6eb31a27c6881b852b5f",
+     "division": "ENG.8.isthmian-south-east",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Larkhall Athletic FC",
+     "membershipId": "4a6826f4c38f459e5ff1",
+     "clubId": "4a6826f4c38f459e5ff1",
+     "division": "ENG.8.southern-south",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "FC Halifax Town",
+     "membershipId": "33e01a61d336c36ba544",
+     "clubId": "33e01a61d336c36ba544",
+     "division": "ENG.5",
+     "entry": "R3"
+    },
+    {
+     "name": "Leamington FC",
+     "membershipId": "f29e109fe70451fcf9e9",
+     "clubId": "f29e109fe70451fcf9e9",
+     "division": "ENG.7.southern-central",
+     "entry": "Q3"
+    },
+    {
+     "name": "FC United of Manchester",
+     "membershipId": "95dacb81bd5fcd0d97ac",
+     "clubId": "0386d3e386a1dbd9884a",
+     "division": "ENG.7.northern-premier-league",
+     "entry": "Q3"
+    },
+    {
+     "name": "Leatherhead FC",
+     "membershipId": "3c63ac2a84d1c2c91970",
+     "clubId": "3c63ac2a84d1c2c91970",
+     "division": "ENG.7.isthmian",
+     "entry": "Q3"
+    },
+    {
+     "name": "Felixstowe & Walton United FC",
+     "membershipId": "4266cf45bd69e31090e8",
+     "clubId": "4266cf45bd69e31090e8",
+     "division": "ENG.8.isthmian-north",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Leek Town FC",
+     "membershipId": "d9b89aba25e4918692f8",
+     "clubId": "bfac725874ad8d790d37",
+     "division": "ENG.7.northern-premier-league",
+     "entry": "Q3"
+    },
+    {
+     "name": "Flackwell Heath FC",
+     "membershipId": "10e97b50c2cf07fa05db",
+     "clubId": "10e97b50c2cf07fa05db",
+     "division": "ENG.8.southern-central",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Leighton Town FC",
+     "membershipId": "58ba4bfe6a2c73373f80",
+     "clubId": "58ba4bfe6a2c73373f80",
+     "division": "ENG.7.southern-central",
+     "entry": "Q3"
+    },
+    {
+     "name": "Folkestone Invicta FC",
+     "membershipId": "77e51e6158394285e228",
+     "clubId": "7da24ea3870ee6138940",
+     "division": "ENG.6.national-league-south",
+     "entry": "R2"
+    },
+    {
+     "name": "Leiston FC",
+     "membershipId": "87eca6b17cd0f14c56a5",
+     "clubId": "87eca6b17cd0f14c56a5",
+     "division": "ENG.7.southern-central",
+     "entry": "Q3"
+    },
+    {
+     "name": "Forest Green Rovers FC",
+     "membershipId": "995914c9cd65e4c46172",
+     "clubId": "995914c9cd65e4c46172",
+     "division": "ENG.5",
+     "entry": "R3"
+    },
+    {
+     "name": "Leverstock Green FC",
+     "membershipId": "f7185826216582c3d51b",
+     "clubId": "f7185826216582c3d51b",
+     "division": "ENG.8.southern-central",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Frome Town FC",
+     "membershipId": "6524ef9b6ea953f9337d",
+     "clubId": "0537ff45cd4843d9c5b0",
+     "division": "ENG.7.southern-south",
+     "entry": "Q3"
+    },
+    {
+     "name": "Lewes FC",
+     "membershipId": "e13588b4bfc1024777c4",
+     "clubId": "e13588b4bfc1024777c4",
+     "division": "ENG.7.isthmian",
+     "entry": "Q3"
+    },
+    {
+     "name": "Gainsborough Trinity FC",
+     "membershipId": "bccd0ef368cdc7bfd553",
+     "clubId": "2bc339beef94028f3d40",
+     "division": "ENG.7.northern-premier-league",
+     "entry": "Q3"
+    },
+    {
+     "name": "Lichfield City FC",
+     "membershipId": "240342d2159c21b805b6",
+     "clubId": "240342d2159c21b805b6",
+     "division": "ENG.8.northern-west",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Garforth Town FC",
+     "membershipId": "aa036fc37e34fafd6378",
+     "clubId": "aa036fc37e34fafd6378",
+     "division": "ENG.8.northern-east",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Lincoln United FC",
+     "membershipId": "bacfc4491f773c59ccff",
+     "clubId": "bacfc4491f773c59ccff",
+     "division": "ENG.8.northern-east",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Gateshead FC",
+     "membershipId": "fc79f6fab5ff8a9cae5e",
+     "clubId": "fc79f6fab5ff8a9cae5e",
+     "division": "ENG.5",
+     "entry": "R3"
+    },
+    {
+     "name": "Little Oakley FC",
+     "membershipId": "625007c9301b58e8bf8e",
+     "clubId": "625007c9301b58e8bf8e",
+     "division": "ENG.8.isthmian-north",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Gloucester City FC",
+     "membershipId": "a6e1e3d610379482e80a",
+     "clubId": "23277871c30a07304d11",
+     "division": "ENG.7.southern-south",
+     "entry": "Q3"
+    },
+    {
+     "name": "Littlehampton Town FC",
+     "membershipId": "876fffef689ae7243414",
+     "clubId": "876fffef689ae7243414",
+     "division": "ENG.8.isthmian-south-central",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Gorleston FC",
+     "membershipId": "7b4c11d7dc1fbc1ea88e",
+     "clubId": "7b4c11d7dc1fbc1ea88e",
+     "division": "ENG.8.isthmian-north",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Liversedge FC",
+     "membershipId": "15f320b585e44be1bc8c",
+     "clubId": "15f320b585e44be1bc8c",
+     "division": "ENG.8.northern-east",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Gosport Borough FC",
+     "membershipId": "9e73e1f0c81bd39ca3fe",
+     "clubId": "cc45ea89b4f3d1ffc553",
+     "division": "ENG.7.southern-south",
+     "entry": "Q3"
+    },
+    {
+     "name": "London Lions FC",
+     "membershipId": "65b5c38f977c4b99bd7d",
+     "clubId": "65b5c38f977c4b99bd7d",
+     "division": "ENG.8.southern-central",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Grantham Town FC",
+     "membershipId": "78bdb5e2871bfee4bda1",
+     "clubId": "78bdb5e2871bfee4bda1",
+     "division": "ENG.8.northern-midlands",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Long Eaton United FC",
+     "membershipId": "1bafc411c61a34db1cba",
+     "clubId": "1bafc411c61a34db1cba",
+     "division": "ENG.8.northern-midlands",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Grays Athletic FC",
+     "membershipId": "7488ba9ebe17ce7f5422",
+     "clubId": "7488ba9ebe17ce7f5422",
+     "division": "ENG.8.isthmian-north",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Loughborough Students FC",
+     "membershipId": "cb16ca3969d847561695",
+     "clubId": "cb16ca3969d847561695",
+     "division": "ENG.8.northern-midlands",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Grimsby Borough FC",
+     "membershipId": "961c4be15364e7ddb566",
+     "clubId": "961c4be15364e7ddb566",
+     "division": "ENG.8.northern-east",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Lower Breck FC",
+     "membershipId": "e4ec626a3dc03bc5cf64",
+     "clubId": "e4ec626a3dc03bc5cf64",
+     "division": "ENG.8.northern-west",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Guisborough Town FC",
+     "membershipId": "0e0dd3538d2037f9037e",
+     "clubId": "0e0dd3538d2037f9037e",
+     "division": "ENG.8.northern-east",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Lowestoft Town FC",
+     "membershipId": "aff0ff54907aebf80edd",
+     "clubId": "aff0ff54907aebf80edd",
+     "division": "ENG.8.isthmian-north",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Guiseley AFC",
+     "membershipId": "78bc7167375f12ad0def",
+     "clubId": "78bc7167375f12ad0def",
+     "division": "ENG.7.northern-premier-league",
+     "entry": "Q3"
+    },
+    {
+     "name": "Macclesfield FC",
+     "membershipId": "072419c5f869989ba59c",
+     "clubId": "072419c5f869989ba59c",
+     "division": "ENG.6.national-league-north",
+     "entry": "R2"
+    },
+    {
+     "name": "Hadley FC",
+     "membershipId": "30675161071dd922bee2",
+     "clubId": "30675161071dd922bee2",
+     "division": "ENG.8.southern-central",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Maidenhead United FC",
+     "membershipId": "0a65e1aa63849c713985",
+     "clubId": "0a65e1aa63849c713985",
+     "division": "ENG.6.national-league-south",
+     "entry": "R2"
+    },
+    {
+     "name": "Halesowen Town FC",
+     "membershipId": "49f46ce4a2bced867dae",
+     "clubId": "f8f9bc85be43cc0fbcbd",
+     "division": "ENG.7.southern-central",
+     "entry": "Q3"
+    },
+    {
+     "name": "Maidstone United FC",
+     "membershipId": "ad0844afcef29089facd",
+     "clubId": "ad0844afcef29089facd",
+     "division": "ENG.6.national-league-south",
+     "entry": "R2"
+    },
+    {
+     "name": "Hallam FC",
+     "membershipId": "f368539d637cea7792f0",
+     "clubId": "f368539d637cea7792f0",
+     "division": "ENG.8.northern-east",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Maldon & Tiptree FC",
+     "membershipId": "f66b7b87c8d4bde76817",
+     "clubId": "a4e033afaeecf0edf371",
+     "division": "ENG.7.isthmian",
+     "entry": "Q3"
+    },
+    {
+     "name": "Hampton & Richmond Borough FC",
+     "membershipId": "7f7085c8ea670910e434",
+     "clubId": "69f9290387d5d1d756f8",
+     "division": "ENG.6.national-league-south",
+     "entry": "R2"
+    },
+    {
+     "name": "Malvern Town FC",
+     "membershipId": "a4cb055aa85058e76b37",
+     "clubId": "a4cb055aa85058e76b37",
+     "division": "ENG.7.southern-south",
+     "entry": "Q3"
+    },
+    {
+     "name": "Hanley Town FC",
+     "membershipId": "1f8ccf0321fcd50a152a",
+     "clubId": "1f8ccf0321fcd50a152a",
+     "division": "ENG.8.northern-west",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Margate FC",
+     "membershipId": "d33deb58725c8109f7df",
+     "clubId": "d33deb58725c8109f7df",
+     "division": "ENG.8.isthmian-south-east",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Hanwell Town FC",
+     "membershipId": "8f88316e320780f666d1",
+     "clubId": "f19fe5907addd773b243",
+     "division": "ENG.7.southern-south",
+     "entry": "Q3"
+    },
+    {
+     "name": "Marine FC",
+     "membershipId": "e2e5016e97f7638f582b",
+     "clubId": "e2e5016e97f7638f582b",
+     "division": "ENG.6.national-league-north",
+     "entry": "R2"
+    },
+    {
+     "name": "Hanworth Villa FC",
+     "membershipId": "d7c4695c76710dc78198",
+     "clubId": "9ba3645190ee851f9088",
+     "division": "ENG.7.southern-south",
+     "entry": "Q3"
+    },
+    {
+     "name": "Marlow FC",
+     "membershipId": "4c3ccdac7ed8e9057ec4",
+     "clubId": "4c3ccdac7ed8e9057ec4",
+     "division": "ENG.8.southern-central",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Harborough Town FC",
+     "membershipId": "d823ff4d200254bb2d85",
+     "clubId": "9e868ca23e19e73cb473",
+     "division": "ENG.6.national-league-north",
+     "entry": "R2"
+    },
+    {
+     "name": "Matlock Town FC",
+     "membershipId": "78e217674efe1330a35d",
+     "clubId": "78e217674efe1330a35d",
+     "division": "ENG.8.northern-east",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Haringey Borough FC",
+     "membershipId": "efa1f0c946d8c9a5043b",
+     "clubId": "efa1f0c946d8c9a5043b",
+     "division": "ENG.8.southern-central",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Melksham Town FC",
+     "membershipId": "860e6b584a4c002b921d",
+     "clubId": "860e6b584a4c002b921d",
+     "division": "ENG.8.southern-south",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Harrogate Town AFC",
+     "membershipId": "eafeacec7f9dc69ebebd",
+     "clubId": "eafeacec7f9dc69ebebd",
+     "division": "ENG.5",
+     "entry": "R3"
+    },
+    {
+     "name": "Merstham FC",
+     "membershipId": "25a3cbe0262b70ece727",
+     "clubId": "25a3cbe0262b70ece727",
+     "division": "ENG.8.isthmian-south-east",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Harrow Borough FC",
+     "membershipId": "035cccf583e75fec04b7",
+     "clubId": "035cccf583e75fec04b7",
+     "division": "ENG.8.isthmian-south-central",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Merthyr Town FC",
+     "membershipId": "82b3516fc352993e85e6",
+     "clubId": "82b3516fc352993e85e6",
+     "division": "ENG.6.national-league-north",
+     "entry": "R2"
+    },
+    {
+     "name": "Hartlepool United FC",
+     "membershipId": "967221d67754caf48410",
+     "clubId": "967221d67754caf48410",
+     "division": "ENG.5",
+     "entry": "R3"
+    },
+    {
+     "name": "Mickleover FC",
+     "membershipId": "f87c38715371fc708c63",
+     "clubId": "f87c38715371fc708c63",
+     "division": "ENG.8.northern-midlands",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Hartley Wintney FC",
+     "membershipId": "d5df2c3aad38a648e342",
+     "clubId": "d5df2c3aad38a648e342",
+     "division": "ENG.8.isthmian-south-central",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Milton Keynes Irish FC",
+     "membershipId": "6c3dc4818a2583f39f3c",
+     "clubId": "6c3dc4818a2583f39f3c",
+     "division": "ENG.8.southern-central",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Hartpury FC",
+     "membershipId": "5f2f347825beedbe8be6",
+     "clubId": "5f2f347825beedbe8be6",
+     "division": "ENG.8.southern-south",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Moneyfields FC",
+     "membershipId": "6aec7cfb2b1dbffee4f3",
+     "clubId": "6aec7cfb2b1dbffee4f3",
+     "division": "ENG.8.isthmian-south-central",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Hashtag United FC",
+     "membershipId": "a9d641fb20f3b8ace377",
+     "clubId": "a9d641fb20f3b8ace377",
+     "division": "ENG.8.isthmian-north",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Morecambe FC",
+     "membershipId": "08ed46317bcce0cf097a",
+     "clubId": "08ed46317bcce0cf097a",
+     "division": "ENG.6.national-league-north",
+     "entry": "R2"
+    },
+    {
+     "name": "Hastings United FC",
+     "membershipId": "74cbc21b13554919ec64",
+     "clubId": "74cbc21b13554919ec64",
+     "division": "ENG.8.isthmian-south-east",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Morpeth Town FC",
+     "membershipId": "6144f7ca7236e638bae6",
+     "clubId": "6144f7ca7236e638bae6",
+     "division": "ENG.8.northern-east",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Havant & Waterlooville FC",
+     "membershipId": "516e8e7eb6c40c420aa2",
+     "clubId": "47e7867d3aea2cfee45a",
+     "division": "ENG.7.southern-south",
+     "entry": "Q3"
+    },
+    {
+     "name": "Mossley AFC",
+     "membershipId": "edbf0b25c453d16dfe89",
+     "clubId": "edbf0b25c453d16dfe89",
+     "division": "ENG.8.northern-west",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Hayes & Yeading United FC",
+     "membershipId": "a301c2b7509deccc86bc",
+     "clubId": "a301c2b7509deccc86bc",
+     "division": "ENG.8.isthmian-south-central",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Mulbarton Wanderers FC",
+     "membershipId": "2c75dc441b8500e54f9f",
+     "clubId": "2c75dc441b8500e54f9f",
+     "division": "ENG.8.isthmian-north",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Heaton Stannington FC",
+     "membershipId": "1c52688ae62476a5de43",
+     "clubId": "1c52688ae62476a5de43",
+     "division": "ENG.8.northern-east",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Nantwich Town FC",
+     "membershipId": "ecee32a697db01d02b85",
+     "clubId": "ecee32a697db01d02b85",
+     "division": "ENG.8.northern-west",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Hebburn Town FC",
+     "membershipId": "048d143067eea9c7cbeb",
+     "clubId": "048d143067eea9c7cbeb",
+     "division": "ENG.6.national-league-north",
+     "entry": "R2"
+    },
+    {
+     "name": "Needham Market FC",
+     "membershipId": "a3d9f3666d5610eded31",
+     "clubId": "73b08b0538ea07f10142",
+     "division": "ENG.7.southern-central",
+     "entry": "Q3"
+    },
+    {
+     "name": "Hednesford Town FC",
+     "membershipId": "e7ec2135761145770415",
+     "clubId": "519879fba66d2f261fd7",
+     "division": "ENG.6.national-league-north",
+     "entry": "R2"
+    },
+    {
+     "name": "Newcastle Town FC",
+     "membershipId": "0cc2ec4b51700278bbe9",
+     "clubId": "0cc2ec4b51700278bbe9",
+     "division": "ENG.8.northern-west",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Hemel Hempstead Town FC",
+     "membershipId": "c5c8c02a0cd67b84f2bc",
+     "clubId": "8e6013387d79fdc4f7a3",
+     "division": "ENG.6.national-league-south",
+     "entry": "R2"
+    },
+    {
+     "name": "Newmarket Town FC",
+     "membershipId": "dbc1d66f5a17869a6554",
+     "clubId": "dbc1d66f5a17869a6554",
+     "division": "ENG.8.isthmian-north",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Hendon FC",
+     "membershipId": "0d822ba4f9c1f7b39ac4",
+     "clubId": "0d822ba4f9c1f7b39ac4",
+     "division": "ENG.8.isthmian-south-central",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "North Ferriby FC",
+     "membershipId": "17750bc65d274654965c",
+     "clubId": "17750bc65d274654965c",
+     "division": "ENG.8.northern-east",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Hereford FC",
+     "membershipId": "3077672f2a80c2739536",
+     "clubId": "3077672f2a80c2739536",
+     "division": "ENG.6.national-league-north",
+     "entry": "R2"
+    },
+    {
+     "name": "Nuneaton Town FC",
+     "membershipId": "cbd5ac62b976eca19a71",
+     "clubId": "west-ENG-00532bc5ea35a777ad35",
+     "division": "ENG.8.northern-midlands",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Herne Bay FC",
+     "membershipId": "bc7439db83e6b85c49cd",
+     "clubId": "bc7439db83e6b85c49cd",
+     "division": "ENG.8.isthmian-south-east",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Ossett United FC",
+     "membershipId": "5d233d6f3af1c053f91f",
+     "clubId": "5d233d6f3af1c053f91f",
+     "division": "ENG.8.northern-east",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Hertford Town FC",
+     "membershipId": "952dd59e6e860a123bfd",
+     "clubId": "952dd59e6e860a123bfd",
+     "division": "ENG.8.southern-central",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Oxford City FC",
+     "membershipId": "3ca6451119373b8dd88e",
+     "clubId": "3ca6451119373b8dd88e",
+     "division": "ENG.6.national-league-north",
+     "entry": "R2"
+    },
+    {
+     "name": "Hitchin Town FC",
+     "membershipId": "bbfcf8eeb3ef9c19fab2",
+     "clubId": "c551eaea0ea60545b683",
+     "division": "ENG.7.southern-central",
+     "entry": "Q3"
+    },
+    {
+     "name": "Padiham FC",
+     "membershipId": "a6596ed8583fd3217f4d",
+     "clubId": "a6596ed8583fd3217f4d",
+     "division": "ENG.8.northern-west",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Paulton Rovers FC",
+     "membershipId": "21b231fd3485f9466411",
+     "clubId": "21b231fd3485f9466411",
+     "division": "ENG.8.southern-south",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Stotfold FC",
+     "membershipId": "cb28d2160c48294abe89",
+     "clubId": "cb28d2160c48294abe89",
+     "division": "ENG.8.southern-central",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Peacehaven & Telscombe FC",
+     "membershipId": "724878fa03d19c8cc2fc",
+     "clubId": "724878fa03d19c8cc2fc",
+     "division": "ENG.8.isthmian-south-east",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Stourbridge FC",
+     "membershipId": "4796c041217d3d625a17",
+     "clubId": "4796c041217d3d625a17",
+     "division": "ENG.7.southern-central",
+     "entry": "Q3"
+    },
+    {
+     "name": "Peterborough Sports FC",
+     "membershipId": "d2104da7b12d8953b346",
+     "clubId": "ee8c73fe05aac2b774ba",
+     "division": "ENG.7.southern-central",
+     "entry": "Q3"
+    },
+    {
+     "name": "Stratford Town FC",
+     "membershipId": "edcd75a3f00bb5601db6",
+     "clubId": "254b2c5aa8e6169ae84a",
+     "division": "ENG.7.southern-central",
+     "entry": "Q3"
+    },
+    {
+     "name": "Plymouth Parkway FC",
+     "membershipId": "ad3e73322a8c245d16ba",
+     "clubId": "ad3e73322a8c245d16ba",
+     "division": "ENG.7.southern-south",
+     "entry": "Q3"
+    },
+    {
+     "name": "Sutton Coldfield Town FC",
+     "membershipId": "d0601ae7d301ad39c9d0",
+     "clubId": "d0601ae7d301ad39c9d0",
+     "division": "ENG.8.northern-midlands",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Pontefract Collieries FC",
+     "membershipId": "16ec512ad71f332595fb",
+     "clubId": "16ec512ad71f332595fb",
+     "division": "ENG.8.northern-east",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Sutton United FC",
+     "membershipId": "cb8b204820df97f15b9d",
+     "clubId": "cb8b204820df97f15b9d",
+     "division": "ENG.5",
+     "entry": "R3"
+    },
+    {
+     "name": "Poole Town FC",
+     "membershipId": "9f20c2858dea4aefe90f",
+     "clubId": "d6ea3d41eef36b6f8256",
+     "division": "ENG.7.southern-south",
+     "entry": "Q3"
+    },
+    {
+     "name": "Swindon Supermarine FC",
+     "membershipId": "e4466530c2c024e8fafa",
+     "clubId": "e4466530c2c024e8fafa",
+     "division": "ENG.8.southern-south",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Portland United FC",
+     "membershipId": "dfede46b1126bc8b6a0b",
+     "clubId": "dfede46b1126bc8b6a0b",
+     "division": "ENG.8.southern-south",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Takeley FC",
+     "membershipId": "b5d9c1c5b62b3b3cf7e3",
+     "clubId": "b5d9c1c5b62b3b3cf7e3",
+     "division": "ENG.8.isthmian-north",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Potters Bar Town FC",
+     "membershipId": "1d04a48db0cba14bb08c",
+     "clubId": "1d04a48db0cba14bb08c",
+     "division": "ENG.8.southern-central",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Tamworth FC",
+     "membershipId": "0d40dc0bdd1ef711d40a",
+     "clubId": "0d40dc0bdd1ef711d40a",
+     "division": "ENG.5",
+     "entry": "R3"
+    },
+    {
+     "name": "Prescot Cables FC",
+     "membershipId": "fc3becdd382b3a75ded4",
+     "clubId": "fc3becdd382b3a75ded4",
+     "division": "ENG.8.northern-west",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Taunton Town FC",
+     "membershipId": "094f3f4a83bc5a6af014",
+     "clubId": "cebe6797f30808d7f059",
+     "division": "ENG.7.southern-south",
+     "entry": "Q3"
+    },
+    {
+     "name": "Punjab United FC",
+     "membershipId": "5a9d32c0c9a4945c9109",
+     "clubId": "5a9d32c0c9a4945c9109",
+     "division": "ENG.8.isthmian-south-east",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Thame United FC",
+     "membershipId": "73f6ceb2ab909a7f05d1",
+     "clubId": "73f6ceb2ab909a7f05d1",
+     "division": "ENG.8.southern-central",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Quorn FC",
+     "membershipId": "7c6caa9eb877217f6d15",
+     "clubId": "7c6caa9eb877217f6d15",
+     "division": "ENG.7.northern-premier-league",
+     "entry": "Q3"
+    },
+    {
+     "name": "Three Bridges FC",
+     "membershipId": "2b430e612255a4e91cc1",
+     "clubId": "2b430e612255a4e91cc1",
+     "division": "ENG.7.isthmian",
+     "entry": "Q3"
+    },
+    {
+     "name": "Racing Club Warwick FC",
+     "membershipId": "e7b172cdab3254350851",
+     "clubId": "61aa564eb93e8b1cf483",
+     "division": "ENG.7.southern-central",
+     "entry": "Q3"
+    },
+    {
+     "name": "Tilbury FC",
+     "membershipId": "a919a90ab9eb2288eef2",
+     "clubId": "a919a90ab9eb2288eef2",
+     "division": "ENG.8.isthmian-north",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Radcliffe FC",
+     "membershipId": "6e055cd6d96d22e48ec3",
+     "clubId": "6e055cd6d96d22e48ec3",
+     "division": "ENG.6.national-league-north",
+     "entry": "R2"
+    },
+    {
+     "name": "Tiverton Town FC",
+     "membershipId": "f8e465bdd47c15f178b4",
+     "clubId": "f8e465bdd47c15f178b4",
+     "division": "ENG.8.southern-south",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Ramsgate FC",
+     "membershipId": "442e2767dd28c027c12f",
+     "clubId": "442e2767dd28c027c12f",
+     "division": "ENG.7.isthmian",
+     "entry": "Q3"
+    },
+    {
+     "name": "Tonbridge Angels FC",
+     "membershipId": "e28f970d6130b431ada7",
+     "clubId": "15d9fcf08d4a8e6617be",
+     "division": "ENG.6.national-league-south",
+     "entry": "R2"
+    },
+    {
+     "name": "Raynes Park Vale FC",
+     "membershipId": "1548e0259b957a227858",
+     "clubId": "1548e0259b957a227858",
+     "division": "ENG.8.isthmian-south-central",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Torquay United FC",
+     "membershipId": "d773f799be19a36297f5",
+     "clubId": "d773f799be19a36297f5",
+     "division": "ENG.6.national-league-south",
+     "entry": "R2"
+    },
+    {
+     "name": "Real Bedford FC",
+     "membershipId": "7f170793f1859d7b7d20",
+     "clubId": "7f170793f1859d7b7d20",
+     "division": "ENG.7.southern-central",
+     "entry": "Q3"
+    },
+    {
+     "name": "Truro City FC",
+     "membershipId": "e9773494dfbb60861e9f",
+     "clubId": "e9773494dfbb60861e9f",
+     "division": "ENG.6.national-league-south",
+     "entry": "R2"
+    },
+    {
+     "name": "Redbridge FC",
+     "membershipId": "a6bc5b07aef2c6f48b43",
+     "clubId": "a6bc5b07aef2c6f48b43",
+     "division": "ENG.8.isthmian-north",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Uxbridge FC",
+     "membershipId": "d5ea4cbd93fef46bea7e",
+     "clubId": "d5ea4cbd93fef46bea7e",
+     "division": "ENG.7.southern-south",
+     "entry": "Q3"
+    },
+    {
+     "name": "Redcar Athletic FC",
+     "membershipId": "ca1a6d6d338062e60f3a",
+     "clubId": "ca1a6d6d338062e60f3a",
+     "division": "ENG.7.northern-premier-league",
+     "entry": "Q3"
+    },
+    {
+     "name": "Vauxhall Motors FC",
+     "membershipId": "120208733e85e12bf3b6",
+     "clubId": "120208733e85e12bf3b6",
+     "division": "ENG.8.northern-west",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Redditch United FC",
+     "membershipId": "f280b01c813ae91123e3",
+     "clubId": "74afc8f8b3d1927b2ff7",
+     "division": "ENG.7.southern-central",
+     "entry": "Q3"
+    },
+    {
+     "name": "Waltham Abbey FC",
+     "membershipId": "2ea725149665c74aae92",
+     "clubId": "2ea725149665c74aae92",
+     "division": "ENG.8.southern-central",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Royston Town FC",
+     "membershipId": "3a3be605d7c64d6b4af3",
+     "clubId": "3a3be605d7c64d6b4af3",
+     "division": "ENG.8.southern-central",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Walthamstow FC",
+     "membershipId": "72d1654d68cfe27d0bb2",
+     "clubId": "72d1654d68cfe27d0bb2",
+     "division": "ENG.8.isthmian-north",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Rugby Borough FC",
+     "membershipId": "79294c2d2f211b043a83",
+     "clubId": "79294c2d2f211b043a83",
+     "division": "ENG.8.northern-midlands",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Walton & Hersham FC",
+     "membershipId": "0e13a17f67626dfb852e",
+     "clubId": "0e13a17f67626dfb852e",
+     "division": "ENG.6.national-league-south",
+     "entry": "R2"
+    },
+    {
+     "name": "Runcorn Linnets FC",
+     "membershipId": "efab11260942451c2f52",
+     "clubId": "efab11260942451c2f52",
+     "division": "ENG.8.northern-west",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Ware FC",
+     "membershipId": "031b50e621a339f28851",
+     "clubId": "031b50e621a339f28851",
+     "division": "ENG.8.southern-central",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Rushall Olympic FC",
+     "membershipId": "ea8e8709de1238ceaebe",
+     "clubId": "007c6546419346be4aa6",
+     "division": "ENG.7.southern-central",
+     "entry": "Q3"
+    },
+    {
+     "name": "Warrington Rylands FC",
+     "membershipId": "644cdefba87e820a3b52",
+     "clubId": "6d1c2e8010ca36acb987",
+     "division": "ENG.7.northern-premier-league",
+     "entry": "Q3"
+    },
+    {
+     "name": "Salisbury FC",
+     "membershipId": "9dba389e3be1c1028076",
+     "clubId": "9dba389e3be1c1028076",
+     "division": "ENG.6.national-league-south",
+     "entry": "R2"
+    },
+    {
+     "name": "Warrington Town FC",
+     "membershipId": "81c6670e556285af043f",
+     "clubId": "becba34e90ef013ee68d",
+     "division": "ENG.7.northern-premier-league",
+     "entry": "Q3"
+    },
+    {
+     "name": "Scarborough Athletic FC",
+     "membershipId": "e6c157fef075a0710d7c",
+     "clubId": "22efbfd36fa7605d28ec",
+     "division": "ENG.6.national-league-north",
+     "entry": "R2"
+    },
+    {
+     "name": "Wealdstone FC",
+     "membershipId": "0a4edcfc7a05e01539d7",
+     "clubId": "0a4edcfc7a05e01539d7",
+     "division": "ENG.5",
+     "entry": "R3"
+    },
+    {
+     "name": "Scunthorpe United FC",
+     "membershipId": "c5cb1a08f260ba50fe3f",
+     "clubId": "c5cb1a08f260ba50fe3f",
+     "division": "ENG.5",
+     "entry": "R3"
+    },
+    {
+     "name": "Welling United FC",
+     "membershipId": "6757baeb244477c9e013",
+     "clubId": "a48fb837d15e9353cd1e",
+     "division": "ENG.7.isthmian",
+     "entry": "Q3"
+    },
+    {
+     "name": "Sevenoaks Town FC",
+     "membershipId": "e3bf0ae2a520e32c7f89",
+     "clubId": "e3bf0ae2a520e32c7f89",
+     "division": "ENG.8.isthmian-south-east",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Wellingborough Town FC",
+     "membershipId": "0ece79a9b33c6a0dc748",
+     "clubId": "0ece79a9b33c6a0dc748",
+     "division": "ENG.8.northern-midlands",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Shaftesbury FC",
+     "membershipId": "70d71e6ecf3e7273205b",
+     "clubId": "70d71e6ecf3e7273205b",
+     "division": "ENG.8.southern-south",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Welwyn Garden City FC",
+     "membershipId": "08b09def8a5756a9f554",
+     "clubId": "08b09def8a5756a9f554",
+     "division": "ENG.8.southern-central",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Sheppey United FC",
+     "membershipId": "33b1fbfe77ff3d976c24",
+     "clubId": "33b1fbfe77ff3d976c24",
+     "division": "ENG.8.isthmian-south-east",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "West Auckland Town FC",
+     "membershipId": "26a3813a7018fd786397",
+     "clubId": "26a3813a7018fd786397",
+     "division": "ENG.8.northern-east",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Shepshed Dynamo FC",
+     "membershipId": "88acc0e5619bd1b90059",
+     "clubId": "88acc0e5619bd1b90059",
+     "division": "ENG.8.northern-midlands",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Westbury United FC",
+     "membershipId": "8c26332f56d3205aa451",
+     "clubId": "8c26332f56d3205aa451",
+     "division": "ENG.8.southern-south",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Shifnal Town FC",
+     "membershipId": "ea19c73eb153e1c94686",
+     "clubId": "ea19c73eb153e1c94686",
+     "division": "ENG.8.northern-west",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Westfield FC",
+     "membershipId": "3f18999d5c97b31e6a9c",
+     "clubId": "3f18999d5c97b31e6a9c",
+     "division": "ENG.8.isthmian-south-central",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Sholing FC",
+     "membershipId": "968e80f997634b259c56",
+     "clubId": "968e80f997634b259c56",
+     "division": "ENG.7.southern-south",
+     "entry": "Q3"
+    },
+    {
+     "name": "Weston Super Mare FC",
+     "membershipId": "a37d218281f4c468acf2",
+     "clubId": "a37d218281f4c468acf2",
+     "division": "ENG.6.national-league-south",
+     "entry": "R2"
+    },
+    {
+     "name": "Silsden AFC",
+     "membershipId": "de596d62e2ae99a967d3",
+     "clubId": "de596d62e2ae99a967d3",
+     "division": "ENG.8.northern-east",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Weymouth FC",
+     "membershipId": "8605eb1a20969d592e86",
+     "clubId": "8605eb1a20969d592e86",
+     "division": "ENG.8.southern-south",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Sittingbourne FC",
+     "membershipId": "9f858234dcff06e35f11",
+     "clubId": "9f858234dcff06e35f11",
+     "division": "ENG.8.isthmian-south-east",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Whitby Town FC",
+     "membershipId": "f53d82b50ec11ed3ce88",
+     "clubId": "bec7d9afcde70a033583",
+     "division": "ENG.7.northern-premier-league",
+     "entry": "Q3"
+    },
+    {
+     "name": "Slimbridge AFC",
+     "membershipId": "42950b60b2fddbef6868",
+     "clubId": "42950b60b2fddbef6868",
+     "division": "ENG.8.southern-south",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Whitehawk FC",
+     "membershipId": "0bc517c3125f67ce9458",
+     "clubId": "0bc517c3125f67ce9458",
+     "division": "ENG.7.isthmian",
+     "entry": "Q3"
+    },
+    {
+     "name": "Slough Town FC",
+     "membershipId": "ac119e393f8607f917dd",
+     "clubId": "0ede87907d2f358ffb5b",
+     "division": "ENG.6.national-league-south",
+     "entry": "R2"
+    },
+    {
+     "name": "Whitstable Town FC",
+     "membershipId": "69d94da81abed8a6e90f",
+     "clubId": "69d94da81abed8a6e90f",
+     "division": "ENG.8.isthmian-south-east",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Solihull Moors FC",
+     "membershipId": "3e24e33634e7d13f53fe",
+     "clubId": "3e24e33634e7d13f53fe",
+     "division": "ENG.5",
+     "entry": "R3"
+    },
+    {
+     "name": "Willand Rovers FC",
+     "membershipId": "52af028605f39a113d41",
+     "clubId": "52af028605f39a113d41",
+     "division": "ENG.8.southern-south",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "South Park (Reigate) FC",
+     "membershipId": "a41e02ffe65be00a5f3c",
+     "clubId": "a41e02ffe65be00a5f3c",
+     "division": "ENG.8.isthmian-south-east",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Wimborne Town FC",
+     "membershipId": "031cda4249e71d2e7ce8",
+     "clubId": "fc1c6512fc863c004eb9",
+     "division": "ENG.7.southern-south",
+     "entry": "Q3"
+    },
+    {
+     "name": "South Shields FC",
+     "membershipId": "fa96bd53a08f0481e439",
+     "clubId": "fa96bd53a08f0481e439",
+     "division": "ENG.6.national-league-north",
+     "entry": "R2"
+    },
+    {
+     "name": "Winchester City FC",
+     "membershipId": "3af9d613d4300b01678d",
+     "clubId": "3af9d613d4300b01678d",
+     "division": "ENG.8.isthmian-south-central",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Southall FC",
+     "membershipId": "90e5d7e7da1fb3303502",
+     "clubId": "90e5d7e7da1fb3303502",
+     "division": "ENG.8.isthmian-south-central",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Windsor & Eton FC",
+     "membershipId": "0c9c35f3cec68f6515b5",
+     "clubId": "0c9c35f3cec68f6515b5",
+     "division": "ENG.8.isthmian-south-central",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Southend United FC",
+     "membershipId": "e93e8540dafee678aa96",
+     "clubId": "e93e8540dafee678aa96",
+     "division": "ENG.5",
+     "entry": "R3"
+    },
+    {
+     "name": "Wingate & Finchley FC",
+     "membershipId": "ebde74774ab53806f89b",
+     "clubId": "128078897f818399a6a4",
+     "division": "ENG.7.isthmian",
+     "entry": "Q3"
+    },
+    {
+     "name": "Southport FC",
+     "membershipId": "82cbc1a0171efdd2368a",
+     "clubId": "82cbc1a0171efdd2368a",
+     "division": "ENG.6.national-league-north",
+     "entry": "R2"
+    },
+    {
+     "name": "Winslow United FC",
+     "membershipId": "0f4508ceee90a8e4338d",
+     "clubId": "0f4508ceee90a8e4338d",
+     "division": "ENG.8.southern-central",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Spalding United FC",
+     "membershipId": "c72cc4f3a97b4aacd08c",
+     "clubId": "c72cc4f3a97b4aacd08c",
+     "division": "ENG.6.national-league-north",
+     "entry": "R2"
+    },
+    {
+     "name": "Witham Town FC",
+     "membershipId": "f59b3d3e924783ce38dd",
+     "clubId": "f59b3d3e924783ce38dd",
+     "division": "ENG.8.isthmian-north",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Spennymoor Town FC",
+     "membershipId": "c5c348f71f90dce3b331",
+     "clubId": "f192ecc3eff409f01f9c",
+     "division": "ENG.6.national-league-north",
+     "entry": "R2"
+    },
+    {
+     "name": "Witton Albion FC",
+     "membershipId": "5eef11d2d718a16e3058",
+     "clubId": "5eef11d2d718a16e3058",
+     "division": "ENG.8.northern-west",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Sporting Club Inkberrow FC",
+     "membershipId": "f1f55d8808c1bcef20ac",
+     "clubId": "f1f55d8808c1bcef20ac",
+     "division": "ENG.8.southern-south",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Woking FC",
+     "membershipId": "8705a4ec9f9df665005c",
+     "clubId": "8705a4ec9f9df665005c",
+     "division": "ENG.5",
+     "entry": "R3"
+    },
+    {
+     "name": "St Albans City FC",
+     "membershipId": "bd61f8bc68bee4e97b50",
+     "clubId": "7df224799db963d3ce74",
+     "division": "ENG.7.isthmian",
+     "entry": "Q3"
+    },
+    {
+     "name": "Worcester City FC",
+     "membershipId": "4f42e917222d9f8b974c",
+     "clubId": "c46fdd134057edb35152",
+     "division": "ENG.7.southern-central",
+     "entry": "Q3"
+    },
+    {
+     "name": "St Ives Town FC",
+     "membershipId": "03574574e297cee7c2b1",
+     "clubId": "03574574e297cee7c2b1",
+     "division": "ENG.8.northern-midlands",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Worcester Raiders FC",
+     "membershipId": "a279d592911a3f8d96e6",
+     "clubId": "a279d592911a3f8d96e6",
+     "division": "ENG.8.southern-south",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Stafford Rangers FC",
+     "membershipId": "a88bcc749fb5102c2adc",
+     "clubId": "a88bcc749fb5102c2adc",
+     "division": "ENG.8.northern-west",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Workington AFC",
+     "membershipId": "b2ac0c1b9a795d535357",
+     "clubId": "b2ac0c1b9a795d535357",
+     "division": "ENG.7.northern-premier-league",
+     "entry": "Q3"
+    },
+    {
+     "name": "Stalybridge Celtic FC",
+     "membershipId": "7c6b1f9be3a6573f9815",
+     "clubId": "7c6b1f9be3a6573f9815",
+     "division": "ENG.8.northern-west",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Worksop Town FC",
+     "membershipId": "9aec323e52ceb8806630",
+     "clubId": "651b11ee89ffb72ce56f",
+     "division": "ENG.6.national-league-north",
+     "entry": "R2"
+    },
+    {
+     "name": "Stamford AFC",
+     "membershipId": "d2822339f29374f11f6f",
+     "clubId": "d2822339f29374f11f6f",
+     "division": "ENG.7.southern-central",
+     "entry": "Q3"
+    },
+    {
+     "name": "Worthing FC",
+     "membershipId": "645c28874e680c34e423",
+     "clubId": "645c28874e680c34e423",
+     "division": "ENG.5",
+     "entry": "R3"
+    },
+    {
+     "name": "Stanway Rovers FC",
+     "membershipId": "15ead78d16a94ac0f7f6",
+     "clubId": "a9cecdef0b9d1e728934",
+     "division": "ENG.7.isthmian",
+     "entry": "Q3"
+    },
+    {
+     "name": "Wroxham FC",
+     "membershipId": "0684e380cb4df7aa3620",
+     "clubId": "0684e380cb4df7aa3620",
+     "division": "ENG.8.isthmian-north",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Steyning Town FC",
+     "membershipId": "c390bcd245512bc2a46b",
+     "clubId": "c390bcd245512bc2a46b",
+     "division": "ENG.8.isthmian-south-east",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Wythenshawe FC",
+     "membershipId": "0975c556bec2eb7834e8",
+     "clubId": "0975c556bec2eb7834e8",
+     "division": "ENG.8.northern-west",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Stocksbridge Park Steels FC",
+     "membershipId": "32da49f5a05acedaff46",
+     "clubId": "32da49f5a05acedaff46",
+     "division": "ENG.8.northern-east",
+     "entry": "P-or-Q1"
+    },
+    {
+     "name": "Yate Town FC",
+     "membershipId": "e26d6dbdc8a7fd9ce284",
+     "clubId": "e26d6dbdc8a7fd9ce284",
+     "division": "ENG.7.southern-south",
+     "entry": "Q3"
+    },
+    {
+     "name": "Stockton Town FC",
+     "membershipId": "8642463e4bd0e6a64a55",
+     "clubId": "6d0bb58267c7c1afef8d",
+     "division": "ENG.7.northern-premier-league",
+     "entry": "Q3"
+    },
+    {
+     "name": "Yeovil Town FC",
+     "membershipId": "7e073ff83091c4f367f6",
+     "clubId": "7e073ff83091c4f367f6",
+     "division": "ENG.5",
+     "entry": "R3"
+    }
+   ]
+  }
+ },
+ "reviewClubIds": {}
+}

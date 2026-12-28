@@ -1,0 +1,1046 @@
+{
+ "ALB": {
+  "ALB.Cup": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ]
+  },
+  "ALB.Supercup": {
+   "title": "Supercup",
+   "registryStatus": "active-confirmed",
+   "category": "supercup"
+  }
+ },
+ "AND": {
+  "AND.Cup": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ]
+  },
+  "AND.Supercup": {
+   "title": "Supercopa Andorrana",
+   "registryStatus": "active-confirmed",
+   "category": "supercup"
+  }
+ },
+ "ARM": {
+  "ARM.Cup": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ]
+  },
+  "ARM.Supercup": {
+   "title": "Hakob Tonoyan Super Cup",
+   "registryStatus": "active-confirmed",
+   "category": "supercup"
+  }
+ },
+ "AUT": {
+  "AUT.Cup": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ],
+   "westLogoKind": "baseline"
+  },
+  "AUT.Supercup": {
+   "title": "Austrian Supercup",
+   "registryStatus": "archive-lead",
+   "category": "supercup",
+   "westLogoKind": "missing"
+  }
+ },
+ "AZE": {
+  "AZE.Cup": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ]
+  },
+  "AZE.Supercup": {
+   "title": "Azerbaijan Supercup",
+   "registryStatus": "archive-lead",
+   "category": "supercup"
+  }
+ },
+ "BEL": {
+  "BEL.Cup": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ],
+   "westLogoKind": "baseline"
+  },
+  "BEL.Supercup": {
+   "title": "Belgian Super Cup",
+   "registryStatus": "active-confirmed",
+   "category": "supercup",
+   "westLogoKind": "organizer"
+  }
+ },
+ "BIH": {
+  "BIH.Cup": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ]
+  },
+  "BIH.Supercup": {
+   "title": "Bosnian Supercup",
+   "registryStatus": "postponed-edition",
+   "category": "supercup"
+  }
+ },
+ "BLR": {
+  "BLR.Cup": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ]
+  },
+  "BLR.Supercup": {
+   "title": "Belarusian Super Cup",
+   "registryStatus": "current-lead",
+   "category": "supercup"
+  }
+ },
+ "BUL": {
+  "BUL.Cup": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ]
+  },
+  "BUL.Supercup": {
+   "title": "Bulgarian Supercup",
+   "registryStatus": "active-confirmed",
+   "category": "supercup"
+  },
+  "BUL.AmateurCup": {
+   "title": "Amateur Football League Cup",
+   "registryStatus": "current-lead",
+   "category": "specialist"
+  }
+ },
+ "CRO": {
+  "CRO.Cup": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ],
+   "ruleContract": true
+  },
+  "CRO.Supercup": {
+   "title": "Croatian Super Cup",
+   "registryStatus": "conditional-edition",
+   "category": "supercup"
+  }
+ },
+ "CYP": {
+  "CYP.Cup": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ]
+  },
+  "CYP.Supercup": {
+   "title": "Cypriot Super Cup",
+   "registryStatus": "active-confirmed",
+   "category": "supercup"
+  },
+  "CYP.LowerCup": {
+   "title": "Third Division and STOK Cup",
+   "registryStatus": "active-confirmed",
+   "category": "specialist"
+  }
+ },
+ "CZE": {
+  "CZE.Cup": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ]
+  },
+  "CZE.Supercup": {
+   "title": "Czech Supercup",
+   "registryStatus": "archive-lead",
+   "category": "supercup"
+  }
+ },
+ "DEN": {
+  "DEN.Cup": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ]
+  },
+  "DEN.Supercup": {
+   "title": "Danish Super Cup",
+   "registryStatus": "archive-lead",
+   "category": "supercup"
+  },
+  "DEN.LeagueCup": {
+   "title": "Danish League Cup",
+   "registryStatus": "archive-lead",
+   "category": "league-cup"
+  }
+ },
+ "ENG": {
+  "ENG.EFL": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ],
+   "westLogoKind": "baseline"
+  },
+  "ENG.FA": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ],
+   "westLogoKind": "baseline"
+  },
+  "ENG.Shield": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ],
+   "westLogoKind": "baseline"
+  },
+  "ENG.EFLTrophy": {
+   "title": "EFL Trophy",
+   "registryStatus": "active-confirmed",
+   "category": "specialist",
+   "registryBuilder": true,
+   "ruleContract": true,
+   "westLogoKind": "cup"
+  },
+  "ENG.FATrophy": {
+   "title": "FA Trophy",
+   "registryStatus": "active-confirmed",
+   "category": "specialist",
+   "evidence": "fa.json",
+   "westLogoKind": "cup"
+  },
+  "ENG.NationalLeagueCup": {
+   "title": "National League Cup",
+   "registryStatus": "active-confirmed",
+   "category": "specialist",
+   "regionalEvidence": true,
+   "ruleContract": true,
+   "westLogoKind": "cup"
+  },
+  "ENG.IsthmianLeagueCup": {
+   "regionalEvidence": true,
+   "title": "Velocity Cup"
+  },
+  "ENG.EssexSeniorCup": {
+   "regionalEvidence": true,
+   "title": "Essex Senior Cup"
+  }
+ },
+ "ESP": {
+  "ESP.Cup": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ],
+   "westLogoKind": "baseline"
+  },
+  "ESP.Supercup": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ],
+   "westLogoKind": "baseline"
+  },
+  "ESP.FederacionCup": {
+   "title": "Copa Federación",
+   "registryStatus": "active-confirmed",
+   "category": "specialist",
+   "ruleContract": true,
+   "westLogoKind": "cup"
+  },
+  "ESP.LeagueCup": {
+   "title": "Copa de la Liga",
+   "registryStatus": "archive-lead",
+   "category": "league-cup",
+   "westLogoKind": "missing"
+  }
+ },
+ "EST": {
+  "EST.Cup": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ]
+  },
+  "EST.Supercup": {
+   "title": "Estonian Supercup",
+   "registryStatus": "active-confirmed",
+   "category": "supercup"
+  },
+  "EST.SmallCup": {
+   "title": "Väikesed karikavõistlused",
+   "registryStatus": "active-confirmed",
+   "category": "specialist"
+  }
+ },
+ "FIN": {
+  "FIN.Cup": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ]
+  },
+  "FIN.LeagueCup": {
+   "title": "Liigacup",
+   "registryStatus": "active-confirmed",
+   "category": "league-cup",
+   "registryBuilder": true,
+   "ruleContract": true
+  },
+  "FIN.YkkosliigaCup": {
+   "title": "Ykkösliigacup",
+   "registryStatus": "current-lead",
+   "category": "league-cup"
+  },
+  "FIN.RegionsCup": {
+   "title": "Regions Cup",
+   "registryStatus": "active-confirmed",
+   "category": "specialist"
+  },
+  "FIN.RootsCup": {
+   "title": "Roots Cup",
+   "registryStatus": "active-confirmed",
+   "category": "specialist"
+  }
+ },
+ "FRA": {
+  "FRA.Cup": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ],
+   "westLogoKind": "baseline"
+  },
+  "FRA.Supercup": {
+   "title": "Trophée des Champions",
+   "registryStatus": "active-confirmed",
+   "category": "supercup",
+   "registryBuilder": true,
+   "westLogoKind": "cup"
+  },
+  "FRA.LeagueCup": {
+   "title": "Coupe de la Ligue",
+   "registryStatus": "archive-lead",
+   "category": "league-cup",
+   "westLogoKind": "missing"
+  },
+  "FRA.CoupeBretagne": {
+   "regionalEvidence": true,
+   "title": "Coupe de Bretagne"
+  }
+ },
+ "FRO": {
+  "FRO.Cup": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ]
+  },
+  "FRO.Supercup": {
+   "title": "Stórsteypið",
+   "registryStatus": "current-lead",
+   "category": "supercup"
+  }
+ },
+ "GEO": {
+  "GEO.Cup": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ]
+  },
+  "GEO.Supercup": {
+   "title": "Georgian Super Cup",
+   "registryStatus": "active-confirmed",
+   "category": "supercup",
+   "ruleContract": true
+  }
+ },
+ "GER": {
+  "GER.Cup": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ],
+   "ruleContract": true,
+   "westLogoKind": "baseline"
+  },
+  "GER.Supercup": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ],
+   "westLogoKind": "baseline"
+  },
+  "GER.StateCups": {
+   "title": "Landespokale",
+   "registryStatus": "active-confirmed",
+   "category": "qualifying-family",
+   "regionalEvidence": true,
+   "westLogoKind": "event"
+  },
+  "GER.LeagueCup": {
+   "title": "DFL-Ligapokal",
+   "registryStatus": "archive-lead",
+   "category": "league-cup",
+   "westLogoKind": "missing"
+  }
+ },
+ "GIB": {
+  "GIB.Cup": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ]
+  },
+  "GIB.PepeReyes": {
+   "title": "Pepe Reyes Cup",
+   "registryStatus": "active-confirmed",
+   "category": "supercup"
+  }
+ },
+ "GRE": {
+  "GRE.Cup": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ],
+   "ruleContract": true
+  },
+  "GRE.Supercup": {
+   "title": "Greek Super Cup",
+   "registryStatus": "active-confirmed",
+   "category": "supercup"
+  }
+ },
+ "HUN": {
+  "HUN.Cup": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ]
+  },
+  "HUN.AmateurCup": {
+   "title": "Amatőr Kupa",
+   "registryStatus": "active-confirmed",
+   "category": "specialist"
+  },
+  "HUN.LeagueCup": {
+   "title": "Ligakupa",
+   "registryStatus": "archive-lead",
+   "category": "league-cup"
+  },
+  "HUN.Supercup": {
+   "title": "Szuperkupa",
+   "registryStatus": "archive-lead",
+   "category": "supercup"
+  }
+ },
+ "IRL": {
+  "IRL.Cup": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ]
+  },
+  "IRL.PresidentsCup": {
+   "title": "President's Cup",
+   "registryStatus": "active-confirmed",
+   "category": "supercup",
+   "registryBuilder": true
+  },
+  "IRL.LeagueCup": {
+   "title": "League of Ireland Cup",
+   "registryStatus": "archive-lead",
+   "category": "league-cup"
+  },
+  "IRL.IntermediateCup": {
+   "title": "FAI Intermediate Cup",
+   "registryStatus": "current-lead",
+   "category": "specialist"
+  },
+  "IRL.JuniorCup": {
+   "title": "FAI Junior Cup",
+   "registryStatus": "current-lead",
+   "category": "specialist"
+  }
+ },
+ "ISL": {
+  "ISL.Cup": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ]
+  },
+  "ISL.LeagueCupA": {
+   "title": "Lengjubikar A",
+   "registryStatus": "active-confirmed",
+   "category": "league-cup"
+  },
+  "ISL.LeagueCupB": {
+   "title": "Lengjubikar B",
+   "registryStatus": "current-lead",
+   "category": "league-cup"
+  },
+  "ISL.LeagueCupC": {
+   "title": "Lengjubikar C",
+   "registryStatus": "current-lead",
+   "category": "league-cup"
+  },
+  "ISL.Supercup": {
+   "title": "Meistarakeppni KSÍ",
+   "registryStatus": "active-confirmed",
+   "category": "supercup"
+  }
+ },
+ "ISR": {
+  "ISR.Cup": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ]
+  },
+  "ISR.TotoCupAl": {
+   "title": "Toto Cup Al",
+   "registryStatus": "current-lead",
+   "category": "league-cup"
+  },
+  "ISR.TotoCupLeumit": {
+   "title": "Toto Cup Leumit",
+   "registryStatus": "current-lead",
+   "category": "league-cup"
+  },
+  "ISR.Supercup": {
+   "title": "Champion of Champions",
+   "registryStatus": "active-confirmed",
+   "category": "supercup"
+  }
+ },
+ "ITA": {
+  "ITA.Cup": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ],
+   "westLogoKind": "baseline"
+  },
+  "ITA.Supercup": {
+   "title": "Supercoppa Italiana",
+   "registryStatus": "active-confirmed",
+   "category": "supercup",
+   "registryBuilder": true,
+   "ruleContract": true,
+   "westLogoKind": "cup"
+  },
+  "ITA.SerieCCup": {
+   "title": "Coppa Italia Serie C",
+   "registryStatus": "active-confirmed",
+   "category": "specialist",
+   "westLogoKind": "cup"
+  },
+  "ITA.SerieDCup": {
+   "title": "Coppa Italia Serie D",
+   "registryStatus": "current-lead",
+   "category": "specialist",
+   "westLogoKind": "missing"
+  },
+  "ITA.SerieCSupercup": {
+   "title": "Supercoppa Serie C",
+   "registryStatus": "current-lead",
+   "category": "specialist",
+   "westLogoKind": "missing"
+  },
+  "ITA.SerieDScudetto": {
+   "title": "Poule Scudetto Serie D",
+   "registryStatus": "current-lead",
+   "category": "specialist",
+   "westLogoKind": "missing"
+  }
+ },
+ "KAZ": {
+  "KAZ.Cup": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ]
+  },
+  "KAZ.Supercup": {
+   "title": "Kazakhstan Super Cup",
+   "registryStatus": "current-lead",
+   "category": "supercup"
+  },
+  "KAZ.LeagueCup": {
+   "title": "Kazakhstan League Cup",
+   "registryStatus": "edition-unconfirmed",
+   "category": "league-cup"
+  }
+ },
+ "KOS": {
+  "KOS.Cup": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ]
+  },
+  "KOS.Supercup": {
+   "title": "Kosovar Supercup",
+   "registryStatus": "current-lead",
+   "category": "supercup"
+  }
+ },
+ "LIE": {
+  "LIE.Cup": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ],
+   "ruleContract": true
+  }
+ },
+ "LTU": {
+  "LTU.Cup": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ]
+  },
+  "LTU.Supercup": {
+   "title": "LFF Supertaurė",
+   "registryStatus": "active-confirmed",
+   "category": "supercup"
+  }
+ },
+ "LUX": {
+  "LUX.Cup": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ]
+  },
+  "LUX.Supercup": {
+   "title": "Luxembourg Supercup",
+   "registryStatus": "current-lead",
+   "category": "supercup"
+  }
+ },
+ "LVA": {
+  "LVA.Cup": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ]
+  },
+  "LVA.Supercup": {
+   "title": "Latvijas Superkauss",
+   "registryStatus": "active-confirmed",
+   "category": "supercup"
+  },
+  "LVA.WinterCup": {
+   "title": "Virslīgas Ziemas kauss",
+   "registryStatus": "archive-lead",
+   "category": "league-cup"
+  }
+ },
+ "MDA": {
+  "MDA.Cup": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ]
+  },
+  "MDA.Supercup": {
+   "title": "Supercupa Moldovei",
+   "registryStatus": "edition-unconfirmed",
+   "category": "supercup"
+  }
+ },
+ "MKD": {
+  "MKD.Cup": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ]
+  },
+  "MKD.Supercup": {
+   "title": "Macedonian Super Cup",
+   "registryStatus": "archive-lead",
+   "category": "supercup"
+  }
+ },
+ "MLT": {
+  "MLT.Cup": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ]
+  },
+  "MLT.Supercup": {
+   "title": "BOV Super Cup",
+   "registryStatus": "active-confirmed",
+   "category": "supercup"
+  },
+  "MLT.NationalCup": {
+   "title": "BOV National Cup",
+   "registryStatus": "active-confirmed",
+   "category": "specialist",
+   "ruleContract": true
+  },
+  "MLT.ChallengeCup": {
+   "title": "Challenge League knockout",
+   "registryStatus": "edition-unconfirmed",
+   "category": "specialist"
+  }
+ },
+ "MNE": {
+  "MNE.Cup": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ]
+  }
+ },
+ "NED": {
+  "NED.Cup": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ],
+   "westLogoKind": "baseline"
+  },
+  "NED.Supercup": {
+   "title": "Johan Cruijff Schaal",
+   "registryStatus": "active-confirmed",
+   "category": "supercup",
+   "registryBuilder": true,
+   "westLogoKind": "cup"
+  },
+  "NED.DistrictCup.Noord": {
+   "regionalEvidence": true,
+   "title": "Districtsbeker Noord"
+  },
+  "NED.DistrictCup.Oost": {
+   "regionalEvidence": true,
+   "title": "Districtsbeker Oost"
+  },
+  "NED.DistrictCup.ZuidI": {
+   "regionalEvidence": true,
+   "title": "Districtsbeker ZuidI"
+  },
+  "NED.DistrictCup.ZuidII": {
+   "regionalEvidence": true,
+   "title": "Districtsbeker ZuidII"
+  },
+  "NED.DistrictCup.WestI": {
+   "regionalEvidence": true,
+   "title": "Districtsbeker WestI"
+  },
+  "NED.DistrictCup.WestII": {
+   "regionalEvidence": true,
+   "title": "Districtsbeker WestII"
+  }
+ },
+ "NIR": {
+  "NIR.Cup": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ]
+  },
+  "NIR.LeagueCup": {
+   "title": "BetMcLean Cup",
+   "registryStatus": "active-confirmed",
+   "category": "league-cup",
+   "registryBuilder": true,
+   "ruleContract": true
+  },
+  "NIR.IntermediateCup": {
+   "title": "Irish FA Intermediate Cup",
+   "registryStatus": "active-confirmed",
+   "category": "specialist"
+  },
+  "NIR.JuniorCup": {
+   "title": "Irish FA Junior Cup",
+   "registryStatus": "active-confirmed",
+   "category": "specialist"
+  },
+  "NIR.CountyAntrimShield": {
+   "title": "County Antrim Shield",
+   "registryStatus": "current-lead",
+   "category": "regional-cup"
+  },
+  "NIR.CharityShield": {
+   "title": "Irish FA Charity Shield",
+   "registryStatus": "edition-unconfirmed",
+   "category": "supercup"
+  }
+ },
+ "NOR": {
+  "NOR.Cup": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ],
+   "ruleContract": true
+  },
+  "NOR.Supercup": {
+   "title": "Mesterfinalen",
+   "registryStatus": "archive-lead",
+   "category": "supercup"
+  }
+ },
+ "POL": {
+  "POL.Cup": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ]
+  },
+  "POL.Supercup": {
+   "title": "Superpuchar Polski",
+   "registryStatus": "active-confirmed",
+   "category": "supercup"
+  },
+  "POL.LeagueCup": {
+   "title": "Puchar Ekstraklasy",
+   "registryStatus": "archive-lead",
+   "category": "league-cup"
+  }
+ },
+ "POR": {
+  "POR.Cup": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ],
+   "westLogoKind": "baseline"
+  },
+  "POR.LeagueCup": {
+   "title": "Taça da Liga",
+   "registryStatus": "active-confirmed",
+   "category": "league-cup",
+   "registryBuilder": true,
+   "ruleContract": true,
+   "westLogoKind": "cup"
+  },
+  "POR.Supercup": {
+   "title": "Supertaça Cândido de Oliveira",
+   "registryStatus": "active-confirmed",
+   "category": "supercup",
+   "westLogoKind": "cup"
+  }
+ },
+ "ROU": {
+  "ROU.Cup": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ],
+   "ruleContract": true
+  },
+  "ROU.Supercup": {
+   "title": "Supercupa României",
+   "registryStatus": "active-confirmed",
+   "category": "supercup"
+  },
+  "ROU.LeagueCup": {
+   "title": "Cupa Ligii",
+   "registryStatus": "archive-lead",
+   "category": "league-cup"
+  }
+ },
+ "RUS": {
+  "RUS.Cup": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ]
+  },
+  "RUS.Supercup": {
+   "title": "Russian Super Cup",
+   "registryStatus": "active-confirmed",
+   "category": "supercup"
+  }
+ },
+ "SCO": {
+  "SCO.Cup": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ]
+  },
+  "SCO.LeagueCup": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ]
+  },
+  "SCO.ChallengeCup": {
+   "title": "KDM Evolution Trophy",
+   "registryStatus": "active-confirmed",
+   "category": "specialist",
+   "ruleContract": true
+  },
+  "SCO.RegionalCups": {
+   "title": "Highland/Lowland regional cups",
+   "registryStatus": "current-lead",
+   "category": "qualifying-family"
+  },
+  "SCO.JuniorCup": {
+   "regionalEvidence": true,
+   "title": "Scottish Junior Cup"
+  }
+ },
+ "SMR": {
+  "SMR.Cup": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ]
+  },
+  "SMR.Supercup": {
+   "title": "Supercoppa Sammarinese",
+   "registryStatus": "active-confirmed",
+   "category": "supercup"
+  }
+ },
+ "SRB": {
+  "SRB.Cup": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ]
+  }
+ },
+ "SUI": {
+  "SUI.Cup": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ],
+   "westLogoKind": "baseline"
+  },
+  "SUI.Supercup": {
+   "title": "Swiss Super Cup",
+   "registryStatus": "archive-lead",
+   "category": "supercup",
+   "westLogoKind": "missing"
+  },
+  "SUI.LeagueCup": {
+   "title": "Swiss League Cup",
+   "registryStatus": "archive-lead",
+   "category": "league-cup",
+   "westLogoKind": "missing"
+  }
+ },
+ "SVK": {
+  "SVK.Cup": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ]
+  },
+  "SVK.Supercup": {
+   "title": "Slovak Super Cup",
+   "registryStatus": "archive-lead",
+   "category": "supercup"
+  }
+ },
+ "SVN": {
+  "SVN.Cup": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ]
+  },
+  "SVN.Supercup": {
+   "title": "Slovenian Supercup",
+   "registryStatus": "archive-lead",
+   "category": "supercup"
+  }
+ },
+ "SWE": {
+  "SWE.Cup": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ],
+   "ruleContract": true
+  },
+  "SWE.Supercup": {
+   "title": "Supercupen",
+   "registryStatus": "discontinued-confirmed-secondary",
+   "category": "supercup"
+  }
+ },
+ "TUR": {
+  "TUR.Cup": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ],
+   "ruleContract": true
+  },
+  "TUR.Supercup": {
+   "title": "Süper Kupa",
+   "registryStatus": "active-confirmed",
+   "category": "supercup"
+  }
+ },
+ "UKR": {
+  "UKR.Cup": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ],
+   "ruleContract": true
+  },
+  "UKR.Supercup": {
+   "title": "Ukrainian Super Cup",
+   "registryStatus": "edition-unconfirmed",
+   "category": "supercup"
+  }
+ },
+ "WAL": {
+  "WAL.Cup": {
+   "catalogue": [
+    "2026-01-01",
+    "2026-07-01"
+   ]
+  },
+  "WAL.LeagueCup": {
+   "title": "Nathaniel MG Cup",
+   "registryStatus": "removed-2026-27",
+   "category": "league-cup"
+  },
+  "WAL.SecondTierCup": {
+   "title": "Welsh Blood Service League Cup",
+   "registryStatus": "removed-2026-27",
+   "category": "specialist"
+  },
+  "WAL.PremierCup": {
+   "title": "FAW Premier Cup",
+   "registryStatus": "archive-lead",
+   "category": "specialist"
+  },
+  "WAL.AmateurTrophy": {
+   "regionalEvidence": true,
+   "title": "FAW Amateur Trophy"
+  }
+ }
+}

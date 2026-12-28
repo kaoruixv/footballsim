@@ -3,6 +3,8 @@ import csv, json, sqlite3, unicodedata, re
 from collections import defaultdict, Counter
 from pathlib import Path
 from logos.audit import audit
+from logos import staging
+import evidence
 from tempfile import TemporaryDirectory
 from urllib.parse import quote
 
@@ -149,8 +151,33 @@ for key,n in read('west/aliases.json').items():
     labels.add((next(iter(matches)),label,'west/aliases.json'))
 
 # Frozen association-scoped crosswalk. No fuzzy matching at import time.
-additional=read('db150/additions.json')
+rsa=read('caf/regional-delta.json')
+south_delta=read('conmebol/supplement.json')
+pacific_delta=read('global-clubs/ofc/supplement.json')
+for i,r in rsa['new_clubs'].items():
+    club(i,r['association_code'],r['canonical_name'],'caf/regional-delta.json')
+prior_additions=set(read('db150/addition-ids.json').values())
+for batch,src in [(south_delta,'conmebol/supplement.json'),(pacific_delta,'global-clubs/ofc/supplement.json')]:
+    for r in batch['clubs']:
+        i=r['club_id']
+        if r.get('identity_review_required'):
+            # Preserve the older observation if this was already a db150 key.
+            if i not in ids and i not in prior_additions:
+                holds.add(i)
+        club(i,r['association_code'],r['canonical_name'],src)
+for r in south_delta['integration_review']:
+    assert r['raw_id']==r['regional_id'] and r['raw_id'] in ids
+for i,k in pacific_delta['integration_ids'].items():
+    assert redirect[i]==k
+# Both records cite the same 2026 Guam Lagu table, field and spelling.
+assert ids['86876a00918e191436a7']==('GUM','Tigers FC')
+redirect['86876a00918e191436a7']='64a540a6c777d5972c20'
+
+additional=read('db150/additions.json')+rsa['additions']
 links=read('db150/addition-ids.json')
+for key,i in rsa['addition_ids'].items():
+    assert links.setdefault(key,i)==i
+
 def host(row):
     return 'BOL' if row['c']=='conmebol_bol3' else row['c'][:3].upper()
 
@@ -158,7 +185,10 @@ for j,row in enumerate(additional):
     a=host(row)
     for label in row['clubs']:
         i=links[a+'|'+label]
-        club(i,a,label,'db150/additions.json#'+str(j))
+        source='db150/additions.json#'+str(j)
+        if j>=len(additional)-len(rsa['additions']):
+            source='caf/regional-delta.json#additions/'+str(j-len(additional)+len(rsa['additions']))
+        club(i,a,label,source)
         if i not in byname[a,norm(label)] and ids[i][1]==label:
             byname[a,norm(label)].append(i)
 
@@ -168,9 +198,46 @@ assert redirect['r3-GER.5-SV%20Tasmania%20Berlin']==tasmania
 ids[tasmania]=('GER','SV Tasmania Berlin')
 labels.add((tasmania,'SV Tasmania Berlin','https://www.nofv-online.de/index.php/regionalliga-nordost.html'))
 
+identity_decisions=read('db150/identity-decisions.json')
+for i,r in identity_decisions['redirects'].items():
+    k=r['target']
+    assert ids[i][0]==ids[k][0] and i not in redirect
+    if r.get('release_held'):
+        assert i in holds and k in holds and r['sources']
+        holds.difference_update((i,k))
+    else:
+        assert ids[i]==ids[k]
+    redirect[i]=k
+confirmed_reserves=identity_decisions['reserves']
+for i,r in confirmed_reserves.items():
+    records=[m for m in east if m['id']==i]
+    assert records and all(m.get('family',{}).get('parent')==r['parent'] and
+                           m.get('eligibility')=='reserve' and m.get('promotion') is False and
+                           m.get('exclusionSource')==r['source'] for m in records)
+    assert i!=r['parent'] and ids[i][0]==ids[r['parent']][0]
+distinct_pairs=set()
+distinct_ids=set()
+for r in identity_decisions['distinct']:
+    first,second=r['ids']
+    assert ids[first]==ids[second] and first not in redirect and second not in redirect
+    assert r['sources'] and all(u.startswith('https://') for u in r['sources'])
+    distinct_pairs.add(frozenset(r['ids']))
+    distinct_ids.update(r['ids'])
+    for i,label in zip(r['ids'],r['labels']):
+        labels.add((i,label,'db150/identity-decisions.json'))
 assert not set(redirect.values()) & redirect.keys()
 db.executemany('INSERT INTO club VALUES(?,?,?)',[(i,a,n) for i,(a,n) in ids.items() if i not in redirect])
 db.executemany('INSERT INTO identity VALUES(?,?)',[(i,redirect.get(i,i)) for i in ids])
+db.execute('CREATE TABLE identity_resolution(raw_id TEXT PRIMARY KEY REFERENCES identity, related_id TEXT REFERENCES identity, disposition TEXT, evidence TEXT)')
+for i,r in identity_decisions['redirects'].items():
+    db.execute('INSERT INTO identity_resolution VALUES(?,?,?,?)',(i,r['target'],'academy-alias-review' if r.get('eligibility') else 'alias',json.dumps(r)))
+for i,r in confirmed_reserves.items():
+    db.execute('INSERT INTO identity_resolution VALUES(?,?,?,?)',(i,r['parent'],'reserve-no-promotion',json.dumps(r)))
+for r in identity_decisions['distinct']:
+    a,b=r['ids']
+    for i,k in [(a,b),(b,a)]:
+        disposition='reserve-eligibility-review' if i==r.get('reserve') else 'distinct'
+        db.execute('INSERT INTO identity_resolution VALUES(?,?,?,?)',(i,k,disposition,json.dumps(r)))
 for s,c,i,src in base+extra:
     pool=c=='reserve'
     if not pool and not c.split('.')[1].isdigit():
@@ -188,7 +255,7 @@ for j,m in enumerate(east):
     s,c=m['start'],m['code']
     d=div[s,c]
     observe('uefa-east:'+str(j),m['id'],d['association'],d['tier'],d['role'],c,s,'',
-            'review-collision' if m['identity']=='review-collision' else d['status'],
+            'review-collision' if m['identity']=='review-collision' and m['id'] not in confirmed_reserves and m['id'] not in distinct_ids else d['status'],
             d['source'] or d['origin'],[s],basis=d['evidence'])
 
 def regional(key,d,meta):
@@ -221,6 +288,8 @@ def asia(m):
         role='transition'
     if c in ('sgp_sfl1','aus_npl'):
         role='parallel'
+    if c=='jpn_regional_cl':
+        role='playoff'
     if c=='kor_k5_championship':
         role='archive'
     return a,t,role
@@ -233,6 +302,8 @@ def south(m):
     k=d['key']
     if d['scope']=='state':
         return 'BRA',None,'state'
+    if k in ('BRA3','BRA4'):
+        return 'BRA',int(k[3]),'feeder'
     return k[:3],int(k[3]),{'national':'league','amateur':'amateur','feeder':'feeder'}[d['scope']]
 regional('conmebol',sa,south)
 regional('conmebol-history',dict(sa,memberships=sa['historical_memberships']),south)
@@ -261,6 +332,30 @@ def pacific(m):
     return a,1,'league'
 for tag,ms in [('ofc',oc['memberships']),('prior',ctx['prior_memberships']),('associate',ctx['associate_memberships'])]:
     regional(tag,dict(memberships=ms,sources=sources),pacific)
+
+# Local cups, provincial qualifiers and pathway evidence never create playable tiers.
+for j,m in enumerate(south_delta['feeder_evidence']):
+    i,c=m['club_id'],m['competition_id']
+    host_code=c[9:12].upper()
+    role={'BRA':'state','ECU':'qualifier','BOL':'feeder'}[host_code]
+    held=i in south_delta['identity_holds']
+    observe('south-extra:'+str(j),i,host_code,None if role=='state' else 3,role,c,m['edition'],
+            m['group'],'unconfirmed' if held else 'reported',
+            dict(url=south_delta['sources'][m['source']],eligibility=m['eligibility'],region=m['region']),
+            () if held else season(m['edition']),name=m['source_name'])
+
+for key,url in pacific_delta['sources'].items():
+    assert sources.setdefault(key,url)==url
+for j,m in enumerate(pacific_delta['memberships']):
+    c,e=m['competition_id'],m['edition']
+    role=m['role']
+    if c in ('png_lfa','png_pmsa','sol_auki'):
+        role='archive'
+    if c=='tah_l2':
+        role='playoff'
+    observe('pacific-extra:'+str(j),m['club_id'],c[:3].upper(),m['local_tier'],role,c,e,
+            m['entry_stage'],'reported',[sources[k] for k in m['source_ids'].split(';')],
+            () if role=='archive' else season(e),m['known_by'],m['cutoff_basis'])
 
 urls=read('concacaf/sources.json')
 def north(c,e):
@@ -295,6 +390,16 @@ for j,row in enumerate(additional):
         observe(f'additions:{j}:{pos}',i,a,row['t'],row['role'],row['c'],row['edition'],
                 row['g'],status,dict(url=row['url'],note=row['note'],accessed='2026-12-27'),
                 mapped,name=label)
+# Preserve source observations, exclude only the stale placement at the selected start.
+membership_decisions=read('db150/membership-decisions.json')
+db.execute('CREATE TABLE membership_decision(start TEXT, club_id TEXT REFERENCES club, excluded TEXT, retained TEXT, transition_date TEXT, sources TEXT, note TEXT, PRIMARY KEY(start,club_id,excluded))')
+for r in membership_decisions:
+    s,i,c,k=r['start'],r['club_id'],r['exclude'],r['retain']
+    assert db.execute('SELECT count(*) FROM evidence_rows WHERE start=? AND club_id=? AND competition=?',(s,i,k)).fetchone()[0]
+    refs=db.execute('SELECT ref FROM evidence_rows WHERE start=? AND club_id=? AND competition=?',(s,i,c)).fetchall()
+    assert refs
+    db.executemany('DELETE FROM snapshot WHERE start=? AND ref=?',[(s,ref) for ref, in refs])
+    db.execute('INSERT INTO membership_decision VALUES(?,?,?,?,?,?,?)',(s,i,c,k,r['transition_date'],json.dumps(r['sources']),r['note']))
 db.executemany('INSERT INTO alias VALUES(?,?,?)',sorted(labels))
 db.executescript("""
 CREATE TABLE seed_id(seed TEXT PRIMARY KEY, raw_id TEXT REFERENCES identity);
@@ -320,7 +425,7 @@ CREATE TABLE field_review(competition TEXT, edition TEXT, note TEXT, source TEXT
 
 """)
 db.executemany('INSERT INTO field_review VALUES(?,?,?,?)',read('db150/review-notes.json'))
-for d in [ae,aw,oc,dict(clubs=na),dict(clubs=ctx['associate_clubs']),
+for d in [ae,aw,oc,pacific_delta,dict(clubs=[dict(r,club_id=i) for i,r in rsa['new_clubs'].items()]),dict(clubs=na),dict(clubs=ctx['associate_clubs']),
           dict(clubs=[dict(r,club_id=i) for i,r in caf['clubs'].items()])]:
     for r in d['clubs']:
         if r.get('seed_id'):
@@ -330,7 +435,7 @@ db.executemany('INSERT INTO held VALUES(?,?)',[(i,'retired West placement' if i.
 db.execute("INSERT INTO held SELECT DISTINCT raw_id,status FROM observation WHERE status='review-collision'")
 for (a,n),candidates in sorted(byname.items()):
     keys=sorted({redirect.get(i,i) for i in candidates})
-    if len(keys)>1:
+    if len(keys)>1 and frozenset(keys) not in distinct_pairs and not (len(keys)==2 and any(i in confirmed_reserves and confirmed_reserves[i]['parent'] in keys for i in keys)):
         db.execute('INSERT INTO review VALUES(?,?,?)',(a,n,'|'.join(keys)))
 for p,k in [('afc-east/boundaries','gaps'),('afc-west/coverage','gaps'),('caf/coverage','unresolved'),
             ('conmebol/manifest','limitations'),('concacaf/coverage','gaps'),('global-clubs/ofc/manifest','gaps'),
@@ -412,6 +517,49 @@ for s in dates:
         count(DISTINCT CASE WHEN dated THEN club_id END)
         FROM membership WHERE start=? AND role NOT IN ('pool','playoff')""",(s,)).fetchone()))
 audit(db)
+staging.index(db)
+summary['private_art']=dict(zip(('originals','existing_webp','bytes'),db.execute(
+    'SELECT count(*),count(existing_webp),sum(bytes) FROM private_art').fetchone()))
+export('private-art',"""SELECT sha256,entity,club_id,kind,status,manifest,locator,path,url,terms,existing_webp
+    FROM private_candidates ORDER BY manifest,locator""")
+evidence.index(db)
+summary['evidence']={k:[n,c] for k,n,c in db.execute("""
+    SELECT category,count(*),count(DISTINCT club_id) FROM club_evidence
+    GROUP BY category ORDER BY category""")}
+db.executescript("""
+CREATE VIEW profile_flags AS
+ SELECT club_id,max(ground IS NOT NULL) ground,max(city IS NOT NULL) city,
+        max(locality IS NOT NULL) locality,max(capacity IS NOT NULL) capacity,
+        max(latitude IS NOT NULL AND longitude IS NOT NULL) coordinates
+ FROM venue_evidence GROUP BY club_id;
+CREATE VIEW evidence_flags AS
+ SELECT club_id,max(category='rating') rating,max(category IN ('ranking','results')) strength,
+        max(category='affiliation') affiliation,max(category='licence') licence,
+        max(category='travel_area') travel_area
+ FROM club_evidence GROUP BY club_id;
+CREATE VIEW art_flags AS
+ SELECT club_id,1 staged FROM private_candidates WHERE club_id IS NOT NULL GROUP BY club_id;
+CREATE VIEW roster_audit AS
+ SELECT host,start,m.club_id,max(m.dated) dated,max(m.role='feeder') feeder,
+        max(o.club_id IS NOT NULL) conflict
+ FROM membership m LEFT JOIN overlap o USING(host,start,club_id)
+ WHERE m.role NOT IN ('pool','playoff') GROUP BY host,start,m.club_id;
+""")
+export('handoff',"""SELECT a.region,a.label,a.host,d.start,count(r.club_id) clubs,
+    coalesce(sum(feeder),0) feeders,coalesce(sum(dated),0) dated,coalesce(sum(conflict),0) conflicts,
+    coalesce(sum(ground),0) grounds,coalesce(sum(city),0) cities,coalesce(sum(locality),0) locations,coalesce(sum(capacity),0) capacities,
+    coalesce(sum(coordinates),0) coordinates,coalesce(sum(travel_area),0) travel_areas,coalesce(sum(affiliation),0) affiliation_records,
+    coalesce(sum(licence),0) licence_records,coalesce(sum(rating),0) rating_records,coalesce(sum(strength),0) other_strength,
+    count(c.path) crest_links, count(r.club_id)-count(c.path) crest_gaps,
+    count(CASE WHEN c.path IS NULL THEN staged END) private_gap_leads,
+    CASE WHEN count(r.club_id)=0 THEN 'unmapped'
+         WHEN sum(conflict)>0 THEN 'conflict'
+         WHEN sum(dated)<count(*) THEN 'retrospective or mixed'
+         ELSE 'dated evidence' END evidence, audit.review
+ FROM association a JOIN audit USING(host) CROSS JOIN (SELECT DISTINCT start FROM snapshot) d
+ LEFT JOIN roster_audit r ON r.host=a.host AND r.start=d.start
+ LEFT JOIN profile_flags USING(club_id) LEFT JOIN evidence_flags USING(club_id)
+ LEFT JOIN art_flags USING(club_id) LEFT JOIN crest c USING(club_id) GROUP BY a.host,d.start ORDER BY a.region,a.label,d.start""")
 assert not db.execute('PRAGMA foreign_key_check').fetchall()
 assert count('PRAGMA integrity_check')=='ok'
 db.commit()
