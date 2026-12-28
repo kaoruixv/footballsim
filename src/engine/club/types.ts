@@ -33,6 +33,7 @@ export type Fixture = Pairing & {
   publishedPairing?:true
   historicalUnknown?: true; publishedDate?: true; score?: Score; winner?: string; source: 'historical' | 'scheduled' | 'simulated' | 'edited'
   kickoff?:{morale:[number,number];fatigue?:[number,number]; plans:Pick<import('../management').TeamPlan,'formation'|'grid'|'switchAt'|'late'|'tactics'>[]; rates:[number,number];extraRates?:[number,number]}
+  compact?:import('./lightweight').CompactReport
   players?:import('../management').PlayerReport
   detail?: { possession: number; xg: [number, number]; goals: { minute: number; club: string }[] }
 }
@@ -128,6 +129,8 @@ export type Options = MatchOptions & {
   suspensionPolicy?:'played-fixture-v1'
   // Detail upgrades cannot introduce an XI into a completed team-only match.
   teamLevelResults?:Record<string,1>
+  compactReports?:true
+  compactPinned?:Record<string,1>
   coaching?:import('./players').Coaching
   reserveParents?: Record<string,string>
   regions?: Record<string,string>

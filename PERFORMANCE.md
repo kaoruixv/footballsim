@@ -362,3 +362,16 @@ Node 26.15.0 Vite SSR, ClubDatabase via built public files. Use the Selection Al
 
 - Both original 888e738d and 0477fa3b exhausted the Elo replay limit. Earlier Russian Cup entrants depended on spring league positions. Using the same opening-field draw on both sides, background took 26.29 s with baseline coaching.ts and 23.24 s with fixture reuse. Identical edition JSON SHA-256 2d2bf5bcf687db88402e405b63f576b22f3b8b8983f7dd20f9c76dc77545aec3, 79,150 scored fixtures including history.
 - All playable set to Detailed with 2,151 real squads took 170.82 s, including 26.52 s to project the first half-year, 20 rebuild passes, 79,148 scored fixtures. Edition hash 4f61b3d9…9e56. January 2026 club-only background through December finished in 12.63 s. Timings are local observations with concurrent QA.
+
+## 1.5.1 · Lightweight club match retention
+
+Baseline `06e08667` (pre-change July trace) and paired Detailed/Lightweight runs on the candidate with the policy disabled/enabled, Node 26.15.0 on the same Mac. Seed 19, ENG.1 + ENG.2 selected (existing linked pyramid), identical dated real rosters and V8 ratings, advance to July 2027. ENG.1 stays Detailed while ENG.2 and automatic background leagues use Lightweight. Three samples per mode; time is median, RSS is process high-water mark including Vite/SSR overhead. Commands: `node --expose-gc scripts/clubLightweightBench.mjs 2026-01-01` and again with `--lightweight`; repeat for `2026-07-01`. Logs in `../qa-151-lightweight/`.
+
+| Metric | Jan Detailed | Jan Lightweight | Jul Detailed | Jul Lightweight |
+|---|---:|---:|---:|---:|
+| Serialized engine state | 11,149,275 B | 6,970,721 B (-37.5%) | 8,160,293 B | 4,941,453 B (-39.4%) |
+| JSON serialization | 31.62 ms | 20.69 ms | 28.07 ms | 18.38 ms |
+| Calendar advance | 3,752 ms | 3,718 ms | 2,022 ms | 2,012 ms |
+| Peak process RSS | 1,156.5 MiB | 1,027.1 MiB | 1,201.2 MiB | 1,031.7 MiB |
+
+Both modes produced identical score/winner and rating history SHA-256 hashes for each anchor. Earlier pre-optimization July compact run advanced in 2.21s versus 1.82s on baseline; skipping discarded award, assist attribution and statistics closed that regression. Main simulation CPU time is effectively unchanged in the final paired measurements; tactical/lineup/availability calculations intentionally still run. These figures are *engine JSON* and process RSS, not IndexedDB storage, physical device, browser render or cold startup. Roster download and computational cost can increase when an explicitly chosen lightweight league was previously team-only; no universal speedup claim. Actual known scorers are kept; unavailable squad data is not invented.

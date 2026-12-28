@@ -89,7 +89,7 @@ function regulationKicks(f:Fixture,goals:GoalEvent[],roll:Roll){
 // Read-only projection. Never attach the derived timeline to a validated save.
 function reportData(f:Fixture,e:Scope,state:Context){
   const s=f.score,p=f.players
-  if(!s||!f.counts||f.historicalUnknown||!f.date||f.date<(state.options.historicalCutoff??state.start)||
+  if(f.compact||!s||!f.counts||f.historicalUnknown||!f.date||f.date<(state.options.historicalCutoff??state.start)||
     (f.source!=='simulated'&&f.source!=='edited'))return
   const identity=matchId(seasonId(e.competition,e.season),f.id)
   const key=identity+(f.regeneration?'/regeneration/'+f.regeneration:'')

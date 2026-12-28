@@ -79,7 +79,7 @@ export function clubPlayers(f:Fixture,input:Preparation,base:number[],random:()=
     plans.forEach((p,i)=>addExtra(p,ids[i],lineupYear,undefined,random))
     return exposure.extra
   }
-  function finish(times:{minute:number;club:string}[],duration:number):PlayerReport {
+  function finish(times:{minute:number;club:string}[],duration:number,compact=false):PlayerReport {
     const goals:GoalEvent[]=times.map(({minute,club})=>{
       const players=outfieldPlayers(onPitch(plans[ids.indexOf(club)],minute))
       function choose(pass:boolean,exclude?:ActivePlayer){
@@ -89,7 +89,7 @@ export function clubPlayers(f:Fixture,input:Preparation,base:number[],random:()=
         let target=random()*weights.reduce((a,b)=>a+b)
         return pool.find((_,i)=>(target-=weights[i])<=0)??pool[0]
       }
-      const scorer=choose(false),assist=random()<.75?choose(true,scorer):undefined
+      const scorer=choose(false),assist=random()<.75?(compact?(random(),undefined):choose(true,scorer)):undefined
       return {minute,teamId:club,scorerId:scorer.id,scorerName:scorer.name,isReal:scorer.isReal,
         assistId:assist?.id,assistName:assist?.name}
     })
@@ -97,6 +97,7 @@ export function clubPlayers(f:Fixture,input:Preparation,base:number[],random:()=
     const sheets=Object.fromEntries(plans.map((p,i)=>[ids[i],p.selection!.sheet]))
     const cards=plans.flatMap(p=>p.cards).sort((a,b)=>a.minute-b.minute)
     const incidents=plans.flatMap(p=>p.incidents).sort((a,b)=>a.minute-b.minute)
+    if(compact)return {duration,lineups,sheets,cards,incidents,goals}
     const candidates=plans.flatMap((p,i)=>p.appearances.map(a=>{
       const id=a.playerId!
       const clean=!goals.some(g=>g.teamId!==ids[i]&&g.minute>=a.on&&g.minute<(a.off??Infinity))

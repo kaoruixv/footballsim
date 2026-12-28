@@ -118,6 +118,14 @@ try{
  for(const label of ['Match actions','Regen Full Result','Regen Stats for Score','Home goals','Away goals','Save score'])assert(directEdit.includes(label),label);
  const upcoming=element(ClubMatchCentre,{fixture:{...f,score:undefined},edition,state:{},close(){},play(){},blocked:false});
  assert(upcoming.includes('Watch Match')&&upcoming.includes('Sim Match')&&!upcoming.includes('Play match'));
+ const compact={...f,source:'simulated',compact:{scorers:[{teamId:f.home,name:'Sample scorer',id:'test'}]}};
+ const compactCentre=element(ClubMatchCentre,{fixture:compact,edition,close(){},regenerate(){},blocked:false});
+ assert(compactCentre.includes('Sample scorer')&&compactCentre.includes('Goalscorers')&&compactCentre.includes('detailed report not retained'));
+ assert(!compactCentre.includes('Watch replay')&&!compactCentre.includes('All events')&&!compactCentre.includes('Regen Stats for Score'));
+ assert.equal(replayMatch(compact),undefined);
+ const lightweightUpcoming=element(ClubMatchCentre,{fixture:{...f,score:undefined},edition,state:{options:{compactReports:true},settings:{[edition.competition]:'background'}},close(){},play(){},blocked:false});
+ assert(lightweightUpcoming.includes('Sim Match')&&!lightweightUpcoming.includes('Watch Match'));
+
 
  const unknown={...f,id:'unknown',historicalUnknown:true,score:undefined,publishedDate:undefined};
  assert.equal(recentForm([unknown]).size,0);

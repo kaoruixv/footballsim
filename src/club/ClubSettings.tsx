@@ -32,11 +32,11 @@ export function ClubSettings({timeline:t,fork,change}:{timeline:ClubView;fork:(n
     <section className="fm-panel">
       <div className="fm-header-bar px-4"><h2 className="font-bold">Simulation settings</h2></div>
       <div className="grid gap-3 p-3">
-        <p className="text-xs text-muted">Background keeps results and standings. Detailed enables available squad and match reports. Changes save automatically.</p>
-        <div className="flex flex-wrap gap-2"><span className="rounded-md bg-inset px-2 py-1 text-xs">{packs.length} competitions</span><span className="rounded-md bg-inset px-2 py-1 text-xs">{detailed} detailed</span><span className="rounded-md bg-inset px-2 py-1 text-xs">{packs.length-detailed-pools} background</span><span className="text-xs">{pools} database-only</span></div>
+        <p className="text-xs text-muted">Lightweight keeps scores, available goalscorers and standings; tactics still affect results. Detailed keeps match reports until the next eligible January archive cleanup (at least one full calendar year old). Switching to Lightweight permanently removes existing reports. Changes save automatically.</p>
+        <div className="flex flex-wrap gap-2"><span className="rounded-md bg-inset px-2 py-1 text-xs">{packs.length} competitions</span><span className="rounded-md bg-inset px-2 py-1 text-xs">{detailed} detailed</span><span className="rounded-md bg-inset px-2 py-1 text-xs">{packs.length-detailed-pools} lightweight</span><span className="text-xs">{pools} database-only</span></div>
         <div className="flex min-w-0 flex-wrap gap-2">
           <label className="flex min-w-0 flex-1 basis-44 items-center gap-2"><Search size={16}/><input className="fm-control min-w-0 w-full" type="search" aria-label="Search simulation settings" placeholder="Search competitions" value={query} onChange={e=>{setQuery(e.target.value);setLimit(50)}}/></label>
-          <select className="fm-control" aria-label="Filter simulation settings" value={filter} onChange={e=>{setFilter(e.target.value as 'all'|Level);setLimit(50)}}><option value="all">All levels</option><option value="database-only">Database only</option><option value="background">Background</option><option value="detailed">Detailed</option></select>
+          <select className="fm-control" aria-label="Filter simulation settings" value={filter} onChange={e=>{setFilter(e.target.value as 'all'|Level);setLimit(50)}}><option value="all">All levels</option><option value="database-only">Database only</option><option value="background">Lightweight</option><option value="detailed">Detailed</option></select>
         </div>
       </div>
       {filtered.slice(0,limit).map(p=><div className="flex min-w-0 flex-wrap items-center justify-between gap-2 border-t border-line p-3" key={p.competition} role="group" aria-label={p.title+' · '+p.competition}>

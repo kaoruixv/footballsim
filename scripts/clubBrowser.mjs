@@ -101,6 +101,7 @@ try {
     await p.getByLabel('Search competitions').clear();
     await click(/^Add ENG\.2 /);
     assert.equal(await p.getByLabel('Simulation seed').count(),0);
+    await p.locator('.selection-row').filter({hasText:'ENG.1'}).locator('select').selectOption('background');
     await p.getByLabel('Timeline name').fill('Winter');
     await click('Create club timeline');
     await p.getByText('Saved · Revision 1').waitFor();

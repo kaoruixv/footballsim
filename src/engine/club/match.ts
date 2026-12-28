@@ -147,18 +147,19 @@ export function matchRates(f:Sides & {stage?:string},home:number,away:number,see
 
 // The on-demand background view uses the same timing, possession and xG draws.
 export function fixtureDetail(f:Sides,score:Score,seed:number,key:string,gap:number,h:number,a:number,
-  players?:ReturnType<typeof clubPlayers>,plans?:import('../management').TeamPlan[],refined=false):NonNullable<Fixture['detail']>{
+  players?:ReturnType<typeof clubPlayers>,plans?:import('../management').TeamPlan[],refined=false,goalsOnly=false):NonNullable<Fixture['detail']>{
     const roll = randomFor(seed, key + '/detail')
     const fallback=refined&&!players&&plans?scoringExposure([],[1,1],randomFor(seed,key+'/players'),plans,true):undefined
     const goals = [score.hg, score.ag].flatMap((n, i) => Array.from({ length: n }, (_, j) => ({
       club: i ? f.away : f.home, minute: j < (score.regulation?.[i] ?? n) ? players?.exposure.minute(i)??fallback?.minute(i)??1 + Math.floor(90 * roll()) : 91 + Math.floor(30 * roll())
     }))).sort((a, b) => a.minute - b.minute)
+    if(goalsOnly)return {possession:0,xg:[0,0],goals}
     const share=possession(gap,roll())+(refined&&players?manpowerPossessionShift(players.cards(),f.home,score.regulation?120:90):0)+(players?possessionShift(players.sheets):plans?possessionShift(plans.map(p=>({formation:'4-4-2',captain:'',...p}))):0)
     return { possession: Math.max(15,Math.min(85,share)), xg: [estimatedXg(score.hg, h, roll()), estimatedXg(score.ag, a, roll())], goals }
 }
 
 export function playMatch(f: Fixture, clubs: Record<string, Club>, seed: number, key: string,
-  options: FixtureOptions = {}, detailed = false, first?: Fixture, fixed?: Score, preparation?:Preparation): Fixture {
+  options: FixtureOptions = {}, detailed = false, first?: Fixture, fixed?: Score, preparation?:Preparation, compact=false): Fixture {
   if(f.regeneration)key+='/regeneration/'+f.regeneration
   const { chaos = 35, goalRate = 1 } = options
   check(Number.isFinite(homeEdge(options)) && chaos >= 0 && chaos <= 100 && goalRate > 0 && goalRate <= 5, 'Invalid match settings')
@@ -241,9 +242,9 @@ export function playMatch(f: Fixture, clubs: Record<string, Club>, seed: number,
   }
   if (detailed || players) {
     const total=refined&&score.regulation?[h+(result.kickoff?.extraRates?.[0]??h)*.31,a+(result.kickoff?.extraRates?.[1]??a)*.31]:[h,a]
-    const detail=fixtureDetail(f,score,seed,key,gap,total[0],total[1],players,plans,refined)
-    if(players)result.players=players.finish(detail.goals,score.regulation?120:90)
-    result.detail=detail
+    const detail=fixtureDetail(f,score,seed,key,gap,total[0],total[1],players,plans,refined,compact)
+    if(players)result.players=players.finish(detail.goals,score.regulation?120:90,compact)
+    if(!compact)result.detail=detail
   }
   return result
 }

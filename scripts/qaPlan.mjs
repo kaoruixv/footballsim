@@ -59,6 +59,7 @@ export const plan = [
   ["club-scoring", "node", "scripts/clubScoring.mjs"],
   ["club-scoring-refined", "node", "scripts/clubScoringRefined.mjs"],
   ["club-scoring-saves", "node", "scripts/clubScoringSaves.mjs"],
+  ["club-lightweight", "node", "scripts/clubLightweight.mjs"],
   ["club-match-dynamics", "node", "scripts/clubMatchDynamics.mjs"],
   ["club-match-dynamics-experimental", "node", "scripts/clubMatchDynamics.mjs", "--experimental"],
   ["shared-match-dynamics", "node", "scripts/sharedMatchDynamics.mjs"],

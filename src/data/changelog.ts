@@ -20,7 +20,8 @@ export function formatVersionBadge(version: string): string {
 }
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
-  {version:CURRENT_APP_VERSION,date:'Dec 2026',title:'Browse leagues by confederation',highlights:[
+  {version:CURRENT_APP_VERSION,date:'Dec 2026',title:'Lightweight club simulation and league browsing',highlights:[
+    {tag:'ENGINE',text:'Choose Lightweight or Detailed by competition. Both calculate tactics; lightweight saves scores and available scorers, while old detailed match reports are automatically compacted.'},
     {tag:'UI',text:'Browse competitions by confederation, expand countries with their flags and add parallel divisions such as Serie C together or individually.'},
     {tag:'FIX',text:'Return from Watch Match to the fixture you just watched in the club schedule.'},
     {tag:'ENGINE',text:'Season advances reuse unchanged match reports and show fixture progress during replay.'},

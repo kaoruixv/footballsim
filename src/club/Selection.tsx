@@ -22,7 +22,7 @@ export function DetailLevel({entry,value,change,pool}:{pool?:boolean;entry:Entry
   if(isFeederOnly(entry.competition))return <span>Database only</span>;
   return <select className="fm-control" aria-label={entry.title+' simulation level'} value={value}
     onChange={e=>change(e.target.value as Level)}>
-    {pool&&<option value="database-only">Database only</option>}<option value="background">Background</option><option value="detailed">Detailed</option>
+    {pool&&<option value="database-only">Database only</option>}<option value="background">Lightweight</option><option value="detailed">Detailed</option>
   </select>;
 }
 
@@ -38,7 +38,7 @@ const regionCodes=new Map(Object.entries(regions).map(([name,code])=>[code,name]
 function regionFor(code:string) {
   return nations.get(code)?.confederation??regionCodes.get(code);
 }
-const levelNames:Record<Level,string>={background:'Background',detailed:'Detailed','database-only':'Database only'};
+const levelNames:Record<Level,string>={background:'Lightweight',detailed:'Detailed','database-only':'Database only'};
 const major=new Set(['ENG.1','ESP.1','GER.1','ITA.1','FRA.1']);
 const aliases:Record<string,string>={'UEFA.cl':'UEFA Champions League UCL','UEFA.el':'UEFA Europa League UEL','UEFA.co':'UEFA Conference League UECL'};
 function normalize(text:string) {
@@ -179,7 +179,7 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
   function addGroup(prefix:string) {
     const next={...settings};
     for (const {competition:code,playable,tier} of regionalEntries) {
-      if (inGroup(prefix,code,tier) && playable) next[code]??=isFeederOnly(code)?'database-only':'background';
+      if (inGroup(prefix,code,tier) && playable) next[code]??=isFeederOnly(code)?'database-only':major.has(code)?'detailed':'background';
     }
     setSettings(next);
   }
@@ -260,7 +260,7 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
     return <div className="competition-profile-row" key={id}>
       <button type="button" aria-pressed={active}
         aria-label={[(active?'Remove ':'Add ')+title,associations[id.split('.')[0]],...description].join(' · ')}
-        className="competition-pick" onClick={()=>select(id,active?undefined:'background')}>
+        className="competition-pick" onClick={()=>select(id,active?undefined:major.has(id)?'detailed':'background')}>
         <span className="competition-lines">
           {details.map(({entry,code,status,state})=><span className="competition-line" data-competition={code} key={code}
             title={entry.status==='generated'?coverage(entry):entry.results+' results · '+coverage(entry)}>
@@ -400,7 +400,7 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
                 {(filtered||region)&&<button type="button" onClick={reset}>Clear filters</button>}
                 {(filtersOpen||filtered)&&additions.length>0&&<button type="button" onClick={()=>{
                   const next={...settings};
-                  for(const entry of additions)next[entry.competition]='background';
+                  for(const entry of additions)next[entry.competition]=major.has(entry.competition)?'detailed':'background';
                   setSettings(next);
                 }}>Add playable competitions ({additions.length})</button>}
               </div>}
@@ -462,16 +462,16 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
           {selected.length>1&&<div className="flex flex-wrap gap-2">
             {(['background','detailed'] as const).map(level=><button type="button" className="fm-btn" key={level}
               disabled={selected.every(e=>settings[e.competition]===level)}
-              onClick={()=>setSettings(Object.fromEntries(selected.map(e=>[e.competition,level])))}>All {level}</button>)}
+              onClick={()=>setSettings(Object.fromEntries(selected.map(e=>[e.competition,level])))}>All {levelNames[level].toLowerCase()}</button>)}
           </div>}
-          <p className="text-xs text-muted"><strong>Background</strong> tracks results and tables. <strong>Detailed</strong> adds available squads, tactics and match reports. <strong>Database only</strong> keeps lower-league clubs for cups and promotion without simulating a league schedule. Linked divisions above your selection stay playable.</p>
+          <p className="text-xs text-muted"><strong>Lightweight</strong> keeps results, available goalscorers and tables. Both levels calculate tactics. <strong>Detailed</strong> adds full match reports until archive cleanup. <strong>Database only</strong> keeps lower-league clubs for cups and promotion without simulating a league schedule. Linked divisions above your selection stay playable.</p>
         </>}
         {!!included.length&&<div className="automatic-selection">
           <strong>Included above your selection · {included.join(', ')}</strong>
-          <p>These divisions join your timeline automatically in background mode.</p>
+          <p>These divisions join your timeline automatically in lightweight mode.</p>
         </div>}
         {!!linked.length&&<details className="simulation-preview">
-          <summary>At simulation start · {background.length} background · {pools.length} database only</summary>
+          <summary>At simulation start · {background.length} lightweight · {pools.length} database only</summary>
           <p>Background competitions play fixtures. Database-only leagues supply clubs for promotion and cups.</p>
           <div className="simulation-list">{linked.slice().sort().map(code=><div key={code}>
             <strong>{code}</strong> {levelNames[resolved[code]]}

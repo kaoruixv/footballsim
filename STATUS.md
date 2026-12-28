@@ -1,5 +1,11 @@
 # Current project status (short handoff)
 
+## 1.5.1 lightweight integration · 2026-12-28
+
+- Integrated verified `codex/151-lightweight` payload `0c3078e4` (handoff `df9a3ffb`) onto maintenance `42afce70`, preserving the latest association reopening, parallel-division picker and changelog. Background's stable save key is labelled Lightweight, with per-competition toggles, retained scorelines/available scorers and automatic age-based report pruning. Internal workload/discipline ledger preserves tactics and availability. No new release scope.
+- Build, public package and club UI SSR passed on integrated files (`../qa-151-lightweight-integrated/`). Exact engine, save, worker, data and nonbrowser QA dependencies match `df9a3ffb`; reuse both-start lightweight, managed/experimental, scoring/legacy replay, combined integration and worker evidence from `../qa-151-lightweight/`. Engine JSON 37.5–39.4% smaller, serialization ~35% faster; calendar advance broadly unchanged. See PERFORMANCE.md. Browser-only tests now explicitly cover level changes, retained results after re-upgrade and combined fork/prune isolation.
+- Remaining focused Mac host QA: `bash scripts/clubIntegratedBrowserQa.sh --only=clubLauncherBrowser,clubBrowser,clubMatchBrowser,clubCompetitionBrowser,clubUiBrowser,combinedCalendarBrowser,combined-full`. Full-scope combined checks the larger selected-roster workload. This is not a full release receipt; no publication, push or deployment.
+
 ## 1.5.1 integrated candidate · 2026-12-28
 
 - `codex/151-maintenance` on 1.5.0 CI follow-up. Watch Match return (7d0a265e), fixture replay and progress (41774f51), CAF qualification regression, generated roster requests and versioned Russian Cup field (through 8eccde6e). Preserve older draws. Regional datasets remain subject to dated membership, licence and rights holds.

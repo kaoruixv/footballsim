@@ -129,7 +129,7 @@ try {
       await p.locator('.selection-row select').selectOption('detailed')
       assert.equal(await p.locator('[aria-controls="competitions-ENG"]').getAttribute('aria-expanded'),'true',
         'Clearing filters must reopen the selected association')
-      await england.locator('[data-competition="ENG.2"]').getByText(/Background/).waitFor()
+      await england.locator('[data-competition="ENG.2"]').getByText(/Lightweight/).waitFor()
       assert.equal(await p.locator('.selection-row').count(),1)
       await click(/^Add ENG\.2 /)
       await click('Deselect ENG.1')
@@ -170,6 +170,9 @@ try {
       await click(/Big five leagues/)
       await count(5)
       await p.getByText(/^League presets/).click()
+      assert.deepEqual(await p.locator('.selection-row select').evaluateAll(list=>list.map(el=>el.value)),Array(5).fill('detailed'))
+      await click('All lightweight')
+      assert.deepEqual(await p.locator('.selection-row select').evaluateAll(list=>list.map(el=>el.value)),Array(5).fill('background'))
       await click('All detailed')
       await p.getByLabel('Preset name').fill('Test five')
       if(width<600)await p.getByLabel('Preset name').press('Enter')

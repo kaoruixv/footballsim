@@ -29,6 +29,7 @@ export function discipline(cal:Calendar,e:Edition,phase:Fixture[],field:string[]
     if(f.date<cal.input.start) return undefined
     for(const id of [f.home,f.away]) {
       if(f.players?.cards) totals[id]+=cardPoints(f.players.cards,id)
+      else if(f.compact?.discipline?.[id]!==undefined)totals[id]+=f.compact.discipline[id]
       else {
         const {yellow,red}=teamDiscipline(cal.input.seed,editionKey(e)+'/'+f.id,id)
         totals[id]+=yellow+3*red

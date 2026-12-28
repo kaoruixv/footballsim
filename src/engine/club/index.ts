@@ -909,6 +909,8 @@ function validate(value: unknown, start: Start, settings: Settings): asserts val
   if(state.regenerations)check(Object.values(state.regenerations).every(n=>Number.isSafeInteger(n)&&n>0),'Invalid regeneration revision')
   check(options.afcDomesticPolicy===undefined||options.afcDomesticPolicy==='afc-pathways-v1','Invalid AFC domestic policy')
   check(options.naturalPositions===undefined||(options.naturalPositions===true&&options.realRosters!==undefined),'Invalid position policy')
+  check(options.compactReports===undefined||options.compactReports===true&&usesMatchDynamics(options.scoringPolicy),'Invalid compact report policy')
+  if(options.compactPinned!==undefined)check(options.compactReports===true&&typeof options.compactPinned==='object'&&!Array.isArray(options.compactPinned)&&Object.values(options.compactPinned).every(n=>n===1),'Invalid pruned fixture history')
   if(options.teamLevelResults!==undefined){
     check(usesMatchDynamics(options.scoringPolicy)&&options.realRosters&&options.teamLevelResults&&
       typeof options.teamLevelResults==='object'&&!Array.isArray(options.teamLevelResults)&&

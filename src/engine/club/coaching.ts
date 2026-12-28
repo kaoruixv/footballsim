@@ -1,3 +1,4 @@
+import {compactFixture,shouldCompact} from './lightweight'
 import type {ReportProgress} from '../../club/timelineProgress'
 import {congestionContribution} from '../matchDynamics'
 import {Availability,openingGames} from './availability'
@@ -99,7 +100,9 @@ export function managedProjection(input:Inputs,previous:State|undefined,build:Bu
       if(hit&&hit.home===f.home&&hit.away===f.away&&hit.date===f.date&&
         hit.tie===f.tie&&hit.firstLeg===f.firstLeg)return hit
       // Only provisional. A fixed return score may require a different first leg.
-      return playMatch(f,args[1],args[2],key,args[4],detailed,args[6],args[7])
+      const compact=modern&&shouldCompact(input,key,f)
+      const result=playMatch(f,args[1],args[2],key,args[4],compact?false:detailed,args[6],args[7],undefined,compact)
+      return compact?compactFixture(result,key):result
     })
     // The dependency builder visits competitions separately. The replay
     // ledger must interleave them by kickoff date even after an edit.
@@ -256,9 +259,11 @@ function resolveGames(input:Inputs,pending:Map<string,Entry>,keys:string[],cache
       }
       // A team without squad data still uses its tactical sheet at team level.
       const named=options.realRosters!==undefined||Object.values(teams).some(t=>t.roster.length>0)
-      const result=settled??playMatch(f,clubs,seed,key,options,detailed,first,fixed,{teams,forms,day,days,
+      const compact=modern&&shouldCompact(input,key,f)
+      const played=settled??playMatch(f,clubs,seed,key,options,compact?false:detailed,first,fixed,{teams,forms,day,days,
         ...modern?{morale,...(refined?{fatigue}:{}),teamOnly:!named||input.options.teamLevelResults?.[key]===1}:{},
-        legacyFormation:!modern&&oldFormation[key]!==1&&(!modernFormation||Object.hasOwn(old,key))})
+        legacyFormation:!modern&&oldFormation[key]!==1&&(!modernFormation||Object.hasOwn(old,key))},compact)
+      const result=compact?compactFixture(played,key):played
       cached.set(key,result)
       if(modern&&result.score){
         const expected=ratingExpectation(strength(clubs[f.home]),strength(clubs[f.away]),f.neutral?0:homeEdge(options))
@@ -280,7 +285,7 @@ function resolveGames(input:Inputs,pending:Map<string,Entry>,keys:string[],cache
             list.push({key,day,fixture:result,expected:prediction,goals,kicks:sign*kicks,derby})
             events.set(id,list)
           }
-          if(result.players||options.realRosters?.[id]?.length||coach.teams[id]||availability.has(id)){
+          if(result.players||result.compact?.load||options.realRosters?.[id]?.length||coach.teams[id]||availability.has(id)){
             let book=availability.get(id)
             if(!book){book=new Availability(opening);availability.set(id,book)}
             book.record(key,day,id,result)

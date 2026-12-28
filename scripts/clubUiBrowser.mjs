@@ -22,6 +22,7 @@ try{
    await p.getByRole('navigation',{name:'Game mode'}).getByRole('button',{name:'Clubs',exact:true}).click();
    await p.getByLabel('Search competitions').fill('Arsenal');
    await click(/^Add ENG\.1 /);
+   await p.locator('.selection-row').filter({hasText:'ENG.1'}).locator('select').selectOption('background');
    await p.getByLabel('Timeline name').fill('Club UI QA');
    await click('Create club timeline');await p.getByText('Saved · Revision 1',{exact:true}).waitFor();
    const nav=p.getByRole('navigation',{name:'Club navigation'});
