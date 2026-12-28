@@ -1,5 +1,11 @@
 # Current project status (short handoff)
 
+## 1.5.0 integrated opening Elo · 2026-12-28
+
+- Verified `e9215c38` on `codex/150-integration` against source `1837b786` and integration `416c0dbc`. [Map and evidence](research/elo150/README.md). Strict settlement check covers 1,595 unique January and 1,232 July openings with zero fallbacks. Filled 423/71 gaps and included the earlier 260 July UEFA estimates. All previously active cells, V8 locks and V9 balance rules preserved.
+- PASS isolated rebuild of seven identical artifacts, validator, strict combined and UEFA openings, all V8 approvals, both replay hashes, V9 accounting and balance, selective V9 and save checks through July 2030 from both starts, regional and feeder rollover, CAF, AFC, MLS, NZ, UEFA, production build and local package. UEFA I5 opening rerun passed after concurrent Vite cache rename conflict. Logs `../qa-150-integration/elo-port.6hNobU/`.
+- Next run the full release plan and host browser gates on the final candidate. Preserve existing UEFA admission and licence holds. 7,010 estimates remain staged outside this runtime scope. No deployment.
+
 ## 1.5.0 combined regional and Elo handoff refresh · 2026-12-28
 
 - Ported committed AFC `dcd7401a`/`ebc8f123` and I5 `a22b0c9f`, CAF `130540da`/`5665ee43` and I5 `764b9f08`, UEFA `2db4920d`/`dece3f38`, I2 `1f4fafef`/`8f70561f` atop integration `09113566`. Added verified Iraq/Iran fields, Saudi Super Cup, Korea Cup, Japan Levain Cup, Algeria Cup, Egypt Capital Cup, and four Czech/Moldova feeder-only fields. Shared I5 resolver now uses eligible AFC played tables and cup priorities, excludes unlicensed military/cross-border entries, and validates Egypt/Ghana/Algeria CAF CC routes. Preserved all other regional routes, V8 locks, stable IDs and legacy replay. No extra depths.
