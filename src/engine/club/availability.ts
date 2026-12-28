@@ -106,8 +106,8 @@ export class Availability {
       if(ban)ban.remaining--
       record.pending=record.pending.filter(b=>b.remaining>0)
     }
-    if(f.players){
-      const load=workload(key,day,club,f.players,true)
+    if(f.players||f.compact?.load?.[club]){
+      const load=f.players?workload(key,day,club,f.players,true):{key,day,players:f.compact!.load![club]}
       // Keep the shared fitness/injury calculations. Discipline is replayed
       // separately below so an intervening cup cannot consume a league ban.
       applyLoad(this.form,{...load,players:load.players.map(([id,cost,minutes,injury])=>[id,cost,minutes,injury,0,0])})

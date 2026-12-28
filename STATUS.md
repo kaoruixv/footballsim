@@ -1,19 +1,16 @@
 # Current project status (short handoff)
 
-## All-league Detailed · 2026-12-28
+## 1.5.1 lightweight integration · 2026-12-28
 
-- `codex/all-league-detailed` code `503737f5` on published `5979deb8`. Reuse during automatic advances, skip unaffected player workloads and reduce formation allocation. July combined median 41.04 s, January club-only 48.78 s. Both edition hashes match deployed results. See PERFORMANCE.md for scope and RSS.
-- PASS TypeScript, automatic and grid formations, both match dynamics policies, fixture replay, legacy Elo hashes and cold full July validation. Next verify exact 104-gate release receipt and Pages workflow before confirming deployment.
+- Integrated candidate payload `64fb0408` ports verified `codex/151-lightweight` code `0c3078e4` (handoff `df9a3ffb`) onto maintenance `42afce70`, preserving the latest association reopening, parallel-division picker and changelog. Background's stable save key is labelled Lightweight, with per-competition toggles, retained scorelines/available scorers and automatic age-based report pruning. Internal workload/discipline ledger preserves tactics and availability. No new release scope.
+- Build, public package and club UI SSR passed on integrated files (`../qa-151-lightweight-integrated/`). Exact engine, save, worker, data and nonbrowser QA dependencies match `df9a3ffb`; reuse both-start lightweight, managed/experimental, scoring/legacy replay, combined integration and worker evidence from `../qa-151-lightweight/`. Engine JSON 37.5–39.4% smaller, serialization ~35% faster; calendar advance broadly unchanged. See PERFORMANCE.md. Browser-only tests now explicitly cover level changes, retained results after re-upgrade and combined fork/prune isolation.
+- At `1838a1a4` the integrated simulation, launch, match, competition, profile and combined browser gates passed, including full 386-selection save/reopen. The old lazy-loading test expected zero roster requests even for chosen lightweight leagues. Updated it to require exactly the two chosen English league slices, no preview/whole archive fetch and no extra linked-division fetch. Direct clubBrowser passed 360/1280px. The first full run caught a stale reference-identity assumption on level changes. Both-start fixture replay passed with separate checks for an upgrade retaining the snapshot and a downgrade rebuilding it. Full integrated QA must be verified on the clean corrected commit. No deployment.
 
-## All playable release candidate · 2026-12-28
+## 1.5.1 integrated candidate · 2026-12-28
 
-- `codex/club-finalisation` at `c517ac76` includes the fixture replay change below. New Russian Cup saves pin autumn draws to opening membership. Existing simulations retain their saved draw policy, including the old convergence risk. Generated competitions skip absent squad files. TypeScript, cup replay over both starts and generated roster selection passed.
-- Full catalogue advanced one year (July combined background and detailed, January clubs background). See PERFORMANCE.md. Verify the complete 104-gate receipt at the exact final commit and Pages workflow before confirming publication. Earlier receipts are superseded.
-
-## Club finalisation · 2026-12-28
-
-- `codex/club-finalisation` at `aed5c1f0` on `888e738d`. Reuse unchanged automatic fixture histories inside each projection and show replay counts. Five detailed leagues, combined July season median club finalisation 3.72 → 1.89 s. January and July full output hashes matched baseline (PERFORMANCE.md).
-- PASS tsc -b, clubFixtureReplay, clubMatchDynamics default and experimental, clubEloLegacyHash, clubEloV9 and combinedWorkerProtocol. Next check a long browser advance on the target save and run integration QA before release. Local only.
+- `codex/151-maintenance` on 1.5.0 CI follow-up. Watch Match return (7d0a265e), fixture replay and progress (41774f51), CAF qualification regression, generated roster requests and versioned Russian Cup field (through 8eccde6e). Preserve older draws. Regional datasets remain subject to dated membership, licence and rights holds.
+- 1.5.1 picker (06e08667 through 52f34187) groups flags and country lists under six confederations and FIFA. Regional Quick add and collapsible parallel divisions keep per-competition values. Selecting a country via search keeps it available after clearing filters.
+- Earlier Watch Match audit 14/14. Chrome advanced all 386 July playable competitions to 2027-07-01 and reopened the save at 06e08667. Initial full run exposed collapsed England after search. Corrected clubBrowser passed at 52f34187. Final picker build and launcher passed 320/390/1280 px across both dates and modes, including Serie C full/partial selection and re-add. Next run and verify the full receipt on the clean candidate. No publication.
 
 ## CI evidence reuse and bounded checkout · 2026-12-28
 

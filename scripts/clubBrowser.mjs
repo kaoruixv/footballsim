@@ -101,6 +101,7 @@ try {
     await p.getByLabel('Search competitions').clear();
     await click(/^Add ENG\.2 /);
     assert.equal(await p.getByLabel('Simulation seed').count(),0);
+    await p.locator('.selection-row').filter({hasText:'ENG.1'}).locator('select').selectOption('background');
     await p.getByLabel('Timeline name').fill('Winter');
     await click('Create club timeline');
     await p.getByText('Saved · Revision 1').waitFor();
@@ -163,6 +164,8 @@ try {
     await p.locator('.club-command').getByText('Alternative · Club football',{exact:true}).waitFor();
     await p.getByText('Started 1 January 2026 · Branched at save 4',{exact:true}).waitFor();
     const startTime=Date.now();
+    const rosterRequests=()=>requests.filter(url=>url.includes('/slices/')||url.includes('/real-rosters/'))
+    assert.deepEqual(rosterRequests(),[],'Preview and branching must not fetch player packs')
     await click('Start simulation');
     // Cold pack downloads and IndexedDB transactions need a bounded but
     // realistic budget. Fail immediately on an application error; do not just
@@ -215,6 +218,10 @@ try {
     await click('Clubs');
     await p.getByText(/^Continue a timeline/).click();
     await click(/^Alternative/);
+    // Lightweight needs real scorers for explicitly chosen leagues only.
+    const openingRosters=rosterRequests()
+    assert.deepEqual(openingRosters.map(url=>new URL(url).pathname.split('/').slice(-3).join('/')).sort(),
+      ['slices/2026-01-01/ENG.1.json','slices/2026-01-01/ENG.2.json'])
     await p.getByText('Saved · Revision 5').waitFor();
     await p.getByText('2026-01-01 · Club football',{exact:true}).waitFor();
     await p.getByLabel('Competition',{exact:true}).selectOption('ENG.1');
@@ -233,7 +240,7 @@ try {
     await p.getByLabel('Match filter').waitFor();
     await p.locator('.club-fixture-tile').getByText('simulated result · generated fixture',{exact:true}).first().waitFor();
     await p.getByRole('button',{name:'Edit result',exact:true}).first().waitFor();
-    assert(!requests.some(url=>url.includes('/slices/')||url.includes('/real-rosters/')));
+    assert.deepEqual(rosterRequests(),openingRosters,'Linked ENG.3 and season rollover must not request more rosters');
     await p.getByText('Saved · Revision 6').waitFor();
     await click('Club timelines');
     await p.getByLabel('Start date').selectOption('2026-07-01');

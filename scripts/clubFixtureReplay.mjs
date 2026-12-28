@@ -48,14 +48,22 @@ try{
     globalThis.window=globalThis
     try{
       session.keep(worker,active)
-      const level=saves.change(active,{type:'level',competition:'ENG.1',level:'background'})
+      // An upgrade without new roster data retains the legacy snapshot.
+      const level=saves.change(active,{type:'level',competition:'ENG.2',level:'detailed'})
       assert.equal(level.snapshot,active.snapshot)
       assert.equal(session.take(level),undefined)
+      // A downgrade now enables compact reports and rebuilds the snapshot.
+      session.keep(worker,active)
+      const light=saves.change(active,{type:'level',competition:'ENG.1',level:'background'})
+      assert.equal(state(light).options.compactReports,true)
+      assert.equal(state(active).options.compactReports,undefined)
+      assert.notEqual(light.snapshot,active.snapshot)
+      assert.equal(session.take(light),undefined)
       session.keep(worker,active)
       session.releaseClub()
       assert.equal(session.forRead(),worker)
       assert.equal(session.take(active),undefined)
-      assert.deepEqual(sent,['closed',{forget:true}])
+      assert.deepEqual(sent,['closed','closed',{forget:true}])
     }finally{
       session.take()
       if(previousWindow===undefined)delete globalThis.window

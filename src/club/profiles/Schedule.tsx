@@ -63,7 +63,9 @@ export function Schedule({id,record,data,open,today}:{id:string;record:ReturnTyp
   useEffect(()=>{
     const box=list.current,el=box?.querySelector<HTMLElement>('[data-next]')
     if(box)box.scrollTop=el?el.offsetTop-(el.closest('section')?.querySelector('h3')?.offsetHeight??28):0
-  },[season,code,next&&next.key])
+  // Playing a fixture changes data-next. Keep the report's opener in view
+  // until the user changes the schedule filters or advances the calendar.
+  },[season,code,today])
   if(!seasons.length)return <p>No available fixtures.</p>
   return <section className="min-w-0">
     <div className="mb-2 flex flex-wrap gap-2">

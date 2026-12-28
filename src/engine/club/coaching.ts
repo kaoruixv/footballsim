@@ -1,3 +1,4 @@
+import {compactFixture,shouldCompact} from './lightweight'
 import type {ReportProgress} from '../../club/timelineProgress'
 import {congestionContribution} from '../matchDynamics'
 import {Availability,openingGames} from './availability'
@@ -30,8 +31,6 @@ export function configure(state:State,cmd:Extract<Command,{type:'manage'}>):Stat
 
 type Args=Parameters<typeof playMatch>
 type Entry={args:Args;settled?:Fixture;plans:Coaching['log'][string]}
-type Replay={index:number;signature:string;homePrior?:string;awayPrior?:string}
-export type ProjectionCache={fixtures:Map<string,Fixture>;inputs:Map<string,Replay>}
 type Build=(input:Inputs,play:typeof playMatch)=>State
 
 // Only recorded, countable fixtures played in this save serve suspensions.
@@ -49,7 +48,7 @@ function loadFixture(form:Form,key:string,day:number,id:string,f:Fixture,banServ
 // Discover the affected fixtures, replay their player loads in play order,
 // then feed their scores back through the unchanged competition builder.
 // A changed draw may expose another round, so stop only at stable inputs.
-export function managedProjection(input:Inputs,previous:State|undefined,build:Build,strictReplay=true,prediction?:ProjectionCache,report?:ReportProgress) {
+export function managedProjection(input:Inputs,previous:State|undefined,build:Build,strictReplay=true,prediction?:Map<string,Fixture>,report?:ReportProgress) {
   const modern=usesMatchDynamics(input.options.scoringPolicy)
   const coach:Coaching=input.options.coaching??{teams:{},log:{},enabled:false}
   check(typeof coach.enabled==='boolean'&&coach.log&&coach.teams&&!Array.isArray(coach.log)&&!Array.isArray(coach.teams),'Invalid management settings')
@@ -74,9 +73,10 @@ export function managedProjection(input:Inputs,previous:State|undefined,build:Bu
   if(modern)windows.forEach((batch,i)=>{
     for(const key of batch.matches)recorded.set(key,i)
   })
-  const cached=prediction?.fixtures??new Map<string,Fixture>()
+  const cached=prediction??new Map<string,Fixture>()
   const canReuse=modern&&!input.options.coaching&&!windows.length
-  let prior=prediction?.inputs??new Map<string,Replay>()
+  type Replay={index:number;signature:string;homePrior?:string;awayPrior?:string}
+  let prior=new Map<string,Replay>()
   const emptyPlans={}
   for(let pass=0;pass<128;pass++){
     const pending=new Map<string,Entry>()
@@ -99,13 +99,10 @@ export function managedProjection(input:Inputs,previous:State|undefined,build:Bu
       // slot after a table settles. The two legs must carry the same draw.
       if(hit&&hit.home===f.home&&hit.away===f.away&&hit.date===f.date&&
         hit.tie===f.tie&&hit.firstLeg===f.firstLeg)return hit
-      // A provisional pairing only needs a score to expose the next round.
-      // Every new pairing is resolved with its full squads in kickoff order.
-      if(prediction&&!args[7]&&args[4]?.realRosters?.[f.home]?.length&&args[4].realRosters[f.away]?.length)
-        return playMatch(f,args[1],args[2],key,args[4],false,args[6],undefined,
-          {teams:{},forms:{},day:dateDay(f.date),teamOnly:true})
-      // A fixed return score may require a different first leg.
-      return playMatch(f,args[1],args[2],key,args[4],detailed,args[6],args[7])
+      // Only provisional. A fixed return score may require a different first leg.
+      const compact=modern&&shouldCompact(input,key,f)
+      const result=playMatch(f,args[1],args[2],key,args[4],compact?false:detailed,args[6],args[7],undefined,compact)
+      return compact?compactFixture(result,key):result
     })
     // The dependency builder visits competitions separately. The replay
     // ledger must interleave them by kickoff date even after an edit.
@@ -165,19 +162,10 @@ export function managedProjection(input:Inputs,previous:State|undefined,build:Bu
       const {formationLog:_,...rest}=coach
       return {...next,options:{...input.options,coaching:{...rest,log,...Object.keys(formationLog).length?{formationLog}:{}}}}
     }
-    if(prediction)prediction.inputs=replay
     prior=replay
-    // Rebuild prior loads only for clubs with an unresolved kickoff.
-    // The full settled fixture still goes back to the competition builder.
+    // Rebuild availability, suspensions and morale even for reused reports.
     cached.clear()
-    const affected=canReuse&&changed.size<last.size?keys.filter(key=>{
-      const entry=pending.get(key)!
-      const f=entry.args[0]
-      if(!entry.settled||changed.has(f.home)||changed.has(f.away))return true
-      cached.set(key,entry.settled)
-      return false
-    }):keys
-    resolveGames(input,pending,affected,cached,coach,opening,recorded,report)
+    resolveGames(input,pending,keys,cached,coach,opening,recorded,report)
   }
   throw new Error('Club player replay did not converge')
 }
@@ -271,9 +259,11 @@ function resolveGames(input:Inputs,pending:Map<string,Entry>,keys:string[],cache
       }
       // A team without squad data still uses its tactical sheet at team level.
       const named=options.realRosters!==undefined||Object.values(teams).some(t=>t.roster.length>0)
-      const result=settled??playMatch(f,clubs,seed,key,options,detailed,first,fixed,{teams,forms,day,days,
+      const compact=modern&&shouldCompact(input,key,f)
+      const played=settled??playMatch(f,clubs,seed,key,options,compact?false:detailed,first,fixed,{teams,forms,day,days,
         ...modern?{morale,...(refined?{fatigue}:{}),teamOnly:!named||input.options.teamLevelResults?.[key]===1}:{},
-        legacyFormation:!modern&&oldFormation[key]!==1&&(!modernFormation||Object.hasOwn(old,key))})
+        legacyFormation:!modern&&oldFormation[key]!==1&&(!modernFormation||Object.hasOwn(old,key))},compact)
+      const result=compact?compactFixture(played,key):played
       cached.set(key,result)
       if(modern&&result.score){
         const expected=ratingExpectation(strength(clubs[f.home]),strength(clubs[f.away]),f.neutral?0:homeEdge(options))
@@ -295,7 +285,7 @@ function resolveGames(input:Inputs,pending:Map<string,Entry>,keys:string[],cache
             list.push({key,day,fixture:result,expected:prediction,goals,kicks:sign*kicks,derby})
             events.set(id,list)
           }
-          if(result.players||options.realRosters?.[id]?.length||coach.teams[id]||availability.has(id)){
+          if(result.players||result.compact?.load||options.realRosters?.[id]?.length||coach.teams[id]||availability.has(id)){
             let book=availability.get(id)
             if(!book){book=new Availability(opening);availability.set(id,book)}
             book.record(key,day,id,result)

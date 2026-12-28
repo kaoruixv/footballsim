@@ -7,7 +7,7 @@ import {openingRatingSettlement,usesCalibratedElo} from './eloCalibration'
 import {validRoles} from '../roleAssignment'
 import {nextRatingBoundary,ratedBuilder,settleRatings} from './seasonalElo'
 import {usesMatchDynamics} from './match'
-import {type ProjectionCache,managedProjection,configure,playLeagueFixtures} from './coaching'
+import {managedProjection,configure,playLeagueFixtures} from './coaching'
 import { interzone,latvianFinals } from './regional'
 import { specialCup } from './specialCups'
 import { julyEntries, julySeeding } from './july'
@@ -144,15 +144,7 @@ function project(input:Inputs,previous?:State,verify?:State['ratingHistory'],fin
     const notify=report&&detailedProgress?{report,pass:++buildPass}:undefined
     return buildEditions(data,play,finish,rating,notify)
   }
-  const incremental=previous&&input.date>previous.date&&!input.options.coaching&&
-    !input.played.length&&!Object.keys(input.edits).length
-  // Only predictions within this command can supply a prior result. Validation
-  // always starts cold, including when a save supplies its rating history.
-  const prediction:ProjectionCache|undefined=incremental&&usesMatchDynamics(input.options.scoringPolicy)
-    ?{fixtures:new Map(),inputs:new Map()}:undefined
-  const detailedPrediction=prediction&&!input.kickoffWindows?.length&&Object.keys(input.options.realRosters??{}).length
-    ?prediction:undefined
-  const run=(builder:typeof build)=>input.options.coaching||usesMatchDynamics(input.options.scoringPolicy)?managedProjection(input,previous,builder,!input.options.eloPolicy,detailedPrediction,report):builder(input)
+  const run=(builder:typeof build)=>input.options.coaching||usesMatchDynamics(input.options.scoringPolicy)?managedProjection(input,previous,builder,!input.options.eloPolicy,undefined,report):builder(input)
   check(input.options.eloPolicy===undefined||['half-year-v1','half-year-v2','half-year-v3','half-year-v4','half-year-v5','half-year-v6','half-year-v7','half-year-v8','half-year-v9'].includes(input.options.eloPolicy),'Unsupported club Elo policy')
   if(!input.options.eloPolicy){detailedProgress=true;return run(build)}
   // Competitions are projected in dependency order (not date order).
@@ -164,6 +156,11 @@ function project(input:Inputs,previous?:State,verify?:State['ratingHistory'],fin
   // During a long automatic advance, predict only the next missing half-year.
   // Never publish partial results. The final full projection must still agree
   // with every effective settlement, including after a split advance.
+  const incremental=previous&&input.date>previous.date&&!input.options.coaching&&
+    !input.played.length&&!Object.keys(input.edits).length
+  // Carry provisional pairings only between adjacent half-year predictions
+  // of this command. The final projection and every validation start cold.
+  let prediction:Map<string,Fixture>|undefined
   const maximum=4+2*(Number(input.date.slice(0,4))-Number(input.start.slice(0,4))+1)
   for(let pass=0;pass<maximum;pass++){
     if(incremental){
@@ -171,11 +168,12 @@ function project(input:Inputs,previous?:State,verify?:State['ratingHistory'],fin
       if(boundary<input.date){
         const partial={...input,date:boundary}
         const builder=ratedBuilder(build,history)
-        history=settleRatings(usesMatchDynamics(input.options.scoringPolicy)?managedProjection(partial,previous,builder,true,prediction):builder(partial))
+        history=settleRatings(usesMatchDynamics(input.options.scoringPolicy)?managedProjection(partial,previous,builder,true,prediction??=new Map()):builder(partial))
         report?.(calendarProgress("Projecting club calendar",previous.date,boundary,input.date))
         continue
       }
     }
+    prediction=undefined
     detailedProgress=true
     report?.({label:"Finalising club results"})
     const next=run(ratedBuilder(build,history))
@@ -911,6 +909,8 @@ function validate(value: unknown, start: Start, settings: Settings): asserts val
   if(state.regenerations)check(Object.values(state.regenerations).every(n=>Number.isSafeInteger(n)&&n>0),'Invalid regeneration revision')
   check(options.afcDomesticPolicy===undefined||options.afcDomesticPolicy==='afc-pathways-v1','Invalid AFC domestic policy')
   check(options.naturalPositions===undefined||(options.naturalPositions===true&&options.realRosters!==undefined),'Invalid position policy')
+  check(options.compactReports===undefined||options.compactReports===true&&usesMatchDynamics(options.scoringPolicy),'Invalid compact report policy')
+  if(options.compactPinned!==undefined)check(options.compactReports===true&&typeof options.compactPinned==='object'&&!Array.isArray(options.compactPinned)&&Object.values(options.compactPinned).every(n=>n===1),'Invalid pruned fixture history')
   if(options.teamLevelResults!==undefined){
     check(usesMatchDynamics(options.scoringPolicy)&&options.realRosters&&options.teamLevelResults&&
       typeof options.teamLevelResults==='object'&&!Array.isArray(options.teamLevelResults)&&

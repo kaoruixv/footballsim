@@ -27,6 +27,7 @@ try{
         await p.getByLabel('Search competitions').fill(code)
         await click(code==='UEFA.cl'?/^Add UEFA bundle /:new RegExp('^Add '+code+' '))
       }
+      await p.locator('.selection-row').filter({hasText:'ENG.EFL'}).locator('select').selectOption('detailed')
       await p.getByLabel('Timeline name').fill('Pin and competition QA')
       await click('Create club timeline')
       await saved(1)

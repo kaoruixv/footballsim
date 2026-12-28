@@ -18,14 +18,15 @@ export type Summary = {
   russiaAccess?:'from-2027-v1';
   qualificationPolicy?:'annex-v1'|'annex-v2'|'annex-v3';
   scoringPolicy?:import('../engine/club/types').MatchOptions['scoringPolicy'];
+  compactReports?:true;
   combinedStart?:string; eloPolicy?:import('../engine/club/types').Options['eloPolicy'];
 };
 export type Timeline = Summary & {kind:'club'; schema:1; database:string; snapshot:Snapshot; national?:CombinedNational};
 
-export function create(name:string, start:Start, packs:Pack[], settings:Settings, seed:number,eloPolicy?:Timeline['eloPolicy'],russiaAccess?:Timeline['russiaAccess'],qualificationPolicy?:Timeline['qualificationPolicy'],experimental=false):Timeline {
+export function create(name:string, start:Start, packs:Pack[], settings:Settings, seed:number,eloPolicy?:Timeline['eloPolicy'],russiaAccess?:Timeline['russiaAccess'],qualificationPolicy?:Timeline['qualificationPolicy'],experimental=false,compactReports=false):Timeline {
   const timeline:Timeline = {id:crypto.randomUUID(), kind:'club', schema:1, database:databaseVersion,
     name:name.trim(), start, date:start, revision:0, saved:0, seed,
-    settings:{...settings}, snapshot:{packs,edits:{}}, ...(eloPolicy?{eloPolicy}:{}), ...(russiaAccess?{russiaAccess}:{}), ...(qualificationPolicy?{qualificationPolicy}:{}),
+    settings:{...settings}, snapshot:{packs,edits:{}}, ...(compactReports&&playableClubSave({eloPolicy})?{compactReports:true as const}:{}), ...(eloPolicy?{eloPolicy}:{}), ...(russiaAccess?{russiaAccess}:{}), ...(qualificationPolicy?{qualificationPolicy}:{}),
     // Pin once at creation. Branch, begin, restore and replay never infer a model.
     ...(!eloPolicy||playableClubSave({eloPolicy})?{domesticPolicy:'selective-v9' as const}:{}),
     ...(eloPolicy===currentEloPolicy?{geographyPolicy:'geography-v1' as const}:{}),
@@ -53,6 +54,7 @@ export function validate(t:Timeline) {
   check(t.id && t.name.trim() && t.name.length<=64 && Number.isInteger(t.seed) && t.seed>=0 && t.seed<=0xffffffff
     && Number.isSafeInteger(t.revision) && t.revision>=0 && validDate(t.date) && t.date>=t.start);
   check(t.eloPolicy===undefined||['half-year-v1','half-year-v2','half-year-v3','half-year-v4','half-year-v5','half-year-v6','half-year-v7','half-year-v8','half-year-v9'].includes(t.eloPolicy),'Unsupported club Elo policy.');
+  check(t.compactReports===undefined||t.compactReports===true&&usesMatchDynamics(t.scoringPolicy),'Invalid lightweight policy');
   check(t.scoringPolicy===undefined||supportedScoringPolicy(t.scoringPolicy),'Unsupported club scoring policy.');
   check(t.domesticPolicy===undefined||t.domesticPolicy==='selective-v9','Unsupported domestic save policy.');
   check(t.geographyPolicy===undefined||t.geographyPolicy==='geography-v1'&&t.domesticPolicy==='selective-v9','Invalid geography policy');
@@ -85,6 +87,7 @@ export function validate(t:Timeline) {
     check(simulation.state.version===simulation.version,'This timeline needs its matching club engine.');
     engine.validate(simulation.state,t.start,t.settings);
     const input=simulation.state;
+    check(input.options.compactReports===t.compactReports,'Mismatched lightweight policy');
     check(input.options.geographyPolicy===t.geographyPolicy,'Mismatched geography policy');
     check(input.options.reservePolicy===t.reservePolicy,'Mismatched club reserve policy.');
     check(input.options.russiaAccess===t.russiaAccess,'Mismatched Russia access policy');
@@ -138,7 +141,7 @@ export async function prepareSimulation(t:Timeline, db:Pick<ClubDatabase,'load'|
   let realRosters:RealRosters|undefined;
   if(strict){
     // An empty index retains real-only scoring without downloading players.
-    const detailed=packs.filter(p=>settings[p.competition]==='detailed');
+    const detailed=packs.filter(p=>settings[p.competition]==='detailed'||t.compactReports&&t.settings[p.competition]==='background'&&p.tier!==null);
     const keys=rosterKeys(packs,detailed);
     if(keys.length)check(db.realRosters,'Real roster index unavailable');
     realRosters=!keys.length?{}:await db.realRosters!(t.start,t.database,keys);
@@ -198,7 +201,7 @@ export function change(t:Timeline, action:Command | {type:'begin';reserve?:Club[
         const locked={...options.teamLevelResults}
         const added=(id:string)=>Object.hasOwn(action.rosters!,id)&&!options.realRosters![id]
         for(const e of state.editions)for(const f of e.fixtures){
-          if(f.kickoff&&!f.players&&(added(f.home)||added(f.away)))
+          if((f.kickoff||f.compact)&&!f.players&&!f.compact?.load&&(added(f.home)||added(f.away)))
             locked[matchId(seasonId(e.competition,e.season),f.id)]=1
         }
         if(Object.keys(locked).length)state.options.teamLevelResults=locked
@@ -207,15 +210,36 @@ export function change(t:Timeline, action:Command | {type:'begin';reserve?:Club[
         state=engine.apply(state,{type:'advance',through:day(date,-1)},state.settings);
       snapshot={...snapshot,simulation:{...sim,state}};
     }
+    // Commit a level change immediately. Pin previously compact games when
+    // upgrading to Detailed so the deleted report cannot reappear on replay.
+    if(snapshot.simulation&&usesMatchDynamics(t.scoringPolicy)&&(snapshot.simulation.state.options.compactReports||action.level==='background')){
+      const sim=snapshot.simulation,old=sim.state;
+      const pinned={...old.options.compactPinned};
+      if(action.level==='detailed')for(const e of old.editions)if(e.competition===action.competition)for(const f of e.fixtures)
+        if(f.compact)pinned[matchId(seasonId(e.competition,e.season),f.id)]=1;
+      const options={...old.options,compactReports:true as const,...Object.keys(pinned).length?{compactPinned:pinned}:{}};
+      const state=engine.apply({...old,options},{type:'advance',through:day(date,-1)},settings,report);
+      snapshot={...snapshot,simulation:{version:state.version,state}};
+      t={...t,compactReports:true};
+    }
   } else if (action.type==='begin') {
     const adaptive=t.database==='c0-17'||t.database===databaseVersion;
     snapshot=begin(snapshot,t.seed,settings,action.reserve,t.eloPolicy,action.realRosters,
       adaptive&&action.realRosters!==undefined?'starter-first-v1':undefined,
       adaptive?'final-parent-v1':undefined,t.database===databaseVersion?'played-fixture-v1':undefined,action.historicalCutoff,
-      previewDomesticPolicy(t),t.scoringPolicy,t.russiaAccess,t.qualificationPolicy,t.reservePolicy,t.geographyPolicy);
+      previewDomesticPolicy(t),t.scoringPolicy,t.russiaAccess,t.qualificationPolicy,t.reservePolicy,t.geographyPolicy,t.compactReports);
   } else if (snapshot.simulation) {
     check(snapshot.simulation.state.version===snapshot.simulation.version);
-    const state=engine.apply(snapshot.simulation.state,action,settings,report);
+    let source=snapshot.simulation.state;
+    // Existing modern saves remain readable unchanged. Activate archive
+    // pruning on a normal mutation once a full calendar year can be pruned.
+    const target=action.type==='advance'?day(action.through,1):date;
+    if(action.type==='advance'&&!source.options.compactReports&&usesMatchDynamics(t.scoringPolicy)&&target.slice(0,4)>String(Number(t.start.slice(0,4))+1)){
+      source={...source,options:{...source.options,compactReports:true}};
+      t={...t,compactReports:true};
+      if(target.slice(0,4)===date.slice(0,4))source=engine.apply(source,{type:'advance',through:day(date,-1)},source.settings,report);
+    }
+    const state=engine.apply(source,action,settings,report);
     snapshot={...snapshot,simulation:{version:state.version,state}};
     date=engine.date(state);
   } else {

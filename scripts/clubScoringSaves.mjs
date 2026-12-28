@@ -79,8 +79,9 @@ try{
     last.matches++
     assert.throws(()=>saves.validate(checked),/Invalid seasonal club Elo history/)
     last.matches--
-    const early=state(checked).editions[0].fixtures.find(f=>f.kickoff)
-    early.kickoff.morale[0]++
+    const early=state(checked).editions[0].fixtures.find(f=>f.compact)
+    assert(early,'Expected old reports to be compacted')
+    early.compact.scorers.push({teamId:early.home,name:'Corrupted scorer'})
     assert.throws(()=>saves.validate(checked),/Inconsistent club results or progression/)
     // These previews predate the domestic policy marker.
     delete preview.domesticPolicy

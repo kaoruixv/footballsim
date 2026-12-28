@@ -21,9 +21,7 @@ export const shapes = {
   '4-2-4': ['GK','LB CB CB RB','CM CM','LW ST ST RW']
 }
 export type Formation = keyof typeof shapes
-const formationRoles=Object.fromEntries(Object.entries(shapes).map(([name,rows])=>
-  [name,rows.flatMap(row=>row.split(' '))]))
-export const roles = (formation:Formation) => formationRoles[formation].slice()
+export const roles = (formation:Formation) => shapes[formation].flatMap(row=>row.split(' '))
 
 
 // Pitch coordinates: 5 columns, 7 rows, attacking upwards. Each entry
@@ -127,9 +125,8 @@ export function automaticFormation<T extends ActivePlayer>(team:string,year:numb
   const candidates=eraFormations(year)
   if(naturalOnly&&roster.some(p=>p.recordedRoles)){
     let best:Formation|undefined,score=-Infinity
-    const costs=new Map<string,number[]>()
     candidates.forEach((formation,i)=>{
-      const match=assignRoles(roster,formationRoles[formation],ability,[],costs)
+      const match=assignRoles(roster,roles(formation),ability)
       if(!match)return
       const total=match.score+Math.max(0,8-i*2)+variation(team+'/shape/'+formation)*12
       if(total>score){score=total;best=formation}
@@ -392,11 +389,10 @@ export type PlayerReport = {
 }
 export function workload(key:string,day:number,id:string,r:PlayerReport,club=false):Workload {
   const sheet=r.sheets![id]
-  const earlyIntensity=intensity(sheet,1),lateIntensity=intensity(sheet,90)
   return {key,day,players:r.lineups[id].map(a=>{
     const end=a.off??r.duration,minutes=end-a.on
     const early=Math.max(0,Math.min(end,sheet.switchAt??end)-a.on)
-    const effort=early*earlyIntensity+(minutes-early)*lateIntensity
+    const effort=early*intensity(sheet,1)+(minutes-early)*intensity(sheet,90)
     const injury=r.incidents?.find(e=>e.kind==='injury'&&e.teamId===id&&e.playerId===a.playerId)
     const cards=club?r.cards?.filter(c=>c.teamId===id&&c.playerId===a.playerId):undefined
     const red=cards?.find(c=>c.type==='RED')

@@ -311,15 +311,17 @@ async function checkCombinedWorker(page,name){
       const {id,revision}=source;
       const fork=await ask({kind:'fork',id,revision,name:'Worker branch',destination:crypto.randomUUID()});
       const child=(await list()).find(row=>row.parent?.id===id);
-      const job={kind:'change',id:child.id,revision:1,action:{type:'level',competition:'ENG.1',level:'detailed'}};
+      const job={kind:'change',id:child.id,revision:1,action:{type:'level',competition:'ENG.1',level:'background'}};
       const updated=await ask(job);
       const stale=await ask(job);
       const original=(await list()).find(row=>row.id===id);
       const saved=await read(db.transaction('timelines').objectStore('timelines').get(child.id));
+      const compact=saved.snapshot.simulation.state.editions.filter(e=>e.competition==='ENG.1').flatMap(e=>e.fixtures).filter(f=>f.compact);
       return {fork,updated,stale,unchanged:JSON.stringify(original)===JSON.stringify(source),
-        parent:child.parent.revision===revision,revision:saved.revision,level:saved.settings['ENG.1']};
+        parent:child.parent.revision===revision,revision:saved.revision,level:saved.settings['ENG.1'],
+        pruned:compact.length>0&&compact.every(f=>f.score&&!f.players&&!f.detail&&!f.kickoff)};
     }finally{db.close()}
   },name);
   assert.match(result.stale,/changed in another tab/);
-  assert.deepEqual({...result,stale:true},{fork:1,updated:2,stale:true,unchanged:true,parent:true,revision:2,level:'detailed'});
+  assert.deepEqual({...result,stale:true},{fork:1,updated:2,stale:true,unchanged:true,parent:true,revision:2,level:'background',pruned:true});
 }

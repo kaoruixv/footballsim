@@ -6,7 +6,7 @@ import type {Timeline} from './saves'
 export function projectionReply(result:Timeline,action:CombinedAction):Timeline {
   const {snapshot}=result,sim=snapshot.simulation
   if(action.type!=='advance'||!sim||sim.state.options.coaching)return result
-  const state={...sim.state,packs:[],options:{}}
+  const state={...sim.state,packs:[],options:sim.state.options.compactReports?{compactReports:true as const}:{}}
   return {...result,snapshot:{...snapshot,packs:[],simulation:{...sim,state}}}
 }
 
@@ -32,7 +32,7 @@ export function projectionJob(timeline:Timeline,action:CombinedAction){
       if(!state.packs.length){
         result.snapshot.packs=packs
         state.packs=sim.state.packs
-        state.options=sim.state.options
+        state.options={...sim.state.options,...state.options}
         return result
       }
     }

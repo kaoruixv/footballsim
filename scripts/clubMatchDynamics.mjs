@@ -52,6 +52,18 @@ try{
   assert.deepEqual(game(auto).players.sheets[f.home].tactics,startingPlan(f.home).tactics)
   const override=managed({tactics:{line:1,pressing:1},switchAt:61,late:{line:-1}})
   assert.notDeepEqual(game(override).kickoff.rates,game(auto).kickoff.rates)
+  // The compact path must retain the exact managed score, scorers and
+  // availability used by the detailed tactical model.
+  const {fixtureScorers}=await load('lightweight')
+  const compactInitial={...initial,options:{...initial.options,compactReports:true}}
+  const compactManaged=apply(compactInitial,{type:'manage',enabled:true,club:f.home,selection:{roster:rosters[f.home],plan:{tactics:{line:1,pressing:1},switchAt:61,late:{line:-1}}}})
+  const compactOverride=apply(compactManaged,command,{...settings,'ENG.1':'background'})
+  assert.deepEqual(game(compactOverride).score,game(override).score)
+  assert.deepEqual(fixtureScorers(game(compactOverride)).map(g=>[g.name,g.id,g.teamId]),fixtureScorers(game(override)).map(g=>[g.name,g.id,g.teamId]))
+  assert(game(compactOverride).compact&&!game(compactOverride).players&&!game(compactOverride).kickoff)
+  assert.deepEqual(clubHistory(compactOverride,f.home).form,clubHistory(override,f.home).form)
+  regenEngine.validate(JSON.parse(JSON.stringify(compactOverride)),start,compactOverride.settings)
+
   const detailed=playMatch(f,league.clubs,10,key,options,true)
   const quick=playMatch(f,league.clubs,10,key,options,false)
   assert.deepEqual(quick,detailed)

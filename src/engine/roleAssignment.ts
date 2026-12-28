@@ -22,36 +22,22 @@ export function fitsRole(p:ActivePlayer,role:string){
 // An unreachable augmenting path means there is no evidence-backed XI.
 // Source order resolves ties deterministically without consuming match RNG.
 export function assignRoles<T extends ActivePlayer>(players:readonly T[],slots:string[],
-  strength:(p:T,role:string)=>number=()=>0,picks:readonly string[]=[],rows?:Map<string,number[]>){
+  strength:(p:T,role:string)=>number=()=>0,picks:readonly string[]=[]){
   const n=slots.length,m=players.length
   if(m<n)return
-  const rowCost=(role:string,i:number)=>players.map(p=>{
+  const costs=slots.map((role,i)=>players.map(p=>{
     if(!fitsRole(p,role))return Infinity
     // A manual pick outranks every automatic preference. Across eleven
     // slots, maximize exact primary fits, then secondary fits, then strength.
     const fit=!p.recordedRoles?0:p.recordedRoles[0]===role?30000:2000
     return -(fit+strength(p,role)+(picks[i]===p.id?500000:0))
-  })
-  // Automatic formation trials use the same players and ability function.
-  // Manual selections carry slot-specific preferences and always start fresh.
-  const costs=slots.map((role,i)=>{
-    if(!rows||picks.length)return rowCost(role,i)
-    let row=rows.get(role)
-    if(!row){
-      row=rowCost(role,i)
-      rows.set(role,row)
-    }
-    return row
-  })
+  }))
   const u=new Float64Array(n+1),v=new Float64Array(m+1)
   const owner=new Int32Array(m+1),previous=new Int32Array(m+1)
-  // Each augmenting path starts with an empty search over the same columns.
-  const distance=new Float64Array(m+1),visited=new Uint8Array(m+1)
   for(let i=1;i<=n;i++){
     owner[0]=i
     let j=0
-    distance.fill(Infinity)
-    visited.fill(0)
+    const distance=new Float64Array(m+1).fill(Infinity),visited=new Uint8Array(m+1)
     do {
       visited[j]=1
       const row=owner[j]

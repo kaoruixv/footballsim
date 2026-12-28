@@ -206,6 +206,29 @@ try{
     assert.equal(reviewedDomesticPool(start,'RSA.LeagueCup','2026-27','champion'),undefined)
     console.log('PASS',start,league,'CAF table route, cutoff, licence and confederation guards')
   }
+  // Feeder-promoted Ghana/Nigeria IDs can qualify and must have an
+  // unbroken movement ledger; explicit licence refusal still blocks them.
+  for(const league of ['GHA.1','NGA.1']){
+    const settings=resolveSelection({[league]:'background'},jan)
+    settings['CAF.cl']='background'
+    const packs=await db.load(jan,settings),cup=packs.find(p=>p.competition==='CAF.cl')
+    const end=apply(create(packs,73,settings,opts),{type:'advance',through:'2028-07-01'})
+    const cal=new Calendar(end);cal.editions.push(...end.editions)
+    const source=end.editions.find(e=>e.competition===league&&e.season==='2027-28')
+    const route=reviewedDomesticPool(jan,league,'2027-28','table','league')
+    const entrant=source.table.find(r=>!route.pool.members.includes(r.club))
+    assert(entrant)
+    const plan={competition:'CAF.cl',year:2029,confederation:'CAF',policy:'explicit-frozen-scenario',expected:1,ruleSource:'QA only',pools:[route.pool],
+      slots:[{stage:'test',pool:'league',rank:source.table.indexOf(entrant)+1,source:'QA',passDown:false}],domestic:{league:route.link}}
+    assert.equal(resolveContinentalAccess(cal,cup,plan)?.[0].club,entrant.club)
+    assert.equal(resolveContinentalAccess(cal,cup,{...plan,excluded:[entrant.club]}),undefined)
+    const feeder=cal.editions.find(e=>e.movements.some(m=>m.club===entrant.club&&m.kind==='promotion'&&m.target===league))
+    const prior=feeder.movements;feeder.movements=prior.filter(m=>m.club!==entrant.club)
+    assert.equal(resolveContinentalAccess(cal,cup,plan),undefined)
+    feeder.movements=prior
+    clubEngine.validate(JSON.parse(JSON.stringify(end)),end.start,end.settings)
+    console.log('PASS',league,'new feeder ID enters CAF access, licence and movement tamper guards')
+  }
   // New AFC lower tiers must not change the top-flight access fields.
   for(const [league,edition,year] of [['CHN.1','2027',2029],['JPN.1','2026-27',2028],['KOR.1','2028',2030]]){
     const settings=resolveSelection({[league]:'detailed'},jul)
