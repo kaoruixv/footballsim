@@ -70,5 +70,13 @@
   "fm2": "https://en.wikipedia.org/wiki/2026%E2%80%9327_CAF_Champions_League",
   "fm3": "https://en.wikipedia.org/wiki/2026%E2%80%9327_CAF_Confederation_Cup",
   "elite27fmt": "https://en.wikipedia.org/wiki/2026%E2%80%9327_AFC_Champions_League_Elite",
-  "domCup": "https://rtvd.gob.do/cibao-fc-conquista-la-copa-ldf-2025/"
+  "domCup": "https://rtvd.gob.do/cibao-fc-conquista-la-copa-ldf-2025/",
+  "lic27": "https://www.oceaniafootball.com/ofc-pro-league-set-for-season-2-as-all-eight-clubs-approved-for-2027-licensing/",
+  "prosch": "https://www.oceaniafootball.com/match-schedule-announced-for-2027-ofc-pro-league/",
+  "ofp27": "https://en.wikipedia.org/wiki/2027_OFC_Professional_League",
+  "afcreg": "https://assets.the-afc.com/downloads/miscellaneous-regulations/AFC-Club-Competitions---Entry-Regulations-%28Edition-2025%29-Amended.pdf#page=11",
+  "afc28": "https://assets.the-afc.com/downloads/tournament-regulations/AFC-Club-Comps-2027-28-Slot-Allocation.pdf",
+  "afcLicences": "https://assets.the-afc.com/downloads/club-licensing/List-of-Licensed-Clubs---AFC-Club-Competitions-2026-27.pdf",
+  "cafFields": "../caf/caf.json",
+  "identityArchive": "codex/expansion-concacaf@78d8390d research/concacaf/cup-history.json"
 }

@@ -1,3 +1,4 @@
+import regionalData from './regional.json'
 import oceanData from './oceania.json'
 import northData from './north.json'
 import southData from './south.json'
@@ -65,16 +66,22 @@ export function opening(code:Cup,start:Start,clubs:Record<string,Club>):Opening{
  const {clubs:northClubs,...inputs}=northData[start]
  const north=code==='CCAF.cc'?inputs:undefined
  const ocean=code==='OFC.cl'?oceanData[start].pools:undefined
+ const region=code.startsWith('AFC.')?'AFC':code.startsWith('CAF.')?'CAF':undefined
+ const registration=region&&regionalData.fields[start][region]
+ const regional=registration?{pools:registration.pools,nominationPools:registration.nominationPools,
+   ...region==='CAF'?{caf:regionalData.caf,rank:regionalData.rank}:{licences:regionalData.licences,allocation:regionalData.allocation,shape:regionalData.shape}}:undefined
  const ids=new Set([
+   ...Object.keys(registration?.clubs??{}),
    ...Object.values(ocean??{}).flat(),...(north?Object.keys(northClubs):[]),
    ...Object.values(south?.pools??{}).flat(),...Object.values(january.pools).flat(),
    ...(qualifying?data.qual:[]),...(next??[]),...field,
    ...Object.values(games).flat().flatMap(r=>r.slice(1,3) as string[])
  ])
- const sources:Record<string,string[]>[]=[data.additions,candidates.clubs,southData.clubs,northClubs,oceanData[start].clubs]
+ const sources:Record<string,string[]>[]=[data.additions,candidates.clubs,southData.clubs,northClubs,oceanData[start].clubs,registration?.clubs??{}]
  for(const id of ids)if(!clubs[id]){
    const [association,name]=sources.find(s=>Object.hasOwn(s,id))![id]
    clubs[id]={id,name,association,elo:null,estimate:1450,globalRating:{status:'estimated',model:'participation-prior-v1',confidence:'low',asOf:start,sourceIds:['continental/'+code]}}
  }
- return {field,games,calendar:2027,...(ocean?{ocean}:{}),...(north?{north}:{}),...(south?{south}:{}),...(Object.keys(january.pools).length?{january}:{}),...(qualifying?{qualifying}:{}),...(next?{next}:{})}
+ return {field,games,calendar:2027,rollover:true,...(regional?{regional}:{}),
+   ...(code==='OFC.pro'?{professional:'ofc-licensing-2027' as const}:{}),...(ocean?{ocean}:{}),...(north?{north}:{}),...(south?{south}:{}),...(Object.keys(january.pools).length?{january}:{}),...(qualifying?{qualifying}:{}),...(next?{next}:{})}
 }

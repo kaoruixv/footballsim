@@ -750,28 +750,28 @@
     "6ded579c960560a447b6"
   ],
   "sh": [
-    "96409696ce58611047c5",
-    "f15c352139c2a96eb5be",
-    "21d36cecf624d3190ee9",
-    "4da1686a0e6f3c12626c",
-    "7f70187965ef10c4cbfc",
-    "656e97dc2bad2a5e2537",
-    "898789d1344e46c5839f",
-    "a75d19a9de942d4e3f89",
-    "0d0736750ef2f85dda11",
-    "0ebff92cb28763e7a33c",
-    "82008dd4ef8217a698c2",
-    "ab30bd7ced8d7f2b5d84",
+    "6a240c62a239e7af71d9",
+    "c36fbecdeeb5ffe5c32e",
+    "2e05bc5c8d8849018d65",
+    "1e819918bd25e2a5c8c7",
+    "144011640491edd165fb",
+    "7183fadbf895d94e24db",
+    "ddbe2741f501f0ae3afb",
+    "981c6156a670209e5e4d",
+    "40be84721c07dd60bbea",
+    "eb9b22322d5376fe936a",
+    "63daed9ab553540a0bec",
+    "7eed9587b3abc5733878",
     "9431171c118b373d3f7a",
-    "d60d1ead2db23d62c1a4",
+    "b33e28c722845a161fc1",
     "d4c4e60d70fb4c8a7336",
-    "9b78649316233b415bbe",
+    "8ee7890c03063d4c2f5d",
     "7da3e17e4d8f33101ebc",
-    "edf5b20450925ecbe2ad",
-    "7519aaae4b405b456b79",
-    "f7079960bf26b7f9b3bf",
-    "40eb985c31dd52e1f638",
-    "0f8b90eb7ead4c7f4d98"
+    "abb277992b6047aa041c",
+    "9f0bda4f0c3fb502ca16",
+    "40c2b201dd6903e71549",
+    "a779ed6379665b8fd99c",
+    "2efb8c8b80b57f5e7467"
   ],
   "of": [
     "7d03336f59291e618be6",
@@ -812,15 +812,15 @@
     "BOL",
     "Independiente Petrolero"
   ],
-  "0d0736750ef2f85dda11": [
+  "40be84721c07dd60bbea": [
     "SKN",
-    "St Paul’s United FC"
+    "St. Paul’s United"
   ],
-  "0ebff92cb28763e7a33c": [
+  "eb9b22322d5376fe936a": [
     "VIR",
-    "Helenites SC"
+    "Helenites"
   ],
-  "0f8b90eb7ead4c7f4d98": [
+  "2efb8c8b80b57f5e7467": [
     "ATG",
     "All Saints United"
   ],
@@ -836,9 +836,9 @@
     "OMA",
     "Al-Nahda"
   ],
-  "21d36cecf624d3190ee9": [
+  "2e05bc5c8d8849018d65": [
     "TCA",
-    "SWA Sharks FC"
+    "SWA Sharks"
   ],
   "25b16d2509fb13131083": [
     "TAN",
@@ -876,9 +876,9 @@
     "ECU",
     "Macará"
   ],
-  "40eb985c31dd52e1f638": [
+  "a779ed6379665b8fd99c": [
     "BRB",
-    "Weymouth Wales FC"
+    "Weymouth Wales"
   ],
   "42dd7f6aef80446f4d70": [
     "QAT",
@@ -888,9 +888,9 @@
     "SYR",
     "Al-Ittihad"
   ],
-  "4da1686a0e6f3c12626c": [
+  "1e819918bd25e2a5c8c7": [
     "GUY",
-    "Slingerz Football Club"
+    "Slingerz FC"
   ],
   "528d527e6fd912958d72": [
     "BOL",
@@ -916,9 +916,9 @@
     "URU",
     "Racing"
   ],
-  "656e97dc2bad2a5e2537": [
+  "7183fadbf895d94e24db": [
     "AIA",
-    "Roaring Lions FC"
+    "Roaring Lions"
   ],
   "66b767cba14d5629a308": [
     "TGA",
@@ -956,7 +956,7 @@
     "ECU",
     "Orense"
   ],
-  "7519aaae4b405b456b79": [
+  "9f0bda4f0c3fb502ca16": [
     "PUR",
     "Metropolitan FA"
   ],
@@ -972,13 +972,13 @@
     "SLV",
     "FAS"
   ],
-  "7f70187965ef10c4cbfc": [
+  "144011640491edd165fb": [
     "LCA",
-    "La Cleary"
+    "La Clery"
   ],
-  "82008dd4ef8217a698c2": [
+  "63daed9ab553540a0bec": [
     "CAY",
-    "Elite Sports Club"
+    "Elite SC"
   ],
   "82ff9d1ae95f28e3145e": [
     "URU",
@@ -1008,9 +1008,9 @@
     "VEN",
     "Caracas"
   ],
-  "898789d1344e46c5839f": [
+  "ddbe2741f501f0ae3afb": [
     "VIN",
-    "North Leeward Predators FC"
+    "North Leeward Predators"
   ],
   "8c1c5159189d87330604": [
     "NCA",
@@ -1028,7 +1028,7 @@
     "ASA",
     "Pago Youth FC"
   ],
-  "96409696ce58611047c5": [
+  "6a240c62a239e7af71d9": [
     "DMA",
     "Dublanc FC"
   ],
@@ -1040,7 +1040,7 @@
     "CRC",
     "Herediano"
   ],
-  "9b78649316233b415bbe": [
+  "8ee7890c03063d4c2f5d": [
     "SUR",
     "SV Robinhood"
   ],
@@ -1072,8 +1072,8 @@
     "VIE",
     "The Cong-Viettel"
   ],
-  "a75d19a9de942d4e3f89": [
-    "SMA",
+  "981c6156a670209e5e4d": [
+    "SXM",
     "SCSA Eagles"
   ],
   "a87d17c744c28b883c5c": [
@@ -1088,9 +1088,9 @@
     "PAN",
     "Umecit F. C."
   ],
-  "ab30bd7ced8d7f2b5d84": [
+  "7eed9587b3abc5733878": [
     "VGB",
-    "Virgin Gorda United Club"
+    "Virgin Gorda United"
   ],
   "ac65fb9ec915b8dba856": [
     "MDV",
@@ -1144,7 +1144,7 @@
     "DOM",
     "Delfines del Este FC"
   ],
-  "d60d1ead2db23d62c1a4": [
+  "b33e28c722845a161fc1": [
     "HAI",
     "Baltimore SC"
   ],
@@ -1184,7 +1184,7 @@
     "PER",
     "Cienciano"
   ],
-  "edf5b20450925ecbe2ad": [
+  "abb277992b6047aa041c": [
     "CUW",
     "Inter Willemstad"
   ],
@@ -1192,7 +1192,7 @@
     "MYA",
     "Yangon United"
   ],
-  "f15c352139c2a96eb5be": [
+  "c36fbecdeeb5ffe5c32e": [
     "GRN",
     "St. John’s Sports Club"
   ],
@@ -1200,7 +1200,7 @@
     "PAR",
     "Olimpia"
   ],
-  "f7079960bf26b7f9b3bf": [
+  "40c2b201dd6903e71549": [
     "ARU",
     "SV Britannia"
   ],

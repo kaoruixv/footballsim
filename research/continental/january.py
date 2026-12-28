@@ -8,6 +8,7 @@ base = root/'src/engine/club/global'
 anchor = json.loads((base/'opening.json').read_text())
 registry = {i:(a,n) for i,a,n in db.execute('SELECT id,association,name FROM club')}
 registry.update(anchor['additions'])
+lock = json.loads(Path(__file__).with_name('identities.json').read_text())
 pools = {}
 for a in 'CRC SLV GUA HON PAN JAM TRI DOM'.split():
     pools[a] = [r[0] for r in db.execute("SELECT club_id FROM uncontested WHERE start='2026-01-01' AND tier=1 AND host=? ORDER BY club_id",(a,))]
@@ -18,6 +19,10 @@ def pool(a, names):
         found = [i for i,(b,title) in registry.items() if a==b and title==n]
         assert len(found)<=1
         i = found[0] if found else hashlib.sha256((a+'/'+n).encode()).hexdigest()[:20]
+        if not found:
+            c=lock[i]
+            assert c['association']==a and c['alias']==n
+            n,i=c['name'],c['id']
         registry[i] = (a,n)
         members.append(i)
     pools[a] = sorted(members)

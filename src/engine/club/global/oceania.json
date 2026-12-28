@@ -974,9 +974,45 @@
         "VAN",
         "Police FC"
       ],
+      "4cdf865da3119c4a69fc": [
+        "TAH",
+        "AS Dragon"
+      ],
       "6cd630d5ef6b09c46971": [
         "TAH",
         "AS Tefana"
+      ],
+      "6d92e270f33e669b5e84": [
+        "TAH",
+        "AS Central Sport"
+      ],
+      "853546b4d2216199e709": [
+        "TAH",
+        "AS Pueu"
+      ],
+      "8d17ebf994f8d3e1b7aa": [
+        "TAH",
+        "AS Vénus"
+      ],
+      "907ecc7f597f635fe99a": [
+        "TAH",
+        "AS Tamarii Punaruu"
+      ],
+      "9dc9a21d13d33e475264": [
+        "TAH",
+        "AS Pirae"
+      ],
+      "c066ea0a7802dbacf41c": [
+        "TAH",
+        "AS Taiarapu FC"
+      ],
+      "c6517c3e98e66b4d8016": [
+        "TAH",
+        "AS Jeunes Tahitiens"
+      ],
+      "e37d97337ca80bb009c4": [
+        "TAH",
+        "AS Mira"
       ],
       "105569aba7c1d68e7a0d": [
         "ASA",
@@ -1213,7 +1249,16 @@
         "e202c3f348e77c9f975f"
       ],
       "TAH": [
-        "6cd630d5ef6b09c46971"
+        "4cdf865da3119c4a69fc",
+        "6cd630d5ef6b09c46971",
+        "6d92e270f33e669b5e84",
+        "853546b4d2216199e709",
+        "8d17ebf994f8d3e1b7aa",
+        "907ecc7f597f635fe99a",
+        "9dc9a21d13d33e475264",
+        "c066ea0a7802dbacf41c",
+        "c6517c3e98e66b4d8016",
+        "e37d97337ca80bb009c4"
       ],
       "ASA": [
         "105569aba7c1d68e7a0d",

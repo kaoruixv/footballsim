@@ -21,8 +21,7 @@ for start in ('2026-01-01','2026-07-01'):
         assert ids and len(ids)==len(set(ids))
         assert all(registry[i][0]==host and 'Reserves' not in registry[i][1] for i in ids)
         if start=='2026-07-01' and host=='TAH':
-            ids = [i for i in ids if registry[i][1]=='AS Tefana']
-            assert len(ids)==1
+            assert sum(registry[i][1]=='AS Tefana' for i in ids)==1
         clubs.update({i:registry[i] for i in ids})
         pools[host]=ids
     data[start]=dict(clubs=clubs,pools=pools)

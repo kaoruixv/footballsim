@@ -1,0 +1,177 @@
+import type {Calendar} from '../calendar'
+import type {Cup} from './catalogue'
+import {season} from './catalogue'
+import type {Access} from './continental'
+import type {EligiblePool} from './access'
+import type {Confederation} from './qualification'
+import {shuffle} from '../match'
+
+type Quotas=Record<string,Record<string,number>>
+export type Regional={
+  pools:Record<string,string[]>;nominationPools:string[]
+  caf?:Quotas;rank?:Record<string,number>
+  shape?:Record<string,Record<string,string[]>>
+  licences?:Record<string,Record<string,string>>
+  allocation?:Record<string,Record<string,number[]>>
+}
+export type DomesticLink={competition:string;season:string;result:'table'|'champion'|'pool';membership?:'rolling-edition'}
+const regions:Record<string,Confederation>={
+  CHN:'AFC',JPN:'AFC',KSA:'AFC',QAT:'AFC',THA:'AFC',UAE:'AFC',
+  BRA:'CONMEBOL',ALG:'CAF',GHA:'CAF',NGA:'CAF',RSA:'CAF',MAR:'CAF',TUN:'CAF',CAN:'CONCACAF',JAM:'CONCACAF',FIJ:'OFC',NCL:'OFC',PNG:'OFC',SOL:'OFC'
+}
+
+// I3 43d6e16e, using the validated source pack in this save as the anchor.
+// No dependency on the other branch's static registration module.
+export function rollingOrder(cal:Calendar,plan:Access,pool:EligiblePool,link:DomesticLink,affiliations:Record<string,Confederation>){
+  const pack=cal.input.packs.find(p=>p.competition===link.competition)
+  const source=cal.editions.find(e=>e.competition===link.competition&&e.season===link.season)
+  const host=link.competition.split('.')[0],mode=cal.input.settings[link.competition]
+  if(!source?.complete||source.deferred||!pack||!pack.tier||!pack.rules?.sources||!mode||
+    pool.kind!=='league'||pool.association!==host||regions[host]!==plan.confederation||
+    !pool.complete||!pool.source||pool.members.length!==pool.expected||new Set(pool.members).size!==pool.expected||
+    Object.keys(pack.clubs).length!==pool.expected||pool.members.some(id=>!pack.clubs[id]))return
+  const cutoff=season(plan.competition,plan.year).length===4?plan.year+'-01-01':(plan.year-1)+'-07-01'
+  if(source.fixtures.some(f=>f.counts&&f.date>=cutoff)||Number(link.season.slice(0,4))+(link.season.length===4?0:1)>=plan.year)return
+  const database=mode==='database-only'
+  if(database!==(link.result==='pool')||database&&source.fixtures.length)return
+  const members=database?Object.keys(source.clubs):source.table?.map(r=>r.club)
+  if(!members||members.length!==pool.expected||new Set(members).size!==members.length||
+     members.some(id=>!source.clubs[id]||cal.clubs[id]?.association!==host||affiliations[id]&&affiliations[id]!==plan.confederation))return
+  for(const id of members)affiliations[id]=plan.confederation
+  const order=link.result==='champion'?(source.champion&&members.includes(source.champion)?[source.champion]:[]):members
+  if(order.length)return {...pool,members:order,expected:order.length,settledOrder:database?undefined:order}
+}
+
+function licensed(data:Regional,year:number,competition:Cup,association:string,club:string){
+  const list=year===2027&&data.licences?.[association]
+  if(!list)return true
+  return list[club]===(competition==='AFC.challenge'?'ACGL':'ACLE_ACL2')
+}
+
+export function regionalPlan(cal:Calendar,data:Regional,competition:Cup,year:number):Access|undefined{
+  const caf=!!data.caf,elite=competition==='AFC.elite',two=competition==='AFC.two'
+  const plan:Access={competition,year,confederation:caf?'CAF':'AFC',policy:'explicit-frozen-scenario',
+    ruleSource:caf?'CAF continental_entries 2026/27':year===2027?'AFC June 2026 allocation':'AFC 2027/28 allocation',
+    expected:0,slots:[],pools:[],affiliations:{},domestic:{}}
+  const add=(host:string,stage:string)=>{
+    const id=host+'.1',members=data.pools[host]
+    if(!members)return
+    let pool=plan.pools.find(p=>p.id===id)
+    if(!pool){
+      const pack=cal.input.packs.find(p=>p.competition===id)
+      const annual=pack?.season.length===4
+      const label=annual?String(year-2):season(competition,year-1)
+      const linked=pack&&pack.season<=label&&pack.tier===1&&!!pack.rules?.sources
+      const field=linked?Object.keys(pack.clubs):members
+      const source=linked?id+'/'+label:data.nominationPools.includes(host)?'CAF entry pool '+host:'db150 '+host+' projected'
+      pool={id,kind:'league',association:host,members:field,expected:field.length,complete:true,source}
+      if(linked)plan.domestic![id]={competition:id,season:label,result:cal.input.settings[id]==='database-only'?'pool':'table',membership:'rolling-edition'}
+      plan.pools.push(pool)
+      for(const club of field){
+        plan.affiliations![club]=plan.confederation
+        if(!licensed(data,year,competition,host,club))(plan.excluded??=[]).push(club)
+      }
+    }
+    plan.slots.push({pool:id,rank:1,stage,source:'Association slot '+host,passDown:true})
+  }
+  if(caf){
+    for(const [host,count] of Object.entries(data.caf![competition]))for(let i=0;i<count;i++)add(host,'regional')
+  }else if(year===2027){
+    for(const [stage,hosts] of Object.entries(data.shape![competition]))for(const host of hosts)add(host,stage)
+  }else{
+    const offset=elite?0:two?2:4
+    for(const [zone,hosts] of Object.entries(data.allocation!))for(const [host,counts] of Object.entries(hosts)){
+      for(let i=0;i<2;i++)for(let j=0;j<counts[offset+i];j++)add(host,zone+(i?' preliminary':''))
+    }
+  }
+  if(!caf&&year===2027&&!elite){
+    // Promotion of a licensed titleholder can exhaust an association's
+    // entire licence category. A vacancy then becomes a preliminary bye.
+    const higher=cal.editions.filter(e=>e.season===season(competition,year)&&
+      (e.competition==='AFC.elite'||!two&&e.competition==='AFC.two'))
+    const blocked=new Set([...plan.excluded??[],...higher.flatMap(e=>Object.keys(e.clubs))])
+    const remaining=new Map(plan.pools.map(p=>[p.id,p.members.filter(id=>!blocked.has(id)).length]))
+    plan.slots=plan.slots.filter(slot=>{
+      const n=remaining.get(slot.pool)??0
+      remaining.set(slot.pool,n-1)
+      return n>0
+    })
+  }
+  plan.expected=plan.slots.length
+  return plan
+}
+
+type Entry={club:string;stage:string;source:string}
+export function regionalDraw(cal:Calendar,data:Regional,code:Cup,year:number,entries:Entry[],drops:number[]){
+  const key=code+'/'+year
+  const prior=(c:Cup)=>cal.editions.find(e=>e.competition===c&&e.season===season(c,year-1)&&e.complete)
+  const higher=cal.editions.filter(e=>e.season===season(code,year)&&
+    (code==='CAF.cc'&&e.competition==='CAF.cl'||code==='AFC.two'&&e.competition==='AFC.elite'))
+  const host=(id:string)=>cal.clubs[id].association
+  function holder(c:Cup,indirect=false,second=false){
+    const source=prior(c)
+    const final=source?.fixtures.at(-1)
+    const club=second&&final?(final.home===source?.champion?final.away:final.home):source?.champion
+    if(!club||!licensed(data,year,code,host(club),club)||higher.some(e=>e.clubs[club]))return
+    const existing=entries.find(x=>x.club===club)
+    const zone=data.caf?'regional':Object.keys(data.allocation!).find(z=>data.allocation![z][host(club)])
+    if(!zone)return
+    const stage=zone+(indirect?' preliminary':'')
+    const route=c+(second?' runner-up':' titleholder')
+    if(existing){
+      if(!indirect)existing.stage=stage
+      existing.source+=';'+route
+      return
+    }
+    const replacement=entries.filter(x=>host(x.club)===host(club)&&!x.source.includes('titleholder')).at(-1)
+    if(replacement)Object.assign(replacement,{club,stage,source:route})
+    else if(!data.caf)entries.push({club,stage,source:route})
+  }
+  if(data.caf){
+    holder(code)
+    const rank=(id:string)=>data.rank?.[id]??999
+    const field=shuffle(entries.slice(),cal.input.seed,key+'/CAF').sort((a,b)=>rank(a.club)-rank(b.club))
+    const byes=64-field.length
+    if(byes<0||byes>32)return
+    const rest=field.slice(byes),half=rest.length/2
+    for(let i=0;i<128;i++){
+      const opponents=shuffle(rest.slice(half),cal.input.seed,key+'/CAF/'+i)
+      if(opponents.some((x,j)=>host(x.club)===host(rest[j].club)))continue
+      return [...field.slice(0,byes).map(x=>({...x,stage:'second'})),
+        ...opponents.flatMap((x,j)=>[x,rest[j]].map(r=>({...r,stage:'preliminary'})))]
+    }
+    return
+  }
+  if(code==='AFC.elite'){holder(code);holder('AFC.two',true)}
+  if(code==='AFC.two'){holder('AFC.challenge');holder('AFC.challenge',true,true)}
+  const result:Entry[]=[]
+  for(const [i,zone] of ['West','East'].entries()){
+    const direct=entries.filter(x=>x.stage===zone)
+    const pool=entries.filter(x=>x.stage===zone+' preliminary')
+    const size=code==='AFC.challenge'?(i?8:12):16
+    const ties=direct.length+pool.length+drops[i]-size
+    if(ties<0)return
+    // An extra Challenge qualifying round can be needed if the higher
+    // competition sends more clubs down than there are group vacancies.
+    const extra=2*ties-pool.length-direct.length
+    if(extra>0){
+      if(code!=='AFC.challenge'||extra*2>pool.length)return
+      const first=shuffle(pool.splice(-extra*2),cal.input.seed,key+'/'+zone+'/first')
+      result.push(...first.map(x=>({...x,stage:zone+' first qualifying'})),
+        ...[...direct,...pool].map(x=>({...x,stage:zone+' preliminary'})))
+      continue
+    }
+    // Promote the first indirect seeds for unfilled berths. If a region
+    // produces additional transfers, its lowest direct seeds join the draw.
+    while(pool.length<ties*2)pool.unshift(direct.pop()!)
+    while(pool.length>ties*2)direct.push(pool.shift()!)
+    result.push(...direct.map(x=>({...x,stage:zone})))
+    for(let attempt=0;attempt<128;attempt++){
+      const draw=shuffle(pool.slice(),cal.input.seed,key+'/'+zone+'/'+attempt)
+      if(draw.some((x,j)=>!(j%2)&&host(x.club)===host(draw[j+1].club)))continue
+      result.push(...draw.map(x=>({...x,stage:zone+' preliminary'})))
+      break
+    }
+  }
+  if(result.length===entries.length&&new Set(result.map(x=>x.club)).size===result.length)return result
+}

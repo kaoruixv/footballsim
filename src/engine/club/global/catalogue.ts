@@ -19,10 +19,14 @@ export const season=(code:string,y:number)=>/^(AFC|CAF)\./.test(code)?(y-1)+'-'+
 export const upstream:Partial<Record<Cup,Cup[]>>={
   'AFC.two':['AFC.elite'],'AFC.challenge':['AFC.elite','AFC.two'],
   'CONM.lib':['CONM.sud'],'CONM.sud':['CONM.lib'],'CONM.rec':['CONM.lib','CONM.sud'],
+  'CAF.cc':['CAF.cl'],
   'CCAF.cc':['CCAF.central','CCAF.caribbean']
 }
 export type RecordGame=[string,string,string,number?,number?,[number,number]?]
 export type Opening={
+  rollover?:true
+  regional?:import('./regional').Regional
+  professional?:'ofc-licensing-2027'
   calendar?:2027
   ocean?:Record<string,string[]>
   north?:import('./north').NorthScenario

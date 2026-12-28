@@ -1,3 +1,5 @@
+import {confirmedPro2027,pro2027} from './professional'
+import {regionalDraw,regionalPlan,rollingOrder,type DomesticLink} from './regional'
 import {oceaniaPlan} from './oceania'
 import {northPlan} from './north'
 import {southPlan} from './south'
@@ -25,7 +27,7 @@ const byRegion=(groups:string[][])=>groups.map(g=>g.slice(0,4).map((id,i)=>[g[7-
 // take precedence over a sampled complete pool. Never sample a pending table.
 export type Access=FutureAccessPlan & {
  competition:Cup; affiliations?:Record<string,Confederation>; excluded?:string[]; licensed?:string[]
- domestic?:Record<string,{competition:string;season:string;result:'table'|'champion'|'pool';membership?:'rolling-edition'}>
+ domestic?:Record<string,DomesticLink>
 }
 // Build only the domestic part of a future access plan. This does not
 // establish quotas, license eligibility or any other association's routes.
@@ -50,47 +52,9 @@ export function resolveContinentalAccess(cal:Calendar,p:Pack,plan:Access){
    const source=cal.editions.find(e=>e.competition===link.competition&&e.season===link.season)
    if(!source?.complete||source.deferred)return
    if(link.membership==='rolling-edition'){
-     // The author of the complete access plan explicitly opts into a reviewed
-     // domestic league's evolving membership. Do not reinterpret a licence
-     // roster, cup or old frozen plan as permission to admit different clubs.
-     const anchor=expansionPack(cal.input.start,link.competition)
-     const host=link.competition.split('.')[0]
-     const selected=cal.input.settings[link.competition]
-     const sourcePack=cal.input.packs.find(p=>p.competition===link.competition)
-     if(!anchor||!sourcePack||!selected||pool.kind!=='league'||pool.association!==host||
-       !pool.complete||!pool.source||pool.members.length!==pool.expected||
-       new Set(pool.members).size!==pool.expected||
-       Object.keys(anchor.clubs).length!==pool.expected||
-       !pool.members.every(id=>Object.hasOwn(anchor.clubs,id)&&Object.hasOwn(sourcePack.clubs,id))||
-       Object.keys(sourcePack.clubs).length!==pool.expected)return
-     // Actual domestic confederations are fixed by the reviewed country
-     // registry, never inferred from a claimed plan affiliation.
-     const region:Record<string,Confederation>={
-       CHN:'AFC',JPN:'AFC',KSA:'AFC',QAT:'AFC',THA:'AFC',UAE:'AFC',
-       BRA:'CONMEBOL',ALG:'CAF',GHA:'CAF',NGA:'CAF',RSA:'CAF',MAR:'CAF',TUN:'CAF',CAN:'CONCACAF',JAM:'CONCACAF',FIJ:'OFC',NCL:'OFC',PNG:'OFC',SOL:'OFC'
-     }
-     if(region[host]!==plan.confederation)return
-     const cutoff=season(plan.competition,plan.year).length===4?plan.year+'-01-01':(plan.year-1)+'-07-01'
-     if(source.fixtures.some(f=>f.counts&&f.date>=cutoff))return
-     const endYear=Number(link.season.slice(0,4))+(link.season.length===4?0:1)
-     if(endYear>=plan.year)return
-     const members=source.table?.map(r=>r.club)??
-       (selected==='database-only'&&link.result==='pool'&&source.fixtures.length===0?Object.keys(source.clubs):undefined)
-     if(!members||members.length!==pool.expected||new Set(members).size!==members.length||
-       members.some(id=>!source.clubs[id]||cal.clubs[id]?.association!==host||
-         affiliations[id]&&affiliations[id]!==plan.confederation))return
-     for(const id of members)affiliations[id]=plan.confederation
-     if(link.result==='pool'){
-       if(selected!=='database-only')return
-       // A database-only boundary has a transient seeded order, not historical
-       // standings. Use the complete live field, then I5's documented model.
-       pools.push({...pool,members,settledOrder:undefined})
-       continue
-     }
-     if(selected==='database-only')return
-     const order=link.result==='table'?members:source.champion&&members.includes(source.champion)?[source.champion]:undefined
-     if(!order?.length)return
-     pools.push({...pool,members:order,expected:order.length,settledOrder:order})
+     const order=rollingOrder(cal,plan,pool,link,affiliations)
+     if(!order)return
+     pools.push(order)
      continue
    }
    if(link.result==='pool')return
@@ -227,7 +191,7 @@ class Event {
 
 type Links={elite?:string[][];two?:string[][];drop?:string[];third?:string[];central?:string[];caribbean?:string[]}
 function south(t:Event,p:Pack,links:Links,stage:(s:string)=>string[],opening:boolean,ranking?:Record<string,number>){
- const next=t.y===2027
+ const next=t.y===2027||t.y===2028&&!!p.continental?.rollover
  const seed=(ids:string[])=>ranking?ids.slice().sort((a,b)=>(ranking[a]??999)-(ranking[b]??999)||a.localeCompare(b)):ids
  const groupsStart=next?'04-06':'04-07'
  const lib=t.code==='CONM.lib',july=opening&&p.start==='2026-07-01'
@@ -466,8 +430,15 @@ function asiaAfrica(t:Event,p:Pack,links:Links,stage:(s:string)=>string[],openin
      const entrants=field?.slice(direct[i])??stage(zone+' preliminary')
      if(field)regional[i]=field.slice(0,direct[i])
      t.register(regional[i])
-     if(entrants.length!==sizes[i]-direct[i])return t.pending('Missing '+zone+' preliminary entrants.')
-     const play=t.round(zone+' preliminary',pairs(entrants),two?'08-12':'08-11',1)
+     const first=stage(zone+' first qualifying')
+     if(first.length){
+       t.register([...first,...entrants])
+       const qualifier=t.round(zone+' first qualifying',pairs(first),'08-04',1)
+       if(!qualifier){waiting=true;continue}
+       entrants.push(...qualifier.win)
+     }
+     if(entrants.length%2||field&&entrants.length!==sizes[i]-direct[i])return t.pending('Missing '+zone+' preliminary entrants.')
+     const play=entrants.length?t.round(zone+' preliminary',pairs(entrants),two?'08-12':'08-11',1):{win:[],lose:[]}
      if(!play){waiting=true;continue}
      drops.push(play.lose)
      const incoming=elite?[]:two?links.elite?.[i]:links.two?.[i]
@@ -576,10 +547,11 @@ function oceania(t:Event,p:Pack,stage:(s:string)=>string[],opening:boolean){
    if(sf)t.final(sf.win,next?'09-11':'08-22')
    return
  }
+ const licensed=t.y===2027&&p.continental?.professional&&!p.continental.access?.some(a=>a.competition===t.code&&a.year===2027)
  const clubs=stage('league_stage')
  if(clubs.length!==8)return t.pending('Awaiting the eight licensed professional clubs.')
- if(opening){
-   for(const [date,home,away] of p.continental!.games.pro)
+ if(opening||licensed){
+   for(const [date,home,away] of licensed?pro2027:p.continental!.games.pro)
      t.cal.game(t.e,{date,home,away,stage:'Circuit',neutral:true,publishedPairing:true},undefined,true)
  }else roundRobin(clubs).forEach((r,i)=>r.forEach(pair=>t.cal.game(t.e,{...pair,stage:'Circuit',date:day(t.date('01-17'),i*6),round:i+1,neutral:true})))
  const table=t.table('Circuit',clubs)
@@ -598,15 +570,15 @@ function oceania(t:Event,p:Pack,stage:(s:string)=>string[],opening:boolean){
    if(!po)return
    four=[a[0],po.win[0],a[1],a[2]]
  }else{
-   const po=t.round('Play-offs',[[ids[4],ids[7]],[ids[5],ids[6]]],'05-08',1,true)
+   const po=t.round('Play-offs',[[ids[4],ids[7]],[ids[5],ids[6]]],licensed?'05-25':'05-08',1,true)
    if(!po)return
-   const q=t.round('QF',[[ids[3],po.win[0]],[ids[2],po.win[1]]],'05-13',1,true)
+   const q=t.round('QF',[[ids[3],po.win[0]],[ids[2],po.win[1]]],licensed?'05-29':'05-13',1,true)
    if(!q)return
    four=[ids[0],q.win[0],ids[1],q.win[1]]
  }
- const sf=t.round('SF',pairs(four),'05-20',1,true)
+ const sf=t.round('SF',pairs(four),licensed?'06-02':'05-20',1,true)
  if(!sf)return
- t.final(sf.win,'05-24')
+ t.final(sf.win,licensed?'06-06':'05-24')
  if(t.e.champion)return [t.e.champion,...sf.win,...four,...ids].find(id=>t.cal.clubs[id].association!=='AUS')
 }
 
@@ -665,19 +637,35 @@ export function continentalEvents(cal:Calendar,packs:Pack[]){
      const archive=records[code]
      if(opening&&start==='2026-07-01'&&archive){historical(t,p,archive);continue}
      const pinned=p.continental.access?.find(a=>a.year===y&&a.competition===code&&a.confederation===t.region)
-     const scenario=!pinned&&y===2027&&p.continental.south
+     const scenario=!pinned&&(y===2027||y===2028&&p.continental.rollover)&&p.continental.south
      const northern=!pinned&&y===2027&&code==='CCAF.cc'&&p.continental.north
      if(northern)warning(t.e,'Projected North American access. Unsettled routes and cup places use top-flight pools. Regional qualifiers come from the two played cups.')
-     const ocean=!pinned&&y===2027&&code==='OFC.cl'&&p.continental.ocean
+     const ocean=!pinned&&(y===2027||y===2028&&p.continental.rollover)&&code==='OFC.cl'&&p.continental.ocean
      if(ocean)warning(t.e,'Projected OFC access. Unloaded domestic pathways use frozen eligible pools. Professional licences are separate.')
+     const regional=!pinned&&!opening&&y<=2028&&!(y===2027&&p.continental.next)&&p.continental.regional
      let plan=pinned
-     if(ocean)plan=oceaniaPlan(cal,ocean)
+     if(regional){
+       plan=regionalPlan(cal,regional,code,y)
+       warning(t.e,'Projected access. Played domestic tables take priority. Missing cup and licensing decisions use frozen association pools. Seeding is provisional.')
+     }
+     if(ocean)plan=oceaniaPlan(cal,ocean,y)
      if(northern)plan=northPlan(cal,northern)
-     if(scenario&&(code==='CONM.lib'||code==='CONM.sud'))plan=southPlan(cal,scenario,code)
-     if(scenario)warning(t.e,'Projected 2027 access. League order substitutes for unresolved cups and split seasons. Unloaded leagues use frozen 2026 pools. Seeding uses December 2025 rankings.')
+     if(scenario&&(code==='CONM.lib'||code==='CONM.sud'))plan=southPlan(cal,scenario,code,y)
+     if(scenario)warning(t.e,'Projected access with 2027 quotas. League order substitutes for unresolved cups and split seasons. Unloaded leagues use frozen 2026 pools. Seeding uses December 2025 rankings.')
      const supplied=plan&&(!opening||!p.continental.field.length&&['CCAF.central','CCAF.caribbean','OFC.cl'].includes(code))
-     const entries=supplied?resolveContinentalAccess(cal,p,plan!):opening?p.global.qualifications.filter(r=>r.target_competition_id===targets[code]&&['2026','2025/26'].includes(r.target_edition))
+     let entries=supplied?resolveContinentalAccess(cal,p,plan!):opening?p.global.qualifications.filter(r=>r.target_competition_id===targets[code]&&['2026','2025/26'].includes(r.target_edition))
        .map(r=>({club:r.club_id,stage:r.entry_stage,source:r.source_ids})):y===2027&&p.continental.next?[]:undefined
+     if(regional&&entries){
+       const feeder=code==='AFC.two'?'AFC.elite':code==='AFC.challenge'?'AFC.two':undefined
+       const upstream=feeder&&cal.editions.find(e=>e.competition===feeder&&e.season===label)
+       const drops=['West','East'].map(zone=>upstream?upstream.fixtures.filter(f=>f.stage===zone+' preliminary').length:0)
+       entries=feeder&&(!upstream||upstream.deferred)?undefined:regionalDraw(cal,regional,code,y,entries,drops)
+     }
+     if(!pinned&&code==='OFC.pro'&&y===2027&&p.continental.professional&&cal.input.date>=confirmedPro2027){
+       const roster=p.global.qualifications.filter(q=>q.target_competition_id===targets[code]&&q.target_edition==='2026'&&q.entry_stage==='league_stage')
+       const registered=new Set(pro2027.flatMap(([,a,b])=>[a,b]))
+       if(registered.size===8&&roster.length===8&&roster.every(q=>registered.has(q.club_id)))entries=roster.map(q=>({club:q.club_id,stage:'league_stage',source:'OFC 2027 approvals 2026-08-14 and participation confirmation 2026-10-06'}))
+     }
      const stage=(s:string)=>entries?.filter(r=>r.stage===s).map(r=>r.club)??[]
      let representative:string|undefined
      if(code==='CONM.rec'){
@@ -700,6 +688,10 @@ export function continentalEvents(cal:Calendar,packs:Pack[]){
        t.e.globalQualification=entries.filter(r=>t.e.clubs[r.club]).map(r=>({
          club:r.club,confederation:t.region,source:r.source,status:'simulated',route:r.stage,knownBy:cal.input.date
        }))
+     }
+     if(code==='OFC.pro'&&y===2027&&!pinned&&t.e.globalQualification)for(const q of t.e.globalQualification){
+       q.knownBy=confirmedPro2027
+       q.status='confirmed'
      }
      if(code==='CCAF.cc'&&!opening&&t.e.globalQualification&&t.e.fixtures.length){
        for(const [cup,field] of [['CCAF.central',previous.central],['CCAF.caribbean',previous.caribbean]] as const){

@@ -1,3 +1,4 @@
+import {confirmedPro2027,pro2027} from './global/professional'
 import maltaOpening from './qualification-malta-opening.json'
 import {openingSeed} from './july'
 import {registryReservations} from './registryRules'
@@ -217,7 +218,9 @@ export class Calendar {
       // dates before any domestic template is projected, in either pack order.
       if(p.continental?.calendar){
         const {games,qualifying}=p.continental
-        for(const rows of [games.ofc,games.pro,games.elite,qualifying]){
+        const professional=p.continental.professional&&input.date>=confirmedPro2027&&
+          !p.continental.access?.some(a=>a.competition==='OFC.pro'&&a.year===2027)?pro2027:undefined
+        for(const rows of [professional,games.ofc,games.pro,games.elite,games.cl,games.conf,qualifying]){
           for(const [date,home,away] of rows??[])if(date>=input.start){
             this.fixed.add(date,home)
             this.fixed.add(date,away)

@@ -1,0 +1,497 @@
+{
+  "01c239b5bccd578407c1": {
+    "id": "bc37d94c9d68fa52e253",
+    "seed": "gc_77f3305f-9a08-5f27-86a1-e1b720750445",
+    "association": "HAI",
+    "name": "Juventus des Cayes",
+    "alias": "Juventus FC Cayes",
+    "evidence": "ha",
+    "regional": true
+  },
+  "02b6f462502b80ee5de8": {
+    "id": "b2a07f73d8fe4b4cc7e1",
+    "seed": "gc_ccb173ba-f299-50c8-a5ad-b24e42ce3002",
+    "association": "NCA",
+    "name": "Real Madriz",
+    "alias": "Real Madriz",
+    "evidence": "ni",
+    "regional": false
+  },
+  "0d0736750ef2f85dda11": {
+    "id": "40be84721c07dd60bbea",
+    "seed": "gc_7c0971d0-e8bf-52fe-b5f5-b670a4562b18",
+    "association": "SKN",
+    "name": "St. Paul’s United",
+    "alias": "St Paul’s United FC",
+    "evidence": "shield",
+    "regional": true
+  },
+  "0ebff92cb28763e7a33c": {
+    "id": "eb9b22322d5376fe936a",
+    "seed": "gc_ddbd98f6-c51b-50ac-914a-a8d2a3d66fdb",
+    "association": "VIR",
+    "name": "Helenites",
+    "alias": "Helenites SC",
+    "evidence": "shield",
+    "regional": true
+  },
+  "0f8b90eb7ead4c7f4d98": {
+    "id": "2efb8c8b80b57f5e7467",
+    "seed": "gc_7266f1fc-f3b1-51a5-b865-af6af7d2d38b",
+    "association": "ATG",
+    "name": "All Saints United",
+    "alias": "All Saints United",
+    "evidence": "shield",
+    "regional": true
+  },
+  "1506030eb6a336f670f7": {
+    "id": "84244bc7c7b30c9f55a0",
+    "seed": "gc_82674155-3f9d-59bf-91e2-5a4b123ab47c",
+    "association": "CUW",
+    "name": "Centro Dominguito",
+    "alias": "Centro Dominguito",
+    "evidence": "cu",
+    "regional": false
+  },
+  "21d36cecf624d3190ee9": {
+    "id": "2e05bc5c8d8849018d65",
+    "seed": "gc_98029803-b1b9-5909-9b56-0855873584aa",
+    "association": "TCA",
+    "name": "SWA Sharks",
+    "alias": "SWA Sharks FC",
+    "evidence": "shield",
+    "regional": true
+  },
+  "22232a5009e25a1ef94f": {
+    "id": "923e49a65725669eb145",
+    "seed": "gc_44dbca5f-8b51-5347-adb5-806147f55d8c",
+    "association": "SUR",
+    "name": "Voorwaarts",
+    "alias": "Voorwaarts",
+    "evidence": "su",
+    "regional": false
+  },
+  "344ee6b46c5df75797c7": {
+    "id": "b43d9b5a27425edfc70f",
+    "seed": "gc_13842634-5804-5643-bc69-eea1896314a2",
+    "association": "CUW",
+    "name": "Victory Boys",
+    "alias": "Victory Boys",
+    "evidence": "cu",
+    "regional": false
+  },
+  "3907716d8579f9d4c77a": {
+    "id": "d8c75c07bfe0c591ffe9",
+    "seed": "gc_dd7bab51-e416-5670-a1d7-343955499ea2",
+    "association": "HAI",
+    "name": "Racing FC Gonaïves",
+    "alias": "Racing FC Gonaïves",
+    "evidence": "ha",
+    "regional": false
+  },
+  "40eb985c31dd52e1f638": {
+    "id": "a779ed6379665b8fd99c",
+    "seed": "gc_baf7840c-a33e-53d2-9a34-6b39e4ec0e95",
+    "association": "BRB",
+    "name": "Weymouth Wales",
+    "alias": "Weymouth Wales FC",
+    "evidence": "shield",
+    "regional": true
+  },
+  "444917e501fd29af4226": {
+    "id": "1465064bb7e2c5636f72",
+    "seed": "gc_a63500f8-daec-5856-976f-25a2643d5cc1",
+    "association": "CUW",
+    "name": "RKSV Scherpenheuvel",
+    "alias": "RKSV Scherpenheuvel",
+    "evidence": "cu",
+    "regional": false
+  },
+  "47ecbb5bb53ce1fee5e6": {
+    "id": "a990cb4825ef9b43212c",
+    "seed": "gc_2eec4f5d-785c-5583-9412-6a4ff7fee25e",
+    "association": "BLZ",
+    "name": "Belmopan",
+    "alias": "Belmopan",
+    "evidence": "bl",
+    "regional": false
+  },
+  "4da1686a0e6f3c12626c": {
+    "id": "1e819918bd25e2a5c8c7",
+    "seed": "gc_8d3295b5-f3eb-5daf-b30c-2cb7ce1e2965",
+    "association": "GUY",
+    "name": "Slingerz FC",
+    "alias": "Slingerz Football Club",
+    "evidence": "shield",
+    "regional": true
+  },
+  "5a3c1847bffdc34abdf6": {
+    "id": "2fcc719ec9226f3fef48",
+    "seed": "gc_e537d159-f930-5c85-b11f-458cc80c6893",
+    "association": "NCA",
+    "name": "CS Sébaco",
+    "alias": "CS Sébaco",
+    "evidence": "ni",
+    "regional": false
+  },
+  "656e97dc2bad2a5e2537": {
+    "id": "7183fadbf895d94e24db",
+    "seed": "gc_b3abf398-3541-5cea-b90f-777f0e34cfa7",
+    "association": "AIA",
+    "name": "Roaring Lions",
+    "alias": "Roaring Lions FC",
+    "evidence": "shield",
+    "regional": true
+  },
+  "66b6adb0181cd337897d": {
+    "id": "401b878a7a062a5175a6",
+    "seed": "gc_26fae141-3c34-55f4-ac9b-54db2356ae79",
+    "association": "BLZ",
+    "name": "Napoles",
+    "alias": "Napoles",
+    "evidence": "bl",
+    "regional": false
+  },
+  "6c60f6a543c41062f5ad": {
+    "id": "d451751516b753f4e383",
+    "seed": "gc_9276cde1-644b-5139-800c-c3a5b404b5c3",
+    "association": "NCA",
+    "name": "UNAN Managua",
+    "alias": "UNAN Managua",
+    "evidence": "ni",
+    "regional": false
+  },
+  "6cd41d53d7162c124f61": {
+    "id": "5e442a99c578bfc7bb79",
+    "seed": "gc_bd8d00ec-6384-5554-9bbd-19dcbd672296",
+    "association": "HAI",
+    "name": "Cavaly AS",
+    "alias": "Cavaly AS",
+    "evidence": "ha",
+    "regional": false
+  },
+  "6e4c51c48f1d18fec169": {
+    "id": "2f9bb224999aad34df58",
+    "seed": "gc_6f1fa24a-81ea-50f2-84ba-c2b23aa4a6af",
+    "association": "NCA",
+    "name": "Managua",
+    "alias": "Managua FC",
+    "evidence": "ni",
+    "regional": true
+  },
+  "724069dc617fbbbd5026": {
+    "id": "92185401b0747999ce00",
+    "seed": "gc_a7b12b0a-a9d6-5c09-a02e-10c570065501",
+    "association": "SUR",
+    "name": "Flora",
+    "alias": "Flora",
+    "evidence": "su",
+    "regional": false
+  },
+  "745b758db93dbdc6838b": {
+    "id": "776b825ca0d1e38c08f4",
+    "seed": "gc_91dec570-0ec5-5d93-acb2-07d331a60c19",
+    "association": "BLZ",
+    "name": "Progresso",
+    "alias": "Progresso",
+    "evidence": "bl",
+    "regional": false
+  },
+  "7519aaae4b405b456b79": {
+    "id": "9f0bda4f0c3fb502ca16",
+    "seed": "gc_d9e6a3c0-6f99-5d2e-b594-cfc7d189cb37",
+    "association": "PUR",
+    "name": "Metropolitan FA",
+    "alias": "Metropolitan FA",
+    "evidence": "shield",
+    "regional": true
+  },
+  "7d98313d5fdf432c07d3": {
+    "id": "8ac8b00126083822bb98",
+    "seed": "gc_16738395-9478-510b-b93d-b002a471185d",
+    "association": "CUW",
+    "name": "Undeba",
+    "alias": "Undeba",
+    "evidence": "cu",
+    "regional": false
+  },
+  "7dadaf80afc5d21c2d9b": {
+    "id": "08953be21c99f316d0ea",
+    "seed": "gc_9a37ab4e-d1d1-56d8-aa5c-08ec89196112",
+    "association": "BLZ",
+    "name": "Wagiya",
+    "alias": "Wagiya",
+    "evidence": "bl",
+    "regional": false
+  },
+  "7f70187965ef10c4cbfc": {
+    "id": "144011640491edd165fb",
+    "seed": "gc_64876fcc-501d-50e1-839c-91eed683de72",
+    "association": "LCA",
+    "name": "La Clery",
+    "alias": "La Cleary",
+    "evidence": "shield",
+    "regional": true
+  },
+  "8033bae04e2c062b621c": {
+    "id": "eab4ceb63e625f48dffc",
+    "seed": "gc_a7c735fa-8907-5033-a787-e5f671f170cb",
+    "association": "NCA",
+    "name": "ART Jalapa",
+    "alias": "ART Jalapa",
+    "evidence": "ni",
+    "regional": false
+  },
+  "80e1c3c05826113d4a03": {
+    "id": "52a51bcabe00e278cbec",
+    "seed": "gc_bd2a195c-dec5-58aa-b7a7-1dcd62da7d02",
+    "association": "CUW",
+    "name": "Jong Holland",
+    "alias": "Jong Holland",
+    "evidence": "cu",
+    "regional": false
+  },
+  "82008dd4ef8217a698c2": {
+    "id": "63daed9ab553540a0bec",
+    "seed": "gc_0a47bea9-abcb-529b-8132-57ff7d0950cc",
+    "association": "CAY",
+    "name": "Elite SC",
+    "alias": "Elite Sports Club",
+    "evidence": "shield",
+    "regional": true
+  },
+  "898789d1344e46c5839f": {
+    "id": "ddbe2741f501f0ae3afb",
+    "seed": "gc_51e26750-27e9-575a-aa04-c1665e3ceb2f",
+    "association": "VIN",
+    "name": "North Leeward Predators",
+    "alias": "North Leeward Predators FC",
+    "evidence": "shield",
+    "regional": true
+  },
+  "8f26394a441ad8665365": {
+    "id": "59ba57f7ec55db1adc08",
+    "seed": "gc_680ded23-5c97-5225-a221-61561a4b2261",
+    "association": "HAI",
+    "name": "AS Capoise",
+    "alias": "AS Capoise",
+    "evidence": "ha",
+    "regional": true
+  },
+  "96409696ce58611047c5": {
+    "id": "6a240c62a239e7af71d9",
+    "seed": "gc_56a1defb-f2cc-5c75-9baf-f5ec4baec6bb",
+    "association": "DMA",
+    "name": "Dublanc FC",
+    "alias": "Dublanc FC",
+    "evidence": "shield",
+    "regional": true
+  },
+  "976d2f9a457663301b7b": {
+    "id": "4bdcf321f71da5995bff",
+    "seed": "gc_e1055ebf-bdb4-52b1-9582-710fbb7af8d6",
+    "association": "BLZ",
+    "name": "Port Layola",
+    "alias": "Port Layola",
+    "evidence": "bl",
+    "regional": false
+  },
+  "9b78649316233b415bbe": {
+    "id": "8ee7890c03063d4c2f5d",
+    "seed": "gc_12aaaa69-8ba6-529e-bf8b-da3b520e6dc5",
+    "association": "SUR",
+    "name": "SV Robinhood",
+    "alias": "SV Robinhood",
+    "evidence": "shield",
+    "regional": true
+  },
+  "a75d19a9de942d4e3f89": {
+    "id": "981c6156a670209e5e4d",
+    "seed": "gc_9e2d815d-39ce-58b0-a150-051ad7ea4097",
+    "association": "SXM",
+    "name": "SCSA Eagles",
+    "alias": "SCSA Eagles",
+    "evidence": "shield",
+    "regional": true
+  },
+  "aa8274a92b4726693f26": {
+    "id": "10d82cd86e2101990c73",
+    "seed": "gc_709018dc-e984-5c69-9e3a-d2bf609cf5eb",
+    "association": "SUR",
+    "name": "SV Transvaal",
+    "alias": "Transvaal",
+    "evidence": "su",
+    "regional": true
+  },
+  "aadfededc51c897af9bf": {
+    "id": "13ae58b70fb42b32e9ab",
+    "seed": "gc_ccdd08a8-a9bd-5baf-8faa-af9eac5cb505",
+    "association": "CUW",
+    "name": "Barber",
+    "alias": "Barber",
+    "evidence": "cu",
+    "regional": false
+  },
+  "ab30bd7ced8d7f2b5d84": {
+    "id": "7eed9587b3abc5733878",
+    "seed": "gc_f0ae5af0-8c6c-57be-a20f-f82804624cc3",
+    "association": "VGB",
+    "name": "Virgin Gorda United",
+    "alias": "Virgin Gorda United Club",
+    "evidence": "shield",
+    "regional": true
+  },
+  "b4574df8492377741a33": {
+    "id": "35aaba559e3d6c7f3c7e",
+    "seed": "gc_3eaa2c26-a657-5050-8543-07125ac158e1",
+    "association": "NCA",
+    "name": "Walter Ferretti",
+    "alias": "Walter Ferretti",
+    "evidence": "ni",
+    "regional": false
+  },
+  "b5477d4ecb41ac8df662": {
+    "id": "9eac6f0ba51ca3caa994",
+    "seed": "gc_3d635064-3367-5ace-b7be-eed08e624c52",
+    "association": "SUR",
+    "name": "Inter Moengotapoe",
+    "alias": "Inter Moengotapoe",
+    "evidence": "su",
+    "regional": false
+  },
+  "b768c771c41ce03ca15e": {
+    "id": "5fe73d976060e51b4e66",
+    "seed": "gc_605e8fe9-a748-59c4-92ee-47ced6cde904",
+    "association": "NCA",
+    "name": "Indígenas de Matagalpa",
+    "alias": "Indígenas de Matagalpa",
+    "evidence": "ni",
+    "regional": false
+  },
+  "be9ea42ef076e9d8f23f": {
+    "id": "a27e3a759a22bdfd52b2",
+    "seed": "gc_8c597e0a-3016-5f8a-9ad0-d1dafe8ddbfe",
+    "association": "SUR",
+    "name": "Leo Victor",
+    "alias": "Leo Victor",
+    "evidence": "su",
+    "regional": false
+  },
+  "c3476caf3a5a5a97d82d": {
+    "id": "26b832bf9dab2170a4a3",
+    "seed": "gc_df558c93-b7d7-5962-b26f-58a97b4a2cfa",
+    "association": "CUW",
+    "name": "Jong Colombia",
+    "alias": "Jong Colombia",
+    "evidence": "cu",
+    "regional": false
+  },
+  "ca71c35eabd4a42e9a98": {
+    "id": "5eea33a2b5a1128891a2",
+    "seed": "gc_6a4c4486-dbe4-5e4c-b074-7930b2424a46",
+    "association": "BLZ",
+    "name": "Benque Viejo United",
+    "alias": "Benque Viejo United",
+    "evidence": "bl",
+    "regional": false
+  },
+  "d360e100ee17af3bd4f0": {
+    "id": "5db5f68f8834116cb1f0",
+    "seed": "gc_5465b91c-48b3-5088-b9bc-2cd47bca71ea",
+    "association": "SUR",
+    "name": "Inter Wanica",
+    "alias": "Inter Wanica",
+    "evidence": "su",
+    "regional": false
+  },
+  "d60d1ead2db23d62c1a4": {
+    "id": "b33e28c722845a161fc1",
+    "seed": "gc_5a59d97b-2560-52d3-84c2-1240bd3771b3",
+    "association": "HAI",
+    "name": "Baltimore SC",
+    "alias": "Baltimore SC",
+    "evidence": "shield",
+    "regional": true
+  },
+  "e5045cfd1b174a049be0": {
+    "id": "8800eea5e667897db463",
+    "seed": "gc_8ed34a23-71c9-57fa-9333-47f376e95823",
+    "association": "NCA",
+    "name": "Rancho Santana FC",
+    "alias": "Rancho Santana FC",
+    "evidence": "ni",
+    "regional": false
+  },
+  "edf5b20450925ecbe2ad": {
+    "id": "abb277992b6047aa041c",
+    "seed": "gc_a4d47b26-c9da-51c3-af5c-f5882cf66443",
+    "association": "CUW",
+    "name": "Inter Willemstad",
+    "alias": "Inter Willemstad",
+    "evidence": "shield",
+    "regional": true
+  },
+  "ee91aadd3b46c7e09596": {
+    "id": "ace04a5311c1e667a74e",
+    "seed": "gc_cbb0c2dc-8ad2-5441-9f5f-387c784aa390",
+    "association": "HAI",
+    "name": "Ouanaminthe FC",
+    "alias": "Ouanaminthe FC",
+    "evidence": "ha",
+    "regional": false
+  },
+  "f033f153196aad2cda3a": {
+    "id": "77444d438c5c786310a3",
+    "seed": "gc_01c50ff0-8fd9-5005-ba62-c47e19eed09f",
+    "association": "CUW",
+    "name": "Atlétiko Saliña",
+    "alias": "Atlétiko Saliña",
+    "evidence": "cu",
+    "regional": false
+  },
+  "f15c352139c2a96eb5be": {
+    "id": "c36fbecdeeb5ffe5c32e",
+    "seed": "gc_8bacb121-0c27-5f07-8251-5a77ddef2829",
+    "association": "GRN",
+    "name": "St. John’s Sports Club",
+    "alias": "St. John’s Sports Club",
+    "evidence": "shield",
+    "regional": true
+  },
+  "f298db729933cc9945b7": {
+    "id": "8df8f03aec93f3e8a28b",
+    "seed": "gc_b7b99489-c3e9-5f5c-a18b-46229d5262af",
+    "association": "HAI",
+    "name": "Racing Club Haïtien",
+    "alias": "Racing Club Haïtien",
+    "evidence": "ha",
+    "regional": false
+  },
+  "f7079960bf26b7f9b3bf": {
+    "id": "40c2b201dd6903e71549",
+    "seed": "gc_3aceb02a-a5c0-5df0-b831-4650a2d6ca3c",
+    "association": "ARU",
+    "name": "SV Britannia",
+    "alias": "SV Britannia",
+    "evidence": "shield",
+    "regional": true
+  },
+  "fb2ceb50571eae1a045f": {
+    "id": "a47d1f70b486ea2cc042",
+    "seed": "gc_4b9efe1b-2a4a-5a7a-8b6b-72ecbfa05408",
+    "association": "SUR",
+    "name": "SV Notch",
+    "alias": "SV Notch",
+    "evidence": "su",
+    "regional": false
+  },
+  "fed3580b6f34851d4254": {
+    "id": "b30c941f965679b6d9e8",
+    "seed": "gc_9317d0dc-009e-52c3-aeb2-8ae45924d1af",
+    "association": "CUW",
+    "name": "SUBT",
+    "alias": "SUBT",
+    "evidence": "cu",
+    "regional": false
+  }
+}
