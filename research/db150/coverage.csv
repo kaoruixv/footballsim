@@ -75,8 +75,8 @@ BHR,2,feeder,2026-01-01,12,1,0
 BHR,2,feeder,2026-07-01,12,1,0
 BHU,,transition,2026-01-01,6,1,0
 BHU,,transition,2026-07-01,6,1,0
-BHU,1,league,2026-01-01,9,1,0
-BHU,1,league,2026-07-01,9,1,0
+BHU,1,league,2026-01-01,10,1,0
+BHU,1,league,2026-07-01,10,1,0
 BIH,1,league,2026-01-01,10,1,10
 BIH,1,league,2026-07-01,10,1,10
 BIH,2,league,2026-01-01,27,2,27

@@ -230,7 +230,7 @@ db.executemany('INSERT INTO club VALUES(?,?,?)',[(i,a,n) for i,(a,n) in ids.item
 db.executemany('INSERT INTO identity VALUES(?,?)',[(i,redirect.get(i,i)) for i in ids])
 db.execute('CREATE TABLE identity_resolution(raw_id TEXT PRIMARY KEY REFERENCES identity, related_id TEXT REFERENCES identity, disposition TEXT, evidence TEXT)')
 for i,r in identity_decisions['redirects'].items():
-    db.execute('INSERT INTO identity_resolution VALUES(?,?,?,?)',(i,r['target'],'alias',json.dumps(r)))
+    db.execute('INSERT INTO identity_resolution VALUES(?,?,?,?)',(i,r['target'],'academy-alias-review' if r.get('eligibility') else 'alias',json.dumps(r)))
 for i,r in confirmed_reserves.items():
     db.execute('INSERT INTO identity_resolution VALUES(?,?,?,?)',(i,r['parent'],'reserve-no-promotion',json.dumps(r)))
 for r in identity_decisions['distinct']:

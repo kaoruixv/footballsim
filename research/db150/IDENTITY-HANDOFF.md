@@ -11,21 +11,21 @@ candidate catalogue kept separate from approved crest links.
 - All 15 original simultaneous league/feeder overlaps are resolved; raw reports
   remain in observation and the date-specific decision/source is recorded in
   membership_decision. No projected promotion is inferred as a dated fact.
-- Six explicit crosswalk links (Singapore plus five Chinese club aliases);
+- Seven explicit crosswalk links (Singapore, five Chinese club aliases and the Bhutan academy);
   source and stable raw keys retained. The Chinese 2026 calendar fields are
   retrospective membership, not opening-day proof.
 - Four Danish documented reserve teams stay separate from first teams.
 - Trostianets (Sumy and Volyn), Mosonmagyaróvár senior/II, and Næsby national/local
   teams are distinct; the latter two reserve eligibility remains under review.
   No additional artwork inheritance is authorized for these distinctions.
-- Of 50 previous held raw IDs, 15 released; 35 remain excluded from start
+- Of 50 previous held raw IDs, 17 released; 33 remain excluded from start
   membership. Of these, 13 retired Portugal placements and 10 association
   registry exclusions (7 NMI, 3 ZAN) are intentional historical/registry
   exclusions, not unresolved duplicate identities.
-- Remaining 12 identity holds: 10 Danish tier-specific records whose senior,
-  reserve or season-transition mapping is not independently proven, and 2
-  Bhutan academy entries whose team continuity across age cohorts remains
-  unverified. Keep raw keys and source references; never infer player,
+- Remaining 10 identity holds: Danish tier-specific records whose senior,
+  reserve or season-transition mapping is not independently proven. The Bhutan
+  academy continuity is established only for the Premier League team entry;
+  development eligibility and player cohort continuity remain under review. Keep raw keys and source references; never infer player,
   promotion, rating or crest eligibility from a name match. Four Greek local
   homonym groups still appear in review.csv but are not mapped as one club.
 

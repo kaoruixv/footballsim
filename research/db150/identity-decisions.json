@@ -53,6 +53,18 @@
         "https://news.bjd.com.cn/2026/04/14/11687183.shtml"
       ],
       "release_held": true
+    },
+    "97c1e638a525b93af12a": {
+      "target": "323c4cbe41c50d7f2530",
+      "reason": "BFF names the 2025 and 2026 Premier League entrants BFF Academy; the same May 5 2026 fixture is named BFF Academy U19 by ScoresFeed and BFF Academy by RSSSF. Retain the 2025 academy key, not an independent senior club or assumed continuity of its players.",
+      "sources": [
+        "https://bhutanfootball.org/paro-fc-crowned-champions-as-the-bob-bhutan-premier-league-2025-concludes/",
+        "https://bhutanfootball.org/bob-premier-league-2026-brings-together-clubs/",
+        "https://www.rsssf.org/tablesb/bhutan2026.html",
+        "https://www.scoresfeed.com/bhutan-national-league/bff-academy-u-19-vs-ugyen-academy-2026-05-05/live-scores/"
+      ],
+      "release_held": true,
+      "eligibility": "development-review; no independent senior promotion or continental rights inferred"
     }
   },
   "reserves": {
