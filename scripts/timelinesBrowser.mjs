@@ -1,3 +1,4 @@
+import {openGroupAFirstFixture} from './fixtureNavigation.mjs'
 // Production build, ephemeral browser profile. No requests to the public game.
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
@@ -86,7 +87,7 @@ try{
   assert.deepEqual(await save(),played)
   console.log('Stage 4B journal, rename, checkpoint and exact fixture replay passed')
   await click(/All Fixtures \(/)
-  await click(/Group A.*MD 1/i)
+  await openGroupAFirstFixture(p)
   p.on('dialog',d=>d.accept())
   await p.getByLabel('Home Score',{exact:true}).fill('17')
   await click('Save Score & Stats')

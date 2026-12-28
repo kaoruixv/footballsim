@@ -3,6 +3,7 @@ import React from 'react';
 import { displayMatchVenue } from '../engine/matchVenue';
 import { Match, Nation, Tournament } from '../types';
 import {FixtureScoreline} from './FixtureScoreline';
+import {NationEntityLink} from './NationEntityLink';
 import { NationFlag } from './NationFlag';
 
 interface MatchCardProps {
@@ -11,6 +12,7 @@ interface MatchCardProps {
   year?: number;
   tournament?: Tournament;
   onClick?: () => void;
+  onInspectNation?: (id:string)=>void;
   selected?: boolean;
   compact?: boolean;
 }
@@ -21,6 +23,7 @@ export const MatchCard: React.FC<MatchCardProps> = ({
   nations,
   year,
   onClick,
+  onInspectNation,
   selected = false,
   compact = false,
 }) => {
@@ -54,17 +57,21 @@ export const MatchCard: React.FC<MatchCardProps> = ({
           ? `${match.groupName ?? 'Group'}${match.matchday ? ` · MD ${match.matchday}` : ''}${match.matchYear ? ` · ${match.matchYear}` : ''}`
           : `${KNOCKOUT_LABELS[match.stage] ?? match.stage}${match.matchYear ? ` · ${match.matchYear}` : ''}`;
 
+  const open=home&&away?onClick:undefined;
+  const score=<><span>{match.played ? `${match.homeScore} - ${match.awayScore}` : 'vs'}</span>
+    {match.homePen !== null && match.homePen !== undefined && <span className="block text-[9px] font-semibold text-amber-ink">({match.homePen}-{match.awayPen}p)</span>}
+    {match.decidedBy === 'REPLAY' && match.replayScore && <span className="block text-[9px] font-semibold text-sky-ink">(RPL {match.replayScore})</span>}</>
+  const scoreClass="fixture-score min-w-[54px] rounded border border-line bg-canvas px-2 py-0.5 text-center font-mono-num text-xs font-extrabold text-heading";
   return (
-    <button
-      onClick={onClick}
-      disabled={!home || !away || !onClick}
+    <div
+      onClick={open}
       className={`fixture-tile w-full rounded-md border p-2.5 text-left transition ${
         selected
           ? 'border-accent bg-gradient-to-b from-raised to-surface shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_4px_12px_rgba(124,92,255,0.2)]'
           : match.isUpset
             ? 'border-amber-500/45 bg-gradient-to-b from-raised to-inset shadow-[inset_0_1px_0_rgba(251,191,36,0.08),0_4px_10px_rgba(0,0,0,0.4)] hover:border-amber-400'
             : 'fm-card hover:border-line'
-      } ${onClick ? 'cursor-pointer' : 'cursor-default'}`}
+      } ${open ? 'cursor-pointer' : 'cursor-default'}`}
     >
       <div className="mb-1.5 flex items-center justify-between gap-2 text-[10px] text-muted">
         <span className="truncate font-semibold uppercase tracking-wider">{stageTag}</span>{match.legacyDetailsUnavailable?<span>Legacy player details unavailable</span>:match.stats?.teamOnly?<span>Team score only</span>:null}
@@ -91,33 +98,17 @@ export const MatchCard: React.FC<MatchCardProps> = ({
         </div>
       </div>
 
-      <FixtureScoreline home={<div
-          className={`flex items-center justify-end gap-1.5 truncate text-xs ${
-            homeWon ? 'font-bold text-heading' : 'font-medium text-ink'
-          }`}
-        >
-          <span className="truncate">{home?.name ?? 'TBD'}</span>
-          <NationFlag nation={home} year={effectiveYear} size="xs" />
-        </div>} score={<div className="fixture-score min-w-[54px] rounded border border-line bg-canvas px-2 py-0.5 text-center font-mono-num text-xs font-extrabold text-heading">
-          {match.played ? `${match.homeScore} - ${match.awayScore}` : 'vs'}
-          {match.homePen !== null && match.homePen !== undefined && (
-            <div className="text-[9px] font-semibold text-amber-ink">
-              ({match.homePen}-{match.awayPen}p)
-            </div>
-          )}
-          {match.decidedBy === 'REPLAY' && match.replayScore && (
-            <div className="text-[9px] font-semibold text-sky-ink">
-              (RPL {match.replayScore})
-            </div>
-          )}
-        </div>} away={<div
-          className={`flex items-center justify-start gap-1.5 truncate text-xs ${
-            awayWon ? 'font-bold text-heading' : 'font-medium text-ink'
-          }`}
-        >
-          <NationFlag nation={away} year={effectiveYear} size="xs" />
-          <span className="truncate">{away?.name ?? 'TBD'}</span>
-        </div>}/>
+      <FixtureScoreline home={<NationEntityLink nation={home} inspect={onInspectNation}
+          className={'flex min-w-0 items-center justify-end gap-1.5 text-xs '+(homeWon?'font-bold':'font-medium')}>
+          <span className="truncate">{home?.name??'TBD'}</span><NationFlag nation={home} year={effectiveYear} size="xs"/>
+        </NationEntityLink>}
+        score={open?<button type="button" className={scoreClass} aria-label={'Open match: '+home!.name+' vs '+away!.name}
+          onClick={event=>{event.stopPropagation();open()}}>{score}</button>:<span className={scoreClass}>{score}</span>}
+        away={<NationEntityLink nation={away} inspect={onInspectNation}
+          className={'flex min-w-0 items-center justify-start gap-1.5 text-xs '+(awayWon?'font-bold':'font-medium')}>
+          <NationFlag nation={away} year={effectiveYear} size="xs"/><span className="truncate">{away?.name??'TBD'}</span>
+        </NationEntityLink>}/>
+
 
       {match.played && !compact && (homeGoals.length > 0 || awayGoals.length > 0) && (
         <div className="mt-2 grid grid-cols-2 gap-3 border-t border-line pt-1.5 text-[10px] text-muted">
@@ -201,6 +192,6 @@ export const MatchCard: React.FC<MatchCardProps> = ({
           )}
         </div>
       )}
-    </button>
+    </div>
   );
 };

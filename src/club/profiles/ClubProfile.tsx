@@ -6,9 +6,9 @@ import {ColumnSorting} from '../../components/ColumnSort'
 import {useEffect,useMemo,useState} from 'react';
 import {EditionRecords} from '../../components/EditionRecords';
 import {NationFlag} from '../../components/NationFlag';
-import {UEFA_NATIONS} from '../../data/nations/uefa';
+import {ALL_NATION_LIST} from '../../data/nations';
+import {AssociationLink,ClubLink,CompetitionLink,GroundLink} from './context';
 import {reserveIdentity} from '../../engine/club/reserveIdentity';
-import {Crest} from '../Crest';
 import {databaseVersion} from '../database';
 import {type Squad,type Evidence} from '../contract';
 import {ClubRecord} from './ClubRecord';
@@ -21,7 +21,7 @@ const source=(url:string,label='Source')=><a className="text-accent-ink underlin
 const unknown='Unknown';
 function GroundInfo({ground}:{ground:Ground}){
   return <div className="rounded border border-line p-2 text-xs">
-    <strong className="text-sm">{ground.name}</strong>
+    <strong className="text-sm"><GroundLink ground={ground}/></strong>
     <p>{[ground.city,ground.country].filter(Boolean).join(', ')||'Location unknown'} · Capacity {ground.capacity?.toLocaleString()??unknown}</p>
     {ground.coordinates?<p>Approx. coordinates: {ground.coordinates.join(', ')} · {ground.coordinateSource?.startsWith('https://')?source(ground.coordinateSource,'Coordinate source'):ground.coordinateSource}</p>:<p>Coordinates unknown</p>}
     {source(ground.source)}{ground.capacitySource&&<> · {source(ground.capacitySource,'Capacity source')}</>}
@@ -39,7 +39,7 @@ export function ClubProfile({club,scope,data}:{club:ProfileClub;scope:ProfileSco
   const publishedSquad=squadAtStart(profile,start);
   const catalogueEntries=scope.catalogue?.competitions.filter(e=>e.members?.some(c=>c.id===club.id)&&e.tier!==null);
   const assoc=profile?.association??('association' in club?club.association:scope.association);
-  const nation=UEFA_NATIONS.find(n=>n.code===assoc);
+  const nation=ALL_NATION_LIST.find(n=>n.code===assoc);
   const confirmed=referenceGround(data?.data,timeline?.date??start);
   const [selection,select]=useState<{code:string;season:string;match:string}>()
   const setSelected=({edition,fixture}:(typeof record.played)[number])=>select({code:edition.competition,season:edition.season,match:fixture.id})
@@ -71,18 +71,18 @@ export function ClubProfile({club,scope,data}:{club:ProfileClub;scope:ProfileSco
     const recorded=recordedVenue(profile,edition.competition,f);
     const venue=home&&!f.neutral?referenceGround(data?.data,f.date):undefined;
     return <li key={edition.competition+'/'+edition.season+'/'+f.id} className="rounded border border-line p-2">
-      <p className="text-xs text-muted">{f.date??'Date unknown'} · {record.title(edition.competition)} · {f.source==='scheduled'?(f.publishedDate?'Published fixture':'Scheduled (date/pairing may be simulated)'):f.source}</p>
-      <div className="mt-1 flex flex-wrap items-center justify-between gap-1"><span className="inline-flex min-w-0 items-center gap-1"><Crest club={opponent}/>{opponent?.name??unknown} ({f.neutral?'N':home?'H':'A'})</span><strong>{f.score?(home?f.score.hg+' – '+f.score.ag:f.score.ag+' – '+f.score.hg):'vs'}</strong></div>
+      <p className="text-xs text-muted">{f.date??'Date unknown'} · <CompetitionLink code={edition.competition} season={edition.season} label={record.title(edition.competition)}/> · {f.source==='scheduled'?(f.publishedDate?'Published fixture':'Scheduled (date/pairing may be simulated)'):f.source}</p>
+      <div className="mt-1 flex flex-wrap items-center justify-between gap-1"><span className="inline-flex min-w-0 items-center gap-1"><ClubLink club={opponent}/> ({f.neutral?'N':home?'H':'A'})</span><strong>{f.score?(home?f.score.hg+' – '+f.score.ag:f.score.ag+' – '+f.score.hg):'vs'}</strong></div>
       <button type="button" className="fm-btn mt-1" onClick={()=>setSelected({edition,fixture:f})}
         aria-label={'Match details · '+(opponent?.name??unknown)+' · '+(f.date??'Date unknown')}>Match details</button>
-      {recorded?<p className="text-xs">Match venue · {source(recorded.source,recorded.name)}</p>:venue&&<p className="text-xs text-muted">Home ground reference · {venue.name} · Match venue unconfirmed</p>}
+      {recorded?<p className="text-xs">Match venue · {source(recorded.source,recorded.name)}</p>:venue&&<p className="text-xs text-muted">Home ground reference · <GroundLink ground={venue}/> · Match venue unconfirmed</p>}
     </li>;
   })}</ul>:<p className="text-xs text-muted">No available records.</p>;
   return <div className="grid gap-3 pt-3">
-    <div className="flex flex-wrap items-center gap-2 text-xs text-muted">{nation&&<NationFlag nation={nation} size="xs" year={Number((timeline?.date??start??'2026').slice(0,4))}/>}<span>{nation?.name??assoc??unknown}</span><span>·</span><span>Founded {profile?.founded??unknown}</span><span>·</span><span>{confirmed?.city??profile?.city??'City unknown'}</span></div>
+    <div className="flex flex-wrap items-center gap-2 text-xs text-muted"><AssociationLink code={assoc} label={nation?.name??assoc??unknown}><span className="inline-flex items-center gap-2">{nation&&<span aria-hidden="true"><NationFlag nation={nation} size="xs" year={Number((timeline?.date??start??'2026').slice(0,4))}/></span>} {nation?.name??assoc??unknown}</span></AssociationLink><span>·</span><span>Founded {profile?.founded??unknown}</span><span>·</span><span>{confirmed?.city??profile?.city??'City unknown'}</span></div>
     {side&&<p className="text-sm"><strong>{side.kind==='youth'?'Youth team':side.kind+' team'}</strong>
-      {parent&&<> · Parent club {parent.name}</>}</p>}
-    <p className="text-sm"><strong>Current competition</strong> · {record.current.map(e=>record.title(e.competition)+' · '+e.season).join(', ')||catalogueEntries?.map(e=>e.title+' · '+e.season+' (snapshot membership)').join(', ')||scope.competitionTitle||'Not available in this timeline'}</p>
+      {parent&&<> · Parent club <ClubLink club={parent} crest={false}/></>}</p>}
+    <p className="text-sm"><strong>Current competition</strong> · {record.current.length?record.current.map((e,i)=><span key={e.competition}>{i?', ':''}<CompetitionLink code={e.competition} season={e.season} label={record.title(e.competition)}/> · {e.season}</span>):catalogueEntries?.length?catalogueEntries.map((e,i)=><span key={e.competition}>{i?', ':''}<CompetitionLink code={e.competition} season={e.season} label={e.title}/> · {e.season} (snapshot membership)</span>):scope.competitionTitle?<CompetitionLink code={scope.competition} label={scope.competitionTitle}/>:'Not available in this timeline'}</p>
     {!data?<p role="status" className="text-xs text-muted">Loading identity and venue records…</p>:data.error?<p role="alert" className="text-xs text-muted">Could not load profile database. Timeline records remain available.</p>:!profile?<p className="text-xs text-muted">No supplementary identity record.</p>:(profile.identitySource||profile.identityEvidence?.length)?<p className="text-xs text-muted">{profile.identitySource&&<>{source(profile.identitySource.url,'Undated identity catalogue')} · {profile.identitySource.path}. </>}{profile.identityEvidence?.map(e=><span key={e.field}>{source(e.url,e.field==='founded'?'Founding year source':'City source')} · {e.path}. </span>)}Identity fields are not verified at the selected start.</p>:null}
     <nav aria-label="Club profile sections" className="flex flex-wrap gap-2">{['Overview','Squad','Fixtures','History','Stadium','UEFA'].map(name=><button type="button" key={name} className="fm-btn" aria-pressed={section===name} onClick={()=>setSection(name)}>{name}</button>)}</nav>
     {section==='Overview'&&<>
@@ -109,7 +109,7 @@ export function ClubProfile({club,scope,data}:{club:ProfileClub;scope:ProfileSco
     {section==='Fixtures'&&<Schedule id={club.id} record={record} today={timeline?.date} data={data?.data} open={setSelected}/>}
     {edition&&fixture&&<ProfileMatch fixture={fixture} edition={edition} state={record.state} busy={scope.busy}
       close={()=>select(undefined)} {...matchControls(edition,fixture,record.state,active?scope.act:undefined)}/>}
-    {section==='History'&&<><h3 className="font-bold">Honours in this timeline</h3>{record.honours.length?<ul>{record.honours.map(e=><li key={e.competition+'/'+e.season+'/'+(e.period??'')}>{record.title(e.competition)} · {e.season}{e.period?' · '+(e.period==='opening'?'Apertura':e.period==='closing'?'Clausura':e.period):''}</li>)}</ul>:<p className="text-xs text-muted">No completed titles recorded in this timeline.</p>}
+    {section==='History'&&<><h3 className="font-bold">Honours in this timeline</h3>{record.honours.length?<ul>{record.honours.map(e=><li key={e.competition+'/'+e.season+'/'+(e.period??'')}><CompetitionLink code={e.competition} season={e.season} label={record.title(e.competition)}/> · {e.season}{e.period?' · '+(e.period==='opening'?'Apertura':e.period==='closing'?'Clausura':e.period):''}</li>)}</ul>:<p className="text-xs text-muted">No completed titles recorded in this timeline.</p>}
       {profile?.history&&<section className="rounded bg-inset p-3 text-sm">
         <h3 className="font-bold">Historical league finishes</h3>
         <table className="fm-data my-2 w-full text-xs"><thead><tr><th>Season</th><th>League</th><th>Place</th></tr></thead>
@@ -122,7 +122,7 @@ export function ClubProfile({club,scope,data}:{club:ProfileClub;scope:ProfileSco
         <ul>{profile.honours.titles.map(title=><li key={title}>{title}</li>)}</ul>
         {source(profile.honours.source,'Honours source')}
       </div>}
-      {record.current[0]||record.leagues.at(-1)?<ClubRecord profileRows={record.rows} id={club.id} state={record.state} current={(record.current[0]??record.leagues.at(-1))!} packs={record.packs}/>:<EditionRecords rows={record.rows}/>}</>}
+      {record.current[0]||record.leagues.at(-1)?<ClubRecord profileRows={record.rows} id={club.id} state={record.state} current={(record.current[0]??record.leagues.at(-1))!} packs={record.packs}/>:<EditionRecords rows={record.rows} renderName={r=>{const e=record.editions.find(e=>e.competition+'/'+e.season===r.key);return e?<CompetitionLink code={e.competition} season={e.season} label={r.name}/>:r.name}}/>}</>}
     {section==='Stadium'&&<><h3 className="font-bold">Sourced ground history</h3>{profile?.grounds?.length?profile.grounds.map((g,i)=>{const venue=data?.data?.venues[g.venue];return venue&&<div key={g.venue+i}><p className="mb-1 text-xs font-semibold capitalize">{g.kind} · {g.from??'Start unknown'} – {g.until??(g.kind==='former'?'End unknown':'end unrecorded')}</p><GroundInfo ground={venue}/></div>}):<p className="text-xs text-muted">No verified ground history.</p>}
       {profile?.providerGrounds?.length||profile?.groundObservation?<><h3 className="font-bold">Undated stadium observations</h3><p className="text-xs text-muted">Squad headers and season catalogues may reflect a later ground or capacity. These are references, not confirmed venues at the selected date.</p>{profile.providerGrounds?.map((g,i)=><GroundInfo key={i} ground={g}/>)}{profile.groundObservation&&<p className="text-xs">{profile.groundObservation} · {source(profile.identitySource!.url,'Archived club catalogue')}</p>}</>:<p className="text-xs text-muted">No additional ground observations.</p>}</>}
     {section==='UEFA'&&<><h3 className="font-bold">UEFA coefficient history</h3>{record.coefficients?<><p className="text-sm">Settled coefficient: <strong>{record.coefficients.scores[club.id]?.toFixed(3)??unknown}</strong> · Earned points: {record.coefficients.earned[club.id]?.toFixed(3)??unknown}</p><p className="text-xs text-muted">Association minimum may apply. Missing club-year data is unknown, not zero.</p><ColumnSorting rows={[...Array.from(record.coefficients.annual.entries()).sort((a,b)=>b[0]-a[0]).map(([year,s])=>({year,points:s.clubs[club.id],current:false})),...(!record.coefficients.annual.has(record.coefficients.currentYear)?[{year:record.coefficients.currentYear,points:record.coefficients.current?.clubs[club.id],current:true}]:[])]} keys={[r=>r.year,r=>r.points]}>{sort=><table className="fm-data w-full text-xs"><thead><tr>{sort.header('Season',0)}{sort.header('Recorded points',1)}</tr></thead><tbody>{sort.ordered.map(({row:r})=><tr key={r.year}><td>{r.year}/{String(r.year+1).slice(-2)}{r.current?' (current)':''}</td><td>{r.points?.toFixed(3)??'—'}</td></tr>)}</tbody></table>}</ColumnSorting></>:<p>Coefficient data unavailable before selecting a timeline.</p>}</>}

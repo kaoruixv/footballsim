@@ -47,7 +47,7 @@ try{
    }
    await p.getByText(/^UEFA access ·/).click();await p.getByText('How UEFA coefficients work').click();await fits();
    assert.equal(profileRequests.length,0,'profile data fetched before opening profile');
-   const opener=p.locator('.club-standings tbody tr').first().getByRole('button');
+   const opener=p.locator('.club-standings tbody').getByRole('button',{name:/^View profile for Arsenal\b/});
    await opener.click();
    const profile=p.getByRole('dialog',{name:/^Club profile:/});await profile.waitFor();
    const inspectMatch=async()=>{
@@ -55,11 +55,23 @@ try{
      await trigger.click();
      const dialog=p.getByRole('dialog',{name:'Club match centre'});
      await dialog.waitFor();await fits();
-     assert.equal(await dialog.getByRole('button',{name:/Edit result|Play match|Regen|View profile for/}).count(),0);
+     assert.equal(await dialog.getByRole('button',{name:/Edit result|Play match|Regen/}).count(),0);
      await p.keyboard.press('Escape');
      await dialog.waitFor({state:'hidden'});
      assert(await trigger.evaluate(el=>document.activeElement===el));
    };
+   // Internal links open a nested view without replacing the source profile.
+   await profile.getByRole('button',{name:'England',exact:true}).click();
+   const association=p.getByRole('dialog',{name:'Association: England'});
+   await association.getByRole('heading',{name:'Domestic competitions'}).waitFor();
+   await association.getByRole('button',{name:'Premier League',exact:true}).click();
+   const linked=p.getByRole('dialog',{name:'Competition: Premier League'});
+   await linked.getByLabel('Linked competition season').waitFor();
+   await linked.getByRole('button',{name:'Back to previous profile'}).click();
+   await linked.waitFor({state:'hidden'});
+   await p.keyboard.press('Escape');
+   await association.waitFor({state:'hidden'});
+   assert(await profile.isVisible());
    await profile.getByText('Results behind this form').click();
    await inspectMatch();
    await fits();
@@ -96,7 +108,14 @@ try{
    const competition=profile.getByLabel('Filter profile fixtures by competition');
    await competition.selectOption('ENG.1');
    await inspectMatch();
+   const compLink=schedule.locator('[data-next]').getByRole('button',{name:'Premier League',exact:true}).first();
+   await compLink.scrollIntoViewIfNeeded();
+   const scroll=await schedule.evaluate(el=>el.scrollTop);
+   await compLink.click();
+   await linked.getByLabel('Linked competition season').waitFor();
+   await p.keyboard.press('Escape');await linked.waitFor({state:'hidden'});
    assert.equal(await competition.inputValue(),'ENG.1');
+   assert.equal(await schedule.evaluate(el=>el.scrollTop),scroll);
    await profile.getByRole('button',{name:'History',exact:true}).click();
    await profile.getByText('League season results',{exact:true}).waitFor();
    await profile.getByRole('img',{name:'League position by recorded match date'}).waitFor();await fits();
@@ -200,9 +219,9 @@ try{
    await opener.click()
    await profile.getByRole('button',{name:'Fixtures',exact:true}).click()
    const next=schedule.locator('[data-next] .club-schedule-row')
-   await next.waitFor()
-   const opponent=(await next.getAttribute('aria-label')).split(' · ')[1]
-   await next.click()
+   const opponent=await next.getByRole('button',{name:/^View profile for /}).getAttribute('aria-label')
+   assert(opponent,'Next fixture must link to the opponent profile')
+   await next.getByRole('button',{name:/^Match details/}).click()
    await centre.getByRole('button',{name:'Sim Match',exact:true}).click()
    await p.getByText('Saved · Revision 8',{exact:true}).waitFor()
    await centre.getByRole('button',{name:'Edit result',exact:true}).click()
@@ -211,21 +230,22 @@ try{
    await centre.getByRole('button',{name:'Save score'}).click()
    await p.getByText('Saved · Revision 9',{exact:true}).waitFor()
    await centre.getByRole('button',{name:'Close match centre'}).click()
-   const updated=schedule.locator('.club-schedule-row').filter({hasText:opponent}).filter({hasText:/9–0|0–9/})
+   const updated=schedule.locator('.club-schedule-row')
+     .filter({has:p.getByRole('button',{name:opponent,exact:true})})
+     .getByRole('button',{name:/^Match details/}).filter({hasText:/9–0|0–9/})
    assert.equal(await updated.count(),1)
+   // The match label includes both the fixture date and the score from the club's perspective.
+   const editedMatch=await updated.getAttribute('aria-label')
+   assert.match(editedMatch,/ · (9–0|0–9)( · |$)/)
    await profile.getByRole('button',{name:'History',exact:true}).click()
    assert.match(await selected.innerText(),/9–0/)
    await profile.getByRole('button',{name:'Elo',exact:true}).click()
    await profile.getByRole('img',{name:'League elo by recorded match date'}).waitFor()
    assert.match(await selected.innerText(),/\d+\.\d Elo/)
    await fits()
-   if(width===320||width===1440){
-     const previous=await profile.getByLabel('Position history season').inputValue()
-     const club=await opener.getAttribute('aria-label')
-     await p.keyboard.press('Escape')
-     await profile.waitFor({state:'hidden'})
-     await click('+1 Season')
-     await p.getByText('Saved · Revision 10',{exact:true}).waitFor({timeout:120000})
+   const previous=await profile.getByLabel('Position history season').inputValue()
+   const club=await opener.getAttribute('aria-label')
+   const reopenEditedSeason=async()=>{
      await p.locator('.club-standings:visible').getByRole('button',{name:club,exact:true}).first().click()
      await profile.getByRole('button',{name:'History',exact:true}).click()
      await profile.getByLabel('Position history season').selectOption(previous)
@@ -233,10 +253,26 @@ try{
      await profile.getByRole('button',{name:'Fixtures',exact:true}).click()
      await profile.getByLabel('Fixture season').selectOption(previous.split('/')[1])
      assert.equal(await updated.count(),1)
+     assert.equal(await updated.getAttribute('aria-label'),editedMatch)
      assert.equal(await schedule.locator('[data-next]').count(),0)
      await inspectMatch()
      await fits()
    }
+   await p.keyboard.press('Escape')
+   await profile.waitFor({state:'hidden'})
+   await click('+1 Season')
+   const rolledOver=p.getByText('Saved · Revision 10',{exact:true})
+   await rolledOver.waitFor({timeout:120000})
+   await reopenEditedSeason()
+   await p.reload()
+   await p.getByRole('navigation',{name:'Game mode'}).getByRole('button',{name:'Clubs',exact:true}).click()
+   await p.getByText(/^Continue a timeline/).click()
+   await click(/^Club UI QA/)
+   await rolledOver.waitFor()
+   await nav.getByRole('button',{name:'Club competitions'}).click()
+   await tab.getByRole('button',{name:'Table',exact:true}).click()
+   await reopenEditedSeason()
+   console.log(width+'px · edited fixture retained after rollover and reload:',editedMatch)
    assert.deepEqual(errors,[]);
    console.log(width+'px · club shell, form, crests, match centre, edit, rankings, settings, schedule and playback passed');
   }finally{await context.close()}

@@ -39,15 +39,28 @@ try {
   assert.equal(registry.associationProfiles.length,55)
   assert.equal(registry.baselineCatalogueRows.length,550)
   assert.equal(registry.additionalCompetitionCandidates.length,94)
-  for(const start of ['2026-01-01','2026-07-01']){
+  // R3 owns eight cups. The expanded catalogue also includes regional cups and leagues.
+  const registryCodes=Object.keys(registryCompetitions)
+  assert.equal(registryCodes.length,8)
+  for(const [start,baselineCount,expandedCount] of [['2026-01-01',318,474],['2026-07-01',262,386]]){
     const index=await db.index(start)
-    const catalogue=new Set([...index.competitions,...generatedEntries(start)].map(p=>p.competition))
+    const baseline=[...index.competitions,...generatedEntries(start)].map(e=>e.competition)
+    const catalogue=new Set(baseline)
+    assert.equal(catalogue.size,baseline.length,start+' duplicate baseline IDs')
+    assert.equal(catalogue.size,baselineCount,start+' baseline catalogue')
     const missing=registry.baselineCatalogueRows.filter(r=>r.start===start&&!catalogue.has(r.competition))
     assert.deepEqual(missing,[])
-    assert.equal(generatedEntries(start,true).length-generatedEntries(start).length,start==='2026-07-01'?124:156)
-    for(const code of ['UAE.LeagueCup','KSA.1','KSA.2','BRA.1','BRA.2','EGY.1','EGY.2','KOR.1','KOR.2','TUN.1'])assert(generatedEntries(start,true).some(e=>e.competition===code))
-    if(start==='2026-07-01')for(const code of ['CHN.1','CHN.2','PNG.1'])assert(generatedEntries(start,true).some(e=>e.competition===code))
-    console.log('PASS catalogue',start,catalogue.size)
+    const expanded=[...index.competitions,...generatedEntries(start,true)].map(e=>e.competition)
+    const ids=new Set(expanded)
+    assert.equal(ids.size,expanded.length,start+' duplicate expanded IDs')
+    assert.equal(ids.size,expandedCount,start+' expanded catalogue')
+    assert.deepEqual(baseline.filter(code=>!ids.has(code)),[])
+    const additions=new Set(expanded.filter(code=>!catalogue.has(code)))
+    for(const code of [...registryCodes,'UAE.LeagueCup','KSA.1','KSA.2','BRA.1','BRA.2','EGY.1','EGY.2','KOR.1','KOR.2','TUN.1']){
+      assert(additions.has(code),start+' missing expansion '+code)
+    }
+    if(start==='2026-07-01')for(const code of ['CHN.1','CHN.2','PNG.1'])assert(additions.has(code),code)
+    console.log('PASS catalogue',start,catalogue.size,'+',additions.size,'=',ids.size)
   }
   for(const [start,codes] of [
     ['2026-01-01',['NIR.LeagueCup','POR.LeagueCup','FIN.LeagueCup','IRL.PresidentsCup']],

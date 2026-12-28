@@ -1,3 +1,4 @@
+import {RecordedPlayerLink} from './RecordedPlayerLink';
 import {MatchGoals} from './MatchGoals'
 import type {PlayerReport} from '../engine/management'
 import {MatchSheets} from './TeamEditor'
@@ -37,7 +38,7 @@ export function playbackEvents(m:Match,incidents?:MatchIncident[]){
 export function MatchReport(props:Fixture&{year:number;events?:MatchHighlight[]}){
   const {match}=props
   return <>
-    <MatchGoals match={match}/>
+    <MatchGoals match={match} names={props.nations}/>
     {match.played&&<details className="rounded-md border border-line bg-inset p-3 text-xs">
       <summary className="cursor-pointer font-bold">Match events</summary>
       <div className="mt-2 max-h-64 overflow-auto"><MatchFeed {...props}/></div>
@@ -101,7 +102,7 @@ export function MatchNumbers({match,nations,playerReport,tick=Infinity}:Fixture&
       </div>;
     })}
     {tick>=end+(match.shootout?.length??0)&&award&&<div className="match-award">
-      <Award size={22}/><div>Player of the match<b>{award.name} · {nations[award.teamId]?.code}</b>
+      <Award size={22}/><div>Player of the match<b><RecordedPlayerLink id={award.playerId} name={award.name} team={nations[award.teamId]?.name} record="Player of the match"/> · {nations[award.teamId]?.code}</b>
       <small>{award.reason}</small></div><strong>{award.rating}</strong>
     </div>}
     {(match.sheets||match.formations)&&tick>=end&&<MatchSheets report={playerReport??nationalReport(match)} names={nations}/>}

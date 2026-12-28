@@ -33,7 +33,7 @@ try{
  await click('Open timeline')
  await p.locator('dialog[aria-label="Save and recovery"]').waitFor({state:'hidden'})
  await p.keyboard.press('Escape')
- const open=async()=>{await click(/All Fixtures \(/);await p.locator('button.fixture-tile').filter({hasText:/Round of 16/i}).first().click()}
+ const open=async()=>{await click(/All Fixtures \(/);await p.locator('.fixture-tile').filter({hasText:/Round of 16/i}).first().getByRole('button',{name:/^Open match:/}).click()}
  await open()
  const read=async()=>p.getByRole('heading',{name:/^Shootout ·/i}).locator('..').innerText()
  const home=p.getByLabel('Shootout home',{exact:true}), away=p.getByLabel('Shootout away',{exact:true})

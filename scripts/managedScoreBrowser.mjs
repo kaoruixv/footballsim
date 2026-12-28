@@ -145,10 +145,10 @@ async function edit(scenario,width){
     verifyWorkloads(before);
     await click(/All Fixtures \(/);
     const target=scenario.target;
-    const tile=page.locator('button.fixture-tile').filter({hasText:scenario.tag})
+    const tile=page.locator('.fixture-tile').filter({hasText:scenario.tag})
       .filter({hasText:before.nations[target.homeId].name}).filter({hasText:before.nations[target.awayId].name});
     assert.equal(await tile.count(),1,'unique fixture card for '+scenario.label);
-    await tile.click();
+    await tile.getByRole('button',{name:/^Open match:/}).click();
     // The seeded semifinal can go to extra time. The replacement score
     // is a regulation win, so clear the separate 90-minute score first.
     const extra=page.getByLabel('Enter the 90-minute score separately');

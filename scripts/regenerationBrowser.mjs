@@ -1,3 +1,4 @@
+import {openGroupAFirstFixture} from './fixtureNavigation.mjs'
 import {preview,createServer} from 'vite'
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??'playwright')
 import assert from 'node:assert/strict'
@@ -28,7 +29,7 @@ try{
  await click('Open timeline')
  await p.locator('dialog[aria-label="Save and recovery"]').waitFor({state:'hidden'})
  await p.keyboard.press('Escape')
- const open=async()=>{await click(/All Fixtures \(/);await click(/Group A.*MD 1/i)}
+ const open=async()=>{await click(/All Fixtures \(/);await openGroupAFirstFixture(p)}
  await open()
  await click('Simulate fixture')
  const stats=p.locator('.match-numbers .comparison')

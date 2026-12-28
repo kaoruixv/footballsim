@@ -1,7 +1,7 @@
 import {useEffect,useMemo,useRef,useState} from 'react'
 import {ChevronDown} from 'lucide-react'
 import {CompetitionLogo} from '../../components/CompetitionLogo'
-import {Crest} from '../Crest'
+import {ClubLink,CompetitionLink,GroundLink} from './context'
 import type {Edition,Fixture,Pack} from '../contract'
 import {seasonLabel} from '../tableInsights'
 import {recordedVenue,referenceGround,type ProfileData} from './data'
@@ -83,25 +83,24 @@ export function Schedule({id,record,data,open,today}:{id:string;record:ReturnTyp
           const active=expanded===m.key
           return <li key={m.key} data-next={m===next||undefined} className="border-t border-line text-xs">
             <div className="flex items-center">
-              <button type="button" aria-label={['Match details',name,date??'Date unknown',title,venue,status,result,score,extras].filter(Boolean).join(' · ')}
-                className="club-schedule-row" onClick={()=>open(m)}>
+              <div className="club-schedule-row">
                 <span className="text-center tabular-nums">{date?.slice(-2)??'—'}</span>
-                <span title={title}><CompetitionLogo code={e.competition} size={18}/></span>
+                <CompetitionLink code={e.competition} season={e.season} label={title}><span title={title}><CompetitionLogo code={e.competition} size={18}/><span className="sr-only">{title}</span></span></CompetitionLink>
                 <span className="text-muted">{venue}</span>
-                <span className="min-w-0"><span className="flex items-center gap-1"><Crest club={opponent} size={18}/><strong className="truncate">{name}</strong></span>
-                  <span className="hidden truncate text-muted sm:block">{title}</span></span>
-                <span className="text-right tabular-nums">{result?<span className="club-form items-center"><b>{score}</b><span className={result}>{result}</span></span>:
+                <span className="min-w-0"><ClubLink club={opponent} size={18}/><span className="hidden text-muted sm:block"><CompetitionLink code={e.competition} season={e.season} label={title}/></span></span>
+                <button type="button" aria-label={['Match details',name,date??'Date unknown',title,venue,status,result,score,extras].filter(Boolean).join(' · ')} onClick={()=>open(m)}
+                  className="text-right tabular-nums hover:underline">{result?<span className="club-form items-center"><b>{score}</b><span className={result}>{result}</span></span>:
                   <span className={m===next?'font-bold text-accent-ink':'text-muted'}>{status}</span>}
-                  {extras&&<small className="hidden sm:block">{extras}</small>}</span>
-              </button>
+                  {extras&&<small className="hidden sm:block">{extras}</small>}</button>
+              </div>
               <button className="p-2" aria-label={'Fixture information · '+name} aria-expanded={active} onClick={()=>expand(active?'':m.key)}>
                 <ChevronDown size={15} className={active?'rotate-180':''}/></button>
             </div>
             <div hidden={!active} className="px-3 pb-2 text-muted">
-              <p>{date??'Date unknown'} · {title} · {name} · {status}</p>
+              <p>{date??'Date unknown'} · <CompetitionLink code={e.competition} season={e.season} label={title}/> · <ClubLink club={opponent} crest={false}/> · {status}</p>
               <p>{[f.publishedPairing&&!f.publishedDate&&!f.score?'Provisional date':undefined,f.stage,f.round&&'Matchday '+f.round,f.leg&&'Leg '+f.leg,extras,f.originalDate&&'Moved from '+f.originalDate].filter(Boolean).join(' · ')}</p>
               {recorded?<a href={recorded.source} target="_blank" rel="noreferrer" className="underline">{recorded.name}</a>:
-                ground&&<p>Home ground reference · {ground.name} · Match venue unconfirmed</p>}
+                ground&&<p>Home ground reference · <GroundLink ground={ground}/> · Match venue unconfirmed</p>}
             </div>
           </li>
         })}</ul>

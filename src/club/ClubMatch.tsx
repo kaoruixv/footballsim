@@ -12,7 +12,7 @@ import type {State} from '../engine/club/types';
 import type {Match} from '../types';
 import type {Club,Edition,Fixture,Score} from './contract';
 import {Crest} from './Crest';
-import {ClubLink} from './profiles/context';
+import {ClubLink,CompetitionLink,GroundLink} from './profiles/context';
 import {useProfileData,referenceGround,recordedVenue} from './profiles/data';
 
 const team=(club?:Club)=> <ClubLink className="club-side min-w-0" club={club}/>;
@@ -81,7 +81,7 @@ export function ClubMatchCentre({fixture:f,edition,state,close,edit,regenerate,p
   return <Modal title="Club match centre" onClose={close} className="match-room club-match-centre">
       <div className="match-layout">
         <header className="scoreboard">
-          <div className="competition-line"><div>{edition.competition} · {edition.season}<small>{f.historicalUnknown&&!f.publishedDate?'Date unknown':f.date??'Date unknown'} · {fixtureStatus(f)}{f.seededClub&&' · Seeded slot: '+edition.clubs[f.seededClub]?.name}</small></div><button onClick={close} aria-label="Close match centre"><X size={19}/></button></div>
+          <div className="competition-line"><div><CompetitionLink code={edition.competition} season={edition.season} label={edition.competition}/> · {edition.season}<small>{f.historicalUnknown&&!f.publishedDate?'Date unknown':f.date??'Date unknown'} · {fixtureStatus(f)}{f.seededClub&&' · Seeded slot: '+edition.clubs[f.seededClub]?.name}</small></div><button onClick={close} aria-label="Close match centre"><X size={19}/></button></div>
           <div className="scores">
             <div><ClubLink className="flex-col text-center" size={44} club={f.historicalUnknown&&!f.publishedDate&&!f.publishedPairing?undefined:edition.clubs[f.home]}/></div>
             <div><strong>{f.historicalUnknown?'—':f.score?f.score.hg+' – '+f.score.ag:'vs'}</strong><small>{status}</small>{f.score?.kicks&&<b>Pen. {f.score.kicks.join('–')}</b>}{first&&f.score&&<b>Aggregate {first.ag+f.score.hg}–{first.hg+f.score.ag}</b>}</div>
@@ -117,7 +117,7 @@ export function ClubMatchCentre({fixture:f,edition,state,close,edit,regenerate,p
             {managing&&editor(edition.clubs[side])}
           </details>}
           {tab==='Overview'&&<div className="p-3 text-sm text-muted">{f.historicalUnknown?status:f.score?(match?.stats?(f.players?'Simulated match · Individual report available.':'Team simulation · No individual match report available.'):'Team-level result · No individual match report available.'):status}{f.score?.regulation&&<p>90 minutes · {f.score.regulation.join(' – ')}</p>}{match?.stats&&<p>Events and statistics are simulated from the result.</p>}<p className="mt-2">{f.neutral?'Neutral site · ':''}Match venue: {recorded?<a className="underline" href={recorded.source} target="_blank" rel="noreferrer">{recorded.name} ↗</a>:'not recorded.'}</p>
-            {!recorded&&reference&&<p>{ground?'Home ground reference':'Undated home ground observation'} (not a confirmed match venue): {[reference.name,reference.city,reference.capacity&&reference.capacity.toLocaleString()+' seats',reference.coordinates?.join(', ')].filter(Boolean).join(' · ')} · <a className="underline" href={reference.source} target="_blank" rel="noreferrer">Source ↗</a></p>}
+            {!recorded&&reference&&<p>{ground?'Home ground reference':'Undated home ground observation'} (not a confirmed match venue): <GroundLink ground={reference}/> · {[reference.city,reference.capacity&&reference.capacity.toLocaleString()+' seats',reference.coordinates?.join(', ')].filter(Boolean).join(' · ')} · <a className="underline" href={reference.source} target="_blank" rel="noreferrer">Source ↗</a></p>}
             {f.originalDate&&<p>Moved from {f.originalDate}</p>}{f.winner&&<p>Tie winner · <ClubLink club={edition.clubs[f.winner]}/></p>}</div>}
           {tab==='Overview'&&match&&<div className="space-y-3">
             <MatchReport match={match} nations={teams} year={year} renderBadge={badge} events={events} playerReport={playerReport}/></div>}

@@ -1,3 +1,4 @@
+import {RecordedPlayerLink} from './RecordedPlayerLink';
 import {ColumnSorting} from './ColumnSort'
 import {clubStyle,styles,startingPlan,styleName,preset} from '../engine/club/styles'
 import {useState} from 'react'
@@ -252,12 +253,12 @@ export function MatchSheets({report,names}:{report:PlayerReport;names:Record<str
           </div>}
           {sheet?.switchAt&&<p>Tactical change · {sheet.switchAt}′</p>}
           {apps.map(a=><p className="border-t border-line py-1" key={a.playerId}>
-            {a.role} · {a.name}{a.generated?' (generated)':''}{a.playerId===sheet?.captain?' (C)':''} · {a.on}–{a.off??report.duration}′
+            {a.role} · <RecordedPlayerLink id={a.playerId} name={a.name} team={names[id]?.name} appearance={a} duration={report.duration}/>{a.generated?' (generated)':''}{a.playerId===sheet?.captain?' (C)':''} · {a.on}–{a.off??report.duration}′
             {a.playerId===report.award?' · Player of the match':''}</p>)}
-          {report.goals?.filter(g=>g.teamId===id).map((g,i)=><p key={i}>{g.minute}′ {g.isPenalty?'Penalty goal':'Goal'} · {g.teamOnly?'Team goal':g.scorerName}{g.isOwnGoal?' (OG)':''}{g.assistName?' · Assist '+g.assistName:''}</p>)}
-          {report.cards?.filter(c=>c.teamId===id).map((c,i)=><p key={i}>{c.minute}′ {c.type} · {c.playerName}</p>)}
+          {report.goals?.filter(g=>g.teamId===id).map((g,i)=><p key={i}>{g.minute}′ {g.isPenalty?'Penalty goal':'Goal'} · {g.teamOnly?'Team goal':<RecordedPlayerLink id={g.scorerId} name={g.scorerName} team={names[g.responsibleTeamId??id]?.name} record={'Goal · '+g.minute+'′'}/>}{g.isOwnGoal?' (OG)':''}{g.assistName&&<> · Assist <RecordedPlayerLink id={g.assistId} name={g.assistName} team={names[id]?.name} record={'Assist · '+g.minute+'′'}/></>}</p>)}
+          {report.cards?.filter(c=>c.teamId===id).map((c,i)=><p key={i}>{c.minute}′ {c.type} · <RecordedPlayerLink id={c.playerId} name={c.playerName} team={names[id]?.name} record={c.type+' card · '+c.minute+'′'}/></p>)}
           {report.incidents?.filter(e=>e.teamId===id&&['injury','substitution'].includes(e.kind)).map((e,i)=>
-            <p key={i}>{e.minute}′ {e.kind} · {e.player}{e.replacement?' → '+e.replacement:''}</p>)}
+            <p key={i}>{e.minute}′ {e.kind} · <RecordedPlayerLink id={e.playerId} name={e.player} team={names[id]?.name} record={e.kind+' · '+e.minute+'′'}/>{e.replacement&&<> → <RecordedPlayerLink id={e.replacementId} name={e.replacement} team={names[id]?.name} record={'Substitution · '+e.minute+'′'}/></>}</p>)}
         </div>
       })}
     </div>

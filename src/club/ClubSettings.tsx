@@ -1,5 +1,6 @@
 import {useMemo,useState} from 'react'
 import {GitBranch,Search} from 'lucide-react'
+import {CompetitionLink} from './profiles/context'
 import {CompetitionLogo} from '../components/CompetitionLogo'
 import {ThemeToggle} from '../components/ThemeToggle'
 import {DetailLevel,label} from './Selection'
@@ -39,7 +40,7 @@ export function ClubSettings({timeline:t,fork,change}:{timeline:ClubView;fork:(n
         </div>
       </div>
       {filtered.slice(0,limit).map(p=><div className="flex min-w-0 flex-wrap items-center justify-between gap-2 border-t border-line p-3" key={p.competition} role="group" aria-label={p.title+' · '+p.competition}>
-        <span className="flex min-w-0 items-center gap-2"><CompetitionLogo code={p.competition} size={24}/><span className="break-words">{p.title}<span className="ml-2 text-xs text-muted">{p.competition}</span></span></span>
+        <span className="flex min-w-0 items-center gap-2"><CompetitionLogo code={p.competition} size={24}/><span className="break-words"><CompetitionLink code={p.competition} label={p.title}/><span className="ml-2 text-xs text-muted">{p.competition}</span></span></span>
         {t.settings[p.competition]==='database-only'?<span className="text-xs text-muted">Database only · fixed at creation</span>:<DetailLevel entry={p} value={t.settings[p.competition]} change={level=>change(p.competition,level)}/> }
       </div>)}
       {!filtered.length&&<p className="p-3 text-sm text-muted" role="status">No competitions match.</p>}

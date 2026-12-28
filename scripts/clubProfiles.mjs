@@ -132,6 +132,14 @@ try{
  const {clubProfileRecord}=await server.ssrLoadModule('/src/club/profiles/model.ts');
  const {create}=await server.ssrLoadModule('/src/club/saves.ts');
  const {ClubProfile}=await server.ssrLoadModule('/src/club/profiles/ClubProfile.tsx');
+ const {ClubProfileProvider,CompetitionLink}=await server.ssrLoadModule('/src/club/profiles/context.tsx');
+ const {EntityDetails}=await server.ssrLoadModule('/src/club/profiles/EntityDetails.tsx');
+ const names=renderToStaticMarkup(React.createElement(ClubProfileProvider,null,
+   React.createElement(CompetitionLink,{code:'ENG.1',season:'2026-27',label:'Premier League'}),
+   React.createElement(CompetitionLink,{code:'MLT.1',season:'2025-26',label:'Premier League'})));
+ assert(names.includes('data-entity-id="ENG.1" data-entity-season="2026-27"'));
+ assert(names.includes('data-entity-id="MLT.1" data-entity-season="2025-26"'));
+
  // The expanded observations still arrive in one ID-prefix shard; only
  // profiles with verified intervals request the additional venue catalogue.
  const originalFetch=globalThis.fetch,requests=[];
@@ -165,6 +173,14 @@ try{
    assert(r.rows.length>=1);
    assert.equal(JSON.stringify(t),before,'profile read mutated timeline');
    const html=renderToStaticMarkup(React.createElement(ClubProfile,{club:league.clubs[id],scope:{timeline:t,db:{}}}));
+   const linked=renderToStaticMarkup(React.createElement(ClubProfileProvider,{timeline:t},
+     React.createElement(ClubProfile,{club:league.clubs[id],scope:{timeline:t,db:{}}})));
+   assert(linked.includes('data-entity-kind="association" data-entity-id="ENG"'));
+   assert(linked.includes('data-entity-id="ENG.1" data-entity-season="'+league.season+'"'));
+   const missing=renderToStaticMarkup(React.createElement(EntityDetails,{target:{kind:'competition',code:'ENG.1',season:'1900',label:league.title},scope:{timeline:t}}));
+   assert(missing.includes('not loaded in the current timeline')&&!missing.includes('Club standings'));
+   assert.equal(JSON.stringify(t),before,'linked navigation mutated timeline');
+
    const identityHtml=renderToStaticMarkup(React.createElement(ClubProfile,{club:barcelona,scope:{timeline:t,db:{}},data:{data:{profile:barcelona,venues:{}}}}));
    assert(identityHtml.includes('Founding year source')&&identityHtml.includes('1899')&&!/\bElo\b|rating estimate/.test(identityHtml));
    for(const text of ['Current competition','Recent form','Home ground reference','Stadium','UEFA','Squad','Fixtures','History'])assert(html.includes(text));

@@ -1,3 +1,4 @@
+import {CompetitionLink} from './context'
 import {useColumnSort} from '../../components/ColumnSort'
 import {useMemo,useState} from 'react';
 import {EditionRecords,type EditionRecord} from '../../components/EditionRecords';
@@ -30,12 +31,12 @@ export function ClubRecord({id,state,current,packs,profileRows}:{profileRows?:Ed
 
   return <section className="mt-3 rounded-lg bg-inset p-3">
     <h3 className="font-bold">League season results</h3>
-    {leagueEditions.length?<div className="overflow-auto"><table className="fm-data w-full text-xs"><thead><tr>{['Season','League','Position','Status'].map((h,i)=>leagueSort.header(h,i,undefined,i===2?'ascending':undefined))}</tr></thead><tbody>{leagueSort.ordered.map(({row:e})=><tr key={seasonId(e.competition,e.season)}><td>{seasonLabel(e.season)}</td><td>{title(e.competition)}</td><td>{e.table!.findIndex(r=>r.club===id)+1}</td><td>{e.complete?'Final':'Provisional'}</td></tr>)}</tbody></table></div>:<p className="text-xs text-muted">No recorded league seasons.</p>}
+    {leagueEditions.length?<div className="overflow-auto"><table className="fm-data w-full text-xs"><thead><tr>{['Season','League','Position','Status'].map((h,i)=>leagueSort.header(h,i,undefined,i===2?'ascending':undefined))}</tr></thead><tbody>{leagueSort.ordered.map(({row:e})=><tr key={seasonId(e.competition,e.season)}><td>{seasonLabel(e.season)}</td><td><CompetitionLink code={e.competition} season={e.season} label={title(e.competition)}/></td><td>{e.table!.findIndex(r=>r.club===id)+1}</td><td>{e.complete?'Final':'Provisional'}</td></tr>)}</tbody></table></div>:<p className="text-xs text-muted">No recorded league seasons.</p>}
     <h3 className="mt-4 font-bold">Position history</h3>
     {selected&&<select className="fm-control mt-2 max-w-full" aria-label="Position history season" value={seasonId(selected.competition,selected.season)} onChange={e=>setChosen(e.target.value)}>{leagueEditions.map(e=><option key={seasonId(e.competition,e.season)} value={seasonId(e.competition,e.season)}>{seasonLabel(e.season)} · {title(e.competition)}</option>)}</select>}
     {selected&&<LeagueHistory key={seasonId(selected.competition,selected.season)} edition={selected} id={id} packs={packs} state={state}/>}
     <h3 className="mt-4 font-bold">Competition record</h3>
     <p className="text-xs text-muted">Recorded and simulated results across loaded competitions. Level scores count as draws, including shootouts.</p>
-    <EditionRecords rows={rows}/>
+    <EditionRecords rows={rows} renderName={r=>{const [code,season]=r.key.split('/');return <CompetitionLink code={code} season={season} label={r.name}/>}}/>
   </section>;
 }

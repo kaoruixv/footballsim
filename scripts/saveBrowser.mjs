@@ -1,3 +1,4 @@
+import {openGroupAFirstFixture} from './fixtureNavigation.mjs'
 // Run after npm run build with Playwright installed locally, or set
 // PLAYWRIGHT_MODULE and CHROME_BIN for an existing Playwright Core installation.
 // Every test uses a temporary browser profile and a loopback production preview.
@@ -391,7 +392,7 @@ async function layouts(){
   await open(width);await snap('launch')
   await launch(1906);await snap('hub')
   await btn('Start 1906 WC');await snap('groups')
-  await btn(/All Fixtures \(/);await btn(/Group A.*MD 1/i);await snap('fixture')
+  await btn(/All Fixtures \(/);await openGroupAFirstFixture(p);await snap('fixture')
   await btn('Watch fixture');await btn('Pause');await snap('watch')
   await btn('Skip to result');await snap('result')
   assert.equal(await p.getByRole('button',{name:'Pause',exact:true}).count(),0)
@@ -459,7 +460,7 @@ async function editing(){
   }
   console.log('Six palettes, custom accent, persistence, cancel and reset')
   await importFile(read('small'));await p.keyboard.press('Escape')
-  await btn(/All Fixtures \(/);await btn(/Group A.*MD 1/i)
+  await btn(/All Fixtures \(/);await openGroupAFirstFixture(p)
   await btn('Enter a score manually')
   const home=p.getByLabel('Home Score',{exact:true})
   for(const value of ['','-2','2.4','100']){

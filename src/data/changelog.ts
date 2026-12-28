@@ -12,7 +12,7 @@ export interface UpdateLogEntry {
   highlights: UpdateLogItem[];
 }
 
-export const CURRENT_APP_VERSION = '1.4.3';
+export const CURRENT_APP_VERSION = '1.5.0';
 export const UPDATE_LOG_STORAGE_KEY = 'chronicle_pitch_last_seen_version';
 
 export function formatVersionBadge(version: string): string {
@@ -20,7 +20,15 @@ export function formatVersionBadge(version: string): string {
 }
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
-  {version:CURRENT_APP_VERSION,date:'Dec 2026',title:'World Cup qualification and international venues',highlights:[
+  {version:CURRENT_APP_VERSION,date:'Dec 2026',title:'Expanded global club competitions and navigation',highlights:[
+    {tag:'ENGINE',text:'More domestic leagues, cups and feeder pathways across Europe, the Americas, Africa, Asia and Oceania, with reviewed starting memberships and eligibility holds.'},
+    {tag:'ENGINE',text:'Global continental competitions use domestic sporting results where available and provisional future formats where regulations are not yet confirmed.'},
+    {tag:'ENGINE',text:'New club opening strength calibration preserves existing approved ratings and prior save policies.'},
+    {tag:'ENGINE',text:'Optional international and club match dynamics, CONCACAF Nations League and regional continental coefficient rules.'},
+    {tag:'UI',text:'Navigate linked clubs, competitions, players, associations, venues and national teams from fixture and profile views.'},
+    {tag:'FIX',text:'Preserve edited scores through rollover and reload, improve table sorting and playback controls, and keep provisional results distinct from historical evidence.'},
+  ]},
+  {version:'1.4.3',date:'Dec 2026',title:'World Cup qualification and international venues',highlights:[
     {tag:'FIX',text:'Random 2026 qualifying draws retain the already awarded co-hosts and their confederation allocations.'},
     {tag:'ENGINE',text:'2030 uses the approved six automatic qualifiers, direct berths and eight-team inter-confederation playoff. Regional pathways remain provisional.'},
     {tag:'DATA',text:'Published national fixture venues take priority; unconfirmed home fixtures use local grounds where available.'},

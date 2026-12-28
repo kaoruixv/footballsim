@@ -3,6 +3,9 @@ import {CompetitionLogo} from './CompetitionLogo';
 import {finalsOutcome} from '../engine/timelineStats';
 import {QualificationRoutes} from './QualificationRoutes';
 import {Modal} from './Modal';
+import {MatchReport} from './MatchPlayback';
+import {NationEntityLink} from './NationEntityLink';
+import {displayMatchVenue} from '../engine/matchVenue';
 import React, { useEffect, useState } from 'react';
 import { X, Trophy, Award, Sparkles, Search, Swords } from 'lucide-react';
 import { Match, Nation, Tournament } from '../types';
@@ -37,10 +40,12 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
   const [matchSearch, setMatchSearch] = useState('');
   const [stageFilter, setStageFilter] = useState<'ALL' | 'QUAL' | 'GROUP' | 'KO'>('ALL');
   const [selectedZoneIdx, setSelectedZoneIdx] = useState(0);
+  const [linkedMatch,setLinkedMatch]=useState<Match>();
   const [inspectQualRoundIdx, setInspectQualRoundIdx] = useState<number | null>(null);
 
   useEffect(() => {
     setTab('SUMMARY');
+    setLinkedMatch(undefined);
     setSelectedZoneIdx(0);
     setInspectQualRoundIdx(null);
     setStageFilter('ALL');
@@ -72,6 +77,7 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
   ).filter((st) => t.knockoutMatches.some((m) => m.stage === st));
 
   return (
+    <>
     <Modal title="Tournament archive" onClose={onClose}>
       <div className="flex max-h-[92vh] w-full max-w-6xl flex-col overflow-hidden rounded-lg border border-line bg-inset shadow-2xl">
         <div className="flex items-start justify-between gap-4 border-b border-line bg-surface px-5 py-3.5">
@@ -247,7 +253,7 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
                   </div>
                   <div className="grid gap-2 md:grid-cols-2">
                     {(t.playoffMatches ?? []).map((m) => (
-                      <MatchCard tournament={t} key={m.id} match={m} nations={nations} year={t.year} />
+                      <MatchCard onInspectNation={onInspectNation} onClick={()=>setLinkedMatch(m)} tournament={t} key={m.id} match={m} nations={nations} year={t.year} />
                     ))}
                   </div>
                 </div>
@@ -388,7 +394,7 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
                         </table>}</ColumnSorting>
                         <div className="space-y-1.5">
                           {g.matches.map((m) => (
-                            <MatchCard tournament={t} key={m.id} match={m} nations={nations} year={t.year} />
+                            <MatchCard onInspectNation={onInspectNation} onClick={()=>setLinkedMatch(m)} tournament={t} key={m.id} match={m} nations={nations} year={t.year} />
                           ))}
                         </div>
                       </div>
@@ -470,7 +476,7 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
                       </table>}</ColumnSorting>
                       <div className="space-y-1.5">
                         {g.matches.map((m) => (
-                          <MatchCard tournament={t} key={m.id} match={m} nations={nations} year={t.year} />
+                          <MatchCard onInspectNation={onInspectNation} onClick={()=>setLinkedMatch(m)} tournament={t} key={m.id} match={m} nations={nations} year={t.year} />
                         ))}
                       </div>
                     </div>
@@ -536,7 +542,7 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
                           </table>}</ColumnSorting>
                           <div className="space-y-1.5">
                             {g.matches.map((m) => (
-                              <MatchCard tournament={t} key={m.id} match={m} nations={nations} year={t.year} />
+                              <MatchCard onInspectNation={onInspectNation} onClick={()=>setLinkedMatch(m)} tournament={t} key={m.id} match={m} nations={nations} year={t.year} />
                             ))}
                           </div>
                         </div>
@@ -559,7 +565,7 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
                     {t.knockoutMatches
                       .filter((m) => m.stage === st)
                       .map((m) => (
-                        <MatchCard tournament={t} key={m.id} match={m} nations={nations} year={t.year} />
+                        <MatchCard onInspectNation={onInspectNation} onClick={()=>setLinkedMatch(m)} tournament={t} key={m.id} match={m} nations={nations} year={t.year} />
                       ))}
                   </div>
                 </div>
@@ -605,7 +611,7 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
               </div>
               <div className="grid gap-2.5 md:grid-cols-2">
                 {filteredMatches.map((m) => (
-                  <MatchCard tournament={t} key={m.id} match={m} nations={nations} year={t.year} />
+                  <MatchCard onInspectNation={onInspectNation} onClick={()=>setLinkedMatch(m)} tournament={t} key={m.id} match={m} nations={nations} year={t.year} />
                 ))}
               </div>
             </div>
@@ -659,5 +665,17 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
         </div>
       </div>
     </Modal>
+    {linkedMatch&&<Modal title="Archived match report" onClose={()=>setLinkedMatch(undefined)}>
+      <section className="max-h-[90dvh] w-full max-w-xl overflow-y-auto rounded-lg border border-line bg-surface p-4">
+        <header className="flex items-center justify-between gap-2 border-b border-line pb-3"><h2 className="font-bold">{t.name}</h2><button data-initial-focus type="button" aria-label="Close archived match" onClick={()=>setLinkedMatch(undefined)}><X size={20}/></button></header>
+        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 py-3 text-center">
+          <NationEntityLink nation={nations[linkedMatch.homeId??'']} inspect={onInspectNation}/>
+          <strong>{linkedMatch.played?linkedMatch.homeScore+' – '+linkedMatch.awayScore:'vs'}</strong>
+          <NationEntityLink nation={nations[linkedMatch.awayId??'']} inspect={onInspectNation}/>
+        </div>
+        {linkedMatch.played?<MatchReport match={displayMatchVenue(linkedMatch,t,nations)} nations={nations} year={linkedMatch.matchYear??t.year}/>:<p className="text-muted">No recorded result for this fixture.</p>}
+      </section>
+    </Modal>}
+    </>
   );
 };

@@ -1,9 +1,9 @@
 import {useColumnSort} from './ColumnSort'
-import {useState} from 'react';
+import {useState,type ReactNode} from 'react';
 
 export type EditionRecord = {key:string;name:string;played:number;won:number;drawn:number;lost:number;gf:number;ga:number};
 
-export function EditionRecords({rows}:{rows:EditionRecord[]}) {
+export function EditionRecords({rows,renderName}:{rows:EditionRecord[];renderName?:(row:EditionRecord)=>ReactNode}) {
   const [limit,setLimit]=useState(10);
   const played=rows.filter(row=>row.played);
   const sort=useColumnSort(played,[r=>r.name,r=>r.played,r=>r.won,r=>r.gf])
@@ -13,7 +13,7 @@ export function EditionRecords({rows}:{rows:EditionRecord[]}) {
       <table className="fm-data w-full text-right text-xs">
         <thead><tr>{sort.header('Competition',0,'text-left')}{sort.header('Played',1)}{sort.header('W–D–L',2)}{sort.header('Goals',3)}</tr></thead>
         <tbody>{sort.ordered.slice(0,limit).map(({row:r})=><tr key={r.key}>
-          <th scope="row" className="text-left"><span className="text-xs normal-case text-heading">{r.name}</span></th>
+          <th scope="row" className="text-left"><span className="text-xs normal-case text-heading">{renderName?renderName(r):r.name}</span></th>
           <td>{r.played}</td><td className="whitespace-nowrap">{r.won}–{r.drawn}–{r.lost}</td>
           <td className="whitespace-nowrap">{r.gf}–{r.ga}</td>
         </tr>)}</tbody>

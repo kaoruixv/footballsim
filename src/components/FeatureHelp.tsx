@@ -85,9 +85,13 @@ hints['upset factor']=hints['chaos / upset factor'];
 hints['scoring rate']=hints['goal scoring rate'];
 const normalize=(label:string)=>label.toLowerCase().replace(/\s+/g,' ').replace(/\s*\(?\d+\)?$/,'').trim();
 
+export function helpHint(label:string):string|undefined{
+  return hints[normalize(label)];
+}
+
 // A focusable metric name doubles as its touch target. No additional table column.
 export function HelpText({children}:{children:string}){
-  const hint=hints[normalize(children)];
+  const hint=helpHint(children);
   if(!hint) return <>{children}</>;
   return <span className="help-term" role="button" tabIndex={0} data-hint={hint}
     aria-description={hint} onKeyDown={e=>{
@@ -109,7 +113,7 @@ export function FeatureHelp(){
       if(!node){hide();return}
       if(current===node&&delay) return;
       const labels=[node.getAttribute('aria-label'),node.title,node.textContent];
-      const text=node.dataset.hint||labels.map(k=>k&&hints[normalize(k)]).find(Boolean);
+      const text=node.dataset.hint||labels.map(k=>k&&helpHint(k)).find(Boolean);
       hide();
       if(!text) return;
       current=node;

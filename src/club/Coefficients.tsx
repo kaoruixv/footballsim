@@ -3,7 +3,7 @@ import {useColumnSort} from '../components/ColumnSort'
 import {useMemo,useState} from 'react'
 import {NationFlag} from '../components/NationFlag'
 import {UEFA_NATIONS} from '../data/nations/uefa'
-import {ClubLink} from './profiles/context'
+import {AssociationLink,ClubLink,CompetitionLink} from './profiles/context'
 import {accessView,coefficientView,competitionLabel,seasonLabel} from './tableInsights'
 import type {State} from '../engine/club'
 import type {Pack} from './contract'
@@ -25,7 +25,7 @@ export function LeagueAccess({pack,year,state,coefficients}:{pack:Pack;year:numb
     <div className="mt-2 flex flex-wrap gap-3">{['UCL','UEL','UECL'].map(name=><span key={name}><strong>{name}</strong> {row.slots.filter(s=>competitionLabel(s)===name).length}</span>)}</div>
     <p className="mt-2 text-muted">Base allocation including the domestic cup route, before extra places and rebalancing. {!row.referenceComplete?'This timeline uses a fallback access list.':''} Access reference: through {year-2}/{String(year-1).slice(-2)}.</p>
     <p className="mt-2 text-muted">{row.slots.map(slot=>competitionLabel(slot)+' · '+(slot.endsWith('.direct')?'Direct':slot.split('.')[1])).join(' / ')}</p>
-    {confirmed.length===3&&<p className="mt-2 text-muted">Actual entries: {confirmed.map(e=>competitionLabel(e.competition)+' '+new Set(Object.values(e.entries!).flat().filter(id=>e.clubs[id]?.association===host)).size).join(' · ')}</p>}
+    {confirmed.length===3&&<p className="mt-2 text-muted">Actual entries: {confirmed.map((e,i)=><span key={e.competition}>{i?' · ':''}<CompetitionLink code={e.competition} season={e.season} label={competitionLabel(e.competition)}/> {new Set(Object.values(e.entries!).flat().filter(id=>e.clubs[id]?.association===host)).size}</span>)}</p>}
     <CoefficientInfo/>
   </details>
 }
@@ -87,6 +87,6 @@ export function AssociationCoefficients({data,access,entryYear}:{data:ReturnType
   return <><p className="px-3 pb-2 text-xs text-muted">Five settled seasons and current-season gain. Coefficient rank reflects the displayed settled total; access rank determines base places for {yearLabel(entryYear)} using the list closed after {yearLabel(entryYear-2)}. Dashes denote unavailable records or no access. Extra places not included. {access[0]?.referenceComplete?'':'Access uses the baseline order until five eligible seasons are available.'}</p>
     <div className="overflow-x-auto" role="region" aria-label="Association coefficients and access" tabIndex={0}><table className="fm-data w-full text-xs whitespace-nowrap"><thead><tr>{['Coefficient rank','Association',...years.map(yearLabel),yearLabel(data.currentYear)+' gain','5-season total','Access rank','UCL','UEL','UECL'].map((h,i)=>sort.header(h,i,undefined,i===0||h==='Access rank'?'ascending':undefined))}</tr></thead><tbody>{sort.ordered.map(({row:host,index:i})=>{
       const nation=nations.get(host),r=byHost.get(host)
-      return <tr key={host}><td>{data.associations[host]==null?'—':i+1}</td><th scope="row"><span className="flex items-center gap-2">{nation&&<NationFlag nation={nation} size="sm"/>}{host}</span></th>{years.map(year=><td key={year}>{value(data.annual.get(year)?.associations[host])}</td>)}<td>{value(data.current?.associations[host])}</td><td className="font-bold">{value(data.associations[host])}</td><td>{r?.rank??'—'}</td>{['UCL','UEL','UECL'].map(c=><td key={c}>{r?.slots.filter(s=>competitionLabel(s)===c).length??0}</td>)}</tr>
+      return <tr key={host}><td>{data.associations[host]==null?'—':i+1}</td><th scope="row"><AssociationLink code={host} label={nation?.name??host}><span className="flex items-center gap-2">{nation&&<NationFlag nation={nation} size="sm"/>}{host}</span></AssociationLink></th>{years.map(year=><td key={year}>{value(data.annual.get(year)?.associations[host])}</td>)}<td>{value(data.current?.associations[host])}</td><td className="font-bold">{value(data.associations[host])}</td><td>{r?.rank??'—'}</td>{['UCL','UEL','UECL'].map(c=><td key={c}>{r?.slots.filter(s=>competitionLabel(s)===c).length??0}</td>)}</tr>
     })}</tbody></table></div></>
 }

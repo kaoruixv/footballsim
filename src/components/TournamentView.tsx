@@ -387,6 +387,7 @@ interface GroupFixturesPanelProps {
   year: number;
   editingMatchId: string | null;
   onSelectMatch: (m: Match) => void;
+  onInspectNation: (id:string)=>void;
 }
 
 const GroupFixturesPanel: React.FC<GroupFixturesPanelProps> = ({
@@ -402,6 +403,7 @@ const GroupFixturesPanel: React.FC<GroupFixturesPanelProps> = ({
   year,
   editingMatchId,
   onSelectMatch,
+  onInspectNation,
 }) => {
   const activeSelection =
     selectedGroup !== 'ALL' && groups.some((g) => g.name === selectedGroup) ? selectedGroup : 'ALL';
@@ -509,7 +511,7 @@ const GroupFixturesPanel: React.FC<GroupFixturesPanelProps> = ({
                 </div>
               ) : (
                 ms.map((m) => (
-                  <MatchCard tournament={tournament}
+                  <MatchCard onInspectNation={onInspectNation} tournament={tournament}
                     key={m.id}
                     match={m}
                     nations={nations}
@@ -2035,7 +2037,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       </button>
                     </div>
                     {friendlyResult && (
-                      <MatchCard
+                      <MatchCard onInspectNation={onInspectNation}
                         match={friendlyResult}
                         nations={nations}
                         year={state.currentYear}
@@ -3142,7 +3144,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                     {(t.playoffMatches ?? [])
                       .filter((m) => m.id.startsWith('PS_'))
                       .map((m) => (
-                        <MatchCard
+                        <MatchCard onInspectNation={onInspectNation}
                           key={m.id}
                           match={m}
                           tournament={t}
@@ -3164,7 +3166,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   {(t.playoffMatches ?? [])
                     .filter((m) => m.id.startsWith('PF_'))
                     .map((m) => (
-                      <MatchCard
+                      <MatchCard onInspectNation={onInspectNation}
                         key={m.id}
                         match={m}
                         tournament={t}
@@ -4206,7 +4208,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 </div>
 
                 {showGroupFixtures && (
-                  <GroupFixturesPanel tournament={t}
+                  <GroupFixturesPanel onInspectNation={onInspectNation} tournament={t}
                     title={`${zone.name} Fixtures`}
                     groups={displayGroups}
                     selectedGroup={qualFixtureGroup}
@@ -4784,7 +4786,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               </div>
 
               {showGroupFixtures && (
-                <GroupFixturesPanel tournament={t}
+                <GroupFixturesPanel onInspectNation={onInspectNation} tournament={t}
                   title="Finals Group Fixtures"
                   groups={displayedGroups}
                   selectedGroup={finalsFixtureGroup}
@@ -4915,7 +4917,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
           <div className="grid gap-2.5 md:grid-cols-2">
             {!filteredAllMatches.length&&<button className="fm-btn" onClick={()=>{setMatchSearch('');setFixtureStatus('all');setStageFilter('ALL')}}>No matching fixtures · Clear filters</button>}
             {filteredAllMatches.map((m) => (
-              <MatchCard
+              <MatchCard onInspectNation={onInspectNation}
                 key={m.id}
                 match={m}
                 tournament={t}
@@ -5075,7 +5077,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
             {!liveEditingMatch.played && !manualEditor ? <div className="space-y-3 border-t border-line pt-3">
               <p className="text-xs text-muted">{t.name} · {liveEditingMatch.groupName ?? liveEditingMatch.stage}</p>
               <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 text-center font-bold">
-                <span>{nations[liveEditingMatch.homeId]?.name}</span><span className="text-muted">vs</span><span>{nations[liveEditingMatch.awayId]?.name}</span>
+                <button type="button" className="text-accent-ink hover:underline" onClick={()=>onInspectNation(liveEditingMatch.homeId!)}>{nations[liveEditingMatch.homeId]?.name}</button><span className="text-muted">vs</span><button type="button" className="text-accent-ink hover:underline" onClick={()=>onInspectNation(liveEditingMatch.awayId!)}>{nations[liveEditingMatch.awayId]?.name}</button>
               </div>
               <button className="fm-btn" onClick={()=>setManualEditor(true)}>Enter a score manually</button>
             </div> : <div className="space-y-4" onChangeCapture={e=>{

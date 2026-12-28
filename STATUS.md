@@ -1,5 +1,11 @@
 # Current project status (short handoff)
 
+## 1.5.0 combined release candidate freeze · 2026-12-28
+
+- Ported verified entity navigation `554f6204` (code through `41114383`, playback and browser evidence on `67d24b46`) onto `2675b8aa`. Keep latest catalogue 474/386 and all regional, coefficient, Elo and save rules. Added edition-aware links for identified clubs, competitions, venues, associations, players and nations; ambiguous names remain plain text. Fixture edit, playback and sorting fixes retained. Source host QA 7/7 plus standalone playback; log SHA-256 verified. Earlier four-width persistence and 15/15 host gates verified on source overlay only.
+- Frozen combined 1.5.0 app/package version and changelog, preserve pre-existing 1.4.3 entry and private data/engine versions. Added entity navigation and standalone playback gates; full plan 104. PASS 10 fresh targeted checks (production build, registry and both-start catalogue, entity navigation, club profiles/UI/table insights, both anchors combined integration/save, public package, receipt). Logs `../qa-150-integration/refresh-13/`. Source branch receipts are not final combined receipts. Database, UEFA and Elo holds remain documented; no additional scope required.
+- User explicitly approved deployment only when the exact combined 1.5.0 candidate is fully verified. Run full `bash scripts/clubIntegratedBrowserQa.sh --deploy` (checks final receipt and main ancestry before push, then Pages workflow). If localhost/network/Chrome remains blocked, resume on Mac host with the same clean candidate; do not bypass or report unverified deployment. No deployment has occurred at freeze.
+
 ## 1.5.0 latest verified July UEFA groups · 2026-12-28
 
 - Ported I1 `e0d5da07`/`d55d7d78` and I3 `b59a31f9`/`84448f67` onto `8f2b5b82`. Czech E completes all six database-only pools (96 clubs), Slovakia T3 West/Centre/East play 16/14/14 while exchange remains held for admissions, reserve and regional allocation evidence. All 234 reviewed opening placements match dated I1 including 24 scoped licence records. The 60 additional placements already have pinned V8/V9 ratings; no new generic fallbacks, estimates or rating-table changes. 34 playable fields (543 placements) and 45 feeder fields (708 placements) remain held; no further expansion needed for freeze.

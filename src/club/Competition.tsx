@@ -7,7 +7,7 @@ import {HeadToHead,rowOutcome,StandingsLegend} from './StandingsPresentation'
 import {CompetitionLogo} from '../components/CompetitionLogo'
 import {CompetitionPins} from './CompetitionPins'
 import {ClubRecord} from './profiles/ClubRecord'
-import {ClubLink,ClubProfileProvider} from './profiles/context'
+import {AssociationLink,ClubLink,ClubProfileProvider,CompetitionLink,EntityLink} from './profiles/context'
 import {Workshop,WorkshopHistory} from '../workshop/Entry'
 import {deferredView} from '../components/deferredView';
 import {memo, useCallback, useEffect, useMemo, useState} from 'react';
@@ -156,7 +156,7 @@ function CompetitionWorkspace({modes,national,timelineId,timeline:t,openNational
       {level==='database-only'?<span className="text-sm">Database only</span>:<DetailLevel entry={pack} value={level} change={level=>act({type:'level',level,competition:code})}/>}
 
     </div>}
-    {inTimeline&&simulation&&fixtures?<SeasonTimeline state={simulation.state} fixtures={fixtures} selected={code} combined={combined}
+    {inTimeline&&simulation&&fixtures?<SeasonTimeline loadHistory={combined?loadWorkshop:undefined} state={simulation.state} fixtures={fixtures} selected={code} combined={combined}
       scope={scope} setScope={setScope} query={query} setQuery={setQuery} limit={limit} setLimit={setLimit}
       open={f=>navigate(f.national?'National':'Matches',f.national?code:f.competition,f)}/>:
     <section className="fm-panel" key={code}>
@@ -175,7 +175,7 @@ function CompetitionWorkspace({modes,national,timelineId,timeline:t,openNational
       {current.globalQualification&&(tab==='Overview'||tab==='Table')&&<section className="p-4 border-b border-line">
         <h3 className="font-bold">Qualification</h3>
         <div className="overflow-x-auto"><table className="w-full text-sm"><thead><tr><th className="text-left">Confederation</th><th className="text-left">Club</th><th className="text-left">Route</th><th className="text-left">Status</th></tr></thead>
-          <tbody>{current.globalQualification.map(a=><tr key={a.club}><td>{a.confederation}</td><td><ClubLink club={current.clubs[a.club]}/></td><td>{a.route.replaceAll('_',' ')}</td><td>{a.status}</td></tr>)}</tbody></table></div>
+          <tbody>{current.globalQualification.map(a=><tr key={a.club}><td><AssociationLink code={({CONCACAF:'CCAF',CONMEBOL:'CONM'} as Record<string,string>)[a.confederation]??a.confederation} label={a.confederation}/></td><td><ClubLink club={current.clubs[a.club]}/></td><td>{a.route.replaceAll('_',' ')}</td><td>{a.status}</td></tr>)}</tbody></table></div>
         {!current.globalQualification.length&&<p className="text-muted text-sm">Awaiting verified or simulated sporting qualification.</p>}
       </section>}
       {coefficients&&(tab==='Overview'||tab==='Table')&&<LeagueAccess pack={pack} year={seasonYear(current.season)+1} state={simulation?.state} coefficients={coefficients}/>}
@@ -197,6 +197,21 @@ function CompetitionWorkspace({modes,national,timelineId,timeline:t,openNational
     </div>
     </div>
   </fieldset>;
+}
+
+// Open an exact edition without navigating away from the originating view.
+export function LinkedCompetitionEdition({edition,pack,timeline,act,busy}:{edition:Edition;pack:Pack;timeline:ClubView;act?:Act;busy?:boolean}){
+  const [tab,setTab]=useState<'Table'|'Matches'|'Clubs'>('Table');
+  const [focus,setFocus]=useState<string>();
+  const state=timeline.snapshot.simulation?.state;
+  const packs=timeline.snapshot.packs;
+  const coefficients=useMemo(()=>coefficientView(packs,state),[packs,state]);
+  const active=!!state&&state.editions.filter(e=>e.competition===edition.competition).at(-1)?.season===edition.season&&!edition.deferred&&timeline.settings[edition.competition]!=='database-only';
+  return <><nav className="flex flex-wrap gap-2" aria-label="Linked competition views">{(['Table','Matches','Clubs'] as const).map(name=><button type="button" key={name} className="fm-btn" aria-pressed={tab===name} onClick={()=>{setFocus(undefined);setTab(name)}}>{name}</button>)}</nav>
+    {tab==='Table'&&<Table edition={edition} pack={pack} packs={packs} state={state} coefficients={coefficients} preview={!state} openFixture={f=>{setFocus(f.id);setTab('Matches')}}/>}
+    {tab==='Matches'&&<Matches edition={edition} state={state} focus={focus} detailed={timeline.settings[edition.competition]==='detailed'} act={active?act:undefined} playable={active} busy={busy}/>}
+    {tab==='Clubs'&&<ul className="grid gap-2">{Object.values(edition.clubs).map(c=><li key={c.id}><ClubLink club={c}/></li>)}</ul>}
+  </>;
 }
 
 const OverviewTable=memo(Table);
@@ -302,9 +317,9 @@ function Table({switchCompetition,openFixture,phaseMarks,edition:e,preview=false
     {openFixture&&<HeadToHead edition={e} open={openFixture}/>}
     {e.transfers?.map(route=><p className="border-t border-line p-3" key={route.club+route.target+route.stage}>
       <ClubLink club={e.clubs[route.club]} name={route.club}/> → {switchCompetition&&packs.some(p=>p.competition===route.target)?
-        <button className="text-accent-ink underline" onClick={()=>switchCompetition(route.target)}>{competitionLabel(route.target)}</button>:route.target} · {route.stage}</p>)}
+        <button className="text-accent-ink underline" onClick={()=>switchCompetition(route.target)}>{competitionLabel(route.target)}</button>:<CompetitionLink code={route.target} label={packs.find(p=>p.competition===route.target)?.title??route.target}/>} · {route.stage}</p>)}
     {e.movements.map(m=><p className="border-t border-line p-3" key={m.club+m.kind+m.target}>
-      <ClubLink club={e.clubs[m.club]} name={m.club}/> · {m.kind} → {m.target}{m.entry && ' · '+m.entry.split('.')[1]}</p>)}
+      <ClubLink club={e.clubs[m.club]} name={m.club}/> · {m.kind} → <CompetitionLink code={m.target} label={packs.find(p=>p.competition===m.target)?.title??m.target}/>{m.entry && ' · '+m.entry.split('.')[1]}</p>)}
   </>;
 }
 
@@ -331,7 +346,19 @@ function ClubStats({edition:e,state}:{edition:Edition;state?:State}){
     return [...totals].sort((a,b)=>b[1].xg-a[1].xg);
   },[e,state]);
   const reports=useMemo(()=>e.fixtures.flatMap(f=>f.counts&&f.score&&!f.historicalUnknown&&f.players?[f.players]:[]),[e.fixtures]);
-  const rows=useMemo(()=>Object.values(e.clubs).flatMap(c=>playerTotals(c.id,reports).map(p=>({...p,club:c}))).sort((a,b)=>b.goals-a.goals||b.assists-a.assists||b.minutes-a.minutes),[e.clubs,reports]);
+  const rows=useMemo(()=>{
+    // Only link identities that are unambiguous within this club's reports.
+    // Old name-only appearances remain displayable without guessing an ID.
+    const names=new Map<string,Set<string|undefined>>();
+    for(const r of reports)for(const [club,appearances] of Object.entries(r.lineups))for(const a of appearances){
+      const key=club+'/'+a.name,ids=names.get(key)??new Set<string|undefined>();
+      ids.add(a.playerId);names.set(key,ids);
+    }
+    return Object.values(e.clubs).flatMap(c=>playerTotals(c.id,reports).map(p=>{
+      const ids=names.get(c.id+'/'+p.name);
+      return {...p,club:c,playerId:ids?.size===1?[...ids][0]:undefined};
+    })).sort((a,b)=>b.goals-a.goals||b.assists-a.assists||b.minutes-a.minutes)
+  },[e.clubs,reports]);
   const teamSort=useColumnSort(teams,[([id])=>e.clubs[id]?.name,([,r])=>r.games,([,r])=>r.possession/r.games,([,r])=>r.xg,([,r])=>r.shots,([,r])=>r.target,([,r])=>r.corners,([,r])=>r.yellow,([,r])=>r.red]);
   const playerSort=useColumnSort(rows,[r=>r.name,r=>r.club.name,r=>r.apps,r=>r.goals,r=>r.assists,r=>r.yellow,r=>r.red]);
   return <div className="grid min-w-0 gap-3 p-3">
@@ -347,7 +374,7 @@ function ClubStats({edition:e,state}:{edition:Edition;state?:State}){
     <p className="text-xs text-muted">{reports.length} matches with available player reports. Top 100 by selected column (default: goals). Unavailable historical data excluded.</p>
     {rows.length?<div className="overflow-auto"><table className="fm-data w-full">
       <thead><tr>{['Player','Club','Apps','Goals','Assists','Yellow','Red'].map((t,i)=>playerSort.header(t,i))}</tr></thead>
-      <tbody>{playerSort.ordered.slice(0,100).map(({row:r,index:i})=><tr key={r.club.id+r.name+i}><td>{r.name}</td>
+      <tbody>{playerSort.ordered.slice(0,100).map(({row:r,index:i})=><tr key={r.club.id+r.name+i}><td><EntityLink target={r.playerId?{kind:'player',id:r.playerId,label:r.name,club:r.club,competition:e.competition,season:e.season,stats:r}:undefined}>{r.name}</EntityLink></td>
         <td><ClubLink club={r.club}/></td>
         <td>{r.apps}</td><td>{r.goals}</td><td>{r.assists}</td><td>{r.yellow}</td><td>{r.red}</td></tr>)}</tbody>
     </table></div>:<p className="mt-2 text-sm">Player statistics unavailable.</p>}
@@ -491,7 +518,7 @@ function Clubs({db,pack,packs,clubs,settings,state,act,version,profile,edition,c
     {!selected&&!sorted.some(c=>c.name.toLowerCase().includes(query.trim().toLowerCase()))&&<p>No clubs found.</p>}
     {sorted.filter(c=>selected?c.id===selected:c.name.toLowerCase().includes(query.trim().toLowerCase())).map(c=><div key={c.id} className="border-t border-line py-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex min-w-0 items-center gap-2"><div className="min-w-0 [overflow-wrap:anywhere]"><strong><ClubLink club={c} size={36}/></strong> · {c.association}
+        <div className="flex min-w-0 items-center gap-2"><div className="min-w-0 [overflow-wrap:anywhere]"><strong><ClubLink club={c} size={36}/></strong> · <AssociationLink code={c.association} label={c.association}/>
           <p className="text-xs text-muted">UEFA coefficient · {coefficients?.scores[c.id]?.toFixed(3)??'Unknown'}</p>
           {c.profile?.identityReview && <p className="text-xs">Club identity under review</p>}
           {detailed && <p className="text-xs text-muted">{c.profile?.squad==='senior'?'Dated senior list':

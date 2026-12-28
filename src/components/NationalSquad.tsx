@@ -2,6 +2,7 @@ import {PlayerProfile,PlayerSearch,matchesPlayer} from './PlayerProfile';
 import {useState} from 'react';
 import { Users } from 'lucide-react';
 import type { ActivePlayer, Nation, PlayerPosition } from '../types';
+import {NationEntityLink} from './NationEntityLink';
 import { NationFlag } from './NationFlag';
 
 const positions = [
@@ -42,10 +43,11 @@ function careerLabel(player: ActivePlayer): string {
   return `${career.debutYear}–${career.finalCapYear}`;
 }
 
-export function NationalSquad({ squad, year, allNations }: {
+export function NationalSquad({ squad, year, allNations,onInspectNation }: {
   squad: ActivePlayer[];
   year: number;
   allNations: Record<string, Nation>;
+  onInspectNation?:(id:string)=>void;
 }) {
   const [query,setQuery]=useState('');
   const [unit,setUnit]=useState('');
@@ -100,7 +102,7 @@ export function NationalSquad({ squad, year, allNations }: {
                         origin={origin&&<NationFlag nation={origin} year={year} size="xs"/>}>
                         <div className="mt-0.5 flex flex-wrap items-baseline gap-x-2 text-[11px] text-muted">
                           <span className="font-mono-num">{careerLabel(player)}</span>
-                          {capNation && <span>{allNations[capNation]?.name}</span>}
+                          {capNation&&allNations[capNation]&&<NationEntityLink nation={allNations[capNation]} inspect={onInspectNation}/>}{origin&&origin.id!==capNation&&<NationEntityLink nation={origin} inspect={onInspectNation}>Origin: {origin.name}</NationEntityLink>}
                           {player.source === 'documented' && <span className="font-semibold text-accent-ink">Recorded in {year}</span>}
                         </div>
                       </PlayerProfile>

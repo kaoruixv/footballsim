@@ -3,9 +3,12 @@ import {nationalReport} from '../engine/fixtures'
 import {fixtureYear,formFrom,matchDay,type Management} from '../engine/management'
 import {getAllTournamentMatches,tournamentFixture} from '../engine/simulator'
 import {Modal} from './Modal';
+import {NationEntityLink} from './NationEntityLink';
+import {deferredView} from './deferredView';
+const LinkedTournament=deferredView(()=>import('./TournamentArchiveModal').then(m=>m.TournamentArchiveModal));
 import React from 'react';
 import { X, Trophy, Calendar, Shield, BarChart2, Award, Globe } from 'lucide-react';
-import { CompetitionType, Nation, Tournament, RankingSnapshot } from '../types';
+import { CompetitionType, Nation, Tournament, RankingSnapshot, Stadium } from '../types';
 import { getSquadForNation } from '../engine/squads';
 import {
   COMPETITION_META,
@@ -50,6 +53,17 @@ export const NationModal: React.FC<NationModalProps> = ({
   const [editing,edit]=React.useState(false)
   React.useEffect(()=>edit(false),[nation?.id])
   const [records,setRecords]=React.useState(false);
+  const [linkedEdition,setLinkedEdition]=React.useState<string>();
+  const [linkedNation,setLinkedNation]=React.useState<string>();
+  const [linkedVenue,setLinkedVenue]=React.useState<{stadium:Stadium;historical:boolean}>();
+  const [linkedConfederation,setLinkedConfederation]=React.useState<string>();
+  const openNation=(id:string)=>{if(allNations[id])setLinkedNation(id)};
+  const yearLinks=(competition:CompetitionType,years:number[])=>years.map((y,i)=>{
+    const editions=career.filter(t=>t.type===competition&&t.year===y&&t.status==='FINISHED');
+    return <React.Fragment key={y}>{i?', ':''}{editions.length===1?<button type="button" className="text-accent-ink hover:underline" data-entity-kind="tournament" data-entity-id={editions[0].id}
+      onClick={()=>setLinkedEdition(editions[0].id)}>{y}</button>:y}</React.Fragment>
+  });
+  const archive=career.find(t=>t.id===linkedEdition);
   if (!nation) return null;
 
   const squad = getSquadForNation(nation, year, undefined, playerRatingOffsets);
@@ -60,6 +74,7 @@ export const NationModal: React.FC<NationModalProps> = ({
   const prestige = computeNationPrestigeBreakdown(nation, year, completedForPrestige);
 
   return (
+    <>
     <Modal title="Nation profile" onClose={onClose}>
       <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-lg border border-line bg-surface p-5 shadow-2xl">
         <div className="flex items-start justify-between gap-4 border-b border-line pb-4">
@@ -80,7 +95,7 @@ export const NationModal: React.FC<NationModalProps> = ({
               <div className="mt-1 flex flex-wrap items-center gap-3 text-xs text-muted">
                 <span className="flex items-center gap-1">
                   <Shield className="h-3.5 w-3.5 text-sky-ink" />
-                  <span>{getEffectiveConfederation(nation, year)}</span>
+                  <button type="button" className="text-accent-ink hover:underline" onClick={()=>setLinkedConfederation(getEffectiveConfederation(nation,year))}>{getEffectiveConfederation(nation, year)}</button>
                   {getEffectiveConfederation(nation, year) !== nation.confederation && (
                     <span className="text-[10px] text-amber-ink">
                       (later {nation.confederation})
@@ -126,13 +141,11 @@ export const NationModal: React.FC<NationModalProps> = ({
                   const c = allNations[cid];
                   if (!c) return null;
                   return (
-                    <span
-                      key={cid}
-                      className="inline-flex items-center gap-1.5 rounded border border-line bg-canvas px-2 py-0.5 text-[11px] text-heading"
-                    >
+                    <NationEntityLink key={cid} nation={c} inspect={openNation}
+                      className="inline-flex items-center gap-1.5 rounded border border-line bg-canvas px-2 py-0.5 text-[11px]">
                       <NationFlag nation={c} year={year} size="xs" />
                       {c.name}
-                    </span>
+                    </NationEntityLink>
                   );
                 })}
               </div>
@@ -260,7 +273,7 @@ export const NationModal: React.FC<NationModalProps> = ({
             <summary className="font-semibold text-accent-ink">Results by competition</summary>
             {records&&<EditionRecords rows={[...career].sort((a,b)=>b.year-a.year).map(t=>({
               key:t.id,name:t.name,...computeNationAllTimeRecord(nation.id,[t],null)
-            }))}/>}
+            }))} renderName={r=><button type="button" data-entity-kind="tournament" data-entity-id={r.key} className="text-accent-ink hover:underline text-left" onClick={()=>setLinkedEdition(r.key)}>{r.name}</button>}/>}
           </details>}
         </div>
 
@@ -293,7 +306,7 @@ export const NationModal: React.FC<NationModalProps> = ({
                               {sec.entityRecords.map((er) => (
                                 <div key={er.entityId}>
                                   <span className="font-mono-num font-bold text-heading">{er.appearances}</span> as{' '}
-                                  <span className="font-medium text-accent-ink">{er.entityLabel}</span>{' '}
+                                  <NationEntityLink nation={allNations[er.entityId]} inspect={openNation}>{er.entityLabel}</NationEntityLink>{' '}
                                   <span className="text-muted">(first in {er.firstYear})</span>
                                 </div>
                               ))}
@@ -311,7 +324,7 @@ export const NationModal: React.FC<NationModalProps> = ({
                             <div className="mt-0.5 space-y-0.5 pl-2 text-heading">
                               {sec.entityRecords.map((er) => (
                                 <div key={er.entityId}>
-                                  <span className="text-accent-ink">As {er.entityLabel}:</span>{' '}
+                                  <NationEntityLink nation={allNations[er.entityId]} inspect={openNation}>As {er.entityLabel}:</NationEntityLink>{' '}
                                   <span
                                     className={
                                       er.bestFinishLabel === 'Champions'
@@ -322,7 +335,7 @@ export const NationModal: React.FC<NationModalProps> = ({
                                     {er.bestFinishLabel}
                                   </span>{' '}
                                   <span className="font-mono-num text-muted">
-                                    ({er.bestYears.join(', ')})
+                                    ({yearLinks(sec.competition,er.bestYears)})
                                   </span>
                                 </div>
                               ))}
@@ -339,7 +352,7 @@ export const NationModal: React.FC<NationModalProps> = ({
                                 {sec.entityRecords[0].bestFinishLabel}
                               </strong>{' '}
                               <span className="font-mono-num text-muted">
-                                ({sec.entityRecords[0].bestYears.join(', ')})
+                                ({yearLinks(sec.competition,sec.entityRecords[0].bestYears)})
                               </span>
                             </span>
                           )}
@@ -379,7 +392,7 @@ export const NationModal: React.FC<NationModalProps> = ({
         </div>
 
         </section>
-        <NationalSquad key={nation.id+year} squad={squad} year={year} allNations={allNations} />
+        <NationalSquad key={nation.id+year} squad={squad} year={year} allNations={allNations} onInspectNation={openNation} />
 
         <div className="mt-5">
           {(() => {
@@ -402,9 +415,8 @@ export const NationModal: React.FC<NationModalProps> = ({
                     >
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5">
-                          <span className="break-words font-semibold text-heading">
-                            {venueLabel(s.id, getStadiumDisplayName(s, year), s.city)}
-                          </span>
+                          <button type="button" className="break-words font-semibold text-accent-ink text-left hover:underline" data-entity-kind="stadium" data-entity-id={s.id}
+                            onClick={()=>setLinkedVenue({stadium:s,historical:false})}>{venueLabel(s.id, getStadiumDisplayName(s, year), s.city)}</button>
                           {s.isGeneratedExpansion && (
                             <span className="shrink-0 rounded bg-amber-500/20 px-1 py-0.5 text-[8px] font-bold uppercase text-amber-ink">
                               Expansion
@@ -427,7 +439,7 @@ export const NationModal: React.FC<NationModalProps> = ({
                   <p className="my-1.5 text-[10px] text-muted">Recorded in previous qualifiers; availability in {year} is not confirmed.</p>
                   <div className="grid gap-1.5 sm:grid-cols-2">
                     {pastGrounds.map(s=><div key={s.id} className="rounded border border-line bg-inset p-2 text-xs">
-                      <div className="font-semibold text-heading">{venueLabel(s.id,s.name,s.city)}</div>
+                      <button type="button" className="font-semibold text-accent-ink text-left hover:underline" data-entity-kind="stadium" data-entity-id={s.id} onClick={()=>setLinkedVenue({stadium:s,historical:true})}>{venueLabel(s.id,s.name,s.city)}</button>
                       <div className="text-[10px] text-muted">Last recorded: {Math.max(...s.observedYears!)}</div>
                     </div>)}
                   </div>
@@ -438,5 +450,30 @@ export const NationModal: React.FC<NationModalProps> = ({
         </div>
       </div>
     </Modal>
+    {archive&&<LinkedTournament tournament={archive} nations={allNations} onClose={()=>setLinkedEdition(undefined)} onInspectNation={openNation}/>}
+    {linkedConfederation&&<Modal title={'Confederation: '+linkedConfederation} onClose={()=>setLinkedConfederation(undefined)}>
+      <section className="max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-lg border border-line bg-surface p-4">
+        <header className="flex justify-between gap-2"><h2 className="font-bold">{linkedConfederation} · {year}</h2><button data-initial-focus type="button" aria-label="Close confederation" onClick={()=>setLinkedConfederation(undefined)}><X size={20}/></button></header>
+        <p className="text-xs text-muted mt-2">Associations active in this timeline year</p>
+        <ul className="grid gap-2 mt-3 sm:grid-cols-2">{Object.values(allNations).filter(n=>getEffectiveConfederation(n,year)===linkedConfederation&&(n.foundedYear??n.fifaJoinYear)<=year&&(!n.dissolvedYear||year<n.dissolvedYear)).sort((a,b)=>a.name.localeCompare(b.name)).map(n=><li key={n.id}>
+          <NationEntityLink nation={n} inspect={openNation} className="inline-flex items-center gap-2 text-left"><NationFlag nation={n} year={year} size="sm"/>{n.name}</NationEntityLink></li>)}</ul>
+      </section>
+    </Modal>}
+    {linkedVenue&&<Modal title={'Stadium: '+linkedVenue.stadium.name} onClose={()=>setLinkedVenue(undefined)}>
+      <section className="max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-lg border border-line bg-surface p-4">
+        <header className="flex justify-between gap-2"><h2 className="font-bold">{venueLabel(linkedVenue.stadium.id,linkedVenue.historical?linkedVenue.stadium.name:getStadiumDisplayName(linkedVenue.stadium,year),linkedVenue.stadium.city)}</h2><button data-initial-focus type="button" aria-label="Close stadium" onClick={()=>setLinkedVenue(undefined)}><X size={20}/></button></header>
+        <div className="grid gap-2 pt-3 text-sm">
+          <p><NationEntityLink nation={allNations[linkedVenue.stadium.nationId]} inspect={openNation}/>{linkedVenue.stadium.city&&' · '+linkedVenue.stadium.city}</p>
+          <p>Capacity: {linkedVenue.stadium.capacity>0?linkedVenue.stadium.capacity.toLocaleString():'Unknown'}</p>
+          {linkedVenue.stadium.openedYear>0&&<p>Recorded opening / pool start: {linkedVenue.stadium.openedYear}</p>}
+          {linkedVenue.historical&&<p className="text-muted">Previously recorded venue; availability in {year} is unconfirmed.</p>}
+          {(linkedVenue.stadium.isGeneratedExpansion||linkedVenue.stadium.estimatedCoordinates||linkedVenue.stadium.id.startsWith('nat_ground_'))&&<p className="text-muted">Simulation venue or estimated location; not a verified stadium assignment.</p>}
+        </div>
+      </section>
+    </Modal>}
+    {linkedNation&&allNations[linkedNation]&&<NationModal nation={allNations[linkedNation]} year={year} allNations={allNations}
+      career={career} tournaments={tournaments} customStadiums={customStadiums} rankingHistory={rankingHistory}
+      playerRatingOffsets={playerRatingOffsets} onClose={()=>setLinkedNation(undefined)}/>}
+    </>
   );
 };

@@ -1,3 +1,4 @@
+import {openGroupAFirstFixture} from './fixtureNavigation.mjs'
 import {preview} from 'vite'
 import {readFileSync} from 'node:fs'
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??'playwright-core')
@@ -76,7 +77,7 @@ try{
     await click('Sim Group A')
     const before=await groupScores()
     await click(/All Fixtures \(/)
-    await click(/Group A.*MD 1/i)
+    await openGroupAFirstFixture(p)
     await p.getByText(/Standings and ratings update automatically/).waitFor()
     assert.equal(await p.locator('#reset-preference').count(),0)
     await p.getByLabel('Home Score',{exact:true}).fill('17')
@@ -90,7 +91,7 @@ try{
     await click(/Continue Saved Timeline/)
     await p.keyboard.press('Escape')
     await click(/All Fixtures \(/)
-    await click(/Group A.*MD 1/i)
+    await openGroupAFirstFixture(p)
     assert.equal(await p.getByLabel('Home Score',{exact:true}).inputValue(),'17')
     await p.keyboard.press('Escape')
     assert.equal(prompts,0)
