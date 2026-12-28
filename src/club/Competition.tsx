@@ -95,7 +95,7 @@ function CompetitionWorkspace({modes,national,timelineId,timeline:t,openNational
       {simulation&&<button className="club-nav-item" aria-current={inTimeline?'page':undefined} onClick={()=>navigate('Timeline')}><CalendarDays size={17}/>Season timeline</button>}
       {combined&&<button className="club-nav-item" aria-current={fullNational?'page':undefined} onClick={()=>showNational()}><Globe2 size={17}/>National competitions</button>}
       {combined&&<button className="club-nav-item" aria-current={nationalView?'page':undefined} onClick={()=>navigate('National')}><Globe2 size={17}/>National calendar</button>}
-      <button className="club-nav-item" aria-current={tab==='Rankings'?'page':undefined} onClick={()=>navigate('Rankings')}><ChartNoAxesColumnIncreasing size={17}/>UEFA coefficients</button>
+      <button className="club-nav-item" aria-current={tab==='Rankings'?'page':undefined} onClick={()=>navigate('Rankings')}><ChartNoAxesColumnIncreasing size={17}/>Coefficients</button>
       <small>Records & rules</small>
       <button className="club-nav-item" aria-current={tab==='History'?'page':undefined} onClick={()=>navigate('History')}><Archive size={17}/>Archive & trophies</button>
       <button className="club-nav-item" aria-current={tab==='Settings'?'page':undefined} onClick={()=>navigate('Settings')}><SlidersHorizontal size={17}/>Settings</button>
@@ -103,7 +103,7 @@ function CompetitionWorkspace({modes,national,timelineId,timeline:t,openNational
     </nav></aside>
     <div className="club-main grid min-w-0 gap-3">
     <header className="command-bar club-command">
-      <div className="page-name"><p title={t.name}>{t.name} · {combined?'Club + National':'Club football'}</p><h1 tabIndex={-1}>{tab==='History'?'Archive & trophies':hubView?'Club competitions':inTimeline?'Season timeline':nationalView?'National calendar':fullNational?'National competitions':tab==='Rankings'?'UEFA coefficients':'Settings'}</h1></div>
+      <div className="page-name"><p title={t.name}>{t.name} · {combined?'Club + National':'Club football'}</p><h1 tabIndex={-1}>{tab==='History'?'Archive & trophies':hubView?'Club competitions':inTimeline?'Season timeline':nationalView?'National calendar':fullNational?'National competitions':tab==='Rankings'?'Continental coefficients':'Settings'}</h1></div>
       <div className="timeline-tools flex flex-wrap items-center gap-2">
       <button className="fm-btn" onClick={back}><ArrowLeft size={15}/>{combined?'Shared timelines':'Club timelines'}</button>
       <details className="fm-disclosure">
@@ -550,7 +550,7 @@ function ClubEditor({index,club,db,state,pack,settings,act,version}:{index:Retur
       <strong>One booking from suspension · {history.nextCompetition}</strong>
       {history.warnings.map(({id,total,length})=><p key={id}>{roster.find(p=>p.id===id)?.name??id} · {total} yellows · {length} {length===1?'match':'matches'} at risk</p>)}
     </section>:null}
-    <TeamEditor club modernClub={state.options.scoringPolicy==='club-goals-v5'} extended={!!state.options.extendedShapes} adaptive={state.options.gridPolicy==='adaptive-v1'} naturalOnly={!!state.options.naturalPositions} realOnly={realOnly} id={club.id} name={club.name} roster={roster} year={Number(state.date.slice(0,4))} {...history}
+    <TeamEditor club modernClub={(state.options.scoringPolicy==='club-goals-v5'||state.options.scoringPolicy==='club-goals-v6')} extended={!!state.options.extendedShapes} adaptive={state.options.gridPolicy==='adaptive-v1'} naturalOnly={!!state.options.naturalPositions} realOnly={realOnly} id={club.id} name={club.name} roster={roster} year={Number(state.date.slice(0,4))} {...history}
       enabled={!!coach?.enabled} saved={selected?.inactive?undefined:selected?.plan}
       note={source+' Save an automatic or manual team plan to simulate lineups in detailed competitions.'} save={(enabled,plan)=>act({type:'manage',club:club.id,enabled,selection:plan?{plan,roster}:undefined})}/>
   </div>

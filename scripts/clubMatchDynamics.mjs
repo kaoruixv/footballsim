@@ -6,7 +6,8 @@ const server=await createServer({optimizeDeps:{noDiscovery:true},server:{middlew
 const load=name=>server.ssrLoadModule('/src/engine/club/'+name+'.ts')
 try{
   const {create,apply,current,competitionProgress,playMatch}=await load('index')
-  const {currentScoringPolicy}=await load('match')
+  const {currentScoringPolicy,experimentalScoringPolicy}=await load('match')
+  const experimental=process.argv.includes('--experimental')
   const {Availability,cautionBan,openingGames}=await load('availability')
   const {confidenceAfter,moraleAt,isRivalry}=await load('confidence')
   const {startingPlan,clubStyle,styles}=await load('styles')
@@ -19,7 +20,7 @@ try{
   const settings={'ENG.1':'detailed','ENG.2':'background','ENG.FA':'background','ENG.EFL':'background'}
   const packs=await db.load(start,settings)
   const {rosters}=read('slices/'+start+'/ENG.1')
-  const options={scoringPolicy:currentScoringPolicy,realRosters:rosters,eloPolicy:'half-year-v6',substitutionPolicy:'starter-first-v1'}
+  const options={scoringPolicy:experimental?experimentalScoringPolicy:currentScoringPolicy,realRosters:rosters,eloPolicy:'half-year-v6',substitutionPolicy:'starter-first-v1'}
   const initial=create(packs,1404,settings,options)
   const league=current(initial,'ENG.1')
   const f=competitionProgress(league).ready[0]
@@ -77,6 +78,7 @@ try{
   assert.deepEqual(full,split)
   const fixtures=current(full,'ENG.1').fixtures.filter(x=>x.score&&x.kickoff)
   assert(fixtures.some(x=>x.kickoff.morale.some(Boolean)))
+  if(experimental)assert(fixtures.some(x=>x.kickoff.fatigue.some(Boolean)))
   assert(clubHistory(full,f.home).reports.length>1)
   const managedFull=advance(saved,end)
   assert.deepEqual(current(managedFull,'ENG.1').fixtures,current(full,'ENG.1').fixtures)
@@ -86,7 +88,7 @@ try{
   const saves=await server.ssrLoadModule('/src/club/saves.ts')
   const {projectionJob}=await server.ssrLoadModule('/src/club/projectionJob.ts')
   const preview=saves.create('Roster upgrade',start,packs.filter(p=>p.competition==='ENG.1'),
-    {'ENG.1':'background'},1404,saves.currentEloPolicy)
+    {'ENG.1':'background'},1404,saves.currentEloPolicy,undefined,undefined,experimental)
   const begun=saves.change(preview,{type:'begin',realRosters:{}})
   const teamOnly=saves.change(begun,command)
   const snapshot=t=>t.snapshot.simulation.state

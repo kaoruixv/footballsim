@@ -97,6 +97,25 @@ try{
     assert.equal(JSON.stringify(current.snapshot),snapshot)
   }
   assert.equal(timelineReads,reads,'Warm national changes must not reload the full save')
+  // Compare the actual same worker handler's cold versus preceding-commit
+  // national advance, restaging the exact same authoritative database.
+  const initialRow=structuredClone(stores.timelines.get(current.id)),initialIndex=structuredClone(stores.list.get(current.id));
+  const timings={cold:[],warm:[]};let expected;
+  for(let sample=0;sample<3;sample++)for(const mode of sample%2?['warm','cold']:['cold','warm']){
+    stores.timelines.set(current.id,structuredClone(initialRow));stores.list.set(current.id,structuredClone(initialIndex));
+    if(mode==='warm')await ask({kind:'workshop',id:current.id,revision:current.revision});
+    else await ask({kind:'open',id:'nonexistent'}); // clears retained worker base without changing storage
+    const before=timelineReads,started=performance.now();
+    const advanced=await ask({kind:'nationalAdvance',id:current.id,revision:current.revision,through:'2027-01-08'});
+    timings[mode].push(performance.now()-started);
+    assert(advanced.some(m=>m.committed)&&advanced.some(m=>m.timeline)&&!advanced.some(m=>m.error));
+    assert.equal(timelineReads-before,mode==='cold'?1:0);
+    const {saved,...row}=stores.timelines.get(current.id);
+    const hash=JSON.stringify(row);if(expected)assert.equal(hash,expected);else expected=hash;
+  }
+  console.log('National advance worker model (ms, median of three)',Object.fromEntries(Object.entries(timings).map(([k,v])=>[k,Math.round(v.sort((a,b)=>a-b)[1]*10)/10])));
+  stores.timelines.set(current.id,initialRow);stores.list.set(current.id,initialIndex);
+  await ask({kind:'workshop',id:current.id,revision:current.revision});
   // Another tab wins the atomic revision check. No acknowledgement or write
   // may occur for a stale warm base even when its omitted archive is valid.
   stores.list.get(current.id).revision++

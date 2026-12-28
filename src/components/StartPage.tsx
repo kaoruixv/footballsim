@@ -776,6 +776,10 @@ export const StartPage: React.FC<StartPageProps> = ({
                   </label>
 
                   <label className="flex cursor-pointer items-center gap-2 rounded-md border border-line bg-inset p-2.5 text-[11px] font-semibold text-heading hover:border-accent/50">
+                    <input type="checkbox" checked={Boolean(settings.enableConcacafNationsLeague)} onChange={e=>updateSetting('enableConcacafNationsLeague',e.target.checked)}/>
+                    <span>CONCACAF Nations League (2026/27+)</span>
+                  </label>
+                  <label className="flex cursor-pointer items-center gap-2 rounded-md border border-line bg-inset p-2.5 text-[11px] font-semibold text-heading hover:border-accent/50">
                     <input
                       type="checkbox"
                       checked={Boolean(settings.enable64TeamWorldCup2030)}
@@ -855,6 +859,7 @@ export const StartPage: React.FC<StartPageProps> = ({
                 </div>
 
                 <MatchModel value={settings.matchModel} change={model=>updateSetting('matchModel',model)}/>
+                <label className="flex gap-2 text-xs text-ink"><input type="checkbox" checked={settings.matchDynamics==='shared-v1'} onChange={e=>updateSetting('matchDynamics',e.target.checked?'shared-v1':undefined)}/> Experimental match dynamics (morale, congestion and tactical balance)</label>
                 <div>
                   <div className="mb-1 flex justify-between text-[11px]">
                     <span className="font-semibold text-ink">

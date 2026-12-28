@@ -5,7 +5,7 @@ import {recycleOberliga} from './oberliga'
 import {openingRatingSettlement,usesCalibratedElo} from './eloCalibration'
 import {validRoles} from '../roleAssignment'
 import {nextRatingBoundary,ratedBuilder,settleRatings} from './seasonalElo'
-import {currentScoringPolicy} from './match'
+import {usesMatchDynamics} from './match'
 import {managedProjection,configure,playLeagueFixtures} from './coaching'
 import { interzone,latvianFinals } from './regional'
 import { specialCup } from './specialCups'
@@ -142,7 +142,7 @@ function project(input:Inputs,previous?:State,verify?:State['ratingHistory'],fin
     const notify=report&&detailedProgress?{report,pass:++buildPass}:undefined
     return buildEditions(data,play,finish,rating,notify)
   }
-  const run=(builder:typeof build)=>input.options.coaching||input.options.scoringPolicy===currentScoringPolicy?managedProjection(input,previous,builder,!input.options.eloPolicy):builder(input)
+  const run=(builder:typeof build)=>input.options.coaching||usesMatchDynamics(input.options.scoringPolicy)?managedProjection(input,previous,builder,!input.options.eloPolicy):builder(input)
   check(input.options.eloPolicy===undefined||['half-year-v1','half-year-v2','half-year-v3','half-year-v4','half-year-v5','half-year-v6','half-year-v7','half-year-v8','half-year-v9'].includes(input.options.eloPolicy),'Unsupported club Elo policy')
   if(!input.options.eloPolicy){detailedProgress=true;return run(build)}
   // Competitions are projected in dependency order (not date order).
@@ -166,7 +166,7 @@ function project(input:Inputs,previous?:State,verify?:State['ratingHistory'],fin
       if(boundary<input.date){
         const partial={...input,date:boundary}
         const builder=ratedBuilder(build,history)
-        history=settleRatings(input.options.scoringPolicy===currentScoringPolicy?managedProjection(partial,previous,builder,true,prediction??=new Map()):builder(partial))
+        history=settleRatings(usesMatchDynamics(input.options.scoringPolicy)?managedProjection(partial,previous,builder,true,prediction??=new Map()):builder(partial))
         report?.(calendarProgress("Projecting club calendar",previous.date,boundary,input.date))
         continue
       }
@@ -679,7 +679,7 @@ export function seasonBoundary(e:Pick<Edition,'season'>&Partial<Pick<Edition,'co
 function regularEdition(state:State,input:Inputs,e:Edition,games:Fixture[]){
   const {options,settings}=input
   const code=e.competition
-  if(options.scoringPolicy!==currentScoringPolicy||options.domesticPolicy!=='selective-v9'||
+  if(!usesMatchDynamics(options.scoringPolicy)||options.domesticPolicy!=='selective-v9'||
     (options.eloPolicy!=='half-year-v8'&&options.eloPolicy!=='half-year-v9')||!state.ratingHistory?.length||options.coaching||
     options.leagues||options.cups||options.regulations||state.invalidated.length||
     Object.keys(settings).length!==state.packs.length||Object.keys(state.settings).some(c=>settings[c]!==state.settings[c])||
@@ -906,7 +906,7 @@ function validate(value: unknown, start: Start, settings: Settings): asserts val
   check(options.afcDomesticPolicy===undefined||options.afcDomesticPolicy==='afc-pathways-v1','Invalid AFC domestic policy')
   check(options.naturalPositions===undefined||(options.naturalPositions===true&&options.realRosters!==undefined),'Invalid position policy')
   if(options.teamLevelResults!==undefined){
-    check(options.scoringPolicy===currentScoringPolicy&&options.realRosters&&options.teamLevelResults&&
+    check(usesMatchDynamics(options.scoringPolicy)&&options.realRosters&&options.teamLevelResults&&
       typeof options.teamLevelResults==='object'&&!Array.isArray(options.teamLevelResults)&&
       Object.values(options.teamLevelResults).every(n=>n===1),'Invalid team-level roster history')
   }
@@ -923,7 +923,7 @@ function validate(value: unknown, start: Start, settings: Settings): asserts val
     check(asOf>=start&&asOf<=date,'Invalid play window')
   }
   if(state.kickoffWindows!==undefined){
-    check(options.scoringPolicy===currentScoringPolicy&&Array.isArray(state.kickoffWindows),'Invalid kickoff history')
+    check(usesMatchDynamics(options.scoringPolicy)&&Array.isArray(state.kickoffWindows),'Invalid kickoff history')
     const logged=new Set<string>()
     let last:string=start
     for(const window of state.kickoffWindows){

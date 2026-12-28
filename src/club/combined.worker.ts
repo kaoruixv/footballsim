@@ -70,7 +70,10 @@ self.onmessage=async({data}:MessageEvent<CombinedJob>)=>{
       self.postMessage({nationalSaved:{id,revision,saved}});
       return;
     }
-    if(base&&data.kind==='change'&&(sessionAction(data.action)||data.action.type==='nationalFixture')&&base.id===data.id&&base.revision===data.revision){
+    if(base&&data.kind==='nationalAdvance'&&base.id===data.id&&base.revision===data.revision){
+      report({label:'Simulating fixtures'});
+      timeline=await save(changeCombined(base,{type:'advance',through:data.through},report));
+    }else if(base&&data.kind==='change'&&(sessionAction(data.action)||data.action.type==='nationalFixture')&&base.id===data.id&&base.revision===data.revision){
       report({label:"Simulating fixtures"});
       timeline=await save(changeCombined(base,data.action,report));
       const update=fixtureUpdate(base,timeline);

@@ -654,7 +654,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
     if(comp==='COPA_AMERICA'&&state.currentYear===1959)
       return ![...state.tournaments,...state.ongoingTournaments??[]].some(x=>editionKey(x)==='COPA_AMERICA-1959');
     return (
-      isCompetitionScheduledInYear(comp, state.currentYear, state.scenarioId, false, state.startYear, state.settings.ignoreWw2Pause, ww1Disabled) &&
+      isCompetitionScheduledInYear(comp, state.currentYear, state.scenarioId, false, state.startYear, state.settings.ignoreWw2Pause, ww1Disabled,state.settings.enableConcacafNationsLeague) &&
       !playedThisYear.has(comp)
     );
   };
@@ -672,6 +672,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
       'OFC_CUP',
       'OLYMPICS',
       'NATIONS_LEAGUE',
+      'CONCACAF_NATIONS_LEAGUE',
       'CONFED_CUP',
       'FINALISSIMA',
       'BRITISH_HOME',
@@ -864,6 +865,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
         title: 'Regional, League & Special Cups',
         items: [
           'NATIONS_LEAGUE',
+          ...(state.settings.enableConcacafNationsLeague?['CONCACAF_NATIONS_LEAGUE' as const]:[]),
           'FINALISSIMA',
           'BRITISH_HOME',
           'BALTIC_CUP',
@@ -1093,7 +1095,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                           state.currentYear,
                           state.scenarioId,
                           Boolean(state.settings.disableNationsLeague),
-                          state.startYear, state.settings.ignoreWw2Pause, ww1Disabled
+                          state.startYear, state.settings.ignoreWw2Pause, ww1Disabled,state.settings.enableConcacafNationsLeague
                         );
                       const alreadyPlayed = strictCycles && playedThisYear.has(comp);
                       const disabled = wartimeCancellation(comp, state.currentYear, state.settings.ignoreWw2Pause) || !hasEnoughTeams || !inCycle || alreadyPlayed || !compEnabled;
@@ -1164,6 +1166,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 {
                   startYear: state.startYear,
                   disabledCompetitions: state.settings.disabledCompetitions,
+                  enableConcacafNationsLeague:state.settings.enableConcacafNationsLeague,
                   disableWw2: state.settings.ignoreWw2Pause,
                   disableWw1: ww1Disabled,
                   customTemplates: state.customTemplates,
@@ -1658,6 +1661,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   <option value="SECOND_GROUP_STAGE">Double Group Stage (1982 Style)</option>
                 </select>
               </div>
+              {state.currentYear >= 2026 && <button type="button" className="fm-btn" onClick={()=>onUpdateSettings({enableConcacafNationsLeague:!state.settings.enableConcacafNationsLeague})}>CONCACAF Nations League: {state.settings.enableConcacafNationsLeague?'ON':'OFF'}</button>}
               {state.currentYear >= 2018 && (
                 <button
                   type="button"
@@ -2070,6 +2074,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
             </div>
 
             <MatchModel value={state.settings.matchModel} change={matchModel=>onUpdateSettings({matchModel})}/>
+            <label className="flex gap-2 text-xs text-ink"><input type="checkbox" checked={state.settings.matchDynamics==='shared-v1'} onChange={e=>onUpdateSettings({matchDynamics:e.target.checked?'shared-v1':undefined})}/> Experimental match dynamics (future fixtures only)</label>
             <div>
               <div className="mb-1 flex justify-between text-xs">
                 <span className="text-ink"><HelpText>Chaos / Upset Factor</HelpText></span>
@@ -4315,7 +4320,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       </>
                     )}
                   </button>
-                  {!showingFirstStage && t.knockoutMatches.length === 0 && t.groups.length > 1 && (
+                  {!showingFirstStage && t.type!=='CONCACAF_NATIONS_LEAGUE' && !t.cnlGoldCup && t.knockoutMatches.length === 0 && t.groups.length > 1 && (
                     <>
                       <button
                         type="button"
@@ -4485,7 +4490,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                     </div>
                     <div>
                       <div className="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-accent-ink">
-                        Group Winners (Euro/WC Play-Off Priority)
+                        {t.type==='CONCACAF_NATIONS_LEAGUE'?'Group Winners':'Group Winners (Euro/WC Play-Off Priority)'}
                       </div>
                       <div className="flex flex-wrap gap-1.5">
                         {[
@@ -4510,7 +4515,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
 
                   <div className="rounded-lg border border-line bg-inset p-3.5 text-xs">
                     <div className="mb-2 text-[11px] font-bold uppercase tracking-wider text-ink">
-                      UNL league-phase ranking
+                      {t.type==='CONCACAF_NATIONS_LEAGUE'?'CNL league-phase teams':'UNL league-phase ranking'}
                     </div>
                     <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
                       {(['A', 'B', 'C', 'D'] as const).map((tier) => {

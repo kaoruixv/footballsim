@@ -99,9 +99,9 @@ const scoredVersions:Record<string,string>={}
 for(const [version,label] of Object.entries(baseCopyVersions)){
   const recentSelective=/-selective-v[4-9]-/.test(version)
   if(!version.includes('-background-v1-')&&!version.includes('-selective-v3-')&&!recentSelective)continue
-  for(const policy of ['club-goals-v1','club-goals-v2','club-goals-v3','club-goals-v4','club-goals-v5'] as const){
+  for(const policy of ['club-goals-v1','club-goals-v2','club-goals-v3','club-goals-v4','club-goals-v5','club-goals-v6'] as const){
     if(version.includes('-selective-v3-')&&policy!=='club-goals-v4'&&policy!=='club-goals-v5')continue
-    if(recentSelective&&policy!=='club-goals-v5')continue
+    if(recentSelective&&policy!=='club-goals-v5'&&policy!=='club-goals-v6')continue
     const key=version.replace(/^club-c45\.5(?:-real1)?/,prefix=>prefix+'-'+policy)
     scoredVersions[key]=label+' · '+policy
   }
@@ -111,7 +111,7 @@ const annexVersions=Object.fromEntries(Object.entries({...baseCopyVersions,...sc
 const reviewedAnnexVersions=Object.fromEntries(Object.entries(annexVersions).map(([version,label])=>[version.replace('-annex-v1','-annex-v2'),label+' v2']))
 const preRegistryVersions={...baseCopyVersions,...scoredVersions,...reinstatedVersions,...annexVersions,...reviewedAnnexVersions,...Object.fromEntries(Object.entries(reviewedAnnexVersions).map(([version,label])=>[version.replace('-annex-v2','-annex-v3'),label.replace('v2','v3')]))}
 const reserveVersions=Object.fromEntries(Object.entries(preRegistryVersions)
-  .filter(([version])=>version.includes('-club-goals-v5-selective-v9-'))
+  .filter(([version])=>(version.includes('-club-goals-v5-selective-v9-')||version.includes('-club-goals-v6-selective-v9-')))
   .flatMap(([version,label])=>['reserves-v1','reserves-v2'].map(policy=>
     [version.replace('-selective-v9-', '-selective-v9-'+policy+'-'),label+' · '+policy])))
 const combinedVersions={...preRegistryVersions,...reserveVersions}

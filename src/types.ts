@@ -9,6 +9,7 @@ export type CompetitionType =
   | 'ASIAN_CUP'
   | 'OFC_CUP'
   | 'NATIONS_LEAGUE'
+  | 'CONCACAF_NATIONS_LEAGUE'
   | 'CONFED_CUP'
   | 'FINALISSIMA'
   | 'OLYMPICS'
@@ -343,11 +344,13 @@ export type TiebreakerMode = 'GOAL_AVERAGE' | 'GOAL_DIFFERENCE';
 export interface Match {
   legacyDetailsUnavailable?:true;
   workloadKey?:string;
+  kickoffDynamics?:import('./engine/matchDynamics').KickoffDynamics;
   sheets?:Record<string,import('./engine/management').Sheet>;
   formations?:Record<string,import('./engine/management').Formation>;
   leg?: 1|2;
   firstLegId?: string;
   centralVenue?: boolean;
+  centralVenueNationId?: string;
   fixtureDate?: string;
   projectedFixtureDate?: boolean;
   originalFixtureDate?: string;
@@ -597,6 +600,7 @@ export interface QualificationRoute {
 export interface Tournament {
   // Combined historical starts never resolve missing historical results by simulation.
   historicalIncomplete?: true;
+  cnlGoldCup?: true; // 2027 qualification from completed CNL and its preliminary ties.
   editionId?: string;
   ruleVersion?: number;
   editionNote?: string;
@@ -714,6 +718,7 @@ export interface ChronicleEntry {
 }
 
 export interface SimSettings {
+  matchDynamics?:'shared-v1';
   management?:import('./engine/management').Management;
   matchModel?:'classic'|'calibrated'|'neutral';
   forcedEntries?: string[];
@@ -738,6 +743,7 @@ export interface SimSettings {
   tiebreakerOverride?: CustomTiebreakerMode; // User-selected group tiebreaker override
   finalsFormatOverride?: FinalsFormatOverride;
   disableNationsLeague?: boolean;
+  enableConcacafNationsLeague?: boolean; // Explicit opt-in; legacy seeded calendars stay unchanged.
   enable64TeamWorldCup2030?: boolean; // Predicted 2030+ 64-team World Cup reformation
   worldCupSizeMode?: WorldCupSizeMode;
   customWcExpansion?: WcExpansionMilestone[];

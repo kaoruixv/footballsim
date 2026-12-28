@@ -82,7 +82,7 @@ export function ClubApp({modes,national,timelineId,combined=false}:{modes:React.
     const job=projectionJob(timeline,action);
     // Check identity against the live snapshot, even when the cold-worker
     // payload omits editions. Never retain a worker with stripped rosters.
-    const reuse=sessionAction(action)&&(action.type!=='advance'||timeline.scoringPolicy==='club-goals-v5');
+    const reuse=sessionAction(action)&&(action.type!=='advance'||(timeline.scoringPolicy==='club-goals-v5'||timeline.scoringPolicy==='club-goals-v6'));
     return background({timeline:job.timeline,action:job.action},reuse?timeline:undefined).then(job.restore);
   }
   function shared(job:CombinedJob) {
@@ -230,13 +230,13 @@ export function ClubApp({modes,national,timelineId,combined=false}:{modes:React.
           const a=document.createElement('a');a.href=url;a.download='footballsim-club-backup-'+id+'.json';a.click();
           setTimeout(()=>URL.revokeObjectURL(url),1000);
         }catch(e){setError(e instanceof Error?e.message:'Could not download backup.')}}}
-        launch={(name,start,settings,date,russiaAccess)=>run(async()=>{
+        launch={(name,start,settings,date,russiaAccess,experimental,enableCnl)=>run(async()=>{
           const packs=await db.load(start,settings);
           const seed=crypto.getRandomValues(new Uint32Array(1))[0];
-          const initial=create(name,start,packs,settings,seed,currentEloPolicy,russiaAccess);
+          const initial=create(name,start,packs,settings,seed,currentEloPolicy,russiaAccess,undefined,experimental);
           if(date===undefined)return commit(initial);
           const {timeline,reserve,realRosters}=await prepareSimulation(initial,db,true);
-          return shared({kind:'create',timeline,action:{type:'beginCombined',date,reserve,realRosters}});
+          return shared({kind:'create',timeline,action:{type:'beginCombined',date,reserve,realRosters,enableCnl}});
         })}/>}
   </main></>;
 }

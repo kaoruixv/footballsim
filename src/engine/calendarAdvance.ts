@@ -1,3 +1,4 @@
+import {withConcacafAssociations} from './concacafNationsLeague';
 import {packHistory} from './archiveStats';
 import {simulationId,runSeason,withWorld,continueTimeline} from './simulationContext';
 import {reconcilePlayerRatings} from './matchChanges';
@@ -16,7 +17,7 @@ export const processEventsUpToYear = (draft: TimelineState, targetYear: number):
   const rankingHistory = targetYear > previousYear
     ? recordRankingYear(draft, previousYear)
     : draft.rankingHistory;
-  let nations = draft.nations;
+  let nations = draft.settings.enableConcacafNationsLeague && targetYear>=2026 ? withConcacafAssociations(draft.nations) : draft.nations;
   const chronicle = [...draft.chronicle];
   const events = draft.events.map((ev) => {
     if (['m_ww2_1940','m_postww2_ban_1950','m_baltic_annex_1940','m_anschluss_1938'].includes(ev.id) && draft.settings.ignoreWw2Pause && !(ev.id === 'm_baltic_annex_1940' && targetYear >= 1945)) return ev;
@@ -87,7 +88,7 @@ export const processEventsUpToYear = (draft: TimelineState, targetYear: number):
   return { ...draft, rankingHistory, nations, events, chronicle, lastDriftYear: targetYear, playerRatingOffsets,ratingBaseline };
 };
 
-const automatic=new Set<CompetitionType>(['WORLD_CUP','EUROS','COPA_AMERICA','AFCON','ASIAN_CUP','GOLD_CUP','OFC_CUP','NATIONS_LEAGUE','OLYMPICS','BRITISH_HOME']);
+const automatic=new Set<CompetitionType>(['WORLD_CUP','EUROS','COPA_AMERICA','AFCON','ASIAN_CUP','GOLD_CUP','OFC_CUP','NATIONS_LEAGUE','CONCACAF_NATIONS_LEAGUE','OLYMPICS','BRITISH_HOME']);
 
 export function calendarPlan(cur:TimelineState,y:number,allEnabled=false,background=cur.settings.autoSimDisabledToArchive!==false){
   // Preview and shared-calendar callers only want editions they can create.
@@ -103,7 +104,7 @@ function planYear(cur:TimelineState,y:number,allEnabled:boolean,background:boole
   const war=cur.events.some(e=>e.type==='WAR_PAUSE' && e.id!=='m_ww2_1940' && e.enabled && y>=e.year && y<=e.year+4);
   const scheduled=getScheduledActivitiesForYear(y,cur.scenarioId,Boolean(cur.settings.disableNationsLeague),{
     startYear:cur.startYear,disableWw2:cur.settings.ignoreWw2Pause,disableWw1:cur.events.some(e=>e.id==='m_ww1_1914'&&!e.enabled),
-    customTemplates:cur.customTemplates
+    customTemplates:cur.customTemplates,enableConcacafNationsLeague:cur.settings.enableConcacafNationsLeague
   });
   return scheduled.map(activity=>{
     const {type,finalsYear:year}=activity;
@@ -158,6 +159,7 @@ function runCalendar(cur:TimelineState,y:number,allEnabled:boolean,backgroundOnl
   const overdue=backgroundOnly?[]:[...new Set([...pending.values()].map(t=>t.year).filter(year=>year<y))];
   const activities=[...overdue.sort((a,b)=>a-b),y].flatMap(year=>
     planYear(cur,year,allEnabled,background,archived).filter(a=>year===y||pending.has(a.key)));
+  if(cur.settings.enableConcacafNationsLeague&&y>=2027)activities.sort((a,b)=>Number(a.type==='CONCACAF_NATIONS_LEAGUE')*-1+Number(b.type==='CONCACAF_NATIONS_LEAGUE'));
   for(const activity of activities){
     if(activity.reason || backgroundOnly && activity.enabled) continue;
     const saved=pending.get(activity.key);

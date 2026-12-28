@@ -214,11 +214,11 @@ export function generateMatchStats(
   goals: GoalEvent[],
   competitionType?: CompetitionType,
   forcedReds?: { home: number; away: number },
-  kicks: PenaltyKick[] = [], suspendedKeys?: Set<string>, minutes = 90, lineups?: MatchLineup[]
+  kicks: PenaltyKick[] = [], suspendedKeys?: Set<string>, minutes = 90, lineups?: MatchLineup[], tacticalShift?:number, chanceMinute?:(side:number,minutes:number)=>number
 ): MatchStats {
   const diff = effHome - effAway;
   const sheets=lineups?.map(p=>p.selection?.sheet);
-  const shift=sheets?.[0]?possessionShift(sheets):0;
+  const shift=tacticalShift??(sheets?.[0]?possessionShift(sheets):0);
   const homePossession = Math.max(18,Math.min(82,possessionShare(diff, simulationRandom())+shift));
   const awayPossession = 100 - homePossession;
 
@@ -251,7 +251,7 @@ export function generateMatchStats(
         savedShots.push({minute,teamId:team.id,player,playerId,...keeper?{keeper:keeper.name,keeperId:keeper.id}:{}})
       }
       else incidents.push({minute,teamId:team.id,kind,player,playerId});
-    });
+    },chanceMinute?()=>chanceMinute(i,minutes):undefined);
     return {id:team.id,lineup:plan,minutes,squad:plan.squad.filter(p=>plan.appearances.some(a=>a.name===p.name)),
       shotsFaced:i===0?awayShotsOnTarget:homeShotsOnTarget,conceded:i===0?awayScore:homeScore};
   });

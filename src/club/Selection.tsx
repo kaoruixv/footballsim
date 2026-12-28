@@ -49,13 +49,15 @@ function Crests({entry,match}:{entry:Entry;match?:string}) {
 }
 
 export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:ClubDatabase;saves:Summary[];
-  open:(id:string)=>void; backup:(id:string)=>void; launch:(name:string,start:Start,settings:Settings,date?:string,russiaAccess?:'from-2027-v1')=>void; busy:boolean; combined?:boolean}) {
+  open:(id:string)=>void; backup:(id:string)=>void; launch:(name:string,start:Start,settings:Settings,date?:string,russiaAccess?:'from-2027-v1',experimental?:boolean,enableCnl?:boolean)=>void; busy:boolean; combined?:boolean}) {
   const [start,setStart]=useState<Start>(starts[0]);
   const [date,setDate]=useState<string>(starts[1]);
   const anchor=combined?catalogueForDate(date):start;
   const dateValid=!combined||validDate(date)&&date>=starts[0]&&date<=lastCombinedDate;
   const [name,setName]=useState('');
+  const [enableCnl,setEnableCnl]=useState(false);
   const [russiaAccess,setRussiaAccess]=useState(false);
+  const [experimental,setExperimental]=useState(false);
   const [data,setData]=useState<Catalogue>();
   const [error,setError]=useState('');
   const [retry,setRetry]=useState(0);
@@ -344,7 +346,7 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
       </section>
       <form className="fm-panel setup-summary" onSubmit={e=>{
         e.preventDefault();
-        if(canStart&&!busy)launch(name.trim()||defaultName,anchor,preview,combined?date:undefined,russiaAccess&&uefaBundle.every(code=>preview[code])?'from-2027-v1':undefined);
+        if(canStart&&!busy)launch(name.trim()||defaultName,anchor,preview,combined?date:undefined,russiaAccess&&uefaBundle.every(code=>preview[code])?'from-2027-v1':undefined,experimental,enableCnl);
       }}>
         <div className="flex items-center justify-between gap-2">
           <h2 id="selection-review" aria-live="polite" tabIndex={-1} className="font-bold">Selected competitions · {selected.length}</h2>
@@ -382,6 +384,8 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
         </details>}
         <label className="grid gap-1 text-xs">Timeline name<input className="fm-control" maxLength={64}
             placeholder={defaultName} value={name} onChange={e=>setName(e.target.value)}/></label>
+        <label className="setup-opt-in text-xs"><input type="checkbox" checked={experimental} onChange={e=>setExperimental(e.target.checked)}/><span>Experimental match dynamics (rebalanced tactics; new saves only).</span></label>
+        {combined&&<label className="setup-opt-in text-xs"><input type="checkbox" checked={enableCnl} onChange={e=>setEnableCnl(e.target.checked)}/><span>Enable CONCACAF Nations League (2026/27 onward) and Gold Cup qualification (2027 confirmed; later editions provisional).</span></label>}
         {uefaBundle.every(code=>settings[code])&&<label className="setup-opt-in text-xs"><input type="checkbox" checked={russiaAccess} onChange={e=>setRussiaAccess(e.target.checked)}/><span>Alternate history: reinstate Russian clubs in UEFA from 2027/28. Existing published draws stay unchanged; the Russian Cup is included in the background for qualification.</span></label>}
         {!dateValid&&<p role="alert">Choose a date from {starts[0]} to {lastCombinedDate}.</p>}
         <div className="setup-launch">

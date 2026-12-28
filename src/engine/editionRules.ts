@@ -57,7 +57,7 @@ export function finalsYear(type:CompetitionType,year:number){
 
 export function editionKnockouts(t:Tournament,fixtures:Match[]):Match[]{
   const {type,year}=t;
-  const paired=type==='NATIONS_LEAGUE'&&(t.leagueFormatYear??year)>=2025?['QF']:
+  const paired=type==='CONCACAF_NATIONS_LEAGUE'||type==='NATIONS_LEAGUE'&&(t.leagueFormatYear??year)>=2025?['QF']:
     type==='AFF_CUP'&&year>=2004?['SF','FINAL']:ofcSeries(t)?['FINAL']:[];
   // The 2004 Tiger Cup hosted the first leg at the group winner.
   // Reorder the two paths so the final also follows the recorded home order.

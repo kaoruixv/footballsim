@@ -30,6 +30,12 @@
 
 Do not claim speedups without comparable measurements. No invented values or thresholds; retain existing release budgets and assertions.
 
+## 1.5.0 · Warm national calendar advance
+
+Baseline `7fdc3292`, same host and storage double. Reuse the committed worker base for a national Workshop timeline advance if both ID/revision match; strict revision transaction remains authoritative. Cold reads, validation, error/recovery and result streaming unchanged. `node scripts/combinedWorkerProtocol.mjs` alternates cold/warm on the same restored saved revision, advances Jan 1–9 2027, checks complete result hash and one versus zero full timeline reads. Median of three: **189.4 ms cold / 94.5 ms warm** (50% reduction in the storage-double worker, not browser or disk latency). Earlier independent run 227.1/111.1 ms. Strict stale-revision and existing national commit receipt tests passed. Peak browser memory not measured; a previously retained worker is reused, not a second copy.
+
+Opt-out replay: `node --expose-gc scripts/clubSeasonBench.mjs 2026-07-01 combined 2030-07-01` produced identical start, July 2027 and July 2030 hashes against the baseline with CNL off. Legacy advance wall times 587.4/2052.0 ms before and 560.1/1947.5 ms after (single-run; no speedup claim for normal club advance). Retained July 2030 heap both 394.7 MiB; peak RSS 1,164.8/1,155.6 MiB. Real Safari/Chrome timings and enlarged database integration still required.
+
 ## 1.5.0 · Shared match saves and timeline progress
 
 Ported the verified `codex/142-performance` payload (3e57be35, 83afa7e5) to published 1.4.3 aed4b99f; final code c54bfd3a. Retains the newer independent league replay and annex qualification rules. National match changes reuse the last validated revision, omit unchanged archive prefix on warm requests, and receive only the strict commit receipt. Full validation and the transaction revision check remain; no storage schema or simulation policy change. The full worker remains idle for up to 60 seconds as before, now also following national workshop opens (additional retained world while idle).
@@ -295,3 +301,46 @@ Implementation `f6a7eb3c9c3e71fbd98063943dd8296936828cea`. Reproduce with `node 
 | 2026 replay, all 5,370 | 24.32 / 24.74 / 25.02 | 17.75 / 16.99 / 16.70 | 2.995 / 2.879 / 2.879 | 44.43 / 43.13 / 43.04 |
 
 Pooled residual standard errors clustered by 92 league-seasons are 0.51 points for v4 draws and 0.47 for large margins. Results vary by season. The 2011 start worsened on both measures and the four-season top tier overshot draws. Home wins slipped 0.32 points in the independent pool. In the earlier 2026 comparison, both targeted rates got closer within scope but moved farther away across all competitions. Monitor home wins and draws on further recent data before widening the rule.
+
+
+## Shared match dynamics experimental policy
+
+Payload `0673e472` on `codex/150-match-engine` (base `7fdc3292`). Both policies run through the same engine; v5 and default national paths are retained as controls. Experimental national selection and player workloads add real cost; do **not** claim a general performance improvement. No browser or memory-profile equivalence claim.
+
+Reproduce from this worktree with installed dependencies:
+
+```bash
+node scripts/sharedMatchDynamics.mjs
+node scripts/sharedMatchCalibration.mjs
+node --expose-gc scripts/sharedMatchTimelineBench.mjs legacy
+node --expose-gc scripts/sharedMatchTimelineBench.mjs experimental
+```
+
+### Calibration and balance
+
+Observed club scores are from the existing C0.18 opening archives (972 scored games, seven first divisions); ratings use the pinned V8 openings. These are retrospective diagnostics, not an independent time-forward holdout; only eight seeds per fixture and no named rosters. National scores use the existing `scripts/fixtures/calibration-conmebol.csv` held-out 2018–2026 qualifying editions (269 actual matches), preceding epoch strength anchors, matched venue where available and 16 draws per match. Independent fixtures do not validate longitudinal morale. Figures rounded; sample draws are not additional real results.
+
+| Sample/model | Goals/game | Home wins | Draws | Margin ≥3 |
+|---|---:|---:|---:|---:|
+| Club observed | 2.781 | 45.99% | 24.07% | 15.95% |
+| Club v5 | 2.790 | 41.85% | 25.18% | 16.10% |
+| Club v6 | 2.805 | 42.04% | 24.82% | 16.15% |
+| National observed | 2.409 | 50.93% | 26.39% | 20.07% |
+| National legacy | 2.744 | 44.70% | 22.00% | 21.07% |
+| National shared-v1 | 2.747 | 43.56% | 22.35% | 20.66% |
+
+Mixed results, especially national home wins; do not switch production defaults. Tactical matrix uses eight plans (six existing presets plus all-positive and all-negative), all ordered pairs, equal ratings and 320 paired seeds: 20,480 matches per policy. Points/game range v5 1.325–1.376, v6 1.288–1.374; all-aggressive 1.376→1.288. This is a limited team-level stress sample, not proof no exploit exists. Five neutral strength gaps test 2,000 seeds each plus same-seed home matches; v6 home win shares at −400/−200/0/+200/+400 are 5.05/14.50/37.75/64.50/81.40%. Goal/card/shot consistency, saved kickoff journal, fixed-score edit and recovery regressions also pass.
+
+### Runtime/determinism
+
+Node/Vite SSR, same machine and scenario, three runs per policy, GC before each timeline run. Historical combined 2026 start was deliberately excluded from national timing after it produced zero newly played matches because of strict historical holds. National benchmark uses **fictional 2032–33** shared calendar (996 played); club July 2026–June 2028 ENG.1/2 background (1,878 simulated games, no rosters, V9). Timing excludes clone, validation and hashing; peak RSS includes Vite and both scenarios in the process, not heap or browser memory.
+
+| Workload | Retained policy | Experimental |
+|---|---:|---:|
+| 20,480 team-level tactical games, median | 65 ms | 122 ms |
+| 4,304 independent national games, one run | 821 ms | 1,238 ms |
+| 996 national calendar games, median | 325 ms | 750 ms |
+| 1,878 club calendar games, median | 212 ms | 220 ms |
+| Process peak RSS (KiB) | 1,416,048 | 1,234,336 |
+
+Within each policy all three timeline result hashes were identical, and round-trip validation passed; different policies intentionally produce different simulated outcomes. Peak RSS is a single process observation per policy, not a memory regression verdict. National runtime and calibration are activation blockers. Retain prior performance workstream improvements; optimize AI selection and workload lookups before default activation. Browser checks blocked by localhost `EPERM`, not a measured browser performance result.

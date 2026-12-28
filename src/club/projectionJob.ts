@@ -18,7 +18,7 @@ export function projectionJob(timeline:Timeline,action:CombinedAction){
   const {packs,simulation:sim}=timeline.snapshot
   const background=Object.values(timeline.settings).every(level=>level!=='detailed')
   const advance=action.type==='advance'&&sim&&!sim.state.options.coaching
-  const rosters=background&&timeline.scoringPolicy!=='club-goals-v5'?(action.type==='beginCombined'?action.realRosters:advance?sim.state.options.realRosters:undefined):undefined
+  const rosters=background&&timeline.scoringPolicy!=='club-goals-v5'&&timeline.scoringPolicy!=='club-goals-v6'?(action.type==='beginCombined'?action.realRosters:advance?sim.state.options.realRosters:undefined):undefined
   if(advance){
     const options=rosters?{...sim.state.options,realRosters:{}}:sim.state.options
     const state={...sim.state,options,editions:[]}

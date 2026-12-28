@@ -59,7 +59,7 @@ export function planChange(t:Tournament,m:Match){
   const playoff=t.playoffMatches?.includes(m);
   const editable=ko||finalGroup&&t.status==='GROUPS'||
     t.status==='QUALIFYING'&&(playoff||zone&&!['ACTIVE','DONE'].includes(t.playoffPhase??''));
-  const reason=m.sharedFrom?'Shared 2004 Nations Cup and World Cup qualifier. Ratings were recorded once.':m.replayOf?'Edit the replay score from the original match.':!editable?'This round has already fed a later draw. Open an earlier save to change it.':
+  const reason=t.type==='CONCACAF_NATIONS_LEAGUE'&&ko?'This CNL round feeds multiple tournaments; edit before generating the knockout bracket.':m.sharedFrom?'Shared 2004 Nations Cup and World Cup qualifier. Ratings were recorded once.':m.replayOf?'Edit the replay score from the original match.':!editable?'This round has already fed a later draw. Open an earlier save to change it.':
     !m.homeId||!m.awayId?'Waiting for both teams.':m.awardedScore||m.resolution?'Administrative awards are read-only.':
     rules.blocked?'Play the first leg before the return fixture.':'';
   const affected=new Set<Match>([m]);
@@ -127,7 +127,7 @@ function refreshStats(state:TimelineState,t:Tournament,target:Match){
       if(!old.workloadKey||!side.workloads||!sheets)continue;
       if(nations===state.nations)nations={...nations};
       nations[id]={...side,workloads:side.workloads.map(w=>w.key===old.workloadKey
-        ?workload(w.key,w.day,id,nationalReport(match)):w)};
+        ?(w.confidence?{...w,...workload(w.key,w.day,id,nationalReport(match))}:workload(w.key,w.day,id,nationalReport(match))):w)};
     }
     return match;
   });
@@ -229,7 +229,7 @@ function recalculateFixture(t:Tournament,slot:Match,old:Match,state:TimelineStat
     return playFixture(t,slot,nations,state.settings,group,conf);
 
   const match=recalculateReport(old,nations);
-  const prepared={...slot,venueId:old.venueId,recordedGround:old.recordedGround,matchModel:old.matchModel,
+  const prepared={...slot,venueId:old.venueId,recordedGround:old.recordedGround,matchModel:old.matchModel,...(old.kickoffDynamics?{kickoffDynamics:old.kickoffDynamics}:{}),
     ratingContext:match.ratingContext,strengthBreakdown:old.strengthBreakdown};
   const fixed=recordedScore(old);
   if(tie.first){
@@ -287,7 +287,7 @@ function editFixture(state:TimelineState,id:string,fixed:FixedResult|undefined,r
   for(const side of [m.homeId!,m.awayId!]){
     if(!nations[side]) throw new Error('Unknown team.');
   }
-  const target={...clearResult(m),venueId:m.venueId,recordedGround:m.recordedGround,ratingContext:m.ratingContext,strengthBreakdown:m.strengthBreakdown,matchModel:m.matchModel};
+  const target={...clearResult(m),venueId:m.venueId,recordedGround:m.recordedGround,ratingContext:m.ratingContext,strengthBreakdown:m.strengthBreakdown,matchModel:m.matchModel,...(m.kickoffDynamics?{kickoffDynamics:m.kickoffDynamics}:{})};
   // Group slots are private to this edit and keep their identities throughout
   // the pass. Knockout slots are replaced when winners propagate.
   const pending=new Map<Match,Match>();

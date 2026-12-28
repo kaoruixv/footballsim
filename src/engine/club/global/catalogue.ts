@@ -26,6 +26,7 @@ export type RecordGame=[string,string,string,number?,number?,[number,number]?]
 export type Opening={
   rollover?:true
   pathways?:2
+  centralPerformance?:'finalists-v1'
   regionalPools?:import("./january").JanuaryPools
   regional?:import('./regional').Regional
   professional?:'ofc-licensing-2027'

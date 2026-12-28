@@ -1,6 +1,8 @@
+import {cnlPrelims,propagateCnlExtras} from './concacafNationsLeague';
 import type {Confederation,Match,QualificationZone,SimSettings,TimelineState,Tournament,TournamentGroup} from '../types';
 import {fixtureTie,tieFor,type FixedResult} from './resultRules';
 import {fixtureYear,workload,matchDay,type PlayerReport} from './management'
+import {expectation,nationalRivalry} from './matchDynamics';
 import {matchDuration} from './matchDuration'
 import {clampElo} from '../data/historicalStrengths';
 
@@ -40,6 +42,7 @@ export function validateCommand(t:Tournament,cmd:FixtureCommand){
 }
 
 type Operations=Pick<typeof import('./simulator'),
+  'computeGroupStandings' |
   'simulateMatch' |
   'tournamentFixture' |
   'getTournamentHostIds' |
@@ -66,20 +69,32 @@ export function nationalReport(m:Match):PlayerReport {
 }
 
 export function recordWorkload(t:Tournament,m:Match,nations:TimelineState['nations']){
-  if(!m.sheets||!m.stats?.lineups)return
+  if((!m.sheets||!m.stats?.lineups)&&!m.kickoffDynamics)return
   const key=t.id+'/'+m.id
   m.workloadKey=key
-  for(const id of [m.homeId!,m.awayId!]){
-    if(!m.sheets[id]||!m.stats.lineups[id]?.length)continue
+  const ids=[m.homeId!,m.awayId!]
+  for(const [i,id] of ids.entries()){
+    const named=!!m.sheets?.[id]&&!!m.stats?.lineups?.[id]?.length
+    if(!named&&!m.kickoffDynamics)continue
     const n=nations[id]
     const log=n.workloads??[]
     const day=matchDay(fixtureYear(m,t.year),m.fixtureDate,log.at(-1)?.day)
-    n.workloads=[...log,workload(key,day,id,nationalReport(m))]
+    const entry=named?workload(key,day,id,nationalReport(m)):{key,day,players:[] as ReturnType<typeof workload>['players']}
+    const ctx=m.ratingContext
+    if(m.kickoffDynamics&&ctx&&!m.unrated&&!m.awardedScore){
+      const sign=i?-1:1
+      const expected=expectation(ctx.effectiveHome,ctx.effectiveAway)
+      const winner=m.tieWinnerId??m.winnerId
+      Object.assign(entry,{confidenceDay:m.kickoffDynamics.day[i],duration:matchDuration(m),confidence:{expected:i?1-expected:expected,
+        goals:sign*(m.homeScore!-m.awayScore!),shootout:sign*((m.homePen??0)-(m.awayPen??0)),
+        rivalry:nationalRivalry(...ids as [string,string]),progression:!!winner&&winner===id&&m.leg!==1&&(knockoutStages.includes(m.stage)||!!m.tieWinnerId)}})
+    }
+    if(named||m.kickoffDynamics&&!m.unrated&&!m.awardedScore)n.workloads=[...(m.kickoffDynamics?log.filter(w=>w.key!==key):log),entry]
   }
 }
 
 export function createFixtureEngine({
-  simulateMatch, tournamentFixture, getTournamentHostIds, applyMatchPrestigeBoost,
+  computeGroupStandings, simulateMatch, tournamentFixture, getTournamentHostIds, applyMatchPrestigeBoost,
   getAllTournamentMatches, applyDisciplinaryCardUpdates, resolveFinalsGroupPlayoffs,
   isZoneQualifyingDone, pendingReview, advanceReviewedZone, drawQualificationPlayoffs,
   propagateQualificationPlayoffs, finalizeQualificationsAndDrawFinals, startFinalRounds,
@@ -227,11 +242,13 @@ export function createFixtureEngine({
       const fixtures=t.type==='AFCON'&&t.year===1957?
         t.knockoutMatches.filter(m=>m.stage!=='THIRD'||m.played||m.homeId&&m.awayId):t.knockoutMatches;
       let ko=propagateKnockoutWinners(fixtures);
+      if(t.type==='CONCACAF_NATIONS_LEAGUE')ko=propagateCnlExtras(ko);
       let playedMovement=false;
       for(const leg of [1,2]){
         t={...t,knockoutMatches:ko};
         const before=playedCount;
         ko=ko.map(m=>m.stage==='PLAYOFF'&&m.matchday===leg?play(m):m);
+        if(t.type==='CONCACAF_NATIONS_LEAGUE')ko=propagateCnlExtras(ko);
         if(playedCount>before){
           playedMovement=true;
           if(!['all','instant','window'].includes(mode)) break;
@@ -253,6 +270,7 @@ export function createFixtureEngine({
         if(stage==='QF'&&ko.filter(m=>m.stage==='QF').every(m=>m.played)) t=applyStageTransitionCardAmnesty(t,'AFTER_QF');
         if(mode!=='all'&&mode!=='instant'&&mode!=='window') break;
       }
+      if(t.type==='CONCACAF_NATIONS_LEAGUE')ko=[...ko,...cnlPrelims({...t,knockoutMatches:ko},nations,g=>computeGroupStandings(g,nations,t.year,t.type))];
       t=updateLeagueMovement({...t,knockoutMatches:ko});
       if(!ko.some(m=>m.stage==='PLAYOFF'&&!m.played)&&ko.some(m=>m.stage==='FINAL'&&m.leg!==1&&m.played)&&!ko.some(m=>m.stage==='THIRD'&&!m.played&&m.homeId&&m.awayId))
         t=finalizeTournamentSummary(t,nations);

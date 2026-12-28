@@ -39,6 +39,15 @@ export function nationalFixtureDate(t:Tournament,m:Match) {
     const window=qualificationWindows[Math.min(matchday,qualificationWindows.length-1)];
     return day(year+'-'+window,3*Math.max(0,matchday-qualificationWindows.length+1));
   }
+  if(t.cnlGoldCup){
+    return day(t.year+'-06-17',m.stage==='GROUP'?4*matchday:m.stage==='QF'?17:m.stage==='SF'?20:24);
+  }
+  if(t.type==='CONCACAF_NATIONS_LEAGUE'){
+    if(m.stage==='GROUP'&&m.fixtureDate)return m.fixtureDate;
+    if(m.stage==='GROUP') return (t.year-1)+'-'+(m.matchday!<=4?['09-23','09-27','10-01','10-05'][matchday]:['11-11','11-15'][matchday-4]);
+    if(m.stage==='QF') return (t.year-1)+'-'+(m.leg===2?'11-16':'11-12');
+    return t.year+'-03-'+(m.stage==='SF'?'25':'28');
+  }
   if(m.stage==='GROUP'&&t.type==='NATIONS_LEAGUE'){
     return (m.matchYear??t.year-1)+'-'+autumn[Math.min(matchday,autumn.length-1)];
   }

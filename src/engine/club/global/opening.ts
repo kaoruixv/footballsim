@@ -68,7 +68,7 @@ export function opening(code:Cup,start:Start,clubs:Record<string,Club>):Opening{
  const ocean=code==='OFC.cl'?oceanData[start].pools:undefined
  const region=code.startsWith('AFC.')?'AFC':code.startsWith('CAF.')?'CAF':undefined
  const registration=region&&regionalData.fields[start][region]
- const regional=registration?{pools:registration.pools,nominationPools:registration.nominationPools,
+ const regional=registration?{coefficientPolicy:'rolling-v1' as const,pools:registration.pools,nominationPools:registration.nominationPools,
    ...region==='CAF'?{admissions:regionalData.admissions,caf:regionalData.caf,rank:regionalData.rank}:{licences:regionalData.licences,allocation:regionalData.allocation,shape:regionalData.shape}}:undefined
  const ids=new Set([
    ...Object.keys(registration?.clubs??{}),
@@ -82,6 +82,6 @@ export function opening(code:Cup,start:Start,clubs:Record<string,Club>):Opening{
    const [association,name]=sources.find(s=>Object.hasOwn(s,id))![id]
    clubs[id]={id,name,association,elo:null,estimate:1450,globalRating:{status:'estimated',model:'participation-prior-v1',confidence:'low',asOf:start,sourceIds:['continental/'+code]}}
  }
- return {field,games,calendar:2027,pathways:2,rollover:true,...(regional?{regional}:{}),
+ return {field,games,calendar:2027,pathways:2,rollover:true,...(code==='CCAF.central'?{centralPerformance:'finalists-v1' as const}:{}),...(regional?{regional}:{}),
    ...(code==='OFC.pro'?{professional:'ofc-licensing-2027' as const}:{}),...(ocean?{ocean}:{}),...(north?{north}:{}),...(south?{south}:{}),...(Object.keys(january.pools).length?july?{regionalPools:january}:{january}:{}),...(qualifying?{qualifying}:{}),...(next?{next}:{})}
 }

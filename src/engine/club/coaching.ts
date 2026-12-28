@@ -1,7 +1,8 @@
+import {congestionContribution} from '../matchDynamics'
 import {Availability,openingGames} from './availability'
 import {moraleAt,confidenceAfter,isRivalry,type Confidence} from './confidence'
 import {ratingExpectation,ratingLookup,ratedClubs} from './seasonalElo'
-import {strength,homeEdge,competitionRates,currentScoringPolicy,check,playMatch} from './match'
+import {strength,homeEdge,competitionRates,usesMatchDynamics,experimentalScoringPolicy,check,playMatch} from './match'
 import {matchKey} from './calendar'
 import type {Command,Inputs,State,Fixture,Edition} from './types'
 import type {Coaching,ClubPlan} from './players'
@@ -46,7 +47,7 @@ function loadFixture(form:Form,key:string,day:number,id:string,f:Fixture,banServ
 // then feed their scores back through the unchanged competition builder.
 // A changed draw may expose another round, so stop only at stable inputs.
 export function managedProjection(input:Inputs,previous:State|undefined,build:Build,strictReplay=true,prediction?:Map<string,Fixture>) {
-  const modern=input.options.scoringPolicy===currentScoringPolicy
+  const modern=usesMatchDynamics(input.options.scoringPolicy)
   const coach:Coaching=input.options.coaching??{teams:{},log:{},enabled:false}
   check(typeof coach.enabled==='boolean'&&coach.log&&coach.teams&&!Array.isArray(coach.log)&&!Array.isArray(coach.teams),'Invalid management settings')
   const old=coach.log
@@ -187,7 +188,9 @@ export function playLeagueFixtures(state:State,edition:Edition,fixtures:Fixture[
 
 function resolveGames(input:Inputs,pending:Map<string,Entry>,keys:string[],cached:Map<string,Fixture>,
   coach:Coaching,opening:ReturnType<typeof openingGames>|undefined,recorded?:Map<string,number>,reusePrefix=0){
-    const modern=input.options.scoringPolicy===currentScoringPolicy
+    const modern=usesMatchDynamics(input.options.scoringPolicy)
+    const refined=input.options.scoringPolicy===experimentalScoringPolicy
+    const recent=new Map<string,{day:number;duration:number}[]>()
     const banService=input.options.suspensionPolicy==='played-fixture-v1'
     const oldFormation=coach.formationLog??{}
     const modernFormation=(input.options.domesticVersion??0)>=7
@@ -203,16 +206,17 @@ function resolveGames(input:Inputs,pending:Map<string,Entry>,keys:string[],cache
     function atKickoff(id:string,key:string,day:number){
       const batch=recorded?.get(key)
       if(batch===undefined)
-        return {book:availability.get(id),morale:moraleAt(confidence.get(id),day)}
+        return {book:availability.get(id),morale:moraleAt(confidence.get(id),day),fatigue:refined?Math.min(.045,(recent.get(id)??[]).reduce((n,x)=>n+congestionContribution(x.day,day,x.duration),0)):0}
       const asOf=windows[batch].date
-      let prior:Confidence|undefined
+      let prior:Confidence|undefined, fatigue=0
       const book=availability.has(id)?new Availability(opening):undefined
       for(const event of events.get(id)??[]){
         if(event.fixture.date>=asOf&&(recorded?.get(event.key)??Infinity)>batch)continue
-        prior=confidenceAfter(moraleAt(prior,event.day),event.day,event.expected,event.goals,event.kicks,event.derby)
+        prior=confidenceAfter(moraleAt(prior,event.day),event.day,event.expected,event.goals,event.kicks,event.derby,refined&&event.fixture.deciding&&event.fixture.winner===id)
         book?.record(event.key,event.day,id,event.fixture)
+        if(refined)fatigue+=congestionContribution(event.day,day,event.fixture.score?.regulation?120:90)
       }
-      return {book,morale:moraleAt(prior,day)}
+      return {book,morale:moraleAt(prior,day),fatigue:Math.min(.045,fatigue)}
     }
     const forms:Record<string,Form>=Object.create(null)
     const days:Record<string,number>=Object.create(null)
@@ -227,16 +231,17 @@ function resolveGames(input:Inputs,pending:Map<string,Entry>,keys:string[],cache
       const day=dateDay(f.date)
       const ids=[f.home,f.away]
       const [competition,season]=key.split('/',2)
-      const morale:[number,number]=[0,0]
+      const morale:[number,number]=[0,0], fatigue:[number,number]=[0,0]
       if(modern)for(const [side,id] of ids.entries()){
         const context=atKickoff(id,key,day)
         morale[side]=context.morale
+        fatigue[side]=context.fatigue
         if(context.book)forms[id]=context.book.prepare(competition,season)
       }
       // A team without squad data still uses its tactical sheet at team level.
       const named=options.realRosters!==undefined||Object.values(teams).some(t=>t.roster.length>0)
       const result=settled??(index<reusePrefix?cached.get(key)!:playMatch(f,clubs,seed,key,options,detailed,first,fixed,{teams,forms,day,days,
-        ...modern?{morale,teamOnly:!named||input.options.teamLevelResults?.[key]===1}:{},
+        ...modern?{morale,...(refined?{fatigue}:{}),teamOnly:!named||input.options.teamLevelResults?.[key]===1}:{},
         legacyFormation:!modern&&oldFormation[key]!==1&&(!modernFormation||Object.hasOwn(old,key))}))
       cached.set(key,result)
       if(modern&&result.score){
@@ -248,7 +253,12 @@ function resolveGames(input:Inputs,pending:Map<string,Entry>,keys:string[],cache
           const sign=side===0?1:-1
           const prediction=side===0?expected:1-expected
           const goals=sign*(score.hg-score.ag)
-          confidence.set(id,confidenceAfter(moraleAt(confidence.get(id),day),day,prediction,goals,sign*kicks,derby))
+          if(refined){
+            const list=(recent.get(id)??[]).filter(r=>day-r.day<6)
+            list.push({day,duration:score.regulation?120:90})
+            recent.set(id,list)
+          }
+          confidence.set(id,confidenceAfter(moraleAt(confidence.get(id),day),day,prediction,goals,sign*kicks,derby,refined&&result.deciding&&result.winner===id))
           if(windows.length){
             const list=events.get(id)??[]
             list.push({key,day,fixture:result,expected:prediction,goals,kicks:sign*kicks,derby})
@@ -272,7 +282,7 @@ function resolveGames(input:Inputs,pending:Map<string,Entry>,keys:string[],cache
 export function clubHistory(state:State,id:string){
   const form:Form=Object.create(null)
   const fixtures=new Map<string,Fixture>()
-  const modern=state.options.scoringPolicy===currentScoringPolicy
+  const modern=usesMatchDynamics(state.options.scoringPolicy)
   const banService=modern||state.options.suspensionPolicy==='played-fixture-v1'
   for(const e of state.editions)for(const f of e.fixtures)
     if((f.players||banService&&f.score&&serviceable(f,state.start))&&(f.home===id||f.away===id))fixtures.set(e.competition+'/'+e.season+'/'+f.id,f)

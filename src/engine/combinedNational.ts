@@ -7,7 +7,7 @@ export {nationalFixtureDate} from './nationalFixtureDates';
 import {canPlayLeg} from './fixtures';
 import {applyPublishedGroups,editionRecords,publishedFixtureDate,historicalResult} from '../data/historical/combinedFixtureRecords';
 import {continueTimeline,startTimeline,withWorld,withLegacyQualificationDraws} from './simulationContext';
-import {createEdition,creditTitle,getAllTournamentMatches,prepareVenues,runFixtures,startRecordedUnlKnockouts} from './simulator';
+import {buildCnlGoldCup,createEdition,creditTitle,getAllTournamentMatches,prepareVenues,runFixtures,startRecordedUnlKnockouts} from './simulator';
 import {recordEdition} from './timelineCommands';
 import {createCustomYearState} from './worldBuilder';
 
@@ -28,6 +28,7 @@ function openYear(world:TimelineState,year:number,strictHistory=false) {
   for(const activity of calendarPlan(next,year,true)){
     if(activity.reason&&!activity.reason.startsWith('included in '))continue;
     if(activity.type==='CUSTOM')continue;
+    if(activity.type==='GOLD_CUP'&&activity.finalsYear>=2027&&next.settings.enableConcacafNationsLeague)continue;
     const edition=withWorld(next,()=>createEdition({
       year:activity.finalsYear,type:activity.type,nations:next.nations,settings:next.settings,
       withQualifications:activity.phase==='QUALIFYING',drawMode:'HISTORICAL_DRAW',
@@ -127,6 +128,10 @@ function playBefore(world:TimelineState,from:string,to:string,expired:WeakSet<To
       if(result.updatedTournament.status==='FINISHED'){
         creditTitle(result.updatedTournament,result.updatedNations);
         next=recordEdition(next,result.updatedTournament,result.updatedNations);
+        if(result.updatedTournament.type==='CONCACAF_NATIONS_LEAGUE'&&result.updatedTournament.year>=2027&&!next.tournaments.some(e=>e.type==='GOLD_CUP'&&e.year===result.updatedTournament.year)&&!ongoing.some(e=>e.type==='GOLD_CUP'&&e.year===result.updatedTournament.year)){
+          const gold=withWorld(next,()=>buildCnlGoldCup(result.updatedTournament,next.nations));
+          if(gold)waiting.push(gold);
+        }
       }else{
         next={...next,nations:result.updatedNations};
         waiting.push(result.updatedTournament);
@@ -165,9 +170,9 @@ export function advanceCombinedNational(state:CombinedNational,from:string,to:st
   return {...state,world,calendarYear};
 }
 
-export function startCombinedNational(anchor:string,start:string,seed:number):CombinedNational {
+export function startCombinedNational(anchor:string,start:string,seed:number,enableCnl=false):CombinedNational {
   const year=Number(anchor.slice(0,4));
-  const world=startTimeline(()=>createCustomYearState(year),seed);
+  const world=startTimeline(()=>{const state=createCustomYearState(year);return enableCnl?{...state,settings:{...state.settings,enableConcacafNationsLeague:true}}:state},seed);
   const state=advanceCombinedNational({world,qualificationDrawPolicy:'seeded-v1',historicalCutoff:start},year+'-01-01',start,true,start);
   // A missing historical result leaves the qualification/bracket unresolved.
   // Never let an overdue placeholder become a simulated fixture after kickoff.

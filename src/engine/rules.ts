@@ -168,9 +168,9 @@ export function getEraCompetitionRules(
     year <= 1969 ? 'GOAL_AVERAGE' : 'GOAL_DIFFERENCE';
 
   const awayGoalsRule =
-    type === 'AFCON' || confederation === 'CAF'
+    type === 'CONCACAF_NATIONS_LEAGUE' || (type === 'AFCON' || confederation === 'CAF'
       ? year >= 1965
-      : type !== 'NATIONS_LEAGUE' && year >= 1965 && year <= 2021;
+      : type !== 'NATIONS_LEAGUE' && year >= 1965 && year <= 2021);
 
   let knockoutDecider: KnockoutDeciderRule = 'STANDARD_ET_PENS';
   if (year <= 1970) {

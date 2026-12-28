@@ -205,6 +205,7 @@ export type Condition = {day:number;fitness:number;sharpness:number;until:number
 export type Form = Record<string,Condition>
 export type Workload = {
   key:string; day:number
+  confidence?:import('./matchDynamics').ResultConfidence; confidenceDay?:number; duration?:number;
   players:[id:string, cost:number, minutes:number, injury:number, red:number, yellow:number][]
 }
 export const dateDay=(date:string)=>Math.floor(Date.parse(date)/86400000)
@@ -231,7 +232,7 @@ export function applyLoad(form:Form,load:Workload,national=false) {
 }
 export function formFrom(log:Workload[]=[]){
   const form:Form=Object.create(null)
-  for(const record of log)applyLoad(form,record,true)
+  for(const record of log)if(!record.confidence||record.players.length)applyLoad(form,record,true)
   return form
 }
 

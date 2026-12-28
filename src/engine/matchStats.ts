@@ -1,4 +1,4 @@
-import type {GoalEvent,PenaltyKick} from '../types'
+import type {GoalEvent,PenaltyKick,CardEvent} from '../types'
 import {estimatedXg} from './metrics'
 
 // Keep the international draw order. Club reports pass a fixture-local stream.
@@ -40,7 +40,7 @@ export function shotStats(home:{id:string},away:{id:string},homeScore:number,awa
 }
 
 export function chanceEvents(shots:ReturnType<typeof shotStats>,side:number,
-  minutes:number,random:()=>number,emit:(minute:number,kind:'saved'|'wide'|'corner')=>void){
+  minutes:number,random:()=>number,emit:(minute:number,kind:'saved'|'wide'|'corner')=>void, minuteFor?:()=>number){
   const total=side?shots.awayShots:shots.homeShots
   const target=side?shots.awayShotsOnTarget:shots.homeShotsOnTarget
   const counts={
@@ -49,7 +49,7 @@ export function chanceEvents(shots:ReturnType<typeof shotStats>,side:number,
     corner:side?shots.awayCorners:shots.homeCorners
   }
   for(const kind of ['saved','wide','corner'] as const)for(let n=0;n<counts[kind];n++)
-    emit(1+Math.floor(random()*minutes),kind)
+    emit(minuteFor?minuteFor():1+Math.floor(random()*minutes),kind)
 }
 
 export function possessionSequence(homePossession:number,random:()=>number){
@@ -60,4 +60,10 @@ export function possessionSequence(homePossession:number,random:()=>number){
     [possession[i],possession[j]]=[possession[j],possession[i]];
   }
   return possession.join('')
+}
+
+// A dismissal affects possession only for the remaining time, not retroactively.
+export function manpowerPossessionShift(cards:readonly CardEvent[],home:string,minutes:number){
+  const lost=cards.filter(c=>c.type==='RED').reduce((sum,c)=>sum+(c.teamId===home?-1:1)*Math.max(0,minutes-c.minute)/minutes,0)
+  return Math.round(Math.max(-15,Math.min(15,lost*10)))
 }

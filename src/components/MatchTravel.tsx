@@ -5,6 +5,8 @@ import { feature } from 'topojson-client';
 import atlas from 'world-atlas/countries-110m.json';
 import { baseEvidence, computeDistanceKm, getNationGeography } from '../data/geography';
 import {withWorld} from '../engine/simulationContext';
+import {nationalContext} from '../engine/matchDynamics';
+import {dateDay,matchDay} from '../engine/management';
 import { matchVenue } from '../engine/matchVenue';
 import type { Match, Nation } from '../types';
 
@@ -46,6 +48,8 @@ export function MatchTravel({match, year, hosts, nations, strength,world,competi
 
   const teams = [nations[match.homeId!],nations[match.awayId!]];
   const bases=teams.map(team=>getNationGeography(team));
+  const preview=!match.played&&world.settings.matchDynamics==='shared-v1'?teams.map(n=>nationalContext(n.workloads,match.fixtureDate?dateDay(match.fixtureDate):matchDay(year,undefined,n.workloads?.at(-1)?.day))):undefined;
+  const dynamics=match.kickoffDynamics??(preview?{morale:preview.map(c=>c.morale),fatigue:preview.map(c=>c.fatigue)}:undefined);
   const projection=journeyProjection(bases.map(b=>[b.lng,b.lat]),destination);
   const pin=projection(destination)!;
   const path=geoPath(projection);
@@ -75,6 +79,7 @@ export function MatchTravel({match, year, hosts, nations, strength,world,competi
       })}</tbody></table>}</ColumnSorting>
     </div>
     <p className="mb-2 text-muted">Base locations · {teams.map(n=>n.code+' '+baseEvidence(n)).join(' · ')}. These are fixed proxies across eras.</p>
+    {dynamics&&<p className="mb-2 text-ink">{match.played?'Kickoff':'Estimated'} morale / congestion effect · {teams.map((n,i)=>`${n.code}: ${dynamics.morale[i].toFixed(1)} / ${(100*dynamics.fatigue[i]).toFixed(1)}%`).join(" · ")}</p>}
     {match.strengthBreakdown?.length===2&&<details className="mb-2">
       <summary className="cursor-pointer font-semibold">Match strength · {match.matchModel==='calibrated'?'Experimental calibration':match.matchModel==='neutral'?'Roster-neutral':'Classic'}</summary>
       <div className="overflow-x-auto"><ColumnSorting rows={match.strengthBreakdown} keys={[(_,i)=>teams[i].code,(_,i)=>i?match.ratingContext?.away:match.ratingContext?.home,r=>r.anchor,r=>r.squad,r=>r.venue,r=>r.effective-r.anchor-r.squad-r.venue,r=>r.effective]}>{sort=><table className="my-2 w-full text-right">

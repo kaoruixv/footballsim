@@ -1,3 +1,4 @@
+import {cnlPublishedDate} from '../../engine/concacafNationsLeague';
 import type {Match,Tournament,TournamentGroup} from '../../types';
 import {unl2027Scores} from './unl2027';
 import {worldCup2026Date,worldCup2026Pairing,worldCup2026Recorded} from './worldCup2026Results';
@@ -324,10 +325,10 @@ function lookup(t:Tournament,m:Match){
   return pairs.get(phase+m.homeId+'/'+m.awayId);
 }
 export function publishedPairing(t:Tournament,m:Match){
-  return worldCup2026Pairing(t,m)||!!lookup(t,m);
+  return worldCup2026Pairing(t,m)||!!lookup(t,m)||!!cnlPublishedDate(t,m);
 }
 export function publishedFixtureDate(t:Tournament,m:Match){
-  return worldCup2026Date(t,m)??lookup(t,m)?.date;
+  return worldCup2026Date(t,m)??lookup(t,m)?.date??cnlPublishedDate(t,m);
 }
 export function historicalResult(t:Tournament,m:Match,cutoff:string){
   if(!m.homeId||!m.awayId||m.played)return;

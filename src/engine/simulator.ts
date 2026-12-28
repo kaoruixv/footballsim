@@ -1,3 +1,4 @@
+import {cnlOpening,cnlTables,regionalConcacafIds,swissFour,cnlExtraFixtures,cnlPrelims,cnlGoldCupField,cnlPublishedGroup} from './concacafNationsLeague';
 import {unlAccess} from '../data/historical/unlAccess';
 import {leagueYear, route, sixTeamFixtures, type Tier, type Route} from './nationsLeague';
 import { regionalPath, asianByes2010, asianSeeds2010, routeId, type RegionalPath } from '../data/historical/regionalPaths';
@@ -9,6 +10,8 @@ import {createFixtureEngine} from './fixtures';
 export {knockoutStages,type FixtureCommand} from './fixtures';
 import {canonicalPlayerId,fixtureAssociation} from './nationalRoster';
 import {simulationRandom,simulationId,simulationRules,withWorld} from './simulationContext';
+import {nationalContext,preparationMultiplier,automaticTactics} from './matchDynamics';
+import {manpowerPossessionShift} from './matchStats';
 import {scoringExposure} from './scoringExposure';
 import {secondCopa59} from '../data/historical/continentalDraws';
 import {registered,cancellation,ecuador59} from './editionCalendar';
@@ -81,7 +84,7 @@ import {
 import { fieldSize, invitationLimit, clampTournamentSize, getHistoricalTournamentSize, getQualificationMatchYear } from './schedule';
 import caf2006 from "../../scripts/fixtures/caf2006.json";
 import type { PenaltyKick } from "../types";
-import {selectTeam,formFrom,matchDay} from './management'
+import {selectTeam,formFrom,matchDay,dateDay,possessionShift} from './management'
 import { getActivePlayerRatingOffsets, estimatedSkill, extraTimeChange, kickOrder, openPlayGoal, penaltyKick, takePenalty, planLineup, onPitch, generateMatchStats, getSquadForNation } from './squads';
 import { runHostVote, qualifiesHostBid } from './hostVoting';
 import {
@@ -294,6 +297,10 @@ export const COMPETITION_META: Record<
     accent: 'indigo',
     category: 'SPECIAL',
     supportsQualifiers: false,
+  },
+  CONCACAF_NATIONS_LEAGUE: {
+    label: 'CONCACAF Nations League', shortLabel: 'CNL', confederation: 'CONCACAF',
+    accent: 'yellow', category: 'SPECIAL', supportsQualifiers: false,
   },
   OLYMPICS: {
     label: 'Olympic Football Tournament',
@@ -1083,8 +1090,14 @@ export function simulateMatch(
 
   // Squad-strength residual impact (±24 Elo max) relative to Elo baseline + positional GK/DF/FW/MF profile
   // Only share selection within this match. The next match may have different bans or ratings.
+  const replaying=!!(fixed||regulationOnly)&&(match.played||!!match.ratingContext)
+  const dynamics=match.kickoffDynamics??(!replaying&&settings.matchDynamics==='shared-v1'?(()=>{
+    const day=[home,away].map(n=>match.fixtureDate?dateDay(match.fixtureDate):matchDay(effYear,undefined,n.workloads?.at(-1)?.day)) as [number,number]
+    const context=[home,away].map((n,i)=>nationalContext(n.workloads,day[i]))
+    return {day,morale:context.map(c=>c.morale) as [number,number],fatigue:context.map(c=>c.fatigue) as [number,number]}
+  })():undefined)
   const teamsManaged=settings.management?.enabled?settings.management.teams:undefined
-  const advanced=!!(teamsManaged?.[home.id]||teamsManaged?.[away.id])
+  const advanced=!!(teamsManaged?.[home.id]||teamsManaged?.[away.id]||dynamics&&effYear>=1990)
   // Keep player IDs stable across suspensions. Filter after building the eligible age pool.
   const roster=(nat:Nation)=>getSquadForNation(effYear<2031?fixtureAssociation(nat,nat===home?away:home):nat,effYear,competitionType,undefined,advanced&&effYear>=2031?undefined:suspendedKeys);
   function available(n:Nation){
@@ -1234,19 +1247,22 @@ export function simulateMatch(
 
   const lambdaHome = Math.max(
     0.05,
-    Math.min(era.maxLambda, totalGoalsMean * shareHome * homeMismatchMult * homeStyle * homeNoise)
+    Math.min(era.maxLambda, totalGoalsMean * shareHome * homeMismatchMult * homeStyle * homeNoise * (dynamics?preparationMultiplier(dynamics.morale[0],dynamics.fatigue[0]):1))
   );
   const lambdaAway = Math.max(
     0.05,
-    Math.min(era.maxLambda, totalGoalsMean * shareAway * awayMismatchMult * awayStyle * awayNoise)
+    Math.min(era.maxLambda, totalGoalsMean * shareAway * awayMismatchMult * awayStyle * awayNoise * (dynamics?preparationMultiplier(dynamics.morale[1],dynamics.fatigue[1]):1))
   );
 
   const preHomeRed = simulationRandom() < 0.015 ? 1 : 0;
   const preAwayRed = simulationRandom() < 0.015 ? 1 : 0;
+  const aiPlans=dynamics&&effYear>=1990?[home,away].map((n,i)=>teamsManaged?.[n.id]??automaticTactics(i?-rawGap:rawGap,dynamics.fatigue[i])):undefined
   const lineups=[home,away].map((n,i)=>{
     const players=i?awayRoster:homeRoster
-    const selection=advanced?selectTeam(n.id,players,teamsManaged?.[n.id],
-      matchDay(effYear,match.fixtureDate,n.workloads?.at(-1)?.day),formFrom(n.workloads),suspendedKeys,effYear,false,true,simulationRules()?.naturalOnly!==false):undefined
+    const day=advanced?(dynamics?.day[i]??matchDay(effYear,match.fixtureDate,n.workloads?.at(-1)?.day)):0
+    const loads=advanced&&dynamics?n.workloads?.filter(w=>(w.confidenceDay??w.day)<=day).map(w=>w.confidenceDay===undefined?w:{...w,day:w.confidenceDay}).sort((a,b)=>a.day-b.day):n.workloads
+    const selection=advanced?selectTeam(n.id,players,aiPlans?.[i]??teamsManaged?.[n.id],
+      day,formFrom(loads),suspendedKeys,effYear,false,true,simulationRules()?.naturalOnly!==false):undefined
     return planLineup(n,effYear,competitionType,i?preAwayRed:preHomeRed,suspendedKeys,players,selection)
   });
   // The result and team statistics remain simulatable even without a legal XI.
@@ -1255,7 +1271,7 @@ export function simulateMatch(
     plan.appearances=[];plan.incidents=[];plan.cards=[];plan.squad=[]
     plan.selection=undefined
   }
-  const exposure=scoringExposure(lineups,[lambdaHome,lambdaAway]);
+  const exposure=scoringExposure(lineups,[lambdaHome,lambdaAway],simulationRandom,teamOnly?aiPlans:undefined,!!dynamics);
   const [adjLambdaHome,adjLambdaAway]=exposure.regulation;
   let [extraHome,extraAway]=exposure.extra;
   const baseRho = isKnockout ? -0.10 : -0.09;
@@ -1448,7 +1464,7 @@ export function simulateMatch(
     effYear,
     goals,
     competitionType,
-    { home: preHomeRed, away: preAwayRed }, [...penalties,...shootout], suspendedKeys, duration, lineups
+    { home: preHomeRed, away: preAwayRed }, [...penalties,...shootout], suspendedKeys, duration, lineups, dynamics?possessionShift(teamOnly&&aiPlans?aiPlans.map(p=>({formation:'4-4-2',captain:'',...p})):lineups.map(p=>p.selection?.sheet))+manpowerPossessionShift(lineups.flatMap(p=>p.cards),home.id,duration):undefined, dynamics?exposure.chanceMinute:undefined
   );
 
   const cards=lineups.flatMap(p=>p.cards).sort((a,b)=>a.minute-b.minute);
@@ -1489,6 +1505,7 @@ export function simulateMatch(
   return {
     updatedMatch: {
       ...match,
+      ...(dynamics?{kickoffDynamics:dynamics}:{}),
       penalties,
       formations:teamOnly?undefined:{[home.id]:lineups[0].formation!,[away.id]:lineups[1].formation!},
       sheets:advanced&&!teamOnly?{[home.id]:lineups[0].selection!.sheet,[away.id]:lineups[1].selection!.sheet}:undefined,
@@ -1945,6 +1962,7 @@ export function getEligibleNations(
       n.id !== (year < 1922 ? 'n_ireland' : 'ireland_united');
     if (type === 'COPA_AMERICA' && year <= 1922 &&
         ['argentina','brazil','chile','uruguay',...(year >= 1921 ? ['paraguay'] : [])].includes(n.id)) return true;
+    if(type==='CONCACAF_NATIONS_LEAGUE'&&regionalConcacafIds.has(n.id))return true;
     if (!n.active) return false;
     const entry=registered(type,year);
     const isBanned = !ignoreHistoricalBans && Boolean(n.bannedUntilYear && n.bannedUntilYear > year)
@@ -2430,7 +2448,7 @@ function resolveTournamentSize(
   year: number
 ): number {
   if (type === 'FINALISSIMA') return 2;
-  if (type === 'NATIONS_LEAGUE') return eligibleCount;
+  if (type === 'NATIONS_LEAGUE'||type==='CONCACAF_NATIONS_LEAGUE') return eligibleCount;
   if (type === 'BRITISH_HOME' || type === 'EAFF_CUP' || type === 'BALTIC_CUP') {
     return Math.min(4, eligibleCount);
   }
@@ -2811,6 +2829,54 @@ function buildStraightKnockoutFromParticipants(
   return matches;
 }
 
+// 2027 confirmed Gold Cup format, with simulated qualifying outcomes. The
+// draw and match dates are projections, not claimed to be published fixtures.
+export function buildCnlGoldCup(cnl:Tournament,nations:Record<string,Nation>):Tournament|null {
+  if(cnl.year<2027||cnl.status!=='FINISHED')return null;
+  const field=cnlGoldCupField(cnl);
+  if(!field)return null;
+  const year=cnl.year;
+  // 2027 guest confirmed. Later guest policy is unknown: use the best
+  // ranked losing prelim entrant as an explicitly provisional extra slot.
+  const extra=year===2027?'saudi_arabia':cnl.knockoutMatches.filter(m=>m.id.startsWith('CNL_GC_')&&m.leg===2).map(m=>m.tieWinnerId===m.homeId?m.awayId!:m.homeId!).sort((a,b)=>nations[b].elo-nations[a].elo||a.localeCompare(b))[0];
+  if(!extra||!nations[extra]||(year===2027&&!nations[extra].active))return null;
+  const participantIds=[...field.direct,...field.prelim,extra];
+  if(new Set(participantIds).size!==16)return null;
+  const ranked=[...participantIds].sort((a,b)=>nations[b].elo-nations[a].elo||a.localeCompare(b));
+  const groups:TournamentGroup[]=[0,1].map(g=>{
+    const ids=ranked.filter((_,i)=>i%2===g),name=`Group ${g+1}`;
+    const matches:Match[]=[];
+    for(const step of [1,2])for(let i=0;i<8;i++){
+      const matchday=step===1?1+i%2:3+Math.floor(i/2)%2;
+      matches.push({id:`gc${year}_${g}_${step}_${i}`,stage:'GROUP',groupName:name,matchday,homeId:ids[i],awayId:ids[(i+step)%8],played:false,homeScore:null,awayScore:null});
+    }
+    return {name,nationIds:ids,matches};
+  });
+  return {id:`GOLD_CUP_${year}_${simulationId()}`,year,type:'GOLD_CUP',name:`${year} CONCACAF Gold Cup`,hostId:'usa',hostIds:['usa'],guestIds:year===2027?[extra]:undefined,drawMode:'SEEDED_POTS',cnlGoldCup:true,teamCount:16,participantIds,qualificationRoutes:[...field.direct.map(nationId=>({nationId,kind:'Direct' as const})),...field.prelim.map(nationId=>({nationId,kind:'Playoff' as const})),{nationId:extra,kind:'Automatic'}],hasQualifications:false,groups,knockoutMatches:[],status:'GROUPS',finalsFormat:'STANDARD_GROUPS',procedureNote:'Two groups of eight; four matches per team; top four reach quarter-finals. Qualification from played CNL and Gold Cup Prelims; draw is projected.'+(year>2027?' Future format provisional; best-ranked prelim loser fills the unconfirmed 16th place.':''),championId:null,runnerUpId:null,thirdPlaceId:null,headline:'',highlights:[],totalGoals:0};
+}
+
+function buildCnlEdition(year:number,nations:Record<string,Nation>,mode:DrawMode,history:Tournament[]):Tournament|null {
+  if(year<2027)return null;
+  const eligible=getEligibleNations(nations,'CONCACAF_NATIONS_LEAGUE',year);
+  if(eligible.length!==41)return null;
+  const prior=history.filter(t=>t.type==='CONCACAF_NATIONS_LEAGUE'&&t.year<year&&t.status==='FINISHED').at(-1)?.nationsLeagueStandings;
+  const opening=cnlOpening;
+  const order=(ids:string[])=>[...ids].sort((a,b)=>nations[b].elo-nations[a].elo||a.localeCompare(b));
+  const buckets=(ids:string[],count:number)=>{const out=Array.from({length:count},()=>[] as string[]);order(ids).forEach((id,i)=>out[i%count].push(id));return out};
+  const a=prior?.leagueMembers.A??[...opening.seeds,...opening.A.flat()];
+  const seeds=prior?order(a).slice(0,4):opening.seeds;
+  const field=prior||mode!=='HISTORICAL_DRAW'?{A:buckets(a.filter(id=>!seeds.includes(id)),2),B:buckets(prior?.leagueMembers.B??opening.B.flat(),4),C:buckets(prior?.leagueMembers.C??opening.C.flat(),3)}:opening;
+  const groups:TournamentGroup[]=[];
+  for(const tier of ['A','B','C'] as const)for(const [i,ids] of field[tier].entries()){
+    const name=`League ${tier} Group ${i+1}`,prefix=`cnl_${tier}_${i+1}`;
+    const official=!prior&&year===2027&&mode==='HISTORICAL_DRAW';
+    const matches=official?cnlPublishedGroup(tier,i):tier==='A'?swissFour(ids,name,prefix):buildRoundRobinMatches(ids,prefix,'GROUP',name,undefined,true);
+    groups.push({name,nationIds:ids,leagueTier:tier,matches:official?matches:tier==='C'?matches.map(m=>({...m,centralVenue:true,matchYear:year-1,fixtureDate:`${year-1}-${['09-23','09-26','09-29','10-02','10-05','10-06'][(m.matchday??1)-1]}`,projectedFixtureDate:true})):tier==='B'?matches.map(m=>({...m,centralVenue:true,matchYear:year-1})):matches.map(m=>({...m,matchYear:year-1}))});
+  }
+  const participantIds=[...seeds,...groups.flatMap(g=>g.nationIds)];
+  return {id:`CONCACAF_NATIONS_LEAGUE_${year}_${simulationId()}`,name:`${year-1}–${String(year).slice(-2)} CONCACAF Nations League`,year,type:'CONCACAF_NATIONS_LEAGUE',hostId:'usa',hostIds:['usa'],drawMode:prior?'SEEDED_POTS':mode,teamCount:41,participantIds,hasQualifications:false,finalsFormat:'STANDARD_GROUPS',procedureNote:'2026/27 format: League A Swiss groups and seeded quarter-finals; B and C championships; four exchanges between adjacent leagues. Published 2026/27 groups and group fixtures; later rounds follow simulated results. Future formats projected.',groups,knockoutMatches:[],status:'GROUPS',championId:null,runnerUpId:null,thirdPlaceId:null,headline:'',highlights:[],totalGoals:0};
+}
+
 function buildNationsLeagueGroups(
   eligible: Nation[],
   year: number,
@@ -3164,6 +3230,8 @@ export function createTournament(
   editionId?:string
 ): Tournament | null {
   if (wartimeCancellation(type, year, disableWw2)) return null;
+  if(type==='CONCACAF_NATIONS_LEAGUE')return buildCnlEdition(year,nations,drawMode,completedTournaments);
+  if(type==='GOLD_CUP'&&year>=2027){const cnl=completedTournaments.find(t=>t.type==='CONCACAF_NATIONS_LEAGUE'&&t.year===year&&t.status==='FINISHED');if(cnl)return buildCnlGoldCup(cnl,nations);}
   const second=type==='COPA_AMERICA'&&year===1959&&editionId===ecuador59;
   if(second||type==='COPA_AMERICA'&&[1916,1917,1919,1920,1921,1922,1959].includes(year)&&drawMode==='SEEDED_POTS'){
     drawMode='HISTORICAL_DRAW';
@@ -11305,6 +11373,17 @@ function buildBracketSlots(tournament:Tournament,nations:Record<string,Nation>):
   const fmt = tournament.finalsFormat ?? 'STANDARD_GROUPS';
   const matches: Match[] = [];
 
+  if(tournament.cnlGoldCup){
+    const blank=(id:string,stage:Match['stage'],slotIndex:number,homeId:string|null=null,awayId:string|null=null):Match=>({id,stage,slotIndex,homeId,awayId,played:false,homeScore:null,awayScore:null});
+    return [...[0,1,2,3].map(i=>blank('QF_'+i,'QF',i,standings[0][i].nationId,standings[1][3-i].nationId)),blank('SF_0','SF',0),blank('SF_1','SF',1),blank('FINAL_0','FINAL',0)];
+  }
+  if(tournament.type==='CONCACAF_NATIONS_LEAGUE'){
+    const {seeds,winners,runners}=cnlTables(tournament,g=>computeGroupStandings(g,nations,tournament.year,tournament.type));
+    const blank=(id:string,stage:Match['stage'],slotIndex:number,homeId:string|null=null,awayId:string|null=null):Match=>({id,stage,slotIndex,homeId,awayId,played:false,homeScore:null,awayScore:null});
+    const entrants=[...winners,...runners];
+    seeds.sort((a,b)=>nations[b].elo-nations[a].elo||a.localeCompare(b));
+    return [...cnlExtraFixtures(tournament,g=>computeGroupStandings(g,nations,tournament.year,tournament.type)),...seeds.slice().reverse().map((id,i)=>({...blank('QF_'+i,'QF',i,id,entrants[i]),matchYear:tournament.year-1})),blank('SF_0','SF',0),blank('SF_1','SF',1),blank('THIRD_0','THIRD',0),blank('FINAL_0','FINAL',0)];
+  }
   if (tournament.type === 'NATIONS_LEAGUE') {
     const leagueAGroups = tournament.groups.filter((g) => g.leagueTier === 'A');
     const aGroups = leagueAGroups.length > 0 ? leagueAGroups : tournament.groups.slice(0, 4);
@@ -12868,7 +12947,7 @@ export function startFinalRounds(t:Tournament,nations:TimelineState['nations']):
   if(needsFinalsSecondGroupStage(t)) return advanceFinalsSecondGroupStage(t,nations);
   if(isSingleTableTournament(t)) return finalizeTournamentSummary(t,nations);
   const movement:Match[]=[];
-  const standings=t.type==='NATIONS_LEAGUE'?computeNationsLeagueStandings(t,nations,movement):t.nationsLeagueStandings;
+  const standings=t.type==='CONCACAF_NATIONS_LEAGUE'?cnlTables(t,g=>computeGroupStandings(g,nations,t.year,t.type)).standings:t.type==='NATIONS_LEAGUE'?computeNationsLeagueStandings(t,nations,movement):t.nationsLeagueStandings;
   const ko=buildKnockoutBracket({...t,nationsLeagueStandings:standings},nations);
   const playoffs=editionKnockouts(t,movement);
   return applyStageTransitionCardAmnesty({...t,nationsLeagueStandings:standings,movementBaseline:movement.length?standings:undefined,status:'KNOCKOUT',knockoutMatches:[...playoffs,...ko]},'GROUPS_TO_KO');
@@ -12956,8 +13035,12 @@ export function completeEdition(t:Tournament|null,nations:TimelineState['nations
   const world={settings:{...settings,tiebreakerOverride:simulationRules()?.ranking??activeTiebreakerOverride},
     customStadiums:getActiveCustomStadiums(),playerRatingOffsets:getActivePlayerRatingOffsets()};
   const {allCustomStadiums}=withWorld(world,()=>prepareVenues({...world,nations},t));
-  const result=withWorld({...world,customStadiums:allCustomStadiums},()=>
+  let result=withWorld({...world,customStadiums:allCustomStadiums},()=>
     runFixtures(t,nations,settings,{mode:'instant',history:completedTournaments,onProgress}));
+  if(t.type==='CONCACAF_NATIONS_LEAGUE')for(let pass=0;pass<4&&result.playedCount>0&&result.updatedTournament.status!=='FINISHED';pass++){
+    const prior=result;
+    result=withWorld({...world,customStadiums:allCustomStadiums},()=>runFixtures(prior.updatedTournament,prior.updatedNations,settings,{mode:'instant',history:completedTournaments,onProgress}));
+  }
   const {updatedTournament:tournament,updatedNations}=result;
   if(tournament.status!=='FINISHED') return null;
   creditTitle(tournament,updatedNations);
@@ -13458,7 +13541,7 @@ export function swapFinalsGroupTeams(
   nationIdB: string,
   nations: Record<string, Nation>
 ): { updatedTournament: Tournament; updatedNations: Record<string, Nation> } {
-  if (tournament.status!=='GROUPS'||tournament.finalsFormat==='SWISS_LEAGUE'||nationIdA === nationIdB) {
+  if (tournament.status!=='GROUPS'||tournament.type==='CONCACAF_NATIONS_LEAGUE'||tournament.cnlGoldCup||tournament.finalsFormat==='SWISS_LEAGUE'||nationIdA === nationIdB) {
     return { updatedTournament: tournament, updatedNations: nations };
   }
   const updatedNations = { ...nations };
@@ -13509,7 +13592,7 @@ export function redrawFinalsGroups(
   nations: Record<string, Nation>,
   completedTournaments: Tournament[] = []
 ): { updatedTournament: Tournament; updatedNations: Record<string, Nation> } {
-  if (tournament.status!=='GROUPS'||tournament.groups.length === 0) {
+  if (tournament.status!=='GROUPS'||tournament.type==='CONCACAF_NATIONS_LEAGUE'||tournament.cnlGoldCup||tournament.groups.length === 0) {
     return { updatedTournament: tournament, updatedNations: nations };
   }
   const updatedNations = { ...nations };
@@ -13922,7 +14005,7 @@ export function createCustomTournamentFromTemplate(
 // Bind the original public entry points once. The fixture engine only depends
 // on these operations and never needs to import this module at runtime.
 export const {playFixture,recordFixture,runFixtures}=createFixtureEngine({
-  simulateMatch, tournamentFixture, getTournamentHostIds, applyMatchPrestigeBoost,
+  computeGroupStandings, simulateMatch, tournamentFixture, getTournamentHostIds, applyMatchPrestigeBoost,
   getAllTournamentMatches, applyDisciplinaryCardUpdates, resolveFinalsGroupPlayoffs,
   isZoneQualifyingDone, pendingReview, advanceReviewedZone, drawQualificationPlayoffs,
   propagateQualificationPlayoffs, finalizeQualificationsAndDrawFinals, startFinalRounds,

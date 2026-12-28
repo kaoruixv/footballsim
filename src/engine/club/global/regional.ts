@@ -9,10 +9,12 @@ import type {Access} from './continental'
 import type {EligiblePool} from './access'
 import type {Confederation} from './qualification'
 import {shuffle} from '../match'
+import {coefficientAccess} from './coefficients'
 
 type Quotas=Record<string,Record<string,number>>
 export type Regional={
   pools:Record<string,string[]>;nominationPools:string[]
+  coefficientPolicy?:'rolling-v1'
   caf?:Quotas;rank?:Record<string,number>
   shape?:Record<string,Record<string,string[]>>
   admissions?:Record<string,string>
@@ -116,6 +118,8 @@ function licensed(data:Regional,year:number,competition:Cup,association:string,c
 }
 
 export function regionalPlan(cal:Calendar,data:Regional,competition:Cup,year:number):Access|undefined{
+  const access=data.coefficientPolicy?coefficientAccess(data,cal.input.start,cal.editions,year):undefined
+  if(access?.dynamic)data={...data,caf:access.caf,allocation:access.allocation}
   const caf=!!data.caf,elite=competition==='AFC.elite',two=competition==='AFC.two'
   const plan:Access={competition,year,confederation:caf?'CAF':'AFC',policy:'explicit-frozen-scenario',
     ruleSource:caf?'CAF continental_entries 2026/27':year===2027?'AFC June 2026 allocation':'AFC 2027/28 allocation',
@@ -164,6 +168,7 @@ export function regionalPlan(cal:Calendar,data:Regional,competition:Cup,year:num
       return n>0
     })
   }
+  if(access?.dynamic)plan.ruleSource+='; projected rolling '+access.region+' association coefficients through '+access.end
   plan.expected=plan.slots.length
   return plan
 }

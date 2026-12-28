@@ -31,6 +31,10 @@ Check scripts against the checked-out branch's `package.json`. Commands below ar
 
 The Pages workflow always runs its build, release, browser and both-start club advance gates. On main pushes it compares against the last successful main deployment, not just the previous commit. Only allowlisted club/data/QA paths use the designated national audit (10 scenarios starting 2026–27, 48 annual seasons across five shards). National/shared/unclassified changes, missing/non-ancestor baselines, PRs and manual dispatches use the full 170-scenario, 9,379-season, 16-shard audit. Full history also runs nightly. Do not create a PR or push a deployment branch merely to test a small fix. Explicit approval is still required to deploy.
 
+## 1.5.0 CONCACAF national competition
+
+`node scripts/concacafNationsLeague.mjs` checks all 41 regional participants, published 2026/27 group fixtures, progression, 2027 and projected 2029 Gold Cup access, both 2026 starts to 2030, and save validation. Registered as `concacaf-nations-league` in the release plan. `node scripts/combinedWorkerProtocol.mjs` also verifies warm national advances and strict stale-revision rejection. Do not substitute these for the full shared/national release gates.
+
 ## R1 integrated QA
 
 Use a clean worktree with installed dependencies, Bash, Python 3 (POSIX flock), Node, npm and local Chrome. Set PLAYWRIGHT_MODULE to the Playwright entry file and CHROME_BIN to the executable if the sibling QA installation and macOS defaults do not apply.

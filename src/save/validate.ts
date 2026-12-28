@@ -58,6 +58,8 @@ export function validateTimeline(s:TimelineState,known:(t:Tournament)=>boolean=(
   const teams=(ids:string[])=>Array.isArray(ids)&&ids.every(team);
   for(const [id,n] of Object.entries(s.nations)){
     if(n?.workloads!==undefined)check(Array.isArray(n.workloads)&&n.workloads.every(w=>text(w?.key)&&Number.isInteger(w.day)&&
+      (w.confidenceDay===undefined||Number.isInteger(w.confidenceDay))&&
+      (w.confidence===undefined||Number.isFinite(w.confidence.expected)&&w.confidence.expected>=0&&w.confidence.expected<=1&&Number.isInteger(w.confidence.goals)&&Number.isInteger(w.confidence.shootout)&&typeof w.confidence.rivalry==='boolean'&&typeof w.confidence.progression==='boolean'&&Number.isInteger(w.duration)&&w.duration!>=90&&w.duration!<=120)&&
       Array.isArray(w.players)&&w.players.every(p=>Array.isArray(p)&&p.length===6&&text(p[0])&&p.slice(1).every(v=>Number.isInteger(v)&&Number(v)>=0&&Number(v)<=120))),'player workloads')
     check(n?.id===id&&text(n.name)&&text(n.code)&&typeof n.active==='boolean'&&confs.includes(n.confederation)&&
       [n.elo,n.attackBias,n.defenseBias,n.fifaJoinYear].every(Number.isFinite)&&object(n.titles)&&
@@ -83,11 +85,12 @@ export function validateTimeline(s:TimelineState,known:(t:Tournament)=>boolean=(
     check(object(cfg),'settings');
     if(cfg.management!==undefined)check(object(cfg.management)&&typeof cfg.management.enabled==='boolean'&&
       object(cfg.management.teams)&&Object.values(cfg.management.teams).every(validPlan),'team plans');
+    if(cfg.matchDynamics!==undefined)check(cfg.matchDynamics==='shared-v1','match dynamics policy');
     if(cfg.matchModel!==undefined)check(['classic','calibrated','neutral'].includes(cfg.matchModel),'match model');
     const rules=(r:Record<number,string>)=>object(r)&&Object.entries(r).every(([y,m])=>year(Number(y))&&drawMode(m));
     if(cfg.competitionFormats!==undefined) check(object(cfg.competitionFormats)&&Object.entries(cfg.competitionFormats).every(([c,r])=>Object.hasOwn(COMPETITION_META,c)&&rules(r)),'competition formats');
     if(cfg.editionRules!==undefined) check(rules(cfg.editionRules),'edition rules');
-    for(const flag of [cfg.ignoreHistoricalBans,cfg.strictCompetitionCycles,cfg.ignoreWw2Pause,cfg.autoJoinByFifaYear,cfg.useHistoricalSize,cfg.eraDisparityScaling,cfg.disableNationsLeague,cfg.eloMeanReversion,cfg.autoSimDisabledToArchive])
+    for(const flag of [cfg.ignoreHistoricalBans,cfg.strictCompetitionCycles,cfg.ignoreWw2Pause,cfg.autoJoinByFifaYear,cfg.useHistoricalSize,cfg.eraDisparityScaling,cfg.disableNationsLeague,cfg.enableConcacafNationsLeague,cfg.eloMeanReversion,cfg.autoSimDisabledToArchive])
       if(flag!==undefined) check(typeof flag==='boolean','timeline switch');
     if(cfg.worldCupSizeMode!==undefined) check(['FIXED','CUSTOM_TIMELINE','HISTORICAL_ERA','DYNAMIC_MEMBERSHIP'].includes(cfg.worldCupSizeMode),'field size rule');
     if(cfg.qualificationFormatMode!==undefined) check(['ERA_AUTO','KNOCKOUT_TIES','MINI_GROUPS','CLASSIC_DOUBLE_RR','MODERN_PLAYOFFS'].includes(cfg.qualificationFormatMode),'qualification rule');
@@ -132,6 +135,7 @@ export function validateTimeline(s:TimelineState,known:(t:Tournament)=>boolean=(
   function fixture(m:Match){
     check(object(m)&&text(m.id)&&typeof m.played==='boolean'&&['QUAL','PLAYOFF','GROUP','R128','R64','R32','R16','QF','SF','THIRD','FINAL'].includes(m.stage),'fixture');
     check([m.homeId,m.awayId,m.winnerId].every(id=>id==null||team(id)),'fixture team '+m.id);
+    if(m.centralVenueNationId!==undefined)check(team(m.centralVenueNationId)&&m.centralVenue===true,'central venue association');
     if(m.played && m.homeId && m.awayId) check(count(m.homeScore!)&&count(m.awayScore!),'score '+m.id);
     const participants=[m.homeId,m.awayId].filter((id):id is string=>!!id)
     const covered=participants.filter(id=>!m.stats?.teamOnly||m.stats.lineups?.[id]?.length)
@@ -143,6 +147,10 @@ export function validateTimeline(s:TimelineState,known:(t:Tournament)=>boolean=(
       return id&&sheet&&validPlan(sheet)&&text(sheet.captain)&&xi?.some(a=>a.playerId===sheet.captain)&&
         (!sheet.grid||xi.length===11&&xi.every((a,i)=>a.role===gridRole(sheet.grid![i])))
     }),'match team sheets')
+    if(m.kickoffDynamics!==undefined){
+      const d=m.kickoffDynamics;
+      check([d.morale,d.fatigue,d.day].every(v=>Array.isArray(v)&&v.length===2)&&d.morale.every(v=>Number.isFinite(v)&&Math.abs(v)<=30)&&d.fatigue.every(v=>Number.isFinite(v)&&v>=0&&v<=.045)&&d.day.every(Number.isInteger),'kickoff dynamics');
+    }
     if(m.matchModel!=null)check(['classic','neutral','calibrated'].includes(m.matchModel),'fixture model');
     if(m.strengthBreakdown!==undefined)check(Array.isArray(m.strengthBreakdown)&&m.strengthBreakdown.length===2&&
       m.strengthBreakdown.every((r,i)=>r?.teamId===(i?m.awayId:m.homeId)&&[r.anchor,r.squad,r.venue,r.effective,r.intensity].every(Number.isFinite)),'match strength');
@@ -197,6 +205,7 @@ export function validateTimeline(s:TimelineState,known:(t:Tournament)=>boolean=(
     check(object(t)&&text(t.id)&&!ids.has(t.id)&&text(t.name)&&Number.isInteger(t.year)&&Object.hasOwn(COMPETITION_META,t.type),'tournament identity');
     ids.add(t.id);
     if(archive&&known(t)) return;
+    if(t.cnlGoldCup!==undefined)check(t.cnlGoldCup===true&&t.type==='GOLD_CUP'&&t.year>=2027,'CNL-linked Gold Cup');
     if(t.resultSequence!==undefined) check(count(t.resultSequence),'fixture sequence');
     for(const ledger of [t.initialDiscipline?.yellowCardCounts,t.initialDiscipline?.suspendedPlayerKeys,t.suspendedPlayerKeys,t.yellowCardCounts])
       if(ledger!=null) check(object(ledger)&&Object.values(ledger).every(count),'discipline ledger');

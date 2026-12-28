@@ -38,7 +38,7 @@ export function historicalField(type:CompetitionType, year:number, eligible = 12
     return {size,format:size<=3?'FINAL_GROUP_STAGE':'STRAIGHT_KNOCKOUT'};
   }
   const facts=recordedField(type,year);
-  const size = facts?.capacity ?? recorded?.teamCount ?? (type === 'FINALISSIMA' ? 2 : type === 'NATIONS_LEAGUE' ? eligible :
+  const size = facts?.capacity ?? recorded?.teamCount ?? (type === 'FINALISSIMA' ? 2 : (type === 'NATIONS_LEAGUE'||type==='CONCACAF_NATIONS_LEAGUE') ? eligible :
     getHistoricalTournamentSize(type,year,eligible));
   const format = recorded?.finalsFormat ?? (type === 'FINALISSIMA' ? 'STRAIGHT_KNOCKOUT' :
     getHistoricalFinalsFormat(type,year,size).finalsFormat);

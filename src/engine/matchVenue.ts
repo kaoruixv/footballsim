@@ -11,13 +11,13 @@ export function matchVenue(match: Match, nations: Record<string,Nation>, hosts: 
   const away = nations[match.awayId!];
   // Nations League group games and promotion/relegation/quarter-final ties
   // are home-and-away; its finals host applies only to the final tournament.
-  const leagueHome = competition==='NATIONS_LEAGUE'&&['GROUP','QF','PLAYOFF'].includes(match.stage);
+  const leagueHome = (competition==='NATIONS_LEAGUE'||competition==='CONCACAF_NATIONS_LEAGUE')&&['GROUP','QF','PLAYOFF'].includes(match.stage);
   const localGroup = match.stage==='GROUP'&&(competition==='BRITISH_HOME'||
     competition==='AFF_CUP'&&year>=2018&&year!==2020&&year!==2021);
   const qualifier = !match.centralVenue&&(leagueHome||localGroup||!!match.leg||match.stage==='QUAL'||
     match.id.startsWith('UNL_')||(match.stage==='QF'&&match.matchday!==undefined&&/^QF_(first_)?[0-3]$/.test(match.id)));
 
-  const venueNation = qualifier ? home : nations[hosts[0]] ?? home;
+  const venueNation = match.centralVenueNationId&&nations[match.centralVenueNationId]|| (qualifier ? home : nations[hosts[0]] ?? home);
   const savedId = match.venueId;
   let saved: Stadium | undefined;
   if (savedId) {

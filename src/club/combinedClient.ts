@@ -17,7 +17,7 @@ function request(job:CombinedJob,signal:AbortSignal,stop?:AbortSignal,session?:F
   return new Promise<ClubView>((resolve,reject)=>{
     signal.throwIfAborted();
     let worker:Worker;
-    const reusable=ack||job.kind==='change'&&(sessionAction(job.action)||job.action.type==='nationalFixture');
+    const reusable=ack||job.kind==='nationalAdvance'&&base?.id===job.id&&base.revision===job.revision||job.kind==='change'&&(sessionAction(job.action)||job.action.type==='nationalFixture');
     const warm=session?.take(reusable?base:undefined);
     try{worker=warm??new Worker(new URL('./combined.worker.ts',import.meta.url),{type:'module'});}catch{reject(new LostReply('Shared worker could not start.'));return;}
     let timer:number;

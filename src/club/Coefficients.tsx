@@ -1,3 +1,4 @@
+import {GlobalCoefficients,CentralAccess} from './GlobalCoefficients'
 import {useColumnSort} from '../components/ColumnSort'
 import {useMemo,useState} from 'react'
 import {NationFlag} from '../components/NationFlag'
@@ -28,7 +29,7 @@ export function LeagueAccess({pack,year,state,coefficients}:{pack:Pack;year:numb
     <CoefficientInfo/>
   </details>
 }
-export function ClubRankings({packs,state,open}:{packs:Pack[];state?:State;open:(competition:string,id:string)=>void}){
+function UefaRankings({packs,state,open}:{packs:Pack[];state?:State;open:(competition:string,id:string)=>void}){
   const [search,setSearch]=useState('')
   const [limit,setLimit]=useState(200)
   const [includeFloor,setIncludeFloor]=useState(false)
@@ -65,6 +66,11 @@ export function ClubRankings({packs,state,open}:{packs:Pack[];state?:State;open:
     {kind==='club'?<><div className="overflow-auto"><table className="fm-data w-full"><thead><tr>{['#','Club','Earned (5 seasons)','UEFA coefficient'].map((h,i)=>sort.header(h,i,undefined,i===0?'ascending':undefined))}</tr></thead><tbody>{sort.ordered.slice(0,limit).map(({row:r})=><tr key={r.club.id}><td>{r.rank??'—'}</td><td><ClubLink club={r.club}/></td><td>{value(data.earned[r.club.id]??0)}</td><td>{r.score?.toFixed(3)??'Unknown'}{r.score!==undefined&&r.score>(data.earned[r.club.id]??0)&&<small className="block text-muted">Association minimum</small>}</td></tr>)}</tbody></table></div>{filtered.length>limit&&<button className="fm-btn m-3" onClick={()=>setLimit(n=>n+200)}>Show more clubs</button>}</>:
     <AssociationCoefficients data={data} access={access} entryYear={entryYear}/>}
   </section>
+}
+
+export function ClubRankings(props:{packs:Pack[];state?:State;open:(competition:string,id:string)=>void}){
+  const [region,setRegion]=useState<'UEFA'|'AFC'|'CAF'|'CONCACAF'>('UEFA')
+  return <><div className="flex flex-wrap gap-2 p-3" aria-label="Confederation ranking">{(['UEFA','AFC','CAF','CONCACAF'] as const).map(c=><button key={c} className="fm-btn" aria-pressed={region===c} onClick={()=>setRegion(c)}>{c}</button>)}</div>{region==='UEFA'?<UefaRankings {...props}/>:region==='CONCACAF'?<CentralAccess packs={props.packs} state={props.state}/>:<GlobalCoefficients key={region} region={region} packs={props.packs} state={props.state}/>}</>
 }
 
 // Keep the full association archive visible, including suspended associations

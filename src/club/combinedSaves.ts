@@ -87,7 +87,7 @@ export function playSharedNationalFixture(t:Timeline,competition:string,match:st
   return changeNational(t,world);
 }
 
-export type CombinedAction = Parameters<typeof change>[1] | {type:'nationalFixture';competition:string;match:string} | {type:'beginCombined';date:string;reserve:Club[];realRosters?:import('../engine/club/realRosters').RealRosters};
+export type CombinedAction = Parameters<typeof change>[1] | {type:'nationalFixture';competition:string;match:string} | {type:'beginCombined';date:string;reserve:Club[];enableCnl?:boolean;realRosters?:import('../engine/club/realRosters').RealRosters};
 
 export function changeCombined(t:Timeline,action:CombinedAction,report?:ReportProgress):Timeline {
   if(action.type==='beginCombined'){
@@ -96,7 +96,8 @@ export function changeCombined(t:Timeline,action:CombinedAction,report?:ReportPr
       'Choose a date supported by the club catalogue.');
     let ready=change(t,{type:'begin',reserve,realRosters,historicalCutoff:date});
     if(date>t.start)ready=change(ready,{type:'advance',through:day(date,-1)},report);
-    const national=startCombinedNational(t.start,date,t.seed);
+    const national=startCombinedNational(t.start,date,t.seed,action.enableCnl);
+    if(t.scoringPolicy==='club-goals-v6')national.world.settings={...national.world.settings,matchDynamics:'shared-v1'};
     validateTimeline(national.world);
     return {...ready,combinedStart:date,national};
   }

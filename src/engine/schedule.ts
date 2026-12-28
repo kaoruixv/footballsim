@@ -54,6 +54,7 @@ const ALL_COMPETITIONS: CompetitionType[] = [
   'OFC_CUP',
   'OLYMPICS',
   'NATIONS_LEAGUE',
+  'CONCACAF_NATIONS_LEAGUE',
   'CONFED_CUP',
   'FINALISSIMA',
   'BRITISH_HOME',
@@ -94,7 +95,8 @@ export function isCompetitionScheduledInYear(
   disableNationsLeague = false,
   startYear?: number,
   disableWw2 = false,
-  disableWw1 = false
+  disableWw1 = false,
+  enableConcacafNationsLeague = false
 ): boolean {
   if(cancellation(type,year)) return false;
   if(type==='BALTIC_CUP'&&(year===1994||year===1996)) return true;
@@ -128,6 +130,8 @@ export function isCompetitionScheduledInYear(
       return GOLD_CUP_EARLY.has(year) || (year >= 2003 && year % 2 === 1);
     case 'OFC_CUP':
       return OFC_EARLY.has(year) || (year >= 2008 && year % 4 === 0);
+    case 'CONCACAF_NATIONS_LEAGUE':
+      return enableConcacafNationsLeague && year >= 2027 && year % 2 === 1;
     case 'NATIONS_LEAGUE':
       return year >= 2019 && year % 2 === 1;
     case 'CONFED_CUP':
@@ -291,6 +295,7 @@ export function getCompetitionCalendarWindow(
         qualEndYear: finalsYear,
         label: `Qualifiers (${finalsYear - 1}–${finalsYear})`,
       };
+    case 'CONCACAF_NATIONS_LEAGUE':
     case 'NATIONS_LEAGUE':
       return {
         finalsYear,
@@ -397,6 +402,7 @@ export function getQualificationMatchYear(
       if (finalsYear <= 1952) return finalsYear;
       return totalRounds >= 2 && round === totalRounds ? finalsYear : finalsYear - 1;
     case 'EAFF_CUP':
+    case 'CONCACAF_NATIONS_LEAGUE':
     case 'NATIONS_LEAGUE':
       return finalsYear - 1;
     case 'CUSTOM':
@@ -421,6 +427,7 @@ export function isCompetitionEnabledInSettings(
   type: CompetitionType,
   settings?: Partial<SimSettings>
 ): boolean {
+  if (type === 'CONCACAF_NATIONS_LEAGUE' && !settings?.enableConcacafNationsLeague) return false;
   if (type === 'NATIONS_LEAGUE' && settings?.disableNationsLeague) return false;
   if (settings?.disabledCompetitions?.includes(type)) return false;
   return true;
@@ -436,13 +443,14 @@ export function getScheduledActivitiesForYear(
     disableWw2?: boolean;
     disableWw1?: boolean;
     customTemplates?: CustomTournamentTemplate[];
+    enableConcacafNationsLeague?: boolean;
   }
 ): ScheduledCalendarActivity[] {
   const disabledSet = new Set(opts?.disabledCompetitions ?? []);
   const out: ScheduledCalendarActivity[] = [];
   for (const comp of ALL_COMPETITIONS) {
-    if (disabledSet.has(comp)) continue;
-    if (isCompetitionScheduledInYear(comp, year, scenarioId, disableNationsLeague, opts?.startYear, opts?.disableWw2, opts?.disableWw1)) {
+    if (disabledSet.has(comp) || comp==='CONCACAF_NATIONS_LEAGUE'&&!opts?.enableConcacafNationsLeague) continue;
+    if (isCompetitionScheduledInYear(comp, year, scenarioId, disableNationsLeague, opts?.startYear, opts?.disableWw2, opts?.disableWw1, opts?.enableConcacafNationsLeague)) {
       out.push({
         type: comp,
         finalsYear: year,
@@ -459,13 +467,13 @@ export function getScheduledActivitiesForYear(
   const seenUpcoming = new Set<CompetitionType>();
   for (let futureY = year + 1; futureY <= year + 4; futureY++) {
     for (const comp of ALL_COMPETITIONS) {
-      if (disabledSet.has(comp)) continue;
+      if (disabledSet.has(comp) || comp==='CONCACAF_NATIONS_LEAGUE'&&!opts?.enableConcacafNationsLeague) continue;
       if (seenUpcoming.has(comp)) continue;
-      if (!isCompetitionScheduledInYear(comp, futureY, scenarioId, disableNationsLeague, opts?.startYear, opts?.disableWw2, opts?.disableWw1)) continue;
+      if (!isCompetitionScheduledInYear(comp, futureY, scenarioId, disableNationsLeague, opts?.startYear, opts?.disableWw2, opts?.disableWw1, opts?.enableConcacafNationsLeague)) continue;
       if (comp === 'WORLD_CUP' && futureY <= 1930) continue;
       if (comp === 'OLYMPICS' && futureY <= 1952) continue;
       const win = getCompetitionCalendarWindow(comp, futureY);
-      if (comp === 'NATIONS_LEAGUE') {
+      if (comp === 'NATIONS_LEAGUE' || comp==='CONCACAF_NATIONS_LEAGUE') {
         if (win.leaguePhaseYear === year) {
           seenUpcoming.add(comp);
           out.push({
@@ -688,6 +696,9 @@ export function getHistoricalTournamentSize(
       break;
     case 'CECAFA_CUP':
       raw = year <= 1995 ? 8 : 12;
+      break;
+    case 'CONCACAF_NATIONS_LEAGUE':
+      raw = 48;
       break;
     case 'NATIONS_LEAGUE':
       raw = 16;

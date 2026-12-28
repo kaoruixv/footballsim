@@ -3,7 +3,7 @@ import {matchId,seasonId,type Fixture,type Edition} from '../../club/contract'
 import type {State} from './types'
 import {chanceEvents,possessionSequence,shotStats} from '../matchStats'
 import {shootoutPlan} from '../shootout'
-import {competitionRates,fixtureDetail,matchRates,randomFor,shootout,strength} from './match'
+import {competitionRates,experimentalScoringPolicy,fixtureDetail,matchRates,randomFor,shootout,strength} from './match'
 import {matchAward} from '../squads'
 import {teamDiscipline} from './discipline'
 
@@ -106,7 +106,9 @@ function reportData(f:Fixture,e:Scope,state:Context){
   }
   const {gap,base}=matchRates(f,rating(f.home),rating(f.away),seed,key,reportOptions(state,e.competition))
   const rates=f.kickoff?.rates??base
-  const detail=f.detail??fixtureDetail(f,s,seed,key,gap,rates[0],rates[1],undefined,f.kickoff?.plans)
+  const refined=state.options.scoringPolicy===experimentalScoringPolicy
+  const total=refined?rates.map((r,i)=>r+(s.regulation?(f.kickoff?.extraRates?.[i]??r)*.31:0)):rates
+  const detail=f.detail??fixtureDetail(f,s,seed,key,gap,total[0],total[1],undefined,f.kickoff?.plans,refined)
   const duration=s.regulation?120:90
   const goals:GoalEvent[]=p?.goals?.map(g=>({...g}))??detail.goals.map(({minute,club})=>({
     minute,teamId:club,teamOnly:true,scorerName:''
@@ -116,7 +118,8 @@ function reportData(f:Fixture,e:Scope,state:Context){
   const penalties=regulationKicks(f,goals,randomFor(seed,key+'/report/penalties'))
   const roll=randomFor(seed,key+'/report/stats')
   const factor=s.regulation?1.31:1
-  const shots=shotStats(e.clubs[f.home],e.clubs[f.away],s.hg,s.ag,base[0]*factor,base[1]*factor,
+  const shotRates=refined?total:base.map(r=>r*factor)
+  const shots=shotStats(e.clubs[f.home],e.clubs[f.away],s.hg,s.ag,shotRates[0],shotRates[1],
     detail.possession,goals,penalties,roll)
   const yellows=ids.map(id=>cards.filter(c=>c.teamId===id&&(c.type==='YELLOW'||c.secondYellow)).length)
   const reds=ids.map(id=>cards.filter(c=>c.teamId===id&&c.type==='RED').length)

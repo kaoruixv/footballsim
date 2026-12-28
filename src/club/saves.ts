@@ -1,5 +1,5 @@
 import type {ReportProgress} from './timelineProgress';
-import {currentScoringPolicy,supportedScoringPolicy} from '../engine/club/match';
+import {currentScoringPolicy,supportedScoringPolicy,usesMatchDynamics,experimentalScoringPolicy} from '../engine/club/match';
 import {isGlobal} from '../engine/club/global/qualification'
 import {day} from '../engine/club/calendar';
 import {prepareSelections} from '../data/selectionSource'
@@ -22,7 +22,7 @@ export type Summary = {
 };
 export type Timeline = Summary & {kind:'club'; schema:1; database:string; snapshot:Snapshot; national?:CombinedNational};
 
-export function create(name:string, start:Start, packs:Pack[], settings:Settings, seed:number,eloPolicy?:Timeline['eloPolicy'],russiaAccess?:Timeline['russiaAccess'],qualificationPolicy?:Timeline['qualificationPolicy']):Timeline {
+export function create(name:string, start:Start, packs:Pack[], settings:Settings, seed:number,eloPolicy?:Timeline['eloPolicy'],russiaAccess?:Timeline['russiaAccess'],qualificationPolicy?:Timeline['qualificationPolicy'],experimental=false):Timeline {
   const timeline:Timeline = {id:crypto.randomUUID(), kind:'club', schema:1, database:databaseVersion,
     name:name.trim(), start, date:start, revision:0, saved:0, seed,
     settings:{...settings}, snapshot:{packs,edits:{}}, ...(eloPolicy?{eloPolicy}:{}), ...(russiaAccess?{russiaAccess}:{}), ...(qualificationPolicy?{qualificationPolicy}:{}),
@@ -30,7 +30,7 @@ export function create(name:string, start:Start, packs:Pack[], settings:Settings
     ...(!eloPolicy||playableClubSave({eloPolicy})?{domesticPolicy:'selective-v9' as const}:{}),
     ...(eloPolicy===currentEloPolicy?{geographyPolicy:'geography-v1' as const}:{}),
     ...((eloPolicy===currentEloPolicy||eloPolicy==='half-year-v8')?{reservePolicy:'reserves-v2' as const}:{}),
-    ...(playableClubSave({eloPolicy})?{scoringPolicy:currentScoringPolicy}:{})};
+    ...(playableClubSave({eloPolicy})?{scoringPolicy:experimental?experimentalScoringPolicy:currentScoringPolicy}:{})};
   validate(timeline);
   return timeline;
 }
@@ -113,10 +113,10 @@ function rosterKeys(packs:Pack[],detailed:Pack[]){
 // Unmarked 1.3.1 previews and R4 v1–3 used the full pyramid even with v6 Elo.
 // Keep that field on begin, including after branching a saved preview.
 const selective=(t:Timeline)=>t.database===databaseVersion&&(!t.eloPolicy||
-  (playableClubSave(t)&&(t.scoringPolicy==='club-goals-v4'||t.scoringPolicy===currentScoringPolicy)));
+  (playableClubSave(t)&&(t.scoringPolicy==='club-goals-v4'||usesMatchDynamics(t.scoringPolicy))));
 
 function previewDomesticPolicy(t:Timeline){
-  if(selective(t))return t.domesticPolicy??(t.scoringPolicy==='club-goals-v5'?'selective-v4':'selective-v3');
+  if(selective(t))return t.domesticPolicy??(usesMatchDynamics(t.scoringPolicy)?'selective-v4':'selective-v3');
   return t.database===databaseVersion?'background-v1':undefined;
 }
 
@@ -192,7 +192,7 @@ export function change(t:Timeline, action:Command | {type:'begin';reserve?:Club[
       check(action.level==='detailed'&&options.domesticPolicy&&options.realRosters,'Unexpected roster upgrade');
       const realRosters={...action.rosters,...options.realRosters};
       let state:typeof sim.state={...sim.state,options:{...options,realRosters}};
-      if(t.scoringPolicy===currentScoringPolicy){
+      if(usesMatchDynamics(t.scoringPolicy)){
         // Pin only fixtures where the missing roster had previously forced
         // team-level scoring. Replaying with the new XI would change history.
         const locked={...options.teamLevelResults}

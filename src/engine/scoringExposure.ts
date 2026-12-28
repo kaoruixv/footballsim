@@ -41,7 +41,7 @@ function teamUnits(plan:TeamPlan,minute:number){
   }
 }
 
-function modifiers(sides:ReturnType<typeof units>[]){
+function modifiers(sides:ReturnType<typeof units>[],minute=45,refined=false){
   return sides.map(({t,attack,shape,mid,geometry},i)=>{
     const rival=sides[1-i],o=rival.t
     // More bodies forward and quicker play open both ends. The value of
@@ -51,6 +51,20 @@ function modifiers(sides:ReturnType<typeof units>[]){
     const matchup=.042*(t.counter*o.line-o.counter*t.line)+.028*(t.pressing*o.possession-o.pressing*t.possession)
       +.018*(t.width*rival.mid-o.width*mid)+.013*(t.possession*mid-o.possession*rival.mid)
       +.017*(t.line+o.line)+.014*(t.width+o.width)+.018*(t.pressing+o.pressing)
+    if(refined){
+      // Pressing wins territory against short passing, at the cost of late
+      // defensive exposure. Counterattacks need space; a low block denies it.
+      // These corrections are symmetric and bounded, including empty XI plans.
+      const late=Math.max(0,minute-50)/70
+      const pressCost=.035*Math.max(0,t.pressing)*late
+      const counterSpace=.025*(t.counter*o.line-o.counter*t.line)
+      const widthFit=.018*(t.width-o.width)*(mid-rival.mid)/4
+      const risk=.025*(Math.max(0,t.mentality)+Math.max(0,t.line)-Math.max(0,o.mentality)-Math.max(0,o.line))
+      const shapeRisk=.055*(geometry.depth-rival.geometry.depth)
+      const interaction=matchup*.70+counterSpace+widthFit-risk-shapeRisk
+      return Math.max(.65,Math.min(1.40,1+attack-rival.defense+openness*.75+interaction-pressCost
+        +.035*(geometry.width-rival.geometry.width)+.035*(geometry.central-rival.geometry.central)))
+    }
     return Math.max(.55,Math.min(1.55,1+attack-rival.defense+openness+matchup
       +.045*geometry.width+.08*geometry.depth-.07*rival.geometry.cover+.04*geometry.central
       +.04*(geometry.depth+rival.geometry.depth)))
@@ -58,20 +72,20 @@ function modifiers(sides:ReturnType<typeof units>[]){
 }
 
 // Condition goal times on the same intervals used for the joint score.
-export function scoringExposure(plans:MatchLineup[], base:number[],random=simulationRandom, fallback?:TeamPlan[]) {
+export function scoringExposure(plans:MatchLineup[], base:number[],random=simulationRandom, fallback?:TeamPlan[],refined=false) {
   const exits=plans.map(p=>p.appearances.filter(a=>a.off!==undefined&&!p.incidents.some(e=>e.kind==='substitution'&&e.playerId===a.playerId)).map(a=>a.off!))
   const advanced=!!plans[0]?.selection
   const changes=advanced?plans.flatMap(p=>[46,76,p.selection!.sheet.switchAt??1,...p.appearances.map(a=>a.on)]):[]
   if(fallback)for(const plan of fallback)changes.push(plan.switchAt??1)
-  const starts=[...new Set([1,...exits.flat(),...changes])].filter(m=>m>0&&m<=90).sort((a,b)=>a-b)
+  const starts=[...new Set([1,...exits.flat(),...changes,...(refined?[46,76]:[])])].filter(m=>m>0&&m<=90).sort((a,b)=>a-b)
   function ratesAt(minute:number) {
     if(fallback){
       // A missing XI still has a team plan. Do not fabricate player ratings or events.
       const sides=fallback.map(plan=>teamUnits(plan,minute))
-      return modifiers(sides).map((factor,i)=>factor*base[i])
+      return modifiers(sides,minute,refined).map((factor,i)=>factor*base[i])
     }
     const short=exits.map(times=>times.filter(m=>m<=minute).length)
-    const mult=advanced?modifiers(plans.map(p=>units(p,minute))):[1,1]
+    const mult=advanced?modifiers(plans.map(p=>units(p,minute)),minute,refined):[1,1]
     return base.map((value,side)=>value*.86**short[side]*1.14**short[1-side]*mult[side])
   }
   const segments=starts.map((start,i)=>{
@@ -88,5 +102,12 @@ export function scoringExposure(plans:MatchLineup[], base:number[],random=simula
     }
     return 90
   }
-  return {regulation,minute,get extra(){return advanced||fallback?ratesAt(105):segments[segments.length-1].rates}}
+  const extraRates=()=>advanced||fallback?ratesAt(105):segments[segments.length-1].rates
+  function chanceMinute(side:number,duration:number){
+    const extra=Math.max(0,duration-90)
+    if(extra&&random()*(regulation[side]*90+extraRates()[side]*extra)>=regulation[side]*90)
+      return 91+Math.floor(random()*extra)
+    return minute(side)
+  }
+  return {regulation,minute,chanceMinute,get extra(){return extraRates()}}
 }

@@ -46,7 +46,8 @@ export const emptyTitles = (): Record<CompetitionType, number> => ({
   COSAFA_CUP: 0,
   CECAFA_CUP: 0,
   CUSTOM: 0,
-});
+  // Old saves omit titles for competitions not yet introduced.
+} as Record<CompetitionType, number>);
 
 export function mkNation(
   id: string,

@@ -40,7 +40,7 @@ try{
     'club-geography','r4-reserve-seasons','r5-real-rollover','elo-v8-replay-hash','elo-v8-legacy-compat',
     'elo-v9-global','elo-v9-balance','elo-v9-selective-v9','club-scoring-saves',
     'clubMatchBrowser','clubCompetitionBrowser','clubBrowser','club-table-insights','combined-full',
-    'national-shared-session','combined-worker-protocol','historical-national','national-replay',
+    'national-shared-session','combined-worker-protocol','concacaf-nations-league','historical-national','national-replay',
     'world-cup-qualification','international-browser','timelines-browser','mobile','performance','full-save-browser']){
     assert.ok(focused.has(id),'Club update must retain '+id);
   }

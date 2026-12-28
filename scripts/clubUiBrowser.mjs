@@ -147,7 +147,7 @@ try{
    await p.getByLabel('Home goals').fill('12');await p.getByRole('button',{name:'Save score'}).click();
    await p.getByText('Saved · Revision 2',{exact:true}).waitFor();await fits();
    await centre.getByRole('button',{name:'Close match centre'}).click();
-   await nav.getByRole('button',{name:'UEFA coefficients'}).click();await p.getByLabel('Search club coefficients').fill('Arsenal');
+   await nav.getByRole('button',{name:'Coefficients',exact:true}).click();await p.getByLabel('Search club coefficients').fill('Arsenal');
    assert.equal(await p.locator('tbody tr').count(),1);await fits();
    await p.getByRole('button',{name:'Association rankings & access'}).click();
    assert(await p.locator('tbody tr').count()>45);await fits();

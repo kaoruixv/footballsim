@@ -3,7 +3,7 @@ import {regionalDraw,regionalPlan,rollingOrder,domesticChampion,type DomesticLin
 import {oceaniaPlan} from './oceania'
 import {northPlan} from './north'
 import {southPlan} from './south'
-import {regionalProjection} from './january'
+import {regionalProjection,centralPerformance} from './january'
 import {northAmericanCupPack,northAmericanCupRule} from '../northAmericanCupData'
 import {Calendar,day,warning} from '../calendar'
 import {expansionPack} from '../domesticExpansion'
@@ -364,10 +364,15 @@ function north(t:Event,p:Pack,links:Links,previous:Links,stage:(s:string)=>strin
      jamaica=[...new Set([league.champion,final.home,final.away,...league.table.map(r=>r.club)])]
      warning(t.e,'JAM.1/'+label+' finalists and next league place. Provisional allocation.')
    }
-   teams=regionalProjection(projected,central,t.cal.clubs,t.cal.input.seed,t.y,jamaica)
+   const performance=central&&!opening&&p.continental!.centralPerformance
+   const prior=performance?t.cal.editions.find(e=>e.competition===t.code&&e.season===String(t.y-1)):undefined
+   const extras=prior?centralPerformance(prior):undefined
+   if(performance&&!extras)return t.pending('Awaiting previous Central American Cup performance berths.')
+   if(extras)warning(t.e,'Provisional performance berths: '+extras.join(', ')+'. Previous regional finalists and distinct-association fallback.')
+   teams=regionalProjection(projected,central,t.cal.clubs,t.cal.input.seed,t.y,jamaica,extras)
    if(!opening)t.e.globalQualification=teams.map((club,i)=>({
      club,confederation:t.region,status:'simulated',knownBy:t.cal.input.date,route:central||i<8?'group':'Shield',
-     source:jamaica?.includes(club)?'JAM.1/'+(t.y-1)+'-'+String(t.y).slice(-2)+' provisional allocation':'Projected regional pool'
+     source:jamaica?.includes(club)?'JAM.1/'+(t.y-1)+'-'+String(t.y).slice(-2)+' provisional allocation':extras?.includes(t.cal.clubs[club].association)?'Projected regional pool; association performance allocation':'Projected regional pool'
    }))
    warning(t.e,opening?'January projection. Unresolved domestic places use seeded background results. Draw and seeding are provisional.':'Provisional 2026 regional format. Unloaded domestic routes, seeding and draw are projected.')
  }

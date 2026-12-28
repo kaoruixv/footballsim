@@ -14,7 +14,7 @@ export type Coaching={
   // Per-fixture policy record preserves pre-upgrade managed match replay.
   formationLog?:Record<string,1>
 }
-export type Preparation={teamOnly?:boolean;morale?:[number,number];workshopPolicy?:1|2;extended?:boolean;adaptive?:boolean;naturalOnly?:boolean;teams:Record<string,ClubPlan>;day:number;days?:Record<string,number>;forms:Record<string,Form>;legacyFormation?:boolean;realRosters?:RealRosters}
+export type Preparation={teamOnly?:boolean;morale?:[number,number];fatigue?:[number,number];workshopPolicy?:1|2;extended?:boolean;adaptive?:boolean;naturalOnly?:boolean;teams:Record<string,ClubPlan>;day:number;days?:Record<string,number>;forms:Record<string,Form>;legacyFormation?:boolean;realRosters?:RealRosters}
 export function referencePlayers(club:string,data?:{gameDatabase?:{players:{id:string;player:string;positions:string}[]};
   seniorRegistrations?:{players:{player:string}[]}}):ActivePlayer[]{
   const game=data?.gameDatabase?.players
@@ -48,7 +48,7 @@ export function observedPlayers(data:import('../../club/contract').Evidence):Act
   return players
 }
 
-export function clubPlayers(f:Fixture,input:Preparation,base:number[],random:()=>number,substitutionPolicy?:MatchOptions['substitutionPolicy']) {
+export function clubPlayers(f:Fixture,input:Preparation,base:number[],random:()=>number,substitutionPolicy?:MatchOptions['substitutionPolicy'],refined=false) {
   const year=Number(f.date.slice(0,4))
   const lineupYear=year
   const fixedFormation=input.legacyFormation??(input.workshopPolicy===1)
@@ -74,7 +74,7 @@ export function clubPlayers(f:Fixture,input:Preparation,base:number[],random:()=
     if(!selected.starters.length)return undefined
     plans.push(buildPreparedLineup(id,year,undefined,Number(random()<.015),[],random,selected,naturalOnly,substitutionPolicy==='starter-first-v1'))
   }
-  const exposure=scoringExposure(plans,base,random)
+  const exposure=scoringExposure(plans,base,random,undefined,refined)
   function extra(){
     plans.forEach((p,i)=>addExtra(p,ids[i],lineupYear,undefined,random))
     return exposure.extra
@@ -108,5 +108,5 @@ export function clubPlayers(f:Fixture,input:Preparation,base:number[],random:()=
     const award=candidates.sort((a,b)=>b.points-a.points)[0].id
     return {duration,lineups,sheets,cards,incidents,goals,award}
   }
-  return {exposure,extra,finish,sheets:plans.map(p=>p.selection!.sheet)}
+  return {exposure,extra,finish,cards:()=>plans.flatMap(p=>p.cards),sheets:plans.map(p=>p.selection!.sheet)}
 }

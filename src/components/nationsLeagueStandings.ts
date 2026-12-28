@@ -2,6 +2,7 @@ import type {GroupRowOutcome,LegendAnnotation} from './GroupStandingsCard';
 import type {Nation,Tournament,TournamentGroup} from '../types';
 import {leagueYear,route,type Route,type Tier} from '../engine/nationsLeague';
 import {computeGroupStandings,leagueProjection} from '../engine/simulator';
+import {cnlTables} from '../engine/concacafNationsLeague';
 
 function outcome(path:Route,tier:Tier,year:number):GroupRowOutcome {
   const above={A:'',B:'A',C:'B',D:'C'}[tier];
@@ -17,7 +18,45 @@ function outcome(path:Route,tier:Tier,year:number):GroupRowOutcome {
   }
 }
 
+function concacafPresentation(t:Tournament,nations:Record<string,Nation>){
+  const table=(g:TournamentGroup)=>computeGroupStandings(g,nations,t.year,t.type);
+  const {standings}=cnlTables(t,table);
+  const summary=t.nationsLeagueStandings??standings;
+  const rows=new Map<string,GroupRowOutcome>();
+  const legends=new Map<TournamentGroup,LegendAnnotation[]>();
+  const hints=new Map<TournamentGroup,string>();
+  for(const g of t.groups){
+    const tier=g.leagueTier;
+    const done=t.groups.filter(x=>x.leagueTier===tier).every(x=>x.matches.every(m=>m.played));
+    const legend:LegendAnnotation[]=[];
+    table(g).forEach(({nationId:id},i)=>{
+      let row:GroupRowOutcome={kind:'NONE',label:'Stays in League '+tier};
+      if(tier==='A'){
+        if(i<2)row={kind:'DIRECT',label:'Quarter-finals'};
+        else if(i<4)row={kind:'PLAYOFF',label:'Gold Cup prelims'};
+        else row={kind:'RELEGATED',label:'Relegated to B · Gold Cup play-in'};
+      }else if(tier==='B'){
+        if(i===0)row={kind:'DIRECT',label:'Promoted to A · Gold Cup'};
+        else if(i===3)row={kind:'RELEGATED',label:'Relegated to C'};
+        else if(i===1)row={kind:'BUBBLE',label:'Gold Cup prelims if best two runners-up'};
+      }else if(tier==='C'){
+        if(summary.promotedIds.includes(id))row={kind:'DIRECT',label:'Promoted to B · Gold Cup play-in'};
+        else if(i===1&&!done)row={kind:'BUBBLE',label:'Best runner-up may be promoted'};
+      }
+      if(row.kind!=='NONE'&&!legend.some(a=>a.kind===row.kind))legend.push({kind:row.kind,text:row.label});
+      if(!done)row.label=row.kind==='NONE'?'Pending':'Provisional · '+row.label;
+      rows.set(id,row);
+    });
+    legends.set(g,legend);
+    hints.set(g,tier==='A'?'1–2 → quarter-finals · 3–4 → Gold Cup prelims · 5–6 → relegation and play-in':
+      tier==='B'?'1 → promotion and Gold Cup · best two runners-up → prelims · 4 → relegation':
+      'Group winners and best runner-up → promotion and Gold Cup play-in');
+  }
+  return {rows,hints,legends,summary};
+}
+
 export function leaguePresentation(t:Tournament,nations:Record<string,Nation>){
+  if(t.type==='CONCACAF_NATIONS_LEAGUE')return concacafPresentation(t,nations);
   const year=leagueYear(t);
   const {routes,standings}=leagueProjection(t,nations);
   const summary=t.nationsLeagueStandings??standings;

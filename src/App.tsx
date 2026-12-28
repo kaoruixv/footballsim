@@ -353,6 +353,7 @@ export default function App({useSession=useTimeline,shared}:AppProps={}) {
         {
           startYear: state.startYear,
           disabledCompetitions: state.settings.disabledCompetitions,
+                  enableConcacafNationsLeague:state.settings.enableConcacafNationsLeague,
           disableWw2: state.settings.ignoreWw2Pause,
           disableWw1: state.events.some(e => e.id === 'm_ww1_1914' && e.enabled === false),
           customTemplates: state.customTemplates,
