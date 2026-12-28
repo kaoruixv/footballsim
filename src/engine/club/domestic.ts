@@ -1,4 +1,4 @@
-import {expansionNote} from './domesticExpansion'
+import {expansionNote,mexicoOpening} from './domesticExpansion'
 import {r5RecoveredCup} from './r5CupOpening'
 import maltaOpening from "./qualification-malta-opening.json"
 import {playoffPolicy,revisedFederations} from './federations'
@@ -10,7 +10,7 @@ import { senior } from './eligibility'
 import {rememberTable} from './phases'
 import { finishOrder, promotion } from './progression'
 import { Calendar, day, editionKey, season, validDate, warning } from './calendar'
-import { resolveSlot, roundRobin, standings, unique, type Outcome } from './formats'
+import { resolveSlot, roundRobin, standings, emptyRow, unique, type Outcome } from './formats'
 import { check, shuffle } from './match'
 import type { CupRule, Draw, Edition, LeagueRule, Pack, Pairing } from './types'
 
@@ -33,13 +33,13 @@ export function pilotRules(year: number,c4=true): Record<string, LeagueRule> {
   return rules
 }
 
-function schedule(cal: Calendar, e: Edition, ids: string[], legs: number, stage: string, start: string, end: string, pause?: LeagueRule['winterBreak'], futureOnly=false) {
+function schedule(cal: Calendar, e: Edition, ids: string[], legs: number, stage: string, start: string, end: string, pause?: LeagueRule['winterBreak'], futureOnly=false, template?:Pairing[][]) {
   const historical = new Map<string, number>()
   for (const g of e.fixtures.filter(f => f.counts && f.stage === stage)) {
     const k = JSON.stringify([g.home, g.away])
     historical.set(k, (historical.get(k) ?? 0) + 1)
   }
-  const rounds = roundRobin(shuffle(ids.slice().sort(), cal.input.seed, editionKey(e) + stage), legs)
+  const rounds = template??roundRobin(shuffle(ids.slice().sort(), cal.input.seed, editionKey(e) + stage), legs)
   // With an odd number of meetings the extra home fixture may already
   // have been played at the other venue (notably FIN.2 and FRO.1).
   if (legs % 2 && historical.size) {
@@ -138,6 +138,7 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
   if(expansion)warning(e,expansion)
   if (rule.provisional) warning(e, 'Partial rules. Membership is retained where linked divisions, licence decisions or format changes are unavailable.')
   const wrongSize = rule.size && ids.length !== rule.size && !(rule.excludeAnnulled && !p)
+  if(rule.championship==='mexican'&&!wrongSize)return mexicanLeague(cal,e,ids,year,rule)
   const recoverMalta=cal.input.options.qualificationPolicy==='annex-v3'&&cal.input.start===maltaOpening.cutoff&&code==='MLT.1'&&label===maltaOpening.season&&!!p&&!p.results.length
   if(recoverMalta){
     // Keep the actual phase identity and known results. No 2026 scores imported.
@@ -325,6 +326,54 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
 
 // Two independent single-round seasons, each with a top/bottom split.
 // Preserve both tables and use only league games in the aggregate records.
+// Liga MX has two distinct trophies. The regular classifications alone
+// form the annual table; Liguilla matches never add league points.
+function mexicanLeague(cal:Calendar,e:Edition,ids:string[],year:number,rule:LeagueRule){
+  const key=editionKey(e), next=year+1
+  const ranking={...rule,...cal.input.options.rankings?.[e.competition]}
+  const rounds=roundRobin(shuffle(ids.slice().sort(),cal.input.seed,key+'mexican'),1)
+  const restored=year===2025?mexicoOpening(cal.input.start):undefined
+  let carried:import('./types').Row[]=[]
+  e.periodChampions={}
+  for(const stage of ['opening','closing'] as const){
+    const isOpening=stage==='opening'
+    if(isOpening&&restored){
+      carried=restored.table.map(r=>({...emptyRow(r.club!),...r}))
+      rememberTable(e,stage,carried)
+      e.periodChampions.opening=restored.champion
+      e.table=carried
+      warning(e,'Apertura 2025 final standings and champion are historical; match-level and away statistics unavailable.')
+      continue
+    }
+    const y=isOpening?year:next
+    const start=y+(isOpening?'-07-17':'-01-09'),end=y+(isOpening?'-11-08':'-04-26')
+    const template=isOpening?rounds:rounds.map(r=>r.map(g=>({home:g.away,away:g.home})))
+    schedule(cal,e,ids,1,stage,start,end,undefined,false,template)
+    const fixtures=e.fixtures.filter(f=>f.stage===stage)
+    const table=standings(ids,fixtures,{},ranking,cal.input.seed,key+stage)
+    rememberTable(e,stage,table)
+    e.table=isOpening?table:standings(ids,fixtures,{},ranking,cal.input.seed,key,carried)
+    if(fixtures.some(f=>!f.score))return e
+    const rank=new Map(table.map(r=>[r.club,r.rank]))
+    let entrants=table.slice(0,8).map(r=>r.club)
+    for(const [round,offset,returnOffset] of [['QF',6,13],['SF',17,20],['final',25,28]] as const){
+      entrants.sort((a,b)=>rank.get(a)!-rank.get(b)!)
+      const results=entrants.slice(0,entrants.length/2).map((high,i)=>{
+        const low=entrants[entrants.length-1-i]
+        return cal.tie(e,stage+'-'+round,low,high,day(end,offset),2,false,
+          stage+'-'+round+'.'+(i+1),day(end,returnOffset),false,round==='final'?undefined:high,round!=='final')
+      })
+      if(results.some(r=>!r))return e
+      entrants=results.map(r=>r!.winner)
+    }
+    e.periodChampions[stage]=entrants[0]
+    if(isOpening)carried=table
+  }
+  e.champion=e.periodChampions.closing
+  e.complete=true
+  return e
+}
+
 function periodLeague(cal: Calendar, e: Edition, ids: string[], rule: LeagueRule,
   opening: string, closed: string, adjustments: Record<string, number>, closingOnly=false) {
   const year = Number(opening.slice(0, 4))

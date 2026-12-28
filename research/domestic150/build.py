@@ -123,6 +123,20 @@ def main(check):
             assert len(clubs) == len({c['id'] for c in clubs}) == review['expected']
             assert all(c['association'] == row['host'] or (review['code']=='SUI.4.3' and c['association']=='LIE' and c['name']=='FC USV Eschen/Mauren') for c in clubs)
             active[row['start']][review['code']] = {**{k:v for k,v in review.items() if k not in ('reviewedNames','aliases','seasonOverride')}, 'sourceCompetition': row['competition'], 'season': review.get('seasonOverride',row['edition'][:4]+'-'+row['edition'][-2:] if '/' in row['edition'] else row['edition']), 'tier': int(row['tier']), 'clubs': clubs}
+            if review['code']=='MEX.1' and row['start']=='2026-01-01':
+                byname={c['name']:c['id'] for c in clubs}
+                table=[]
+                for line in (HERE/'mexico-opening.tsv').read_text().splitlines():
+                    if line.startswith('#'): continue
+                    name,*stats=line.split('\t')
+                    w,d,l,gf,ga,pts=map(int,stats)
+                    assert w+d+l==17 and pts==3*w+d
+                    table.append(dict(club=byname[name],rank=len(table)+1,played=17,won=w,drawn=d,lost=l,gf=gf,ga=ga,gd=gf-ga,points=pts))
+                assert len(table)==len({r['club'] for r in table})==18
+                assert sum(r['gf'] for r in table)==sum(r['ga'] for r in table)
+                assert sum(r['won'] for r in table)==sum(r['lost'] for r in table)
+                active[row['start']][review['code']]['openingTable']=table
+                active[row['start']][review['code']]['openingChampion']=byname['Deportivo Toluca FC']
             if review['code']=='FIJ.1':
                 byname={c['name']:c['id'] for c in clubs}
                 results=[]

@@ -248,7 +248,8 @@ function Table({switchCompetition,openFixture,phaseMarks,edition:e,preview=false
       <summary>Joint final table</summary>{e.poolWinner&&<p>Pool winner · <ClubLink club={e.clubs[e.poolWinner]}/></p>}
       <Table edition={{competition:e.competition,season:e.season,clubs:e.clubs,fixtures:e.fixtures,table:e.finalPool,movements:[]}}/>
     </details>}
-    {e.champion && <p className="px-4 pt-4 font-bold text-accent-ink">{e.competition.startsWith('LVA.3.')?'Zone winner':'Champion'} · <ClubLink club={e.clubs[e.champion]}/></p>}
+    {e.periodChampions&&Object.entries(e.periodChampions).map(([period,id])=>id&&<p key={period} className="px-4 pt-4 font-bold text-accent-ink">{period==='opening'?'Apertura':'Clausura'} champion · <ClubLink club={e.clubs[id]}/></p>)}
+    {!e.periodChampions && e.champion && <p className="px-4 pt-4 font-bold text-accent-ink">{e.competition.startsWith('LVA.3.')?'Zone winner':'Champion'} · <ClubLink club={e.clubs[e.champion]}/></p>}
     {!e.fixtures.length && e.competition.endsWith('.Cup') && !e.warnings?.length && <p className="p-4">Generated cup draws use available domestic divisions at the next opening date.</p>}
     {!e.fixtures.length && e.competition==='ENG.FA' && !Object.keys(e.clubs).length && <p className="p-4">The draw will be generated from the selected English divisions when simulation starts.</p>}
     {!!e.performanceSpots?.length && <p className="px-4 pt-2 text-sm">European Performance Spots · {e.performanceSpots.join(' and ')}</p>}

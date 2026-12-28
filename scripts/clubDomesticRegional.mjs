@@ -43,6 +43,41 @@ try{
     validate(end)
     console.log('PASS',start,'Canada 112 matches and separate regular title/playoffs; CAF top flights')
   }
+  for(const start of [jan,jul]){
+    const s=await open(start,{'MEX.1':'detailed'})
+    const first=ed(s,'MEX.1',start===jan?'2025-26':'2026-27')
+    assert.equal(Object.keys(first.clubs).length,18)
+    assert(Object.values(first.clubs).some(c=>c.name===(start===jan?'Mazatlán FC':'Atlante')))
+    if(start===jan){
+      assert.equal(first.clubs[first.periodChampions.opening].name,'Deportivo Toluca FC')
+      assert.equal(first.phaseTables.opening[0].points,37)
+      assert.equal(first.fixtures.filter(f=>f.stage.startsWith('opening')).length,0)
+    }
+    assert(first.fixtures.every(f=>f.date>=start))
+    const end=apply(s,{type:'advance',through:'2028-06-30'})
+    for(const season of [first.season,'2027-28']){
+      const e=ed(end,'MEX.1',season),restored=season==='2025-26'
+      assert(e.complete&&e.periodChampions.opening&&e.periodChampions.closing)
+      assert.equal(e.champion,e.periodChampions.closing)
+      assert(e.table.every(r=>r.played===34))
+      assert.equal(e.movements.length,0)
+      for(const stage of restored?['closing']:['opening','closing']){
+        const games=e.fixtures.filter(f=>f.stage===stage)
+        assert.equal(games.length,153)
+        assert(e.phaseTables[stage].every(r=>r.played===17))
+        assert.equal(e.fixtures.filter(f=>f.stage.startsWith(stage+'-')).length,14)
+        assert(e.fixtures.filter(f=>f.stage.startsWith(stage+'-')&&f.leg===2&&f.stage!==stage+'-final').every(f=>f.drawWinner===f.home&&f.noExtraTime))
+        assert.equal(e.fixtures.find(f=>f.stage===stage+'-final'&&f.leg===2).winner,e.periodChampions[stage])
+      }
+      if(!restored){
+        const opening=new Set(e.fixtures.filter(f=>f.stage==='opening').map(f=>f.home+'/'+f.away))
+        assert(e.fixtures.filter(f=>f.stage==='closing').every(f=>opening.has(f.away+'/'+f.home)))
+      }
+    }
+    validate(end)
+    assert.deepEqual(apply(apply(s,{type:'advance',through:'2027-06-30'}),{type:'advance',through:'2028-06-30'}).editions,end.editions)
+    console.log('PASS',start,'Liga MX separate champions, 34-game aggregate, closed field and seeded rollover')
+  }
   const s=await open(jan,{'ALG.2.ce':'detailed'})
   assert.equal(s.settings['ALG.2.cw'],'background')
   const end=apply(s,{type:'advance',through:'2028-07-01'})

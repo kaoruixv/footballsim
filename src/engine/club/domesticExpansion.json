@@ -1833,6 +1833,346 @@
       "tier": 2,
       "title": "Botola Pro 2"
     },
+    "MEX.1": {
+      "associationName": "Mexico",
+      "clubs": [
+        {
+          "association": "MEX",
+          "id": "0dc5c66fed8ee24c6d9a",
+          "name": "CF Pachuca"
+        },
+        {
+          "association": "MEX",
+          "id": "300cd47e690b46dccef2",
+          "name": "Atlas FC"
+        },
+        {
+          "association": "MEX",
+          "id": "361ff55cbaea09ae6ba7",
+          "name": "CD Guadalajara"
+        },
+        {
+          "association": "MEX",
+          "id": "5b80e3feaf685cdc0f63",
+          "name": "CF Monterrey"
+        },
+        {
+          "association": "MEX",
+          "id": "5d8ad0c3ffd1191e2a94",
+          "name": "Pumas UNAM"
+        },
+        {
+          "association": "MEX",
+          "id": "65edd5c3f497bbe7f8e2",
+          "name": "Puebla FC"
+        },
+        {
+          "association": "MEX",
+          "id": "66179ed94aca82e0d327",
+          "name": "Club América"
+        },
+        {
+          "association": "MEX",
+          "id": "6a757e6dfd9dd848369d",
+          "name": "Atlético San Luis"
+        },
+        {
+          "association": "MEX",
+          "id": "8a9a1e4a62af29e8432e",
+          "name": "Deportivo Toluca FC"
+        },
+        {
+          "association": "MEX",
+          "id": "92590e7711884f0668d1",
+          "name": "Club Tijuana"
+        },
+        {
+          "association": "MEX",
+          "id": "9820cb6a7c1432668ae4",
+          "name": "Santos Laguna"
+        },
+        {
+          "association": "MEX",
+          "id": "9d79a3b65ea7c5fa63d0",
+          "name": "Querétaro FC"
+        },
+        {
+          "association": "MEX",
+          "id": "c404e0df7809681cbe1b",
+          "name": "Club León"
+        },
+        {
+          "association": "MEX",
+          "id": "cd8a78043d6784c2a07a",
+          "name": "Cruz Azul"
+        },
+        {
+          "association": "MEX",
+          "id": "cd916494e41dac162efc",
+          "name": "Tigres UANL"
+        },
+        {
+          "association": "MEX",
+          "id": "db81498102655c7e5bb4",
+          "name": "Mazatlán FC"
+        },
+        {
+          "association": "MEX",
+          "id": "f533eedd19fde3c99f4e",
+          "name": "FC Juárez"
+        },
+        {
+          "association": "MEX",
+          "id": "fe8c7889e5ddafc18b11",
+          "name": "Necaxa"
+        }
+      ],
+      "code": "MEX.1",
+      "expected": 18,
+      "knownBy": "2025-12-15",
+      "note": "Apertura and Clausura each have 17 rounds and separate championships; top eight direct from Clausura 2026. Future dates and tiebreakers beyond points/GD/GF projected. No sporting exchange with Liga de Expansión; July franchise change is anchor-specific. January Apertura 2025 final table and champion restored without inventing fixtures. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "openingChampion": "8a9a1e4a62af29e8432e",
+      "openingTable": [
+        {
+          "club": "8a9a1e4a62af29e8432e",
+          "drawn": 4,
+          "ga": 18,
+          "gd": 25,
+          "gf": 43,
+          "lost": 2,
+          "played": 17,
+          "points": 37,
+          "rank": 1,
+          "won": 11
+        },
+        {
+          "club": "cd916494e41dac162efc",
+          "drawn": 6,
+          "ga": 16,
+          "gd": 19,
+          "gf": 35,
+          "lost": 1,
+          "played": 17,
+          "points": 36,
+          "rank": 2,
+          "won": 10
+        },
+        {
+          "club": "cd8a78043d6784c2a07a",
+          "drawn": 5,
+          "ga": 20,
+          "gd": 12,
+          "gf": 32,
+          "lost": 2,
+          "played": 17,
+          "points": 35,
+          "rank": 3,
+          "won": 10
+        },
+        {
+          "club": "66179ed94aca82e0d327",
+          "drawn": 4,
+          "ga": 18,
+          "gd": 15,
+          "gf": 33,
+          "lost": 3,
+          "played": 17,
+          "points": 34,
+          "rank": 4,
+          "won": 10
+        },
+        {
+          "club": "5b80e3feaf685cdc0f63",
+          "drawn": 4,
+          "ga": 29,
+          "gd": 4,
+          "gf": 33,
+          "lost": 4,
+          "played": 17,
+          "points": 31,
+          "rank": 5,
+          "won": 9
+        },
+        {
+          "club": "361ff55cbaea09ae6ba7",
+          "drawn": 2,
+          "ga": 22,
+          "gd": 7,
+          "gf": 29,
+          "lost": 6,
+          "played": 17,
+          "points": 29,
+          "rank": 6,
+          "won": 9
+        },
+        {
+          "club": "92590e7711884f0668d1",
+          "drawn": 6,
+          "ga": 23,
+          "gd": 6,
+          "gf": 29,
+          "lost": 5,
+          "played": 17,
+          "points": 24,
+          "rank": 7,
+          "won": 6
+        },
+        {
+          "club": "f533eedd19fde3c99f4e",
+          "drawn": 5,
+          "ga": 28,
+          "gd": -1,
+          "gf": 27,
+          "lost": 6,
+          "played": 17,
+          "points": 23,
+          "rank": 8,
+          "won": 6
+        },
+        {
+          "club": "0dc5c66fed8ee24c6d9a",
+          "drawn": 4,
+          "ga": 21,
+          "gd": 0,
+          "gf": 21,
+          "lost": 7,
+          "played": 17,
+          "points": 22,
+          "rank": 9,
+          "won": 6
+        },
+        {
+          "club": "5d8ad0c3ffd1191e2a94",
+          "drawn": 6,
+          "ga": 25,
+          "gd": -1,
+          "gf": 24,
+          "lost": 6,
+          "played": 17,
+          "points": 21,
+          "rank": 10,
+          "won": 5
+        },
+        {
+          "club": "9820cb6a7c1432668ae4",
+          "drawn": 2,
+          "ga": 28,
+          "gd": -6,
+          "gf": 22,
+          "lost": 9,
+          "played": 17,
+          "points": 20,
+          "rank": 11,
+          "won": 6
+        },
+        {
+          "club": "9d79a3b65ea7c5fa63d0",
+          "drawn": 2,
+          "ga": 29,
+          "gd": -10,
+          "gf": 19,
+          "lost": 9,
+          "played": 17,
+          "points": 20,
+          "rank": 12,
+          "won": 6
+        },
+        {
+          "club": "fe8c7889e5ddafc18b11",
+          "drawn": 5,
+          "ga": 32,
+          "gd": -8,
+          "gf": 24,
+          "lost": 8,
+          "played": 17,
+          "points": 17,
+          "rank": 13,
+          "won": 4
+        },
+        {
+          "club": "300cd47e690b46dccef2",
+          "drawn": 5,
+          "ga": 35,
+          "gd": -11,
+          "gf": 24,
+          "lost": 8,
+          "played": 17,
+          "points": 17,
+          "rank": 14,
+          "won": 4
+        },
+        {
+          "club": "6a757e6dfd9dd848369d",
+          "drawn": 1,
+          "ga": 29,
+          "gd": -4,
+          "gf": 25,
+          "lost": 11,
+          "played": 17,
+          "points": 16,
+          "rank": 15,
+          "won": 5
+        },
+        {
+          "club": "db81498102655c7e5bb4",
+          "drawn": 8,
+          "ga": 29,
+          "gd": -9,
+          "gf": 20,
+          "lost": 7,
+          "played": 17,
+          "points": 14,
+          "rank": 16,
+          "won": 2
+        },
+        {
+          "club": "c404e0df7809681cbe1b",
+          "drawn": 4,
+          "ga": 31,
+          "gd": -17,
+          "gf": 14,
+          "lost": 10,
+          "played": 17,
+          "points": 13,
+          "rank": 17,
+          "won": 3
+        },
+        {
+          "club": "65edd5c3f497bbe7f8e2",
+          "drawn": 3,
+          "ga": 42,
+          "gd": -21,
+          "gf": 21,
+          "lost": 11,
+          "played": 17,
+          "points": 12,
+          "rank": 18,
+          "won": 3
+        }
+      ],
+      "rule": {
+        "calendar": "winter",
+        "championship": "mexican",
+        "closes": "05-24",
+        "legs": 2,
+        "opens": "07-17",
+        "order": [
+          "gd",
+          "gf"
+        ],
+        "provisional": true,
+        "size": 18
+      },
+      "season": "2025-26",
+      "sourceCompetition": "mex_ligamx",
+      "sources": [
+        "https://fmf.mx/docs/reglamentos/458.pdf",
+        "https://www.rsssf.org/tablesm/mex2026.html",
+        "https://mexico.as.com/futbol/futbol-mexicano/cambios-en-el-clausura-2026-de-cara-al-mundial-adios-al-play-in-f202512-n/"
+      ],
+      "tier": 1,
+      "title": "Liga MX"
+    },
     "NGA.1": {
       "associationName": "Nigeria",
       "clubs": [
@@ -5996,6 +6336,127 @@
       ],
       "tier": 2,
       "title": "Saudi First Division League"
+    },
+    "MEX.1": {
+      "associationName": "Mexico",
+      "clubs": [
+        {
+          "association": "MEX",
+          "id": "0dc5c66fed8ee24c6d9a",
+          "name": "CF Pachuca"
+        },
+        {
+          "association": "MEX",
+          "id": "1167f7bf8cc55cc39bd3",
+          "name": "Atlante"
+        },
+        {
+          "association": "MEX",
+          "id": "300cd47e690b46dccef2",
+          "name": "Atlas FC"
+        },
+        {
+          "association": "MEX",
+          "id": "361ff55cbaea09ae6ba7",
+          "name": "CD Guadalajara"
+        },
+        {
+          "association": "MEX",
+          "id": "5b80e3feaf685cdc0f63",
+          "name": "CF Monterrey"
+        },
+        {
+          "association": "MEX",
+          "id": "5d8ad0c3ffd1191e2a94",
+          "name": "Pumas UNAM"
+        },
+        {
+          "association": "MEX",
+          "id": "65edd5c3f497bbe7f8e2",
+          "name": "Puebla FC"
+        },
+        {
+          "association": "MEX",
+          "id": "66179ed94aca82e0d327",
+          "name": "Club América"
+        },
+        {
+          "association": "MEX",
+          "id": "6a757e6dfd9dd848369d",
+          "name": "Atlético San Luis"
+        },
+        {
+          "association": "MEX",
+          "id": "8a9a1e4a62af29e8432e",
+          "name": "Deportivo Toluca FC"
+        },
+        {
+          "association": "MEX",
+          "id": "92590e7711884f0668d1",
+          "name": "Club Tijuana"
+        },
+        {
+          "association": "MEX",
+          "id": "9820cb6a7c1432668ae4",
+          "name": "Santos Laguna"
+        },
+        {
+          "association": "MEX",
+          "id": "9d79a3b65ea7c5fa63d0",
+          "name": "Querétaro FC"
+        },
+        {
+          "association": "MEX",
+          "id": "c404e0df7809681cbe1b",
+          "name": "Club León"
+        },
+        {
+          "association": "MEX",
+          "id": "cd8a78043d6784c2a07a",
+          "name": "Cruz Azul"
+        },
+        {
+          "association": "MEX",
+          "id": "cd916494e41dac162efc",
+          "name": "Tigres UANL"
+        },
+        {
+          "association": "MEX",
+          "id": "f533eedd19fde3c99f4e",
+          "name": "FC Juárez"
+        },
+        {
+          "association": "MEX",
+          "id": "fe8c7889e5ddafc18b11",
+          "name": "Necaxa"
+        }
+      ],
+      "code": "MEX.1",
+      "expected": 18,
+      "knownBy": "2026-04-23",
+      "note": "Apertura and Clausura each have 17 rounds and separate championships; top eight direct from Clausura 2026. Future dates and tiebreakers beyond points/GD/GF projected. No sporting exchange with Liga de Expansión; July franchise change is anchor-specific. January Apertura 2025 final table and champion restored without inventing fixtures. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "rule": {
+        "calendar": "winter",
+        "championship": "mexican",
+        "closes": "05-24",
+        "legs": 2,
+        "opens": "07-17",
+        "order": [
+          "gd",
+          "gf"
+        ],
+        "provisional": true,
+        "size": 18
+      },
+      "season": "2026-27",
+      "sourceCompetition": "mex_ligamx",
+      "sources": [
+        "https://fmf.mx/docs/reglamentos/458.pdf",
+        "https://www.xeudeportes.mx/liga-mx/1415769/oficial-atlante-regresa-a-la-liga-mx",
+        "https://www.tvazteca.com/aztecadeportes/importante-cambio-que-tendra-liga-bbva-mx-asamblea-duenos-fmf/"
+      ],
+      "tier": 1,
+      "title": "Liga MX"
     },
     "NCL.1": {
       "associationName": "New Caledonia",

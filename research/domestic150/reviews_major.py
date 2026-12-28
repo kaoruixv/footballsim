@@ -32,3 +32,12 @@ KOR_FUTURE='https://en.yna.co.kr/view/AEN20251201011000315'
 for start in (JAN,JUL):
     field(start,'kor_kleague1','KOR.1','K League 1','South Korea',KOR1,'2025-12-01',[KOR_DEC,KOR_RULE,KOR_FUTURE], '02-28','11-28',subgroup='',edition='2026',calendar='summer',legs=3,split=dict(sizes=[6,6],legs=1,carry='full'),splitOn='10-24',order=['gf','gd','won','headPoints'],note='12 clubs, 33 regular and five split matches. 14-team triple round robin after transition. July 2026 scores are unavailable; no opening sporting outcome inferred.')
     field(start,'kor_kleague2','KOR.2','K League 2','South Korea',KOR2,'2025-12-01',[KOR_DEC,KOR_RULE,'https://www.kleague.com/news_view.do?orderBy=seq&seq=94181'],'02-28','11-22',subgroup='',edition='2026',calendar='summer',promotion=dict(to='KOR.1',automatic=2,playoff=4,koreanExpansion=True,expansion=2),order=['gf','gd','won','headPoints'],note='17 clubs, 32 regular matches. Conditional playoff and Gimcheon administrative relegation; future 15-team calendar and one direct plus survival playoff are projections. K3 licensing pathway remains held.')
+
+MEX='CF Pachuca|Atlas FC|CD Guadalajara|CF Monterrey|Pumas UNAM|Puebla FC|Club América|Atlético San Luis|Deportivo Toluca FC|Club Tijuana|Santos Laguna|Querétaro FC|Club León|Cruz Azul|Tigres UANL|Mazatlán FC|FC Juárez|Necaxa'
+MEX_RULE='https://fmf.mx/docs/reglamentos/458.pdf'
+MEX_RESULTS='https://www.rsssf.org/tablesm/mex2026.html'
+MEX_CL='https://mexico.as.com/futbol/futbol-mexicano/cambios-en-el-clausura-2026-de-cara-al-mundial-adios-al-play-in-f202512-n/'
+MEX_CHANGE='https://www.xeudeportes.mx/liga-mx/1415769/oficial-atlante-regresa-a-la-liga-mx'
+MEX_PLAYOFF='https://www.tvazteca.com/aztecadeportes/importante-cambio-que-tendra-liga-bbva-mx-asamblea-duenos-fmf/'
+for start,names,known,links in [(JAN,MEX,'2025-12-15',[MEX_RULE,MEX_RESULTS,MEX_CL]),(JUL,MEX.replace('Mazatlán FC','Atlante'),'2026-04-23',[MEX_RULE,MEX_CHANGE,MEX_PLAYOFF])]:
+    field(start,'mex_ligamx','MEX.1','Liga MX','Mexico',names,known,links,'07-17','05-24',subgroup='',edition='2025-26' if start==JAN else '2026-27',championship='mexican',order=['gd','gf'],note='Apertura and Clausura each have 17 rounds and separate championships; top eight direct from Clausura 2026. Future dates and tiebreakers beyond points/GD/GF projected. No sporting exchange with Liga de Expansión; July franchise change is anchor-specific. January Apertura 2025 final table and champion restored without inventing fixtures.')

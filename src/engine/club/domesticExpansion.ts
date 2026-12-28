@@ -1,8 +1,8 @@
 import data from './domesticExpansion.json'
-import type {LeagueRule,Start} from './types'
+import type {LeagueRule,Start,Row} from './types'
 import type {Pack, Catalogue} from '../../club/contract'
 
-type Field={code:string;title:string;associationName:string;season:string;tier:number;rule:LeagueRule;clubs:{id:string;name:string;association:string}[];sources:string[];note:string;results?:Pack['results']}
+type Field={code:string;title:string;associationName:string;season:string;tier:number;rule:LeagueRule;clubs:{id:string;name:string;association:string}[];sources:string[];note:string;results?:Pack['results'];openingTable?:Partial<Row>[];openingChampion?:string}
 const fields=data as unknown as Record<Start,Record<string,Field>>
 // Egypt is shrinking from 21 to 20 to 19. A missing opening table or
 // unselected lower division cannot manufacture relegations. Use the actual
@@ -63,3 +63,8 @@ export function expansionNote(code:string,start:Start){return fields[start][code
 // Only stable non-legacy IDs actually present in reviewed fields are admitted.
 const reviewedIds=new Set(Object.values(fields).flatMap(anchor=>Object.values(anchor).flatMap(f=>f.clubs.map(c=>c.id))))
 export function isExpansionClubId(id:string){return reviewedIds.has(id)}
+
+export function mexicoOpening(start:Start){
+  const f=fields[start]['MEX.1']
+  return f?.openingTable&&f.openingChampion?{table:f.openingTable,champion:f.openingChampion}:undefined
+}
