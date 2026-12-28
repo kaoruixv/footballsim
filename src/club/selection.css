@@ -52,6 +52,41 @@
 .picker-search :is(button,input){min-height:44px}
 .setup-filters[hidden]{display:none}
 .setup-filters select{flex:1}
+.competition-regions{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;
+  padding:4px;border-radius:12px;background:var(--color-inset);border:1px solid var(--color-line)
+}
+.competition-regions button{
+  display:grid;place-items:center;min-height:40px;padding:0 3px;border-radius:8px;
+  font-size:clamp(11px,1.3vw,13px);font-weight:650;color:var(--color-muted)
+}
+.competition-regions button:hover{background:var(--color-raised);color:var(--color-heading)}
+.competition-regions button[aria-pressed=true]{background:var(--color-accent);color:white}
+.quick-add summary{
+  display:flex;align-items:center;gap:6px;cursor:pointer;width:fit-content;
+  min-height:32px;font-size:13px;font-weight:650;color:var(--color-heading)
+}
+.quick-add summary::-webkit-details-marker{display:none}
+.quick-add[open] summary svg:last-child{transform:rotate(180deg)}
+.quick-add[open] .competition-presets{margin-top:8px}
+.picker-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px}
+.quick-add[open]{width:100%}
+.picker-actions .catalogue-count{flex:1;justify-content:flex-end}
+.competition-region{padding:0 var(--gutter) var(--gutter)}
+.competition-region h2{color:var(--color-accent-ink);font-weight:750;font-size:13px;letter-spacing:.05em;margin:10px 0}
+.association-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:8px}
+.country-group{min-width:0;border:1px solid var(--color-line);border-radius:10px;overflow:hidden}
+.country-group:has(.country-heading[aria-expanded=true]){grid-column:1/-1}
+@container (min-width:680px){
+  .competition-regions{display:flex}
+  .competition-regions button{flex:1 0 auto;padding-inline:8px}
+}
+.competition-picker{container-type:inline-size}
+@media(max-width:600px){
+  .quick-add summary,.competition-regions button{min-height:44px}
+  .competition-regions{margin-inline:-5px;gap:2px;padding:2px}
+  .competition-regions button{font-size:clamp(10.5px,3.05vw,13px);padding:0}
+}
 .competition-presets{gap:6px;flex-wrap:wrap}
 .competition-presets button.fm-btn{font-size:12px;padding:6px 10px;gap:4px}
 .competition-presets svg{color:var(--color-accent-ink)}
@@ -60,9 +95,10 @@
 .catalogue-count button:hover{text-decoration:underline}
 .country-heading{
   display:flex;align-items:center;gap:10px;width:100%;min-height:50px;padding:10px var(--gutter);
-  background:var(--color-inset);border-top:1px solid var(--color-line);text-align:left;
+  background:var(--color-inset);text-align:left;
   color:var(--color-heading);font-size:14px
 }
+.country-heading[aria-expanded=false]{height:100%}
 .country-heading:hover{background:var(--color-raised)}
 .country-heading:focus-visible{outline-offset:-3px}
 .country-heading strong{flex:1;min-width:0;overflow-wrap:anywhere}

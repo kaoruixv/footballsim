@@ -1,14 +1,15 @@
 import {isFeederOnly} from '../engine/club/domesticExpansion'
 import {LeaguePresets} from './LeaguePresets'
 import {useEffect, useMemo, useState} from 'react';
-import {Plus, X, Check, Search, SlidersHorizontal, ArrowRight, ChevronDown} from 'lucide-react';
+import {Plus, X, Check, Globe2, Search, SlidersHorizontal, ArrowRight, ChevronDown} from 'lucide-react';
 import {catalogueForDate, lastCombinedDate, starts, type Catalogue, type Entry, type Level, type Settings, type Start} from './contract';
 import {generatedEntries, validDate, type ClubDatabase} from './database';
 import {hasFormat, opensLater, uefaBundle, resolveSelection} from './bridge';
 import {ClubLink,ClubProfileProvider} from './profiles/context';
 import {CompetitionLogo} from '../components/CompetitionLogo';
 import {NationFlag} from '../components/NationFlag';
-import {UEFA_NATIONS} from '../data/nations/uefa';
+import {ALL_NATION_LIST} from '../data/nations';
+import type {Confederation} from '../types';
 import './selection.css';
 import {playableClubSave,type Summary} from './saves';
 
@@ -29,7 +30,14 @@ function isEuropean(code:string) {
   return uefaBundle.some(member=>member===code);
 }
 
-const nations=new Map(UEFA_NATIONS.map(n=>[n.code,n]));
+const nations=new Map(ALL_NATION_LIST.map(n=>[n.code,n]));
+const regions:Record<Confederation | 'FIFA',string>={
+  UEFA:'UEFA', AFC:'AFC', CAF:'CAF', CONCACAF:'CCAF', CONMEBOL:'CONM', OFC:'OFC', FIFA:'FIFA',
+};
+const regionCodes=new Map(Object.entries(regions).map(([name,code])=>[code,name]));
+function regionFor(code:string) {
+  return nations.get(code)?.confederation??regionCodes.get(code);
+}
 const levelNames:Record<Level,string>={background:'Background',detailed:'Detailed','database-only':'Database only'};
 const major=new Set(['ENG.1','ESP.1','GER.1','ITA.1','FRA.1']);
 const aliases:Record<string,string>={'UEFA.cl':'UEFA Champions League UCL','UEFA.el':'UEFA Europa League UEL','UEFA.co':'UEFA Conference League UECL'};
@@ -63,6 +71,7 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
   const [retry,setRetry]=useState(0);
   const [query,setQuery]=useState('');
   const [host,setHost]=useState('');
+  const [region,setRegion]=useState('');
   const [filtersOpen,setFiltersOpen]=useState(false);
   const [expanded,setExpanded]=useState<Record<string,boolean>>({});
   const [filter,setFilter]=useState('all');
@@ -135,9 +144,10 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
     if(prefix==='first')return tier===1;
     return prefix==='major'?major.has(code):code.startsWith(prefix+'.');
   }
+  const regionalEntries=useMemo(()=>region?entries.filter(e=>regionFor(e.competition.split('.')[0])===region):entries,[entries,region]);
   function addGroup(prefix:string) {
     const next={...settings};
-    for (const {competition:code,playable,tier} of entries) {
+    for (const {competition:code,playable,tier} of regionalEntries) {
       if (inGroup(prefix,code,tier) && playable) next[code]??=isFeederOnly(code)?'database-only':'background';
     }
     setSettings(next);
@@ -146,7 +156,7 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
   const filtered=!!(search||host||filter!=='all');
   const visible=useMemo(()=>{
     const found=[];
-    for(const e of entries){
+    for(const e of regionalEntries){
       const code=e.competition.split('.')[0];
       if(host&&host!==code)continue;
       if(filter==='automatic'&&(!resolved[e.competition]||settings[e.competition]))continue;
@@ -170,8 +180,8 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
       return matches;
     }
     return found;
-  },[entries,host,filter,search,associations,resolved,settings]);
-  const countries=useMemo(()=>{
+  },[regionalEntries,entries,host,filter,search,associations,resolved,settings]);
+  const sections=useMemo(()=>{
     const rows=new Map<string,typeof visible>();
     for(const entry of visible){
       const code=entry.competition.split('.')[0];
@@ -179,22 +189,29 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
       group.push(entry);
       rows.set(code,group);
     }
-    return [...rows].sort(([a],[b])=>Number(b==='UEFA')-Number(a==='UEFA')||
-      associations[a].localeCompare(associations[b]))
-      .map(([code,items])=>{
+    const sorted=[...rows].sort(([a],[b])=>associations[a].localeCompare(associations[b]));
+    return Object.entries(regions).flatMap(([name,cupCode])=>{
+      const members=sorted.filter(([code])=>regionFor(code)===name)
+        .sort(([a],[b])=>Number(b===cupCode)-Number(a===cupCode));
+      if(!members.length)return [];
+      const countries=members.map(([code,items])=>{
         // A cup follows tier one and precedes every feeder group.
         if(code!=='UEFA')items.sort((a,b)=>(a.tier??1.5)-(b.tier??1.5)||
           a.competition.localeCompare(b.competition,undefined,{numeric:true}));
         return {code,items,nation:nations.get(code),count:items.filter(e=>settings[e.competition]).length};
       });
+      return [{name,countries}];
+    });
   },[visible,associations,settings]);
   const additions=visible.filter(e=>e.playable&&!settings[e.competition]);
   const canStart=dateValid&&selected.length>0&&(!combined||selected.some(e=>e.playable));
   const groups=[['major','Big five leagues'],['first','All top flights'],['UEFA','UEFA bundle'],['pyramids','Big five pyramids'],['playable','All playable']];
   groups.push(['FIFA','Global club cups']);
   if(host&&!groups.some(([code])=>code===host))groups.push([host,associations[host]]);
-  const reset=()=>{setQuery('');setHost('');setFilter('all')};
-  useEffect(()=>setExpanded({}),[search,host,filter,anchor]);
+  const quickGroups=groups.filter(([key])=>host?key===host:
+    regionalEntries.some(e=>inGroup(key,e.competition,e.tier)));
+  const reset=()=>{setRegion('');setQuery('');setHost('');setFilter('all')};
+  useEffect(()=>setExpanded({}),[search,host,filter,region,anchor]);
   function pick(items:typeof visible) {
     const id=items[0].competition;
     const bundle=isEuropean(id);
@@ -279,6 +296,13 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
             </select></label>}
             <span>{combined?'Club data from '+label(anchor):'January starts mid-season in most leagues.'}</span>
           </div>
+          <div className="competition-regions" role="group" aria-label="Confederation">
+            {['',...Object.keys(regions)].map(name=><button type="button" key={name}
+              aria-pressed={region===name} onClick={()=>{
+                setRegion(name);
+                if(host&&name&&regionFor(host)!==name)setHost('');
+              }}>{name||'All'}</button>)}
+          </div>
           <div className="picker-search">
             <label>
               <Search size={17}/>
@@ -291,30 +315,35 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
           <div className="setup-filters" hidden={!filtersOpen} id="competition-filters">
             <select className="fm-control max-w-full" value={host} aria-label="Association" onChange={e=>setHost(e.target.value)}>
               <option value="">All associations</option>
-              {Object.entries(associations).sort((a,b)=>a[1].localeCompare(b[1])).map(([k,v])=><option key={k} value={k}>{v}</option>)}
+              {Object.entries(associations).filter(([code])=>!region||regionFor(code)===region).sort((a,b)=>a[1].localeCompare(b[1])).map(([k,v])=><option key={k} value={k}>{v}</option>)}
             </select>
             <select className="fm-control" value={filter} aria-label="Coverage" onChange={e=>setFilter(e.target.value)}>
               <option value="all">All competitions</option><option value="selected">Selected</option><option value="automatic">Automatic additions</option><option value="playable">Playable only</option><option value="scores">Recorded results</option>
-              <option value="first">Top flights</option><option value="cups">Cups & UEFA</option>
+              <option value="first">Top flights</option><option value="cups">Cups & continental</option>
             </select>
           </div>
-          {!search&&filter==='all'&&<div className="competition-presets" role="group" aria-label="Quick selections">
-            {groups.filter(([code])=>!host||code===host).map(([code,title])=><button type="button" key={code} className="fm-btn"
-              title={code==='playable'?'Add all playable leagues and cups':code==='pyramids'?'Add playable league tiers in England, Spain, Germany, Italy and France':code==='first'?'Add playable top divisions':code==='major'?'Top divisions in England, Spain, Germany, Italy and France':'Add playable competitions in '+title}
-              disabled={!entries.some(e=>e.playable&&!settings[e.competition]&&inGroup(code,e.competition,e.tier))}
-              onClick={()=>addGroup(code)}><Plus size={14}/>{title}</button>)}
-          </div>}
-          {error?<p role="alert">{error} <button type="button" className="fm-btn" onClick={()=>setRetry(retry+1)}>Retry</button></p>:
-            !data?<p role="status">Loading competitions…</p>:
-            <div className="catalogue-count">
-              <span role="status">{visible.length} of {entries.length} competitions</span>
-              {filtered&&<button type="button" onClick={reset}>Clear filters</button>}
-              {(filtersOpen||filtered)&&additions.length>0&&<button type="button" onClick={()=>{
-                const next={...settings};
-                for(const entry of additions)next[entry.competition]='background';
-                setSettings(next);
-              }}>Add playable competitions ({additions.length})</button>}
-            </div>}
+          <div className="picker-actions">
+            {!search&&filter==='all'&&<details className="quick-add">
+              <summary><Plus size={15}/>Quick add<ChevronDown size={14}/></summary>
+              <div className="competition-presets" role="group" aria-label="Quick selections">
+                {quickGroups.map(([code,title])=><button type="button" key={code} className="fm-btn"
+                  title={code==='playable'?'Add all playable leagues and cups':code==='pyramids'?'Add playable league tiers in England, Spain, Germany, Italy and France':code==='first'?'Add playable top divisions':code==='major'?'Top divisions in England, Spain, Germany, Italy and France':'Add playable competitions in '+title}
+                  disabled={!regionalEntries.some(e=>e.playable&&!settings[e.competition]&&inGroup(code,e.competition,e.tier))}
+                  onClick={()=>addGroup(code)}><Plus size={14}/>{title}</button>)}
+              </div>
+            </details>}
+            {error?<p role="alert">{error} <button type="button" className="fm-btn" onClick={()=>setRetry(retry+1)}>Retry</button></p>:
+              !data?<p role="status">Loading competitions…</p>:
+              <div className="catalogue-count">
+                <span role="status">{visible.length} of {entries.length} competitions</span>
+                {(filtered||region)&&<button type="button" onClick={reset}>Clear filters</button>}
+                {(filtersOpen||filtered)&&additions.length>0&&<button type="button" onClick={()=>{
+                  const next={...settings};
+                  for(const entry of additions)next[entry.competition]='background';
+                  setSettings(next);
+                }}>Add playable competitions ({additions.length})</button>}
+              </div>}
+          </div>
           {host==='LIE'&&<p className="text-xs text-muted">Liechtenstein clubs play in the Swiss pyramid. The cup needs two eligible clubs and a January start.</p>}
           <div className="setup-jumps">
             <button type="button" className="fm-btn" aria-controls="league-presets" onClick={showPresets}>Saved presets</button>
@@ -324,24 +353,29 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
         </div>
         {!!data&&!visible.length&&<p role="status" className="p-4 text-muted">No competitions found. Try another club or clear the filters.</p>}
         <div className="picker-rows">
-          {countries.map(({code,items,nation,count})=>{
-            const europe=code==='UEFA';
-            const open=expanded[code]??(filtered||europe||code==='FIFA'||code==='ENG'||count>0);
-            return <section className="country-group" key={code}>
-              <button type="button" className="country-heading" aria-expanded={open} aria-controls={'competitions-'+code}
-                onClick={()=>setExpanded(previous=>({...previous,[code]:!open}))}>
-                {nation&&<NationFlag nation={nation} size="md"/>}
-                <strong>{europe?'UEFA club competitions':associations[code]}</strong>
-                <span>{count?count+' selected · ':''}{items.length}</span>
-                <ChevronDown size={16}/>
-              </button>
-              <div hidden={!open} id={'competitions-'+code}>
-                {code==='FIFA'&&<p className="bundle-note">Loads UEFA qualification in the background. Selected continental cups supply their winners. Unselected regions use compact outcomes when available, and unresolved access remains pending.</p>}
-                {europe&&<p className="bundle-note">UCL, UEL and UECL include all qualifying rounds. Select all three together. Domestic leagues run automatically.</p>}
-                {open&&(europe?pick(items):items.map(entry=>pick([entry])))}
-              </div>
-            </section>;
-          })}
+          {sections.map(({name,countries})=><section className="competition-region" key={name} aria-label={name}>
+            <h2>{name}</h2>
+            <div className="association-grid">
+              {countries.map(({code,items,nation,count})=>{
+                const europe=code==='UEFA';
+                const open=expanded[code]??filtered;
+                return <section className="country-group" key={code} data-association={code}>
+                  <button type="button" className="country-heading" aria-expanded={open} aria-controls={'competitions-'+code}
+                    onClick={()=>setExpanded(previous=>({...previous,[code]:!open}))}>
+                    {nation?<NationFlag nation={nation} size="md"/>:<Globe2 size={18} aria-hidden="true"/>}
+                    <strong>{nation?associations[code]:code==='FIFA'?'Global club cups':name+' club competitions'}</strong>
+                    <span>{count?count+' selected · ':''}{items.length}</span>
+                    <ChevronDown size={16}/>
+                  </button>
+                  <div hidden={!open} id={'competitions-'+code}>
+                    {code==='FIFA'&&<p className="bundle-note">Loads UEFA qualification in the background. Selected continental cups supply their winners. Unselected regions use compact outcomes when available, and unresolved access remains pending.</p>}
+                    {europe&&<p className="bundle-note">UCL, UEL and UECL include all qualifying rounds. Select all three together. Domestic leagues run automatically.</p>}
+                    {open&&(europe?pick(items):items.map(entry=>pick([entry])))}
+                  </div>
+                </section>;
+              })}
+            </div>
+          </section>)}
         </div>
       </section>
       <form className="fm-panel setup-summary" onSubmit={e=>{

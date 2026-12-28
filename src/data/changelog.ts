@@ -12,7 +12,7 @@ export interface UpdateLogEntry {
   highlights: UpdateLogItem[];
 }
 
-export const CURRENT_APP_VERSION = '1.5.0';
+export const CURRENT_APP_VERSION = '1.5.1';
 export const UPDATE_LOG_STORAGE_KEY = 'chronicle_pitch_last_seen_version';
 
 export function formatVersionBadge(version: string): string {
@@ -20,7 +20,13 @@ export function formatVersionBadge(version: string): string {
 }
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
-  {version:CURRENT_APP_VERSION,date:'Dec 2026',title:'Expanded global club competitions and navigation',highlights:[
+  {version:CURRENT_APP_VERSION,date:'Dec 2026',title:'Browse leagues by confederation',highlights:[
+    {tag:'UI',text:'Browse competitions by confederation, expand countries with their flags and use Quick add to select groups within a region.'},
+    {tag:'FIX',text:'Return from Watch Match to the fixture you just watched in the club schedule.'},
+    {tag:'ENGINE',text:'Season advances reuse unchanged match reports and show fixture progress during replay.'},
+    {tag:'FIX',text:'All playable loads published squads without requesting missing roster files. New Russian Cup draws use opening league membership to keep earlier rounds stable.'},
+  ]},
+  {version:'1.5.0',date:'Dec 2026',title:'Expanded global club competitions and navigation',highlights:[
     {tag:'ENGINE',text:'More domestic leagues, cups and feeder pathways across Europe, the Americas, Africa, Asia and Oceania, with reviewed starting memberships and eligibility holds.'},
     {tag:'ENGINE',text:'Global continental competitions use domestic sporting results where available and provisional future formats where regulations are not yet confirmed.'},
     {tag:'ENGINE',text:'New club opening strength calibration preserves existing approved ratings and prior save policies.'},
