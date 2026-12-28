@@ -107,6 +107,7 @@ export function fullBackground(settings:Settings,start:Start,federations=false,p
     if(!hosts.has(host)&&(!all||!europeanHosts.has(host)))continue
     include(code)
     if(code!==host+'.1')continue
+    if(host==='RSA'&&policy==='selective-v9')include('RSA.LeagueCup')
     if(host==='ENG'){
       include('ENG.FA')
       include('ENG.EFL')

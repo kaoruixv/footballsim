@@ -13,6 +13,8 @@ import reviews_major  # registers additional reviewed fields
 import mls
 import north_america
 import reviews_afc
+import reviews_caf  # additional independently reviewed CAF fields
+
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]

@@ -13,12 +13,46 @@ const shields:Record<string,Template>={
   'ESP.Supercup':{ title:'Supercopa de España',sources:['ESP.1','ESP.Cup'],names:['FC Barcelona','Real Madrid','Real Sociedad','Atlético Madrid'],date:'01-06' }
 }
 const scottish='SCO.LeagueCup'
+// 1.5.0-only catalogue entry; not part of the legacy cup inventory.
+export const cafLeagueCup='RSA.LeagueCup'
+export function cafCupEntries(start:Start) {
+  return [{competition:cafLeagueCup,title:'Carling Knockout',season:season(start==='2026-01-01'?2025:2026),
+    status:'generated' as const,tier:null,teams:0,results:0,elo:0,ties:0}]
+}
+// May 23, 2026 final table: the top eight are the seeds for the
+// 2026/27 League Cup, not the cup's actual draw (unpublished on 1 July).
+const rsaSeeds=['Orlando Pirates','Mamelodi Sundowns','Kaizer Chiefs','AmaZulu','Sekhukhune United','Golden Arrows','Polokwane City','Durban City']
+function carlingCup(cal:Calendar,p:Pack,year:number,current:Map<string,Edition>,previous:Map<string,Edition>) {
+  const e=cal.open(p.competition,p.title,season(year),[])
+  const field=Object.keys(current.get('RSA.1')?.clubs??{})
+  const prior=previous.get('RSA.1')
+  const seeds=year===2026&&cal.input.start==='2026-07-01' ? rsaSeeds.map(name=>field.find(id=>cal.clubs[id].name===name)) :
+    prior?.complete&&!prior.deferred?prior.table?.slice(0,8).map(r=>r.club):undefined
+  if(year===2025||field.length!==16||seeds?.length!==8||seeds.some(id=>!id||!field.includes(id))) {
+    e.deferred=true
+    warning(e,'Complete opening league and eight verified prior seeds required; no draw or title inferred.')
+    return e
+  }
+  const key=editionKey(e), high=shuffle(seeds as string[],cal.input.seed,key+'/seeded'), low=shuffle(field.filter(id=>!seeds.includes(id)),cal.input.seed,key+'/unseeded')
+  const pairs=high.map((id,i)=>shuffle([id,low[i]],cal.input.seed,key+'/home/'+i)).map(([home,away])=>({home,away}))
+  warning(e,'Projected dates and seeded first-round draw; all rounds single-leg. League Cup does not provide a CAF qualification berth.')
+  let winners=cal.round(e,'R16',pairs,year+'-10-04')
+  for(const [stage,date] of [['QF','10-25'],['SF','11-08'],['final','12-06']] as const){
+    if(!winners)return e
+    const draw=shuffle(winners,cal.input.seed,key+'/'+stage)
+    winners=cal.round(e,stage,draw.flatMap((home,i)=>i%2===0?[{home,away:draw[i+1]}]:[]),year+'-'+date,1,stage==='final')
+  }
+  e.champion=winners?.[0];e.complete=!!e.champion
+  return e
+}
+
 export function specialEntries(start:Start) {
   return [...Object.entries(shields).map(([competition,t])=>({competition,title:t.title})),
     {competition:scottish,title:'Premier Sports Cup'}, {competition:russianCupCode,title:'Russian Cup'}].map(t=>({...t,season:season(start==='2026-01-01'?2025:2026),
       status:'generated' as const,tier:null,teams:0,results:0,elo:0,ties:0}))
 }
 export function specialRule(code:string,start?:Start):CupRule|undefined {
+  if(code===cafLeagueCup)return {generated:true,from:['RSA.1'],calendar:'winter',special:true,rounds:[]}
   if(code===russianCupCode)return {generated:true,from:['RUS.1','RUS.2'],calendar:'winter',special:true,rounds:[]}
   const from=shields[code]?.sources ?? (code===scottish?['SCO.1','SCO.2','SCO.3','SCO.4','SCO.5.highland',
     ...(start==='2026-01-01'?['SCO.5.lowland']:['SCO.5.lowland-east','SCO.5.lowland-west'])]:undefined)
@@ -42,6 +76,7 @@ export function spanishSeeds(cal:Calendar,year:number,current:Editions,previous:
 export function specialCup(cal:Calendar,p:Pack,year:number,current:Editions,previous:Editions,entries:Set<string>) {
   const code=p.competition
   if(code===russianCupCode)return russianCup(cal,p,year,current,previous)
+  if(code===cafLeagueCup)return carlingCup(cal,p,year,current,previous)
   const e=cal.open(code,p.title,season(year),[])
   if(p.opening&&p.scheduled&&p.season===e.season){
     const spain=code==='ESP.Supercup'

@@ -1,0 +1,209 @@
+{
+  "start": "2026-01-01",
+  "competition": "gha_t2",
+  "knownBy": "2025-09-26",
+  "evidence": "GFA opening-draw announcements, see caf-feeder-review.json; membership only, no licence assertion",
+  "status": "staged-feeder-only",
+  "groups": {
+    "1A": [
+      {
+        "id": "0e6fbe2751c416f7f719",
+        "name": "Tamale City FC"
+      },
+      {
+        "id": "673ecb6f4e9ae9bafa2f",
+        "name": "Yapei United FC"
+      },
+      {
+        "id": "6bb52bf788bfd7b67ebf",
+        "name": "Bolga All Stars FC"
+      },
+      {
+        "id": "86847402b29852b7335c",
+        "name": "Real Tamale United"
+      },
+      {
+        "id": "9056aaa2c88bc94a99a4",
+        "name": "Northern City FC"
+      },
+      {
+        "id": "e1e064fbb912a9976901",
+        "name": "Wa Power SC"
+      },
+      {
+        "id": "ff4f8cccd6c612de3b73",
+        "name": "Sankara Nationals FC"
+      },
+      {
+        "id": "ffa8a3712f8dd8e6579e",
+        "name": "TF Exponential FC"
+      }
+    ],
+    "1B": [
+      {
+        "id": "1fc1b5636498ce3286f8",
+        "name": "Wamanafo Mighty Royals FC"
+      },
+      {
+        "id": "3eac1727ada0be82b832",
+        "name": "KAC Soccer Academy FC"
+      },
+      {
+        "id": "7ee6fbb22251c3771782",
+        "name": "Dormaa Unity SC"
+      },
+      {
+        "id": "8c18d3efaf7f3e1e078c",
+        "name": "Berekum Arsenal FC"
+      },
+      {
+        "id": "a164625c918f4e01929e",
+        "name": "Debibi United FC"
+      },
+      {
+        "id": "c2ff989818922a602d78",
+        "name": "Legon Cities FC"
+      },
+      {
+        "id": "c9fb5ec01184227b28a0",
+        "name": "Victory Club Warriors FC"
+      },
+      {
+        "id": "dca2effbcb61c6add949",
+        "name": "Techiman Liberty Youth"
+      }
+    ],
+    "2": [
+      {
+        "id": "068c039606776abb5549",
+        "name": "FC AshantiGold '04"
+      },
+      {
+        "id": "12dc5979ef73f7e3a369",
+        "name": "Kumasi King Faisal FC"
+      },
+      {
+        "id": "196c4ff12c1b962561c8",
+        "name": "Future Stars FC"
+      },
+      {
+        "id": "25d370125ae621b7ad38",
+        "name": "Sekondi Eleven Wise"
+      },
+      {
+        "id": "4f3b661264a1f96bca59",
+        "name": "Elmina Sharks FC"
+      },
+      {
+        "id": "6c63da7521fd3e4e4c36",
+        "name": "PAC Academy FC"
+      },
+      {
+        "id": "72597f59e40d673521ed",
+        "name": "Police National FC"
+      },
+      {
+        "id": "9f23425ce547cbd20c57",
+        "name": "New Edubiase FC"
+      },
+      {
+        "id": "b093de5ad5248bbf7f6f",
+        "name": "Ebony FC"
+      },
+      {
+        "id": "b3f8e35c68a9f512329a",
+        "name": "SEFWI All Stars FC"
+      },
+      {
+        "id": "dfde84af7eb01fab2c07",
+        "name": "Soccer Intellectuals FC"
+      },
+      {
+        "id": "e7cc216db517db0a520f",
+        "name": "Cape Coast Mysterious Dwarfs"
+      },
+      {
+        "id": "e884ec223c34d12a5887",
+        "name": "Sekondi Rospak FC"
+      },
+      {
+        "id": "ecdc0aea0a7aa035a9ef",
+        "name": "Nsuopun Fidelity FC"
+      },
+      {
+        "id": "ef74906f84c4e7a16341",
+        "name": "Skyy FC Daboase"
+      },
+      {
+        "id": "f14eb79ff447a5503a5e",
+        "name": "UCC Youngsters FC"
+      }
+    ],
+    "3": [
+      {
+        "id": "01270593072b392a1868",
+        "name": "FC Nania"
+      },
+      {
+        "id": "10b11924652f507231db",
+        "name": "Great Olympics FC"
+      },
+      {
+        "id": "2cf827531e0d915f2ac0",
+        "name": "Inter Allies FC"
+      },
+      {
+        "id": "32c580650539cc87cc15",
+        "name": "Accra Lions FC"
+      },
+      {
+        "id": "47247905cd265449615c",
+        "name": "Okwahu United SC"
+      },
+      {
+        "id": "860c26aa332cab0096f7",
+        "name": "True Democracy FC"
+      },
+      {
+        "id": "8628bcfa7ad345fce34f",
+        "name": "Port City FC"
+      },
+      {
+        "id": "a2b911035a76292d801a",
+        "name": "Na God FC"
+      },
+      {
+        "id": "ac6a6832fa58b6b15d6f",
+        "name": "West Africa Football Academy"
+      },
+      {
+        "id": "c5207e1d791bd9a947eb",
+        "name": "Golden Warriors FC"
+      },
+      {
+        "id": "cea604710903ac4e6224",
+        "name": "Golden Kick FC"
+      },
+      {
+        "id": "e1f241fe29ac0afd9f0c",
+        "name": "Home Stars FC"
+      },
+      {
+        "id": "e6725031d32139dc6de3",
+        "name": "Hakla SC"
+      },
+      {
+        "id": "ee4ae3a89afb9944359c",
+        "name": "Great Ambition FC"
+      },
+      {
+        "id": "f44e7c3fbc1fecc880b1",
+        "name": "Koforidua Semper Fi FC"
+      },
+      {
+        "id": "f89c0da72ca3b9ecbbbf",
+        "name": "Attram de Visser SC"
+      }
+    ]
+  }
+}

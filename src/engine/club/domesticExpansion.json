@@ -327,6 +327,110 @@
       "tier": 2,
       "title": "Ligue 2 Amateur – CW"
     },
+    "ANG.1": {
+      "associationName": "Angola",
+      "clubs": [
+        {
+          "association": "ANG",
+          "id": "25bd63287309d4a165e0",
+          "name": "RSD Guelson FC"
+        },
+        {
+          "association": "ANG",
+          "id": "350e7d2323c4c637ebc1",
+          "name": "Kabuscorp SC"
+        },
+        {
+          "association": "ANG",
+          "id": "35ea3a7d6849d9fdf198",
+          "name": "Sagrada Esperança"
+        },
+        {
+          "association": "ANG",
+          "id": "4d2a924f4364459d1628",
+          "name": "Desportivo da Lunda-Sul"
+        },
+        {
+          "association": "ANG",
+          "id": "6232e3872174c6a35c4f",
+          "name": "Bravos do Maquis"
+        },
+        {
+          "association": "ANG",
+          "id": "631e9f628b16b5353655",
+          "name": "Redonda FC"
+        },
+        {
+          "association": "ANG",
+          "id": "7b5602fdc026a8cf2081",
+          "name": "Wiliete SC"
+        },
+        {
+          "association": "ANG",
+          "id": "8d717ac11a2a956b3f27",
+          "name": "Recreativo do Libolo"
+        },
+        {
+          "association": "ANG",
+          "id": "954344840727f0dffa26",
+          "name": "1º de Agosto"
+        },
+        {
+          "association": "ANG",
+          "id": "982706e7b74ec94af4c4",
+          "name": "Interclube de Luanda"
+        },
+        {
+          "association": "ANG",
+          "id": "ba53d9deb22d27e50589",
+          "name": "Luanda City FC"
+        },
+        {
+          "association": "ANG",
+          "id": "dc2cd8b602288dc0e404",
+          "name": "Petro de Luanda"
+        },
+        {
+          "association": "ANG",
+          "id": "df8a21c36ac1186b4abc",
+          "name": "Académica do Lobito"
+        },
+        {
+          "association": "ANG",
+          "id": "e0e1ea6c6b5e1fd91186",
+          "name": "CD São Salvador"
+        },
+        {
+          "association": "ANG",
+          "id": "ec4090ecac90df285b30",
+          "name": "1º de Maio Benguela"
+        },
+        {
+          "association": "ANG",
+          "id": "fbf9025e0d53843d7442",
+          "name": "Desportivo da Huíla"
+        }
+      ],
+      "code": "ANG.1",
+      "expected": 16,
+      "knownBy": "2025-07-17",
+      "note": "FAF communiqué 26 lists all sixteen clubs; tier-two regional registration remains held. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-24",
+        "legs": 2,
+        "opens": "09-20",
+        "provisional": true,
+        "size": 16
+      },
+      "season": "2025-26",
+      "sourceCompetition": "ang_t1",
+      "sources": [
+        "https://rna.ao/rna.ao/2025/07/18/girabola-versao-2025-2026-vai-a-sorteio-no-dia-8-de-agosto/"
+      ],
+      "tier": 1,
+      "title": "Girabola"
+    },
     "BRA.1": {
       "associationName": "Brazil",
       "clubs": [
@@ -2669,6 +2773,110 @@
       ],
       "tier": 2,
       "title": "Motsepe Foundation Championship"
+    },
+    "TAN.1": {
+      "associationName": "Tanzania",
+      "clubs": [
+        {
+          "association": "TAN",
+          "id": "00a9a9358f15839ed509",
+          "name": "Namungo FC"
+        },
+        {
+          "association": "TAN",
+          "id": "06fbd08bd9cfd39476d1",
+          "name": "Tanzania Prisons FC"
+        },
+        {
+          "association": "TAN",
+          "id": "16cfd8437df111d13945",
+          "name": "TRA United SC"
+        },
+        {
+          "association": "TAN",
+          "id": "1ed8d9db7a32c65e5a9e",
+          "name": "Simba SC"
+        },
+        {
+          "association": "TAN",
+          "id": "25b16d2509fb13131083",
+          "name": "Azam FC"
+        },
+        {
+          "association": "TAN",
+          "id": "3af581cfd1a9654ccfe9",
+          "name": "KMC FC"
+        },
+        {
+          "association": "TAN",
+          "id": "4aa6ddafed4169858eb3",
+          "name": "Coastal Union FC"
+        },
+        {
+          "association": "TAN",
+          "id": "572d0ac38d4e30a3e81d",
+          "name": "Mtibwa Sugar FC"
+        },
+        {
+          "association": "TAN",
+          "id": "94bf1326afba27900711",
+          "name": "Mashujaa FC"
+        },
+        {
+          "association": "TAN",
+          "id": "9cc1dbc1a01a7635b21b",
+          "name": "Singida Black Stars"
+        },
+        {
+          "association": "TAN",
+          "id": "ad2c6e188edffceacc3e",
+          "name": "Singida Fountain Gate"
+        },
+        {
+          "association": "TAN",
+          "id": "bd5d2fc482c2ce2459cc",
+          "name": "Dodoma Jiji FC"
+        },
+        {
+          "association": "TAN",
+          "id": "c28314d768560612bfcd",
+          "name": "JKT Tanzania FC"
+        },
+        {
+          "association": "TAN",
+          "id": "c418be54cee16ac82ae3",
+          "name": "Mbeya City FC"
+        },
+        {
+          "association": "TAN",
+          "id": "de460afa48b5c33e0b79",
+          "name": "Pamba Jiji FC"
+        },
+        {
+          "association": "TAN",
+          "id": "ea933b75fce100270efd",
+          "name": "Young Africans"
+        }
+      ],
+      "code": "TAN.1",
+      "expected": 16,
+      "knownBy": "2025-08-29",
+      "note": "Official league fixture list confirms all sixteen clubs. July field held because the decisive survival tie was not complete by July 1. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-23",
+        "legs": 2,
+        "opens": "09-17",
+        "provisional": true,
+        "size": 16
+      },
+      "season": "2025-26",
+      "sourceCompetition": "tan_t1",
+      "sources": [
+        "https://ligikuu.co.tz/ratiba-ya-ligi-kuu-ya-nbc-msimu-wa-2025-2026/"
+      ],
+      "tier": 1,
+      "title": "NBC Premier League"
     },
     "THA.1": {
       "associationName": "Thailand",
@@ -6859,6 +7067,113 @@
       ],
       "tier": 1,
       "title": "Ligue Professionnelle 1"
+    },
+    "ANG.1": {
+      "associationName": "Angola",
+      "clubs": [
+        {
+          "association": "ANG",
+          "id": "31007104b8bf5b6e2288",
+          "name": "FC Cabinda"
+        },
+        {
+          "association": "ANG",
+          "id": "350e7d2323c4c637ebc1",
+          "name": "Kabuscorp SC"
+        },
+        {
+          "association": "ANG",
+          "id": "35ea3a7d6849d9fdf198",
+          "name": "Sagrada Esperança"
+        },
+        {
+          "association": "ANG",
+          "id": "4d2a924f4364459d1628",
+          "name": "Desportivo da Lunda-Sul"
+        },
+        {
+          "association": "ANG",
+          "id": "6232e3872174c6a35c4f",
+          "name": "Bravos do Maquis"
+        },
+        {
+          "association": "ANG",
+          "id": "6dd36ca173c4e618ecb4",
+          "name": "FC Luanda"
+        },
+        {
+          "association": "ANG",
+          "id": "7b5602fdc026a8cf2081",
+          "name": "Wiliete SC"
+        },
+        {
+          "association": "ANG",
+          "id": "8d717ac11a2a956b3f27",
+          "name": "Recreativo do Libolo"
+        },
+        {
+          "association": "ANG",
+          "id": "954344840727f0dffa26",
+          "name": "1º de Agosto"
+        },
+        {
+          "association": "ANG",
+          "id": "982706e7b74ec94af4c4",
+          "name": "Interclube de Luanda"
+        },
+        {
+          "association": "ANG",
+          "id": "dc2cd8b602288dc0e404",
+          "name": "Petro de Luanda"
+        },
+        {
+          "association": "ANG",
+          "id": "df8a21c36ac1186b4abc",
+          "name": "Académica do Lobito"
+        },
+        {
+          "association": "ANG",
+          "id": "e0e1ea6c6b5e1fd91186",
+          "name": "CD São Salvador"
+        },
+        {
+          "association": "ANG",
+          "id": "e97417fc298cb7cad3fe",
+          "name": "Recreativo da Caíla"
+        },
+        {
+          "association": "ANG",
+          "id": "ec4090ecac90df285b30",
+          "name": "1º de Maio Benguela"
+        },
+        {
+          "association": "ANG",
+          "id": "fbf9025e0d53843d7442",
+          "name": "Desportivo da Huíla"
+        }
+      ],
+      "code": "ANG.1",
+      "expected": 16,
+      "knownBy": "2026-06-20",
+      "note": "Three sporting changes all confirmed by June 20; future tier-two regional fields and licensing held. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-24",
+        "legs": 2,
+        "opens": "09-20",
+        "provisional": true,
+        "size": 16
+      },
+      "season": "2026-27",
+      "sourceCompetition": "ang_t1",
+      "sources": [
+        "https://rna.ao/rna.ao/2025/07/18/girabola-versao-2025-2026-vai-a-sorteio-no-dia-8-de-agosto/",
+        "https://correiokianda.info/luanda-city-desce-de-divisao-no-encerramento-da-30-a-jornada-do-girabola/",
+        "https://www.abola.pt/noticias/fc-de-cabinda-regressa-ao-girabola-14-anos-depois-recreativo-da-caala-regressa-apos-cinco-anos-2026060718280135430",
+        "https://opais.ao/desporto/inedito-fc-luanda-garante-apuramento-ao-girabola-2026-2027/"
+      ],
+      "tier": 1,
+      "title": "Girabola"
     },
     "BRA.1": {
       "associationName": "Brazil",
