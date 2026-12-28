@@ -11,6 +11,7 @@ export type Regional={
   pools:Record<string,string[]>;nominationPools:string[]
   caf?:Quotas;rank?:Record<string,number>
   shape?:Record<string,Record<string,string[]>>
+  admissions?:Record<string,string>
   licences?:Record<string,Record<string,string>>
   allocation?:Record<string,Record<string,number[]>>
 }
@@ -45,6 +46,8 @@ export function rollingOrder(cal:Calendar,plan:Access,pool:EligiblePool,link:Dom
 function licensed(data:Regional,year:number,competition:Cup,association:string,club:string){
   const list=year===2027&&data.licences?.[association]
   if(!list)return true
+  // The published Indonesian Challenge entrant holds the higher category.
+  if(association==='IDN'&&competition==='AFC.challenge'&&list[club]==='ACLE_ACL2')return true
   return list[club]===(competition==='AFC.challenge'?'ACGL':'ACLE_ACL2')
 }
 
@@ -102,9 +105,9 @@ export function regionalPlan(cal:Calendar,data:Regional,competition:Cup,year:num
 }
 
 type Entry={club:string;stage:string;source:string}
-export function regionalDraw(cal:Calendar,data:Regional,code:Cup,year:number,entries:Entry[],drops:number[]){
+export function regionalDraw(cal:Calendar,data:Regional,code:Cup,year:number,entries:Entry[],drops:number[],updated=false){
   const key=code+'/'+year
-  const prior=(c:Cup)=>cal.editions.find(e=>e.competition===c&&e.season===season(c,year-1)&&e.complete)
+  const prior=(c:Cup)=>cal.editions.find(e=>e.competition===c&&e.season===season(c,year-1)&&e.complete&&!e.deferred)
   const higher=cal.editions.filter(e=>e.season===season(code,year)&&
     (code==='CAF.cc'&&e.competition==='CAF.cl'||code==='AFC.two'&&e.competition==='AFC.elite'))
   const host=(id:string)=>cal.clubs[id].association
@@ -123,12 +126,17 @@ export function regionalDraw(cal:Calendar,data:Regional,code:Cup,year:number,ent
       existing.source+=';'+route
       return
     }
-    const replacement=entries.filter(x=>host(x.club)===host(club)&&!x.source.includes('titleholder')).at(-1)
+    const replacement=entries.filter(x=>host(x.club)===host(club)&&!x.source.includes('titleholder')&&
+      (!updated||!x.source.includes('runner-up')&&(!indirect||x.stage===stage))).at(-1)
     if(replacement)Object.assign(replacement,{club,stage,source:route})
     else if(!data.caf)entries.push({club,stage,source:route})
   }
   if(data.caf){
     holder(code)
+    if(year===2027&&data.admissions&&cal.input.date>='2026-08-06'){
+      for(const entry of entries)entry.source+=data.admissions[entry.club]===(code==='CAF.cl'?'caf_cl':'caf_cc')
+        ?';CAF entry recorded 2026/27':';Provisional licence'
+    }
     const rank=(id:string)=>data.rank?.[id]??999
     const field=shuffle(entries.slice(),cal.input.seed,key+'/CAF').sort((a,b)=>rank(a.club)-rank(b.club))
     const byes=64-field.length

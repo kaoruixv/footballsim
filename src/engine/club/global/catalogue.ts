@@ -25,6 +25,8 @@ export const upstream:Partial<Record<Cup,Cup[]>>={
 export type RecordGame=[string,string,string,number?,number?,[number,number]?]
 export type Opening={
   rollover?:true
+  pathways?:2
+  regionalPools?:import("./january").JanuaryPools
   regional?:import('./regional').Regional
   professional?:'ofc-licensing-2027'
   calendar?:2027

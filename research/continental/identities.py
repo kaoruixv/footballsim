@@ -1,12 +1,14 @@
 """Check the I5 identity lock or rebuild it against the pinned regional archive."""
-import hashlib,json,sqlite3,subprocess,sys,uuid,unicodedata
+import hashlib,json,re,subprocess,sys,uuid,unicodedata
 from pathlib import Path
 root=Path(__file__).resolve().parents[2]
 base=root/'src/engine/club/global'
 file=Path(__file__).with_name('identities.json')
-db=sqlite3.connect(f'file:{root}/research/db150/FootballSim-1.5.0.sqlite?mode=ro',uri=True)
+from i1 import snapshot
+db=snapshot()
 known={i:(a,n) for i,a,n in db.execute('select id,association,name from club')}
 def key(s):
+    s=re.sub(r'\b(fc|cf|afc|sc|ac|as|football|club|sporting|sports|association|cd|cs|de|del|the|sv|fk|united)\b','',s.casefold())
     return ''.join(c for c in unicodedata.normalize('NFKD',s.casefold()) if c.isalnum())
 aliases={(known[i][0],key(n)) for i,n in db.execute('select raw_id,label from alias') if i in known}
 aliases.update((a,key(n)) for a,n in known.values())

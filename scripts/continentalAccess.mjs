@@ -9,14 +9,14 @@ try{
  const domestic=process.argv.includes('--domestic')
  for(const start of ['2026-01-01','2026-07-01']){
    const jan=start==='2026-01-01'
-   const hosts=domestic?['KSA','UAE','THA','QAT',...(jan?['MAR','TUN']:['JPN'])]:[]
+   const hosts=domestic?['KSA','UAE','THA','QAT','ALG','GHA','NGA','RSA',...(jan?['MAR','TUN']:['JPN'])]:[]
    const codes=['CAF.cl','CAF.cc','AFC.elite','AFC.two','AFC.challenge']
    const settings=resolveSelection(Object.fromEntries([...codes,'OFC.pro',...hosts.map(a=>a+'.1')].map(c=>[c,'background'])),start)
    const db=new ClubDatabase()
    const packs=await db.load(start,settings)
    for(let seed=1;seed<=(domestic?2:12);seed++){
      const init=create(packs,seed,settings,{domesticVersion:defaultDomesticVersion,domesticPolicy:'selective-v9',fixturePolicy:'future-template-v1',eloPolicy:currentEloPolicy})
-     const advance=(s,through='2028-06-30')=>apply(s,{type:'advance',through})
+     const advance=(s,through='2029-06-30')=>apply(s,{type:'advance',through})
      const end=advance(init)
      const find=(code,label)=>end.editions.find(e=>e.competition===code&&e.season===label)
      const used=new Set()
@@ -25,18 +25,26 @@ try{
        assert(!used.has(key),'double booking '+key+' '+e.competition)
        used.add(key)
      }
-     for(const label of ['2026-27','2027-28'])for(const code of codes){
+     for(const label of ['2026-27','2027-28','2028-29'])for(const code of codes){
        const e=find(code,label)
        if(domestic&&jan&&label==='2026-27'){assert(e.deferred);continue}
        assert(e.complete&&!e.deferred,[start,seed,code,label,...e.warnings].join(' '))
+       if(code==='CAF.cl'||code==='CAF.cc'||code==='AFC.elite'){
+         const previous=find(code,({'2026-27':'2025-26','2027-28':'2026-27','2028-29':'2027-28'})[label])
+         if(previous.complete&&label!=='2026-27'&&!(code==='CAF.cc'&&find('CAF.cl',label).clubs[previous.champion]))
+           assert(e.globalQualification.some(q=>q.club===previous.champion&&q.source.includes('titleholder')),code+' lost holder '+label)
+       }
        if(!domestic&&jan&&label==='2026-27'&&code.startsWith('AFC')){
          const licences=packs.find(p=>p.competition===code).continental.regional.licences
          for(const q of e.globalQualification){
            const list=licences[e.clubs[q.club].association]
-           if(list)assert.equal(list[q.club],code==='AFC.challenge'?'ACGL':'ACLE_ACL2')
+           if(list)assert.equal(list[q.club],code==='AFC.challenge'&&e.clubs[q.club].association!=='IDN'?'ACGL':'ACLE_ACL2')
          }
        }
        if(code.startsWith('CAF')){
+         const other=find('CAF.cl',label)
+         if(code==='CAF.cc')assert(e.globalQualification.every(q=>!other.clubs[q.club]))
+         if(label==='2026-27')assert(e.globalQualification.every(q=>/CAF entry recorded|Provisional licence/.test(q.source)))
          assert.equal(e.globalQualification.length,code==='CAF.cl'?61:56)
          assert.equal(e.fixtures.filter(f=>f.stage==='Second preliminary').length,32)
        }
@@ -72,9 +80,11 @@ try{
      const selection=resolveSelection(jan?{'BRA.1':'background','CONM.sud':'background'}:
        {'OFC.cl':'background',...Object.fromEntries(ocean.map(host=>[host+'.1','background']))},start)
      const init=create(await db.load(start,selection),912,selection,{domesticVersion:defaultDomesticVersion,domesticPolicy:'selective-v9',fixturePolicy:'future-template-v1',eloPolicy:currentEloPolicy})
-     const end=apply(init,{type:'advance',through:'2028-12-31'})
+     const end=apply(init,{type:'advance',through:'2029-12-31'})
      const find=(code,label)=>end.editions.find(e=>e.competition===code&&e.season===label)
      for(const host of jan?['BRA']:ocean){
+       const next=find(jan?'CONM.lib':'OFC.cl','2029')
+       assert(next.complete&&next.clubs[find(host+'.1','2028').champion],host+' 2029')
        const league=find(host+'.1','2027')
        const cup=find(jan?'CONM.lib':'OFC.cl','2028')
        assert(league.complete&&cup.complete&&cup.clubs[league.champion],host+' rollover')
@@ -82,6 +92,46 @@ try{
      }
      console.log('PASS 2028 domestic sources',jan?'BRA':ocean.join(','))
    }
+   const north=resolveSelection({'CCAF.cc':'background',...(domestic?{'CAN.1':'background',...(jan?{'JAM.1':'background'}:{})}:{})},start)
+   const northPacks=await db.load(start,north)
+   const original=create(northPacks,29,north,{domesticVersion:defaultDomesticVersion,domesticPolicy:'selective-v9',fixturePolicy:'future-template-v1',eloPolicy:currentEloPolicy})
+   const finish=s=>apply(s,{type:'advance',through:'2029-12-31'})
+   if(!domestic){
+     const old=structuredClone(northPacks)
+     for(const pack of old){
+       delete pack.continental.pathways
+       delete pack.continental.regionalPools
+     }
+     const legacy=finish(create(old,29,north,{}))
+     assert(legacy.editions.find(e=>e.competition==='CCAF.cc'&&e.season==='2028').deferred)
+     clubEngine.validate(JSON.parse(JSON.stringify(legacy)),start,north)
+   }
+   const final=finish(original)
+   const find=(code,year)=>final.editions.find(e=>e.competition===code&&e.season===String(year))
+   for(const year of [2027,2028,2029]){
+     const cup=find('CCAF.cc',year)
+     assert(cup.complete&&!cup.deferred,[year,...cup.warnings].join(' '))
+     assert.equal(new Set(cup.globalQualification.map(r=>r.club)).size,27)
+     for(const code of ['CCAF.central','CCAF.caribbean']){
+       const region=find(code,year-1)
+       assert(region.complete&&region.movements.every(m=>cup.clubs[m.club]))
+     }
+     if(domestic){
+       const league=find('CAN.1',year-1)
+       assert(league.complete&&cup.clubs[league.champion]&&cup.clubs[league.table[0].club])
+       assert.equal(cup.globalQualification.filter(r=>r.source.includes('CAN.1/'+(year-1))).length,2)
+       if(!jan)continue // I3 only registers Jamaica at the January start.
+       const jam=find('JAM.1',(year-1)+'-'+String(year).slice(-2))
+       const title=jam.fixtures.find(f=>f.stage==='title-final')
+       const caribbean=find('CCAF.caribbean',year)
+       assert.equal(caribbean.globalQualification.filter(q=>q.source.includes('JAM.1/')).length,3)
+       assert(caribbean.splits.flat().includes(title.home)&&caribbean.splits.flat().includes(title.away))
+     }
+   }
+   const saved=JSON.parse(JSON.stringify(apply(original,{type:'advance',through:'2027-06-15'})))
+   clubEngine.validate(saved,start,north)
+   assert.deepEqual(finish(saved).editions,final.editions)
+   console.log('PASS',start,'Concacaf 2027-29, duplicate routes and save replay')
    db.close()
  }
 }finally{await server.close()}

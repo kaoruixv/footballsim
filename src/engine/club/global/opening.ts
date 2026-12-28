@@ -22,7 +22,7 @@ export function opening(code:Cup,start:Start,clubs:Record<string,Club>):Opening{
  }
  const field=code==='CONM.sud'?[...data.direct,...(july?data.sudDraw:[])]:july?published[code]??[]:[]
  const january:JanuaryPools={pools:{},fixed:{}}
- if(!july){
+ if(!july||code==='CCAF.central'||code==='CCAF.caribbean'){
    if(code==='OFC.cl')field.push(...candidates.pools.ofc)
    const hosts=code==='CCAF.central'?['CRC','GUA','HON','SLV','PAN','NCA','BLZ']:
      code==='CCAF.caribbean'?['JAM','TRI','HAI','SUR','DOM','CUW','shield']:[]
@@ -69,7 +69,7 @@ export function opening(code:Cup,start:Start,clubs:Record<string,Club>):Opening{
  const region=code.startsWith('AFC.')?'AFC':code.startsWith('CAF.')?'CAF':undefined
  const registration=region&&regionalData.fields[start][region]
  const regional=registration?{pools:registration.pools,nominationPools:registration.nominationPools,
-   ...region==='CAF'?{caf:regionalData.caf,rank:regionalData.rank}:{licences:regionalData.licences,allocation:regionalData.allocation,shape:regionalData.shape}}:undefined
+   ...region==='CAF'?{admissions:regionalData.admissions,caf:regionalData.caf,rank:regionalData.rank}:{licences:regionalData.licences,allocation:regionalData.allocation,shape:regionalData.shape}}:undefined
  const ids=new Set([
    ...Object.keys(registration?.clubs??{}),
    ...Object.values(ocean??{}).flat(),...(north?Object.keys(northClubs):[]),
@@ -82,6 +82,6 @@ export function opening(code:Cup,start:Start,clubs:Record<string,Club>):Opening{
    const [association,name]=sources.find(s=>Object.hasOwn(s,id))![id]
    clubs[id]={id,name,association,elo:null,estimate:1450,globalRating:{status:'estimated',model:'participation-prior-v1',confidence:'low',asOf:start,sourceIds:['continental/'+code]}}
  }
- return {field,games,calendar:2027,rollover:true,...(regional?{regional}:{}),
-   ...(code==='OFC.pro'?{professional:'ofc-licensing-2027' as const}:{}),...(ocean?{ocean}:{}),...(north?{north}:{}),...(south?{south}:{}),...(Object.keys(january.pools).length?{january}:{}),...(qualifying?{qualifying}:{}),...(next?{next}:{})}
+ return {field,games,calendar:2027,pathways:2,rollover:true,...(regional?{regional}:{}),
+   ...(code==='OFC.pro'?{professional:'ofc-licensing-2027' as const}:{}),...(ocean?{ocean}:{}),...(north?{north}:{}),...(south?{south}:{}),...(Object.keys(january.pools).length?july?{regionalPools:january}:{january}:{}),...(qualifying?{qualifying}:{}),...(next?{next}:{})}
 }

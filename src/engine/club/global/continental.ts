@@ -191,7 +191,7 @@ class Event {
 
 type Links={elite?:string[][];two?:string[][];drop?:string[];third?:string[];central?:string[];caribbean?:string[]}
 function south(t:Event,p:Pack,links:Links,stage:(s:string)=>string[],opening:boolean,ranking?:Record<string,number>){
- const next=t.y===2027||t.y===2028&&!!p.continental?.rollover
+ const next=t.y===2027||t.y>2027&&!!p.continental?.pathways||t.y===2028&&!!p.continental?.rollover
  const seed=(ids:string[])=>ranking?ids.slice().sort((a,b)=>(ranking[a]??999)-(ranking[b]??999)||a.localeCompare(b)):ids
  const groupsStart=next?'04-06':'04-07'
  const lib=t.code==='CONM.lib',july=opening&&p.start==='2026-07-01'
@@ -271,7 +271,7 @@ function south(t:Event,p:Pack,links:Links,stage:(s:string)=>string[],opening:boo
 function north(t:Event,p:Pack,links:Links,previous:Links,stage:(s:string)=>string[],opening:boolean){
  const {games,field}=p.continental!
  if(t.code==='CCAF.cc'){
-   const next=t.y===2027
+   const next=t.y===2027||t.y>2027&&!!p.continental?.pathways
    const byes=stage('round_of_16'),first=stage('round_one')
    if(!opening){
      for(const region of [previous.central,previous.caribbean]){
@@ -281,7 +281,7 @@ function north(t:Event,p:Pack,links:Links,previous:Links,stage:(s:string)=>strin
    }
    if(byes.length!==5||first.length!==22)return t.pending('Awaiting Champions Cup places and byes.')
    t.register([...first,...byes])
-   if(next&&p.continental?.north&&!p.continental.access?.some(a=>a.year===2027&&a.competition===t.code)){
+   if(next&&p.continental?.north&&!p.continental.access?.some(a=>a.year===t.y&&a.competition===t.code)){
      // Project ranking pots using the pinned opening prior, with seeded lots
      // for ties. Never use changing Elo to redraw an already played stage.
      const rank=(ids:string[])=>t.draw(ids,'pots').sort((a,b)=>(p.clubs[b]?.estimate??1450)-(p.clubs[a]?.estimate??1450))
@@ -303,12 +303,26 @@ function north(t:Event,p:Pack,links:Links,previous:Links,stage:(s:string)=>strin
  }
  const central=t.code==='CCAF.central'
  let teams=opening&&field.length?field.slice():stage('group')
- const projected=opening&&!teams.length&&p.continental!.january
+ const projected=!teams.length&&(opening?p.continental!.january:
+   p.continental!.pathways&&(p.continental!.regionalPools??p.continental!.january))
  if(projected){
-   teams=regionalProjection(projected,central,t.cal.clubs,t.cal.input.seed)
-   warning(t.e,'January projection. Unresolved domestic places use seeded background results. Draw and seeding are provisional.')
+   let jamaica:string[]|undefined
+   if(!opening&&!central&&t.cal.input.packs.some(p=>p.competition==='JAM.1')&&t.cal.input.settings['JAM.1']!=='database-only'){
+     const label=(t.y-1)+'-'+String(t.y).slice(-2)
+     const league=t.cal.editions.find(e=>e.competition==='JAM.1'&&e.season===label)
+     const final=league?.fixtures.find(f=>f.stage==='title-final')
+     if(!league?.complete||league.deferred||!league.champion||!final||!league.table)return t.pending('Awaiting JAM.1/'+label)
+     jamaica=[...new Set([league.champion,final.home,final.away,...league.table.map(r=>r.club)])]
+     warning(t.e,'JAM.1/'+label+' finalists and next league place. Provisional allocation.')
+   }
+   teams=regionalProjection(projected,central,t.cal.clubs,t.cal.input.seed,t.y,jamaica)
+   if(!opening)t.e.globalQualification=teams.map((club,i)=>({
+     club,confederation:t.region,status:'simulated',knownBy:t.cal.input.date,route:central||i<8?'group':'Shield',
+     source:jamaica?.includes(club)?'JAM.1/'+(t.y-1)+'-'+String(t.y).slice(-2)+' provisional allocation':'Projected regional pool'
+   }))
+   warning(t.e,opening?'January projection. Unresolved domestic places use seeded background results. Draw and seeding are provisional.':'Provisional 2026 regional format. Unloaded domestic routes, seeding and draw are projected.')
  }
- if(opening&&!central&&teams.length===30){
+ if((opening||projected)&&!central&&teams.length===30){
    const sh=teams.splice(8)
    const r=t.round('Shield first round',pairs(sh.slice(0,12)),'07-23',1,true)
    if(!r)return
@@ -375,7 +389,20 @@ function eliteDraw(t:Event,clubs:string[],zone:string){
    }
    return false
  }
- if(!place(0))return
+ if(!place(0)){
+   // Keep associations intact on either side of an 8 x 8 round robin.
+   // Each offset gives eight distinct ties, alternating the hosts.
+   for(let mask=1;mask<2**groups.length;mask+=2){
+     const a=groups.filter((_,i)=>mask&(1<<i)).flat()
+     if(a.length!==8)continue
+     const b=groups.filter((_,i)=>!(mask&(1<<i))).flat()
+     return a.map((_,r)=>a.map((club,i)=>{
+       const other=b[(i+r)%8]
+       return r%2?{home:other,away:club}:{home:club,away:other}
+     }))
+   }
+   return
+ }
  return rounds.map(round=>round.map(({home,away})=>({home:assigned.get(home)!,away:assigned.get(away)!})))
 }
 
@@ -637,29 +664,32 @@ export function continentalEvents(cal:Calendar,packs:Pack[]){
      const archive=records[code]
      if(opening&&start==='2026-07-01'&&archive){historical(t,p,archive);continue}
      const pinned=p.continental.access?.find(a=>a.year===y&&a.competition===code&&a.confederation===t.region)
-     const scenario=!pinned&&(y===2027||y===2028&&p.continental.rollover)&&p.continental.south
-     const northern=!pinned&&y===2027&&code==='CCAF.cc'&&p.continental.north
+     const future=y>2026&&p.continental.pathways===2
+     const repeat=future||y===2027||y===2028&&p.continental.rollover
+     if(future&&!pinned&&y>=2028&&code!=='OFC.pro')warning(t.e,'Provisional future format. Earlier competition rules and dates are reused unless an edition-specific plan is available.')
+     const scenario=!pinned&&repeat&&p.continental.south
+     const northern=!pinned&&(future||y===2027)&&code==='CCAF.cc'&&p.continental.north
      if(northern)warning(t.e,'Projected North American access. Unsettled routes and cup places use top-flight pools. Regional qualifiers come from the two played cups.')
-     const ocean=!pinned&&(y===2027||y===2028&&p.continental.rollover)&&code==='OFC.cl'&&p.continental.ocean
+     const ocean=!pinned&&repeat&&code==='OFC.cl'&&p.continental.ocean
      if(ocean)warning(t.e,'Projected OFC access. Unloaded domestic pathways use frozen eligible pools. Professional licences are separate.')
-     const regional=!pinned&&!opening&&y<=2028&&!(y===2027&&p.continental.next)&&p.continental.regional
+     const regional=!pinned&&!opening&&(future||y<=2028)&&!(y===2027&&p.continental.next)&&p.continental.regional
      let plan=pinned
      if(regional){
        plan=regionalPlan(cal,regional,code,y)
        warning(t.e,'Projected access. Played domestic tables take priority. Missing cup and licensing decisions use frozen association pools. Seeding is provisional.')
      }
      if(ocean)plan=oceaniaPlan(cal,ocean,y)
-     if(northern)plan=northPlan(cal,northern)
+     if(northern)plan=northPlan(cal,northern,y,future)
      if(scenario&&(code==='CONM.lib'||code==='CONM.sud'))plan=southPlan(cal,scenario,code,y)
      if(scenario)warning(t.e,'Projected access with 2027 quotas. League order substitutes for unresolved cups and split seasons. Unloaded leagues use frozen 2026 pools. Seeding uses December 2025 rankings.')
      const supplied=plan&&(!opening||!p.continental.field.length&&['CCAF.central','CCAF.caribbean','OFC.cl'].includes(code))
      let entries=supplied?resolveContinentalAccess(cal,p,plan!):opening?p.global.qualifications.filter(r=>r.target_competition_id===targets[code]&&['2026','2025/26'].includes(r.target_edition))
-       .map(r=>({club:r.club_id,stage:r.entry_stage,source:r.source_ids})):y===2027&&p.continental.next?[]:undefined
+       .map(r=>({club:r.club_id,stage:r.entry_stage,source:r.source_ids})):y===2027&&p.continental.next||future&&!pinned&&(code==='CCAF.central'||code==='CCAF.caribbean')?[]:undefined
      if(regional&&entries){
        const feeder=code==='AFC.two'?'AFC.elite':code==='AFC.challenge'?'AFC.two':undefined
        const upstream=feeder&&cal.editions.find(e=>e.competition===feeder&&e.season===label)
        const drops=['West','East'].map(zone=>upstream?upstream.fixtures.filter(f=>f.stage===zone+' preliminary').length:0)
-       entries=feeder&&(!upstream||upstream.deferred)?undefined:regionalDraw(cal,regional,code,y,entries,drops)
+       entries=feeder&&(!upstream||upstream.deferred)?undefined:regionalDraw(cal,regional,code,y,entries,drops,future)
      }
      if(!pinned&&code==='OFC.pro'&&y===2027&&p.continental.professional&&cal.input.date>=confirmedPro2027){
        const roster=p.global.qualifications.filter(q=>q.target_competition_id===targets[code]&&q.target_edition==='2026'&&q.entry_stage==='league_stage')

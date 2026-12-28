@@ -1,9 +1,10 @@
 """Season shapes and unordered sporting pools. Never import final domestic ranks."""
 from collections import Counter,defaultdict
 from pathlib import Path
-import json,sqlite3
+import json
 root=Path(__file__).resolve().parents[2]
-db=sqlite3.connect(f'file:{root}/research/db150/FootballSim-1.5.0.sqlite?mode=ro',uri=True)
+from i1 import snapshot
+db=snapshot()
 base=root/'src/engine/club/global'
 clubs={i:(a,n) for i,a,n in db.execute('select id,association,name from club')}
 africa=json.loads((root/'research/caf/caf.json').read_text())
@@ -55,5 +56,12 @@ for row in west_data['licences']:
     i=row['club_id']
     licences.setdefault(clubs[i][0],{})[i]=row['category']
 assert sum(map(len,licences.values()))==131
+for row in Path(__file__).with_name('east-licences.tsv').read_text().splitlines():
+    a,category,name,i=row.split('\t')
+    assert clubs[i][0]==a and i not in licences.setdefault(a,{})
+    licences[a][i]=category
+assert sum(map(len,licences.values()))==257
+admissions={r['club_id']:r['competition_id'] for r in africa['continental_entries'] if r['edition']=='2026/27'}
+assert len(admissions)==117
 rank={i:r['rank'] for i,r in africa['caf_ranking_2025'].items()}
-(base/'regional.json').write_text(json.dumps(dict(fields=output,licences=licences,allocation=allocation,shape=shape,caf=caf,rank=rank),ensure_ascii=False,separators=(',',':'))+'\n')
+(base/'regional.json').write_text(json.dumps(dict(fields=output,admissions=admissions,licences=licences,allocation=allocation,shape=shape,caf=caf,rank=rank),ensure_ascii=False,separators=(',',':'))+'\n')
