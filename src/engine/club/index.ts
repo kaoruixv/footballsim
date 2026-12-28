@@ -143,7 +143,7 @@ function project(input:Inputs,previous?:State,verify?:State['ratingHistory'],fin
     const notify=report&&detailedProgress?{report,pass:++buildPass}:undefined
     return buildEditions(data,play,finish,rating,notify)
   }
-  const run=(builder:typeof build)=>input.options.coaching||usesMatchDynamics(input.options.scoringPolicy)?managedProjection(input,previous,builder,!input.options.eloPolicy):builder(input)
+  const run=(builder:typeof build)=>input.options.coaching||usesMatchDynamics(input.options.scoringPolicy)?managedProjection(input,previous,builder,!input.options.eloPolicy,undefined,report):builder(input)
   check(input.options.eloPolicy===undefined||['half-year-v1','half-year-v2','half-year-v3','half-year-v4','half-year-v5','half-year-v6','half-year-v7','half-year-v8','half-year-v9'].includes(input.options.eloPolicy),'Unsupported club Elo policy')
   if(!input.options.eloPolicy){detailedProgress=true;return run(build)}
   // Competitions are projected in dependency order (not date order).

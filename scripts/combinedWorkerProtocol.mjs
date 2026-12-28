@@ -55,6 +55,7 @@ try{
   const begun=changeCombined(prepared.timeline,{type:'beginCombined',date:start,reserve:prepared.reserve,realRosters:prepared.realRosters})
   const phases=[]
   const seed=await saves.commit(changeCombined(begun,{type:'advance',through:'2026-12-31'},p=>phases.push(p)))
+  assert(phases.some(p=>p.unit==='fixtures'&&p.completed>0&&p.completed===p.total))
   assert(phases.some(p=>p.unit==='seasons'&&p.completed===p.total))
   assert(phases.some(p=>p.unit==='days'&&p.date==='2027-01-01'&&p.completed===p.total))
   await load('club/combined.worker')

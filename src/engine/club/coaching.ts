@@ -1,3 +1,4 @@
+import type {ReportProgress} from '../../club/timelineProgress'
 import {congestionContribution} from '../matchDynamics'
 import {Availability,openingGames} from './availability'
 import {moraleAt,confidenceAfter,isRivalry,type Confidence} from './confidence'
@@ -46,7 +47,7 @@ function loadFixture(form:Form,key:string,day:number,id:string,f:Fixture,banServ
 // Discover the affected fixtures, replay their player loads in play order,
 // then feed their scores back through the unchanged competition builder.
 // A changed draw may expose another round, so stop only at stable inputs.
-export function managedProjection(input:Inputs,previous:State|undefined,build:Build,strictReplay=true,prediction?:Map<string,Fixture>) {
+export function managedProjection(input:Inputs,previous:State|undefined,build:Build,strictReplay=true,prediction?:Map<string,Fixture>,report?:ReportProgress) {
   const modern=usesMatchDynamics(input.options.scoringPolicy)
   const coach:Coaching=input.options.coaching??{teams:{},log:{},enabled:false}
   check(typeof coach.enabled==='boolean'&&coach.log&&coach.teams&&!Array.isArray(coach.log)&&!Array.isArray(coach.teams),'Invalid management settings')
@@ -72,9 +73,9 @@ export function managedProjection(input:Inputs,previous:State|undefined,build:Bu
     for(const key of batch.matches)recorded.set(key,i)
   })
   const cached=prediction??new Map<string,Fixture>()
-  const automatic=modern&&!input.options.coaching&&!windows.length&&!Object.keys(input.options.realRosters??{}).length
-  const signatures:string[]=[]
-  let priorKeys:string[]=[]
+  const canReuse=modern&&!input.options.coaching&&!windows.length
+  type Replay={index:number;signature:string;homePrior?:string;awayPrior?:string}
+  let prior=new Map<string,Replay>()
   const emptyPlans={}
   for(let pass=0;pass<128;pass++){
     const pending=new Map<string,Entry>()
@@ -111,16 +112,32 @@ export function managedProjection(input:Inputs,previous:State|undefined,build:Bu
       [...Object.keys(old).filter(k=>pending.has(k)).map(k=>pending.get(k)!),
         ...[...pending.values()].filter(entry=>!old[entry.args[3]]).sort(order)]
     const keys=ordered.map(entry=>entry.args[3])
-    // A changed pairing or first-leg score invalidates the chronological suffix.
-    let prefix=0
-    for(let i=0;i<keys.length;i++){
-      const key=keys[i],{args}=ordered[i]
-      const signature=JSON.stringify([args[0],args[6]?.score])
-      if(i===prefix&&key===priorKeys[i]&&signatures[i]===signature)prefix++
-      signatures[i]=signature
+    // A changed cup draw does not invalidate unrelated leagues. Reuse a
+    // result only when both clubs have identical histories up to kickoff.
+    // Once either history changes, propagate that change to every opponent.
+    const replay=new Map<string,Replay>()
+    const last=new Map<string,string>()
+    const changed=new Set<string>()
+    let stable=keys.length===prior.size
+    for(const [i,{args}] of ordered.entries()){
+      const [f,clubs,,key,,detailed,first,fixed]=args
+      const signature=JSON.stringify([f,first?.score,fixed,detailed,strength(clubs[f.home]),strength(clubs[f.away])])
+      const before=prior.get(key)
+      const homePrior=last.get(f.home),awayPrior=last.get(f.away)
+      const same=before?.signature===signature
+      if(!same||before.index!==i)stable=false
+      if(canReuse&&same&&before.homePrior===homePrior&&before.awayPrior===awayPrior&&
+        !changed.has(f.home)&&!changed.has(f.away)){
+        ordered[i].settled=cached.get(key)
+      }else{
+        changed.add(f.home)
+        changed.add(f.away)
+      }
+      replay.set(key,{index:i,signature,homePrior,awayPrior})
+      last.set(f.home,key)
+      last.set(f.away,key)
     }
-    signatures.length=keys.length
-    if(prefix===keys.length&&priorKeys.length===keys.length&&(!prediction||pass>0||!cached.size)){
+    if(stable&&(!prediction||pass>0||!cached.size)){
       if(modern){
         const kept=new Set(next.played)
         const groups=windows.map(w=>({date:w.date,matches:w.matches.filter(key=>kept.has(key))}))
@@ -142,13 +159,10 @@ export function managedProjection(input:Inputs,previous:State|undefined,build:Bu
       const {formationLog:_,...rest}=coach
       return {...next,options:{...input.options,coaching:{...rest,log,...Object.keys(formationLog).length?{formationLog}:{}}}}
     }
-    priorKeys=keys
-    // Automatic, roster-free projections can reuse unchanged chronological
-    // results while still rebuilding morale from that prefix. New independent
-    // league replay uses the same resolver but never enables this cache.
-    if(!automatic||!prefix)cached.clear()
-    else for(const key of cached.keys())if(!pending.has(key))cached.delete(key)
-    resolveGames(input,pending,keys,cached,coach,opening,recorded,automatic?prefix:0)
+    prior=replay
+    // Rebuild availability, suspensions and morale even for reused reports.
+    cached.clear()
+    resolveGames(input,pending,keys,cached,coach,opening,recorded,report)
   }
   throw new Error('Club player replay did not converge')
 }
@@ -187,7 +201,7 @@ export function playLeagueFixtures(state:State,edition:Edition,fixtures:Fixture[
 }
 
 function resolveGames(input:Inputs,pending:Map<string,Entry>,keys:string[],cached:Map<string,Fixture>,
-  coach:Coaching,opening:ReturnType<typeof openingGames>|undefined,recorded?:Map<string,number>,reusePrefix=0){
+  coach:Coaching,opening:ReturnType<typeof openingGames>|undefined,recorded?:Map<string,number>,report?:ReportProgress){
     const modern=usesMatchDynamics(input.options.scoringPolicy)
     const refined=input.options.scoringPolicy===experimentalScoringPolicy
     const recent=new Map<string,{day:number;duration:number}[]>()
@@ -220,7 +234,9 @@ function resolveGames(input:Inputs,pending:Map<string,Entry>,keys:string[],cache
     }
     const forms:Record<string,Form>=Object.create(null)
     const days:Record<string,number>=Object.create(null)
+    const progress=(completed:number)=>report?.({label:'Replaying club fixtures',completed,total:keys.length,unit:'fixtures'})
     for(const [index,key] of keys.entries()){
+      if(report&&index%32===0)progress(index)
       const {args,plans,settled}=pending.get(key)!
       const [f,clubs,seed,,options={},detailed,first,fixed]=args
       const teams:Record<string,ClubPlan>={}
@@ -240,9 +256,9 @@ function resolveGames(input:Inputs,pending:Map<string,Entry>,keys:string[],cache
       }
       // A team without squad data still uses its tactical sheet at team level.
       const named=options.realRosters!==undefined||Object.values(teams).some(t=>t.roster.length>0)
-      const result=settled??(index<reusePrefix?cached.get(key)!:playMatch(f,clubs,seed,key,options,detailed,first,fixed,{teams,forms,day,days,
+      const result=settled??playMatch(f,clubs,seed,key,options,detailed,first,fixed,{teams,forms,day,days,
         ...modern?{morale,...(refined?{fatigue}:{}),teamOnly:!named||input.options.teamLevelResults?.[key]===1}:{},
-        legacyFormation:!modern&&oldFormation[key]!==1&&(!modernFormation||Object.hasOwn(old,key))}))
+        legacyFormation:!modern&&oldFormation[key]!==1&&(!modernFormation||Object.hasOwn(old,key))})
       cached.set(key,result)
       if(modern&&result.score){
         const expected=ratingExpectation(strength(clubs[f.home]),strength(clubs[f.away]),f.neutral?0:homeEdge(options))
@@ -277,6 +293,7 @@ function resolveGames(input:Inputs,pending:Map<string,Entry>,keys:string[],cache
         if(result.players||banService&&result.score)loadFixture(forms[id]??=Object.create(null),key,days[id],id,result,banService)
       }
     }
+    if(keys.length)progress(keys.length)
 }
 
 export function clubHistory(state:State,id:string){
