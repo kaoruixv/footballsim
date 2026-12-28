@@ -96,9 +96,14 @@ export function fullBackground(settings:Settings,start:Start,federations=false,p
     if(!settings[code])extra[code]='background'
   }
   const leagues=federations?(policy==='selective-v9'?current:earlier)[start]:leagueRulesFor(start,start==='2026-01-01'?2025:2026,{domesticVersion:defaultDomesticVersion})
+  // UEFA selection already includes the legacy European pyramids. Include their
+  // reviewed new divisions on the first pass; otherwise resolving the same
+  // settings twice adds Swiss feeders on the second pass. Other confederations
+  // still require explicit local selection.
+  const europeanHosts=new Set(Object.keys(leagues).filter(c=>!isExpansionLeague(c,start)).map(c=>c.split('.')[0]))
   for(const code of Object.keys(leagues)){
     const host=code.split('.')[0]
-    if((!all||isExpansionLeague(code,start))&&!hosts.has(host))continue
+    if(!hosts.has(host)&&(!all||!europeanHosts.has(host)))continue
     include(code)
     if(code!==host+'.1')continue
     if(host==='ENG'){

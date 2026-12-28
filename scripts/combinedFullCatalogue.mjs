@@ -3,28 +3,38 @@ import {readFileSync} from 'node:fs';
 import {createServer} from 'vite';
 const server=await createServer({optimizeDeps:{noDiscovery:true},server:{middlewareMode:true,hmr:false,ws:false},appType:'custom'});
 try {
-  const {hasFormat,seasonBackground}=await server.ssrLoadModule('/src/club/bridge.ts');
+  const {hasFormat,seasonBackground,resolveSelection}=await server.ssrLoadModule('/src/club/bridge.ts');
   const {generatedEntries}=await server.ssrLoadModule('/src/club/database.ts');
   const {combinedCompetition}=await server.ssrLoadModule('/src/club/contract.ts');
-  for(const [start,expected,playable] of [['2026-01-01',305,305],['2026-07-01',249,249]]){
+  const {isGlobal}=await server.ssrLoadModule('/src/engine/club/global/qualification.ts');
+  const {cups}=await server.ssrLoadModule('/src/engine/club/global/catalogue.ts');
+  const {isExpansionLeague}=await server.ssrLoadModule('/src/engine/club/domesticExpansion.ts');
+  for(const [start,legacyCount] of [['2026-01-01',303],['2026-07-01',247]]){
     const {competitions}=JSON.parse(readFileSync('club-data/c0-18/'+start+'/index.json'));
-    const all=[...competitions,...generatedEntries(start)];
-    assert.equal(all.length,expected);
-    assert.equal(all.filter(combinedCompetition).length,expected);
+    const baseline=[...competitions,...generatedEntries(start)];
+    assert.equal(baseline.filter(e=>!isGlobal(e.competition)).length,legacyCount);
+    const all=[...competitions,...generatedEntries(start,true)];
+    assert.equal(new Set(all.map(e=>e.competition)).size,all.length,'Unique catalogue IDs');
+    assert.deepEqual(all.filter(e=>isGlobal(e.competition)).map(e=>e.competition).sort(),[...Object.keys(cups),'FIFA.ic','FIFA.cwc'].sort());
+    assert.equal(all.filter(e=>isExpansionLeague(e.competition,start)).length,start==='2026-01-01'?24:25);
+    assert.equal(all.filter(combinedCompetition).length,all.length);
     const active=all.filter(e=>hasFormat(e.competition,start));
-    assert.equal(active.length,playable);
+    assert.equal(active.length,all.length);
     for(const code of ['ENG.FA','GER.Cup','ESP.Cup','FRA.Cup','ITA.Cup']){
       assert(active.some(e=>e.competition===code),code+' playable');
     }
     for(const code of ['UEFA.cl','UEFA.el','UEFA.co']){
       const chosen={[code]:'detailed'};
       const loaded={...seasonBackground(chosen,start),...chosen};
-      assert.equal(Object.keys(loaded).length,playable-3);
-      for(const entry of active)if(entry.competition!=='RUS.Cup'&&!entry.competition.startsWith('FIFA.'))assert(loaded[entry.competition],entry.competition);
+      assert.deepEqual(resolveSelection(loaded,start),loaded,'UEFA selection is idempotent');
+      for(const entry of baseline)if(entry.competition!=='RUS.Cup'&&!isGlobal(entry.competition))assert(loaded[entry.competition],entry.competition);
+      for(const code of Object.keys(cups))assert(!loaded[code],code+' must be opt-in');
+      if(start==='2026-07-01')for(const code of ['SUI.3','SUI.4.1','SUI.4.2','SUI.4.3'])assert.equal(loaded[code],'database-only',code);
+      for(const entry of active.filter(e=>isExpansionLeague(e.competition,start)&&!e.competition.startsWith('SUI.')))assert(!loaded[entry.competition],entry.competition+' must be opt-in');
       assert(!loaded['FIFA.ic']&&!loaded['FIFA.cwc'],'FIFA competitions are opt-in');
       assert(!loaded['RUS.Cup'],'Russian Cup auto-loads only with the opt-in or explicit selection');
       assert.equal(loaded[code],'detailed');
     }
-    console.log(start,expected+' catalogue entries, '+playable+' playable; UEFA selection links existing feeders; Russia Cup is explicit or opt-in');
+    console.log(start,all.length+' catalogue entries, '+active.length+' playable; UEFA selection links European feeders; global cups and Russia Cup are opt-in');
   }
 }finally{await server.close()}

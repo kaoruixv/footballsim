@@ -10,6 +10,7 @@ try {
  const {fixtureStatus}=await server.ssrLoadModule('/src/club/ClubMatch.tsx')
  const {hasFormat}=await server.ssrLoadModule('/src/club/bridge.ts')
  const {international}=await server.ssrLoadModule('/src/engine/club/windows.ts')
+ const {isGlobal}=await server.ssrLoadModule('/src/engine/club/global/qualification.ts')
  const catalogueRows=[]
  for(const start of ['2026-01-01','2026-07-01']){
   const jan=start==='2026-01-01'
@@ -19,8 +20,9 @@ try {
   const db=new ClubDatabase()
   const codes=(await readdir(new URL('core/',root))).filter(x=>x.endsWith('.json')).map(x=>x.slice(0,-5))
   // This suite audits the existing domestic/UEFA opening fixture catalogue.
-  // FIFA qualification snapshots have their own global-clubs gates.
-  const templates=generatedEntries(start).filter(e=>!e.competition.startsWith('FIFA.'))
+  // Global continental and FIFA snapshots have dedicated global-clubs and
+  // continental gates; keep the historical R2 comparison on its original scope.
+  const templates=generatedEntries(start).filter(e=>!isGlobal(e.competition))
   for(const e of templates)if(!codes.includes(e.competition))codes.push(e.competition)
   const settings=Object.fromEntries(codes.map(c=>[c,'background']))
   const packs=await db.load(start,settings)
