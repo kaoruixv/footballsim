@@ -6,6 +6,7 @@ import {rolling, seasonScores, type SeasonScores} from '../engine/club/coefficie
 import {startingHistory,januaryOpening} from '../engine/club/uefaHistory'
 import {allocation, associationOrder, domesticOrder, eligibleForEurope} from '../engine/club/pathways'
 import {leagueRulesFor, defaultDomesticVersion, type State} from '../engine/club'
+import {egyptFields,koreaFields} from '../engine/club/domesticExpansion'
 import {qualifiedClubs} from '../engine/club/domesticSeason'
 import {standings} from '../engine/club/formats'
 import {Calendar,season} from '../engine/club/calendar'
@@ -359,6 +360,13 @@ export function tableMarks(e:Edition,pack:Pack|undefined,packs:Pack[],history:Se
     }
   }
   const rules=leagueRulesFor(state?.start??pack.start,year,state?.options??{domesticVersion:defaultDomesticVersion})
+  // Partial/deferred opening fields can delay a one-time contraction or
+  // expansion. Display the rule for the edition actually being played.
+  if(state?.options.domesticPolicy==='selective-v9'){
+    const size=(code:string)=>state.editions.find(g=>g.competition===code&&g.season===e.season)?.table?.length??0
+    if(!state.options.leagues?.['EGY.1']&&!state.options.leagues?.['EGY.2'])egyptFields(rules,size('EGY.1'),size('EGY.2'))
+    if(!state.options.leagues?.['KOR.1']&&!state.options.leagues?.['KOR.2'])koreaFields(rules,size('KOR.1'),size('KOR.2'))
+  }
   const available=state?packs.map(p=>p.competition):Object.keys(rules)
   const feeders=available.filter(code=>rules[code]?.promotion?.to===e.competition)
   const route=rules[e.competition]?.promotion
@@ -443,7 +451,14 @@ export function tableMarks(e:Edition,pack:Pack|undefined,packs:Pack[],history:Se
   }
   if(regionalFeeders.length===1&&feeders.length===1){
     const feeder=feeders[0],r=rules[feeder].promotion!
-    if(!r.combined&&!divisions.some(g=>g.competition===feeder&&g.deferred)){
+    if(r.koreanExpansion&&!divisions.some(g=>g.competition===feeder&&g.deferred)){
+      const military=e.table.find(row=>e.clubs[row.club]?.name==='Gimcheon Sangmu')?.club
+      const bottom=e.table.at(-1)?.club
+      if(military&&!settled('relegation')){
+        put(military,{label:'R',title:'Mandatory relegation after the residency agreement',kind:'down'})
+        if(bottom&&bottom!==military)put(bottom,{label:'RP',title:'Conditional relegation playoff',kind:'survival',provisional:true})
+      }
+    }else if(!r.combined&&!divisions.some(g=>g.competition===feeder&&g.deferred)){
       const count=promotionPlaces(r)-(r.expansion??0)
       const challenges=r.challenges??Number(!!(r.challenge||r.includeIncumbent))
       const lower=divisions.find(g=>g.competition===feeder)

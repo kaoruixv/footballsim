@@ -9,6 +9,7 @@ import json
 import sqlite3
 from reviews_extra import EXTRA
 from reviews_regional import REGIONAL
+import reviews_major  # registers additional reviewed fields
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]

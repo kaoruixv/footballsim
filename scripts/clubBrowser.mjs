@@ -46,7 +46,7 @@ try {
     await p.waitForFunction(async()=> (await indexedDB.databases()).some(db=>db.name==='chronicle_pitch_timelines'));
     const national=await journal();
     await click('Clubs');
-    await p.getByText(/350 of 350/).waitFor();
+    await p.getByText(/354 of 354/).waitFor();
     await fits();
     assert(!requests.some(r=>r.includes('/core/')));
     if(width===360){
@@ -54,7 +54,7 @@ try {
       // New I3 competition aliases are not yet mapped to reviewed artwork.
       const expanded=['NIR.LeagueCup','POR.LeagueCup','FIN.LeagueCup','NED.Supercup','IRL.PresidentsCup','FRA.Supercup','ITA.Supercup','ENG.EFLTrophy','FIFA.ic','FIFA.cwc','AFC.elite','AFC.two','AFC.challenge','CAF.cl','CAF.cc','CCAF.cc','CCAF.central','CCAF.caribbean','CONM.lib','CONM.sud','CONM.rec','OFC.pro','OFC.cl'];
       const collapsed=p.locator('.country-heading[aria-expanded=false]');
-      for(const [start,count,logoCount] of [['2026-07-01',295,259],['2026-01-01',350,311]]){
+      for(const [start,count,logoCount] of [['2026-07-01',300,259],['2026-01-01',354,311]]){
         await p.locator('.setup-date select').selectOption(start);
         await p.getByText(new RegExp('^'+count+' of '+count+' competitions')).waitFor();
         await collapsed.evaluateAll(rows=>rows.forEach(row=>row.click()));
@@ -237,7 +237,7 @@ try {
     await p.getByText('Saved · Revision 6').waitFor();
     await click('Club timelines');
     await p.getByLabel('Start date').selectOption('2026-07-01');
-    await p.getByText(/295 of 295/).waitFor();
+    await p.getByText(/300 of 300/).waitFor();
     await p.getByLabel('Search competitions').fill('SWE.1');
     await click(/^Add SWE\.1 /);
     await click('Create club timeline');
@@ -245,7 +245,7 @@ try {
     await fits();
     await click('Club timelines');
     await p.getByLabel('Start date').selectOption('2026-07-01');
-    await p.getByText(/295 of 295/).waitFor();
+    await p.getByText(/300 of 300/).waitFor();
     await click('Filters');
     await p.getByLabel('Association',{exact:true}).selectOption('GER');
     await click(/^Add GER\.Cup /);
@@ -266,7 +266,7 @@ try {
     const mode=p.getByRole('navigation',{name:'Game mode'});
     await p.getByRole('heading',{name:'Club timelines',exact:true}).waitFor();
     assert.equal(await mode.getByRole('button',{name:'Clubs',exact:true}).getAttribute('aria-pressed'),'true');
-    await p.getByText(/^350 of 350 competitions/).waitFor();
+    await p.getByText(/^354 of 354 competitions/).waitFor();
     assert(!requests.some(r=>/\/(core|detail|squad|slices|real-rosters)\//.test(r)),'Reopening the club launcher must not fetch competition or roster packs');
     await mode.getByRole('button',{name:'National teams',exact:true}).click();
     await p.getByTitle('Save and recovery').waitFor();

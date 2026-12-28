@@ -58,6 +58,84 @@ try{
   }
   validate(end)
   console.log('PASS Algeria neutral cross-group playoff and three-club exchange for two rollovers')
+  // Egypt's asymmetric contraction retains every club in the linked
+  // second division; the incomplete January opening has no inferred awards.
+  for(const start of [jan,jul]){
+    const beginning=await open(start,{'EGY.1':'detailed'})
+    assert.equal(beginning.settings['EGY.2'],'background')
+    const end=apply(beginning,{type:'advance',through:'2029-07-01'})
+    if(start===jan){const opening=ed(end,'EGY.1','2025-26');assert(opening.deferred&&!opening.champion&&!opening.movements.length)}
+    for(let year=2026;year<=2028;year++){
+      const label=year+'-'+String(year+1).slice(-2), next=(year+1)+'-'+String(year+2).slice(-2)
+      const top=ed(end,'EGY.1',label),lower=ed(end,'EGY.2',label)
+      const nt=ed(end,'EGY.1',next),nl=ed(end,'EGY.2',next)
+      const size=Math.max(19,(start===jan?21:20)-(year-2026))
+      assert(top.complete&&lower.complete)
+      assert.equal(top.table.length,size)
+      assert.equal(top.table[0].played,size>19?2*size-16:36)
+      if(size>19){assert.deepEqual(top.splits.map(g=>g.length),[size-14,14]);assert.equal(top.table.at(-1).played,size+12)}
+      assert.equal(top.movements.filter(m=>m.kind==='relegation').length,size>19?4:3)
+      assert.equal(lower.movements.filter(m=>m.kind==='promotion').length,3)
+      assert.equal(Object.keys(nt.clubs).length,Math.max(19,size-1))
+      assert.equal(Object.keys(nl.clubs).length,Object.keys(lower.clubs).length+(size>19?1:0))
+      for(const m of top.movements.filter(m=>m.kind==='relegation'))assert(nl.clubs[m.club]&&!nt.clubs[m.club])
+      for(const m of lower.movements.filter(m=>m.kind==='promotion'))assert(nt.clubs[m.club]&&!nl.clubs[m.club])
+    }
+    validate(end)
+    console.log('PASS',start,'Egypt phased league, asymmetric contraction and balanced later exchanges')
+  }
+  for(const start of [jan,jul]){
+    const initial=await open(start,{'KOR.1':'detailed'})
+    const end=apply(initial,{type:'advance',through:'2029-12-31'})
+    const first=start===jan?'2026':'2027',next=String(Number(first)+1)
+    const top=ed(end,'KOR.1',first),lower=ed(end,'KOR.2',first)
+    assert(top.complete&&lower.complete);assert.deepEqual(top.splits.map(g=>g.length),[6,6]);assert(top.table.every(r=>r.played===38))
+    assert.equal(lower.table.length,17);assert(lower.table.every(r=>r.played===32))
+    const military=Object.values(top.clubs).find(c=>c.name==='Gimcheon Sangmu').id
+    assert(top.movements.some(m=>m.club===military&&m.kind==='relegation'))
+    const semis=lower.fixtures.filter(f=>f.stage==='promotion-SF'),final=lower.fixtures.filter(f=>f.stage==='promotion-final')
+    assert.equal(semis.length,2);assert(semis.every(f=>f.drawWinner===f.home&&f.noExtraTime))
+    assert.equal(final.length,top.table.at(-1).club===military?2:1)
+    const survival=lower.fixtures.filter(f=>f.stage==='survival')
+    assert.equal(survival.length,top.table.at(-1).club===military?0:2)
+    assert.equal(Object.keys(ed(end,'KOR.1',next).clubs).length,14)
+    assert.equal(ed(end,'KOR.2',next).table.length,15)
+    assert(ed(end,'KOR.1',next).table.every(r=>r.played===39))
+    assert(!ed(end,'KOR.1',next).splits)
+    validate(end)
+    console.log('PASS',start,'K League conditional expansion, semifinals, survival and 14/15 club rollover')
+  }
+  // Cover the less common conditional branch explicitly: Gimcheon last
+  // means two legs in the final and no interdivision survival game.
+  let lastSeed
+  for(let seed=1;seed<=96&&!lastSeed;seed++){
+    const initial=await open(jan,{'KOR.1':'background','KOR.2':'background'},seed)
+    const end=apply(initial,{type:'advance',through:'2026-12-31'})
+    const top=ed(end,'KOR.1','2026'),lower=ed(end,'KOR.2','2026')
+    if(top.clubs[top.table.at(-1).club].name!=='Gimcheon Sangmu')continue
+    assert(top.complete&&lower.complete)
+    assert.equal(lower.fixtures.filter(f=>f.stage==='promotion-final').length,2)
+    assert.equal(lower.fixtures.filter(f=>f.stage==='survival').length,0)
+    assert.equal(top.movements.filter(m=>m.kind==='relegation').length,1)
+    assert.equal(lower.movements.filter(m=>m.kind==='promotion').length,3)
+    validate(end);lastSeed=seed
+  }
+  assert(lastSeed,'Gimcheon-last conditional branch not exercised')
+  console.log('PASS Korean two-leg final without survival playoff, seed',lastSeed)
+  // Explicit database-only boundary keeps ratings and membership intact,
+  // without representing weighted selections as played playoff results.
+  for(const [host,start,year,next,upperSize,lowerSize] of [['EGY',jul,'2026-27','2027-28',19,21],['KOR',jan,'2026','2027',14,15]]){
+    const initial=await open(start,{[host+'.1']:'detailed',[host+'.2']:'database-only'})
+    assert.equal(initial.settings[host+'.2'],'database-only')
+    const end=apply(initial,{type:'advance',through:'2028-12-31'})
+    const top=ed(end,host+'.1',next),lower=ed(end,host+'.2',next)
+    assert.equal(top.table.length,upperSize)
+    assert.equal(Object.keys(lower.clubs).length,lowerSize)
+    assert(lower.complete&&!lower.table&&!lower.fixtures.length)
+    for(const m of ed(end,host+'.1',year).movements.filter(m=>m.kind==='relegation'))assert(lower.clubs[m.club])
+    validate(end)
+    console.log('PASS',host,'database-only boundary and retained relegated identities')
+  }
   const jam=await open(jan,{'JAM.1':'detailed'})
   const jamEnd=apply(jam,{type:'advance',through:'2028-07-01'})
   const j=ed(jamEnd,'JAM.1','2026-27')

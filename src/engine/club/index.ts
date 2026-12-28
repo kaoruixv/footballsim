@@ -21,7 +21,7 @@ import { Calendar, day, editionKey, matchKey, season, validDate, warning } from 
 import { cup, definedCup, exchange, league, pilotRules } from './domestic'
 import { europe, qualify } from './europe'
 import { domesticRules } from './catalogue'
-import { expansionRules } from './domesticExpansion'
+import { egyptFields, koreaFields, expansionRules } from './domesticExpansion'
 import {reserveOwner,reserveRulesEnabled} from './reserveRules'
 import { allocations, federationPlayoffs, gibraltarPlayoff, splitPlayoffs, continentalPlayoffs, domesticAccess, hasChampionsPlace } from './access'
 import { cupDefinition } from './cups'
@@ -114,7 +114,7 @@ export function leagueRulesFor(start: Start, year: number, options: Options) {
       delete rules['GRE.2.b']
     }
   }
-  if(options.domesticPolicy==='selective-v9')Object.assign(rules,expansionRules(start))
+  if(options.domesticPolicy==='selective-v9')Object.assign(rules,expansionRules(start,year))
   Object.assign(rules,options.leagues)
   for (const [code,rule] of Object.entries(rules)) {
     const label = rule.calendar === 'summer' ? String(Math.max(2026,year)) : season(year)
@@ -320,6 +320,10 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
       rules['BEL.1'].size=16
       rules['BEL.2'].size=17
     }
+    if(options.domesticPolicy==='selective-v9'&&!options.leagues?.['EGY.1']&&!options.leagues?.['EGY.2'])
+      egyptFields(rules,fields.get('EGY.1')?.length??0,fields.get('EGY.2')?.length??0)
+    if(options.domesticPolicy==='selective-v9'&&!options.leagues?.['KOR.1']&&!options.leagues?.['KOR.2'])
+      koreaFields(rules,fields.get('KOR.1')?.length??0,fields.get('KOR.2')?.length??0)
     for (const calendar of ['summer', 'winter'] as const) {
       const summer = calendar === 'summer'
       if (summer ? y < 2026 : date < y + '-07-01') continue

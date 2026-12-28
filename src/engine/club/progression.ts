@@ -248,6 +248,8 @@ function pendingReserveEligibility(cal:Calendar,e:Edition,to:string) {
 export function promotion(cal: Calendar, e: Edition, rule: LeagueRule, date: string, fields?:Map<string,string[]>) {
   const route = rule.promotion
   if (!route) return true
+  // The 2026 Korean playoff format depends on the completed K1 table.
+  if(route.koreanExpansion){e.promoted=[];return true}
   if(!fields && cal.c453 && ['GEO.3','GEO.4','POL.3'].includes(e.competition)) {
     // Re-evaluate against the settled upper divisions, including any
     // promotion or relegation of the parent. No playoff before then.
@@ -400,6 +402,41 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
       continue
     }
     const pool=cal.input.settings[feeder.competition]==='database-only'
+    if(rules[feeder.competition].promotion?.koreanExpansion){
+      // K League's one-time 12 → 14 expansion. Gimcheon goes down even
+      // if it tops the table. If it is not last, the K2 playoff runner-up
+      // challenges the actual K1 bottom club. Only completed ties move IDs.
+      const ranked=feeder.table!.map(r=>r.club).filter(id=>promotable(cal,feeder,id,target,fields))
+      const military=upper.table!.find(r=>upper.clubs[r.club].name==='Gimcheon Sangmu')?.club
+      const last=upper.table!.at(-1)!.club
+      if(!military||ranked.length<6){warning(feeder,'Expansion withheld: required professional entrants unavailable.');continue}
+      const date=day([...upper.fixtures,...feeder.fixtures].reduce((d,f)=>f.date>d?f.date:d,year+'-11-28'),4)
+      let winner=ranked[2],runner=ranked[3]
+      if(!pool){
+        const semi=[0,1].map(i=>cal.tie(feeder,'promotion-SF',ranked[i+2],ranked[5-i],date,1,false,'promotion-SF.'+i,undefined,false,ranked[i+2],true))
+        if(!semi.every(Boolean)){feeder.complete=false;continue}
+        const [high,low]=semi.map(x=>x!.winner).sort((a,b)=>ranked.indexOf(a)-ranked.indexOf(b))
+        const final=military===last?cal.tie(feeder,'promotion-final',low,high,day(date,4),2,false,undefined,day(date,8)):
+          cal.tie(feeder,'promotion-final',high,low,day(date,4),1,false,undefined,undefined,false,high,true)
+        if(!final){feeder.complete=false;continue}
+        winner=final.winner;runner=final.loser
+      }
+      const up=[ranked[0],ranked[1],winner],down=[military]
+      if(military!==last){
+        const outcome=pool? (randomFor(cal.input.seed,feeder.competition+'/'+feeder.season+'/korean-survival/'+runner)()<1/(1+10**((strength(cal.clubs[last])-strength(cal.clubs[runner]))/400))?runner:last):
+          cal.tie(feeder,'survival',runner,last,day(date,8),2,false,undefined,day(date,11))?.winner
+        if(!outcome){feeder.complete=false;continue}
+        if(outcome===runner){up.push(runner);down.push(last)}
+      }
+      feeder.promoted=up
+      for(const [source,dest,moving,kind] of [[feeder.competition,target,up,'promotion'],[target,feeder.competition,down,'relegation']] as const){
+        fields.set(source,fields.get(source)!.filter(id=>!moving.includes(id)))
+        fields.get(dest)!.push(...moving)
+        for(const club of moving)leagues.get(source)!.movements.push({club,kind,target:dest})
+      }
+      sizes.set(target,sizes.get(target)!+2);sizes.set(feeder.competition,sizes.get(feeder.competition)!-2)
+      continue
+    }
     const challengers=new Map<Edition,string[]>()
     if(pool)for(const g of feeders){
       const route=rules[g.competition].promotion!

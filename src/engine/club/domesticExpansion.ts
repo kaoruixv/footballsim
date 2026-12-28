@@ -4,8 +4,44 @@ import type {Pack, Catalogue} from '../../club/contract'
 
 type Field={code:string;title:string;associationName:string;season:string;tier:number;rule:LeagueRule;clubs:{id:string;name:string;association:string}[];sources:string[];note:string;results?:Pack['results']}
 const fields=data as unknown as Record<Start,Record<string,Field>>
-export function expansionRules(start:Start):Record<string,LeagueRule>{
-  return Object.fromEntries(Object.entries(fields[start]).map(([code,f])=>[code,structuredClone(f.rule)]))
+// Egypt is shrinking from 21 to 20 to 19. A missing opening table or
+// unselected lower division cannot manufacture relegations. Use the actual
+// rollover fields at runtime, and a projected size for standalone rule views.
+export function egyptFields(rules:Record<string,LeagueRule>,top:number,lower:number){
+  if(rules['EGY.1']&&top){
+    const r=rules['EGY.1']
+    r.size=top
+    if(top===21||top===20){r.legs=1;r.split={sizes:[top-14,14],legs:1,carry:'full'};r.splitOn='02-20'}
+    else {r.legs=2;delete r.split;delete r.splitOn}
+  }
+  if(rules['EGY.2']&&(top||lower)){
+    const r=rules['EGY.2']
+    if(lower)r.size=lower
+    // Subsequent dates/formats are projections. Do not keep shrinking a
+    // closed pyramid forever when the third-tier pathway is unverified.
+    if(r.promotion&&top)r.promotion.expansion=top>19?-1:0
+  }
+}
+// Apply the 14-team K1 reform only after the linked 12-team edition settles.
+export function koreaFields(rules:Record<string,LeagueRule>,top:number,lower:number){
+  if(rules['KOR.1']&&top){
+    const r=rules['KOR.1'];r.size=top
+    if(top===12){r.split={sizes:[6,6],legs:1,carry:'full'};r.splitOn='10-24'}
+    else {delete r.split;delete r.splitOn}
+  }
+  if(rules['KOR.2']&&(top||lower)){
+    const r=rules['KOR.2'];if(lower)r.size=lower
+    if(top)r.promotion=top===14?{to:'KOR.1',automatic:1,challenge:true,playoff:4,semiLegs:1,homeFinal:true,higherSeed:'aggregate',rankDraw90:true}:{to:'KOR.1',automatic:2,playoff:4,koreanExpansion:true,expansion:2}
+  }
+}
+export function expansionRules(start:Start,year?:number):Record<string,LeagueRule>{
+  const rules=Object.fromEntries(Object.entries(fields[start]).map(([code,f])=>[code,structuredClone(f.rule)]))
+  if(year!==undefined&&rules['EGY.1']&&rules['EGY.2']){
+    const shrink=Math.min(rules['EGY.1'].size!-19,Math.max(0,year-2026))
+    egyptFields(rules,rules['EGY.1'].size!-shrink,rules['EGY.2'].size!+shrink)
+  }
+  if(year!==undefined&&year>(start==='2026-01-01'?2026:2027)&&rules['KOR.1'])koreaFields(rules,14,15)
+  return rules
 }
 export function expansionEntries(start:Start):Catalogue['competitions']{
   return Object.values(fields[start]).map(f=>({competition:f.code,title:f.title,season:f.season,tier:f.tier,
