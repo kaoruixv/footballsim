@@ -129,6 +129,27 @@ try{
     pools:[nigeriaRoute.pool],slots:[{stage:'test',pool:'nigeria',rank:1,source:'QA',passDown:false}],domestic:{nigeria:nigeriaRoute.link}}
   assert.equal(resolveContinentalAccess(rc,regionalPacks.find(p=>p.competition==='CAF.cl'),ngPlan)[0].club,nigeria.table[0].club)
   console.log('PASS separate Canadian regular/playoff qualification and Nigerian CAF standings')
+  // CAF additions use the same explicit rolling contract. No real quota or
+  // licensing award is established by these test-only access plans.
+  for(const [start,league] of [[jan,'ANG.1'],[jul,'ANG.1'],[jan,'TAN.1']]){
+    const settings=resolveSelection({[league]:'detailed'},start)
+    settings['CAF.cl']='background'
+    const packs=await db.load(start,settings),cup=packs.find(p=>p.competition==='CAF.cl')
+    const initial=create(packs,86,settings,opts)
+    const end=apply(initial,{type:'advance',through:'2027-06-30'})
+    const cal=new Calendar(end);cal.editions.push(...end.editions)
+    const source=end.editions.find(e=>e.competition===league&&e.season==='2026-27')
+    assert(source.complete&&source.table.length===16)
+    const route=reviewedDomesticPool(start,league,'2026-27','table','league')
+    assert(route)
+    const plan={competition:'CAF.cl',year:2028,confederation:'CAF',policy:'explicit-frozen-scenario',expected:1,ruleSource:'QA only, not a quota',pools:[route.pool],slots:[{stage:'test',pool:'league',rank:1,source:'QA',passDown:false}],domestic:{league:route.link}}
+    assert.equal(resolveContinentalAccess(cal,cup,plan)[0].club,source.table[0].club)
+    assert.equal(resolveContinentalAccess(cal,cup,{...plan,licensed:source.table.slice(1).map(r=>r.club)}),undefined)
+    assert.equal(resolveContinentalAccess(cal,cup,{...plan,confederation:'AFC'}),undefined)
+    assert.equal(resolveContinentalAccess(cal,cup,{...plan,year:2027}),undefined)
+    assert.equal(reviewedDomesticPool(start,'RSA.LeagueCup','2026-27','champion'),undefined)
+    console.log('PASS',start,league,'CAF table route, cutoff, licence and confederation guards')
+  }
   // The Egypt and Korea transition changes the number of top-flight members.
   // A rolling I5 plan must follow the verified movements, not freeze the anchor size.
   for(const [start,league,cup,confederation,edition,size] of [[jul,'EGY.1','CAF.cl','CAF','2027-28',19],[jan,'KOR.1','AFC.elite','AFC','2027',14]]){
