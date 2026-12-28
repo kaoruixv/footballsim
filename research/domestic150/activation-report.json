@@ -5683,21 +5683,21 @@
   {
     "baseline": 0,
     "competition": "DEN.5.1",
-    "dated": 0,
-    "decision": "hold-dated-membership",
+    "dated": 10,
+    "decision": "hold-format-eligibility-review",
     "edition": "2026-01-01",
     "host": "DEN",
     "role": "league",
     "start": "2026-01-01",
     "subgroup": "",
     "tier": "5",
-    "total": 9
+    "total": 10
   },
   {
     "baseline": 0,
     "competition": "DEN.5.2",
-    "dated": 0,
-    "decision": "hold-dated-membership",
+    "dated": 10,
+    "decision": "hold-format-eligibility-review",
     "edition": "2026-01-01",
     "host": "DEN",
     "role": "league",
@@ -5709,41 +5709,41 @@
   {
     "baseline": 0,
     "competition": "DEN.5.3",
-    "dated": 0,
-    "decision": "hold-dated-membership",
+    "dated": 10,
+    "decision": "hold-format-eligibility-review",
     "edition": "2026-01-01",
     "host": "DEN",
     "role": "league",
     "start": "2026-01-01",
     "subgroup": "",
     "tier": "5",
-    "total": 9
+    "total": 10
   },
   {
     "baseline": 0,
     "competition": "DEN.5.4",
-    "dated": 0,
-    "decision": "hold-dated-membership",
+    "dated": 10,
+    "decision": "hold-format-eligibility-review",
     "edition": "2026-01-01",
     "host": "DEN",
     "role": "league",
     "start": "2026-01-01",
     "subgroup": "",
     "tier": "5",
-    "total": 7
+    "total": 10
   },
   {
     "baseline": 0,
     "competition": "DEN.6.fyn",
-    "dated": 0,
-    "decision": "hold-dated-membership",
+    "dated": 14,
+    "decision": "hold-format-eligibility-review",
     "edition": "2026-01-01",
     "host": "DEN",
     "role": "feeder",
     "start": "2026-01-01",
     "subgroup": "",
     "tier": "6",
-    "total": 13
+    "total": 14
   },
   {
     "baseline": 0,
@@ -5756,7 +5756,7 @@
     "start": "2026-01-01",
     "subgroup": "",
     "tier": "6",
-    "total": 6
+    "total": 8
   },
   {
     "baseline": 0,
@@ -24606,7 +24606,7 @@
     "start": "2026-07-01",
     "subgroup": "",
     "tier": "5",
-    "total": 9
+    "total": 10
   },
   {
     "baseline": 0,
@@ -24632,7 +24632,7 @@
     "start": "2026-07-01",
     "subgroup": "",
     "tier": "5",
-    "total": 9
+    "total": 10
   },
   {
     "baseline": 0,
@@ -24645,7 +24645,7 @@
     "start": "2026-07-01",
     "subgroup": "",
     "tier": "5",
-    "total": 8
+    "total": 10
   },
   {
     "baseline": 0,
@@ -24671,7 +24671,7 @@
     "start": "2026-07-01",
     "subgroup": "",
     "tier": "6",
-    "total": 6
+    "total": 8
   },
   {
     "baseline": 0,
@@ -24710,7 +24710,7 @@
     "start": "2026-07-01",
     "subgroup": "",
     "tier": "6",
-    "total": 7
+    "total": 8
   },
   {
     "baseline": 0,

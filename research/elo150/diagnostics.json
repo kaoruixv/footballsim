@@ -50,15 +50,15 @@
     },
     "2026-01-01 club 5": {
       "absErrorQuantiles": [
-        18.0,
-        56.0,
+        12.0,
+        53.0,
         138.0
       ],
-      "coverage": 0.926829268292683,
-      "eligible": 41,
-      "intervalN": 41,
-      "mae": 74.34146341463415,
-      "n": 41
+      "coverage": 0.925,
+      "eligible": 40,
+      "intervalN": 40,
+      "mae": 74.3,
+      "n": 40
     },
     "2026-01-01 club 6": {
       "absErrorQuantiles": [
@@ -90,11 +90,11 @@
         59.0,
         160.0
       ],
-      "coverage": 0.9091995221027479,
-      "eligible": 1839,
-      "intervalN": 1674,
-      "mae": 74.50042413381124,
-      "n": 1674
+      "coverage": 0.909145248057382,
+      "eligible": 1838,
+      "intervalN": 1673,
+      "mae": 74.49952779438135,
+      "n": 1673
     },
     "2026-01-01 club originally-estimated": {
       "absErrorQuantiles": [
@@ -102,11 +102,11 @@
         56.0,
         148.0
       ],
-      "coverage": 0.9012048192771084,
-      "eligible": 885,
-      "intervalN": 830,
-      "mae": 69.85748192771084,
-      "n": 830
+      "coverage": 0.9010856453558505,
+      "eligible": 884,
+      "intervalN": 829,
+      "mae": 69.85007237635706,
+      "n": 829
     },
     "2026-01-01 club originally-sourced": {
       "absErrorQuantiles": [
@@ -282,11 +282,11 @@
         71.0,
         174.0
       ],
-      "coverage": 0.8,
-      "eligible": 45,
-      "intervalN": 30,
-      "mae": 82.43333333333334,
-      "n": 30
+      "coverage": 0.8275862068965517,
+      "eligible": 44,
+      "intervalN": 29,
+      "mae": 79.96551724137932,
+      "n": 29
     },
     "2026-01-01 league 6": {
       "absErrorQuantiles": [
@@ -318,11 +318,11 @@
         63.0,
         154.0
       ],
-      "coverage": 0.8765306122448979,
-      "eligible": 1973,
-      "intervalN": 980,
-      "mae": 74.21836734693878,
-      "n": 980
+      "coverage": 0.8774259448416751,
+      "eligible": 1972,
+      "intervalN": 979,
+      "mae": 74.13687436159346,
+      "n": 979
     },
     "2026-01-01 league originally-estimated": {
       "absErrorQuantiles": [
@@ -330,11 +330,11 @@
         64.0,
         168.0
       ],
-      "coverage": 0.8533541341653667,
-      "eligible": 991,
-      "intervalN": 641,
-      "mae": 79.32761310452418,
-      "n": 641
+      "coverage": 0.8546875,
+      "eligible": 990,
+      "intervalN": 640,
+      "mae": 79.2109375,
+      "n": 640
     },
     "2026-01-01 league originally-sourced": {
       "absErrorQuantiles": [
@@ -993,12 +993,12 @@
     "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-integration/research/elo150/backtest.py": "6c89885ea9c82214a26f368241e938866be42473e554cd4959c77b9d8cb5168e",
     "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-integration/research/elo150/diagnostics.py": "6bd6905fc1b1fbfb74ade08d76fc38d5d3f0ab99ff72f8708f48d37366d65942",
     "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-integration/research/elo150/masks.py": "448d5627ad4b0780e5596407f0ac2a4d6c429130b3437fb005375cbd23a7c423",
-    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-integration/research/elo150/openings.csv": "61e38a984e93cbda3a369ea614eb69ea0495aa15b7bc4ec7d4cd64e12039261c",
+    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-integration/research/elo150/openings.csv": "4e0e5d061833f6eab729586a7ca221ad274bd713bd650102799aad07cafceefe",
     "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-integration/research/elo150/promotion.json": "4445a2ca66b9f0a5d977b37d311a816f7464bc8846e7ae1e149d42187b63aebb",
     "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-integration/research/elo150/promotion.py": "f23032c92202f1e26ab76d685d276a9376c2ef783fb5285c9280114555e899ba",
     "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-integration/research/elo150/results.py": "b7920a2a13132e9dea0182f4f6608911c4384cd1b08f36a08558b01527dd3727",
     "ELO-V8-EXCEPTIONS.json": "bda15f3ac7f46212d42daf70b6948377133dfdffb02234c493201163380a6dd9",
-    "research/db150/FootballSim-1.5.0.sqlite": "afd802a2fdfff469d086ae96b53a234c7dec34d927c67e65d175c66b62b9ec1b",
+    "research/db150/FootballSim-1.5.0.sqlite": "aca145a2e9b11b0a35cba68073a978aad3167e6d39d690259e1f3f8cfaebe237",
     "src/engine/club/eloRatingsV2.json": "6883a819297325b8a4c86d203b3d1bd10f6dcd949d7dd6bc9683f4f86904f8e1"
   }
 }

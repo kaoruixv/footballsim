@@ -119,10 +119,10 @@ start,host,tier,role,kind,confidence,n,p10,p50,p90,modeCount,flag
 2026-01-01,DEN,2,league,,approved,12,1277.0,1360.0,1393.0,1,spread
 2026-01-01,DEN,3,league,,approved,12,1216.0,1236.0,1247.0,4,spread
 2026-01-01,DEN,4,league,,approved,12,1144.0,1151.0,1151.0,8,concentrated
-2026-01-01,DEN,5,league,,approved,1,1142.0,1142.0,1142.0,1,small
-2026-01-01,DEN,5,league,,prior-only,30,1066.0,1066.0,1066.0,30,flat
+2026-01-01,DEN,5,league,,approved,3,1142.0,1142.0,1142.0,3,small
+2026-01-01,DEN,5,league,,prior-only,33,1066.0,1066.0,1066.0,33,flat
 2026-01-01,DEN,5,league,B,prior-only,4,1066.0,1066.0,1066.0,4,small
-2026-01-01,DEN,6,feeder,,prior-only,65,981.0,981.0,981.0,65,flat
+2026-01-01,DEN,6,feeder,,prior-only,68,981.0,981.0,981.0,68,flat
 2026-01-01,DOM,1,league,,prior-only,10,1358.0,1358.0,1358.0,10,flat
 2026-01-01,DOM,2,feeder,,prior-only,18,1244.0,1244.0,1244.0,18,flat
 2026-01-01,ECU,1,league,,prior-only,16,1350.0,1464.0,1464.0,14,concentrated
@@ -713,9 +713,9 @@ start,host,tier,role,kind,confidence,n,p10,p50,p90,modeCount,flag
 2026-07-01,DEN,3,league,,approved,12,1151.0,1217.0,1229.0,2,spread
 2026-07-01,DEN,4,league,,approved,12,1136.0,1142.0,1186.0,4,spread
 2026-07-01,DEN,5,league,,approved,1,1151.0,1151.0,1151.0,1,small
-2026-07-01,DEN,5,league,,prior-only,32,1068.0,1068.0,1068.0,32,flat
+2026-07-01,DEN,5,league,,prior-only,36,1068.0,1068.0,1068.0,36,flat
 2026-07-01,DEN,5,league,B,prior-only,3,1068.0,1068.0,1068.0,3,small
-2026-07-01,DEN,6,feeder,,prior-only,57,994.0,994.0,994.0,57,flat
+2026-07-01,DEN,6,feeder,,prior-only,60,994.0,994.0,994.0,60,flat
 2026-07-01,DOM,1,league,,prior-only,8,1375.0,1375.0,1375.0,8,flat
 2026-07-01,DOM,2,feeder,,prior-only,18,1261.0,1261.0,1261.0,18,flat
 2026-07-01,ECU,1,league,,prior-only,16,1334.0,1448.0,1487.0,9,concentrated

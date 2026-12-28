@@ -1,5 +1,11 @@
 # Current project status (short handoff)
 
+## 1.5.0 integration refresh · 2026-12-28
+
+- Merged verified I1 `a3046a4c` (merge `e63887e4`) and ported club profile history, fixtures and live-match controls `1bf68a7e` (`e3776a2a`). Analytics port subject to candidate QA. Other worktrees untouched. Danish holds cleared, four Greek name sets retained, 23 registry/history exclusions, zero overlaps and 20,351 identities. January 17,057 and July 16,796 clubs.
+- PASS DB, artwork, regional source and handoff validators, domestic/continental regeneration, 55 fixed identity checks, Elo rebuild/independent validation/diagnostics. All 3,262 previous evidence refs still match exact observations. 33,857 membership/start keys, 34,985 ledger rows, 3,671/4,600 live expansion estimates, 18,410 staged joins remain gated. 49 reviewed domestic fields; 2,397 dated membership and 14 format eligibility holds. No additional domestic activation.
+- Focused QA uses `--club-update` on this exact committed tree. Logs in `../qa-150-integration/refresh-02/` and runner receipt directory. No push, main merge or deployment. Newer I2 in-progress working files excluded until independently committed.
+
 ## 1.5.0 focused QA handoff · 2026-12-28
 
 - From integration `cfa3ab36`, isolated `codex/150-qa-scope`: added `--club-update` profile (65/82 existing gates; 17 deferred to final receipt). No assertions, required deployment gates, or CI path classifier removed. PASS receipt/plan regression, shell syntax, deployment refusal and incompatible-option refusal; no game/browser run claimed. At freeze, resume the full run on the same exact candidate to reuse valid passes. Current shared national fixture/worker code still requires applicable full national QA.

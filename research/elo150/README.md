@@ -1,10 +1,10 @@
 # Global club Elo · 1.5.0 private integration
 
-Rebuilt against integrated database ab3be1cd (original evidence baseline 88cf9287), the [calibration protocol](../../docs/global-club-elo.md) from ff238971 and [V9](../../CLUB-BALANCE-V9.md) from 4b20d204. Trial implementation. Statistical release gates remain open.
+Rebuilt against integrated database a3046a4c (original evidence baseline 88cf9287), the [calibration protocol](../../docs/global-club-elo.md) from ff238971 and [V9](../../CLUB-BALANCE-V9.md) from 4b20d204. Trial implementation. Statistical release gates remain open.
 
 ## Rebuild and evidence
 
-From the repository root run `python3 -B research/elo150/build.py` then `python3 -B research/elo150/validate.py` with assertions enabled. Run `python3 -B research/elo150/diagnostics.py` to regenerate independent validation ledgers. Inputs are local. The one-time rebind.py migration used the original database extracted from 88cf9287 and matched 3,262 source pointers by their full observation tuple, allowing only the explicitly approved Brazil tier-three league-to-feeder change. ref-rebind.csv records the mapping. Do not run the migration again on migrated inputs. audit.json pins hashes, exclusions by status and historical checks. openings.csv is private. Join start, ID, competition and group to the database membership and evidence_rows tables for source, edition, identity and timing. priorRef points to observation.ref for previous evidence. Reserve kind and parent are from reserveIdentities.json and regional handoffs. Blank means unknown. Preserve the original 26 noncanonical V8 keys for replay. Never import a second team from those legacy keys.
+From the repository root run `python3 -B research/elo150/build.py` then `python3 -B research/elo150/validate.py` with assertions enabled. Run `python3 -B research/elo150/diagnostics.py` to regenerate independent validation ledgers. Inputs are local. The one-time rebind.py migration used the original database extracted from 88cf9287 and matched 3,262 source pointers by their full observation tuple, allowing only the explicitly approved Brazil tier-three league-to-feeder change. ref-rebind.csv records the mapping. Do not run the migration again on migrated inputs. The next I1 refresh (a3046a4c) preserved all 3,262 exact observation tuples; no further positional migration was needed. audit.json pins hashes, exclusions by status and historical checks. openings.csv is private. Join start, ID, competition and group to the database membership and evidence_rows tables for source, edition, identity and timing. priorRef points to observation.ref for previous evidence. Reserve kind and parent are from reserveIdentities.json and regional handoffs. Blank means unknown. Preserve the original 26 noncanonical V8 keys for replay. Never import a second team from those legacy keys.
 
 | Method | January | July | Use |
 |---|---:|---:|---|
@@ -12,13 +12,13 @@ From the repository root run `python3 -B research/elo150/build.py` then `python3
 | Bridge | 28 | 26 | Historical participant correction |
 | Registry | 118 | 135 | R6 association peer only |
 | Previous | 144 | 107 | Earlier top-flight participation |
-| Dated | 56 | 93 | Database peer estimate |
+| Dated | 107 | 93 | Database peer estimate |
 | Evidence | 3,076 | 4,155 | Verified earlier participation or table |
 | Domestic | 188 | 74 | Domestic field or earlier results |
 | Continental | 10 | 10 | Group results |
-| Staged | 9,718 | 8,730 | Retrospective pool excluded from runtime |
+| Staged | 9,673 | 8,737 | Retrospective pool excluded from runtime |
 
-The seven methods between locked and staged supply 3,620 January and 4,600 July estimates to eloGlobalV9.json, including all 381 R6 clubs and all 487 club/start entries in the 31 domestic fields. Keep the underlying R6 metadata intact for older policies. A dated observation on a new club outranks the estimate. No score, roster or membership is created. For staged rows a regional importer can call pack.opening_club with an independently verified dated membership and its source, on original startup data only. It returns a new Club with an estimate and expansionPrior flag. Preserve the evidence in the regional manifest. Do not use the retrospective mapping itself as proof. See pending.csv for the remaining queue by competition and team type.
+The seven methods between locked and staged supply 3,671 January and 4,600 July estimates to eloGlobalV9.json, including all 381 R6 clubs and all 487 club/start entries in the 31 domestic fields. Keep the underlying R6 metadata intact for older policies. A dated observation on a new club outranks the estimate. No score, roster or membership is created. For staged rows a regional importer can call pack.opening_club with an independently verified dated membership and its source, on original startup data only. It returns a new Club with an estimate and expansionPrior flag. Preserve the evidence in the regional manifest. Do not use the retrospective mapping itself as proof. See pending.csv for the remaining queue by competition and team type.
 
 ## Dated evidence
 

@@ -494,7 +494,6 @@ start,region,host,tier,role,competition,kind,count
 2026-01-01,UEFA East,BIH,4,feeder,BIH.4.rs-istok,,13
 2026-01-01,UEFA East,BUL,4,feeder,BUL.4.pleven,,13
 2026-01-01,UEFA East,BUL,4,feeder,BUL.4.sliven,,13
-2026-01-01,UEFA East,DEN,6,feeder,DEN.6.fyn,,13
 2026-01-01,UEFA East,GRE,4,feeder,GRE.4.fthiotidas%201,,13
 2026-01-01,UEFA East,GRE,4,feeder,GRE.4.peiraia%201,,13
 2026-01-01,UEFA East,GRE,4,feeder,GRE.4.peiraia%202,,13
@@ -833,6 +832,7 @@ start,region,host,tier,role,competition,kind,count
 2026-07-01,UEFA East,BUL,4,feeder,BUL.4.sofia%20west,,10
 2026-07-01,UEFA East,BUL,4,feeder,BUL.4.vidin,,10
 2026-07-01,UEFA East,BUL,4,feeder,BUL.4.vratsa,,10
+2026-07-01,UEFA East,DEN,5,league,DEN.5.1,,10
 2026-07-01,UEFA East,DEN,5,league,DEN.5.2,,10
 2026-07-01,UEFA East,GRE,4,feeder,GRE.4.achaias%202,,10
 2026-07-01,UEFA East,GRE,4,feeder,GRE.4.lasithiou%201,,10
@@ -868,7 +868,6 @@ start,region,host,tier,role,competition,kind,count
 2026-01-01,UEFA East,BUL,4,feeder,BUL.4.pernik%20second%20group,,9
 2026-01-01,UEFA East,BUL,4,feeder,BUL.4.silistra%20zapadna%20podgrupa,,9
 2026-01-01,UEFA East,BUL,4,feeder,BUL.4.sofia%20west,,9
-2026-01-01,UEFA East,DEN,5,league,DEN.5.1,,9
 2026-01-01,UEFA East,GRE,4,feeder,GRE.4.chiou%201,,9
 2026-01-01,UEFA East,GRE,4,feeder,GRE.4.rethymnou%201,,9
 2026-01-01,UEFA East,GRE,4,feeder,GRE.4.samou%201,,9
@@ -901,7 +900,6 @@ start,region,host,tier,role,competition,kind,count
 2026-07-01,UEFA East,BUL,4,feeder,BUL.4.pernik%20second%20group,,9
 2026-07-01,UEFA East,BUL,4,feeder,BUL.4.shumen%20severna%20podgrupa,,9
 2026-07-01,UEFA East,BUL,4,feeder,BUL.4.veliko-tarnovo,,9
-2026-07-01,UEFA East,DEN,5,league,DEN.5.1,,9
 2026-07-01,UEFA East,GRE,3,league,GRE.3.10,,9
 2026-07-01,UEFA East,GRE,4,feeder,GRE.4.achaias%201,,9
 2026-07-01,UEFA East,GRE,4,feeder,GRE.4.prevezas-lefkadas%201,,9
@@ -947,8 +945,7 @@ start,region,host,tier,role,competition,kind,count
 2026-01-01,UEFA East,BUL,4,feeder,BUL.4.shumen%20yuzhna%20podgrupa,,8
 2026-01-01,UEFA East,BUL,4,feeder,BUL.4.targovishte,,8
 2026-01-01,UEFA East,BUL,4,feeder,BUL.4.varna,,8
-2026-01-01,UEFA East,DEN,5,league,DEN.5.2,,8
-2026-01-01,UEFA East,DEN,5,league,DEN.5.3,,8
+2026-01-01,UEFA East,DEN,6,feeder,DEN.6.jylland%201,,8
 2026-01-01,UEFA East,DEN,6,feeder,DEN.6.jylland%202,,8
 2026-01-01,UEFA East,DEN,6,feeder,DEN.6.sj%C3%A6lland%20promotion,,8
 2026-01-01,UEFA East,DEN,6,feeder,DEN.6.sj%C3%A6lland%20relegation%201,,8
@@ -979,7 +976,11 @@ start,region,host,tier,role,competition,kind,count
 2026-07-01,UEFA East,BUL,4,feeder,BUL.4.silistra%20zapadna%20podgrupa,,8
 2026-07-01,UEFA East,BUL,4,feeder,BUL.4.targovishte,,8
 2026-07-01,UEFA East,CZE,3,league,CZE.3.msfl,,8
+2026-07-01,UEFA East,DEN,5,league,DEN.5.3,,8
+2026-07-01,UEFA East,DEN,5,league,DEN.5.4,,8
+2026-07-01,UEFA East,DEN,6,feeder,DEN.6.jylland%201,,8
 2026-07-01,UEFA East,DEN,6,feeder,DEN.6.jylland%202,,8
+2026-07-01,UEFA East,DEN,6,feeder,DEN.6.sj%C3%A6lland%201,,8
 2026-07-01,UEFA East,DEN,6,feeder,DEN.6.sj%C3%A6lland%202,,8
 2026-07-01,UEFA East,GRE,4,feeder,GRE.4.kilkis%201,,8
 2026-07-01,UEFA East,GRE,4,feeder,GRE.4.lesvou%201,,8
@@ -1031,8 +1032,6 @@ start,region,host,tier,role,competition,kind,count
 2026-07-01,OFC,TUV,,associate,tuv_a,,7
 2026-07-01,UEFA East,BUL,4,feeder,BUL.4.montana,,7
 2026-07-01,UEFA East,CZE,3,league,CZE.3.b,,7
-2026-07-01,UEFA East,DEN,5,league,DEN.5.3,,7
-2026-07-01,UEFA East,DEN,6,feeder,DEN.6.sj%C3%A6lland%201,,7
 2026-07-01,UEFA East,GRE,3,league,GRE.3.3,,7
 2026-07-01,UEFA East,GRE,3,league,GRE.3.6,,7
 2026-07-01,UEFA East,GRE,4,feeder,GRE.4.athinon%201,,7
@@ -1075,7 +1074,6 @@ start,region,host,tier,role,competition,kind,count
 2026-01-01,OFC,VAN,3,feeder,van_pv_l1_a,,6
 2026-01-01,OFC,VAN,3,feeder,van_pv_l1_b,,6
 2026-01-01,OFC,VAN,4,feeder,van_pv_l2,,6
-2026-01-01,UEFA East,DEN,6,feeder,DEN.6.jylland%201,,6
 2026-01-01,UEFA East,GRE,4,feeder,GRE.4.evrou%201,,6
 2026-01-01,UEFA East,GRE,4,feeder,GRE.4.evrou%203,,6
 2026-01-01,UEFA East,GRE,4,feeder,GRE.4.kykladon%202,,6
@@ -1092,8 +1090,6 @@ start,region,host,tier,role,competition,kind,count
 2026-07-01,CONMEBOL,ECU,3,qualifier,conmebol_ecu3_santo_domingo,,6
 2026-07-01,Concacaf,CAN,,parallel,pr,,6
 2026-07-01,OFC,KIR,,associate,kir_kiff_2,,6
-2026-07-01,UEFA East,DEN,5,league,DEN.5.4,,6
-2026-07-01,UEFA East,DEN,6,feeder,DEN.6.jylland%201,,6
 2026-07-01,UEFA East,GRE,3,league,GRE.3.1,,6
 2026-07-01,UEFA East,GRE,3,league,GRE.3.5,,6
 2026-07-01,UEFA East,GRE,3,league,GRE.3.7,,6
@@ -1146,7 +1142,6 @@ start,region,host,tier,role,competition,kind,count
 2026-01-01,OFC,NZL,,feeder,nzl_nelson,,5
 2026-01-01,OFC,NZL,,regional,nzl_central,,5
 2026-01-01,OFC,VAN,1,league,van_vff_cl,,5
-2026-01-01,UEFA East,DEN,5,league,DEN.5.4,,5
 2026-01-01,UEFA East,GRE,4,feeder,GRE.4.kykladon%203,,5
 2026-01-01,UEFA West,ESP,6,feeder,ESP.6.rioja,B,5
 2026-01-01,UEFA West,FRA,6,feeder,FRA.6.ara-b,B,5
@@ -1424,7 +1419,6 @@ start,region,host,tier,role,competition,kind,count
 2026-01-01,CONMEBOL,URU,2,league,conmebol_uru2,,2
 2026-01-01,OFC,NZL,,feeder,nzl_spl,reserve,2
 2026-01-01,OFC,TAH,2,feeder,tah_l2,reserve,2
-2026-01-01,UEFA East,DEN,5,league,DEN.5.4,B,2
 2026-01-01,UEFA West,AUT,4,feeder,AUT.4.noe,B,2
 2026-01-01,UEFA West,AUT,4,feeder,AUT.4.wien,B,2
 2026-01-01,UEFA West,BEL,3,league,BEL.3.vv,B,2
@@ -1546,8 +1540,6 @@ start,region,host,tier,role,competition,kind,count
 2026-01-01,OFC,NZL,,feeder,nzl_nelson,reserve,1
 2026-01-01,OFC,TAH,,feeder,tah_moorea,reserve,1
 2026-01-01,UEFA East,CRO,4,feeder,CRO.4.istok,,1
-2026-01-01,UEFA East,DEN,5,league,DEN.5.2,B,1
-2026-01-01,UEFA East,DEN,5,league,DEN.5.3,B,1
 2026-01-01,UEFA East,POL,5,feeder,POL.5.kujawsko-pomorska,,1
 2026-01-01,UEFA West,AUT,4,feeder,AUT.4.burgenland,joint,1
 2026-01-01,UEFA West,AUT,4,feeder,AUT.4.karnten,B,1
