@@ -1,6 +1,7 @@
 """Independent placement proofs. Keep raw lists and the source time available for audit."""
 import csv
 import json
+import unicodedata
 from datetime import date
 from pathlib import Path
 
@@ -47,6 +48,8 @@ def corroborate(db):
     registered={(s,c,i):ref for s,c,i,ref in db.execute("""
         SELECT start,competition,raw_id,ref FROM evidence_rows
         WHERE ref LIKE 'west:%' OR ref LIKE 'uefa-east:%'""")}
+    registered.update({(s,c,i):ref for s,c,i,ref in db.execute(
+        "SELECT start,competition,raw_id,ref FROM evidence_rows WHERE host='BRA' AND tier IN ('3','4')")})
     first={}
 
     def result(start,code,game,link,locator):
@@ -65,7 +68,7 @@ def corroborate(db):
         d=json.loads(p.read_text())
         if d.get('membershipEvidence')!='pre_start_results':
             continue
-        assert p.parents[1].name==d['start']
+        assert p.parents[1].name==d['start'] and d['source']
         for j,r in enumerate(d['results']):
             if r.get('counts') and r.get('date') and all(type(r.get(k)) is int and r[k]>=0 for k in ('hg','ag')):
                 result(d['start'],p.stem,r,d['source'],str(p.relative_to(ROOT))+'#results/'+str(j))
@@ -79,3 +82,67 @@ def corroborate(db):
     for (start,ref),(day,loc,url) in sorted(first.items()):
         db.execute('INSERT INTO placement_proof VALUES(?,?,?,?,?,?)',
                    (ref,start,day,'completed match',loc,url))
+
+
+    def placement(start,code,i,day,locator,url):
+        ref=registered[start,code,i]
+        assert date.fromisoformat(day)<date.fromisoformat(start)
+        db.execute('INSERT INTO placement_proof VALUES(?,?,?,?,?,?)',
+                   (ref,start,day,'reported field',locator,url))
+
+    directory=Path(__file__).parent
+    for code,group in json.loads((directory/'greek-placements.json').read_text()).items():
+        for i,name in group['clubs'].items():
+            assert db.execute('SELECT name FROM club WHERE id=?',(i,)).fetchone()==(name,)
+            placement('2026-01-01',code,i,group['day'],group['note'],group['url'])
+
+    brazil(db,placement,directory)
+
+    # Step 5 is the tier-nine feeder. Ignore proposals that moved to another field.
+    fa=json.loads((directory/'fa-sources.json').read_text())
+    west=json.loads((ROOT/'research/west/west.json').read_text())
+    labels={(r['group'],r['id']):r['label'] for r in west['memberships']}
+    with (directory/'fa-allocations.csv').open() as stream:
+        for row in csv.DictReader(stream):
+            code=row['competition']
+            i=row['raw_id']
+            tier=int(code.split('.')[1])
+            assert code.startswith('ENG.') and 5<=tier<=9
+            assert english_key(row['label'])==english_key(row['listing'])
+            assert labels['2026-07-01/'+code,i]==row['label']
+            loc=f"Step {tier-4}, page {row['page']}, row {row['row']}, {row['listing']}. Published via {fa['release']}"
+            placement('2026-07-01',code,i,fa['published'],loc,fa['steps5_6' if tier==9 else 'steps1_4'])
+
+
+def english_key(label):
+    return ''.join(c for c in unicodedata.normalize('NFD',label).casefold() if c.isalnum()).removesuffix('fc')
+
+
+def brazil(db,placement,directory):
+    sections=json.loads((directory/'cbf-fields.json').read_text())
+    for key,data in sections.items():
+        code='conmebol_bra3' if key=='serie_c' else 'conmebol_bra4'
+        step=code[-1]
+        field=list(db.execute("""SELECT raw_id,name,subgroup FROM evidence_rows
+              JOIN club ON id=club_id WHERE start='2026-07-01'
+              AND competition=? AND role='feeder' AND edition='2026'""",(code,)))
+        entries=data.get('draw')
+        if entries is None:
+            assert len(data['fixtures'])==10
+            entries=[('',team) for game in data['fixtures'] for team in game]
+        applied=set()
+        for group,label in entries:
+            listed=data['aliases'].get(label,label)
+            # Association suffixes in the pinned archive distinguish state namesakes.
+            matches=[]
+            for i,n,g in field:
+                name,state=n.rsplit(' (',1)
+                state=state.rstrip(')')
+                if g==group and listed in (name,name+'-'+state):
+                    matches.append(i)
+            assert len(matches)==1,(code,label,group,matches)
+            i=matches.pop()
+            assert i not in applied
+            applied.add(i)
+            placement('2026-07-01',code,i,data['published'],(group or 'Round 1')+' / '+label,data['url'])
+        assert len(field)==len(applied)==(20 if step=='3' else 96)

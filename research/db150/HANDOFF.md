@@ -10,8 +10,8 @@ The optional verifier needs local Git history, including the baseline and region
 
 | Start | Host systems | Distinct clubs | Feeders | Clubs with at least one dated placement |
 | --- | ---: | ---: | ---: | ---: |
-| 1 January 2026 | 145 | 17,049 | 8,883 | 3,704 |
-| 1 July 2026 | 145 | 16,789 | 8,570 | 2,900 |
+| 1 January 2026 | 145 | 17,057 | 8,886 | 3,812 |
+| 1 July 2026 | 145 | 16,796 | 8,573 | 3,309 |
 
 The [association handoff](handoff.csv) has two rows for each of 222 headings. The professional
 OFC field is a separate host. [Fields](fields.csv) lists each observed competition, its groups,
@@ -35,7 +35,7 @@ The dated column measures clubs with at least one dated report. It cannot certif
 
 Review [field exceptions](review-notes.json), [regional limitations](gaps.csv), the per-host review column
 and the [identity handoff](IDENTITY-HANDOFF.md) together. The original gap lists predate the supplements.
-Nine labels still require identity review. The 33 excluded raw keys include retired placements and registry holds.
+Four Greek pairs and five Danish squad cases are resolved in the next two checkpoints. The 23 excluded raw keys include retired placements and registry holds.
 All 15 prior cross-competition cases have a sourced [decision](membership-decisions.json). Raw observations survive.
 The overlap test concerns competing league or feeder placements. Sudan's Elite stage, for example, repeats
 earlier group participants. Qualification, state and feeder entries do not establish independent playable leagues.

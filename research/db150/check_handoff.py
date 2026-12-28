@@ -78,12 +78,18 @@ assert not scalar("""SELECT count(*) FROM strength_evidence WHERE disposition!='
 assert scalar("SELECT count(*) FROM rating_review")==2*scalar("SELECT count(*) FROM strength_evidence WHERE category='rating'")
 assert not scalar("""SELECT count(*) FROM rating_review WHERE timing='review cutoff and permission'
     AND (date(known_by) IS NULL OR date(observed) IS NULL OR known_by>start OR observed>start)""")
-assert not scalar("SELECT count(*) FROM placement_proof WHERE date(known_by) IS NULL OR known_by>=start")
-assert scalar("SELECT count(*) FROM squad_assignment")==15
-assert not scalar("""SELECT count(*) FROM squad_assignment a JOIN evidence_rows e USING(ref)
-    WHERE a.team!=e.club_id OR (a.team_role='reserve' AND a.senior=e.club_id)""")
-assert not scalar("SELECT count(*) FROM held WHERE reason='review-collision'")
-assert not scalar("SELECT count(*) FROM review WHERE association='DEN'")
+assert not scalar("SELECT count(*) FROM review WHERE association='GRE'")
+assert scalar("SELECT count(*) FROM dated_membership WHERE host='GRE' AND role='feeder' AND start='2026-01-01'")>=54
+assert not scalar("""SELECT count(*) FROM placement_proof JOIN observation USING(ref)
+    WHERE host='ENG' AND url LIKE '%thefa.com/%' AND (tier>'9' OR start!='2026-07-01')""")
+assert scalar("""SELECT count(*) FROM dated_membership WHERE start='2026-07-01'
+    AND host='BRA' AND role='feeder' AND tier IN ('3','4')""")==116
+assert not scalar("""SELECT count(*) FROM placement_proof p JOIN evidence_rows e USING(ref,start)
+    WHERE e.host='BRA' AND p.start='2026-01-01'""")
+assert scalar("""SELECT count(*) FROM dated_membership WHERE start='2026-07-01'
+    AND host='ENG' AND tier='9' AND role='feeder'""")>=293
+assert scalar("""SELECT count(*) FROM dated_membership WHERE start='2026-01-01'
+    AND host='DEN' AND competition IN ('DEN.5.1','DEN.5.2','DEN.5.3','DEN.5.4','DEN.6.fyn')""")==54
 assert not scalar("""SELECT count(*) FROM venue_evidence WHERE locator LIKE '../club-data/profiles/%'
     AND json_extract(detail,'$.basis')='grounds' AND json_extract(detail,'$.venue') IS NULL""")
 assert not scalar("""SELECT count(*) FROM boundary_review

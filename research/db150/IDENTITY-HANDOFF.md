@@ -6,6 +6,15 @@ for current counts. The parallel database workstream's evidence and geography
 indexes are included in the regenerated SQLite, with the private artwork
 candidate catalogue kept separate from approved crest links.
 
+## Subsequent evidence
+
+The four Greek same-label pairs now carry independent 2025/26 district registrations.
+Keep all eight competition keys separate. The association and group supply context for
+the label. [Placement sources](greek-placements.json) corroborate Argolida, Arcadia,
+Chania, Cyclades and Piraeus fields. The Trikala edition source distinguishes the entrant
+without claiming publication by 1 January. A shared abbreviation remains insufficient for
+matching a new transfer, logo or parent. The review queue is empty under the current exact-name check.
+
 ## Decisions
 
 - All 15 original simultaneous league/feeder overlaps are resolved; raw reports
@@ -32,8 +41,7 @@ candidate catalogue kept separate from approved crest links.
   exclusions left in held are historical or registry records.
   The Bhutan academy continuity is established only for the Premier League team entry;
   development eligibility and player cohort continuity remain under review. Keep raw keys and source references; never infer player,
-  promotion, rating or crest eligibility from a name match. Four Greek local
-  homonym groups still appear in review.csv but are not mapped as one club.
+  promotion, rating or crest eligibility from a name match. The Greek pairs remain separate under the above review.
 
 ## Validation and downstream coordination
 
