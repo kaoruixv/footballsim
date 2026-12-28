@@ -175,6 +175,12 @@ def audit(db):
     # identity holds for parent reuse, player data or membership consolidation.
     decisions = read(D/'decisions.json')
     approved = set()
+    # Four former alias flags were removed by explicit regional B-team evidence.
+    # The old badge review is still tied to exactly the reviewed senior artwork.
+    confirmed = read(D.parent/'identity-decisions.json')['reserves']
+    resolved_parents = {r['parent'] for r in confirmed.values()} | {
+        r['parent'] for r in read(D.parent/'identity-decisions.json')['distinct']
+        if r.get('parent') and r['parent'] in decisions and decisions[r['parent']]['reason']=='alias'}
     for k,x in decisions.items():
         if not direct.get(k):
             continue
@@ -183,10 +189,11 @@ def audit(db):
         sha, _, _, digest, _ = assets[path]
         candidates = sorted(assets[p][0] for p in direct[k])
         peers = sorted(sharing[digest]) if 'shared' in flags[k] else []
-        if (review==x['reason'] and sha==x['selected'] and candidates==x['candidates']
+        resolved_alias = not review and x['reason']=='alias' and k in resolved_parents
+        if ((review==x['reason'] or resolved_alias) and sha==x['selected'] and candidates==x['candidates']
                 and peers==x['shared'] and names[k]==(x['association'],x['name'])
                 and db.execute('SELECT label FROM artwork WHERE path=?',(path,)).fetchone()==(x['label'],)):
-            db.execute('INSERT INTO crest_decision VALUES(?,?,?,?)',(k,review,sha,x['decision']))
+            db.execute('INSERT INTO crest_decision VALUES(?,?,?,?)',(k,'resolved-alias' if resolved_alias else review,sha,x['decision']))
             approved.add(k)
             if review=='conflicting-art':
                 flags[k].remove(review)
@@ -198,7 +205,7 @@ def audit(db):
             path = direct[k][0]
             owner = k
             method = 'direct' if Path(path).stem==k else 'alias'
-        elif v and direct[v] and not flags[k] and not flags[v]:
+        elif v and direct[v] and not flags[k] and not flags[v] and (v not in resolved_parents or confirmed.get(k,{}).get('parent')==v):
             path,owner,method = direct[v][0],v,'parent'
         elif v and direct[v]:
             flags[k].add('parent-review')

@@ -1,0 +1,445 @@
+region,label,host,start,clubs,feeders,dated,conflicts,grounds,cities,locations,capacities,coordinates,travel_areas,affiliation_records,licence_records,rating_records,other_strength,crest_links,crest_gaps,private_gap_leads,evidence,review
+AFC East,Australia,AUS,2026-01-01,111,0,2,0,85,0,38,77,0,0,0,0,12,111,8,103,0,retrospective or mixed,Separate systems. Do not infer automatic promotion
+AFC East,Australia,AUS,2026-07-01,111,0,0,0,85,0,38,77,0,0,0,0,12,111,8,103,0,retrospective or mixed,Separate systems. Do not infer automatic promotion
+AFC East,Bangladesh,BAN,2026-01-01,20,10,0,0,8,0,8,8,0,0,0,0,0,20,0,20,0,retrospective or mixed,
+AFC East,Bangladesh,BAN,2026-07-01,13,0,0,0,8,0,8,8,0,0,0,0,0,13,0,13,0,retrospective or mixed,
+AFC East,Bhutan,BHU,2026-01-01,13,0,0,0,6,0,6,6,0,0,0,0,0,7,0,13,0,retrospective or mixed,
+AFC East,Bhutan,BHU,2026-07-01,13,0,0,0,6,0,6,6,0,0,0,0,0,7,0,13,0,retrospective or mixed,
+AFC East,Brunei,BRU,2026-01-01,12,0,0,0,2,0,0,1,0,0,0,0,0,12,0,12,0,retrospective or mixed,
+AFC East,Brunei,BRU,2026-07-01,13,0,0,0,1,0,0,0,0,0,0,0,0,11,0,13,0,retrospective or mixed,
+AFC East,Cambodia,CAM,2026-01-01,11,0,0,0,11,0,11,11,0,0,0,0,0,11,0,11,1,retrospective or mixed,
+AFC East,Cambodia,CAM,2026-07-01,16,5,0,0,16,0,16,11,0,0,0,0,0,16,0,16,1,retrospective or mixed,
+AFC East,China PR,CHN,2026-01-01,136,80,0,0,55,0,55,55,0,0,0,0,11,56,2,134,0,retrospective or mixed,
+AFC East,China PR,CHN,2026-07-01,136,80,0,0,55,0,55,55,0,0,0,0,11,56,2,134,0,retrospective or mixed,
+AFC East,Guam,GUM,2026-01-01,14,7,0,0,0,0,0,0,0,0,0,0,0,7,0,14,0,retrospective or mixed,
+AFC East,Guam,GUM,2026-07-01,14,7,0,0,0,0,0,0,0,0,0,0,0,7,0,14,0,retrospective or mixed,
+AFC East,Hong Kong,HKG,2026-01-01,24,14,0,0,10,0,0,10,0,0,0,0,2,21,6,18,0,retrospective or mixed,
+AFC East,Hong Kong,HKG,2026-07-01,25,14,0,0,10,0,0,10,0,0,0,0,2,25,6,19,0,retrospective or mixed,
+AFC East,India,IND,2026-01-01,24,10,0,0,24,0,24,24,0,0,0,0,8,24,1,23,0,retrospective or mixed,
+AFC East,India,IND,2026-07-01,25,11,0,0,25,0,25,25,0,0,0,0,9,21,2,23,0,retrospective or mixed,
+AFC East,Indonesia,IDN,2026-01-01,62,24,0,0,61,0,61,59,0,0,0,0,12,50,10,52,0,retrospective or mixed,
+AFC East,Indonesia,IDN,2026-07-01,62,24,0,0,55,0,55,53,0,0,0,0,12,47,9,53,0,retrospective or mixed,
+AFC East,Japan,JPN,2026-01-01,157,81,0,0,86,0,75,81,0,0,0,0,14,157,49,108,0,retrospective or mixed,January transition then regular leagues
+AFC East,Japan,JPN,2026-07-01,157,81,0,0,86,0,75,81,0,0,0,0,14,157,49,108,0,retrospective or mixed,January transition then regular leagues
+AFC East,Laos,LAO,2026-01-01,64,54,0,0,10,0,10,10,0,0,0,0,0,18,0,64,0,retrospective or mixed,
+AFC East,Laos,LAO,2026-07-01,65,54,0,0,11,0,11,11,0,0,0,0,0,19,0,65,0,retrospective or mixed,
+AFC East,Macau,MAC,2026-01-01,20,10,0,0,0,0,0,0,0,0,0,0,0,0,0,20,0,retrospective or mixed,
+AFC East,Macau,MAC,2026-07-01,20,10,0,0,0,0,0,0,0,0,0,0,0,0,0,20,0,retrospective or mixed,
+AFC East,Malaysia,MAS,2026-01-01,50,21,0,0,43,0,43,43,0,0,0,0,1,31,0,50,0,retrospective or mixed,
+AFC East,Malaysia,MAS,2026-07-01,43,17,0,0,38,0,38,38,0,0,0,0,1,30,0,43,0,retrospective or mixed,
+AFC East,Maldives,MDV,2026-01-01,42,32,0,0,3,0,2,3,0,0,0,0,0,13,0,42,0,retrospective or mixed,
+AFC East,Maldives,MDV,2026-07-01,39,29,0,0,2,0,2,2,0,0,0,0,0,10,0,39,0,retrospective or mixed,
+AFC East,Mongolia,MNG,2026-01-01,18,9,0,0,2,0,0,2,0,0,0,0,0,0,0,18,0,retrospective or mixed,Interim tournament only in July
+AFC East,Mongolia,MNG,2026-07-01,9,0,0,0,1,0,0,1,0,0,0,0,0,0,0,9,0,retrospective or mixed,Interim tournament only in July
+AFC East,Myanmar,MYA,2026-01-01,20,8,0,0,11,0,6,9,0,0,0,0,0,15,0,20,0,retrospective or mixed,
+AFC East,Myanmar,MYA,2026-07-01,22,10,0,0,11,0,6,9,0,0,0,0,0,14,0,22,0,retrospective or mixed,
+AFC East,Nepal,NEP,2026-01-01,17,0,0,0,2,0,0,2,0,0,0,0,0,0,0,17,0,retrospective or mixed,
+AFC East,Nepal,NEP,2026-07-01,17,0,0,0,2,0,0,2,0,0,0,0,0,0,0,17,0,retrospective or mixed,
+AFC East,North Korea,PRK,2026-01-01,12,0,0,0,0,0,0,0,0,0,0,0,0,0,4,8,1,retrospective or mixed,No verified July field
+AFC East,North Korea,PRK,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,No verified July field
+AFC East,Northern Mariana Islands,NMI,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Registry hold
+AFC East,Northern Mariana Islands,NMI,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Registry hold
+AFC East,Philippines,PHI,2026-01-01,11,0,0,0,4,0,0,4,0,0,0,0,0,11,0,11,0,retrospective or mixed,
+AFC East,Philippines,PHI,2026-07-01,10,0,0,0,5,0,0,5,0,0,0,0,0,10,0,10,0,retrospective or mixed,
+AFC East,Singapore,SGP,2026-01-01,8,0,0,0,8,0,0,8,0,0,0,0,2,8,7,1,0,retrospective or mixed,Parallel system
+AFC East,Singapore,SGP,2026-07-01,17,0,0,0,8,0,0,8,0,0,0,0,2,16,7,10,0,retrospective or mixed,Parallel system
+AFC East,South Korea,KOR,2026-01-01,154,98,0,0,56,0,29,50,0,0,0,0,19,51,14,140,2,retrospective or mixed,
+AFC East,South Korea,KOR,2026-07-01,154,98,0,0,56,0,29,50,0,0,0,0,19,51,14,140,2,retrospective or mixed,
+AFC East,Sri Lanka,SRI,2026-01-01,24,14,0,0,10,0,10,0,0,0,0,0,0,0,0,24,0,retrospective or mixed,
+AFC East,Sri Lanka,SRI,2026-07-01,10,0,0,0,10,0,10,0,0,0,0,0,0,0,0,10,0,retrospective or mixed,
+AFC East,Taiwan (Chinese Taipei),TPE,2026-01-01,15,7,0,0,4,0,0,4,0,0,0,0,0,8,0,15,0,retrospective or mixed,
+AFC East,Taiwan (Chinese Taipei),TPE,2026-07-01,18,10,0,0,4,0,0,4,0,0,0,0,0,8,0,18,0,retrospective or mixed,
+AFC East,Thailand,THA,2026-01-01,102,68,0,0,102,0,102,37,70,0,0,0,11,102,10,92,0,retrospective or mixed,
+AFC East,Thailand,THA,2026-07-01,103,69,0,0,103,0,103,36,72,0,0,0,11,103,10,93,0,retrospective or mixed,
+AFC East,Timor-Leste,TLS,2026-01-01,20,10,0,0,0,0,0,0,0,0,0,0,0,0,0,20,0,retrospective or mixed,
+AFC East,Timor-Leste,TLS,2026-07-01,20,10,0,0,0,0,0,0,0,0,0,0,0,0,0,20,0,retrospective or mixed,
+AFC East,Vietnam,VIE,2026-01-01,40,14,0,0,34,0,32,34,0,0,0,0,3,40,14,26,0,retrospective or mixed,
+AFC East,Vietnam,VIE,2026-07-01,40,12,0,0,33,0,31,33,0,0,0,0,3,40,16,24,0,retrospective or mixed,
+AFC West,Afghanistan,AFG,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,July only
+AFC West,Afghanistan,AFG,2026-07-01,10,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,0,retrospective or mixed,July only
+AFC West,Bahrain,BHR,2026-01-01,24,12,0,0,12,0,0,12,0,0,0,3,0,0,0,24,0,retrospective or mixed,
+AFC West,Bahrain,BHR,2026-07-01,24,12,0,0,12,0,0,12,0,0,0,3,0,0,0,24,0,retrospective or mixed,
+AFC West,Iran,IRN,2026-01-01,62,28,0,0,27,0,16,27,0,0,0,6,0,0,1,61,0,retrospective or mixed,
+AFC West,Iran,IRN,2026-07-01,62,28,0,0,27,0,16,27,0,0,0,6,0,0,1,61,0,retrospective or mixed,
+AFC West,Iraq,IRQ,2026-01-01,60,20,0,0,23,0,20,23,0,0,0,8,0,0,14,46,0,retrospective or mixed,
+AFC West,Iraq,IRQ,2026-07-01,60,20,0,0,23,0,20,23,0,0,0,8,0,0,14,46,0,retrospective or mixed,
+AFC West,Jordan,JOR,2026-01-01,24,14,0,0,18,0,10,18,0,0,0,3,0,0,0,24,0,retrospective or mixed,
+AFC West,Jordan,JOR,2026-07-01,22,12,0,0,19,0,10,19,0,0,0,3,0,0,0,22,0,retrospective or mixed,
+AFC West,Kuwait,KUW,2026-01-01,18,8,0,0,12,0,10,12,0,0,0,5,0,0,0,18,0,retrospective or mixed,
+AFC West,Kuwait,KUW,2026-07-01,19,7,0,0,12,0,10,12,0,0,0,5,0,0,0,19,0,retrospective or mixed,
+AFC West,Kyrgyzstan,KGZ,2026-01-01,28,12,0,0,0,0,0,0,0,0,0,5,0,0,1,27,0,retrospective or mixed,
+AFC West,Kyrgyzstan,KGZ,2026-07-01,28,12,0,0,0,0,0,0,0,0,0,5,0,0,1,27,0,retrospective or mixed,
+AFC West,Lebanon,LBN,2026-01-01,23,12,0,0,22,0,11,11,0,0,0,4,0,0,0,23,0,retrospective or mixed,
+AFC West,Lebanon,LBN,2026-07-01,24,12,0,0,21,0,11,10,0,0,0,4,0,0,0,24,0,retrospective or mixed,
+AFC West,Oman,OMA,2026-01-01,22,8,0,0,9,0,7,9,0,0,0,14,0,0,0,22,0,retrospective or mixed,
+AFC West,Oman,OMA,2026-07-01,23,9,0,0,8,0,6,8,0,0,0,12,0,0,0,23,0,retrospective or mixed,
+AFC West,Pakistan,PAK,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+AFC West,Pakistan,PAK,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+AFC West,Palestine,PLE,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+AFC West,Palestine,PLE,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+AFC West,Qatar,QAT,2026-01-01,20,0,0,0,12,0,12,12,0,0,0,19,0,0,1,19,0,retrospective or mixed,Feeder pathway unconfirmed
+AFC West,Qatar,QAT,2026-07-01,23,0,0,0,12,0,12,12,0,0,0,19,0,0,1,22,0,retrospective or mixed,Feeder pathway unconfirmed
+AFC West,Saudi Arabia,KSA,2026-01-01,108,40,0,0,86,0,18,86,0,0,0,18,5,0,9,99,0,retrospective or mixed,
+AFC West,Saudi Arabia,KSA,2026-07-01,108,40,0,0,88,0,18,88,0,0,0,18,5,0,9,99,0,retrospective or mixed,
+AFC West,Syria,SYR,2026-01-01,44,28,0,0,0,0,0,0,0,0,0,3,0,0,0,44,0,retrospective or mixed,
+AFC West,Syria,SYR,2026-07-01,54,40,0,0,0,0,0,0,0,0,0,3,0,0,0,54,0,retrospective or mixed,
+AFC West,Tajikistan,TJK,2026-01-01,27,15,0,0,11,0,11,8,0,0,0,3,0,0,0,27,0,retrospective or mixed,
+AFC West,Tajikistan,TJK,2026-07-01,27,15,0,0,11,0,11,8,0,0,0,3,0,0,0,27,0,retrospective or mixed,
+AFC West,Turkmenistan,TKM,2026-01-01,23,15,0,0,8,0,8,8,0,0,0,8,0,0,0,23,0,retrospective or mixed,Incomplete zones. Final round separate
+AFC West,Turkmenistan,TKM,2026-07-01,23,15,0,0,8,0,8,8,0,0,0,8,0,0,0,23,0,retrospective or mixed,Incomplete zones. Final round separate
+AFC West,United Arab Emirates,UAE,2026-01-01,43,14,0,0,40,0,11,40,0,0,0,13,0,0,4,39,0,retrospective or mixed,
+AFC West,United Arab Emirates,UAE,2026-07-01,45,16,0,0,42,0,11,42,0,0,0,13,0,0,4,41,0,retrospective or mixed,
+AFC West,Uzbekistan,UZB,2026-01-01,58,29,0,0,16,0,0,16,0,0,0,19,0,0,0,58,0,retrospective or mixed,
+AFC West,Uzbekistan,UZB,2026-07-01,58,29,0,0,16,0,0,16,0,0,0,19,0,0,0,58,0,retrospective or mixed,
+AFC West,Yemen,YEM,2026-01-01,27,17,0,0,0,0,0,0,0,0,0,0,0,0,0,27,0,retrospective or mixed,January tournament only for tier 2
+AFC West,Yemen,YEM,2026-07-01,14,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,0,retrospective or mixed,January tournament only for tier 2
+CAF,Algeria,ALG,2026-01-01,143,95,0,0,48,0,0,48,0,0,0,0,0,7,5,138,0,retrospective or mixed,
+CAF,Algeria,ALG,2026-07-01,144,96,0,0,46,0,0,46,0,0,0,0,0,7,5,139,0,retrospective or mixed,
+CAF,Angola,ANG,2026-01-01,34,18,0,0,16,0,0,16,0,0,0,0,0,5,2,32,0,retrospective or mixed,
+CAF,Angola,ANG,2026-07-01,39,23,0,0,14,0,0,14,0,0,0,0,0,5,2,37,0,retrospective or mixed,
+CAF,Benin,BEN,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Benin,BEN,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Botswana,BOT,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Botswana,BOT,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Burkina Faso,BFA,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Burkina Faso,BFA,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Burundi,BDI,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Burundi,BDI,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Cameroon,CMR,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Cameroon,CMR,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Cape Verde,CPV,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Cape Verde,CPV,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Central African Republic,CTA,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Central African Republic,CTA,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Chad,CHA,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Chad,CHA,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Comoros,COM,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Comoros,COM,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Congo,CGO,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Congo,CGO,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,DR Congo,COD,2026-01-01,82,53,0,0,0,0,0,0,0,0,0,0,0,5,2,80,0,retrospective or mixed,Provisional draw after two reinstatements
+CAF,DR Congo,COD,2026-07-01,71,45,0,0,0,0,0,0,0,0,0,0,0,5,2,69,0,retrospective or mixed,Provisional draw after two reinstatements
+CAF,Djibouti,DJI,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Djibouti,DJI,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Egypt,EGY,2026-01-01,124,85,0,0,21,0,0,21,0,0,0,0,0,4,8,116,0,retrospective or mixed,Check regional group completeness
+CAF,Egypt,EGY,2026-07-01,109,69,0,0,21,0,0,21,0,0,0,0,0,4,8,101,0,retrospective or mixed,Check regional group completeness
+CAF,Equatorial Guinea,EQG,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Equatorial Guinea,EQG,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Eritrea,ERI,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Eritrea,ERI,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Eswatini,SWZ,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Eswatini,SWZ,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Ethiopia,ETH,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Ethiopia,ETH,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Gabon,GAB,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Gabon,GAB,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Ghana,GHA,2026-01-01,66,48,0,0,18,0,0,18,0,0,0,0,0,2,13,53,0,retrospective or mixed,
+CAF,Ghana,GHA,2026-07-01,66,48,0,0,17,0,0,17,0,0,0,0,0,2,13,53,0,retrospective or mixed,
+CAF,Guinea,GUI,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Guinea,GUI,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Guinea-Bissau,GNB,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Guinea-Bissau,GNB,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Ivory Coast,CIV,2026-01-01,44,28,0,0,0,0,0,0,0,0,0,0,0,2,1,43,0,retrospective or mixed,
+CAF,Ivory Coast,CIV,2026-07-01,44,28,0,0,0,0,0,0,0,0,0,0,0,2,1,43,0,retrospective or mixed,
+CAF,Kenya,KEN,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Kenya,KEN,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Lesotho,LES,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Lesotho,LES,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Liberia,LBR,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Liberia,LBR,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Libya,LBY,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Libya,LBY,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Madagascar,MAD,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Madagascar,MAD,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Malawi,MWI,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Malawi,MWI,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Mali,MLI,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Mali,MLI,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Mauritania,MTN,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Mauritania,MTN,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Mauritius,MRI,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Mauritius,MRI,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Morocco,MAR,2026-01-01,48,16,0,0,32,0,0,32,0,0,0,0,0,4,10,38,0,retrospective or mixed,
+CAF,Morocco,MAR,2026-07-01,48,16,0,0,32,0,0,32,0,0,0,0,0,4,10,38,0,retrospective or mixed,
+CAF,Mozambique,MOZ,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Mozambique,MOZ,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Namibia,NAM,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Namibia,NAM,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Niger,NIG,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Niger,NIG,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Nigeria,NGA,2026-01-01,54,34,0,0,19,0,0,19,0,0,0,0,0,2,18,36,0,retrospective or mixed,
+CAF,Nigeria,NGA,2026-07-01,54,34,0,0,19,0,0,19,0,0,0,0,0,2,18,36,0,retrospective or mixed,
+CAF,Rwanda,RWA,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Rwanda,RWA,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Réunion,REU,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Réunion,REU,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Senegal,SEN,2026-01-01,32,16,0,0,0,0,0,0,0,0,0,0,0,2,2,30,0,retrospective or mixed,
+CAF,Senegal,SEN,2026-07-01,32,16,0,0,0,0,0,0,0,0,0,0,0,2,2,30,0,retrospective or mixed,
+CAF,Seychelles,SEY,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Seychelles,SEY,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Sierra Leone,SLE,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Sierra Leone,SLE,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Somalia,SOM,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Somalia,SOM,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,South Africa,RSA,2026-01-01,229,197,0,0,16,0,0,16,0,0,0,0,0,7,7,222,0,retrospective or mixed,Partial provinces and unresolved combined name
+CAF,South Africa,RSA,2026-07-01,236,204,0,0,16,0,0,16,0,0,0,0,0,7,7,229,0,retrospective or mixed,Partial provinces and unresolved combined name
+CAF,South Sudan,SSD,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,South Sudan,SSD,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Sudan,SDN,2026-01-01,26,0,0,0,0,0,0,0,0,0,0,0,0,2,1,25,0,retrospective or mixed,December qualifying draw cannot establish either start
+CAF,Sudan,SDN,2026-07-01,26,0,0,0,0,0,0,0,0,0,0,0,0,2,1,25,0,retrospective or mixed,December qualifying draw cannot establish either start
+CAF,São Tomé and Príncipe,STP,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,São Tomé and Príncipe,STP,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Tanzania,TAN,2026-01-01,32,16,0,0,16,0,0,16,0,0,0,0,0,4,17,15,0,retrospective or mixed,
+CAF,Tanzania,TAN,2026-07-01,32,16,0,0,16,0,0,16,0,0,0,0,0,4,17,15,0,retrospective or mixed,
+CAF,The Gambia,GAM,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,The Gambia,GAM,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Togo,TOG,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Togo,TOG,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Tunisia,TUN,2026-01-01,100,56,0,0,16,0,0,16,0,0,0,0,0,5,6,94,0,retrospective or mixed,
+CAF,Tunisia,TUN,2026-07-01,100,56,0,0,16,0,0,16,0,0,0,0,0,5,6,94,0,retrospective or mixed,
+CAF,Uganda,UGA,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Uganda,UGA,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Zambia,ZAM,2026-01-01,35,17,0,0,18,0,0,18,0,0,0,0,0,4,2,33,0,retrospective or mixed,
+CAF,Zambia,ZAM,2026-07-01,40,20,0,0,18,0,0,18,0,0,0,0,0,4,2,38,0,retrospective or mixed,
+CAF,Zanzibar,ZAN,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Zanzibar,ZAN,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Zimbabwe,ZIM,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CAF,Zimbabwe,ZIM,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+CONMEBOL,Argentina,ARG,2026-01-01,481,360,0,0,381,481,481,0,0,0,0,0,0,143,98,383,23,retrospective or mixed,
+CONMEBOL,Argentina,ARG,2026-07-01,153,28,0,0,151,153,153,0,0,0,0,0,0,141,90,63,0,retrospective or mixed,
+CONMEBOL,Bolivia,BOL,2026-01-01,135,86,0,0,16,85,85,0,0,0,0,0,0,15,2,133,2,retrospective or mixed,Four departmental fields and partial Tarija
+CONMEBOL,Bolivia,BOL,2026-07-01,135,86,0,0,16,85,85,0,0,0,0,0,0,15,2,133,2,retrospective or mixed,Four departmental fields and partial Tarija
+CONMEBOL,Brazil,BRA,2026-01-01,320,116,0,0,219,214,214,188,0,0,0,0,0,186,87,233,17,retrospective or mixed,"State fields, no national tier 5"
+CONMEBOL,Brazil,BRA,2026-07-01,320,116,0,0,219,214,214,188,0,0,0,0,0,186,87,233,17,retrospective or mixed,"State fields, no national tier 5"
+CONMEBOL,Chile,CHI,2026-01-01,46,14,0,0,46,32,32,0,0,0,0,0,0,21,14,32,0,retrospective or mixed,
+CONMEBOL,Chile,CHI,2026-07-01,46,14,0,0,46,32,32,0,0,0,0,0,0,21,14,32,0,retrospective or mixed,
+CONMEBOL,Colombia,COL,2026-01-01,233,0,0,0,36,36,36,0,0,0,0,0,0,16,7,226,0,retrospective or mixed,Amateur coverage incomplete
+CONMEBOL,Colombia,COL,2026-07-01,233,0,0,0,36,36,36,0,0,0,0,0,0,16,7,226,0,retrospective or mixed,Amateur coverage incomplete
+CONMEBOL,Ecuador,ECU,2026-01-01,255,48,0,0,28,28,28,0,0,0,0,0,0,15,6,249,1,retrospective or mixed,Provincial rosters incomplete
+CONMEBOL,Ecuador,ECU,2026-07-01,255,48,0,0,28,28,28,0,0,0,0,0,0,15,6,249,1,retrospective or mixed,Provincial rosters incomplete
+CONMEBOL,Paraguay,PAR,2026-01-01,59,31,0,0,45,45,45,0,0,0,0,0,0,12,2,57,0,retrospective or mixed,
+CONMEBOL,Paraguay,PAR,2026-07-01,59,31,0,0,45,45,45,0,0,0,0,0,0,12,2,57,0,retrospective or mixed,
+CONMEBOL,Peru,PER,2026-01-01,72,37,0,0,72,72,72,0,0,0,0,0,0,17,10,62,0,retrospective or mixed,
+CONMEBOL,Peru,PER,2026-07-01,72,37,0,0,72,72,72,0,0,0,0,0,0,17,10,62,0,retrospective or mixed,
+CONMEBOL,Uruguay,URU,2026-01-01,59,29,0,0,58,59,59,0,0,0,0,0,0,18,16,43,0,retrospective or mixed,
+CONMEBOL,Uruguay,URU,2026-07-01,59,29,0,0,58,59,59,0,0,0,0,0,0,18,16,43,0,retrospective or mixed,
+CONMEBOL,Venezuela,VEN,2026-01-01,38,0,0,0,31,31,31,0,0,0,0,0,0,13,3,35,0,retrospective or mixed,Amateur coverage incomplete
+CONMEBOL,Venezuela,VEN,2026-07-01,38,0,0,0,31,31,31,0,0,0,0,0,0,13,3,35,0,retrospective or mixed,Amateur coverage incomplete
+Concacaf,Anguilla,AIA,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,Anguilla,AIA,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,Antigua and Barbuda,ATG,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,Antigua and Barbuda,ATG,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,Aruba,ARU,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,Aruba,ARU,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,Bahamas,BAH,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,Bahamas,BAH,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,Barbados,BRB,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,Barbados,BRB,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,Belize,BLZ,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,Belize,BLZ,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,Bermuda,BER,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,Bermuda,BER,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,Bonaire,BON,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,Bonaire,BON,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,British Virgin Islands,VGB,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,British Virgin Islands,VGB,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,Canada,CAN,2026-01-01,131,0,0,0,65,0,18,16,0,0,0,0,0,82,3,128,85,retrospective or mixed,Separate systems. Do not infer automatic promotion
+Concacaf,Canada,CAN,2026-07-01,131,0,0,0,65,0,18,16,0,0,0,0,0,82,3,128,85,retrospective or mixed,Separate systems. Do not infer automatic promotion
+Concacaf,Cayman Islands,CAY,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,Cayman Islands,CAY,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,Costa Rica,CRC,2026-01-01,56,30,0,0,56,0,10,10,0,0,0,0,0,56,5,51,23,retrospective or mixed,Two replacements applied. Group D needs confirmation
+Concacaf,Costa Rica,CRC,2026-07-01,54,29,0,0,43,0,11,10,0,0,0,0,0,54,4,50,23,retrospective or mixed,Two replacements applied. Group D needs confirmation
+Concacaf,Cuba,CUB,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,Cuba,CUB,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,Curaçao,CUW,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,Curaçao,CUW,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,Dominica,DMA,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,Dominica,DMA,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,Dominican Republic,DOM,2026-01-01,28,18,0,0,10,0,10,10,0,0,0,0,0,28,0,28,11,retrospective or mixed,U23 coverage unresolved
+Concacaf,Dominican Republic,DOM,2026-07-01,26,18,0,0,9,0,9,9,0,0,0,0,0,24,0,26,10,retrospective or mixed,U23 coverage unresolved
+Concacaf,El Salvador,SLV,2026-01-01,58,32,0,0,13,0,13,13,0,0,0,0,0,26,1,57,19,retrospective or mixed,Check restructured feeder system
+Concacaf,El Salvador,SLV,2026-07-01,36,0,0,0,12,0,12,12,0,0,0,0,0,16,1,35,16,retrospective or mixed,Check restructured feeder system
+Concacaf,French Guiana,GUF,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,French Guiana,GUF,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,Grenada,GRN,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,Grenada,GRN,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,Guadeloupe,GLP,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,Guadeloupe,GLP,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,Guatemala,GUA,2026-01-01,72,40,0,0,70,0,70,34,0,0,0,0,0,72,5,67,34,retrospective or mixed,
+Concacaf,Guatemala,GUA,2026-07-01,72,40,0,0,69,0,69,33,0,0,0,0,0,72,5,67,33,retrospective or mixed,
+Concacaf,Guyana,GUY,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,Guyana,GUY,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,Haiti,HAI,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,Haiti,HAI,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,Honduras,HON,2026-01-01,62,16,0,0,43,0,42,42,0,0,0,0,0,13,0,62,24,retrospective or mixed,Partial January regional evidence
+Concacaf,Honduras,HON,2026-07-01,46,0,0,0,46,0,46,46,0,0,0,0,0,13,0,46,20,retrospective or mixed,Partial January regional evidence
+Concacaf,Jamaica,JAM,2026-01-01,32,18,0,0,22,0,16,15,0,0,0,0,0,32,0,32,13,retrospective or mixed,
+Concacaf,Jamaica,JAM,2026-07-01,30,16,0,0,20,0,14,13,0,0,0,0,0,30,0,30,12,retrospective or mixed,
+Concacaf,Martinique,MTQ,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,Martinique,MTQ,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,Mexico,MEX,2026-01-01,324,240,0,0,324,0,306,306,0,0,0,0,0,324,22,302,194,retrospective or mixed,
+Concacaf,Mexico,MEX,2026-07-01,328,246,0,0,328,0,310,310,0,0,0,0,0,328,22,306,208,retrospective or mixed,
+Concacaf,Montserrat,MSR,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,Montserrat,MSR,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,Nicaragua,NCA,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,Nicaragua,NCA,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,Panama,PAN,2026-01-01,60,24,0,0,18,0,12,12,0,0,0,0,0,33,2,58,27,retrospective or mixed,
+Concacaf,Panama,PAN,2026-07-01,60,24,0,0,19,0,12,12,0,0,0,0,0,36,2,58,27,retrospective or mixed,
+Concacaf,Puerto Rico,PUR,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,Puerto Rico,PUR,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,Saint Kitts and Nevis,SKN,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,Saint Kitts and Nevis,SKN,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,Saint Lucia,LCA,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,Saint Lucia,LCA,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,Saint Vincent and the Grenadines,VIN,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,Saint Vincent and the Grenadines,VIN,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,Saint-Martin,SMA,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,Saint-Martin,SMA,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,Sint Maarten,SXM,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,Sint Maarten,SXM,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,Suriname,SUR,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,Suriname,SUR,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,Trinidad and Tobago,TRI,2026-01-01,32,20,0,0,15,0,13,11,0,0,0,0,0,32,0,32,11,retrospective or mixed,Await new second tier list
+Concacaf,Trinidad and Tobago,TRI,2026-07-01,13,0,0,0,10,0,10,10,0,0,0,0,0,13,0,13,9,retrospective or mixed,Await new second tier list
+Concacaf,Turks and Caicos Islands,TCA,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,Turks and Caicos Islands,TCA,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,U.S. Virgin Islands,VIR,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,U.S. Virgin Islands,VIR,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Index only. No mapped domestic roster
+Concacaf,United States,USA,2026-01-01,102,0,0,0,102,0,17,99,0,0,0,0,0,102,38,64,59,retrospective or mixed,Separate systems. Do not infer automatic promotion
+Concacaf,United States,USA,2026-07-01,102,0,0,0,102,0,17,99,0,0,0,0,0,102,38,64,59,retrospective or mixed,Separate systems. Do not infer automatic promotion
+OFC,American Samoa,ASA,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,No assigned 2026 field
+OFC,American Samoa,ASA,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,No assigned 2026 field
+OFC,Cook Islands,COK,2026-01-01,6,0,0,0,1,0,1,0,0,0,0,0,3,0,0,6,0,retrospective or mixed,
+OFC,Cook Islands,COK,2026-07-01,6,0,0,0,1,0,1,0,0,0,0,0,3,0,0,6,0,retrospective or mixed,
+OFC,Fiji,FIJ,2026-01-01,20,10,0,0,20,0,20,0,0,0,0,0,5,0,1,19,0,retrospective or mixed,
+OFC,Fiji,FIJ,2026-07-01,20,10,10,0,20,0,20,0,0,0,0,0,5,0,1,19,0,retrospective or mixed,
+OFC,Kiribati,KIR,2026-01-01,14,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,0,retrospective or mixed,Associate reference
+OFC,Kiribati,KIR,2026-07-01,14,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,0,retrospective or mixed,Associate reference
+OFC,New Caledonia,NCL,2026-01-01,46,36,0,0,4,0,4,0,0,0,1,0,5,0,0,46,0,retrospective or mixed,
+OFC,New Caledonia,NCL,2026-07-01,46,36,10,0,4,0,4,0,0,0,1,0,5,0,0,46,0,retrospective or mixed,
+OFC,New Zealand,NZL,2026-01-01,79,47,0,0,73,0,73,0,0,0,10,0,3,0,26,53,0,retrospective or mixed,
+OFC,New Zealand,NZL,2026-07-01,79,47,32,0,73,0,73,0,0,0,10,0,3,0,26,53,0,retrospective or mixed,
+OFC,Papua New Guinea,PNG,2026-01-01,12,0,0,0,1,0,1,1,0,0,0,0,3,0,0,12,0,retrospective or mixed,Feeder pathway unconfirmed
+OFC,Papua New Guinea,PNG,2026-07-01,12,0,12,0,1,0,1,1,0,0,0,0,3,0,0,12,0,dated evidence,Feeder pathway unconfirmed
+OFC,Samoa,SAM,2026-01-01,10,0,0,0,1,0,1,0,0,0,0,0,4,0,0,10,0,retrospective or mixed,
+OFC,Samoa,SAM,2026-07-01,10,0,0,0,1,0,1,0,0,0,0,0,4,0,0,10,0,retrospective or mixed,
+OFC,Solomon Islands,SOL,2026-01-01,10,0,0,0,8,0,8,0,0,0,0,0,2,0,0,10,0,retrospective or mixed,Feeder pathway unconfirmed
+OFC,Solomon Islands,SOL,2026-07-01,10,0,10,0,8,0,8,0,0,0,0,0,2,0,0,10,0,dated evidence,Feeder pathway unconfirmed
+OFC,Tahiti,TAH,2026-01-01,37,13,10,0,2,0,2,0,0,0,3,0,3,0,0,37,0,retrospective or mixed,Eight phase two places unresolved
+OFC,Tahiti,TAH,2026-07-01,24,12,0,0,2,0,2,0,0,0,3,0,3,0,0,24,0,retrospective or mixed,Eight phase two places unresolved
+OFC,Tonga,TGA,2026-01-01,8,0,0,0,1,0,1,0,0,0,0,0,1,0,0,8,0,retrospective or mixed,
+OFC,Tonga,TGA,2026-07-01,8,0,0,0,1,0,1,0,0,0,0,0,1,0,0,8,0,retrospective or mixed,
+OFC,Tuvalu,TUV,2026-01-01,7,0,0,0,0,0,0,0,0,0,0,0,0,0,1,6,0,retrospective or mixed,Associate reference
+OFC,Tuvalu,TUV,2026-07-01,7,0,0,0,0,0,0,0,0,0,0,0,0,0,1,6,0,retrospective or mixed,Associate reference
+OFC,Vanuatu,VAN,2026-01-01,37,18,12,0,10,0,10,0,0,0,0,0,4,0,0,37,0,retrospective or mixed,Regional opening cup archived separately
+OFC,Vanuatu,VAN,2026-07-01,8,0,8,0,8,0,8,0,0,0,0,0,1,0,0,8,0,dated evidence,Regional opening cup archived separately
+UEFA East,Bosnia and Herzegovina,BIH,2026-01-01,181,56,125,0,10,0,0,0,0,0,0,0,0,0,39,142,0,retrospective or mixed,
+UEFA East,Bosnia and Herzegovina,BIH,2026-07-01,189,60,26,0,61,2,2,2,1,0,0,0,0,0,27,162,0,retrospective or mixed,
+UEFA East,Bulgaria,BUL,2026-01-01,463,364,99,0,2,0,0,0,0,0,12,0,0,0,48,415,0,retrospective or mixed,
+UEFA East,Bulgaria,BUL,2026-07-01,442,344,32,0,3,1,1,1,1,0,6,0,0,0,41,401,0,retrospective or mixed,
+UEFA East,Croatia,CRO,2026-01-01,118,80,38,0,1,1,1,1,1,0,0,0,0,0,26,92,1,retrospective or mixed,
+UEFA East,Croatia,CRO,2026-07-01,122,80,26,0,1,1,1,1,1,0,1,0,0,0,26,96,1,retrospective or mixed,
+UEFA East,Czech Republic,CZE,2026-01-01,180,96,84,0,0,0,0,0,0,0,21,0,0,0,87,93,0,retrospective or mixed,
+UEFA East,Czech Republic,CZE,2026-07-01,178,96,32,0,0,0,0,0,0,0,11,0,0,0,62,116,0,retrospective or mixed,
+UEFA East,Denmark,DEN,2026-01-01,148,65,48,0,12,0,12,12,0,0,4,0,0,0,58,90,0,retrospective or mixed,
+UEFA East,Denmark,DEN,2026-07-01,141,57,48,0,12,0,12,12,0,0,3,0,0,0,55,86,0,retrospective or mixed,
+UEFA East,Greece,GRE,2026-01-01,560,453,34,0,0,0,0,0,0,0,3,0,0,0,35,525,0,retrospective or mixed,
+UEFA East,Greece,GRE,2026-07-01,758,615,30,0,0,0,0,0,0,0,3,0,0,0,36,722,0,retrospective or mixed,
+UEFA East,Hungary,HUN,2026-01-01,359,267,92,0,0,0,0,0,0,0,14,0,0,0,92,267,0,retrospective or mixed,
+UEFA East,Hungary,HUN,2026-07-01,354,262,28,0,1,1,1,1,0,0,6,0,0,0,60,294,0,retrospective or mixed,
+UEFA East,Iceland,ISL,2026-01-01,48,12,24,0,0,0,0,0,0,0,0,0,0,0,25,23,0,retrospective or mixed,
+UEFA East,Iceland,ISL,2026-07-01,48,12,24,0,0,0,0,0,0,0,0,0,0,0,25,23,0,retrospective or mixed,
+UEFA East,Norway,NOR,2026-01-01,409,265,60,0,16,0,16,16,0,0,0,0,0,0,85,324,0,retrospective or mixed,
+UEFA East,Norway,NOR,2026-07-01,409,265,60,0,16,0,16,16,0,0,0,0,0,0,85,324,0,retrospective or mixed,
+UEFA East,Poland,POL,2026-01-01,406,280,126,0,0,0,0,0,0,0,14,0,0,0,135,271,0,retrospective or mixed,
+UEFA East,Poland,POL,2026-07-01,402,276,126,0,0,0,0,0,0,0,13,0,0,0,125,277,0,retrospective or mixed,
+UEFA East,Romania,ROU,2026-01-01,713,579,38,0,3,3,3,3,3,0,0,0,0,0,45,668,0,retrospective or mixed,
+UEFA East,Romania,ROU,2026-07-01,697,563,38,0,5,4,5,5,4,0,0,0,0,0,45,652,0,retrospective or mixed,
+UEFA East,Russia,RUS,2026-01-01,223,111,34,0,0,0,0,0,0,0,0,0,0,0,46,177,1,retrospective or mixed,
+UEFA East,Russia,RUS,2026-07-01,220,111,34,0,0,0,0,0,0,0,0,0,0,0,44,176,1,retrospective or mixed,
+UEFA East,Serbia,SRB,2026-01-01,240,146,32,0,2,2,2,2,1,0,0,0,0,0,34,206,0,retrospective or mixed,
+UEFA East,Serbia,SRB,2026-07-01,232,140,30,0,2,2,2,2,0,0,0,0,0,0,32,200,0,retrospective or mixed,
+UEFA East,Slovakia,SVK,2026-01-01,132,60,72,0,1,1,1,1,1,0,9,0,0,0,43,89,0,retrospective or mixed,
+UEFA East,Slovakia,SVK,2026-07-01,132,60,28,0,0,0,0,0,0,0,7,0,0,0,36,96,0,retrospective or mixed,
+UEFA East,Sweden,SWE,2026-01-01,292,144,64,0,16,0,16,16,0,0,0,0,0,0,77,215,0,retrospective or mixed,
+UEFA East,Sweden,SWE,2026-07-01,292,144,64,0,16,0,16,16,0,0,0,0,0,0,77,215,0,retrospective or mixed,
+UEFA East,Turkey,TUR,2026-01-01,284,145,38,0,0,0,0,0,0,0,0,0,0,0,74,210,0,retrospective or mixed,
+UEFA East,Turkey,TUR,2026-07-01,278,150,38,0,0,0,0,0,0,0,0,0,0,0,73,205,0,retrospective or mixed,
+UEFA East,Ukraine,UKR,2026-01-01,73,19,32,0,27,1,1,1,1,0,2,0,0,0,35,38,0,retrospective or mixed,
+UEFA East,Ukraine,UKR,2026-07-01,67,17,32,0,25,2,2,2,1,0,2,0,0,0,32,35,0,retrospective or mixed,
+UEFA West,Austria,AUT,2026-01-01,217,140,77,0,13,1,13,13,1,0,16,35,6,0,80,137,0,retrospective or mixed,
+UEFA West,Austria,AUT,2026-07-01,233,142,28,0,13,1,13,13,1,0,17,35,6,0,81,152,0,retrospective or mixed,
+UEFA West,Belgium,BEL,2026-01-01,176,65,33,0,0,0,0,0,0,0,11,2,22,0,41,135,0,retrospective or mixed,
+UEFA West,Belgium,BEL,2026-07-01,176,65,33,0,0,0,0,0,0,0,13,2,23,0,42,134,0,retrospective or mixed,
+UEFA West,England,ENG,2026-01-01,746,318,428,0,675,371,657,628,62,459,0,0,98,0,462,284,0,retrospective or mixed,
+UEFA West,England,ENG,2026-07-01,745,317,428,0,672,367,650,620,62,455,0,0,98,0,459,286,0,retrospective or mixed,
+UEFA West,France,FRA,2026-01-01,531,318,101,0,112,84,112,99,2,0,83,0,24,0,245,286,0,retrospective or mixed,
+UEFA West,France,FRA,2026-07-01,531,317,54,0,138,96,138,110,2,0,83,0,24,0,246,285,0,retrospective or mixed,
+UEFA West,Germany,GER,2026-01-01,970,587,146,0,548,20,548,548,23,156,74,59,21,0,281,689,0,retrospective or mixed,
+UEFA West,Germany,GER,2026-07-01,969,583,147,0,424,20,424,424,23,158,70,60,20,0,273,696,0,retrospective or mixed,
+UEFA West,Italy,ITA,2026-01-01,733,471,262,0,249,74,215,81,46,262,4,0,55,0,259,474,0,retrospective or mixed,
+UEFA West,Italy,ITA,2026-07-01,725,463,100,0,253,72,219,79,44,243,4,0,54,0,242,483,0,retrospective or mixed,
+UEFA West,Netherlands,NED,2026-01-01,268,112,92,0,63,0,63,0,0,0,7,0,40,0,94,174,0,retrospective or mixed,
+UEFA West,Netherlands,NED,2026-07-01,268,112,56,0,57,0,57,0,0,0,7,0,45,0,94,174,0,retrospective or mixed,
+UEFA West,Portugal,POR,2026-01-01,394,282,56,0,18,18,20,18,0,0,19,37,19,0,111,283,0,retrospective or mixed,
+UEFA West,Portugal,POR,2026-07-01,396,284,56,0,18,18,20,18,0,0,17,36,19,0,110,286,0,retrospective or mixed,
+UEFA West,Spain,ESP,2026-01-01,1041,545,172,0,449,205,449,173,0,0,101,0,83,0,252,789,0,retrospective or mixed,
+UEFA West,Spain,ESP,2026-07-01,1040,544,172,0,431,202,431,169,0,0,99,0,81,0,249,791,0,retrospective or mixed,
+UEFA West,Switzerland,SUI,2026-01-01,158,70,88,0,12,0,12,12,0,0,17,26,12,0,92,66,0,retrospective or mixed,
+UEFA West,Switzerland,SUI,2026-07-01,158,70,22,0,12,0,12,12,0,0,17,26,12,0,91,67,0,retrospective or mixed,
+UEFA other,Albania,ALB,2026-01-01,62,0,62,0,2,0,2,2,0,0,0,0,0,0,27,35,0,dated evidence,
+UEFA other,Albania,ALB,2026-07-01,69,0,22,0,0,0,0,0,0,0,0,0,0,0,27,42,0,retrospective or mixed,
+UEFA other,Andorra,AND,2026-01-01,17,0,17,0,0,5,5,0,0,0,0,0,0,0,17,0,0,dated evidence,
+UEFA other,Andorra,AND,2026-07-01,17,0,17,0,0,5,5,0,0,0,0,0,0,0,17,0,0,dated evidence,
+UEFA other,Armenia,ARM,2026-01-01,26,0,26,0,0,0,0,0,0,0,0,0,0,0,24,2,0,dated evidence,
+UEFA other,Armenia,ARM,2026-07-01,26,0,26,0,2,1,2,2,2,0,0,0,0,0,24,2,0,dated evidence,
+UEFA other,Azerbaijan,AZE,2026-01-01,34,0,34,0,0,0,0,0,0,0,0,0,0,0,20,14,0,dated evidence,
+UEFA other,Azerbaijan,AZE,2026-07-01,34,0,22,0,0,0,0,0,0,0,0,0,0,0,20,14,0,retrospective or mixed,
+UEFA other,Belarus,BLR,2026-01-01,34,0,34,0,0,14,14,0,0,0,0,0,0,0,31,3,0,dated evidence,
+UEFA other,Belarus,BLR,2026-07-01,34,0,34,0,0,14,14,0,0,0,0,0,0,0,31,3,0,dated evidence,
+UEFA other,Cyprus,CYP,2026-01-01,62,0,62,0,2,0,1,2,0,0,0,0,0,0,60,2,0,dated evidence,
+UEFA other,Cyprus,CYP,2026-07-01,62,0,30,0,3,0,2,3,1,0,0,0,0,0,56,6,0,retrospective or mixed,
+UEFA other,Estonia,EST,2026-01-01,73,0,73,0,0,10,10,0,0,0,0,0,0,0,66,7,0,dated evidence,
+UEFA other,Estonia,EST,2026-07-01,73,0,73,0,0,10,10,0,0,0,0,0,0,0,66,7,0,dated evidence,
+UEFA other,Faroe Islands,FRO,2026-01-01,31,0,31,0,0,0,0,0,0,0,0,0,0,0,30,1,0,dated evidence,
+UEFA other,Faroe Islands,FRO,2026-07-01,31,0,31,0,0,0,0,0,0,0,0,0,0,0,30,1,0,dated evidence,
+UEFA other,Finland,FIN,2026-01-01,64,0,64,0,0,0,0,0,0,0,0,0,0,0,63,1,0,dated evidence,
+UEFA other,Finland,FIN,2026-07-01,64,0,64,0,0,0,0,0,0,0,0,0,0,0,63,1,0,dated evidence,
+UEFA other,Georgia,GEO,2026-01-01,52,0,52,0,0,0,0,0,0,0,0,0,0,0,31,21,0,dated evidence,
+UEFA other,Georgia,GEO,2026-07-01,52,0,52,0,0,0,0,0,0,0,0,0,0,0,31,21,0,dated evidence,
+UEFA other,Gibraltar,GIB,2026-01-01,12,0,12,0,0,0,0,0,0,0,0,0,0,0,12,0,0,dated evidence,
+UEFA other,Gibraltar,GIB,2026-07-01,11,0,11,0,0,0,0,0,0,0,0,0,0,0,11,0,0,dated evidence,
+UEFA other,Israel,ISR,2026-01-01,30,0,30,0,0,0,0,0,0,0,0,0,0,0,30,0,0,dated evidence,
+UEFA other,Israel,ISR,2026-07-01,30,0,30,0,0,0,0,0,0,0,0,0,0,0,30,0,0,dated evidence,
+UEFA other,Kazakhstan,KAZ,2026-01-01,49,0,49,0,16,14,16,16,0,0,0,0,0,0,44,5,0,dated evidence,
+UEFA other,Kazakhstan,KAZ,2026-07-01,49,0,49,0,16,14,16,16,0,0,0,0,0,0,44,5,0,dated evidence,
+UEFA other,Kosovo,KOS,2026-01-01,46,0,46,0,3,0,3,3,0,0,0,0,0,0,12,34,0,dated evidence,
+UEFA other,Kosovo,KOS,2026-07-01,47,0,28,0,5,2,5,4,1,0,0,0,0,0,12,35,0,retrospective or mixed,
+UEFA other,Latvia,LVA,2026-01-01,80,0,80,0,0,0,0,0,0,0,0,0,0,0,78,2,0,dated evidence,
+UEFA other,Latvia,LVA,2026-07-01,80,0,80,0,0,0,0,0,0,0,0,0,0,0,78,2,0,dated evidence,
+UEFA other,Liechtenstein,LIE,2026-01-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Clubs use the Swiss system
+UEFA other,Liechtenstein,LIE,2026-07-01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,unmapped,Clubs use the Swiss system
+UEFA other,Lithuania,LTU,2026-01-01,56,0,56,0,0,0,0,0,0,0,0,0,0,0,56,0,0,dated evidence,
+UEFA other,Lithuania,LTU,2026-07-01,56,0,56,0,0,0,0,0,0,0,0,0,0,0,56,0,0,dated evidence,
+UEFA other,Luxembourg,LUX,2026-01-01,32,0,32,0,3,2,3,3,1,0,0,0,0,0,32,0,0,dated evidence,
+UEFA other,Luxembourg,LUX,2026-07-01,32,0,32,0,2,1,2,2,1,0,0,0,0,0,30,2,0,dated evidence,
+UEFA other,Malta,MLT,2026-01-01,54,0,54,0,5,6,6,4,3,0,0,0,0,0,42,12,0,dated evidence,
+UEFA other,Malta,MLT,2026-07-01,53,0,28,0,5,6,6,4,3,0,0,0,0,0,41,12,0,retrospective or mixed,
+UEFA other,Moldova,MDA,2026-01-01,40,0,40,0,0,0,0,0,0,0,0,0,0,0,22,18,0,dated evidence,
+UEFA other,Moldova,MDA,2026-07-01,34,0,19,0,0,0,0,0,0,0,0,0,0,0,19,15,0,retrospective or mixed,
+UEFA other,Montenegro,MNE,2026-01-01,20,0,20,0,1,1,1,1,1,0,0,0,0,0,20,0,0,dated evidence,
+UEFA other,Montenegro,MNE,2026-07-01,20,0,20,0,2,2,2,2,2,0,0,0,0,0,19,1,0,dated evidence,
+UEFA other,North Macedonia,MKD,2026-01-01,27,0,27,0,2,2,2,2,1,0,0,0,0,0,15,12,0,dated evidence,
+UEFA other,North Macedonia,MKD,2026-07-01,24,0,24,0,2,2,2,2,2,0,0,0,0,0,14,10,0,dated evidence,
+UEFA other,Northern Ireland,NIR,2026-01-01,40,2,40,0,1,1,1,1,1,0,0,0,0,0,38,2,0,dated evidence,July tier 3 classified as feeder
+UEFA other,Northern Ireland,NIR,2026-07-01,40,12,40,0,1,1,1,1,1,0,0,0,0,0,36,4,0,dated evidence,July tier 3 classified as feeder
+UEFA other,Republic of Ireland,IRL,2026-01-01,20,0,20,0,10,9,10,10,0,0,0,0,0,0,20,0,0,dated evidence,
+UEFA other,Republic of Ireland,IRL,2026-07-01,20,0,20,0,10,9,10,10,0,0,0,0,0,0,20,0,0,dated evidence,
+UEFA other,San Marino,SMR,2026-01-01,16,0,16,0,0,0,0,0,0,0,0,0,0,0,16,0,0,dated evidence,
+UEFA other,San Marino,SMR,2026-07-01,16,0,16,0,0,0,0,0,0,0,0,0,0,0,16,0,0,dated evidence,
+UEFA other,Scotland,SCO,2026-01-01,78,0,78,0,12,4,4,12,0,0,0,0,0,0,78,0,0,dated evidence,
+UEFA other,Scotland,SCO,2026-07-01,93,0,93,0,12,4,4,12,0,0,0,0,0,0,87,6,0,dated evidence,
+UEFA other,Slovenia,SVN,2026-01-01,53,0,53,0,0,0,0,0,0,0,0,0,0,0,27,26,0,dated evidence,
+UEFA other,Slovenia,SVN,2026-07-01,54,0,54,0,2,2,2,2,1,0,0,0,0,0,25,29,0,dated evidence,
+UEFA other,Wales,WAL,2026-01-01,70,26,70,0,2,2,2,2,2,0,0,0,0,0,47,23,0,dated evidence,
+UEFA other,Wales,WAL,2026-07-01,111,63,48,0,4,4,4,4,2,0,0,0,0,0,48,63,0,retrospective or mixed,

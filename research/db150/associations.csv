@@ -4,7 +4,7 @@ AFC East,Bangladesh,BAN,20,10,,13,0,feeder 2,
 AFC East,Bhutan,BHU,13,0,,13,0,,
 AFC East,Brunei,BRU,12,0,,13,0,,
 AFC East,Cambodia,CAM,11,0,feeder 2,16,5,,
-AFC East,China PR,CHN,131,75,,131,75,,
+AFC East,China PR,CHN,136,80,,136,80,,
 AFC East,Guam,GUM,14,7,,14,7,,
 AFC East,Hong Kong,HKG,24,14,,25,14,,
 AFC East,India,IND,24,10,,25,11,,
@@ -13,20 +13,20 @@ AFC East,Japan,JPN,157,81,league 1|league 2|league 3|league 4,157,81,transition|
 AFC East,Laos,LAO,64,54,,65,54,,
 AFC East,Macau,MAC,20,10,,20,10,,
 AFC East,Malaysia,MAS,50,21,,43,17,,
-AFC East,Maldives,MDV,42,32,,39,32,,
+AFC East,Maldives,MDV,42,32,,39,29,,
 AFC East,Mongolia,MNG,18,9,,9,0,feeder 2,Interim tournament only in July
 AFC East,Myanmar,MYA,20,8,,22,10,,
 AFC East,Nepal,NEP,17,0,,17,0,,
 AFC East,North Korea,PRK,12,0,,0,0,league 1,No verified July field
 AFC East,Northern Mariana Islands,NMI,0,0,league 1,0,0,league 1,Registry hold
 AFC East,Philippines,PHI,11,0,,10,0,,
-AFC East,Singapore,SGP,8,0,parallel,18,0,,Parallel system
+AFC East,Singapore,SGP,8,0,parallel,17,0,,Parallel system
 AFC East,South Korea,KOR,154,98,,154,98,,
 AFC East,Sri Lanka,SRI,24,14,,10,0,feeder 2,
 AFC East,Taiwan (Chinese Taipei),TPE,15,7,,18,10,,
 AFC East,Thailand,THA,102,68,,103,69,,
 AFC East,Timor-Leste,TLS,20,10,,20,10,,
-AFC East,Vietnam,VIE,40,14,,40,14,,
+AFC East,Vietnam,VIE,40,14,,40,12,,
 AFC West,Afghanistan,AFG,0,0,league 1,10,0,,July only
 AFC West,Bahrain,BHR,24,12,,24,12,,
 AFC West,Iran,IRN,62,28,,62,28,,
@@ -136,7 +136,7 @@ Concacaf,Guatemala,GUA,72,40,,72,40,,
 Concacaf,Guyana,GUY,0,0,,0,0,,Index only. No mapped domestic roster
 Concacaf,Haiti,HAI,0,0,,0,0,,Index only. No mapped domestic roster
 Concacaf,Honduras,HON,62,16,,46,0,feeder 3,Partial January regional evidence
-Concacaf,Jamaica,JAM,32,18,,30,18,,
+Concacaf,Jamaica,JAM,32,18,,30,16,,
 Concacaf,Martinique,MTQ,0,0,,0,0,,Index only. No mapped domestic roster
 Concacaf,Mexico,MEX,324,240,,328,246,,
 Concacaf,Montserrat,MSR,0,0,,0,0,,Index only. No mapped domestic roster
@@ -170,9 +170,9 @@ UEFA East,Bosnia and Herzegovina,BIH,181,56,,189,60,,
 UEFA East,Bulgaria,BUL,463,364,,442,344,,
 UEFA East,Croatia,CRO,118,80,,122,80,,
 UEFA East,Czech Republic,CZE,180,96,,178,96,,
-UEFA East,Denmark,DEN,143,64,,137,56,,
+UEFA East,Denmark,DEN,148,65,,141,57,,
 UEFA East,Greece,GRE,560,453,,758,615,,
-UEFA East,Hungary,HUN,358,266,,352,261,,
+UEFA East,Hungary,HUN,359,267,,354,262,,
 UEFA East,Iceland,ISL,48,12,,48,12,,
 UEFA East,Norway,NOR,409,265,,409,265,,
 UEFA East,Poland,POL,406,280,,402,276,,
@@ -182,7 +182,7 @@ UEFA East,Serbia,SRB,240,146,,232,140,,
 UEFA East,Slovakia,SVK,132,60,,132,60,,
 UEFA East,Sweden,SWE,292,144,,292,144,,
 UEFA East,Turkey,TUR,284,145,,278,150,,
-UEFA East,Ukraine,UKR,71,18,,65,16,,
+UEFA East,Ukraine,UKR,73,19,,67,17,,
 UEFA West,Austria,AUT,217,140,,233,142,,
 UEFA West,Belgium,BEL,176,65,,176,65,,
 UEFA West,England,ENG,746,318,,745,317,,

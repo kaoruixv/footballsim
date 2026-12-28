@@ -2540,9 +2540,7 @@ CHN,Guizhou Zhucheng Athletic,12cf262a09616457a992,,0
 CHN,Guangxi Lanhang,138abfdd02eb1c31d4a1,,0
 CHN,邯郸学院赵都,1407142458b64a2944d7,,0
 CHN,南京龙胜,16472f5cf1f43d6abe04,,0
-CHN,北京鹏瑞通程,1c9a68e05f9971a8b12f,,0
 CHN,贵州飞鹰,1ef5c55dcf21598ed074,,0
-CHN,成都顶耀蜀锦,1fc570d6b42cb521b337,,0
 CHN,大连聚惺,2036c392e70c02987bf2,,0
 CHN,大连可为,20a9cc2b1c5354546499,,0
 CHN,济南林凯赛福,20f7c1b6625ca00a516b,,0
@@ -2561,12 +2559,10 @@ CHN,烟台鑫海中天,2b8516759e1428e0b94a,,0
 CHN,广西联合,2d95bba0f011e4872297,,0
 CHN,重庆瀚达,313ce63f2ba79f959bd1,,0
 CHN,黑龙江龙跃冰城,319a3fdd2b5aa49a8cde,,0
-CHN,广州联增城澳体,32514bb3d3eb77b47684,,0
 CHN,凉山鹫诺,3472e388b3b6cc8aec3b,,0
 CHN,玉树牦牛,350134dacf5235142435,,0
 CHN,四川参壹捌,36bdbe8e2f3f155867b1,,0
 CHN,上海泽天,3736e27a0a004b269a50,,0
-CHN,青海西宁昆仑,3790a44de5f065d4c67b,,0
 CHN,Wuhan Three Towns,379706b2fc33d98bf639,,0
 CHN,张家口奥峰,3a7ab6d1a58f71265443,,0
 CHN,昆山张浦竞技,3ab10ce553231e862389,,0
@@ -2641,7 +2637,6 @@ CHN,Ganzhou Ruishi,b54cb21f159d25f35e89,,0
 CHN,聊城传奇,b5a89fc45743ec963346,,0
 CHN,重庆沙坪坝笛凯,b5eabe159eb3612bbd84,,0
 CHN,厦门集美诚毅,b82a2e1390b21d3eb01b,,0
-CHN,济南泉盛山大,ba495877f865489d38c7,,0
 CHN,广州联澳体会,bb31f3c56b56ffd0a2ed,,0
 CHN,Tianjin Jinmen Tiger,bbdd7600721d217ffd41,,0
 CHN,Nantong Haimen Codion,bc1d6d0edfcf2a4b052e,,0
@@ -3466,7 +3461,6 @@ DEN,Tuse IF,5bb4024b17a2118a8f14,,0
 DEN,Nykøbing FC,5f5c892055c9d740569a,,0
 DEN,Grenaa IF,617658b933262ea125c5,,0
 DEN,Nørresundby FB,6405ed3281e7f29772df,,0
-DEN,Hvidovre IF,648176bcc2b304c740ff,"alias,parent-review",0
 DEN,B 1909,670486ec4f578c0f17cd,,0
 DEN,Allerød FK,67556ada9885145d0493,,0
 DEN,NB Bornholm,6920ecf55c527cd5d27b,,0
@@ -3516,12 +3510,9 @@ DEN,LSF,c2b525127004eaee663a,alias,0
 DEN,Aarhus Black Vipers,c5e70f0d6eda0d46e90e,,0
 DEN,Næstved I.F.,c63308d173ec12f66289,,0
 DEN,Union,c64a5c2c06b26a5d277e,,0
-DEN,Esbjerg fB,c8a1b30d1f98735e70df,"alias,parent-review",0
-DEN,Hobro IK,ca28315017b32687cc4b,"alias,parent-review",0
-DEN,Aarhus Fremad,cf022c5d32fa74597e7a,"alias,parent-review",0
 DEN,Fjordager IF,cf59fc086000610a3b87,,0
 DEN,B. Frem,d200757aa6542c6c6a2d,,0
-DEN,Næsby BK,d27554fa140ed6b50c0e,alias,0
+DEN,Næsby BK,d27554fa140ed6b50c0e,,0
 DEN,Kastrup Bk,d2b004c94c0a7f474cf6,,0
 DEN,Marstal/Rise,d41a0f24a608e618e1a9,,0
 DEN,Tarup/Paarup IF,d493fa98ab2e3578218a,,0
@@ -7958,7 +7949,7 @@ HUN,Dunakanyar SE-Szentendre,9f5ef824ddb7a4a0ec2a,,0
 HUN,HARTA SE,a00170a5f6fa6b60f0ba,,0
 HUN,JÁSZBERÉNYI FC,a0281ab6ce87dd5591bb,,0
 HUN,CVSE-Vulkánürdő,a0b024166ef9954c67eb,,0
-HUN,CREDOBUS MOSONMAGYARÓVÁR,a0c9d7ddbf7742eeb4b1,alias,0
+HUN,CREDOBUS MOSONMAGYARÓVÁR,a0c9d7ddbf7742eeb4b1,,0
 HUN,Felsőpakonyi SE,a0d800459d554b728e6d,,0
 HUN,BUDAFOKI MTE II.,a10b1e65f45f96996726,,0
 HUN,CSERKESZŐLŐI SE,a133c940eb1bc8fcab15,,0
@@ -7973,7 +7964,7 @@ HUN,KADARKÚT VSK,a6de4f937ebe80231275,,0
 HUN,Gyógyfürdő HARKÁNY,a6e8dcc88008429cbc3e,,0
 HUN,VILLÁNY TC,a70ef9e03e0c5cb341cc,,0
 HUN,Dunakanyar SE,a778471f9354fee961ee,,0
-HUN,CREDOBUS MOSONMAGYARÓVÁR,a8014ac797fee2a3cf3c,alias,0
+HUN,CREDOBUS MOSONMAGYARÓVÁR,a8014ac797fee2a3cf3c,,0
 HUN,KAKASD SE,a8be52d9008356f1f467,,0
 HUN,Gesztely FC,a8cd7762fe1b0365e0ef,,0
 HUN,SZARVASKEND SE,abccbb7f869f8ba6ca26,,0
@@ -13354,12 +13345,11 @@ SEY,Côte d'Or,83862dbd25f4fc15b31f,,0
 SEY,PTL Bazar Brothers,8f457d2c57ab02888b92,,0
 SEY,Foresters Mont Fleuri,efc9e40db66482f5a1ae,,0
 SGP,Albirex Niigata (S),1bad0c7540d97aec3c1b,,1
-SGP,South Avenue SC,230ae4240ef8b32ac8dd,alias,1
 SGP,Katong FC,3d28eb8199fd9a695281,,1
 SGP,Singapore Khalsa Association,4b0a4f53a222d3647159,,1
 SGP,Project Vaults Oxley SC,6ba1925db593256fbbf7,,1
 SGP,Yishun Sentek Mariners,76bda9650b78c71d359e,,1
-SGP,South Avenue SC,77cbff1d53d8057260ff,alias,0
+SGP,South Avenue SC,77cbff1d53d8057260ff,,1
 SGP,Tengah FC,7d5168ed8b5811f948c1,,1
 SGP,Jungfrau Punggol FC,8d4eba96e4a6c9cfbcc0,,1
 SGP,Bishan Barx FC,b1dd39cbf24b0594c6a6,,1
@@ -15089,7 +15079,7 @@ UKR,Kolos Polonne,6103a36acda8c2d0de27,,0
 UKR,Olympia Savyntsi,6562b84037f6997dcf82,,0
 UKR,Bratslav Vinnytsia,68c8d0f8dd50ef074df2,,0
 UKR,FC Olexandriya,6c0c2d5ea077135ef528,"identity,profile",0
-UKR,Trostianets,76155c9f89e09856e4ec,alias,0
+UKR,Trostianets,76155c9f89e09856e4ec,,0
 UKR,Oleksandriya-2,7b3d6e33f193e1e02a6c,,0
 UKR,Chornomorets-2 Odesa,7d5b28013446f1391cb2,,0
 UKR,FC Chornomorets Odesa,7f4691920a4fc1dcaf25,"identity,profile",0
@@ -15100,7 +15090,7 @@ UKR,Budivelnyk Kremenchuk,879b7652de3e0cb47c01,,0
 UKR,Mayak Sarny,91fb61c43e513e764607,,0
 UKR,Ahron Velyki Hayi,925273f7e908bfe31be7,,0
 UKR,Vilkhivtsi,93244aa099517cffc74e,,0
-UKR,Trostianets,9592689471a21681bf94,alias,0
+UKR,Trostianets,9592689471a21681bf94,,0
 UKR,Kormil Yavoriv,996f4a6491dd3b278a58,,0
 UKR,Carbon Cherkasy,a7edff7b617b4dcfbe6b,,0
 UKR,Lisne,b560e30d02d36b5a1b36,,0
