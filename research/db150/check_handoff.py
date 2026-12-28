@@ -61,8 +61,16 @@ with tempfile.TemporaryDirectory() as tmp:
 assert not scalar("""SELECT count(*) FROM dated_membership m WHERE NOT EXISTS (
     SELECT 1 FROM evidence_rows e WHERE m.start=e.start AND m.club_id=e.club_id
     AND m.competition=e.competition AND m.edition=e.edition AND m.subgroup=e.subgroup
-    AND e.evidence IN ('baseline','dated_source','conservative_historical_bound')
-    AND date(e.known_by)<=m.start)""")
+    AND ((e.evidence IN ('baseline','dated_source','conservative_historical_bound')
+         AND date(e.known_by)<=m.start) OR EXISTS (
+        SELECT 1 FROM placement_proof p WHERE p.ref=e.ref AND p.start=e.start
+          AND date(p.known_by)<m.start)))""")
+assert not scalar("SELECT count(*) FROM placement_proof WHERE date(known_by) IS NULL OR known_by>=start")
+assert scalar("SELECT count(*) FROM squad_assignment")==15
+assert not scalar("""SELECT count(*) FROM squad_assignment a JOIN evidence_rows e USING(ref)
+    WHERE a.team!=e.club_id OR (a.team_role='reserve' AND a.senior=e.club_id)""")
+assert not scalar("SELECT count(*) FROM held WHERE reason='review-collision'")
+assert not scalar("SELECT count(*) FROM review WHERE association='DEN'")
 assert not scalar("""SELECT count(*) FROM venue_evidence WHERE (latitude IS NULL)!=(longitude IS NULL)
     OR abs(latitude)>90 OR abs(longitude)>180 OR source IS NULL""")
 assert not scalar("""SELECT count(*) FROM strength_evidence WHERE disposition!='research only'
@@ -70,6 +78,12 @@ assert not scalar("""SELECT count(*) FROM strength_evidence WHERE disposition!='
 assert scalar("SELECT count(*) FROM rating_review")==2*scalar("SELECT count(*) FROM strength_evidence WHERE category='rating'")
 assert not scalar("""SELECT count(*) FROM rating_review WHERE timing='review cutoff and permission'
     AND (date(known_by) IS NULL OR date(observed) IS NULL OR known_by>start OR observed>start)""")
+assert not scalar("SELECT count(*) FROM placement_proof WHERE date(known_by) IS NULL OR known_by>=start")
+assert scalar("SELECT count(*) FROM squad_assignment")==15
+assert not scalar("""SELECT count(*) FROM squad_assignment a JOIN evidence_rows e USING(ref)
+    WHERE a.team!=e.club_id OR (a.team_role='reserve' AND a.senior=e.club_id)""")
+assert not scalar("SELECT count(*) FROM held WHERE reason='review-collision'")
+assert not scalar("SELECT count(*) FROM review WHERE association='DEN'")
 assert not scalar("""SELECT count(*) FROM venue_evidence WHERE locator LIKE '../club-data/profiles/%'
     AND json_extract(detail,'$.basis')='grounds' AND json_extract(detail,'$.venue') IS NULL""")
 assert not scalar("""SELECT count(*) FROM boundary_review

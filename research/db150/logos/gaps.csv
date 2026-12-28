@@ -3420,29 +3420,29 @@ CZE,FC Přední Kopanina,fd6a73c74c8555e1dc25,,0
 CZE,Chlumec nad Cidlinou,fde2046601eb602ac6ee,,0
 CZE,Sparta Brno,ff3758b803ab2177fe50,,0
 DEN,FK Utopia,05b59035e1efc848e15e,,0
-DEN,Vorup FB,0e99761e2fadb3e19280,alias,0
+DEN,Vorup FB,0e99761e2fadb3e19280,,0
 DEN,Hvidovre IF 2,117a4c71cf87ac9661e0,parent-review,0
 DEN,Husum Bk.,175513b3abf5263c0c57,,0
-DEN,"ASA, Aarhus",18d34acc5ba8771df2bb,alias,0
+DEN,"ASA, Aarhus",18d34acc5ba8771df2bb,,0
 DEN,B 1908,1e24700af6e0d0db4d62,,0
 DEN,F.C. Gladsaxe,1e7b3e774e10294fcdfa,,0
 DEN,Rødovre,23679f7e431073c9c38c,,0
 DEN,Marienlyst,26b2c884fe89182564d9,,0
 DEN,Aabenraa BK,29db8ebb10b8fddd843b,,0
 DEN,Dalum IF,2bdaef7b1a5fcf10afec,,0
-DEN,"ASA, Aarhus",2d1c127023b56b635026,alias,0
+DEN,"ASA, Aarhus",2d1c127023b56b635026,,0
 DEN,Skovshoved IF,2d1dde995ddd87a5561a,,0
-DEN,OKS,2ff22ac7e9e986a34400,alias,0
+DEN,OKS,2ff22ac7e9e986a34400,,0
 DEN,Frederikssund,304c0b966e439a9667ad,,0
 DEN,CBS Sport,3506016c31cec68ebcf7,,0
-DEN,Vorup FB,37f6378c8310bb167ba3,alias,0
+DEN,Vorup FB,37f6378c8310bb167ba3,,0
 DEN,Tved BK,399ecd9e9dbee027c815,,0
 DEN,MorudVeflinge,3b6ff4f230465b21666b,,0
 DEN,Kerteminde BK,3ba855db6c32f70dc0fd,,0
 DEN,Hedensted IF,3bec51d803cb41293d01,,0
 DEN,FC Skanderborg,3c4fd9183b9fe2cfdd41,,0
 DEN,FC Sydkysten,3dec0c211d7c7fc03636,,0
-DEN,Holstebro B,42c2d918ac7df9c0c962,alias,0
+DEN,Holstebro B,42c2d918ac7df9c0c962,,0
 DEN,Silkeborg KFUM,466c76185309619edc7a,,0
 DEN,Fuglebakken KFUM,46c43b61d36c198879d6,,0
 DEN,Dianalund IF,491355d5f454f3d6c2ce,,0
@@ -3451,7 +3451,7 @@ DEN,FC Nakskov,4b26c2ab6f116ef3a8f3,,0
 DEN,KRFK,4b70808ad5df3b9c5879,,0
 DEN,Vallensbæk IF,4c4ba52af680b6a062cb,,0
 DEN,ØB,532a3e0fc31a47da38ea,,0
-DEN,Holstebro B,541b32ab6bd7dae67636,alias,0
+DEN,Holstebro B,541b32ab6bd7dae67636,,0
 DEN,"Nerashté, Ballerup",5497076feea8acf838aa,,0
 DEN,SfB-Oure FA,54ac2c17049737528e58,,0
 DEN,FB,57e856e128baca14a5d3,,0
@@ -3466,7 +3466,7 @@ DEN,NB Bornholm,6920ecf55c527cd5d27b,,0
 DEN,Kolding B,6e708579dd4a6dd09127,,0
 DEN,Holstebro,70c438c59b9d2ac0bcb8,,0
 DEN,Young Boys FD,73b2c056801b4012de62,,0
-DEN,OKS,74e1a405e1647d74a978,alias,0
+DEN,OKS,74e1a405e1647d74a978,,0
 DEN,Såby Fodbold,789220863cb53abcdb57,,0
 DEN,Gørslev IF,7a5c339c117e849a03e5,,0
 DEN,Glamsbjerg IF,7c82562a73756c12bad2,,0
@@ -3505,7 +3505,7 @@ DEN,Allesø GF,bb057f6345b629d3cafa,,0
 DEN,Viby IF,bbb560973eac71fdd4de,,0
 DEN,Slagelse B&I,c0069da324ae5e5303f9,,0
 DEN,Amager FF,c0a9919bde6d202fe8dc,,0
-DEN,LSF,c2b525127004eaee663a,alias,0
+DEN,LSF,c2b525127004eaee663a,,0
 DEN,Aarhus Black Vipers,c5e70f0d6eda0d46e90e,,0
 DEN,Næstved I.F.,c63308d173ec12f66289,,0
 DEN,Union,c64a5c2c06b26a5d277e,,0
@@ -3525,7 +3525,7 @@ DEN,Frem 2,dff58899507c2739baa4,,0
 DEN,Sædding/G IF,e0a3618dc55aa407a416,,0
 DEN,IF Skjold Birkerød,e4a7a49e191a213b810e,,0
 DEN,MG & BK,e7105392b461c8367211,,0
-DEN,LSF,edab4b714488c4ee5324,alias,0
+DEN,LSF,edab4b714488c4ee5324,,0
 DEN,GVI,eeb6bf8de158f2a91e28,,0
 DEN,Taastrup FC,ef1c5cd13bb5fc69dec3,,0
 DEN,Odder Fodbold,eff85f18dc911e8326fe,,0

@@ -18,13 +18,19 @@ candidate catalogue kept separate from approved crest links.
 - Trostianets (Sumy and Volyn), Mosonmagyaróvár senior/II, and Næsby national/local
   teams are distinct; the latter two reserve eligibility remains under review.
   No additional artwork inheritance is authorized for these distinctions.
-- Of 50 previous held raw IDs, 17 released; 33 remain excluded from start
+- Of 50 previous held raw IDs, 17 released; 33 were then excluded from start
   membership. Of these, 13 retired Portugal placements and 10 association
   registry exclusions (7 NMI, 3 ZAN) are intentional historical/registry
   exclusions, not unresolved duplicate identities.
-- Remaining 10 identity holds: Danish tier-specific records whose senior,
-  reserve or season-transition mapping is not independently proven. The Bhutan
-  academy continuity is established only for the Premier League team entry;
+- The following checkpoint released the last 10 Danish collision keys after matching
+  DBU's simultaneous fields, senior assignments and documented squad transitions.
+  [Danish evidence](denmark-squads.json) specifies each entry by start, competition
+  and original ID. The two Holstebro squads both moved up in June 2026. Their former
+  tier-five key changed squad. Use evidence_rows.club_id after squad_assignment
+  for these placements. The identity table keeps the original key. Team status
+  does not supply an automatic promotion right or permit crest reuse. The 23
+  exclusions left in held are historical or registry records.
+  The Bhutan academy continuity is established only for the Premier League team entry;
   development eligibility and player cohort continuity remain under review. Keep raw keys and source references; never infer player,
   promotion, rating or crest eligibility from a name match. Four Greek local
   homonym groups still appear in review.csv but are not mapped as one club.

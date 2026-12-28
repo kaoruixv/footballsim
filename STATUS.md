@@ -1,5 +1,10 @@
 # Current project status (short handoff)
 
+## 1.5.0 identity and cutoff follow-up
+
+- On `codex/150-database-cloud` after verified `2a2483ef`. Local and connected UEFA checks found no newer verified handoff. Added 15 date-specific DBU placements covering 10 formerly held IDs. Senior and reserve continuity reviewed separately. Both tier-five fields now have 40 placements. Independent result proofs support all 54 January DS and Fyn placements. Four Greek name sets still need field-level disambiguation.
+- PASS build, regional counts, both central audits, artwork and private previews. January 17,057 clubs, July 16,796. Continue feeder fields and opening evidence. Source IDs and raw evidence retained. No deployment.
+
 ## 1.5.0 consolidated private database · 2026-12-28
 
 - Local `codex/150-database-cloud`, verified database `2a2483ef` based on `88cf9287`. [I2/I3/I5 notes](research/db150/HANDOFF.md) and [444 association/start rows](research/db150/handoff.csv). Eight committed handoffs, 20,351 clubs and 15 placement conflicts resolved. January 17,049 clubs (3,704 with dated evidence), July 16,789 (2,900 dated). Brazil A/B league, C/D feeder. No engine or release changes.

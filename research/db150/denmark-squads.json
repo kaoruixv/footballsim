@@ -1,0 +1,169 @@
+[
+  {
+    "name": "LSF",
+    "national": "c2b525127004eaee663a",
+    "regional": "edab4b714488c4ee5324",
+    "senior": "c2b525127004eaee663a",
+    "sources": [
+      "https://www.lsf.dk/nyheder/senior/senior-1-2026-27-danmarksserien-senior-2-2026-27-sjaellandsserien/",
+      "https://dbu.dk/resultater/pulje/499766",
+      "https://www.dbu.dk/resultater/pulje/502542/",
+      "https://dbu.dk/turneringer-og-resultater/love-og-regler/landsdaekkende-turneringer/turneringspropositioner/propositioner-for-danmarksserien/"
+    ],
+    "note": "The club distinguishes senior 1 in DS from senior 2 in the Zealand series for 2026/27.",
+    "placements": [
+      {
+        "start": "2026-01-01",
+        "competition": "DEN.5.1",
+        "raw_id": "c2b525127004eaee663a",
+        "team": "c2b525127004eaee663a"
+      },
+      {
+        "start": "2026-07-01",
+        "competition": "DEN.5.1",
+        "raw_id": "c2b525127004eaee663a",
+        "team": "c2b525127004eaee663a"
+      },
+      {
+        "start": "2026-07-01",
+        "competition": "DEN.6.sj%C3%A6lland%201",
+        "raw_id": "edab4b714488c4ee5324",
+        "team": "edab4b714488c4ee5324"
+      }
+    ]
+  },
+  {
+    "name": "OKS",
+    "national": "74e1a405e1647d74a978",
+    "regional": "2ff22ac7e9e986a34400",
+    "senior": "74e1a405e1647d74a978",
+    "sources": [
+      "https://www.dtunet.dk/oks-ser-ud-til-at-have-fundet-sit-rette-niveau-i-oeverste-halvdel-af-danmarksserien/",
+      "https://www.dbu.dk/resultater/pulje/473828/",
+      "https://www.dbufyn.dk/resultater/pulje/470917",
+      "https://dbu.dk/turneringer-og-resultater/love-og-regler/landsdaekkende-turneringer/turneringspropositioner/propositioner-for-danmarksserien/"
+    ],
+    "note": "Separate DS and Fynsserien teams explicitly identified as senior and second team, confirmed by the two August 2025 schedules.",
+    "placements": [
+      {
+        "start": "2026-01-01",
+        "competition": "DEN.5.3",
+        "raw_id": "74e1a405e1647d74a978",
+        "team": "74e1a405e1647d74a978"
+      },
+      {
+        "start": "2026-01-01",
+        "competition": "DEN.6.fyn",
+        "raw_id": "2ff22ac7e9e986a34400",
+        "team": "2ff22ac7e9e986a34400"
+      },
+      {
+        "start": "2026-07-01",
+        "competition": "DEN.5.3",
+        "raw_id": "74e1a405e1647d74a978",
+        "team": "74e1a405e1647d74a978"
+      }
+    ]
+  },
+  {
+    "name": "Vorup FB",
+    "national": "37f6378c8310bb167ba3",
+    "regional": "0e99761e2fadb3e19280",
+    "senior": "37f6378c8310bb167ba3",
+    "sources": [
+      "https://dbu.dk/resultater/hold/13369_502002",
+      "https://www.dbu.dk/resultater/pulje/499769",
+      "https://www.dbujylland.dk/resultater/pulje/502002",
+      "https://dbu.dk/turneringer-og-resultater/love-og-regler/landsdaekkende-turneringer/turneringspropositioner/propositioner-for-danmarksserien/"
+    ],
+    "note": "DBU identifies the same club in DS and the simultaneous Jutland field. Separate the lower entry and hold movement.",
+    "placements": [
+      {
+        "start": "2026-01-01",
+        "competition": "DEN.5.4",
+        "raw_id": "37f6378c8310bb167ba3",
+        "team": "37f6378c8310bb167ba3"
+      },
+      {
+        "start": "2026-07-01",
+        "competition": "DEN.5.4",
+        "raw_id": "37f6378c8310bb167ba3",
+        "team": "37f6378c8310bb167ba3"
+      },
+      {
+        "start": "2026-07-01",
+        "competition": "DEN.6.jylland%201",
+        "raw_id": "0e99761e2fadb3e19280",
+        "team": "0e99761e2fadb3e19280"
+      }
+    ]
+  },
+  {
+    "name": "ASA, Aarhus",
+    "national": "2d1c127023b56b635026",
+    "regional": "18d34acc5ba8771df2bb",
+    "senior": "b5036b7c426afb89c691",
+    "sources": [
+      "https://www.dbu.dk/resultater/klub/423",
+      "https://dbu.dk/resultater/hold/125370_502002/info",
+      "https://www.dbu.dk/resultater/pulje/485539",
+      "https://www.dbu.dk/resultater/pulje/473829/",
+      "https://dbu.dk/turneringer-og-resultater/love-og-regler/landsdaekkende-turneringer/turneringspropositioner/propositioner-for-danmarksserien/"
+    ],
+    "note": "ASA senior team proceeds from national DS to 3. Division. Concurrent Jutland squad remains a separate reserve.",
+    "placements": [
+      {
+        "start": "2026-01-01",
+        "competition": "DEN.5.4",
+        "raw_id": "2d1c127023b56b635026",
+        "team": "b5036b7c426afb89c691"
+      },
+      {
+        "start": "2026-01-01",
+        "competition": "DEN.6.jylland%201",
+        "raw_id": "18d34acc5ba8771df2bb",
+        "team": "18d34acc5ba8771df2bb"
+      },
+      {
+        "start": "2026-07-01",
+        "competition": "DEN.6.jylland%201",
+        "raw_id": "18d34acc5ba8771df2bb",
+        "team": "18d34acc5ba8771df2bb"
+      }
+    ]
+  },
+  {
+    "name": "Holstebro B",
+    "national": "541b32ab6bd7dae67636",
+    "regional": "42c2d918ac7df9c0c962",
+    "senior": "70c438c59b9d2ac0bcb8",
+    "sources": [
+      "https://ligamanager.dk/nyheder/holstebro-traener-efter-oprykning-fortjent",
+      "https://www.dbu.dk/resultater/pulje/485539",
+      "https://www.dbu.dk/resultater/pulje/473829/",
+      "https://www.dbu.dk/resultater/pulje/499769",
+      "https://dbu.dk/turneringer-og-resultater/love-og-regler/landsdaekkende-turneringer/turneringspropositioner/propositioner-for-danmarksserien/"
+    ],
+    "note": "Both teams promoted in June 2026. The first team moves from DS to 3. Division. The Jutland second team takes the DS slot. The regional slot key changes squad in July.",
+    "placements": [
+      {
+        "start": "2026-01-01",
+        "competition": "DEN.5.4",
+        "raw_id": "541b32ab6bd7dae67636",
+        "team": "70c438c59b9d2ac0bcb8"
+      },
+      {
+        "start": "2026-01-01",
+        "competition": "DEN.6.jylland%201",
+        "raw_id": "42c2d918ac7df9c0c962",
+        "team": "42c2d918ac7df9c0c962"
+      },
+      {
+        "start": "2026-07-01",
+        "competition": "DEN.5.4",
+        "raw_id": "541b32ab6bd7dae67636",
+        "team": "42c2d918ac7df9c0c962"
+      }
+    ]
+  }
+]
