@@ -1,4 +1,10 @@
 # Current project status (short handoff)
+
+## 1.5.0 consolidated private database · 2026-12-28
+
+- Local `codex/150-database-cloud`, verified database `2a2483ef` based on `88cf9287`. [I2/I3/I5 notes](research/db150/HANDOFF.md) and [444 association/start rows](research/db150/handoff.csv). Eight committed handoffs, 20,351 clubs and 15 placement conflicts resolved. January 17,049 clubs (3,704 with dated evidence), July 16,789 (2,900 dated). Brazil A/B league, C/D feeder. No engine or release changes.
+- PASS eight regional validator suites, SQLite and source checks, profile, rating and stable placement audit, baseline seed preservation, original WebP pack and private preview hashes. Isolated rebuild at `2a2483ef` left a clean tree. Next reconcile newer UEFA working files after sign-off, missing dates, feeder fields, 10 identity holds, eligibility and private rights. Verify I2 crosswalk and I3/I5 rules before runtime integration. No push or deployment.
+
 ## 1.5.0 private logo catalogue · 2026-12-27
 
 - Verified local payload `ab40364e` on `codex/150-database`. Added 933 club mappings and 233 competition codes against 45f5b7b0. Reviewed 163 existing and four new artwork flags. No simulation, identity, membership or deployment changes.

@@ -1,5 +1,8 @@
 # FootballSim 1.5.0 private research database
 
+See the [I2, I3 and I5 handoff](HANDOFF.md) and [association results](handoff.csv) for the
+current checkpoint. The [artwork candidates](private-art.csv) are private and held for review.
+
 Open FootballSim-1.5.0.sqlite read-only. From repository root, rebuild with
 `python3 -B research/db150/build.py` and check with `python3 -B research/db150/validate.py`.
 Python 3.10+ with SQLite. Run with assertions enabled. The first line in revisions.txt is the shared
@@ -11,8 +14,8 @@ No runtime registration, saved-game conversion or asset redistribution.
 
 * club stores the preferred name and home affiliation. identity maps all raw keys including historical
   keys to the research ID. seed_id links UUIDs. alias labels are observations, never globally unique.
-  crosswalk.csv contains 78 West continuity links, Wellington Phoenix across OFC and AFC, eight explicit
-  legacy keys, and 31 candidate continuity links. The latter require unique same-association names,
+  crosswalk.csv includes regional continuity, Wellington Phoenix across OFC and AFC, explicit
+  legacy keys, adjudicated links and 31 candidate continuity links. The latter require unique same-association names,
   nonoverlapping dates and an R3 key in Greece, Romania, Wales or Northern Ireland. They are reversible
   research links. Do not rewrite saves or combine first and reserve team records by name.
 * observation has one record per source row. evidence_rows maps these to dates. membership combines
@@ -28,11 +31,12 @@ No runtime registration, saved-game conversion or asset redistribution.
   Neither season membership nor a dated observation proves eligibility on opening day. Do not use
   these research tables directly in simulation. Unverified dates stay unverified. No expired
   season is rolled forward to fill a gap.
-* overlap.csv flags 15 club/start combinations across ARG, YEM, JAM, MDV and VIE. These may represent
-  successive seasons or promotions. uncontested excludes them. dated_membership additionally requires
-  a baseline record or dated source or conservative known-by bound by the start. Regional holds on
-  licensing and promotion still apply. held excludes 41 identity/registry candidates and 13 retired Portuguese placements from date mappings.
-  review.csv lists 16 unresolved same-name sets, including possible reserves and local namesakes.
+* [Membership decisions](membership-decisions.json) reconcile 15 simultaneous league and feeder
+  cases across ARG, YEM, JAM, MDV and VIE. Source claims remain in observation. The rejected
+  placement is removed only for the indicated date. overlap.csv is now empty. dated_membership
+  additionally requires baseline evidence or a documented source or bound at the cutoff.
+  [Identity decisions](identity-decisions.json) and the [identity review](IDENTITY-HANDOFF.md)
+  preserve separate reserve identities, the remaining nine review sets and 33 held keys.
 * coverage.csv counts distinct clubs by host system, tier, role and date. Counts include retrospective,
   provisional and overlapping edition evidence. Fields count competition/group pairs, including stages.
   Zero means no mapped evidence. Blank tier keeps state, parallel, regional or other special fields
@@ -52,26 +56,24 @@ zero mapped clubs for that date. They include seasonal format changes. A blank r
 count does not certify a full roster or imply promotion rights.
 
 additions.json contains supplemental fields and source URLs. Each additions:j:k observation refers to
-zero-based field j and club k. addition-ids.json freezes the association and label mapping.
-All supplemental evidence is retrospective. field_review stores exceptions from review-notes.json.
+zero-based field j and club k. Append caf/regional-delta.json additions to the original array for indexing. addition-ids.json freezes the association and label mapping.
+New club lists require independent opening-date evidence. field_review stores exceptions from review-notes.json.
 Two Costa Rican and two Congolese superseded places remain in observation only. Bolivia's departmental
 leagues run alongside national competition and Tahiti's second phase follows the first, so those
 combinations are excluded from simultaneous league conflict counts. retired.json preserves the old
 Portuguese keys. Western continuity links refer to 2026 entrants only. Historical labels remain in alias.
 
+The supplemental inputs also include conmebol/supplement.json (south-extra) and
+global-clubs/ofc/supplement.json (pacific-extra). The retained competition scope includes
+England through tier 8 and Italian Serie D. Brazilian Série C and D are feeder evidence.
+See [access and movement](pathways.csv) and [dated fields](fields.csv). Pool depth
+reflects regional evidence and the agreed target, subject to the documented field gaps.
+
 ## Open dependencies
 
-gaps.csv preserves regional reports as received, including limitations later addressed here.
-Use associations.csv and coverage.csv for current counts, then consult field_review and the regional
-manifests for partial fields. All 14 CAF targets have July top-flight evidence. The five priority second
-tiers have 112 clubs in total. July feeder evidence covers 501 clubs across 13 CAF targets.
-South African provinces remain partial, DR Congo admissions provisional and Sudan's December draw
-does not establish either starting pool. Check Egyptian regional completeness and licensing.
-
-Other incomplete pools include Honduras, El Salvador, Trinidad and Tobago, Bangladesh, Sri Lanka,
-Yemen, Turkmenistan, Bolivia, Ecuador and Tahiti. Vanuatu's opening cup does not establish its league.
-American Samoa lacks a mapped field and Northern Mariana Islands entries remain on registry hold.
-Check reserve relationships, historical cutoffs and cross-association registration before runtime use.
+gaps.csv preserves earlier reports. Use [handoff.csv](handoff.csv) and [current notes](HANDOFF.md)
+to review each host. Follow open field and identity holds before integration. Observe publication
+cutoffs and confirm licensing, reserve status, provincial allocation and source rights for each edition.
 
 ## Artwork
 
