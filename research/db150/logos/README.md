@@ -9,13 +9,15 @@ new competitions. The code inventory does not certify every tournament worldwide
 
 | Start | Mapped clubs | Mapped feeder clubs |
 | --- | ---: | ---: |
-| January | 4,454 / 16,498 | 426 / 8,448 |
-| July | 4,284 / 16,015 | 451 / 7,906 |
+| January | 4,458 / 17,049 | 476 / 8,883 |
+| July | 4,307 / 16,789 | 504 / 8,570 |
 
-Snapshot counts exclude generic pools and playoff rows. The full identity catalogue
-includes clubs outside both starts. It has 4,840 mappings including 355 parent fallbacks
-and 14,904 missing. Feeder coverage across starts is 585 of 10,706 distinct IDs.
-No membership or identity was changed. The crest catalogue is research-only.
+Snapshot figures exclude reserve pools and playoffs. The catalogue maps 4,790 of
+20,351 identities including 358 parent links and two aliases. 15,561 are missing.
+639 of 11,260 distinct feeder IDs have a mapping. [Private regional leads](../private-art.csv)
+are indexed separately by digest and entity. Source labels and licence claims remain subject
+to rights and edition review. See the [handoff](../HANDOFF.md) for preview reproduction.
+Read the baseline assignment history below against its original artwork pins.
 
 * [associations.csv](associations.csv) counts distinct clubs by host and start.
   Its competition totals cover both starts combined. The largest remaining feeder
@@ -24,7 +26,7 @@ No membership or identity was changed. The crest catalogue is research-only.
   Flagged mappings are a subset of direct and alias counts. One club may play in
   multiple competitions. [gaps.csv](gaps.csv) lists missing IDs by home association.
 * [competitions.csv](competitions.csv) lists host, tier, role and code for both starts
-  combined. 808 of 1,196 codes have a mapping. Of 507 additions, 231 use organizer
+  combined. 808 of 1,252 codes have a mapping. Of 507 additions, 231 use organizer
   artwork and one uses the German finals event mark. Albania's cup has its own mark.
   Its super cup and both Andorran competitions use federation badges. The original
   301 entries include legacy shared and edition-specific branding.

@@ -34,6 +34,15 @@ def index(db):
                    coalesce(json_extract(detail,'$.known_by'),json_extract(detail,'$.published')) known_by,
                    'research only' disposition
             FROM club_evidence WHERE category IN ('rating','ranking','results');
+        CREATE VIEW rating_review AS
+            SELECT start,s.*,
+                   CASE WHEN date(observed) IS NULL OR observed<>date(observed) THEN 'imprecise period'
+                        WHEN observed>start THEN 'later observation'
+                        WHEN date(known_by)>start THEN 'later evidence'
+                        WHEN date(known_by) IS NULL THEN 'publication date unverified'
+                        ELSE 'review cutoff and permission' END timing
+            FROM strength_evidence s CROSS JOIN (SELECT DISTINCT start FROM snapshot)
+            WHERE category='rating';
     """)
     keys = dict(db.execute('SELECT * FROM identity'))
 
@@ -164,6 +173,30 @@ def index(db):
             records('global-clubs/ofc/'+name+'.json',field,category,lambda r:urls[r['source_id']])
     records('global-clubs/ofc/context.json','reserves','affiliation',lambda r:urls[r['source_ids'].split(';')[0]])
     records('global-clubs/ofc/context.json','routes','access',lambda r:urls[r['source_ids'].split(';')[0]])
+    # Stable IDs from the frozen baseline. A directory listing is not a dated home assignment.
+    profiles = ROOT.parent/'club-data/profiles'
+    catalogue = json.loads((profiles/'verified-grounds.json').read_text())['venues']
+    for p in sorted((profiles/'records').glob('*.json')):
+        for i, r in json.loads(p.read_text()).items():
+            assert r['id']==i
+            loc='../club-data/profiles/records/'+p.name+'#'+i
+            for key in ('city','founded','groundObservation'):
+                if not r.get(key):
+                    continue
+                citation=next((v for v in r.get('identityEvidence',[]) if v['field']==key),
+                              r.get('identitySource'))
+                field={'groundObservation':'ground'}.get(key,key)
+                add(i,'identity' if key=='founded' else 'venue',loc+'/'+key,
+                    {field:r[key],'citation':citation,'basis':'profile reference'},citation['url'])
+            for field in ('providerGrounds','grounds'):
+                for j,record in enumerate(r.get(field,[])):
+                    obs=record if field=='providerGrounds' else catalogue[record['venue']]
+                    detail=dict(record,ground=obs['name'],location=obs.get('city'),
+                                capacity=obs.get('capacity'),coordinateSource=obs.get('coordinateSource'),
+                                capacitySource=obs.get('capacitySource'),basis=field)
+                    if obs.get('coordinates'):
+                        detail['latitude'],detail['longitude']=obs['coordinates']
+                    add(i,'venue',f'{loc}/{field}/{j}',detail,obs['source'])
     path='db150/geography/clubProfileObservations.json'
     for j,batch in enumerate(read(path)['batches']):
         for i,row in batch['clubs'].items():

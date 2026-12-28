@@ -5,6 +5,8 @@ from pathlib import Path
 from logos.audit import audit
 from logos import staging
 import evidence
+import openings
+import pathways
 from tempfile import TemporaryDirectory
 from urllib.parse import quote
 
@@ -23,9 +25,10 @@ CREATE TABLE observation(ref TEXT PRIMARY KEY, raw_id TEXT REFERENCES identity, 
 CREATE TABLE snapshot(start TEXT, ref TEXT REFERENCES observation, PRIMARY KEY(start,ref));
 CREATE INDEX by_ref ON snapshot(ref);
 CREATE INDEX by_club ON observation(raw_id);
-CREATE VIEW evidence_rows AS SELECT start,club_id,host,tier,role,competition,edition,subgroup,
- status,evidence,known_by,ref,raw_id,provenance FROM snapshot JOIN observation USING(ref) JOIN identity USING(raw_id);
+CREATE VIEW evidence_rows AS SELECT start,coalesce(team,club_id) club_id,host,tier,role,competition,edition,subgroup,
+ status,evidence,known_by,ref,raw_id,provenance FROM snapshot JOIN observation USING(ref) JOIN identity USING(raw_id) LEFT JOIN squad_assignment USING(ref);
 """)
+openings.register(db)
 def read(p):
     return json.loads((R/p).read_text())
 def lines(p):
@@ -225,6 +228,12 @@ for r in identity_decisions['distinct']:
     distinct_ids.update(r['ids'])
     for i,label in zip(r['ids'],r['labels']):
         labels.add((i,label,'db150/identity-decisions.json'))
+squads=read('db150/denmark-squads.json')
+for row in squads:
+    senior,lower=row['senior'],row['regional']
+    assert ids[row['national']]==ids[lower] and ids[senior][0]=='DEN'
+    distinct_pairs.add(frozenset((lower,row['national'])))
+    labels.add((lower,row['name']+' II','db150/denmark-squads.json'))
 assert not set(redirect.values()) & redirect.keys()
 db.executemany('INSERT INTO club VALUES(?,?,?)',[(i,a,n) for i,(a,n) in ids.items() if i not in redirect])
 db.executemany('INSERT INTO identity VALUES(?,?)',[(i,redirect.get(i,i)) for i in ids])
@@ -257,6 +266,8 @@ for j,m in enumerate(east):
     observe('uefa-east:'+str(j),m['id'],d['association'],d['tier'],d['role'],c,s,'',
             'review-collision' if m['identity']=='review-collision' and m['id'] not in confirmed_reserves and m['id'] not in distinct_ids else d['status'],
             d['source'] or d['origin'],[s],basis=d['evidence'])
+
+openings.recover(db,squads)
 
 def regional(key,d,meta):
     for j,m in enumerate(d['memberships']):
@@ -400,6 +411,7 @@ for r in membership_decisions:
     assert refs
     db.executemany('DELETE FROM snapshot WHERE start=? AND ref=?',[(s,ref) for ref, in refs])
     db.execute('INSERT INTO membership_decision VALUES(?,?,?,?,?,?,?)',(s,i,c,k,r['transition_date'],json.dumps(r['sources']),r['note']))
+openings.corroborate(db)
 db.executemany('INSERT INTO alias VALUES(?,?,?)',sorted(labels))
 db.executescript("""
 CREATE TABLE seed_id(seed TEXT PRIMARY KEY, raw_id TEXT REFERENCES identity);
@@ -407,6 +419,7 @@ CREATE TABLE membership AS
  SELECT start,club_id,host,tier,role,competition,edition,subgroup,count(*) AS reports,
  max(CASE WHEN evidence='baseline' THEN 1 ELSE 0 END) baseline,
  max(CASE WHEN known_by<>'' AND known_by<=start AND evidence IN ('baseline','dated_source','conservative_historical_bound')
+ OR EXISTS(SELECT 1 FROM placement_proof p WHERE p.start=evidence_rows.start AND p.ref=evidence_rows.ref)
  THEN 1 ELSE 0 END) dated
  FROM evidence_rows GROUP BY start,club_id,host,tier,role,competition,edition,subgroup;
 CREATE UNIQUE INDEX placement ON membership(start,club_id,competition,edition,subgroup);
@@ -523,6 +536,19 @@ summary['private_art']=dict(zip(('originals','existing_webp','bytes'),db.execute
 export('private-art',"""SELECT sha256,entity,club_id,kind,status,manifest,locator,path,url,terms,existing_webp
     FROM private_candidates ORDER BY manifest,locator""")
 evidence.index(db)
+for group in squads:
+    for entry in group['placements']:
+        if entry['team']==group['senior']:
+            continue
+        loc='db150/denmark-squads.json#'+entry['start']+'/'+entry['competition']
+        db.execute('INSERT INTO reference VALUES(?,?,?,?,?,?)',
+                   (entry['team'],'affiliation',loc,entry['start'],group['sources'][0],
+                    json.dumps(dict(parent=group['senior'],eligibility='review',sources=group['sources']))))
+export('rating-review',"""SELECT start,provider,timing,count(*) reports,count(DISTINCT club_id) clubs
+    FROM rating_review GROUP BY start,provider,timing ORDER BY start,provider,timing""")
+pathways.index(db)
+export('pathways','SELECT * FROM pathway ORDER BY host,locator')
+export('fields','SELECT * FROM boundary_review ORDER BY host,start,tier,role,competition')
 summary['evidence']={k:[n,c] for k,n,c in db.execute("""
     SELECT category,count(*),count(DISTINCT club_id) FROM club_evidence
     GROUP BY category ORDER BY category""")}
