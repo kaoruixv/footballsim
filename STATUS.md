@@ -1,5 +1,10 @@
 # Current project status (short handoff)
 
+## 1.5.0 opening-day research · 2026-12-28
+
+- Local `codex/150-database-cloud`, following `a3046a4c`. Six EPS systems distinguish the four remaining Greek name pairs. PASS 54 January Greek feeder placements, 293 July English feeder assignments and all 116 Brazilian national C/D feeder entries for July. Research-only, FA allocations provisional. July Série C/D evidence stays outside January.
+- PASS build, validate.py, check_handoff.py with private pack and logo validation. January 17,057 (3,812 dated), July 16,796 (3,309 dated). No remaining label collisions. Unplaced clubs and provisional admissions need dated association confirmation. Track remaining lower fields in the handoff.
+
 ## 1.5.0 identity and cutoff follow-up
 
 - On `codex/150-database-cloud` after verified `2a2483ef`. Local and connected UEFA checks found no newer verified handoff. Added 15 date-specific DBU placements covering 10 formerly held IDs. Senior and reserve continuity reviewed separately. Both tier-five fields now have 40 placements. Independent result proofs support all 54 January DS and Fyn placements. Four Greek name sets still need field-level disambiguation.

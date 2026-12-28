@@ -143,6 +143,74 @@
         "https://www.dbufyn.dk/resultater/hold/1310_501649/kampprogram"
       ],
       "reason": "Club website lists separate Fyns Serien senior squad; DBU lists it during same dates as first team in national third division. Keep distinct team IDs and reserve eligibility review."
+    },
+    {
+      "ids": [
+        "101e3b7b3e0ffc97a079",
+        "a26cc9791298d836c318"
+      ],
+      "labels": [
+        "Α.Ο. ΠΥΡΓΟΥ (trikalon)",
+        "Α.Ο. ΠΥΡΓΟΥ (kykladon)"
+      ],
+      "sources": [
+        "https://topikoscore.gr/eps/trikalon/a-erasitechniki/2025-26",
+        "https://www.koinignomi.gr/news/athlitismos/podosfairo/2025/11/19/pire-topiko-ntermpi-tis-santorinis-i-thyella-kamarioy.html",
+        "https://topikoscore.gr/eps/trikalon/a-erasitechniki/2025-26",
+        "https://topikoscore.gr/eps/kykladon/a-katigoria/2025-26?omilos=a-katigoria-attica-group-3os-omilos-blue-star-delos"
+      ],
+      "reason": "Independent 2025/26 first-level EPS entries in trikalon and kykladon. Different regional registrations, preserved as separate teams. Do not route later short labels across associations."
+    },
+    {
+      "ids": [
+        "3f1a2465a966c04ef912",
+        "566657189b341d8f25c0"
+      ],
+      "labels": [
+        "ΑΠΟΛΛΩΝ (arkadias)",
+        "ΑΠΟΛΛΩΝ (chanion)"
+      ],
+      "sources": [
+        "https://www.drt915.gr/ta-apotelesmata-stin-eps-arkadias-16-11/",
+        "https://www.neoiorizontes.gr/topiko-chanion-ta-apotelesmata-toy-savvatoy-oi-agones-tis-kyriakis-31/",
+        "https://topikoscore.gr/eps/arkadias/a-katigoria/2025-26",
+        "https://topikoscore.gr/eps/chanion/a-topiko-vourvachis-georgios/2025-26"
+      ],
+      "reason": "Independent 2025/26 first-level EPS entries in arkadias and chanion. Different regional registrations, preserved as separate teams. Do not route later short labels across associations."
+    },
+    {
+      "ids": [
+        "435711f1d4fb3903bfb5",
+        "549c7173495715309043"
+      ],
+      "labels": [
+        "ΑΡΓΟΝΑΥΤΗΣ (peiraia)",
+        "ΑΡΓΟΝΑΥΤΗΣ (argolidas)"
+      ],
+      "sources": [
+        "https://peiraiotika.gr/167273-2/",
+        "https://www.anagnostis.org/2025/11/03/podosfairo-argolidas-drepano-kai-kiveri-odigoun-tin-koursa/",
+        "https://topikoscore.gr/eps/peiraia/a-katigoria/2025-26?omilos=a-katigoria-2os-omilos",
+        "https://topikoscore.gr/eps/argolidas/a-katigoria/2025-26"
+      ],
+      "reason": "Independent 2025/26 first-level EPS entries in peiraia and argolidas. Different regional registrations, preserved as separate teams. Do not route later short labels across associations."
+    },
+    {
+      "ids": [
+        "1b39a8d091607af1dfaf",
+        "fcaa120e7c7969e5d026"
+      ],
+      "labels": [
+        "ΗΦΑΙΣΤΟΣ (peiraia)",
+        "ΗΦΑΙΣΤΟΣ (chanion)"
+      ],
+      "sources": [
+        "https://peiraiotika.gr/167273-2/",
+        "https://www.neoiorizontes.gr/topiko-chanion-ta-apotelesmata-toy-savvatoy-oi-agones-tis-kyriakis-31/",
+        "https://topikoscore.gr/eps/peiraia/a-katigoria/2025-26?omilos=a-katigoria-1os-omilos",
+        "https://topikoscore.gr/eps/chanion/a-topiko-vourvachis-georgios/2025-26"
+      ],
+      "reason": "Independent 2025/26 first-level EPS entries in peiraia and chanion. Different regional registrations, preserved as separate teams. Do not route later short labels across associations."
     }
   ]
 }

@@ -3,20 +3,20 @@
   "club": 20351,
   "observation": 39534,
   "membership": 35887,
-  "review": 4,
+  "review": 0,
   "held": 23,
   "overlap": 0,
   "2026-01-01": {
     "hosts": 145,
     "clubs": 17057,
     "feeders": 8886,
-    "dated": 3758
+    "dated": 3812
   },
   "2026-07-01": {
     "hosts": 145,
     "clubs": 16796,
     "feeders": 8573,
-    "dated": 2900
+    "dated": 3309
   },
   "private_art": {
     "originals": 1136,
