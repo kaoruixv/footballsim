@@ -24,6 +24,7 @@ export const plan = [
   ["opening-fixtures", "node", "scripts/clubOpeningFixtures.mjs", "--catalogue"],
   ["league-audit", "node", "scripts/clubLeagueAudit.mjs"],
   ["league-engine", "node", "scripts/clubLeagueEngine.mjs"],
+  ["club-domestic-mls", "node", "scripts/clubDomesticMLS.mjs"],
   ["club-domestic-expansion", "node", "scripts/clubDomesticExpansion.mjs"],
   ["club-domestic-continental", "node", "scripts/clubDomesticContinental.mjs"],
   ["continental-access", "node", "scripts/continentalAccess.mjs"],

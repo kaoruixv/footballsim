@@ -259,6 +259,12 @@ export function tableMarks(e:Edition,pack:Pack|undefined,packs:Pack[],history:Se
   }
   const year=seasonYear(e.season)
   const finalAccess=!!state?.editions.some(x=>x.competition.startsWith('UEFA.')&&seasonYear(x.season)===year+1&&x.entries)
+  if(e.competition.startsWith('USA.')&&pack?.tier){
+    if(e.champion)put(e.champion,{label:e.supportersShield===e.champion||e.regularSeasonWinner===e.champion?'C / RS':'C',title:e.supportersShield===e.champion?'MLS Cup and Supporters’ Shield':e.regularSeasonWinner===e.champion?'Champion and regular-season winner':'Playoff champion',kind:'champion'})
+    const regular=e.supportersShield??e.regularSeasonWinner
+    if(regular&&regular!==e.champion)put(regular,{label:e.supportersShield?'SS':'RS',title:e.supportersShield?'Supporters’ Shield':'Regular-season winner',kind:'champion'})
+    return marks
+  }
   if(e.periodChampions&&pack?.tier){
     for(const id of new Set(Object.values(e.periodChampions)))if(id){
       const opening=e.periodChampions.opening===id,closing=e.periodChampions.closing===id

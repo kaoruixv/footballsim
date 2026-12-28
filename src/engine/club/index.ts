@@ -327,10 +327,15 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
     for (const calendar of ['summer', 'winter'] as const) {
       const summer = calendar === 'summer'
       if (summer ? y < 2026 : date < y + '-07-01') continue
+      // MLS has both a calendar-year sprint and an autumn edition in 2027.
+      if(rules['USA.1']?.championship==='mls'){
+        rules['USA.1']={...rules['USA.1'],calendar:summer?'summer':'winter'}
+      }
       const first = summer ? y === 2026 : y === initialWinter
       const leagues = new Map<string, Edition>()
       for (const p of packs) {
         const code = p.competition, rule = rules[code], ids = fields.get(code)
+        if(code==='USA.1'&&rule?.championship==='mls'&&(summer?y>=2028:y<2027))continue
         if(!summer&&code==='GRE.2.b'&&ids?.length===0&&regionalPolicy(options.domesticPolicy)){
           const retired=cal.open(code,p.title,season(y),[])
           retired.complete=true
@@ -640,7 +645,8 @@ export function history(state: State) {
   return state.editions.filter(e => e.complete && e !== latest.get(e.competition))
 }
 
-export function seasonBoundary(e:Pick<Edition,'season'>) {
+export function seasonBoundary(e:Pick<Edition,'season'>&Partial<Pick<Edition,'competition'>>) {
+  if(e.competition==='USA.1'&&e.season==='2027')return '2027-07-01'
   return (Number(e.season.slice(0,4))+1)+(e.season.length===4?'-01-01':'-07-01')
 }
 

@@ -10,6 +10,8 @@ import sqlite3
 from reviews_extra import EXTRA
 from reviews_regional import REGIONAL
 import reviews_major  # registers additional reviewed fields
+import mls
+import north_america
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -160,6 +162,14 @@ def main(check):
                 assert all(sum((q['home'],q['away'])==(g['home'],g['away']) for q in results)<=2 for g in results)
                 active[row['start']][review['code']]['results']=results
             item['decision'] = 'runtime-reviewed-partial'
+        elif row['competition']=='mls' and row['host']=='USA' and row['edition']=='2026':
+            assert row['total']==15 and row['subgroup'] in ('East','West')
+            active[row['start']]['USA.1']=mls.field(db,row['start'])
+            item['decision']='runtime-reviewed-combined'
+        elif row['host']=='USA' and row['competition'] in north_america.SPECS and row['edition']=='2026':
+            f=north_america.field(db,row['start'],row['competition'])
+            active[row['start']][f['code']]=f
+            item['decision']='runtime-reviewed-combined'
         elif row['baseline'] == row['total']:
             item['decision'] = 'existing-baseline'
         elif row['dated'] < row['total']:
@@ -167,7 +177,7 @@ def main(check):
         else:
             item['decision'] = 'hold-format-eligibility-review'
         report.append(item)
-    assert sum(len(v) for v in active.values()) == len(REVIEW)
+    assert sum(len(v) for v in active.values()) == len(REVIEW)+8
     dump(OUT, active, check)
     dump(HERE / 'activation-report.json', report, check)
     print('Fields:', len(report), 'decisions:', {d: sum(r['decision']==d for r in report) for d in sorted({r['decision'] for r in report})})

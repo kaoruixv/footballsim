@@ -5,7 +5,7 @@ import {Crest} from './Crest'
 import {matchId,seasonId,type Edition,type Fixture,type Pack} from './contract'
 import {fixtureStatus} from './ClubMatch'
 
-const labels:Record<string,string>={Q1:'First qualifying round',Q2:'Second qualifying round',Q2C:'Second qualifying round · Champions path',Q2L:'Second qualifying round · League path',Q2M:'Second qualifying round · Main path',Q3:'Third qualifying round',Q3C:'Third qualifying round · Champions path',Q3L:'Third qualifying round · League path',Q3M:'Third qualifying round · Main path',PC:'Qualifying playoffs · Champions path',PL:'Qualifying playoffs · League path',PM:'Qualifying playoffs · Main path','PO-C':'Qualifying playoffs · Champions path','PO-L':'Qualifying playoffs · League path','PO-M':'Qualifying playoffs · Main path',R128:'Round of 128',R64:'Round of 64',R32:'Round of 32',R16:'Round of 16',QF:'Quarter-finals',SF:'Semi-finals',final:'Final',PO:'Qualifying playoffs'}
+const labels:Record<string,string>={'round-one':'Round One · best of three','MLS-Cup':'MLS Cup',Q1:'First qualifying round',Q2:'Second qualifying round',Q2C:'Second qualifying round · Champions path',Q2L:'Second qualifying round · League path',Q2M:'Second qualifying round · Main path',Q3:'Third qualifying round',Q3C:'Third qualifying round · Champions path',Q3L:'Third qualifying round · League path',Q3M:'Third qualifying round · Main path',PC:'Qualifying playoffs · Champions path',PL:'Qualifying playoffs · League path',PM:'Qualifying playoffs · Main path','PO-C':'Qualifying playoffs · Champions path','PO-L':'Qualifying playoffs · League path','PO-M':'Qualifying playoffs · Main path',R128:'Round of 128',R64:'Round of 64',R32:'Round of 32',R16:'Round of 16',QF:'Quarter-finals',SF:'Semi-finals',final:'Final',PO:'Qualifying playoffs'}
 const label=(stage:string)=>labels[stage]??stage.replace(/^rpl-/,'').replace(/^regions-/,'').replace(/^(R16|QF|SF)(?:-(\d))?$/,(all,round,step)=>labels[round]+(step?' · Stage '+step:'')).replace(/^qual-(\d)$/,'Qualifying round $1').replaceAll('-',' ').replace(/^./,c=>c.toUpperCase())
 export const visibleFixture=(f:Fixture)=>!f.historicalUnknown||!!f.publishedDate||!!f.publishedPairing
 export const knockout=(f:Fixture)=>!!f.leg||!!f.firstLeg
@@ -59,12 +59,12 @@ export function ClubBracket({edition:e,fixtures,open,pack}:{edition:Edition;fixt
     {russian&&<p className="mb-3 text-xs text-muted">RPL group third-place teams and losers of the first two RPL knockout rounds transfer into the Regions path. The path winners meet in the final.</p>}
     {panels.map(panel=>(panel.rounds.some(([stage])=>!active||active===stage)||!russian&&pending.length&&(!active||active==='pending'))?<div key={panel.heading} className="mb-3"><h4 className="mb-2 text-sm font-bold">{panel.heading}</h4>
       {panel.rounds.filter(([stage])=>!active||active===stage).map(([stage,ties])=><section key={stage} data-stage={stage} className="mb-3 rounded-lg border border-line bg-surface p-3">
-        <h5 className="mb-2 border-b border-line pb-2 text-xs font-bold"><span>{label(stage)}</span> <span className="font-normal text-muted">· {ties.length} {ties.length===1?'tie':'ties'}</span></h5>
+        <h5 className="mb-2 border-b border-line pb-2 text-xs font-bold"><span>{label(stage)}</span> <span className="font-normal text-muted">· {ties.length} {stage==='round-one'?'games':ties.length===1?'tie':'ties'}</span></h5>
         <div className="grid grid-cols-1 gap-2 lg:grid-cols-2">
         {ties.map(f=>{
-          const second=returns.get(f.id),final=stage==='final'||stage.endsWith('-final')
+          const second=returns.get(f.id),final=stage==='final'||stage==='MLS-Cup'||stage.endsWith('-final')
           if(!second)return <BracketCard key={f.id} final={final} game={game(f)}
-            heading={[f.date,f.leg===2?'Leg 2':f.deciding===false?'Leg 1':undefined].filter(Boolean).join(' · ')}/>
+            heading={[f.date,stage==='round-one'?'Game '+f.leg:f.leg===2?'Leg 2':f.deciding===false?'Leg 1':undefined].filter(Boolean).join(' · ')}/>
           const a=f.score,b=second.score
           const summary=a&&b&&!f.historicalUnknown&&!second.historicalUnknown&&f.counts&&second.counts&&<>
             <span>Aggregate · {e.clubs[f.home]?.name} {a.hg+b.ag}–{a.ag+b.hg} {e.clubs[f.away]?.name}</span>

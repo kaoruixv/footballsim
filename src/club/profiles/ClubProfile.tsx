@@ -109,7 +109,7 @@ export function ClubProfile({club,scope,data}:{club:ProfileClub;scope:ProfileSco
     {section==='Fixtures'&&<Schedule id={club.id} record={record} today={timeline?.date} data={data?.data} open={setSelected}/>}
     {edition&&fixture&&<ProfileMatch fixture={fixture} edition={edition} state={record.state} busy={scope.busy}
       close={()=>select(undefined)} {...matchControls(edition,fixture,record.state,active?scope.act:undefined)}/>}
-    {section==='History'&&<><h3 className="font-bold">Honours in this timeline</h3>{record.honours.length?<ul>{record.honours.map(e=><li key={e.competition+'/'+e.season+'/'+(e.period??'')}>{record.title(e.competition)} · {e.season}{e.period?' · '+(e.period==='opening'?'Apertura':'Clausura'):''}</li>)}</ul>:<p className="text-xs text-muted">No completed titles recorded in this timeline.</p>}
+    {section==='History'&&<><h3 className="font-bold">Honours in this timeline</h3>{record.honours.length?<ul>{record.honours.map(e=><li key={e.competition+'/'+e.season+'/'+(e.period??'')}>{record.title(e.competition)} · {e.season}{e.period?' · '+(e.period==='opening'?'Apertura':e.period==='closing'?'Clausura':e.period):''}</li>)}</ul>:<p className="text-xs text-muted">No completed titles recorded in this timeline.</p>}
       {profile?.history&&<section className="rounded bg-inset p-3 text-sm">
         <h3 className="font-bold">Historical league finishes</h3>
         <table className="fm-data my-2 w-full text-xs"><thead><tr><th>Season</th><th>League</th><th>Place</th></tr></thead>

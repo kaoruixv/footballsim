@@ -71,7 +71,7 @@ export type Edition = {
   coefficients?:{year:number;clubs:Record<string,number>;associations:Record<string,number>};
   transfers?:{club:string; target:string; stage:string}[];
   splits?:string[][]; periods?:(Row & {club:string})[][]; continentalWinner?:string;
-  complete?:boolean; champion?:string; periodChampions?:Partial<Record<'opening'|'closing',string>>; warnings?:string[];
+  complete?:boolean; champion?:string; supportersShield?:string; regularSeasonWinner?:string; periodChampions?:Partial<Record<'opening'|'closing',string>>; warnings?:string[];
   competition:string; season:string; clubs:Record<string,Club>; fixtures:Fixture[];
   table?: (Row & {club:string})[]; movements:Movement[];
 };

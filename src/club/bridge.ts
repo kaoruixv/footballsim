@@ -103,6 +103,7 @@ export function fullBackground(settings:Settings,start:Start,federations=false,p
   const europeanHosts=new Set(Object.keys(leagues).filter(c=>!isExpansionLeague(c,start)).map(c=>c.split('.')[0]))
   for(const code of Object.keys(leagues)){
     const host=code.split('.')[0]
+    if(host==='USA'&&!settings[code])continue // independent closed competitions
     if(!hosts.has(host)&&(!all||!europeanHosts.has(host)))continue
     include(code)
     if(code!==host+'.1')continue
@@ -140,6 +141,7 @@ export function resolveSelection(requested:Settings,start:Start,policy:Selection
     const host=code.split('.')[0];depths.set(host,Math.max(depths.get(host)??0,depth))
   }
   for(const host of new Set(Object.keys(settings).map(c=>c.split('.')[0]))){
+    if(host==='USA')continue // no shared sporting pyramid or automatic pool conversion
     const depth=depths.get(host)??0
     let active=Math.max(1,depth,(firstPool.get(host)??(depth+2))-1)
     const divisions=Object.keys(rules).filter(code=>code.startsWith(host+'.')&&settings[code])

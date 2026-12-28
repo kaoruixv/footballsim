@@ -59,7 +59,7 @@ export type Promotion = {
 export type LeagueRule = Ranking & {
   calendar: 'summer' | 'winter'; legs?: number; size?: number
   split?: { chanceLiga?:boolean; regularRank?:boolean; positions?:number[][]; sizes: number[]; legs: number | number[]; carry: Carry | Carry[]; knockout?: number }
-  provisional?: boolean; championship?: 'neutralSix' | 'seededFour' | 'four' | 'tie' | 'periods' | 'titlePool' | 'placement' | 'greekTie' | 'mexican'; relegationTie?: number
+  provisional?: boolean; championship?: 'neutralSix' | 'seededFour' | 'four' | 'tie' | 'periods' | 'titlePool' | 'placement' | 'greekTie' | 'mexican' | 'mls' | 'uslc' | 'usl1' | 'nextpro'; relegationTie?: number
   interzone?: string; playout?: { bottom:number; gap:number }; excludeAnnulled?: boolean; opens?: string; closes?: string
   winterBreak?: { after: number; last: string; resume: string }; splitOn?: string
   promotion?: Promotion
@@ -74,6 +74,8 @@ export type Edition = {
   pendingReserveAdmissions?: string[]
   feederDecision?: { from:string; relegated:string[]; admitted:string[]; playoffClub?:string }
   phaseTables?: Record<string,Row[]>
+  supportersShield?: string
+  regularSeasonWinner?: string
   periodChampions?: Partial<Record<'opening'|'closing',string>>
   table?: Row[]; movements: Movement[]; champion?: string; complete: boolean; warnings: string[]
   finalPool?: Row[]; poolWinner?:string

@@ -1,3 +1,5 @@
+import {northAmericanLeague} from './northAmerican'
+import {mlsLeague} from './mls'
 import {expansionNote,mexicoOpening} from './domesticExpansion'
 import {r5RecoveredCup} from './r5CupOpening'
 import maltaOpening from "./qualification-malta-opening.json"
@@ -138,6 +140,8 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
   if(expansion)warning(e,expansion)
   if (rule.provisional) warning(e, 'Partial rules. Membership is retained where linked divisions, licence decisions or format changes are unavailable.')
   const wrongSize = rule.size && ids.length !== rule.size && !(rule.excludeAnnulled && !p)
+  if(['uslc','usl1','nextpro'].includes(rule.championship??'')&&!wrongSize)return northAmericanLeague(cal,e,ids,year,rule,p)
+  if(rule.championship==='mls'&&!wrongSize)return mlsLeague(cal,e,ids,year,rule,p)
   if(rule.championship==='mexican'&&!wrongSize)return mexicanLeague(cal,e,ids,year,rule)
   const recoverMalta=cal.input.options.qualificationPolicy==='annex-v3'&&cal.input.start===maltaOpening.cutoff&&code==='MLT.1'&&label===maltaOpening.season&&!!p&&!p.results.length
   if(recoverMalta){

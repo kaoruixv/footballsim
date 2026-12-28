@@ -2,7 +2,7 @@ import data from './domesticExpansion.json'
 import type {LeagueRule,Start,Row} from './types'
 import type {Pack, Catalogue} from '../../club/contract'
 
-type Field={code:string;title:string;associationName:string;season:string;tier:number;rule:LeagueRule;clubs:{id:string;name:string;association:string}[];sources:string[];note:string;results?:Pack['results'];openingTable?:Partial<Row>[];openingChampion?:string}
+type Field={fixtures?:{date:string;home:string;away:string}[];conferences?:Record<string,string[]>;divisions?:Record<string,string[]>;code:string;title:string;associationName:string;season:string;tier:number;rule:LeagueRule;clubs:{id:string;name:string;association:string}[];sources:string[];note:string;results?:Pack['results'];openingTable?:Partial<Row>[];openingChampion?:string}
 const fields=data as unknown as Record<Start,Record<string,Field>>
 // Egypt is shrinking from 21 to 20 to 19. A missing opening table or
 // unselected lower division cannot manufacture relegations. Use the actual
@@ -41,6 +41,7 @@ export function expansionRules(start:Start,year?:number):Record<string,LeagueRul
     egyptFields(rules,rules['EGY.1'].size!-shrink,rules['EGY.2'].size!+shrink)
   }
   if(year!==undefined&&year>(start==='2026-01-01'?2026:2027)&&rules['KOR.1'])koreaFields(rules,14,15)
+  if(year!==undefined&&year>=2027&&rules['USA.1'])rules['USA.1']={...rules['USA.1'],calendar:'winter',opens:'07-17',closes:'04-30'}
   return rules
 }
 export function expansionEntries(start:Start):Catalogue['competitions']{
@@ -68,3 +69,11 @@ export function mexicoOpening(start:Start){
   const f=fields[start]['MEX.1']
   return f?.openingTable&&f.openingChampion?{table:f.openingTable,champion:f.openingChampion}:undefined
 }
+
+export function mlsGroups(start:Start,winter:boolean){
+  const f=fields[start]['USA.1'];return winter?f.divisions!:f.conferences!
+}
+
+export function mlsOpeningFixtures(start:Start){return fields[start]['USA.1'].fixtures??[]}
+
+export function northAmericanGroups(start:Start,code:string){return fields[start][code].conferences!}
