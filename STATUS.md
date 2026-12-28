@@ -1,5 +1,11 @@
 # Current project status (short handoff)
 
+## 1.5.1 maintenance audit · 2026-12-28
+
+- `codex/151-maintenance` from the 1.5.0 CI follow-up. Verified fix `7d0a265e`. Reproduced at 320px when closing a watched club fixture. The schedule now keeps the result in view as focus returns and still jumps to the next fixture on filter or calendar changes.
+- Targeted QA 14/14 fresh PASS at `7d0a265e` ([receipt](../qa-club-elo-table/browser-divLOU/receipt.json)). Includes Watch Match through report and return at 320/390/1280/1440, save recovery, mobile reload, both combined starts and V8 replay hashes. Save and playback checks reproduced no other failures.
+- Profile comparisons and playback ports already present. Keep dated admission and format holds pending evidence. Next scope any further verified carryovers before version/changelog freeze and full release QA. Local branch only.
+
 ## CI evidence reuse and bounded checkout · 2026-12-28
 
 - Dedicated `codex/150-ci-streamline` based on `b64b82f9`; no engine, release version or data changes. Preserve all independent release and nightly tests. On main only, accept a successful scheduled nightly run on the identical SHA with 16 unique successful history shards and full simulation steps, then run designated current-start audit. No evidence or API failure retains prior conservative scope. Bound checkout steps to ten minutes.
