@@ -1,5 +1,10 @@
 # Current project status (short handoff)
 
+## Club finalisation · 2026-12-28
+
+- `codex/club-finalisation` at `aed5c1f0` on `888e738d`. Reuse unchanged automatic fixture histories inside each projection and show replay counts. Five detailed leagues, combined July season median club finalisation 3.72 → 1.89 s. January and July full output hashes matched baseline (PERFORMANCE.md).
+- PASS tsc -b, clubFixtureReplay, clubMatchDynamics default and experimental, clubEloLegacyHash, clubEloV9 and combinedWorkerProtocol. Next check a long browser advance on the target save and run integration QA before release. Local only.
+
 ## CI evidence reuse and bounded checkout · 2026-12-28
 
 - Dedicated `codex/150-ci-streamline` based on `b64b82f9`; no engine, release version or data changes. Preserve all independent release and nightly tests. On main only, accept a successful scheduled nightly run on the identical SHA with 16 unique successful history shards and full simulation steps, then run designated current-start audit. No evidence or API failure retains prior conservative scope. Bound checkout steps to ten minutes.
