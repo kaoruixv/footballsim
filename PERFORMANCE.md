@@ -344,3 +344,14 @@ Node/Vite SSR, same machine and scenario, three runs per policy, GC before each 
 | Process peak RSS (KiB) | 1,416,048 | 1,234,336 |
 
 Within each policy all three timeline result hashes were identical, and round-trip validation passed; different policies intentionally produce different simulated outcomes. Peak RSS is a single process observation per policy, not a memory regression verdict. National runtime and calibration are activation blockers. Retain prior performance workstream improvements; optimize AI selection and workload lookups before default activation. Browser checks blocked by localhost `EPERM`, not a measured browser performance result.
+
+## Club fixture replay during finalisation · 2026-12-28
+
+Base 888e738d, macOS arm64 Node 26.15.0 Vite SSR. CPU profile of a detailed season showed assignRoles and lineup work dominating repeated fixture replay. Reproduce with the scripts/combinedWorkerProtocol.mjs database and changeCombined setup, July 2026, ENG.1 ESP.1 ITA.1 FRA.1 GER.1 detailed, real squads, seed 19, V9, fixed id benchmark and saved 1. Time three synchronous advances of the same begun timeline through 2027-06-30, excluding load and hashing. Median (range), seconds:
+
+| Phase | Base | Per-club replay |
+| --- | --- | --- |
+| Finalising club results to first national calendar callback | 3.72 (3.64–3.91) | 1.89 (1.78–1.91) |
+| Full combined advance | 5.48 (5.28–5.80) | 2.89 (2.74–3.04) |
+
+Full timeline JSON SHA-256 matched all six runs (6c44add4…3d55). January 2026 club-only through December with the same settings also matched (78c67f2c…e20c). Browser, storage and heap not measured.
