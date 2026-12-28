@@ -1,3 +1,5 @@
+import {mlsContinentalOrder} from '../mls'
+import type {Edition} from '../types'
 import type {Calendar} from '../calendar'
 import type {Cup} from './catalogue'
 import {season} from './catalogue'
@@ -15,10 +17,15 @@ export type Regional={
   licences?:Record<string,Record<string,string>>
   allocation?:Record<string,Record<string,number[]>>
 }
-export type DomesticLink={competition:string;season:string;result:'table'|'champion'|'pool';membership?:'rolling-edition'}
+export type DomesticResult='table'|'champion'|'pool'|'apertura'|'clausura'|'shield'|'conference-winner'|'mls-qualifiers'
+export type DomesticLink={competition:string;season:string;result:DomesticResult;membership?:'rolling-edition'}
+export function domesticChampion(source:Edition,result:DomesticResult){
+  if(result==='apertura'||result==='clausura')return source.competition==='MEX.1'?source.periodChampions?.[result==='apertura'?'opening':'closing']:undefined
+  return result==='champion'&&source.competition!=='MEX.1'?source.champion:undefined
+}
 const regions:Record<string,Confederation>={
   CHN:'AFC',JPN:'AFC',KOR:'AFC',KSA:'AFC',QAT:'AFC',THA:'AFC',UAE:'AFC',
-  BRA:'CONMEBOL',ALG:'CAF',GHA:'CAF',NGA:'CAF',RSA:'CAF',MAR:'CAF',TUN:'CAF',EGY:'CAF',CAN:'CONCACAF',JAM:'CONCACAF',FIJ:'OFC',NCL:'OFC',PNG:'OFC',SOL:'OFC'
+  BRA:'CONMEBOL',ALG:'CAF',GHA:'CAF',NGA:'CAF',RSA:'CAF',MAR:'CAF',TUN:'CAF',EGY:'CAF',CAN:'CONCACAF',JAM:'CONCACAF',MEX:'CONCACAF',USA:'CONCACAF',ANG:'CAF',TAN:'CAF',FIJ:'OFC',NCL:'OFC',PNG:'OFC',SOL:'OFC'
 }
 
 // I3 43d6e16e, using the validated source pack in this save as the anchor.
@@ -27,15 +34,16 @@ export function rollingOrder(cal:Calendar,plan:Access,pool:EligiblePool,link:Dom
   const pack=cal.input.packs.find(p=>p.competition===link.competition)
   const source=cal.editions.find(e=>e.competition===link.competition&&e.season===link.season)
   const host=link.competition.split('.')[0],mode=cal.input.settings[link.competition]
-  if(!source?.complete||source.deferred||!pack||!pack.tier||!pack.rules?.sources||!mode||
-    pool.kind!=='league'||pool.association!==host||regions[host]!==plan.confederation||
+  const apertura=link.result==='apertura'&&source?.competition==='MEX.1',mls=link.competition==='USA.1'
+  if(!source||source.deferred||(!source.complete&&!(apertura&&source.periodChampions?.opening))||!pack||!pack.tier||!pack.rules?.sources||!mode||
+    pool.kind!=='league'||(mls?pool.association!==undefined:pool.association!==host)||regions[host]!==plan.confederation||
     !pool.complete||!pool.source||pool.members.length!==pool.expected||new Set(pool.members).size!==pool.expected||
     Object.keys(pack.clubs).length!==pool.expected||pool.members.some(id=>!pack.clubs[id]))return
   const cutoff=season(plan.competition,plan.year).length===4?plan.year+'-01-01':(plan.year-1)+'-07-01'
-  if(source.fixtures.some(f=>f.counts&&f.date>=cutoff)||Number(link.season.slice(0,4))+(link.season.length===4?0:1)>=plan.year)return
+  if(source.fixtures.some(f=>f.counts&&(!apertura||f.stage?.startsWith('opening'))&&f.date>=cutoff)||Number(link.season.slice(0,4))+(link.season.length===4||apertura?0:1)>=plan.year)return
   const database=mode==='database-only'
   if(database!==(link.result==='pool')||database&&source.fixtures.length)return
-  const members=database?Object.keys(source.clubs):source.table?.map(r=>r.club)
+  const members=database?Object.keys(source.clubs):(apertura?source.phaseTables?.opening:source.table)?.map(r=>r.club)
   // Only the two reviewed asymmetric pyramids may change their field size.
   // Reconcile the complete settled movement ledger against the pinned pack.
   const variable=/^(EGY|KOR)\.[12]$/.test(link.competition)
@@ -57,10 +65,21 @@ export function rollingOrder(cal:Calendar,plan:Access,pool:EligiblePool,link:Dom
     if(!members||members.length!==expected.size||!members.every(id=>expected.has(id)))return
   }
   if(!members||(!variable&&members.length!==pool.expected)||new Set(members).size!==members.length||
-     members.some(id=>!source.clubs[id]||cal.clubs[id]?.association!==host||affiliations[id]&&affiliations[id]!==plan.confederation))return
+     members.some(id=>!source.clubs[id]||(mls?!['USA','CAN'].includes(cal.clubs[id]?.association):cal.clubs[id]?.association!==host)||affiliations[id]&&affiliations[id]!==plan.confederation))return
+  if(mls&&(!members.every(id=>pool.members.includes(id)&&source.clubs[id].association===pack.clubs[id]?.association&&cal.clubs[id]?.association===pack.clubs[id]?.association)||source.movements.some(m=>m.kind!=='qualification')))return
   for(const id of members)affiliations[id]=plan.confederation
-  const order=link.result==='champion'?(source.champion&&members.includes(source.champion)?[source.champion]:[]):members
-  if(order.length)return {...pool,members:order,expected:order.length,settledOrder:database?undefined:order}
+  const champion=domesticChampion(source,link.result)
+  let order=link.result==='table'||link.result==='pool'?members:champion&&members.includes(champion)?[champion]:undefined
+  if(mls){
+    if(link.result==='mls-qualifiers'){
+      if(plan.competition!=='CCAF.cc'||!['2026','2027'].includes(source.season)||plan.year!==Number(source.season)+1)return
+      const cup=mlsContinentalOrder(source,'champion'),shield=mlsContinentalOrder(source,'shield'),other=mlsContinentalOrder(source,'conference-winner'),table=mlsContinentalOrder(source,'table')
+      if(!cup||!shield||!other||!table)return
+      order=[...new Set([...cup,...shield,...other,...table])]
+    }else if(link.result==='table'||link.result==='champion'||link.result==='shield'||link.result==='conference-winner')order=mlsContinentalOrder(source,link.result)
+    else return
+  }else if(['shield','conference-winner','mls-qualifiers'].includes(link.result))return
+  if(order?.length)return {...pool,members:order,expected:order.length,settledOrder:database?undefined:order}
 }
 
 function licensed(data:Regional,year:number,competition:Cup,association:string,club:string){

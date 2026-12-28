@@ -1,5 +1,5 @@
 import {confirmedPro2027,pro2027} from './professional'
-import {regionalDraw,regionalPlan,rollingOrder,type DomesticLink} from './regional'
+import {regionalDraw,regionalPlan,rollingOrder,domesticChampion,type DomesticLink,type DomesticResult} from './regional'
 import {oceaniaPlan} from './oceania'
 import {northPlan} from './north'
 import {southPlan} from './south'
@@ -31,11 +31,11 @@ export type Access=FutureAccessPlan & {
 }
 // Build only the domestic part of a future access plan. This does not
 // establish quotas, license eligibility or any other association's routes.
-export function reviewedDomesticPool(start:Start,competition:string,edition:string,result:'table'|'champion'|'pool',id=competition+'/'+edition){
+export function reviewedDomesticPool(start:Start,competition:string,edition:string,result:DomesticResult,id=competition+'/'+edition){
  const anchor=expansionPack(start,competition)
  if(!anchor)return
  const members=Object.keys(anchor.clubs)
- const pool:EligiblePool={id,kind:'league',association:competition.split('.')[0],members,expected:members.length,
+ const pool:EligiblePool={id,kind:'league',association:competition==='USA.1'?undefined:competition.split('.')[0],members,expected:members.length,
    source:JSON.stringify(anchor.rules.sources),complete:true}
  const link:NonNullable<Access['domestic']>[string]={competition,season:edition,result,membership:'rolling-edition'}
  return {pool,link}
@@ -50,15 +50,21 @@ export function resolveContinentalAccess(cal:Calendar,p:Pack,plan:Access){
    const link=plan.domestic?.[pool.id]
    if(!link){pools.push(pool);continue}
    const source=cal.editions.find(e=>e.competition===link.competition&&e.season===link.season)
-   if(!source?.complete||source.deferred)return
+   const apertura=link.result==='apertura'&&source?.competition==='MEX.1'
+   if(!source||source.deferred||(!source.complete&&!(apertura&&source.periodChampions?.opening)))return
    if(link.membership==='rolling-edition'){
      const order=rollingOrder(cal,plan,pool,link,affiliations)
      if(!order)return
      pools.push(order)
      continue
    }
-   if(link.result==='pool')return
-   const order=link.result==='table'?source.table?.map(r=>r.club):source.champion?[source.champion]:undefined
+   if(link.result==='pool'||link.competition==='USA.1'||['shield','conference-winner','mls-qualifiers'].includes(link.result))return
+   if(apertura){
+     const cutoff=season(plan.competition,plan.year).length===4?plan.year+'-01-01':(plan.year-1)+'-07-01'
+     if(Number(link.season.slice(0,4))>=plan.year||source.fixtures.some(f=>f.counts&&f.stage?.startsWith('opening')&&f.date>=cutoff))return
+   }
+   const champion=domesticChampion(source,link.result)
+   const order=link.result==='table'?source.table?.map(r=>r.club):champion?[champion]:undefined
    if(!order?.length||!order.every(id=>pool.members.includes(id)))return
    if(link.result==='table'&&order.length!==pool.expected)return
    pools.push({...pool,members:order,expected:order.length,settledOrder:order})

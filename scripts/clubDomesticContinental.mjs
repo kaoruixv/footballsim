@@ -181,4 +181,40 @@ try{
     console.log('PASS',start,'I5 Mexico explicit short-tournament champions, aggregate and cutoff')
   }
 
+
+  for(const start of [jan,jul]){
+    const settings={'USA.1':'background','CCAF.cc':'background'}
+    const packs=await db.load(start,settings),cup=packs.find(p=>p.competition==='CCAF.cc')
+    const initial=create(packs,91,settings,opts)
+    const end=apply(initial,{type:'advance',through:'2029-01-01'})
+    const cal=new Calendar(end);cal.editions.push(...end.editions)
+    for(const season of ['2026','2027']){
+      const source=end.editions.find(e=>e.competition==='USA.1'&&e.season===season)
+      const year=Number(season)+1
+      const route=reviewedDomesticPool(start,'USA.1',season,'mls-qualifiers','mls')
+      const plan={competition:'CCAF.cc',year,confederation:'CONCACAF',policy:'explicit-frozen-scenario',expected:5,ruleSource:'MLS 2027/2028 five domestic places; test-only partial continental plan',
+        pools:[route.pool],slots:Array.from({length:5},(_,i)=>({stage:i===0?'bye':'first round',pool:'mls',rank:i+1,source:'MLS',passDown:i>0})),domestic:{mls:route.link}}
+      const other=[source.phaseTables.East[0].club,source.phaseTables.West[0].club].find(id=>id!==source.supportersShield)
+      const expected=[...new Set([source.champion,source.supportersShield,other,...source.table.map(r=>r.club)])].slice(0,5)
+      const entries=resolveContinentalAccess(cal,cup,plan)
+      assert.deepEqual(entries.map(e=>e.club),expected)
+      assert.equal(entries[0].stage,'bye')
+      const Canadian=source.table.find(r=>source.clubs[r.club].association==='CAN')
+      const canadianRoute=reviewedDomesticPool(start,'USA.1',season,'table','canadian')
+      const canadaPlan={...plan,expected:1,pools:[canadianRoute.pool],domestic:{canadian:canadianRoute.link},licensed:[Canadian.club],
+        slots:[{stage:'test',pool:'canadian',rank:Canadian.rank,source:'QA Canadian MLS club',passDown:false}]}
+      assert.equal(resolveContinentalAccess(cal,cup,canadaPlan)[0].club,Canadian.club)
+      assert.equal(resolveContinentalAccess(cal,cup,{...canadaPlan,licensed:[]}),undefined)
+      assert.equal(resolveContinentalAccess(cal,cup,{...canadaPlan,pools:[{...canadianRoute.pool,association:'USA'}]}),undefined)
+      assert.equal(new Set(entries.map(e=>e.club)).size,5)
+      const excluded=expected[2]
+      assert(!resolveContinentalAccess(cal,cup,{...plan,excluded:[excluded]}).some(e=>e.club===excluded))
+      const blocked=new Calendar(initial);blocked.editions.push(...initial.editions)
+      assert.equal(resolveContinentalAccess(blocked,cup,plan),undefined)
+      assert.equal(resolveContinentalAccess(cal,cup,{...plan,year:year+1}),undefined)
+      const winter=reviewedDomesticPool(start,'USA.1','2027-28','mls-qualifiers','mls')
+      assert.equal(resolveContinentalAccess(cal,cup,{...plan,year:2029,pools:[winter.pool],domestic:{mls:winter.link}}),undefined)
+    }
+    console.log('PASS MLS I5 settled Cup / Shield / conference / pass-down access',start)
+  }
 }finally{await server.close()}
