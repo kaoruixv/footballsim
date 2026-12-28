@@ -5,6 +5,7 @@ from pathlib import Path
 from logos.audit import audit
 from logos import staging
 import evidence
+import pathways
 from tempfile import TemporaryDirectory
 from urllib.parse import quote
 
@@ -523,6 +524,9 @@ summary['private_art']=dict(zip(('originals','existing_webp','bytes'),db.execute
 export('private-art',"""SELECT sha256,entity,club_id,kind,status,manifest,locator,path,url,terms,existing_webp
     FROM private_candidates ORDER BY manifest,locator""")
 evidence.index(db)
+pathways.index(db)
+export('pathways','SELECT * FROM pathway ORDER BY host,locator')
+export('fields','SELECT * FROM boundary_review ORDER BY host,start,tier,role,competition')
 summary['evidence']={k:[n,c] for k,n,c in db.execute("""
     SELECT category,count(*),count(DISTINCT club_id) FROM club_evidence
     GROUP BY category ORDER BY category""")}
