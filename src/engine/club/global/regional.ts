@@ -17,8 +17,8 @@ export type Regional={
 }
 export type DomesticLink={competition:string;season:string;result:'table'|'champion'|'pool';membership?:'rolling-edition'}
 const regions:Record<string,Confederation>={
-  CHN:'AFC',JPN:'AFC',KSA:'AFC',QAT:'AFC',THA:'AFC',UAE:'AFC',
-  BRA:'CONMEBOL',ALG:'CAF',GHA:'CAF',NGA:'CAF',RSA:'CAF',MAR:'CAF',TUN:'CAF',CAN:'CONCACAF',JAM:'CONCACAF',FIJ:'OFC',NCL:'OFC',PNG:'OFC',SOL:'OFC'
+  CHN:'AFC',JPN:'AFC',KOR:'AFC',KSA:'AFC',QAT:'AFC',THA:'AFC',UAE:'AFC',
+  BRA:'CONMEBOL',ALG:'CAF',GHA:'CAF',NGA:'CAF',RSA:'CAF',MAR:'CAF',TUN:'CAF',EGY:'CAF',CAN:'CONCACAF',JAM:'CONCACAF',FIJ:'OFC',NCL:'OFC',PNG:'OFC',SOL:'OFC'
 }
 
 // I3 43d6e16e, using the validated source pack in this save as the anchor.
@@ -36,7 +36,27 @@ export function rollingOrder(cal:Calendar,plan:Access,pool:EligiblePool,link:Dom
   const database=mode==='database-only'
   if(database!==(link.result==='pool')||database&&source.fixtures.length)return
   const members=database?Object.keys(source.clubs):source.table?.map(r=>r.club)
-  if(!members||members.length!==pool.expected||new Set(members).size!==members.length||
+  // Only the two reviewed asymmetric pyramids may change their field size.
+  // Reconcile the complete settled movement ledger against the pinned pack.
+  const variable=/^(EGY|KOR)\.[12]$/.test(link.competition)
+  if(variable){
+    const expected=new Set(pool.members)
+    const previous=cal.editions.filter(e=>e.competition===link.competition&&e.season<link.season).sort((a,b)=>a.season.localeCompare(b.season))
+    for(const prior of previous){
+      if(prior.deferred)continue
+      if(!prior.complete)return
+      for(const move of prior.movements)if(move.kind!=='qualification'){
+        if(!expected.delete(move.club))return
+      }
+      for(const edition of cal.editions.filter(e=>e.season===prior.season&&e.competition!==prior.competition))
+        for(const move of edition.movements)if(move.kind!=='qualification'&&move.target===link.competition){
+          if(expected.has(move.club))return
+          expected.add(move.club)
+        }
+    }
+    if(!members||members.length!==expected.size||!members.every(id=>expected.has(id)))return
+  }
+  if(!members||(!variable&&members.length!==pool.expected)||new Set(members).size!==members.length||
      members.some(id=>!source.clubs[id]||cal.clubs[id]?.association!==host||affiliations[id]&&affiliations[id]!==plan.confederation))return
   for(const id of members)affiliations[id]=plan.confederation
   const order=link.result==='champion'?(source.champion&&members.includes(source.champion)?[source.champion]:[]):members

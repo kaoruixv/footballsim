@@ -129,4 +129,31 @@ try{
     pools:[nigeriaRoute.pool],slots:[{stage:'test',pool:'nigeria',rank:1,source:'QA',passDown:false}],domestic:{nigeria:nigeriaRoute.link}}
   assert.equal(resolveContinentalAccess(rc,regionalPacks.find(p=>p.competition==='CAF.cl'),ngPlan)[0].club,nigeria.table[0].club)
   console.log('PASS separate Canadian regular/playoff qualification and Nigerian CAF standings')
+  // The Egypt and Korea transition changes the number of top-flight members.
+  // A rolling I5 plan must follow the verified movements, not freeze the anchor size.
+  for(const [start,league,cup,confederation,edition,size] of [[jul,'EGY.1','CAF.cl','CAF','2027-28',19],[jan,'KOR.1','AFC.elite','AFC','2027',14]]){
+    const settings=resolveSelection({[league]:'detailed'},start)
+    settings[cup]='background'
+    const packs=await db.load(start,settings)
+    const end=apply(create(packs,41,settings,opts),{type:'advance',through:'2028-07-01'})
+    const cal=new Calendar(end);cal.editions.push(...end.editions)
+    const source=end.editions.find(e=>e.competition===league&&e.season===edition)
+    assert(source.complete);assert.equal(source.table.length,size)
+    const route=reviewedDomesticPool(start,league,edition,'table','league')
+    assert.notEqual(route.pool.expected,size)
+    const plan={competition:cup,year:2029,confederation,policy:'explicit-frozen-scenario',expected:size,ruleSource:'QA only, not a quota',pools:[route.pool],slots:source.table.map((_,i)=>({stage:'test',pool:'league',rank:i+1,source:'QA',passDown:false})),domestic:{league:route.link}}
+    const cupPack=packs.find(p=>p.competition===cup)
+    const resolved=resolveContinentalAccess(cal,cupPack,plan)
+    assert.deepEqual(resolved?.map(e=>e.club),source.table.map(r=>r.club))
+    assert(resolved.some(e=>!route.pool.members.includes(e.club)))
+    assert.equal(resolveContinentalAccess(cal,cupPack,{...plan,year:2027}),undefined)
+    // Tamper only the historical movement ledger; even a valid live ID may
+    // not be accepted without a genuine preceding promotion.
+    const prior=cal.editions.find(e=>e.competition===league&&e.season<edition&&e.movements.some(m=>m.kind==='relegation'))
+    const original=prior.movements;prior.movements=original.filter(m=>m.kind!=='relegation')
+    assert.equal(resolveContinentalAccess(cal,cupPack,plan),undefined);prior.movements=original
+    clubEngine.validate(JSON.parse(JSON.stringify(end)),end.start,end.settings)
+    console.log('PASS',league,'I5 rolling qualification after field-size change and ledger tamper rejection')
+  }
+
 }finally{await server.close()}
