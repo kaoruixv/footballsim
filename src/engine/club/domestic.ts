@@ -130,6 +130,57 @@ function serbianDraw(size:number){
   return rounds.map(row=>Array.from({length:size/2},(_,j)=>[row[j*2]-offset,row[j*2+1]-offset]))
 }
 
+// League Two: 22 intra-zone games followed by eight games against
+// previously unseen opponents. Carry all first-phase results, not only
+// meetings against opponents in the eventual classification group.
+function chinaRegionalLeague(cal:Calendar,e:Edition,ids:string[],rule:LeagueRule,opening:string,closed:string,missing:boolean) {
+  const zones=rule.regionalGroups!
+  check(zones.length===2&&zones.every(g=>g.length===12)&&
+    new Set(zones.flat()).size===24&&ids.every(id=>zones.some(g=>g.includes(id))), 'Invalid China League Two regions')
+  const regularEnd=opening.slice(0,4)+'-09-06'
+  const regularTables=zones.map((zone,i)=>{
+    const stage=i?'south':'north'
+    schedule(cal,e,zone,2,stage,opening,regularEnd,undefined,missing)
+    return standings(zone,e.fixtures.filter(f=>f.stage===stage),{},rule,cal.input.seed,editionKey(e)+'/'+stage)
+  })
+  if(missing){
+    e.deferred=true
+    warning(e,'Opening scores unavailable: future regional fixtures only; classification and movement deferred.')
+    return e
+  }
+  const [north,south]=regularTables
+  for(const [i,rows] of regularTables.entries())rememberTable(e,i?'south':'north',rows)
+  e.table=regularTables.flat().map((r,i)=>({...r,rank:i+1}))
+  if(e.fixtures.some(f=>!f.score))return e
+  // Each retention group receives alternating positions from opposite zones.
+  const groups=[
+    [north.slice(0,4),south.slice(0,4)],
+    [north.filter((_,i)=>i>=4&&i%2===1),south.filter((_,i)=>i>=4&&i%2===0)],
+    [north.filter((_,i)=>i>=4&&i%2===0),south.filter((_,i)=>i>=4&&i%2===1)]
+  ]
+  const after=day(e.fixtures.reduce((last,f)=>f.date>last?f.date:last,regularEnd),4)
+  const stages=['championship','retention-a','retention-b']
+  e.splits=groups.map(g=>g.flat().map(r=>r.club))
+  const tables=groups.map(([a,b],i)=>{
+    const stage=stages[i],members=[...a,...b].map(r=>r.club)
+    const template=Array.from({length:8},(_,round)=>a.map((row,j)=>{
+      const rival=b[(j+round)%4].club
+      return round<4?{home:row.club,away:rival}:{home:rival,away:row.club}
+    }))
+    schedule(cal,e,members,2,stage,after,closed,undefined,false,template)
+    const prior=e.fixtures.filter(f=>(f.stage==='north'||f.stage==='south')&&members.includes(f.home)&&members.includes(f.away))
+    const rows=standings(members,e.fixtures.filter(f=>f.stage===stage),{},rule,cal.input.seed,editionKey(e)+'/'+stage,[...a,...b],prior)
+    rememberTable(e,stage,rows)
+    return rows
+  })
+  // The title group always outranks the two retention groups. The combined
+  // retention display is ordered by rank within each group, not a shared table.
+  e.table=[...tables[0],...tables[1].flatMap((r,i)=>[r,tables[2][i]])].map((r,i)=>({...r,rank:i+1}))
+  e.complete=e.fixtures.every(f=>!!f.score)
+  if(e.complete)e.champion=tables[0][0].club
+  return e
+}
+
 export function league(cal: Calendar, code: string, title: string, ids: string[], year: number, rule: LeagueRule, p?: Pack) {
   const summer = rule.calendar === 'summer', finish = summer ? year : year + 1
   const label = summer ? String(year) : season(year)
@@ -151,6 +202,7 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
     warning(e,'2025 opening phase results and January matchdays 15–16 restored from sourced records.')
   }
   const missing = p && cal.input.start > opening && !p.results.some(r => r.counts)&&!recoverMalta
+  if(rule.championship==='chinaRegional'&&!wrongSize)return chinaRegionalLeague(cal,e,ids,rule,opening,closed,!!missing)
   const regularStart=missing?opening:opening<cal.input.start?cal.input.start:opening
   const regularEndDate=rule.splitOn?finish+'-'+rule.splitOn:rule.split?
     day(closed,-Math.floor((Date.parse(closed)-Date.parse(regularStart))/259200000)):closed
@@ -646,8 +698,36 @@ export function cup(cal: Calendar, code: string, title: string, year: number, le
 
 // A reusable knockout definition for other associations. The first draw
 // trims to a power of two. Later rounds always use the surviving field.
+function koreanLowerChampionship(cal:Calendar,p:Pack,year:number,leagues:Map<string,Edition>,rule:CupRule) {
+  const sources=['KOR.3','KOR.4'].map(code=>leagues.get(code))
+  const ids=sources.flatMap(e=>e?Object.keys(e.clubs):[])
+  const e=cal.open(p.competition,p.title,String(year),ids)
+  // The 2026 quarter-finals preceded the July anchor; do not seed a
+  // new bracket or infer survivors from league form.
+  if(year===2026||sources.some(g=>!g||g.deferred)||ids.length!==27){
+    e.deferred=true
+    warning(e,'Opening bracket or complete K3/K4 field unavailable. No earlier results or trophy inferred.')
+    return e
+  }
+  warning(e,'KFA five-round championship, all K3/K4 participants including reserve entrants. Future draws, byes and dates projected; no AFC nomination.')
+  let field=ids.slice().sort()
+  for(const [i,round] of rule.rounds.entries()){
+    const order=shuffle(field,cal.input.seed,editionKey(e)+'/round/'+i)
+    const count=2*(field.length-2**(4-i))
+    const playing=order.slice(0,count),byes=order.slice(count)
+    const matches=Array.from({length:count/2},(_,j)=>({home:playing[2*j],away:playing[2*j+1]}))
+    const winners=cal.round(e,i===4?'final':i===3?'SF':i===2?'QF':i===1?'R16':'R1',matches,year+'-'+round.on,1,false)
+    if(!winners)return e
+    field=[...byes,...winners]
+  }
+  e.complete=true
+  e.champion=field[0]
+  return e
+}
+
 export function definedCup(cal: Calendar, p: Pack, year: number, leagues: Map<string, Edition>, rule: CupRule,
   previous = new Map<string, Edition>(), european?:ReadonlySet<string>) {
+  if(p.competition==='KOR.K34Championship')return koreanLowerChampionship(cal,p,year,leagues,rule)
   const first = year === Number(p.season.slice(0, 4))
   const summer = rule.calendar === 'summer'
   const host = p.competition.split('.')[0]

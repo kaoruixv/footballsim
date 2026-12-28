@@ -7798,6 +7798,191 @@
       "tier": 2,
       "title": "China League One"
     },
+    "CHN.3": {
+      "associationName": "China PR",
+      "clubs": [
+        {
+          "association": "CHN",
+          "id": "20a9cc2b1c5354546499",
+          "name": "大连可为"
+        },
+        {
+          "association": "CHN",
+          "id": "48c1e53bd9b21e5eacc4",
+          "name": "Lanzhou Longyuan Athletic"
+        },
+        {
+          "association": "CHN",
+          "id": "4b958141a21a599c169d",
+          "name": "Beijing IT"
+        },
+        {
+          "association": "CHN",
+          "id": "629184c22f5a229815a5",
+          "name": "Changchun Xidu"
+        },
+        {
+          "association": "CHN",
+          "id": "73d0802f54fd77cd6350",
+          "name": "Qingdao Red Lions"
+        },
+        {
+          "association": "CHN",
+          "id": "9e4bb1ec9537f3df7457",
+          "name": "Dalian Yingbo B"
+        },
+        {
+          "association": "CHN",
+          "id": "9e6209f0986193275655",
+          "name": "上海赛更达橘橙"
+        },
+        {
+          "association": "CHN",
+          "id": "bc1d6d0edfcf2a4b052e",
+          "name": "Nantong Haimen Codion"
+        },
+        {
+          "association": "CHN",
+          "id": "d560b818f7647b258bd6",
+          "name": "Tai'an Tiankuang"
+        },
+        {
+          "association": "CHN",
+          "id": "d89dd113399ca5d782c4",
+          "name": "Shandong Taishan B"
+        },
+        {
+          "association": "CHN",
+          "id": "ead231e6fe13338b4b7f",
+          "name": "Shanghai Port B"
+        },
+        {
+          "association": "CHN",
+          "id": "feb92f57378bd89b651f",
+          "name": "Shanxi Chongde Ronghai"
+        },
+        {
+          "association": "CHN",
+          "id": "12cf262a09616457a992",
+          "name": "Guizhou Zhucheng Athletic"
+        },
+        {
+          "association": "CHN",
+          "id": "23973cd23746fef4b2b6",
+          "name": "Chengdu Rongcheng B"
+        },
+        {
+          "association": "CHN",
+          "id": "2494e0a1f3f4377742a4",
+          "name": "Wuhan Three Towns B"
+        },
+        {
+          "association": "CHN",
+          "id": "29e33e2293ad49fe4757",
+          "name": "Guangdong Mingtu"
+        },
+        {
+          "association": "CHN",
+          "id": "6c520376fd99029ab3dc",
+          "name": "厦门壹零贰陆"
+        },
+        {
+          "association": "CHN",
+          "id": "a26a9a68288073d4e6cd",
+          "name": "Guangzhou Dandelion Alpha"
+        },
+        {
+          "association": "CHN",
+          "id": "aacc91143f42c4bcdd42",
+          "name": "Jiangxi Lushan"
+        },
+        {
+          "association": "CHN",
+          "id": "b4d3dcdb07b144a68e98",
+          "name": "Hangzhou Linping Wuyue"
+        },
+        {
+          "association": "CHN",
+          "id": "b54cb21f159d25f35e89",
+          "name": "Ganzhou Ruishi"
+        },
+        {
+          "association": "CHN",
+          "id": "c7354b3f9090e80e7401",
+          "name": "Shenzhen 2028"
+        },
+        {
+          "association": "CHN",
+          "id": "cd2364ab198e84b19c00",
+          "name": "Hubei Istar"
+        },
+        {
+          "association": "CHN",
+          "id": "e0206cacefec4055eefe",
+          "name": "Wenzhou"
+        }
+      ],
+      "code": "CHN.3",
+      "expected": 24,
+      "knownBy": "2026-02-27",
+      "note": "Two zones of 12; top four per zone and two cross-zone retention groups. Carry full points, play only new opponents. League One and CMAL/U21 movement held pending domestic admission, reserve caps and region reassignment. Future dates projected. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "rule": {
+        "calendar": "summer",
+        "championship": "chinaRegional",
+        "closes": "11-08",
+        "legs": 2,
+        "opens": "03-21",
+        "order": [
+          "headPoints",
+          "headGd",
+          "headGoals",
+          "gd",
+          "gf",
+          "discipline"
+        ],
+        "provisional": true,
+        "regionalGroups": [
+          [
+            "20a9cc2b1c5354546499",
+            "48c1e53bd9b21e5eacc4",
+            "4b958141a21a599c169d",
+            "629184c22f5a229815a5",
+            "73d0802f54fd77cd6350",
+            "9e4bb1ec9537f3df7457",
+            "9e6209f0986193275655",
+            "bc1d6d0edfcf2a4b052e",
+            "d560b818f7647b258bd6",
+            "d89dd113399ca5d782c4",
+            "ead231e6fe13338b4b7f",
+            "feb92f57378bd89b651f"
+          ],
+          [
+            "12cf262a09616457a992",
+            "23973cd23746fef4b2b6",
+            "2494e0a1f3f4377742a4",
+            "29e33e2293ad49fe4757",
+            "6c520376fd99029ab3dc",
+            "a26a9a68288073d4e6cd",
+            "aacc91143f42c4bcdd42",
+            "b4d3dcdb07b144a68e98",
+            "b54cb21f159d25f35e89",
+            "c7354b3f9090e80e7401",
+            "cd2364ab198e84b19c00",
+            "e0206cacefec4055eefe"
+          ]
+        ],
+        "size": 24
+      },
+      "season": "2026",
+      "sourceCompetition": "chn_two",
+      "sources": [
+        "https://www.gdfa.gd.cn/news/2727",
+        "https://m.zhibo8.cc/news/web/zuqiu/2026-02-27/69a1267683b9anative.htm",
+        "https://m.dongqiudi.com/stat/25/rankingTeam"
+      ],
+      "tier": 3,
+      "title": "China League Two"
+    },
     "EGY.1": {
       "associationName": "Egypt",
       "clubs": [
@@ -9224,6 +9409,121 @@
       "tier": 3,
       "title": "J3 League"
     },
+    "JPN.4": {
+      "associationName": "Japan",
+      "clubs": [
+        {
+          "association": "JPN",
+          "id": "09d983b0cfbb3b7dbae9",
+          "name": "Minebea Mitsumi"
+        },
+        {
+          "association": "JPN",
+          "id": "0a520d9b4364cd27213e",
+          "name": "Tiamo Hirakata"
+        },
+        {
+          "association": "JPN",
+          "id": "17cd69b6300f084944cc",
+          "name": "Okinawa SV"
+        },
+        {
+          "association": "JPN",
+          "id": "2a874e09bfaf913f9360",
+          "name": "Veertien Mie"
+        },
+        {
+          "association": "JPN",
+          "id": "3c0a7cd318327637126e",
+          "name": "ReinMeer Aomori"
+        },
+        {
+          "association": "JPN",
+          "id": "469a2b4441c84bc5d2e9",
+          "name": "Vonds Ichihara"
+        },
+        {
+          "association": "JPN",
+          "id": "4f1097e63c24a129332c",
+          "name": "Honda FC"
+        },
+        {
+          "association": "JPN",
+          "id": "531cb2591b3939ec9f54",
+          "name": "Verspah Oita"
+        },
+        {
+          "association": "JPN",
+          "id": "550be4ca83b189572f6b",
+          "name": "J-Lease"
+        },
+        {
+          "association": "JPN",
+          "id": "5f8f843736bb08bdf201",
+          "name": "Maruyasu Okazaki"
+        },
+        {
+          "association": "JPN",
+          "id": "7325842c0c9a74fd9a0d",
+          "name": "Iwate Grulla Morioka"
+        },
+        {
+          "association": "JPN",
+          "id": "b308288fa6284dfb2885",
+          "name": "Criacao Shinjuku"
+        },
+        {
+          "association": "JPN",
+          "id": "e31351918c0418ccd8a9",
+          "name": "Azul Claro Numazu"
+        },
+        {
+          "association": "JPN",
+          "id": "efe4dcba6808c4845f9d",
+          "name": "Yokogawa Musashino"
+        },
+        {
+          "association": "JPN",
+          "id": "f29e00e4a12158935fa8",
+          "name": "Briobecca Urayasu Ichikawa"
+        },
+        {
+          "association": "JPN",
+          "id": "f34faf30f8bb5eeafea5",
+          "name": "YSCC Yokohama"
+        }
+      ],
+      "code": "JPN.4",
+      "expected": 16,
+      "knownBy": "2025-12-31",
+      "note": "16-team normal winter edition distinct from the spring JFL Cup. The initial regional exchange requires eligible regional championship entrants; December 2026 amendment must not be backdated to July. J3 admission, regional licences and future field changes held pending dated evidence. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-23",
+        "legs": 2,
+        "opens": "08-29",
+        "order": [
+          "gd",
+          "gf",
+          "headPoints",
+          "headGd",
+          "headGoals",
+          "won",
+          "discipline"
+        ],
+        "provisional": true,
+        "size": 16
+      },
+      "season": "2026-27",
+      "sourceCompetition": "jpn_jfl",
+      "sources": [
+        "https://www.jfl.or.jp/jfl-pc/view/s.php?a=2503",
+        "https://www.jfl.or.jp/jfl-pc/view/s.php?a=2589",
+        "https://www.jleague.jp/news/article/33973/"
+      ],
+      "tier": 4,
+      "title": "Japan Football League"
+    },
     "KOR.1": {
       "associationName": "South Korea",
       "clubs": [
@@ -9448,6 +9748,193 @@
       ],
       "tier": 2,
       "title": "K League 2"
+    },
+    "KOR.3": {
+      "associationName": "South Korea",
+      "clubs": [
+        {
+          "association": "KOR",
+          "id": "08738e48c68e0cd6533e",
+          "name": "Changwon FC"
+        },
+        {
+          "association": "KOR",
+          "id": "1119a2899a251d0dac66",
+          "name": "Gyeongju KHNP"
+        },
+        {
+          "association": "KOR",
+          "id": "462fe1b2128ef723bee4",
+          "name": "Siheung Citizen"
+        },
+        {
+          "association": "KOR",
+          "id": "626ce86f40e30110afc2",
+          "name": "Yangpyeong FC"
+        },
+        {
+          "association": "KOR",
+          "id": "6de69a97bc3b437e55aa",
+          "name": "Gangneung Citizen"
+        },
+        {
+          "association": "KOR",
+          "id": "73b26e4a9f25ab3b4856",
+          "name": "Yeoju FC"
+        },
+        {
+          "association": "KOR",
+          "id": "a2c938301b7ef33c3b53",
+          "name": "Busan Transportation Corporation"
+        },
+        {
+          "association": "KOR",
+          "id": "a4e09c5306b1c1eb63c9",
+          "name": "FC Mokpo"
+        },
+        {
+          "association": "KOR",
+          "id": "ab35a41d09391373c2f0",
+          "name": "Chuncheon FC"
+        },
+        {
+          "association": "KOR",
+          "id": "ab60d57adfbc3efcff59",
+          "name": "Jeonbuk Hyundai Motors N"
+        },
+        {
+          "association": "KOR",
+          "id": "e06825b918cf3d46f6c8",
+          "name": "Dangjin Citizen"
+        },
+        {
+          "association": "KOR",
+          "id": "e448e62c86ee5bb85127",
+          "name": "Daejeon Korail"
+        },
+        {
+          "association": "KOR",
+          "id": "eadbffd025d39ea1a7ae",
+          "name": "Pocheon Citizen"
+        },
+        {
+          "association": "KOR",
+          "id": "f1f36c37c1ef26f6909d",
+          "name": "Ulsan Citizen"
+        }
+      ],
+      "code": "KOR.3",
+      "expected": 14,
+      "knownBy": "2026-03-06",
+      "note": "K2 playoff cancelled for 2026: all five applicants denied licences. K4-to-K3 champion/runner-up movement requires the budget and admission declaration; no automatic relegation before K3 reaches 16. No dated positive declarations verified. K5 championships do not grant K4 entry. Retain fields pending individual admission evidence; no reserve promotions. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "rule": {
+        "calendar": "summer",
+        "closes": "11-07",
+        "legs": 2,
+        "opens": "03-07",
+        "provisional": true,
+        "size": 14
+      },
+      "season": "2026",
+      "sourceCompetition": "kor_k3",
+      "sources": [
+        "https://www.kfa.or.kr/layer_popup/popup_live.php?act=news_tv_detail&div_code=news&idx=27780",
+        "https://www.kfa.or.kr/layer_popup/popup_live.php?act=news_tv_detail&div_code=news&idx=27741",
+        "https://www.kleague.com/news_view.do?category=notice&orderBy=seq&page=7&seq=95483&viewOption=album"
+      ],
+      "tier": 3,
+      "title": "K3 League"
+    },
+    "KOR.4": {
+      "associationName": "South Korea",
+      "clubs": [
+        {
+          "association": "KOR",
+          "id": "04c6aaff51856bf4d039",
+          "name": "Gijang United"
+        },
+        {
+          "association": "KOR",
+          "id": "0a09b5f502bd383bd039",
+          "name": "Pyeongtaek Citizen"
+        },
+        {
+          "association": "KOR",
+          "id": "1e42a4b0c5f401b89832",
+          "name": "Seosan Pioneer"
+        },
+        {
+          "association": "KOR",
+          "id": "4a181f528d7013de3d3b",
+          "name": "Seoul Jungnang"
+        },
+        {
+          "association": "KOR",
+          "id": "55594404319da05c0d6d",
+          "name": "Jinju Citizen"
+        },
+        {
+          "association": "KOR",
+          "id": "585121748a29fa9fdd5c",
+          "name": "Geumsan Ginseng"
+        },
+        {
+          "association": "KOR",
+          "id": "77b91358945ebfc1e9e7",
+          "name": "Jincheon HR"
+        },
+        {
+          "association": "KOR",
+          "id": "a0eec7ea8c1916de628f",
+          "name": "Geoje Citizen"
+        },
+        {
+          "association": "KOR",
+          "id": "c17a9d822466cd618da0",
+          "name": "Namyangju FC"
+        },
+        {
+          "association": "KOR",
+          "id": "cee08c20162a20fc1999",
+          "name": "Jecheon Citizen"
+        },
+        {
+          "association": "KOR",
+          "id": "f61995e90a16d2f54eb4",
+          "name": "Sejong SA"
+        },
+        {
+          "association": "KOR",
+          "id": "f87a5b616576bd6e905f",
+          "name": "Pyeongchang United"
+        },
+        {
+          "association": "KOR",
+          "id": "f9886d194b23eb019515",
+          "name": "Haman Citizen"
+        }
+      ],
+      "code": "KOR.4",
+      "expected": 13,
+      "knownBy": "2026-03-06",
+      "note": "K2 playoff cancelled for 2026: all five applicants denied licences. K4-to-K3 champion/runner-up movement requires the budget and admission declaration; no automatic relegation before K3 reaches 16. No dated positive declarations verified. K5 championships do not grant K4 entry. Retain fields pending individual admission evidence; no reserve promotions. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "rule": {
+        "calendar": "summer",
+        "closes": "11-07",
+        "legs": 2,
+        "opens": "03-07",
+        "provisional": true,
+        "size": 13
+      },
+      "season": "2026",
+      "sourceCompetition": "kor_k4",
+      "sources": [
+        "https://www.kfa.or.kr/layer_popup/popup_live.php?act=news_tv_detail&div_code=news&idx=27780",
+        "https://www.kfa.or.kr/layer_popup/popup_live.php?act=news_tv_detail&div_code=news&idx=27741",
+        "https://www.kleague.com/news_view.do?category=notice&orderBy=seq&page=7&seq=95483&viewOption=album"
+      ],
+      "tier": 4,
+      "title": "K4 League"
     },
     "KSA.1": {
       "associationName": "Saudi Arabia",

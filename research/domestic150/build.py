@@ -12,6 +12,7 @@ from reviews_regional import REGIONAL
 import reviews_major  # registers additional reviewed fields
 import mls
 import north_america
+import reviews_afc
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -178,6 +179,15 @@ def main(check):
             item['decision'] = 'hold-format-eligibility-review'
         report.append(item)
     assert sum(len(v) for v in active.values()) == len(REVIEW)+8
+    # Both independently reviewed geographic groups constitute one competition.
+    china = active['2026-07-01']
+    north, south = (china.pop('CHN.3.' + group) for group in ('1', '2'))
+    assert north['sourceCompetition'] == south['sourceCompetition'] == 'chn_two'
+    assert not ({c['id'] for c in north['clubs']} & {c['id'] for c in south['clubs']})
+    china['CHN.3'] = {**north, 'code': 'CHN.3', 'expected': 24,
+        'clubs': north['clubs'] + south['clubs'],
+        'rule': {**north['rule'], 'size': 24,
+                 'regionalGroups': [[c['id'] for c in group['clubs']] for group in (north, south)]}}
     dump(OUT, active, check)
     dump(HERE / 'activation-report.json', report, check)
     print('Fields:', len(report), 'decisions:', {d: sum(r['decision']==d for r in report) for d in sorted({r['decision'] for r in report})})

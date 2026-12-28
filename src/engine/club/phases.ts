@@ -23,7 +23,11 @@ export function leaguePhases(e:Edition){
     rounds.push({round:rounds.length+1,label,groups})
   }
   const tables=e.phaseTables??{}
-  if(e.competition==='MEX.1'&&e.periodChampions){
+  if(e.competition==='CHN.3'){
+    push('Regional phase',['north','south'].map(stage=>group(stage==='north'?'North':'South',tables[stage]??[],s=>s===stage)))
+    if(tables.championship)push('Final phase',['championship','retention-a','retention-b'].map((stage,i)=>
+      group(['Championship','Retention A','Retention B'][i],tables[stage],s=>s===stage)))
+  }else if(e.competition==='MEX.1'&&e.periodChampions){
     for(const stage of ['opening','closing']){
       const label=stage==='opening'?'Apertura':'Clausura'
       if(tables[stage])push(label,[group(label,tables[stage],s=>s===stage)])

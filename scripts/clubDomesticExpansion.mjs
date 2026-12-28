@@ -40,9 +40,9 @@ try {
   assert.deepEqual(apply(apply(initial,{type:'advance',through:'2027-12-31'}),{type:'advance',through:'2028-12-31'}).editions,end.editions)
   assert.deepEqual(requiredBackground({'CHN.2':'detailed'},jul),{'CHN.1':'background'})
   const china=resolveSelection({'CHN.2':'detailed'},jul)
-  assert.deepEqual(china,{'CHN.2':'detailed','CHN.1':'background'})
+  assert.deepEqual(china,{'CHN.2':'detailed','CHN.1':'background','CHN.3':'background'})
   const chinaPacks=await new ClubDatabase().load(jul,china)
-  assert(chinaPacks.every(p=>p.results.length===0&&Object.keys(p.clubs).length===16))
+  assert(chinaPacks.every(p=>p.results.length===0&&Object.keys(p.clubs).length===(p.competition==='CHN.3'?24:16)))
   assert.equal(chinaPacks.find(p=>p.competition==='CHN.2').clubs['23fc5648f1ea67cc7ff6'].name,'Ningbo FC')
   const chinaInitial=create(chinaPacks,1234,china,options)
   const chinaEnd=apply(chinaInitial,{type:'advance',through:'2029-12-31'})
@@ -59,7 +59,7 @@ try {
     assert.equal(Object.keys(nextUpper.clubs).length,16);assert.equal(Object.keys(nextLower.clubs).length,16)
   }
   const poolSettings=resolveSelection({'CHN.1':'detailed','CHN.2':'database-only'},jul)
-  assert.deepEqual(poolSettings,{'CHN.1':'detailed','CHN.2':'database-only'})
+  assert.deepEqual(poolSettings,{'CHN.1':'detailed','CHN.2':'database-only','CHN.3':'database-only'})
   const poolInitial=create(await new ClubDatabase().load(jul,poolSettings),4321,poolSettings,options)
   const poolEnd=apply(poolInitial,{type:'advance',through:'2029-12-31'})
   for(const y of [2027,2028]){
@@ -138,7 +138,7 @@ try {
   ]){
     const settings=resolveSelection({[selected]:'detailed'},start)
     const packs=await new ClubDatabase().load(start,settings)
-    assert.equal(packs.length,teams.length)
+    assert.equal(packs.length,teams.length+(host==='JPN'?1:0))
     const state=apply(create(packs,110,settings,options),{type:'advance',through:'2029-07-01'})
     for(const season of ['2026-27','2027-28']){
       const editions=teams.map((_,i)=>state.editions.find(e=>e.competition===host+'.'+(i+1)&&e.season===season))

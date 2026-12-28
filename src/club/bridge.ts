@@ -137,7 +137,7 @@ export function resolveSelection(requested:Settings,start:Start,policy:Selection
   }
   // These cup fields require the linked league memberships, not an invented
   // pool ranking. Selecting the competition pins its minimum league depth.
-  for(const [code,depth] of [['ENG.EFLTrophy',4],['NIR.LeagueCup',2],['POR.LeagueCup',2]] as const)if(requested[code]){
+  for(const [code,depth] of [['ENG.EFLTrophy',4],['NIR.LeagueCup',2],['POR.LeagueCup',2],['KOR.K34Championship',4]] as const)if(requested[code]){
     const host=code.split('.')[0];depths.set(host,Math.max(depths.get(host)??0,depth))
   }
   for(const host of new Set(Object.keys(settings).map(c=>c.split('.')[0]))){
