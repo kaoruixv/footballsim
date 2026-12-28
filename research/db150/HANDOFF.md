@@ -1,6 +1,6 @@
 # FootballSim 1.5.0 database checkpoint
 
-Branch `codex/150-database-cloud`. Verified private SQLite payload `2a2483ef` on `88cf9287`.
+Branch `codex/150-database-cloud`. Private database following `8c999bd4`. See STATUS.md for the payload commit.
 The worktree ran locally because the cloud executor was unavailable. Use the eight commits in
 [revisions.txt](revisions.txt) and the [geography pins](geography/inputs.json). Both UEFA branches
 had later uncommitted files. Reconcile those after their owners freeze and validate a new handoff.
@@ -10,8 +10,8 @@ The optional verifier needs local Git history, including the baseline and region
 
 | Start | Host systems | Distinct clubs | Feeders | Clubs with at least one dated placement |
 | --- | ---: | ---: | ---: | ---: |
-| 1 January 2026 | 145 | 17,057 | 8,886 | 3,812 |
-| 1 July 2026 | 145 | 16,796 | 8,573 | 3,309 |
+| 1 January 2026 | 145 | 17,057 | 8,886 | 5,862 |
+| 1 July 2026 | 145 | 16,796 | 8,573 | 3,996 |
 
 The [association handoff](handoff.csv) has two rows for each of 222 headings. The professional
 OFC field is a separate host. [Fields](fields.csv) lists each observed competition, its groups,
@@ -19,6 +19,38 @@ role and distinct clubs. [Coverage](coverage.csv) also shows empty starts for ob
 combinations. Generic reserve pools are separate. Counts include retrospective and provisional
 evidence. A club can appear under several hosts, in successive stages or in a parallel system.
 The dated column measures clubs with at least one dated report. It cannot certify a complete field.
+
+### Priority handoff
+
+- I3 `a66319b0` supplies 24 January and 25 July reviewed fields. All 375 and 396 placements respectively join dated memberships. [Domestic inputs](domestic-fields.json) retain the full source lists. The field bound applies to membership only. Later supporting links can include fixtures and other details unavailable at kickoff.
+- I2 `ad32ec1f` supplies [17,239 staged targets](staged.csv). [Field counts](staged-status.csv) use current roles and groups. Série D stays feeder-only and Jamaica’s second division now has groups. Query `staged_status` for individual IDs and both classifications. 223 January and 107 July placements have dated support. Leave 16,909 undated. No ratings are activated.
+- [Source crosswalk](placement-links.csv) follows the original I2 observation to its current reference using raw ID, competition, edition, group and provenance. First-match dates and upper bounds on known participation are distinct. Validate against the original Git objects before refreshing either pin.
+- January has 1,507 dated feeder placements and July has 586. The other 15,367 lack dated confirmation. Use `feeder_review` per source observation, including repeat reports for 35 memberships. Its 10 blocked reports and 408 reserve reviews require separate treatment. All 39 explicit Eastern European movement exclusions across roles are in `promotion_hold`. Some decisions were recorded after kickoff. Verify effective dates, licences and regional pathways before moving any club.
+- [Playable artwork](playable-art.csv) covers 585 clubs. 206 have existing mappings, 27 have private candidates and 352 have neither. 36 of 37 competition codes have mappings. China League One has a monochrome candidate. [Private previews](priority-art.json) record ten club images and one competition image. Check branding and permission before use. Existing mapped paths are repository-relative, regional candidates are research-relative and new previews are relative to this directory. Preview files stay outside public packs.
+
+### Feeder checks by stream
+
+Rebuild with `python3 -B research/db150/feeder_audit.py` after build.py.
+The [stream audit](feeder-audit.csv) tracks 865 competition and group combinations at each start.
+A zero in linked means that no records match the group at that date. Groups can be renamed, split,
+or discontinued. Compare the edition sources before counting vacancies. Blank reported_places means
+there is no independent field-size adjudication here. All dated refers to placement evidence for
+the mapped IDs. Registration, promotion and roster completeness each need a separate decision.
+
+- In England's tier-nine feeder, 64 of 318 January placements have dated evidence. [The June AGM](https://www.nwcfl.com/news-articles.php?id=9840)
+  supplies 24 North West entries. [The May allocations](english-feeders.json) supply 37 named
+  Combined Counties entries. The previous three undecided slots are excluded from this source.
+  [October standings](english-feeders.csv) corroborate those three clubs independently. The ledger
+  records the table rank in slot for BFC. In July 300 of 317 feeder entries agree with dated
+  sources. A proposed allocation cannot override later appeals, withdrawals or a club's licence.
+- [Field decisions](feeder-notes.json) preserve the source, report locator and identity hold.
+  South African North West A has 12 results entries and 11 safely linked feeder IDs for January.
+  The disputed tier-three label also occurs in tier two. Keep the unresolved registration out of
+  movement until SAFA identifies the licensee. Costa Rica's July Group D has five linked teams
+  consistent with eight games each. No sixth entry has been verified.
+- 59 January and 152 July stream keys lack a matching group. Prioritize feeder-only coverage in
+  the association's approved depth. Historical tables and organizer allocations establish the
+  indicated stage only. Empty pools remain closed to automatic assignment.
 
 ### Regional review
 
@@ -35,7 +67,7 @@ The dated column measures clubs with at least one dated report. It cannot certif
 
 Review [field exceptions](review-notes.json), [regional limitations](gaps.csv), the per-host review column
 and the [identity handoff](IDENTITY-HANDOFF.md) together. The original gap lists predate the supplements.
-Four Greek pairs and five Danish squad cases are resolved in the next two checkpoints. The 23 excluded raw keys include retired placements and registry holds.
+Four Greek pairs and five Danish squad cases are resolved in this checkpoint. The 23 excluded raw keys include retired placements and registry holds.
 All 15 prior cross-competition cases have a sourced [decision](membership-decisions.json). Raw observations survive.
 The overlap test concerns competing league or feeder placements. Sudan's Elite stage, for example, repeats
 earlier group participants. Qualification, state and feeder entries do not establish independent playable leagues.

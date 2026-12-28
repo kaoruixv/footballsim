@@ -6,6 +6,7 @@ from logos.audit import audit
 from logos import staging
 import evidence
 import openings
+import priority
 import pathways
 from tempfile import TemporaryDirectory
 from urllib.parse import quote
@@ -412,6 +413,7 @@ for r in membership_decisions:
     db.executemany('DELETE FROM snapshot WHERE start=? AND ref=?',[(s,ref) for ref, in refs])
     db.execute('INSERT INTO membership_decision VALUES(?,?,?,?,?,?,?)',(s,i,c,k,r['transition_date'],json.dumps(r['sources']),r['note']))
 openings.corroborate(db)
+priority.corroborate(db)
 db.executemany('INSERT INTO alias VALUES(?,?,?)',sorted(labels))
 db.executescript("""
 CREATE TABLE seed_id(seed TEXT PRIMARY KEY, raw_id TEXT REFERENCES identity);
@@ -586,6 +588,7 @@ export('handoff',"""SELECT a.region,a.label,a.host,d.start,count(r.club_id) club
  LEFT JOIN roster_audit r ON r.host=a.host AND r.start=d.start
  LEFT JOIN profile_flags USING(club_id) LEFT JOIN evidence_flags USING(club_id)
  LEFT JOIN art_flags USING(club_id) LEFT JOIN crest c USING(club_id) GROUP BY a.host,d.start ORDER BY a.region,a.label,d.start""")
+priority.reports(db)
 assert not db.execute('PRAGMA foreign_key_check').fetchall()
 assert count('PRAGMA integrity_check')=='ok'
 db.commit()

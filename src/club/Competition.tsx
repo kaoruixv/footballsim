@@ -204,7 +204,7 @@ const OverviewTable=memo(Table);
 function Table({switchCompetition,openFixture,phaseMarks,edition:e,preview=false,overview=false,pack,packs=[],state,coefficients}:{switchCompetition?:(target:string)=>void;openFixture?:(f:Fixture)=>void;phaseMarks?:ReturnType<typeof tableMarks>;edition:Edition;preview?:boolean;overview?:boolean;pack?:Pack;packs?:Pack[];state?:State;coefficients?:ReturnType<typeof coefficientView>}) {
   const [full,setFull]=useState(false);
   const phases=useMemo(()=>{
-    if(!state||!pack?.tier||overview||!state.options.domesticPolicy?.startsWith('selective-'))return []
+    if(!state||(!pack?.tier&&pack?.competition!=='USA.USLCup')||overview||!state.options.domesticPolicy?.startsWith('selective-'))return []
     const edition=state.editions.find(g=>g.competition===e.competition&&g.season===e.season)
     if(!edition||edition.deferred||state.settings[e.competition]==='database-only')return []
     const {completedRounds,current}=leaguePhases(edition)
@@ -298,7 +298,7 @@ function Table({switchCompetition,openFixture,phaseMarks,edition:e,preview=false
           <td className="font-bold text-accent-ink">{row.points}{!!row.adjustment&&<small className="ml-1 text-muted" title="Points adjustment">({row.adjustment>0?'+':''}{row.adjustment})</small>}</td><td><span className="club-form" aria-label={'Recent form: '+(form.get(row.club)?.map(r=>r.result).join(' ')||'unavailable')}>{Array.from({length:5-(form.get(row.club)?.length??0)},(_,i)=><span className="unknown" key={'unknown'+i} title="No recorded result">–</span>)}{form.get(row.club)?.map(r=><span className={r.result} key={r.match.id} title={(r.match.date??'Date unknown')+' · '+(e.clubs[r.opponent]?.name??r.opponent)+' · '+(r.match.home===row.club?r.match.score?.hg+'–'+r.match.score?.ag:r.match.score?.ag+'–'+r.match.score?.hg)}>{r.result}</span>)}</span></td>
         </tr>})}</tbody>
       </table></div>
-    </div>:!!Object.keys(e.clubs).length&&!e.fixtures.some(knockout)&&!pack?.ties?.length && <p className="p-4">No league table is available for this edition. See Clubs for the recorded participants.</p>}
+    </div>:!!Object.keys(e.clubs).length&&!e.fixtures.some(knockout)&&!phases.length&&!pack?.ties?.length && <p className="p-4">No league table is available for this edition. See Clubs for the recorded participants.</p>}
     {openFixture&&<HeadToHead edition={e} open={openFixture}/>}
     {e.transfers?.map(route=><p className="border-t border-line p-3" key={route.club+route.target+route.stage}>
       <ClubLink club={e.clubs[route.club]} name={route.club}/> → {switchCompetition&&packs.some(p=>p.competition===route.target)?

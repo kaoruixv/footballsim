@@ -34,6 +34,8 @@ export function leaguePhases(e:Edition){
       for(const round of ['QF','SF','final'])if(stages.has(stage+'-'+round))
         push(label+' '+round,[group(round,[],s=>s===stage+'-'+round)])
     }
+  }else if(e.competition==='USA.USLCup'&&Object.keys(tables).length){
+    push('Group stage',Object.entries(tables).map(([name,rows])=>group(name,rows,s=>s==='group-'+name.split(' ')[1])))
   }else if(['USA.1','USA.2','USA.3','USA.3.nextpro'].includes(e.competition)&&e.table&&stages.has('league')){
     push('Regular season',[group(e.competition==='USA.1'?'Supporters’ Shield':'League table',e.table,s=>s==='league'),...Object.entries(tables).map(([name,rows])=>group(name,rows,()=>false))])
   }else if(e.table&&e.periods){

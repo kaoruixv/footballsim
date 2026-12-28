@@ -17,7 +17,7 @@ export type Regional={
   licences?:Record<string,Record<string,string>>
   allocation?:Record<string,Record<string,number[]>>
 }
-export type DomesticResult='table'|'champion'|'pool'|'apertura'|'clausura'|'shield'|'conference-winner'|'mls-qualifiers'
+export type DomesticResult='table'|'champion'|'pool'|'apertura'|'clausura'|'shield'|'conference-winner'|'mls-qualifiers'|'cup-qualifiers'
 export type DomesticLink={competition:string;season:string;result:DomesticResult;membership?:'rolling-edition'}
 export function domesticChampion(source:Edition,result:DomesticResult){
   if(result==='apertura'||result==='clausura')return source.competition==='MEX.1'?source.periodChampions?.[result==='apertura'?'opening':'closing']:undefined
@@ -78,7 +78,7 @@ export function rollingOrder(cal:Calendar,plan:Access,pool:EligiblePool,link:Dom
       order=[...new Set([...cup,...shield,...other,...table])]
     }else if(link.result==='table'||link.result==='champion'||link.result==='shield'||link.result==='conference-winner')order=mlsContinentalOrder(source,link.result)
     else return
-  }else if(['shield','conference-winner','mls-qualifiers'].includes(link.result))return
+  }else if(['shield','conference-winner','mls-qualifiers','cup-qualifiers'].includes(link.result))return
   if(order?.length)return {...pool,members:order,expected:order.length,settledOrder:database?undefined:order}
 }
 

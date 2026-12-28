@@ -1,5 +1,83 @@
 {
   "2026-01-01": {
+    "ALG.1": {
+      "code": "alg_t1",
+      "ids": [
+        "0e1e22ef939a0d759287",
+        "1ed4f48fa205d23cd904",
+        "2424803f80fcfff39a22",
+        "24a87f63fb8ae270bd83",
+        "2a73cba8c1be8e775aff",
+        "2d1fff3b59c41dcaf786",
+        "51f52ff4dd627b3cb7fa",
+        "67632709a74353dcfa27",
+        "6dae2beb9f37c40c2883",
+        "704a059f4929db8ec8e7",
+        "87dcda25749d48e8745c",
+        "9c2a12e12a9e1fbe0e57",
+        "a425a1ed63510cd21556",
+        "a71a48c068710bbade8c",
+        "a7c01190d37f339470e8",
+        "ddb2bfc6440d2370e411"
+      ],
+      "known": "2025-08-21",
+      "sources": [
+        "https://lfp.dz/files/document/the-2025-2026-football-season-fixture-list_688b867740d46.pdf",
+        "https://lnfa.dz/fr/article/16693"
+      ]
+    },
+    "ALG.2.ce": {
+      "code": "alg_t2",
+      "ids": [
+        "079a793bf452a4e19571",
+        "104e2f62868799f078e4",
+        "3881d0b6969d545ce1ed",
+        "5c63a94ba8e4bf3e50ce",
+        "72735e9216c3ecc80e7f",
+        "791327646f6e2c88e209",
+        "7941bb7ddb833227989f",
+        "8f6af130bf6b7079e5f4",
+        "a3d1a8b9f2f48f64a249",
+        "b0e5a48f96f1291ac767",
+        "beb16bf4310e863be9c8",
+        "c3ff3259505d7d233609",
+        "cf08e213f14edc8ccd16",
+        "d4c72db16553edfa2409",
+        "d65903f391acf85914aa",
+        "e06d22e02761df8ca954"
+      ],
+      "known": "2025-08-31",
+      "sources": [
+        "https://www.lnfa.dz/ar/article/16797",
+        "https://lnfa.dz/fr/article/16693"
+      ]
+    },
+    "ALG.2.cw": {
+      "code": "alg_t2",
+      "ids": [
+        "102a77c38d0885b176de",
+        "1e5a3193309e8ca257a3",
+        "2f215737f36b429da5bd",
+        "37c1ffe97e608dda8542",
+        "4831f5d78fe86e87f902",
+        "4f8727528fb5c88dfd51",
+        "75143f6fffc6b013ee2c",
+        "75c768742588b167871c",
+        "92ddad07c7d9d040a68c",
+        "9dd71bd80d8d8452c191",
+        "c33bd2d66db7fd427d81",
+        "cf9d25c0e0b76cd05c14",
+        "dace86f0acb8d5a404a4",
+        "eb03d22c124a2576a47b",
+        "ed03cb7b883cc7edb6e0",
+        "f014dc277873bbcb78c9"
+      ],
+      "known": "2025-08-31",
+      "sources": [
+        "https://www.lnfa.dz/ar/article/16797",
+        "https://lnfa.dz/fr/article/16693"
+      ]
+    },
     "BRA.1": {
       "code": "bra_seriea",
       "ids": [
@@ -59,6 +137,188 @@
         "https://ge.globo.com/pi/futebol/noticia/2025/12/29/brasileirao-veja-os-156-clubes-das-series-a-b-c-e-d-em-2026.ghtml",
         "https://www.cbf.com.br/futebol-brasileiro/noticias/undefined/portuguesa-x-parnahyba/cbf-divulga-documentos-tecnicos-do-brasileirao-da-serie-b-de-2026",
         "https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/REC_Brasileiro_Serie_B_2026_85d55b9f72.pdf"
+      ]
+    },
+    "CAN.1": {
+      "code": "cpl",
+      "ids": [
+        "1a2934b92b82c27eea6a",
+        "2ad8378b585a026a32c6",
+        "663cdbe54125817dc3ba",
+        "928c8204d199e32167d3",
+        "9354fc1aa32379b93a44",
+        "e242437062255090fa9f",
+        "e5ec3394c2ecf1db20c7",
+        "eaa23cf05b4914dcff91"
+      ],
+      "known": "2025-11-21",
+      "sources": [
+        "https://www.cplsoccer.com/valourfc/index",
+        "https://www.cplsoccer.com/competition-guidelines",
+        "https://www.cplsoccer.com/about-us",
+        "https://www.oursportscentral.com/services/schedule/canadian-premier-league/l-253"
+      ]
+    },
+    "EGY.1": {
+      "code": "egy_premier",
+      "ids": [
+        "0b6f1cd68693d62fb4ec",
+        "13a34163a72538f4f005",
+        "226c494451acf97a0154",
+        "305b56e51fbc0c7ea194",
+        "44001f070de20ba97fe1",
+        "48b2a47e36122c99051b",
+        "54683de7e12ba28e428a",
+        "68b7b52888c62e4603b1",
+        "69c2fc568ed6b17e10cd",
+        "70f4030d7eb6ccd441a9",
+        "7190f58511ce51aa6980",
+        "8ebb268b55d2c65d8cd3",
+        "a5e7ae3f2cd22eec95d9",
+        "b1fe4bda2cd53c3c8db8",
+        "b47c4c21669aff4f39be",
+        "d2093284a2e0b751a5ab",
+        "e0a3991feaa07032b618",
+        "e8857211be2426d921c8",
+        "ed1f1ab143cfcc8e1fe1",
+        "fb6c02af5218c1bb194c",
+        "ff2f8e61ced821c83379"
+      ],
+      "known": "2025-08-08",
+      "sources": [
+        "https://www.cairo.gov.eg/en/news/news-eng/2025/88af6d7c208e4e85a913fb799857684f",
+        "https://www.rsssf.org/tablese/egy2026.html"
+      ]
+    },
+    "EGY.2": {
+      "code": "egy_t2",
+      "ids": [
+        "066e6395771e11566916",
+        "16fe9d8a04228c5d6c39",
+        "1f213ae19aec9e793422",
+        "30fa78680db4a4d45230",
+        "4174ed2870f93b52e32e",
+        "44810c77df573985fad9",
+        "4e180da7ae7765a90f49",
+        "4f7f6711ab85e8642e50",
+        "7e98be7b5132d3fd751c",
+        "9880048bd485c5d989d3",
+        "b00caf1e46180a3dc50c",
+        "b302a0380b5654d7a89f",
+        "b857ee65b87e9a5816ec",
+        "c11623d39d0929285309",
+        "d6652addcd19da1726e9",
+        "dc2220450d012d59a179",
+        "dec699e0097df0bbde43",
+        "f4b4e6ddf8f91d0c7375"
+      ],
+      "known": "2025-07-08",
+      "sources": [
+        "https://www.cairo24.com/2241606",
+        "https://www.rsssf.org/tablese/egy2026.html"
+      ]
+    },
+    "GHA.1": {
+      "code": "gha_t1",
+      "ids": [
+        "0704cd8d58c1f5dfe4ec",
+        "2320f3d287c056eabecc",
+        "392a1d3eaabf11d70211",
+        "428e9cedb2fd628ff4d5",
+        "584e9dbf7b1e91d262f1",
+        "759431ea8298c34b8467",
+        "7af3279eb13457b2dcb0",
+        "9dd45f485f2d8415ff7a",
+        "a0cf6eeeaa1db3d36782",
+        "aa39bd17642d8269f925",
+        "bbba6ad50aa0396f2b26",
+        "cdabc3220c200998e206",
+        "daafa90dd1ff4cb5ab5f",
+        "deb3de9c9d9756d8f032",
+        "e28960f2acccc75d7eda",
+        "e60dbc2d37f606ac8b8f",
+        "ee96251453770d2ddf2a",
+        "f6ab1384496590e06721"
+      ],
+      "known": "2025-09-12",
+      "sources": [
+        "https://www.ghanafa.org/fa-releases-2025-26-premier-league-fixtures-gold-stars-begin-title-defence-volta-derby-returns-regional-clashes-highlight-season"
+      ]
+    },
+    "JAM.1": {
+      "code": "jam1",
+      "ids": [
+        "28a3ad0d974ef3621b05",
+        "2ddc4c576e926bd3f80e",
+        "32c13bbf7f16fe7ac807",
+        "33bb9ec2aa0839d08f8d",
+        "455c3403eb0ff288c6d4",
+        "5b0751874c30e9908af9",
+        "61b1b55d6d9cbd724ed7",
+        "79c404494f175b89ee6e",
+        "7f12a56b2b5a490e3c39",
+        "869b0d122ad3fa7d2582",
+        "9431171c118b373d3f7a",
+        "acf817111d34498f713d",
+        "c172e65aef41e04afe2d",
+        "ffaaed9a6f969f3e6d9e"
+      ],
+      "known": "2025-08-24",
+      "sources": [
+        "https://iriefm.net/cavalier-harbour-view-to-headline-jpl-opening-day-as-2025-26-season-kicks-off-august-24/",
+        "https://www.rsssf.org/tablesj/jam2026.html",
+        "https://www.jamaicaobserver.com/2026/05/10/fireworks-jpl-play-offs-kick-off-today/"
+      ]
+    },
+    "KOR.1": {
+      "code": "kor_kleague1",
+      "ids": [
+        "0844fb41016948e07b83",
+        "13f2e2f8225854257052",
+        "613e17aed81860a7280b",
+        "6a88949ef88765d0f35b",
+        "7c4824d531b73fae3211",
+        "7cb8d85cf24c7abdae98",
+        "80cff37b2ed71a1c3551",
+        "822b96c2f417f1b5af49",
+        "95a5b314ed6a04657398",
+        "a2a85e52b67c678a5d84",
+        "e1b5f1554f30cd328a0f",
+        "ec83dfa28c43a428cd84"
+      ],
+      "known": "2025-12-01",
+      "sources": [
+        "https://www.kleague.com/news_view.do?category=notice&orderBy=seq&page=1&seq=94022&viewOption=list",
+        "https://www.kleague.com/about/competition.do",
+        "https://en.yna.co.kr/view/AEN20251201011000315"
+      ]
+    },
+    "KOR.2": {
+      "code": "kor_kleague2",
+      "ids": [
+        "08d87c94a75102270eec",
+        "0c737ff2a81d40fefe06",
+        "311abdcfee01b9460837",
+        "4822172ef2421c1409fe",
+        "497bd5c8875bf3ab91f4",
+        "52dc3e5a725a013aae7a",
+        "572540da49f5c932aa42",
+        "75e5a4ea8c0fffb160d8",
+        "8dc518d17a6779374029",
+        "8e50fe2bdb4280c2a794",
+        "a2e824527c584ae4cb89",
+        "b1f67bcb92ff81b5a4c1",
+        "deb00ba75d8e1767115b",
+        "e34f0e86c481e8d95fcc",
+        "e40defcd4abc445cdec2",
+        "e489567bd8665e04d275",
+        "ebd96a5ff7eb77c50c13"
+      ],
+      "known": "2025-12-01",
+      "sources": [
+        "https://www.kleague.com/news_view.do?category=notice&orderBy=seq&page=1&seq=94022&viewOption=list",
+        "https://www.kleague.com/about/competition.do",
+        "https://www.kleague.com/news_view.do?orderBy=seq&seq=94181"
       ]
     },
     "KSA.1": {
@@ -169,6 +429,35 @@
         "https://en.wikipedia.org/wiki/2025%E2%80%9326_Botola_Pro"
       ]
     },
+    "NGA.1": {
+      "code": "nga_t1",
+      "ids": [
+        "0abfb95829aa58a865c7",
+        "0feb10bcbfb93648bfa6",
+        "12237ccf4d05a874e7f5",
+        "1795586cc8f9e40702a3",
+        "20601e070fb343694e86",
+        "30a9467784fd9d7aca2c",
+        "33c202ace3dd1735c176",
+        "3b1b7751fbe4d0bbf67c",
+        "3e9754747c16b9a1ef1d",
+        "4f34b6d9cd9eaecf475e",
+        "5adb9cdd4213b86de277",
+        "5cfacc3e565d6793d9be",
+        "65b5425becb138d9fca4",
+        "73571f239d9c302ddf07",
+        "8f5a43ca9b6c08ebe264",
+        "a7a4e4c06498260b6e96",
+        "ab614f448e4ee6d891bb",
+        "c0d1463ed791d46bf924",
+        "debddea5eea6fa11c2f4",
+        "e680cfa0980a8eaa299a"
+      ],
+      "known": "2025-08-18",
+      "sources": [
+        "https://punchng.com/full-list-20-teams-compete-as-2025-26-npfl-season-begins-friday/"
+      ]
+    },
     "QAT.1": {
       "code": "qat_t1",
       "ids": [
@@ -207,6 +496,59 @@
         "https://www.qfa.qa/en/news/second-division-al-markhiya-holds-top-spot",
         "https://www.qfa.qa/en/news/lusail-crowned-second-division-champions-for-first-time",
         "https://www.qfa.qa/en/news/al-sailiya-crowned-second-division-champions"
+      ]
+    },
+    "RSA.1": {
+      "code": "rsa_premiership",
+      "ids": [
+        "2851109080074228b907",
+        "2eb43b4a48dfc6760e1c",
+        "37b5b121b90a7412aa32",
+        "80a8b1be3aa4d740f1c9",
+        "80c3e24cdbb059445772",
+        "8c52b90c2fb5f1c82854",
+        "90a9baa43008756c96a2",
+        "92e3a20df12ec3bc1d43",
+        "96d38d7490e794bf8c7e",
+        "9edaf38543c16567fe78",
+        "aa2ded3a051a6d8ec5a3",
+        "d50172907ec4d093c20a",
+        "e6be7245bedc7ae4ef7a",
+        "e9ef57e872644ca4398a",
+        "f0c64606a1b63058d198",
+        "f562e818bce528185306"
+      ],
+      "known": "2025-08-09",
+      "sources": [
+        "https://www.idiskitimes.co.za/betway-premiership/the-2025-26-psl-season-fixtures-revealed/",
+        "https://psl.co.za/content/125534"
+      ]
+    },
+    "RSA.2": {
+      "code": "rsa_t2",
+      "ids": [
+        "029c57484619693a6c9e",
+        "1303a839f6a970e35235",
+        "1e03908a0d3958cba2e7",
+        "4b376b3484f8f6fd9248",
+        "585ade69b77e011c6b40",
+        "792f52add65700830b8e",
+        "8a299ddcd39da6fabab5",
+        "9043b1806de5e8800cfd",
+        "949e5301f3a5080e27a1",
+        "98d81591a408b8e4248e",
+        "a08c5eca90ef64a442d9",
+        "a238c0101e99ea86d600",
+        "af1dac03cb2eb815d6c3",
+        "da556819d46db48fcaa2",
+        "dfec75ac01bd712b0fec",
+        "fe60adc02ccb223ba32f"
+      ],
+      "known": "2025-08-20",
+      "sources": [
+        "https://www.idiskitimes.co.za/mf-championship/2025-26-opening-mfc-fixtures-released/",
+        "https://psl.co.za/content/125534",
+        "https://www.psl.co.za/news/article/5615184-milford-earn-betway-premiership-statu"
       ]
     },
     "THA.1": {
@@ -387,6 +729,33 @@
     }
   },
   "2026-07-01": {
+    "ALG.1": {
+      "code": "alg_t1",
+      "ids": [
+        "0e1e22ef939a0d759287",
+        "24a87f63fb8ae270bd83",
+        "2a73cba8c1be8e775aff",
+        "2d1fff3b59c41dcaf786",
+        "4f8727528fb5c88dfd51",
+        "51f52ff4dd627b3cb7fa",
+        "67632709a74353dcfa27",
+        "6dae2beb9f37c40c2883",
+        "704a059f4929db8ec8e7",
+        "9c2a12e12a9e1fbe0e57",
+        "9dd71bd80d8d8452c191",
+        "a425a1ed63510cd21556",
+        "a71a48c068710bbade8c",
+        "a7c01190d37f339470e8",
+        "ddb2bfc6440d2370e411",
+        "e06d22e02761df8ca954"
+      ],
+      "known": "2026-06-06",
+      "sources": [
+        "https://www.elkhabar.com.dz/fr/sports/ligue-1-professionnelle-classement-final-de-la-saison-2025-2026-263802",
+        "https://www.aps.dz/en/presidency-news/mpf9jgxr-president-tebboune-congratulates-us-biskra-cr-temouchent-js-el-biar-on-ligue-1-promotion",
+        "https://lnfa.dz/fr/article/16693"
+      ]
+    },
     "BRA.1": {
       "code": "bra_seriea",
       "ids": [
@@ -448,6 +817,26 @@
         "https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/REC_Brasileiro_Serie_B_2026_85d55b9f72.pdf"
       ]
     },
+    "CAN.1": {
+      "code": "cpl",
+      "ids": [
+        "1a2934b92b82c27eea6a",
+        "2ad8378b585a026a32c6",
+        "663cdbe54125817dc3ba",
+        "928c8204d199e32167d3",
+        "9354fc1aa32379b93a44",
+        "e242437062255090fa9f",
+        "e5ec3394c2ecf1db20c7",
+        "eaa23cf05b4914dcff91"
+      ],
+      "known": "2025-11-21",
+      "sources": [
+        "https://www.cplsoccer.com/valourfc/index",
+        "https://www.cplsoccer.com/competition-guidelines",
+        "https://www.cplsoccer.com/about-us",
+        "https://www.oursportscentral.com/services/schedule/canadian-premier-league/l-253"
+      ]
+    },
     "CHN.1": {
       "code": "chn_csl",
       "ids": [
@@ -503,6 +892,67 @@
         "https://resource.ttplus.cn/publish/app/data/2026/02/04/578670/share1.html"
       ]
     },
+    "EGY.1": {
+      "code": "egy_premier",
+      "ids": [
+        "0b6f1cd68693d62fb4ec",
+        "13a34163a72538f4f005",
+        "305b56e51fbc0c7ea194",
+        "30fa78680db4a4d45230",
+        "44001f070de20ba97fe1",
+        "44810c77df573985fad9",
+        "48b2a47e36122c99051b",
+        "68b7b52888c62e4603b1",
+        "69c2fc568ed6b17e10cd",
+        "70f4030d7eb6ccd441a9",
+        "7190f58511ce51aa6980",
+        "8ebb268b55d2c65d8cd3",
+        "9880048bd485c5d989d3",
+        "a5e7ae3f2cd22eec95d9",
+        "b1fe4bda2cd53c3c8db8",
+        "b47c4c21669aff4f39be",
+        "e0a3991feaa07032b618",
+        "e8857211be2426d921c8",
+        "ed1f1ab143cfcc8e1fe1",
+        "ff2f8e61ced821c83379"
+      ],
+      "known": "2026-06-29",
+      "sources": [
+        "https://www.filgoal.com/articles/532144",
+        "https://english.ahram.org.eg/NewsContentP/6/569538/Sports/Kahrabaa-Ismailia%2C-Haras-ElHodoud-and-Pharco-FC-re.aspx",
+        "https://english.ahram.org.eg/UI/Front/Inner.aspx?NewsContentID=573720"
+      ]
+    },
+    "EGY.2": {
+      "code": "egy_t2",
+      "ids": [
+        "066e6395771e11566916",
+        "1f213ae19aec9e793422",
+        "226c494451acf97a0154",
+        "4174ed2870f93b52e32e",
+        "48e535a99ac79ca87d27",
+        "4e180da7ae7765a90f49",
+        "4f7f6711ab85e8642e50",
+        "54683de7e12ba28e428a",
+        "7e98be7b5132d3fd751c",
+        "88357300b88da5db3279",
+        "9b50c979b65a8ba5d7ea",
+        "b302a0380b5654d7a89f",
+        "b857ee65b87e9a5816ec",
+        "c11623d39d0929285309",
+        "d2093284a2e0b751a5ab",
+        "d6652addcd19da1726e9",
+        "dc2220450d012d59a179",
+        "dec699e0097df0bbde43",
+        "f4b4e6ddf8f91d0c7375",
+        "fb6c02af5218c1bb194c"
+      ],
+      "known": "2026-06-29",
+      "sources": [
+        "https://www.filgoal.com/articles/532144",
+        "https://www.rsssf.org/tablese/egy2026.html"
+      ]
+    },
     "FIJ.1": {
       "code": "fij_premier",
       "ids": [
@@ -520,6 +970,35 @@
       "known": null,
       "sources": [
         "https://www.rsssf.org/tablesf/fiji2026.html"
+      ]
+    },
+    "GHA.1": {
+      "code": "gha_t1",
+      "ids": [
+        "068c039606776abb5549",
+        "0704cd8d58c1f5dfe4ec",
+        "2320f3d287c056eabecc",
+        "392a1d3eaabf11d70211",
+        "428e9cedb2fd628ff4d5",
+        "584e9dbf7b1e91d262f1",
+        "759431ea8298c34b8467",
+        "7af3279eb13457b2dcb0",
+        "8628bcfa7ad345fce34f",
+        "9dd45f485f2d8415ff7a",
+        "a0cf6eeeaa1db3d36782",
+        "a164625c918f4e01929e",
+        "aa39bd17642d8269f925",
+        "bbba6ad50aa0396f2b26",
+        "deb3de9c9d9756d8f032",
+        "e28960f2acccc75d7eda",
+        "ee96251453770d2ddf2a",
+        "f6ab1384496590e06721"
+      ],
+      "known": "2026-06-30",
+      "sources": [
+        "https://www.ghanafa.org/fa-releases-2025-26-premier-league-fixtures-gold-stars-begin-title-defence-volta-derby-returns-regional-clashes-highlight-season",
+        "https://www.ghanafa.org/official-ghana-premier-league-table-after-the-end-of-the-2025-26-season",
+        "https://www.ghanafa.org/index.php/three-debutants-qualify-for-2026-27-ghana-premier-league"
       ]
     },
     "JPN.1": {
@@ -618,6 +1097,57 @@
         "https://aboutj.jleague.jp/mediaguide/digitalbrochure/jleague_mediahandbook/pageindices/index9.html"
       ]
     },
+    "KOR.1": {
+      "code": "kor_kleague1",
+      "ids": [
+        "0844fb41016948e07b83",
+        "13f2e2f8225854257052",
+        "613e17aed81860a7280b",
+        "6a88949ef88765d0f35b",
+        "7c4824d531b73fae3211",
+        "7cb8d85cf24c7abdae98",
+        "80cff37b2ed71a1c3551",
+        "822b96c2f417f1b5af49",
+        "95a5b314ed6a04657398",
+        "a2a85e52b67c678a5d84",
+        "e1b5f1554f30cd328a0f",
+        "ec83dfa28c43a428cd84"
+      ],
+      "known": "2025-12-01",
+      "sources": [
+        "https://www.kleague.com/news_view.do?category=notice&orderBy=seq&page=1&seq=94022&viewOption=list",
+        "https://www.kleague.com/about/competition.do",
+        "https://en.yna.co.kr/view/AEN20251201011000315"
+      ]
+    },
+    "KOR.2": {
+      "code": "kor_kleague2",
+      "ids": [
+        "08d87c94a75102270eec",
+        "0c737ff2a81d40fefe06",
+        "311abdcfee01b9460837",
+        "4822172ef2421c1409fe",
+        "497bd5c8875bf3ab91f4",
+        "52dc3e5a725a013aae7a",
+        "572540da49f5c932aa42",
+        "75e5a4ea8c0fffb160d8",
+        "8dc518d17a6779374029",
+        "8e50fe2bdb4280c2a794",
+        "a2e824527c584ae4cb89",
+        "b1f67bcb92ff81b5a4c1",
+        "deb00ba75d8e1767115b",
+        "e34f0e86c481e8d95fcc",
+        "e40defcd4abc445cdec2",
+        "e489567bd8665e04d275",
+        "ebd96a5ff7eb77c50c13"
+      ],
+      "known": "2025-12-01",
+      "sources": [
+        "https://www.kleague.com/news_view.do?category=notice&orderBy=seq&page=1&seq=94022&viewOption=list",
+        "https://www.kleague.com/about/competition.do",
+        "https://www.kleague.com/news_view.do?orderBy=seq&seq=94181"
+      ]
+    },
     "KSA.1": {
       "code": "ksa_pro",
       "ids": [
@@ -699,6 +1229,37 @@
         "https://www.rrb.nc/article/football-le-retour-de-la-super-ligue-le-7-mars"
       ]
     },
+    "NGA.1": {
+      "code": "nga_t1",
+      "ids": [
+        "0abfb95829aa58a865c7",
+        "0b1e0405ee199e75ee91",
+        "0feb10bcbfb93648bfa6",
+        "12237ccf4d05a874e7f5",
+        "20601e070fb343694e86",
+        "20e153954b6b9623b946",
+        "30a9467784fd9d7aca2c",
+        "33c202ace3dd1735c176",
+        "3e9754747c16b9a1ef1d",
+        "4f34b6d9cd9eaecf475e",
+        "5adb9cdd4213b86de277",
+        "5cfacc3e565d6793d9be",
+        "65b5425becb138d9fca4",
+        "73571f239d9c302ddf07",
+        "8c7761e16feab0249c15",
+        "8f5a43ca9b6c08ebe264",
+        "a7a4e4c06498260b6e96",
+        "ab614f448e4ee6d891bb",
+        "debddea5eea6fa11c2f4",
+        "ffc66f97b25f19d90cdb"
+      ],
+      "known": "2026-06-27",
+      "sources": [
+        "https://punchng.com/full-list-20-teams-compete-as-2025-26-npfl-season-begins-friday/",
+        "https://npfl.com.ng/2026/05/25/elegbeleye-congratulates-npfl-clubs-charges-winners-to-represent-nigeria-well/",
+        "https://npfl.com.ng/2026/06/27/npfl-admits-newly-promoted-clubs-at-induction-workshop/"
+      ]
+    },
     "PNG.1": {
       "code": "png_psl",
       "ids": [
@@ -742,6 +1303,34 @@
         "https://www.qfa.qa/en/news/lusail-crowned-second-division-champions-for-first-time"
       ]
     },
+    "RSA.1": {
+      "code": "rsa_premiership",
+      "ids": [
+        "1e03908a0d3958cba2e7",
+        "2851109080074228b907",
+        "37b5b121b90a7412aa32",
+        "585ade69b77e011c6b40",
+        "80a8b1be3aa4d740f1c9",
+        "80c3e24cdbb059445772",
+        "8c52b90c2fb5f1c82854",
+        "90a9baa43008756c96a2",
+        "92e3a20df12ec3bc1d43",
+        "96d38d7490e794bf8c7e",
+        "9edaf38543c16567fe78",
+        "aa2ded3a051a6d8ec5a3",
+        "e6be7245bedc7ae4ef7a",
+        "e9ef57e872644ca4398a",
+        "f0c64606a1b63058d198",
+        "f562e818bce528185306"
+      ],
+      "known": "2026-06-13",
+      "sources": [
+        "https://www.idiskitimes.co.za/betway-premiership/the-2025-26-psl-season-fixtures-revealed/",
+        "https://www.psl.co.za/news/article/5614974-city-milford-secure-psl-promotion-pla",
+        "https://www.psl.co.za/news/article/5614994-pirates-crowned-betway-premiership-ch",
+        "https://www.psl.co.za/news/article/5615184-milford-earn-betway-premiership-statu"
+      ]
+    },
     "SOL.1": {
       "code": "sol_s",
       "ids": [
@@ -759,6 +1348,108 @@
       "known": null,
       "sources": [
         "https://www.siff.com.sb/siff-s-league-2026-season-set-to-kick-off-in-june.htm"
+      ]
+    },
+    "SUI.3": {
+      "code": "SUI.3",
+      "ids": [
+        "0d1bf9a30cfdf492bc6b",
+        "0fd7c2baaa0d7d3222d2",
+        "12b4e35af1c8e549a78e",
+        "13462d8870dcacefad96",
+        "17690fb2882fe7ec4b63",
+        "4794bf235c0a629178aa",
+        "65e1023a72b7ab1e546f",
+        "82c6169d5b896e551047",
+        "a1a4bf664ad65c8bfaa7",
+        "b0067e9a979d97228803",
+        "b2701ba5f6631b91e596",
+        "cb1da15a9fe8fb9e225c",
+        "e37caf6abeaeec38a7e9",
+        "e68ff4d176912fb5a785",
+        "ea99015ecb2dc052a933",
+        "ee04ccfc31d34a3683bc",
+        "f6fd36b7567cab67d07c",
+        "f87483aef8f2bc11b137"
+      ],
+      "known": "2026-06-16",
+      "sources": [
+        "https://www.fupa.net/news/das-sind-die-neuen-gruppen-in-der-1-liga-3191897"
+      ]
+    },
+    "SUI.4.1": {
+      "code": "SUI.4.1",
+      "ids": [
+        "1a892cd378d1425dce6f",
+        "2a23baf605c4ca8242f6",
+        "2aebc7a0a1a57a8da928",
+        "2ed0a89bda188a96fb2c",
+        "30c7fce8d93d0022a545",
+        "35b40f5608358d35caf6",
+        "36edd25001b4a367b7fa",
+        "6149482390f4676cb182",
+        "790e845a58421ff5bcf8",
+        "83684738f02cc6695166",
+        "8a1cb6830a5482d9704a",
+        "bacfddba24fe4dac58e9",
+        "c20e4b3f8e310ec7a9fe",
+        "e5522141f40674089f9c",
+        "ee2ce0cd0307b2ebe1cc",
+        "west-SUI-97b502be13c3a9951564"
+      ],
+      "known": "2026-06-16",
+      "sources": [
+        "https://www.fupa.net/news/das-sind-die-neuen-gruppen-in-der-1-liga-3191897"
+      ]
+    },
+    "SUI.4.2": {
+      "code": "SUI.4.2",
+      "ids": [
+        "0755c1741795e7f3c5da",
+        "0ec8ba4564e04b784852",
+        "1a298db7f86d9358cd36",
+        "2cf00343a9e1dedf9a44",
+        "482184fd6d6c77ffe422",
+        "4adda6fb91b80151f5c2",
+        "569d8aa16e43f557ebc5",
+        "583da4c175d6b7a98aa1",
+        "79c76129d2ba93e7b80b",
+        "a61c2a8b98015b54f65a",
+        "d48a0748ad7f474935fb",
+        "d87b6c871b839f61ff01",
+        "e7177202532d7257d5ba",
+        "fce7ce2f0f6e928a38f8",
+        "west-SUI-a61447d52f1aeae4acd9",
+        "west-SUI-caf36a097f34e11e4ae8"
+      ],
+      "known": "2026-06-16",
+      "sources": [
+        "https://www.fupa.net/news/das-sind-die-neuen-gruppen-in-der-1-liga-3191897"
+      ]
+    },
+    "SUI.4.3": {
+      "code": "SUI.4.3",
+      "ids": [
+        "3dd62c907628ecd7dfbc",
+        "4185db4b44e16e2283a0",
+        "44bf72cd87612b00c3f5",
+        "6ad70d0888ab3c9c4f1b",
+        "6c18c9250e5e46b1b0bc",
+        "78413d4e5f23bc3271d1",
+        "9e2f80e6a5357ae6017f",
+        "c2261c7820911a9acc9a",
+        "d165bd419447737e0df8",
+        "da2c8968693dd5d8e2e8",
+        "e1406bdc4b2273494ead",
+        "e9b9be664ce42a1da91e",
+        "f4338cbfd8da1b0f1441",
+        "west-SUI-25bb4085ef4e21c73e30",
+        "west-SUI-d509bab367f40d2fb2b3",
+        "west-SUI-e3193352d581802dbf9c"
+      ],
+      "known": "2026-06-16",
+      "sources": [
+        "https://www.fupa.net/news/das-sind-die-neuen-gruppen-in-der-1-liga-3191897"
       ]
     },
     "THA.1": {
@@ -786,6 +1477,33 @@
         "https://thaileague.co.th/v1/documents/59/THA_THAI_LEAGUE_1_2025-26_FIXTURES_MD1-3_.pdf",
         "https://en.wikipedia.org/wiki/2025%E2%80%9326_Thai_League_2",
         "https://en.wikipedia.org/wiki/2026%E2%80%9327_Thai_League_1"
+      ]
+    },
+    "TUN.1": {
+      "code": "tun_t1",
+      "ids": [
+        "0b1a16a2f3f38e41bc7d",
+        "383716ec26954a48bad1",
+        "3cd3bc4ad807f1177017",
+        "43cbe4a8162f49c77d20",
+        "500532becce9d0aaf3f8",
+        "65c439a98146761c839c",
+        "84cf9586c9b545b36701",
+        "8b6ed7a5f1c6d389918a",
+        "a19a4e1d2ae12edbefa8",
+        "a508d0c6bc83e420b209",
+        "a8eeca957e82bdef3e38",
+        "b72ad57c18495b1c1e77",
+        "bfd73aa4f58f25952f55",
+        "d23ad25074405806e89c",
+        "d708d56adb9c31626bc9",
+        "f78a368da0753aad440f"
+      ],
+      "known": "2026-05-30",
+      "sources": [
+        "https://fr.allafrica.com/stories/202605150551.html",
+        "https://www.mosaiquefm.net/amp/fr/football/1516398/pour-la-premiere-fois-sakiet-eddaier-en-ligue-1",
+        "https://www.lapresse.tn/2026/05/30/officiel-le-cs-hammam-lif-valide-sa-montee-en-ligue-professionnelle-1/"
       ]
     },
     "UAE.1": {

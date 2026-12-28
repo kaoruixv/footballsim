@@ -21,6 +21,7 @@ import { Calendar, day, editionKey, matchKey, season, validDate, warning } from 
 import { cup, definedCup, exchange, league, pilotRules } from './domestic'
 import { europe, qualify } from './europe'
 import { domesticRules } from './catalogue'
+import {northAmericanCup} from './northAmericanCups'
 import { egyptFields, koreaFields, expansionRules } from './domesticExpansion'
 import {afcFields} from './afcDomestic'
 import {reserveOwner,reserveRulesEnabled} from './reserveRules'
@@ -464,7 +465,7 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
       if (summer) {
         for (const p of domestic) {
           const rule = cupRule(p.competition,y)
-          if (rule?.calendar === 'summer') leagues.set(p.competition,registryCompetitions[p.competition]?registryCup(cal,p,y,leagues,priorSummer??new Map(),new Set()):definedCup(cal, p, y, leagues, rule, priorSummer))
+          if (rule?.calendar === 'summer') leagues.set(p.competition,p.rules?.northAmericanCup?northAmericanCup(cal,p,y,priorSummer?.get(p.competition)):registryCompetitions[p.competition]?registryCup(cal,p,y,leagues,priorSummer??new Map(),new Set()):definedCup(cal, p, y, leagues, rule, priorSummer))
         }
         summers.set(y, leagues)
         continue

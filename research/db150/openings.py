@@ -102,11 +102,31 @@ def corroborate(db):
     fa=json.loads((directory/'fa-sources.json').read_text())
     west=json.loads((ROOT/'research/west/west.json').read_text())
     labels={(r['group'],r['id']):r['label'] for r in west['memberships']}
+    january=json.loads((directory/'english-feeders.json').read_text())
+    occupied=set()
+    with (directory/'english-feeders.csv').open() as stream:
+        for row in csv.DictReader(stream):
+            code=row['competition']
+            key=row['source']
+            i=row['raw_id']
+            assert (code,key) in {('ENG.9.ccln','CC'),('ENG.9.ccls','CC'),('ENG.9.ccls','BFC'),('ENG.9.nwcp','NW')}
+            assert (code,key,row['slot']) not in occupied and 'TBC' not in row['listing']
+            occupied.add((code,key,row['slot']))
+            if code=='ENG.9.ccls' and key=='CC':
+                assert 1<=int(row['slot'])<=17
+            source=january['sources'][key]
+            listed=january['labels'].get(row['listing'],row['listing'])
+            assert english_key(listed)==english_key(row['label'])
+            assert labels['2026-01-01/'+code,i]==row['label']
+            loc=f"{source['position']}, {code}, entry {row['slot']}, {row['listing']}"
+            placement('2026-01-01',code,i,source['date'],loc,source['url'])
     with (directory/'fa-allocations.csv').open() as stream:
         for row in csv.DictReader(stream):
             code=row['competition']
             i=row['raw_id']
             tier=int(code.split('.')[1])
+            assert (code,row['page'],row['row']) not in occupied
+            occupied.add((code,row['page'],row['row']))
             assert code.startswith('ENG.') and 5<=tier<=9
             assert english_key(row['label'])==english_key(row['listing'])
             assert labels['2026-07-01/'+code,i]==row['label']

@@ -25,6 +25,8 @@ export const plan = [
   ["league-audit", "node", "scripts/clubLeagueAudit.mjs"],
   ["league-engine", "node", "scripts/clubLeagueEngine.mjs"],
   ["club-domestic-mexico-profile", "node", "scripts/clubDomesticMexicoProfile.mjs"],
+  ["club-north-american-cup-continental", "node", "scripts/clubNorthAmericanCupContinental.mjs"],
+  ["club-domestic-north-american-cups", "node", "scripts/clubDomesticNorthAmericanCups.mjs"],
   ["club-domestic-mls", "node", "scripts/clubDomesticMLS.mjs"],
   ["club-domestic-expansion", "node", "scripts/clubDomesticExpansion.mjs"],
   ["club-domestic-continental", "node", "scripts/clubDomesticContinental.mjs"],

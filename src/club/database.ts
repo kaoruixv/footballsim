@@ -14,6 +14,8 @@ import {cups,season,continental} from '../engine/club/global/catalogue'
 import {isGlobal} from '../engine/club/global/qualification'
 import {expansionEntries,expansionAssociations,expansionPack,isExpansionClubId} from '../engine/club/domesticExpansion'
 
+import {northAmericanCupEntries,northAmericanCupPack} from '../engine/club/northAmericanCupData'
+
 export const databaseVersion = release.version;
 export const previousDatabase = (version:string) => Object.hasOwn(release.previous,version);
 export const rosterDatabase = (version:string) => version===databaseVersion || previousDatabase(version);
@@ -31,7 +33,7 @@ export function generatedEntries(start:Start,expanded=false) {
     if(e.competition==='RUS.Cup'){const p=russianPack(start);return {...e,status:p.status,teams:start===starts[0]?20:102,results:p.results.length}}
     const draw=cupRelease(start,e.competition);
     return draw?{...e,status:'published_draw' as const,teams:draw.games.length*2,ties:draw.games.length}:e;
-  }),...globalEntries(start),...(expanded?expansionEntries(start):[])];
+  }),...globalEntries(start),...(expanded?[...expansionEntries(start),...northAmericanCupEntries(start)]:[])];
 }
 function globalEntries(_start:Start){return [
   ...Object.entries(cups).map(([competition,[title,teams]])=>({competition,season:season(competition,2026),title,tier:null,status:'retrospective_membership_only' as const,teams,results:0,elo:0,ties:0})),
@@ -344,7 +346,7 @@ export class ClubDatabase {
     const codes = Object.keys(settings).sort();
     check(codes.length && codes.every(validCode), 'Select at least one competition.');
     const packs=await loadSelected(codes,async code=>
-      validatePack(isGlobal(code)?await globalPack(start,code):generatedCup(start,code)??(version===databaseVersion?expansionPack(start,code):undefined)??await this.json<Pack>(start,'core/'+code,version),start,code));
+      validatePack(isGlobal(code)?await globalPack(start,code):generatedCup(start,code)??(version===databaseVersion?(northAmericanCupPack(start,code)??expansionPack(start,code)):undefined)??await this.json<Pack>(start,'core/'+code,version),start,code));
     if(!opening||version!==databaseVersion)return packs;
     const revision=opening===true?'r2-v2':opening;
     const loaded=await openingPacks(packs,revision);

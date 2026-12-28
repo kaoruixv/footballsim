@@ -164,7 +164,7 @@ def edition(d):
         return 'CWC'+str(d.year-1)
     return ('ICC' if d.year==2024 or (d.year==2025 and d.month>=9) else 'CWC')+str(d.year)
 
-def fit(rows, cutoff, region, draws, *, predict_unseen=False, pooled=False):
+def fit(rows, cutoff, region, draws, *, predict_unseen=False, pooled=False, regional_scale=180):
     # Estimate relative entrant strengths. No modern UEFA ratings in historical likelihood.
     counts = Counter(draws)
     games = [(a,b,y,h,.5*counts[edition(d)]*2**(-(cutoff-d).days/730))
@@ -175,7 +175,7 @@ def fit(rows, cutoff, region, draws, *, predict_unseen=False, pooled=False):
     # Bound the step even when an entire 63-game event is sampled repeatedly.
     step_size = min(3400, 1/(1/120**2 + (log(10)/400)**2*sum(g[-1] for g in games)))
     for _ in range(80):
-        g = {i:-v/(120 if i in clubs else 140)**2 for i,v in z.items()}
+        g = {i:-v/(120 if i in clubs else regional_scale)**2 for i,v in z.items()}
         for a,b,y,h,w in games:
             ra, rb = region[a], region[b]
             step = w*(y-expect(z[a]-z[b]+z[ra]-z[rb]+h))*log(10)/400

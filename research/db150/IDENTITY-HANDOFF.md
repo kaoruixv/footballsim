@@ -11,8 +11,8 @@ candidate catalogue kept separate from approved crest links.
 The four Greek same-label pairs now carry independent 2025/26 district registrations.
 Keep all eight competition keys separate. The association and group supply context for
 the label. [Placement sources](greek-placements.json) corroborate Argolida, Arcadia,
-Chania, Cyclades and Piraeus fields. The Trikala edition source distinguishes the entrant
-without claiming publication by 1 January. A shared abbreviation remains insufficient for
+Chania, Cyclades, Piraeus and Trikala fields. The 15 November Trikala round-eight report
+corroborates the Pyrgos registration before January. A shared abbreviation remains insufficient for
 matching a new transfer, logo or parent. The review queue is empty under the current exact-name check.
 
 ## Decisions

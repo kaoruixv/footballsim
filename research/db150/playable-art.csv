@@ -1,0 +1,772 @@
+start,code,competition,club_id,name,competition_path,competition_preview,crest,review,private_preview,status
+2026-01-01,ALG.1,alg_t1,0e1e22ef939a0d759287,MB Rouissat,public/competition-logos/alg_t1.png,,,,,missing
+2026-01-01,ALG.1,alg_t1,1ed4f48fa205d23cd904,ES Mostaganem,public/competition-logos/alg_t1.png,,,,,missing
+2026-01-01,ALG.1,alg_t1,2424803f80fcfff39a22,MC El Bayadh,public/competition-logos/alg_t1.png,,,,,missing
+2026-01-01,ALG.1,alg_t1,24a87f63fb8ae270bd83,ES Ben Aknoun,public/competition-logos/alg_t1.png,,,,,missing
+2026-01-01,ALG.1,alg_t1,2a73cba8c1be8e775aff,ASO Chlef,public/competition-logos/alg_t1.png,,,,,missing
+2026-01-01,ALG.1,alg_t1,2d1fff3b59c41dcaf786,MC Oran,public/competition-logos/alg_t1.png,,,,,missing
+2026-01-01,ALG.1,alg_t1,51f52ff4dd627b3cb7fa,JS Kabylie,public/competition-logos/alg_t1.png,,research/db150/logos/new/51f52ff4dd627b3cb7fa.png,,,mapped
+2026-01-01,ALG.1,alg_t1,67632709a74353dcfa27,Olympique Akbou,public/competition-logos/alg_t1.png,,,,,missing
+2026-01-01,ALG.1,alg_t1,6dae2beb9f37c40c2883,ES Sétif,public/competition-logos/alg_t1.png,,,,,missing
+2026-01-01,ALG.1,alg_t1,704a059f4929db8ec8e7,USM Alger,public/competition-logos/alg_t1.png,,research/db150/logos/new/704a059f4929db8ec8e7.png,,,mapped
+2026-01-01,ALG.1,alg_t1,87dcda25749d48e8745c,Paradou AC,public/competition-logos/alg_t1.png,,,,,missing
+2026-01-01,ALG.1,alg_t1,9c2a12e12a9e1fbe0e57,USM Khenchela,public/competition-logos/alg_t1.png,,,,,missing
+2026-01-01,ALG.1,alg_t1,a425a1ed63510cd21556,MC Alger,public/competition-logos/alg_t1.png,,research/db150/logos/new/a425a1ed63510cd21556.png,,,mapped
+2026-01-01,ALG.1,alg_t1,a71a48c068710bbade8c,CS Constantine,public/competition-logos/alg_t1.png,,,,,missing
+2026-01-01,ALG.1,alg_t1,a7c01190d37f339470e8,JS Saoura,public/competition-logos/alg_t1.png,,,,,missing
+2026-01-01,ALG.1,alg_t1,ddb2bfc6440d2370e411,CR Belouizdad,public/competition-logos/alg_t1.png,,,,,missing
+2026-01-01,ALG.2.ce,alg_t2,079a793bf452a4e19571,US Chaouia,public/competition-logos/alg_t2.png,,,,,missing
+2026-01-01,ALG.2.ce,alg_t2,104e2f62868799f078e4,JS Bordj Ménaïel,public/competition-logos/alg_t2.png,,,,,missing
+2026-01-01,ALG.2.ce,alg_t2,3881d0b6969d545ce1ed,MSP Batna,public/competition-logos/alg_t2.png,,,,,missing
+2026-01-01,ALG.2.ce,alg_t2,5c63a94ba8e4bf3e50ce,MO Béjaïa,public/competition-logos/alg_t2.png,,,,,missing
+2026-01-01,ALG.2.ce,alg_t2,72735e9216c3ecc80e7f,JS Djijel,public/competition-logos/alg_t2.png,,,,,missing
+2026-01-01,ALG.2.ce,alg_t2,791327646f6e2c88e209,IB Khémis El Khechna,public/competition-logos/alg_t2.png,,,,,missing
+2026-01-01,ALG.2.ce,alg_t2,7941bb7ddb833227989f,NRB Béni Oulbane,public/competition-logos/alg_t2.png,,,,,missing
+2026-01-01,ALG.2.ce,alg_t2,8f6af130bf6b7079e5f4,NC Magra,public/competition-logos/alg_t2.png,,,,,missing
+2026-01-01,ALG.2.ce,alg_t2,a3d1a8b9f2f48f64a249,NRB Teleghma,public/competition-logos/alg_t2.png,,,,,missing
+2026-01-01,ALG.2.ce,alg_t2,b0e5a48f96f1291ac767,CR Béni Thour,public/competition-logos/alg_t2.png,,,,,missing
+2026-01-01,ALG.2.ce,alg_t2,beb16bf4310e863be9c8,AS Khroub,public/competition-logos/alg_t2.png,,,,,missing
+2026-01-01,ALG.2.ce,alg_t2,c3ff3259505d7d233609,HB Chelghoum Laïd,public/competition-logos/alg_t2.png,,,,,missing
+2026-01-01,ALG.2.ce,alg_t2,cf08e213f14edc8ccd16,MO Constantine,public/competition-logos/alg_t2.png,,,,,missing
+2026-01-01,ALG.2.ce,alg_t2,d4c72db16553edfa2409,USM Annaba,public/competition-logos/alg_t2.png,,,,,missing
+2026-01-01,ALG.2.ce,alg_t2,d65903f391acf85914aa,CA Batna,public/competition-logos/alg_t2.png,,,,,missing
+2026-01-01,ALG.2.ce,alg_t2,e06d22e02761df8ca954,US Biskra,public/competition-logos/alg_t2.png,,research/db150/logos/new/e06d22e02761df8ca954.png,,,mapped
+2026-01-01,ALG.2.cw,alg_t2,102a77c38d0885b176de,RC Arbaâ,public/competition-logos/alg_t2.png,,,,,missing
+2026-01-01,ALG.2.cw,alg_t2,1e5a3193309e8ca257a3,GC Mascara,public/competition-logos/alg_t2.png,,,,,missing
+2026-01-01,ALG.2.cw,alg_t2,2f215737f36b429da5bd,MC Saïda,public/competition-logos/alg_t2.png,,,,,missing
+2026-01-01,ALG.2.cw,alg_t2,37c1ffe97e608dda8542,NA Hussein Dey,public/competition-logos/alg_t2.png,,,,,missing
+2026-01-01,ALG.2.cw,alg_t2,4831f5d78fe86e87f902,WA Mostaganem,public/competition-logos/alg_t2.png,,,,,missing
+2026-01-01,ALG.2.cw,alg_t2,4f8727528fb5c88dfd51,CR Témouchent,public/competition-logos/alg_t2.png,,research/db150/logos/new/4f8727528fb5c88dfd51.png,,,mapped
+2026-01-01,ALG.2.cw,alg_t2,75143f6fffc6b013ee2c,ESM Kolèa,public/competition-logos/alg_t2.png,,,,,missing
+2026-01-01,ALG.2.cw,alg_t2,75c768742588b167871c,RC Kouba,public/competition-logos/alg_t2.png,,,,,missing
+2026-01-01,ALG.2.cw,alg_t2,92ddad07c7d9d040a68c,WA Tlemcen,public/competition-logos/alg_t2.png,,,,,missing
+2026-01-01,ALG.2.cw,alg_t2,9dd71bd80d8d8452c191,JSM El Biar,public/competition-logos/alg_t2.png,,,,,missing
+2026-01-01,ALG.2.cw,alg_t2,c33bd2d66db7fd427d81,IRB Tixeraine,public/competition-logos/alg_t2.png,,,,,missing
+2026-01-01,ALG.2.cw,alg_t2,cf9d25c0e0b76cd05c14,US Béchar Djedid,public/competition-logos/alg_t2.png,,,,,missing
+2026-01-01,ALG.2.cw,alg_t2,dace86f0acb8d5a404a4,JSM Tiaret,public/competition-logos/alg_t2.png,,,,,missing
+2026-01-01,ALG.2.cw,alg_t2,eb03d22c124a2576a47b,USM El Harrach,public/competition-logos/alg_t2.png,,,,,missing
+2026-01-01,ALG.2.cw,alg_t2,ed03cb7b883cc7edb6e0,CRB Adrar,public/competition-logos/alg_t2.png,,,,,missing
+2026-01-01,ALG.2.cw,alg_t2,f014dc277873bbcb78c9,ASM Oran,public/competition-logos/alg_t2.png,,,,,missing
+2026-01-01,BRA.1,bra_seriea,005fdd99270eb9334daf,Athletico Paranaense,public/competition-logos/bra_seriea.png,,research/db150/logos/new/005fdd99270eb9334daf.png,,conmebol/logos/065903ec497943f9fb0412c2f625b2f9b2c300ffc4fda32978b0a99d83824030.png,mapped
+2026-01-01,BRA.1,bra_seriea,0ffb0702749700e8c737,Palmeiras,public/competition-logos/bra_seriea.png,,research/db150/logos/new/0ffb0702749700e8c737.png,,conmebol/logos/3acf0b3aa509367628d1da826cddad57b83a3827309039783267f3e60d2668eb.png,mapped
+2026-01-01,BRA.1,bra_seriea,2799bb1f2cf2af3ab7cc,Chapecoense (SC),public/competition-logos/bra_seriea.png,,,,logos/priority/2799bb1f2cf2af3ab7cc.png,private review
+2026-01-01,BRA.1,bra_seriea,3799236a99f62d577798,Bahia,public/competition-logos/bra_seriea.png,,research/db150/logos/new/3799236a99f62d577798.png,,conmebol/logos/7e1f3681148d9a738d18578f9c56c5094a71f83d14073f14cae51755a5392c82.png,mapped
+2026-01-01,BRA.1,bra_seriea,41f22779823ae8a00ccd,Internacional,public/competition-logos/bra_seriea.png,,research/db150/logos/new/41f22779823ae8a00ccd.png,,conmebol/logos/87bc20e7082982dfb33215d0073a25560a68e6509878e0a52c629ef4d4905334.png,mapped
+2026-01-01,BRA.1,bra_seriea,4c6de2b1fb967609a31d,Vitória,public/competition-logos/bra_seriea.png,,research/db150/logos/new/4c6de2b1fb967609a31d.png,,conmebol/logos/289d2827a2cc2ff839d00d6178810a18aef041debaeb5c9ae6cee9d0e1514f5a.png,mapped
+2026-01-01,BRA.1,bra_seriea,4f6c0bd9b963c90d48ef,Vasco da Gama,public/competition-logos/bra_seriea.png,,,,logos/priority/4f6c0bd9b963c90d48ef.png,private review
+2026-01-01,BRA.1,bra_seriea,501599b15ed4cdfaea6b,Fluminense,public/competition-logos/bra_seriea.png,,research/db150/logos/new/501599b15ed4cdfaea6b.png,,conmebol/logos/5180f81a4eb34fa4d299babccddd1e133348b259ff8dd58b1706aadc51f6b2b7.png,mapped
+2026-01-01,BRA.1,bra_seriea,555d7bac5435a34066ee,Santos FC,public/competition-logos/bra_seriea.png,,research/db150/logos/new/555d7bac5435a34066ee.png,,conmebol/logos/7b4ed37a480240cd7c2d2d7a8a88378fe87e4c729f4de6d9cdae79f9e9db1bbc.png,mapped
+2026-01-01,BRA.1,bra_seriea,5dc0275f12c641521f26,São Paulo,public/competition-logos/bra_seriea.png,,research/db150/logos/new/5dc0275f12c641521f26.png,,conmebol/logos/116eef84cf7001cfc6f7da27290a6e58ee29a5a8187e0e21187b1527d5818321.png,mapped
+2026-01-01,BRA.1,bra_seriea,6b0c551da59ff3433378,Grêmio,public/competition-logos/bra_seriea.png,,research/db150/logos/new/6b0c551da59ff3433378.png,,conmebol/logos/2aca02241694a08292c035f84d1e0e62ae46ed528bfbcd74841da0b5fc21426f.png,mapped
+2026-01-01,BRA.1,bra_seriea,77e67fd8a1e9a935ec3c,Red Bull Bragantino,public/competition-logos/bra_seriea.png,,,,logos/priority/77e67fd8a1e9a935ec3c.png,private review
+2026-01-01,BRA.1,bra_seriea,93f7c0c774b097c65c4b,Corinthians,public/competition-logos/bra_seriea.png,,research/db150/logos/new/93f7c0c774b097c65c4b.png,,,mapped
+2026-01-01,BRA.1,bra_seriea,9d6562aa120f4e489dac,Mirassol,public/competition-logos/bra_seriea.png,,research/db150/logos/new/9d6562aa120f4e489dac.png,,conmebol/logos/8eb23d5cb5ddf572fd07fca41768ce7dbc64822df6abf9f908d4d7240c71fab1.png,mapped
+2026-01-01,BRA.1,bra_seriea,9f3264b34bbd88e6c964,Flamengo,public/competition-logos/bra_seriea.png,,research/db150/logos/new/9f3264b34bbd88e6c964.png,,,mapped
+2026-01-01,BRA.1,bra_seriea,9f87e032359055e1cda7,Cruzeiro,public/competition-logos/bra_seriea.png,,,,logos/priority/9f87e032359055e1cda7.png,private review
+2026-01-01,BRA.1,bra_seriea,c5cb925bcf621668c74f,Atlético Mineiro,public/competition-logos/bra_seriea.png,,,,logos/priority/c5cb925bcf621668c74f.png,private review
+2026-01-01,BRA.1,bra_seriea,cc6e2df5581845414f3d,Remo (PA),public/competition-logos/bra_seriea.png,,,,logos/priority/cc6e2df5581845414f3d.png,private review
+2026-01-01,BRA.1,bra_seriea,e408a303071293d1d87e,Botafogo,public/competition-logos/bra_seriea.png,,research/db150/logos/new/e408a303071293d1d87e.png,,conmebol/logos/4646b03763442802ccb6200c86a9c2d0ed03e6c745390ae8247f8c140ef10c4e.png,mapped
+2026-01-01,BRA.1,bra_seriea,f01e3a0003be54c73e09,Coritiba (PR),public/competition-logos/bra_seriea.png,,research/db150/logos/new/f01e3a0003be54c73e09.png,,conmebol/logos/8e10701ad85fef88c0c095a40544da0d46a3826a981d6654be094cc81a65bc15.png,mapped
+2026-01-01,BRA.2,conmebol_bra2,0455a37c7de94a3f5623,Náutico (PE),public/competition-logos/conmebol_bra2.png,,research/db150/logos/new/0455a37c7de94a3f5623.png,,conmebol/logos/b2fd7b239ae32b628652e2c9c411b2928d30d339d59f7bb241d2e0aec8ec7c2f.png,mapped
+2026-01-01,BRA.2,conmebol_bra2,124075343cec978ae409,Fortaleza,public/competition-logos/conmebol_bra2.png,,,,,missing
+2026-01-01,BRA.2,conmebol_bra2,1368d27f32426a69d9dc,São Bernardo (SP),public/competition-logos/conmebol_bra2.png,,research/db150/logos/new/1368d27f32426a69d9dc.png,,conmebol/logos/1f587d5d02356762b721fed40e7ff35e3b90d2660bffd3cad7fd58771f929d12.png,mapped
+2026-01-01,BRA.2,conmebol_bra2,192453eecc90ee8f1193,Atlético Goianiense (GO),public/competition-logos/conmebol_bra2.png,,,,,missing
+2026-01-01,BRA.2,conmebol_bra2,194751f7df2efa2fb272,Goiás (GO),public/competition-logos/conmebol_bra2.png,,,,,missing
+2026-01-01,BRA.2,conmebol_bra2,300930ba9b21e553b53d,Operário Ferroviário (PR),public/competition-logos/conmebol_bra2.png,,research/db150/logos/new/300930ba9b21e553b53d.png,,conmebol/logos/2ff7fcd9fe7090b7456bb89173d4c0b2f6de182c7f347229cf5aa13bf4aa83d5.png,mapped
+2026-01-01,BRA.2,conmebol_bra2,374e95399fe836416392,Criciúma (SC),public/competition-logos/conmebol_bra2.png,,,,,missing
+2026-01-01,BRA.2,conmebol_bra2,4ce894103fea8bab1778,Vila Nova (GO),public/competition-logos/conmebol_bra2.png,,research/db150/logos/new/4ce894103fea8bab1778.png,,conmebol/logos/ea14e02fb2389903ed77f07e2570184c21795279940a857556617c7fb429f5a4.png,mapped
+2026-01-01,BRA.2,conmebol_bra2,54699a97f038c629d4e9,América Mineiro (MG),public/competition-logos/conmebol_bra2.png,,research/db150/logos/new/54699a97f038c629d4e9.png,,conmebol/logos/d9c38732ccca439ac1f4e62567ec80dc5491f8b68dc5ae5de317e6512c68c712.png,mapped
+2026-01-01,BRA.2,conmebol_bra2,5796fb5ce6f07d115419,Avaí (SC),public/competition-logos/conmebol_bra2.png,,,,,missing
+2026-01-01,BRA.2,conmebol_bra2,627a252174d15306dcbf,Sport Recife,public/competition-logos/conmebol_bra2.png,,,,,missing
+2026-01-01,BRA.2,conmebol_bra2,6540a7b846bcad0e26fd,Athletic (MG),public/competition-logos/conmebol_bra2.png,,,,,missing
+2026-01-01,BRA.2,conmebol_bra2,68b3de940d5969213212,Novorizontino (SP),public/competition-logos/conmebol_bra2.png,,,,,missing
+2026-01-01,BRA.2,conmebol_bra2,8dc789b694fd49d84c59,Ponte Preta (SP),public/competition-logos/conmebol_bra2.png,,research/db150/logos/new/8dc789b694fd49d84c59.png,,conmebol/logos/158099c5ba0b7fa846366002d7899eb28b746ff0f4afaf1d3cfba1e0fb2f3f76.png,mapped
+2026-01-01,BRA.2,conmebol_bra2,9381102dd52447bfcb24,Juventude,public/competition-logos/conmebol_bra2.png,,research/db150/logos/new/9381102dd52447bfcb24.png,,conmebol/logos/fe29d0d1107a6a861cf0d2e09856f1136934e24397098bf21c33c5fcd95f4cee.png,mapped
+2026-01-01,BRA.2,conmebol_bra2,9caefd79bff909227a49,Ceará,public/competition-logos/conmebol_bra2.png,,,,,missing
+2026-01-01,BRA.2,conmebol_bra2,b9f5a4343e3205d857bb,Cuiabá (MT),public/competition-logos/conmebol_bra2.png,,research/db150/logos/new/b9f5a4343e3205d857bb.png,,conmebol/logos/e21285658131f9dcb59ad452c2998308313084081a4ad7805849213aa2ce4d21.png,mapped
+2026-01-01,BRA.2,conmebol_bra2,cad8ca1eb8401d8b2ac2,Londrina (PR),public/competition-logos/conmebol_bra2.png,,,,,missing
+2026-01-01,BRA.2,conmebol_bra2,d528c58c360e20c1bab1,CRB (AL),public/competition-logos/conmebol_bra2.png,,research/db150/logos/new/d528c58c360e20c1bab1.png,,conmebol/logos/68651de18424d36b1d199750cdb433be14c52c45995aa48e5d67d7ac46fb660d.png,mapped
+2026-01-01,BRA.2,conmebol_bra2,d6c0aea76b8c18bde712,Botafogo-SP (SP),public/competition-logos/conmebol_bra2.png,,,,,missing
+2026-01-01,CAN.1,cpl,1a2934b92b82c27eea6a,Pacific FC,public/competition-logos/cpl.png,,,,concacaf/review-artwork/d1c1aac70ba4c232c37f972bba52d9c5a0ad6b57d7e82e86d6a7a6f56bd30abb.png,private review
+2026-01-01,CAN.1,cpl,2ad8378b585a026a32c6,Forge FC,public/competition-logos/cpl.png,,,,concacaf/review-artwork/90c087c49e21f8a0ca37f9d4ff40d679224d1e41e49587d32282003af57c0823.png,private review
+2026-01-01,CAN.1,cpl,663cdbe54125817dc3ba,HFX Wanderers FC,public/competition-logos/cpl.png,,,,concacaf/review-artwork/0ca2a4762de852c97a6268167f38a3a0f717440f62178fd50a02f613f4322cd6.png,private review
+2026-01-01,CAN.1,cpl,928c8204d199e32167d3,FC Supra du Québec,public/competition-logos/cpl.png,,research/db150/logos/new/928c8204d199e32167d3.png,,,mapped
+2026-01-01,CAN.1,cpl,9354fc1aa32379b93a44,Vancouver FC,public/competition-logos/cpl.png,,,,concacaf/review-artwork/afa79e49fc591178e0da5fd799eb77649db025eaeb36fd23d2c818b3a84a479b.png,private review
+2026-01-01,CAN.1,cpl,e242437062255090fa9f,Atlético Ottawa,public/competition-logos/cpl.png,,research/db150/logos/new/e242437062255090fa9f.png,,concacaf/logos/a84fec981251a1cf1a2e6ea37b76c36e9b29afd74646c9f6d9cc2640fc05e773.png,mapped
+2026-01-01,CAN.1,cpl,e5ec3394c2ecf1db20c7,Cavalry FC,public/competition-logos/cpl.png,,,,concacaf/review-artwork/25c85bb3f3d780a3dca3a26ebc068ec6e15fc595e7e153aae7687ac886be38c3.png,private review
+2026-01-01,CAN.1,cpl,eaa23cf05b4914dcff91,Inter Toronto FC,public/competition-logos/cpl.png,,research/db150/logos/new/eaa23cf05b4914dcff91.png,,,mapped
+2026-01-01,GHA.1,gha_t1,0704cd8d58c1f5dfe4ec,Berekum Chelsea FC,public/competition-logos/gha_t1.png,,research/db150/logos/new/0704cd8d58c1f5dfe4ec.png,,,mapped
+2026-01-01,GHA.1,gha_t1,2320f3d287c056eabecc,Swedru All Blacks United FC,public/competition-logos/gha_t1.png,,,,,missing
+2026-01-01,GHA.1,gha_t1,392a1d3eaabf11d70211,Vision FC,public/competition-logos/gha_t1.png,,research/db150/logos/new/392a1d3eaabf11d70211.png,,,mapped
+2026-01-01,GHA.1,gha_t1,428e9cedb2fd628ff4d5,Wenchi Young Apostles FC,public/competition-logos/gha_t1.png,,,,,missing
+2026-01-01,GHA.1,gha_t1,584e9dbf7b1e91d262f1,Kpando Heart of Lions,public/competition-logos/gha_t1.png,,,,,missing
+2026-01-01,GHA.1,gha_t1,759431ea8298c34b8467,Aduana FC,public/competition-logos/gha_t1.png,,,,,missing
+2026-01-01,GHA.1,gha_t1,7af3279eb13457b2dcb0,Karela United FC,public/competition-logos/gha_t1.png,,research/db150/logos/new/7af3279eb13457b2dcb0.png,,,mapped
+2026-01-01,GHA.1,gha_t1,9dd45f485f2d8415ff7a,Medeama SC,public/competition-logos/gha_t1.png,,research/db150/logos/new/9dd45f485f2d8415ff7a.png,,,mapped
+2026-01-01,GHA.1,gha_t1,a0cf6eeeaa1db3d36782,FC Samartex,public/competition-logos/gha_t1.png,,research/db150/logos/new/a0cf6eeeaa1db3d36782.png,,,mapped
+2026-01-01,GHA.1,gha_t1,aa39bd17642d8269f925,Asante Kotoko FC,public/competition-logos/gha_t1.png,,research/db150/logos/new/aa39bd17642d8269f925.png,,,mapped
+2026-01-01,GHA.1,gha_t1,bbba6ad50aa0396f2b26,Bechem United FC,public/competition-logos/gha_t1.png,,research/db150/logos/new/bbba6ad50aa0396f2b26.png,,,mapped
+2026-01-01,GHA.1,gha_t1,cdabc3220c200998e206,Techiman Eleven Wonders FC,public/competition-logos/gha_t1.png,,,,,missing
+2026-01-01,GHA.1,gha_t1,daafa90dd1ff4cb5ab5f,Nations FC,public/competition-logos/gha_t1.png,,,,,missing
+2026-01-01,GHA.1,gha_t1,deb3de9c9d9756d8f032,Accra Hearts of Oak SC,public/competition-logos/gha_t1.png,,,,,missing
+2026-01-01,GHA.1,gha_t1,e28960f2acccc75d7eda,Bibiani Gold Stars,public/competition-logos/gha_t1.png,,research/db150/logos/new/e28960f2acccc75d7eda.png,,,mapped
+2026-01-01,GHA.1,gha_t1,e60dbc2d37f606ac8b8f,Hohoe United FC,public/competition-logos/gha_t1.png,,,,,missing
+2026-01-01,GHA.1,gha_t1,ee96251453770d2ddf2a,Dreams FC,public/competition-logos/gha_t1.png,,research/db150/logos/new/ee96251453770d2ddf2a.png,,,mapped
+2026-01-01,GHA.1,gha_t1,f6ab1384496590e06721,Basake Holy Stars FC,public/competition-logos/gha_t1.png,,research/db150/logos/new/f6ab1384496590e06721.png,,,mapped
+2026-01-01,JAM.1,jam1,28a3ad0d974ef3621b05,Racing United,public/competition-logos/jam1.png,,,,,missing
+2026-01-01,JAM.1,jam1,2ddc4c576e926bd3f80e,Montego Bay United,public/competition-logos/jam1.png,,,,concacaf/review-artwork/e8f74a734467683e585ad371dd7680c51641a6947d05c28072623ed9da88d527.png,private review
+2026-01-01,JAM.1,jam1,32c13bbf7f16fe7ac807,Chapelton Maroons,public/competition-logos/jam1.png,,,,concacaf/review-artwork/d97f8328959ea96a13880efddc74b49a8df2c3c014fb2731c8a83d2ebff81003.png,private review
+2026-01-01,JAM.1,jam1,33bb9ec2aa0839d08f8d,Dunbeholden,public/competition-logos/jam1.png,,,,concacaf/review-artwork/a29d554d15ca0fa28334759f730e8f751aa5b3084523e896509a48f27cae05dd.png,private review
+2026-01-01,JAM.1,jam1,455c3403eb0ff288c6d4,Tivoli Gardens,public/competition-logos/jam1.png,,,,concacaf/review-artwork/3cf8d7dcf7ecb95b94b011e669f55c22fd863ceeac3345d6941b006c9b710b35.png,private review
+2026-01-01,JAM.1,jam1,5b0751874c30e9908af9,Cavalier,public/competition-logos/jam1.png,,,,concacaf/review-artwork/103ed633b6c447b8b302788e22105dd027c2d8a419acc00d9506921fba4331d9.png,private review
+2026-01-01,JAM.1,jam1,61b1b55d6d9cbd724ed7,Waterhouse,public/competition-logos/jam1.png,,,,concacaf/review-artwork/35bfc6dc16e9f19c5677cc7129c3070b394c9133e39dc4a0093251ab95397c92.png,private review
+2026-01-01,JAM.1,jam1,79c404494f175b89ee6e,Spanish Town Police F.C.,public/competition-logos/jam1.png,,,,,missing
+2026-01-01,JAM.1,jam1,7f12a56b2b5a490e3c39,Harbour View,public/competition-logos/jam1.png,,,,concacaf/review-artwork/7531d913e0dcca2d9b71f98d6852791f26cbd5f35afe0b862da9000591aa16e2.png,private review
+2026-01-01,JAM.1,jam1,869b0d122ad3fa7d2582,Arnett Gardens,public/competition-logos/jam1.png,,,,concacaf/review-artwork/17ec01757623ac1e5a6c1b092db5522c6ea8b3b91a0590f813bef1138a787b57.png,private review
+2026-01-01,JAM.1,jam1,9431171c118b373d3f7a,Mount Pleasant FA,public/competition-logos/jam1.png,,,,concacaf/review-artwork/74b2d3a84f1fe3acce42d535264e7ae23900bc87b090d0e9415f1d1d400268b0.png,private review
+2026-01-01,JAM.1,jam1,acf817111d34498f713d,Portmore United FC,public/competition-logos/jam1.png,,,,concacaf/review-artwork/dfae123ac1e702b7115b1a39e753188a3a27c2d911cbb6fd2fdf93098882b052.png,private review
+2026-01-01,JAM.1,jam1,c172e65aef41e04afe2d,Molynes United,public/competition-logos/jam1.png,,,,concacaf/review-artwork/d42afd13a8c432471d66c44d28c5ea173c9d8203abbf667b0c86547d946aead4.png,private review
+2026-01-01,JAM.1,jam1,ffaaed9a6f969f3e6d9e,Treasure Beach F.C.,public/competition-logos/jam1.png,,,,concacaf/review-artwork/06dd14196f34bdee0170c6f960cba02517b345ee6008e8d54b57eed98a69ada5.png,private review
+2026-01-01,KSA.1,ksa_pro,103d5fc31e74d267e4e7,Al Kholood,public/competition-logos/ksa_pro.png,,,,,missing
+2026-01-01,KSA.1,ksa_pro,1832fc1ad9c53356df9c,Al Ittihad Club,public/competition-logos/ksa_pro.png,,,,,missing
+2026-01-01,KSA.1,ksa_pro,37a05838c5ffa0be6509,Al Qadsiah FC,public/competition-logos/ksa_pro.png,,research/db150/logos/new/37a05838c5ffa0be6509.png,,afc-west/logos/assets/37a05838c5ffa0be6509.png,mapped
+2026-01-01,KSA.1,ksa_pro,3cd2b03ab3f2eaf8016c,NEOM SC,public/competition-logos/ksa_pro.png,,,,,missing
+2026-01-01,KSA.1,ksa_pro,466ea7dee5aef10f88d6,Al Okhdood,public/competition-logos/ksa_pro.png,,,,,missing
+2026-01-01,KSA.1,ksa_pro,49b17cdb594da588cd6c,Al Shabab FC,public/competition-logos/ksa_pro.png,,,,,missing
+2026-01-01,KSA.1,ksa_pro,57e2aea3f6eab1dd4065,Damac FC,public/competition-logos/ksa_pro.png,,,,,missing
+2026-01-01,KSA.1,ksa_pro,69f900d432b4e92bc1fa,Al Taawoun FC,public/competition-logos/ksa_pro.png,,,,,missing
+2026-01-01,KSA.1,ksa_pro,794c342ca7e25361b8bb,Al Khaleej,public/competition-logos/ksa_pro.png,,,,,missing
+2026-01-01,KSA.1,ksa_pro,7de9979dfbd6b9f5f51e,Al Nassr FC,public/competition-logos/ksa_pro.png,,research/db150/logos/new/7de9979dfbd6b9f5f51e.png,,,mapped
+2026-01-01,KSA.1,ksa_pro,889bacbd91030c7c191b,Al Ettifaq FC,public/competition-logos/ksa_pro.png,,,,,missing
+2026-01-01,KSA.1,ksa_pro,a34fc5923008ef8b9062,Al Hazem,public/competition-logos/ksa_pro.png,,research/db150/logos/new/a34fc5923008ef8b9062.png,,afc-west/logos/assets/a34fc5923008ef8b9062.png,mapped
+2026-01-01,KSA.1,ksa_pro,abad655774b6d824d812,Al Riyadh,public/competition-logos/ksa_pro.png,,,,,missing
+2026-01-01,KSA.1,ksa_pro,bd7cd699a440407f47bf,Al Fayha,public/competition-logos/ksa_pro.png,,,,,missing
+2026-01-01,KSA.1,ksa_pro,c768be99c6d82490b50e,Al Ahli Saudi FC,public/competition-logos/ksa_pro.png,,,,,missing
+2026-01-01,KSA.1,ksa_pro,e0f984e160ad82a55dae,Al Hilal SFC,public/competition-logos/ksa_pro.png,,research/db150/logos/new/e0f984e160ad82a55dae.png,,,mapped
+2026-01-01,KSA.1,ksa_pro,e901e4fe76b820a02b54,Al Najma,public/competition-logos/ksa_pro.png,,research/db150/logos/new/e901e4fe76b820a02b54.png,,afc-west/logos/assets/e901e4fe76b820a02b54.png,mapped
+2026-01-01,KSA.1,ksa_pro,fb3cf23714ab7f99ccba,Al Fateh,public/competition-logos/ksa_pro.png,,research/db150/logos/new/fb3cf23714ab7f99ccba.png,,afc-west/logos/assets/fb3cf23714ab7f99ccba.png,mapped
+2026-01-01,KSA.2,ksa_t2,0a4524fb224b1c93f80d,Al-Arabi,public/competition-logos/ksa_t2.png,,,,,missing
+2026-01-01,KSA.2,ksa_t2,4ef26944abb7ece13e71,Al-Urooba,public/competition-logos/ksa_t2.png,,research/db150/logos/new/4ef26944abb7ece13e71.png,,afc-west/logos/assets/4ef26944abb7ece13e71.png,mapped
+2026-01-01,KSA.2,ksa_t2,5400cd1338e3c25ce800,Al-Jndal,public/competition-logos/ksa_t2.png,,,,,missing
+2026-01-01,KSA.2,ksa_t2,594012dd1363c6452bb4,Al-Draih,public/competition-logos/ksa_t2.png,,research/db150/logos/new/594012dd1363c6452bb4.png,,afc-west/logos/assets/594012dd1363c6452bb4.png,mapped
+2026-01-01,KSA.2,ksa_t2,5cc16f087f2e9b566f92,Abha,public/competition-logos/ksa_t2.png,,,,,missing
+2026-01-01,KSA.2,ksa_t2,6fe08034b29f23235642,Al-Ula,public/competition-logos/ksa_t2.png,,,,,missing
+2026-01-01,KSA.2,ksa_t2,8d0aaca9c9664d65a22f,Al-Jabalain,public/competition-logos/ksa_t2.png,,,,,missing
+2026-01-01,KSA.2,ksa_t2,937f5e8ff99017036962,Al-Wahda,public/competition-logos/ksa_t2.png,,,,,missing
+2026-01-01,KSA.2,ksa_t2,949baeb6a8384c6bda1e,Al-Bukiryah,public/competition-logos/ksa_t2.png,,,,,missing
+2026-01-01,KSA.2,ksa_t2,a356dbeede8d0cc3b1ac,Jeddah,public/competition-logos/ksa_t2.png,,,,,missing
+2026-01-01,KSA.2,ksa_t2,a7c94e2bcf4b2cf0f19a,Al-Ta'ee,public/competition-logos/ksa_t2.png,,,,,missing
+2026-01-01,KSA.2,ksa_t2,c3a35e292cbfda90e046,Al-Anwar,public/competition-logos/ksa_t2.png,,,,,missing
+2026-01-01,KSA.2,ksa_t2,c932c0e10cc0c7cc62f7,Al-Ra'ed,public/competition-logos/ksa_t2.png,,,,,missing
+2026-01-01,KSA.2,ksa_t2,d67063eb07fb23ed13ed,Al-Jubail,public/competition-logos/ksa_t2.png,,,,,missing
+2026-01-01,KSA.2,ksa_t2,d823c735ce90021d12d3,Al-Adala,public/competition-logos/ksa_t2.png,,,,,missing
+2026-01-01,KSA.2,ksa_t2,ddbea21769659f8c0bf5,Al-Zlfe,public/competition-logos/ksa_t2.png,,,,,missing
+2026-01-01,KSA.2,ksa_t2,e9e68a3abb0e75b63d04,Al-Batin,public/competition-logos/ksa_t2.png,,,,,missing
+2026-01-01,KSA.2,ksa_t2,fa13deeb0e1c92c47b0a,Al-Faysali,public/competition-logos/ksa_t2.png,,,,,missing
+2026-01-01,MAR.1,mar_botola,051f5fedc2fb41dde8df,AS FAR,public/competition-logos/mar_botola.png,,research/db150/logos/new/051f5fedc2fb41dde8df.png,,,mapped
+2026-01-01,MAR.1,mar_botola,0b99cb09d40460c7efc5,Raja Casablanca,public/competition-logos/mar_botola.png,,research/db150/logos/new/0b99cb09d40460c7efc5.png,,,mapped
+2026-01-01,MAR.1,mar_botola,1d52f19f40bb753ca26d,Maghreb Fès,public/competition-logos/mar_botola.png,,research/db150/logos/new/1d52f19f40bb753ca26d.png,,caf/logos/1d52f19f40bb753ca26d.png,mapped
+2026-01-01,MAR.1,mar_botola,1e51b26ca0dbb8573dd8,FUS Rabat,public/competition-logos/mar_botola.png,,,,,missing
+2026-01-01,MAR.1,mar_botola,2f85a466be6b1de0b607,RS Berkane,public/competition-logos/mar_botola.png,,research/db150/logos/new/2f85a466be6b1de0b607.png,,,mapped
+2026-01-01,MAR.1,mar_botola,3a11e320ce47457c87ba,Difaâ El Jadida,public/competition-logos/mar_botola.png,,,,,missing
+2026-01-01,MAR.1,mar_botola,3a79223cded8ae7ef54a,COD Meknès,public/competition-logos/mar_botola.png,,,,,missing
+2026-01-01,MAR.1,mar_botola,53e258709c1166b660c9,US Yacoub Mansour,public/competition-logos/mar_botola.png,,,,,missing
+2026-01-01,MAR.1,mar_botola,681b127fd67e6bcd5b3d,Olympique Dcheira,public/competition-logos/mar_botola.png,,research/db150/logos/new/681b127fd67e6bcd5b3d.png,,caf/logos/681b127fd67e6bcd5b3d.png,mapped
+2026-01-01,MAR.1,mar_botola,78bd7c3e669a23f6aa95,Olympique Safi,public/competition-logos/mar_botola.png,,,,,missing
+2026-01-01,MAR.1,mar_botola,7a8182c2c1a055857e78,Renaissance Zemamra,public/competition-logos/mar_botola.png,,,,,missing
+2026-01-01,MAR.1,mar_botola,7b11df5f3b2f64df4283,Union Touarga,public/competition-logos/mar_botola.png,,,,,missing
+2026-01-01,MAR.1,mar_botola,c2bb2bb1a1358c9798db,Hassania Agadir,public/competition-logos/mar_botola.png,,research/db150/logos/new/c2bb2bb1a1358c9798db.png,,caf/logos/c2bb2bb1a1358c9798db.png,mapped
+2026-01-01,MAR.1,mar_botola,cb2a9b987d892b2f9352,Wydad AC,public/competition-logos/mar_botola.png,,research/db150/logos/new/cb2a9b987d892b2f9352.png,,,mapped
+2026-01-01,MAR.1,mar_botola,d5b76e2a12e319d8a00f,Kawkab Marrakech,public/competition-logos/mar_botola.png,,research/db150/logos/new/d5b76e2a12e319d8a00f.png,,caf/logos/d5b76e2a12e319d8a00f.jpg,mapped
+2026-01-01,MAR.1,mar_botola,ed4271ee2a4d12dc7689,Ittihad Tanger,public/competition-logos/mar_botola.png,,,,,missing
+2026-01-01,MAR.2,mar_t2,049dfa4d7a0d3dcf805d,USM Oujda,public/competition-logos/mar_t2.png,,,,,missing
+2026-01-01,MAR.2,mar_t2,07203281d30958a9abb3,Raja Béni Mellal,public/competition-logos/mar_t2.png,,,,,missing
+2026-01-01,MAR.2,mar_t2,08c7ca4eb829ffab5972,Kénitra AC,public/competition-logos/mar_t2.png,,,,,missing
+2026-01-01,MAR.2,mar_t2,1569131d111839277708,CA Khénifra,public/competition-logos/mar_t2.png,,,,,missing
+2026-01-01,MAR.2,mar_t2,2005248d4b63646de52c,JS Soualem,public/competition-logos/mar_t2.png,,,,,missing
+2026-01-01,MAR.2,mar_t2,509b56f6abb8d8f98cb5,Stade Marocain,public/competition-logos/mar_t2.png,,,,,missing
+2026-01-01,MAR.2,mar_t2,51e49520bd73f3a8e153,WS Temara,public/competition-logos/mar_t2.png,,,,,missing
+2026-01-01,MAR.2,mar_t2,5efd9afba9d374c4bcad,Racing Casablanca,public/competition-logos/mar_t2.png,,research/db150/logos/new/5efd9afba9d374c4bcad.png,,caf/logos/5efd9afba9d374c4bcad.png,mapped
+2026-01-01,MAR.2,mar_t2,704170238d05100a75d0,JS El Massira,public/competition-logos/mar_t2.png,,,,,missing
+2026-01-01,MAR.2,mar_t2,771f90802d3a2a730c8f,MC Oujda,public/competition-logos/mar_t2.png,,,,,missing
+2026-01-01,MAR.2,mar_t2,94d274a3bed1f9893bf4,MA Tétouan,public/competition-logos/mar_t2.png,,,,,missing
+2026-01-01,MAR.2,mar_t2,9a56256203ea751b9166,US Boujaïd,public/competition-logos/mar_t2.png,,,,,missing
+2026-01-01,MAR.2,mar_t2,9bf416b7fbcbb044f0aa,CJ Benguerir,public/competition-logos/mar_t2.png,,,,,missing
+2026-01-01,MAR.2,mar_t2,9f6403acecf362e5f7e0,SCC Mohammédia,public/competition-logos/mar_t2.png,,,,,missing
+2026-01-01,MAR.2,mar_t2,a9f3b9b70d1c624094ac,WAF Fès,public/competition-logos/mar_t2.png,,,,,missing
+2026-01-01,MAR.2,mar_t2,f32f4289dae78c97666e,US Amal Tiznit,public/competition-logos/mar_t2.png,,research/db150/logos/new/f32f4289dae78c97666e.png,,,mapped
+2026-01-01,NGA.1,nga_t1,0abfb95829aa58a865c7,Warri Wolves FC,public/competition-logos/nga_t1.png,,research/db150/logos/new/0abfb95829aa58a865c7.png,,,mapped
+2026-01-01,NGA.1,nga_t1,0feb10bcbfb93648bfa6,Abia Warriors FC (Umuahia),public/competition-logos/nga_t1.png,,research/db150/logos/new/0feb10bcbfb93648bfa6.png,,,mapped
+2026-01-01,NGA.1,nga_t1,12237ccf4d05a874e7f5,Rangers International FC (Enugu),public/competition-logos/nga_t1.png,,research/db150/logos/new/12237ccf4d05a874e7f5.png,,,mapped
+2026-01-01,NGA.1,nga_t1,1795586cc8f9e40702a3,Remo Stars FC (Sagamu),public/competition-logos/nga_t1.png,,research/db150/logos/new/1795586cc8f9e40702a3.png,,,mapped
+2026-01-01,NGA.1,nga_t1,20601e070fb343694e86,3SC Shooting Stars (Ibadan),public/competition-logos/nga_t1.png,,,,logos/priority/20601e070fb343694e86.png,private review
+2026-01-01,NGA.1,nga_t1,30a9467784fd9d7aca2c,Plateau United FC (Jos),public/competition-logos/nga_t1.png,,research/db150/logos/new/30a9467784fd9d7aca2c.png,,,mapped
+2026-01-01,NGA.1,nga_t1,33c202ace3dd1735c176,Barau FC (Kano),public/competition-logos/nga_t1.png,,research/db150/logos/new/33c202ace3dd1735c176.png,,,mapped
+2026-01-01,NGA.1,nga_t1,3b1b7751fbe4d0bbf67c,El-Kanemi Warriors FC (Maiduguri),public/competition-logos/nga_t1.png,,research/db150/logos/new/3b1b7751fbe4d0bbf67c.png,,,mapped
+2026-01-01,NGA.1,nga_t1,3e9754747c16b9a1ef1d,Bendel Insurance FC (Benin City),public/competition-logos/nga_t1.png,,,,logos/priority/3e9754747c16b9a1ef1d.png,private review
+2026-01-01,NGA.1,nga_t1,4f34b6d9cd9eaecf475e,Katsina United FC,public/competition-logos/nga_t1.png,,research/db150/logos/new/4f34b6d9cd9eaecf475e.png,,,mapped
+2026-01-01,NGA.1,nga_t1,5adb9cdd4213b86de277,Kano Pillars FC,public/competition-logos/nga_t1.png,,research/db150/logos/new/5adb9cdd4213b86de277.png,,,mapped
+2026-01-01,NGA.1,nga_t1,5cfacc3e565d6793d9be,Niger Tornadoes FC (Minna),public/competition-logos/nga_t1.png,,research/db150/logos/new/5cfacc3e565d6793d9be.png,,,mapped
+2026-01-01,NGA.1,nga_t1,65b5425becb138d9fca4,Nasarawa United FC (Lafia),public/competition-logos/nga_t1.png,,research/db150/logos/new/65b5425becb138d9fca4.png,,,mapped
+2026-01-01,NGA.1,nga_t1,73571f239d9c302ddf07,Kwara United FC (Ilorin),public/competition-logos/nga_t1.png,,research/db150/logos/new/73571f239d9c302ddf07.png,,,mapped
+2026-01-01,NGA.1,nga_t1,8f5a43ca9b6c08ebe264,Ikorodu City FC (Lagos),public/competition-logos/nga_t1.png,,research/db150/logos/new/8f5a43ca9b6c08ebe264.png,,,mapped
+2026-01-01,NGA.1,nga_t1,a7a4e4c06498260b6e96,Enyimba FC (Aba),public/competition-logos/nga_t1.png,,research/db150/logos/new/a7a4e4c06498260b6e96.png,,,mapped
+2026-01-01,NGA.1,nga_t1,ab614f448e4ee6d891bb,Rivers United,public/competition-logos/nga_t1.png,,research/db150/logos/new/ab614f448e4ee6d891bb.png,,,mapped
+2026-01-01,NGA.1,nga_t1,c0d1463ed791d46bf924,Bayelsa United FC (Yenagoa),public/competition-logos/nga_t1.png,,research/db150/logos/new/c0d1463ed791d46bf924.png,,,mapped
+2026-01-01,NGA.1,nga_t1,debddea5eea6fa11c2f4,Kun Khalifat FC (Owerri),public/competition-logos/nga_t1.png,,research/db150/logos/new/debddea5eea6fa11c2f4.png,,,mapped
+2026-01-01,NGA.1,nga_t1,e680cfa0980a8eaa299a,Wikki Tourists FC (Bauchi),public/competition-logos/nga_t1.png,,research/db150/logos/new/e680cfa0980a8eaa299a.png,,,mapped
+2026-01-01,QAT.1,qat_t1,1dff508c6c61e934a641,Al Gharafa SC,public/competition-logos/qat_t1.png,,,,,missing
+2026-01-01,QAT.1,qat_t1,42dd7f6aef80446f4d70,Al-Rayyan,public/competition-logos/qat_t1.png,,,,,missing
+2026-01-01,QAT.1,qat_t1,4460905135757eaddedf,Al Shamal SC,public/competition-logos/qat_t1.png,,,,,missing
+2026-01-01,QAT.1,qat_t1,49f6d0b10ef597e5efd5,Qatar SC,public/competition-logos/qat_t1.png,,research/db150/logos/new/49f6d0b10ef597e5efd5.png,,afc-west/logos/assets/49f6d0b10ef597e5efd5.png,mapped
+2026-01-01,QAT.1,qat_t1,75f9cf729cfeecac5e8c,Al Duhail SC,public/competition-logos/qat_t1.png,,,,,missing
+2026-01-01,QAT.1,qat_t1,8ca140df81d8037e3a85,Al-Arabi,public/competition-logos/qat_t1.png,,,,,missing
+2026-01-01,QAT.1,qat_t1,8eceed5d5f97da590ffd,Al Sadd SC,public/competition-logos/qat_t1.png,,,,,missing
+2026-01-01,QAT.1,qat_t1,929a99ab14fde0157954,Al-Siliya,public/competition-logos/qat_t1.png,,,,,missing
+2026-01-01,QAT.1,qat_t1,9331c7736ecf88806eb2,Shahaniya,public/competition-logos/qat_t1.png,,,,,missing
+2026-01-01,QAT.1,qat_t1,a317513b329c66963054,Umm Salal,public/competition-logos/qat_t1.png,,,,,missing
+2026-01-01,QAT.1,qat_t1,b15fc738af9a7c035798,Al Ahli SC,public/competition-logos/qat_t1.png,,,,,missing
+2026-01-01,QAT.1,qat_t1,d1034b8e49e5bc039f65,Al-Wakra,public/competition-logos/qat_t1.png,,,,,missing
+2026-01-01,QAT.2,qat_t2,142b50ae7dfed3feb14d,Al-Waab,public/competition-logos/qat_t2.png,,,,,missing
+2026-01-01,QAT.2,qat_t2,4ebed3ae593eb8a487a3,Al-Khritiyat,public/competition-logos/qat_t2.png,,,,,missing
+2026-01-01,QAT.2,qat_t2,889cfb17f90192da7c72,Lusail City,public/competition-logos/qat_t2.png,,,,,missing
+2026-01-01,QAT.2,qat_t2,a2246aadd3a021657b1c,Al-Bidda,public/competition-logos/qat_t2.png,,,,,missing
+2026-01-01,QAT.2,qat_t2,bb6a153d6f8e45c857b9,Maitheer,public/competition-logos/qat_t2.png,,,,,missing
+2026-01-01,QAT.2,qat_t2,c856f49c40e6d7faa316,Markheya,public/competition-logos/qat_t2.png,,,,,missing
+2026-01-01,QAT.2,qat_t2,edbeca516bd292b8ab13,Mseimeer,public/competition-logos/qat_t2.png,,,,,missing
+2026-01-01,QAT.2,qat_t2,f2e482584d80eacd935e,Khor,public/competition-logos/qat_t2.png,,,,,missing
+2026-01-01,RSA.1,rsa_premiership,2851109080074228b907,Stellenbosch FC,public/competition-logos/rsa_premiership.png,,,,,missing
+2026-01-01,RSA.1,rsa_premiership,2eb43b4a48dfc6760e1c,Orbit College FC,public/competition-logos/rsa_premiership.png,,,,,missing
+2026-01-01,RSA.1,rsa_premiership,37b5b121b90a7412aa32,TS Galaxy,public/competition-logos/rsa_premiership.png,,,,,missing
+2026-01-01,RSA.1,rsa_premiership,80a8b1be3aa4d740f1c9,Mamelodi Sundowns,public/competition-logos/rsa_premiership.png,,research/db150/logos/new/80a8b1be3aa4d740f1c9.png,,,mapped
+2026-01-01,RSA.1,rsa_premiership,80c3e24cdbb059445772,AmaZulu,public/competition-logos/rsa_premiership.png,,,,,missing
+2026-01-01,RSA.1,rsa_premiership,8c52b90c2fb5f1c82854,Siwelele FC,public/competition-logos/rsa_premiership.png,,,,,missing
+2026-01-01,RSA.1,rsa_premiership,90a9baa43008756c96a2,Kaizer Chiefs,public/competition-logos/rsa_premiership.png,,research/db150/logos/new/90a9baa43008756c96a2.png,,,mapped
+2026-01-01,RSA.1,rsa_premiership,92e3a20df12ec3bc1d43,Durban City,public/competition-logos/rsa_premiership.png,,,,,missing
+2026-01-01,RSA.1,rsa_premiership,96d38d7490e794bf8c7e,Polokwane City,public/competition-logos/rsa_premiership.png,,,,,missing
+2026-01-01,RSA.1,rsa_premiership,9edaf38543c16567fe78,Golden Arrows,public/competition-logos/rsa_premiership.png,,,,,missing
+2026-01-01,RSA.1,rsa_premiership,aa2ded3a051a6d8ec5a3,Sekhukhune United,public/competition-logos/rsa_premiership.png,,,,,missing
+2026-01-01,RSA.1,rsa_premiership,d50172907ec4d093c20a,Magesi FC,public/competition-logos/rsa_premiership.png,,,,,missing
+2026-01-01,RSA.1,rsa_premiership,e6be7245bedc7ae4ef7a,Orlando Pirates,public/competition-logos/rsa_premiership.png,,research/db150/logos/new/e6be7245bedc7ae4ef7a.png,,,mapped
+2026-01-01,RSA.1,rsa_premiership,e9ef57e872644ca4398a,Chippa United,public/competition-logos/rsa_premiership.png,,,,,missing
+2026-01-01,RSA.1,rsa_premiership,f0c64606a1b63058d198,Richards Bay FC,public/competition-logos/rsa_premiership.png,,,,,missing
+2026-01-01,RSA.1,rsa_premiership,f562e818bce528185306,Marumo Gallants,public/competition-logos/rsa_premiership.png,,,,,missing
+2026-01-01,RSA.2,rsa_t2,029c57484619693a6c9e,The Bees,public/competition-logos/rsa_t2.png,,,,,missing
+2026-01-01,RSA.2,rsa_t2,1303a839f6a970e35235,Gomora United,public/competition-logos/rsa_t2.png,,,,,missing
+2026-01-01,RSA.2,rsa_t2,1e03908a0d3958cba2e7,Kruger United,public/competition-logos/rsa_t2.png,,research/db150/logos/new/1e03908a0d3958cba2e7.png,,,mapped
+2026-01-01,RSA.2,rsa_t2,4b376b3484f8f6fd9248,Hungry Lions,public/competition-logos/rsa_t2.png,,,,,missing
+2026-01-01,RSA.2,rsa_t2,585ade69b77e011c6b40,Milford FC,public/competition-logos/rsa_t2.png,,research/db150/logos/new/585ade69b77e011c6b40.png,,,mapped
+2026-01-01,RSA.2,rsa_t2,792f52add65700830b8e,Highbury FC,public/competition-logos/rsa_t2.png,,,,,missing
+2026-01-01,RSA.2,rsa_t2,8a299ddcd39da6fabab5,Upington City,public/competition-logos/rsa_t2.png,,,,,missing
+2026-01-01,RSA.2,rsa_t2,9043b1806de5e8800cfd,Black Leopards,public/competition-logos/rsa_t2.png,,,,,missing
+2026-01-01,RSA.2,rsa_t2,949e5301f3a5080e27a1,Midlands Wanderers,public/competition-logos/rsa_t2.png,,,,,missing
+2026-01-01,RSA.2,rsa_t2,98d81591a408b8e4248e,Casric Stars,public/competition-logos/rsa_t2.png,,,,,missing
+2026-01-01,RSA.2,rsa_t2,a08c5eca90ef64a442d9,Venda FC,public/competition-logos/rsa_t2.png,,,,,missing
+2026-01-01,RSA.2,rsa_t2,a238c0101e99ea86d600,Cape Town City,public/competition-logos/rsa_t2.png,,,,,missing
+2026-01-01,RSA.2,rsa_t2,af1dac03cb2eb815d6c3,Leicesterford City,public/competition-logos/rsa_t2.png,,,,,missing
+2026-01-01,RSA.2,rsa_t2,da556819d46db48fcaa2,Baroka FC,public/competition-logos/rsa_t2.png,,,,,missing
+2026-01-01,RSA.2,rsa_t2,dfec75ac01bd712b0fec,Lerumo Lions,public/competition-logos/rsa_t2.png,,research/db150/logos/new/dfec75ac01bd712b0fec.png,,,mapped
+2026-01-01,RSA.2,rsa_t2,fe60adc02ccb223ba32f,University of Pretoria,public/competition-logos/rsa_t2.png,,,,,missing
+2026-01-01,THA.1,tha_t1,1c23a6f6d0d48e3d005a,Kanchanaburi Power,public/competition-logos/tha_t1.png,,,,,missing
+2026-01-01,THA.1,tha_t1,436dc5d436c69cb8f738,Muangthong United,public/competition-logos/tha_t1.png,,,,,missing
+2026-01-01,THA.1,tha_t1,5a7fa0cd1f5b08b4ab54,Ratchaburi FC,public/competition-logos/tha_t1.png,,research/db150/logos/new/5a7fa0cd1f5b08b4ab54.png,,,mapped
+2026-01-01,THA.1,tha_t1,72a029211e9a53abbf5c,Bangkok United,public/competition-logos/tha_t1.png,,,,,missing
+2026-01-01,THA.1,tha_t1,733dbd9bf004ab080f84,Sukhothai,public/competition-logos/tha_t1.png,,research/db150/logos/new/733dbd9bf004ab080f84.png,,,mapped
+2026-01-01,THA.1,tha_t1,a211a0beeaa1c451e2de,Chonburi,public/competition-logos/tha_t1.png,,,,,missing
+2026-01-01,THA.1,tha_t1,a42a91f6d1b49a0f3ecb,BG Pathum United,public/competition-logos/tha_t1.png,,,,,missing
+2026-01-01,THA.1,tha_t1,ad816a83854eb76e68f2,PT Prachuap,public/competition-logos/tha_t1.png,,research/db150/logos/new/ad816a83854eb76e68f2.png,,,mapped
+2026-01-01,THA.1,tha_t1,b03ed70c725a124d6ed8,Chiangrai United,public/competition-logos/tha_t1.png,,,,,missing
+2026-01-01,THA.1,tha_t1,bc22bf64771fb390fe06,Rayong,public/competition-logos/tha_t1.png,,research/db150/logos/new/bc22bf64771fb390fe06.png,,,mapped
+2026-01-01,THA.1,tha_t1,cdaba14678ec5c657363,Nakhon Ratchasima,public/competition-logos/tha_t1.png,,,,,missing
+2026-01-01,THA.1,tha_t1,d17370d9f2fb38106111,Buriram United,public/competition-logos/tha_t1.png,,,,,missing
+2026-01-01,THA.1,tha_t1,d2205df92825ec63f800,Port FC,public/competition-logos/tha_t1.png,,,,,missing
+2026-01-01,THA.1,tha_t1,d8c71b689f14b2c962e9,Uthai Thani,public/competition-logos/tha_t1.png,,research/db150/logos/new/d8c71b689f14b2c962e9.png,,,mapped
+2026-01-01,THA.1,tha_t1,ddbb66743e4528d76932,Ayutthaya United,public/competition-logos/tha_t1.png,,research/db150/logos/new/ddbb66743e4528d76932.png,,,mapped
+2026-01-01,THA.1,tha_t1,ebaf66cfe2f80adfc573,Lamphun Warriors,public/competition-logos/tha_t1.png,,research/db150/logos/new/ebaf66cfe2f80adfc573.png,,,mapped
+2026-01-01,THA.2,tha_t2,1b68a6219874f7c69b24,Pattani,public/competition-logos/tha_t2.png,,research/db150/logos/new/1b68a6219874f7c69b24.png,,,mapped
+2026-01-01,THA.2,tha_t2,1c7efe0c604e4af64bc7,Police Tero,public/competition-logos/tha_t2.png,,,,,missing
+2026-01-01,THA.2,tha_t2,1d7ec3cbed38e2f951c5,Khon Kaen United,public/competition-logos/tha_t2.png,,,,,missing
+2026-01-01,THA.2,tha_t2,30131a7936131641d734,Nakhon Pathom United,public/competition-logos/tha_t2.png,,,,,missing
+2026-01-01,THA.2,tha_t2,4c80a03920738c3c7ed1,Sisaket United,public/competition-logos/tha_t2.png,,research/db150/logos/new/4c80a03920738c3c7ed1.png,,,mapped
+2026-01-01,THA.2,tha_t2,4ffd086de7aa89aa1f74,Nakhon Si United,public/competition-logos/tha_t2.png,,,,,missing
+2026-01-01,THA.2,tha_t2,62cdcdda589c304252e7,Mahasarakham SBT,public/competition-logos/tha_t2.png,,,,,missing
+2026-01-01,THA.2,tha_t2,70efb961265faeffb592,Songkhla,public/competition-logos/tha_t2.png,,,,,missing
+2026-01-01,THA.2,tha_t2,9373c87c25df446c8b6c,Nongbua Pitchaya,public/competition-logos/tha_t2.png,,,,,missing
+2026-01-01,THA.2,tha_t2,946063845e1be0e39c5d,Chanthaburi,public/competition-logos/tha_t2.png,,,,,missing
+2026-01-01,THA.2,tha_t2,9f1606123b69323e2bda,Kasetsart,public/competition-logos/tha_t2.png,,,,,missing
+2026-01-01,THA.2,tha_t2,a3b197a3eb5c9addb9d6,Chainat Hornbill,public/competition-logos/tha_t2.png,,,,,missing
+2026-01-01,THA.2,tha_t2,a9f8fafcd8e069e0ac66,Bangkok,public/competition-logos/tha_t2.png,,,,,missing
+2026-01-01,THA.2,tha_t2,cda57c9774eefc340700,Phrae United,public/competition-logos/tha_t2.png,,,,,missing
+2026-01-01,THA.2,tha_t2,cee32b3bf1ff24c1df62,Trat,public/competition-logos/tha_t2.png,,,,,missing
+2026-01-01,THA.2,tha_t2,da0468eae7e1d829f0db,Rasisalai United,public/competition-logos/tha_t2.png,,research/db150/logos/new/da0468eae7e1d829f0db.png,,,mapped
+2026-01-01,THA.2,tha_t2,f1ac6340669ac819c8ff,Pattaya United,public/competition-logos/tha_t2.png,,,,,missing
+2026-01-01,THA.2,tha_t2,fd5086d7dbcfc88be0a3,Chiangmai United,public/competition-logos/tha_t2.png,,,,,missing
+2026-01-01,TUN.1,tun_t1,0b1a16a2f3f38e41bc7d,Club Africain,public/competition-logos/tun_t1-fa.png,,research/db150/logos/new/0b1a16a2f3f38e41bc7d.png,,,mapped
+2026-01-01,TUN.1,tun_t1,1ce587a4cc2e5b051641,JS Kairouanaise,public/competition-logos/tun_t1-fa.png,,,,,missing
+2026-01-01,TUN.1,tun_t1,383716ec26954a48bad1,CS Sfaxien,public/competition-logos/tun_t1-fa.png,,research/db150/logos/new/383716ec26954a48bad1.png,,,mapped
+2026-01-01,TUN.1,tun_t1,3b16bf7599d8cffcea7e,AS Solimane,public/competition-logos/tun_t1-fa.png,,,,,missing
+2026-01-01,TUN.1,tun_t1,3cd3bc4ad807f1177017,ES Métlaoui,public/competition-logos/tun_t1-fa.png,,,,,missing
+2026-01-01,TUN.1,tun_t1,500532becce9d0aaf3f8,Espérance de Tunis,public/competition-logos/tun_t1-fa.png,,research/db150/logos/new/500532becce9d0aaf3f8.png,,,mapped
+2026-01-01,TUN.1,tun_t1,65c439a98146761c839c,US Monastirienne,public/competition-logos/tun_t1-fa.png,,,,,missing
+2026-01-01,TUN.1,tun_t1,84cf9586c9b545b36701,Etoile du Sahel,public/competition-logos/tun_t1-fa.png,,,,,missing
+2026-01-01,TUN.1,tun_t1,8b6ed7a5f1c6d389918a,JS Omrane,public/competition-logos/tun_t1-fa.png,,,,,missing
+2026-01-01,TUN.1,tun_t1,a19a4e1d2ae12edbefa8,Stade Tunisien,public/competition-logos/tun_t1-fa.png,,,,,missing
+2026-01-01,TUN.1,tun_t1,a508d0c6bc83e420b209,AS Marsa,public/competition-logos/tun_t1-fa.png,,,,,missing
+2026-01-01,TUN.1,tun_t1,a8eeca957e82bdef3e38,Olympique Béja,public/competition-logos/tun_t1-fa.png,,,,,missing
+2026-01-01,TUN.1,tun_t1,bfd73aa4f58f25952f55,ES Zarzis,public/competition-logos/tun_t1-fa.png,,,,,missing
+2026-01-01,TUN.1,tun_t1,d708d56adb9c31626bc9,US Ben Guerdane,public/competition-logos/tun_t1-fa.png,,,,,missing
+2026-01-01,TUN.1,tun_t1,f78a368da0753aad440f,CA Bizertin,public/competition-logos/tun_t1-fa.png,,,,,missing
+2026-01-01,TUN.1,tun_t1,f954ace5aed1d0ba1337,AS Gabès,public/competition-logos/tun_t1-fa.png,,,,,missing
+2026-01-01,TUN.2.a,tun_t2,01d261213820f988ff45,CS Chebba,public/competition-logos/tun_t2.png,,,,,missing
+2026-01-01,TUN.2.a,tun_t2,16b5e4e590289c39f3a4,EM Mahdia,public/competition-logos/tun_t2.png,,,,,missing
+2026-01-01,TUN.2.a,tun_t2,3566f80a478a28fb681c,SC Ben Arous,public/competition-logos/tun_t2.png,,,,,missing
+2026-01-01,TUN.2.a,tun_t2,4154847100aec1af1de2,CS M'saken,public/competition-logos/tun_t2.png,,,,,missing
+2026-01-01,TUN.2.a,tun_t2,43cbe4a8162f49c77d20,ES Hammam-Sousse,public/competition-logos/tun_t2.png,,research/db150/logos/new/43cbe4a8162f49c77d20.png,,,mapped
+2026-01-01,TUN.2.a,tun_t2,5e4c06a2d3b58ffdd8b9,AS Agareb,public/competition-logos/tun_t2.png,,,,,missing
+2026-01-01,TUN.2.a,tun_t2,813c512bf7f22d8243ac,OC Kerkennah,public/competition-logos/tun_t2.png,,,,,missing
+2026-01-01,TUN.2.a,tun_t2,8aeba7a49b3ca631d7da,Baath Bouhajla,public/competition-logos/tun_t2.png,,,,,missing
+2026-01-01,TUN.2.a,tun_t2,af3a6ca51e5c4d01f046,SA Menzel Bourguiba,public/competition-logos/tun_t2.png,,,,,missing
+2026-01-01,TUN.2.a,tun_t2,b72ad57c18495b1c1e77,CS Hammam-Lif,public/competition-logos/tun_t2.png,,research/db150/logos/new/b72ad57c18495b1c1e77.png,,,mapped
+2026-01-01,TUN.2.a,tun_t2,bd7a377b633d4433355c,US Tataouine,public/competition-logos/tun_t2.png,,,,,missing
+2026-01-01,TUN.2.a,tun_t2,c725b8c0c22f13974fd9,Sfax Railways Sports,public/competition-logos/tun_t2.png,,,,,missing
+2026-01-01,TUN.2.a,tun_t2,d5cc6812710272e9b3db,Mégrine Sport,public/competition-logos/tun_t2.png,,,,,missing
+2026-01-01,TUN.2.a,tun_t2,f7da8d2926a42a0b9c38,US Bousalem,public/competition-logos/tun_t2.png,,,,,missing
+2026-01-01,TUN.2.b,tun_t2,3444433b813c6f986c9d,US Ksour Essef,public/competition-logos/tun_t2.png,,,,,missing
+2026-01-01,TUN.2.b,tun_t2,6470c411c285d265fdac,CS Redaief,public/competition-logos/tun_t2.png,,,,,missing
+2026-01-01,TUN.2.b,tun_t2,79fc7efa54102ed43303,Jendouba Sport,public/competition-logos/tun_t2.png,,,,,missing
+2026-01-01,TUN.2.b,tun_t2,7a16ddb81677172f5f80,Kalaa Sport,public/competition-logos/tun_t2.png,,,,,missing
+2026-01-01,TUN.2.b,tun_t2,8137661247f5d3ff84bd,CS Korba,public/competition-logos/tun_t2.png,,,,,missing
+2026-01-01,TUN.2.b,tun_t2,8bdc840e8202283d3970,ES Bouchama,public/competition-logos/tun_t2.png,,,,,missing
+2026-01-01,TUN.2.b,tun_t2,99d205678202d4a67579,EO Sidi Bouzid,public/competition-logos/tun_t2.png,,,,,missing
+2026-01-01,TUN.2.b,tun_t2,ba92bf468db53218ea93,Stade Gabèsien,public/competition-logos/tun_t2.png,,,,,missing
+2026-01-01,TUN.2.b,tun_t2,c8bf5e6df8884d00164b,AS Kasserine,public/competition-logos/tun_t2.png,,,,,missing
+2026-01-01,TUN.2.b,tun_t2,caadf2b19fddc931f230,EGS Gafsa,public/competition-logos/tun_t2.png,,,,,missing
+2026-01-01,TUN.2.b,tun_t2,cdec301faac1224cf8ee,AS Jelma,public/competition-logos/tun_t2.png,,,,,missing
+2026-01-01,TUN.2.b,tun_t2,d23ad25074405806e89c,PS Sakiet Eddaier,public/competition-logos/tun_t2.png,,research/db150/logos/new/d23ad25074405806e89c.png,,,mapped
+2026-01-01,TUN.2.b,tun_t2,d28f91d529ff8784a94e,SC Moknine,public/competition-logos/tun_t2.png,,,,,missing
+2026-01-01,TUN.2.b,tun_t2,e8c3d0647b88d19b93cb,AS Ariana,public/competition-logos/tun_t2.png,,,,,missing
+2026-01-01,UAE.1,uae_t1,18259ad48f556b1ff69b,Al Wahda FC,public/competition-logos/uae_t1-fa.png,,,,,missing
+2026-01-01,UAE.1,uae_t1,4ba16b8ae2698fa890e1,Al Wasl FC,public/competition-logos/uae_t1-fa.png,,,,,missing
+2026-01-01,UAE.1,uae_t1,62313095f663a2db0d7d,Al-Bataeh,public/competition-logos/uae_t1-fa.png,,,,,missing
+2026-01-01,UAE.1,uae_t1,62c3bd29a2db34449f12,Dibba,public/competition-logos/uae_t1-fa.png,,,,,missing
+2026-01-01,UAE.1,uae_t1,781c394c9b3d36f77969,Khor Fakkan,public/competition-logos/uae_t1-fa.png,,,,,missing
+2026-01-01,UAE.1,uae_t1,92f9c9c262b9314c3fa7,Dhafra,public/competition-logos/uae_t1-fa.png,,,,,missing
+2026-01-01,UAE.1,uae_t1,954004d5362e4c6b9bac,Al-Nasr (Dubai),public/competition-logos/uae_t1-fa.png,,,,,missing
+2026-01-01,UAE.1,uae_t1,9b935e9d66a05e3ade02,Al-Jazeera,public/competition-logos/uae_t1-fa.png,,,,,missing
+2026-01-01,UAE.1,uae_t1,a6ff265174a46ce68b90,Ajman,public/competition-logos/uae_t1-fa.png,,,,,missing
+2026-01-01,UAE.1,uae_t1,a981726173595cc0bba5,Al Ain FC,public/competition-logos/uae_t1-fa.png,,,,,missing
+2026-01-01,UAE.1,uae_t1,afd64ec82e2d69551b37,Al-Ittihad (Kalba),public/competition-logos/uae_t1-fa.png,,,,,missing
+2026-01-01,UAE.1,uae_t1,bf9d547640075c0585c9,Sharjah FC,public/competition-logos/uae_t1-fa.png,,,,,missing
+2026-01-01,UAE.1,uae_t1,c56b9fabe3f660d477c5,Shabab Al Ahli,public/competition-logos/uae_t1-fa.png,,,,,missing
+2026-01-01,UAE.1,uae_t1,e40ca6c32efdf1170792,Bani Yas,public/competition-logos/uae_t1-fa.png,,,,,missing
+2026-01-01,UAE.2,uae_t2,010f124f2c8aba8dd812,Masfut,public/competition-logos/uae_t2.png,,,,,missing
+2026-01-01,UAE.2,uae_t2,038fcf242f1cdb2814c2,Gulf United,public/competition-logos/uae_t2.png,,,,,missing
+2026-01-01,UAE.2,uae_t2,13f4f1c7cc471b39e492,Thaid,public/competition-logos/uae_t2.png,,,,,missing
+2026-01-01,UAE.2,uae_t2,1797fa6f94b468dd9ff4,Al-Hamriyah,public/competition-logos/uae_t2.png,,,,,missing
+2026-01-01,UAE.2,uae_t2,3bd1159837f01c07ca8b,Al-Ittifaq,public/competition-logos/uae_t2.png,,,,,missing
+2026-01-01,UAE.2,uae_t2,3f0b4376f56eb41a942f,Al-Urooba,public/competition-logos/uae_t2.png,,,,,missing
+2026-01-01,UAE.2,uae_t2,60cb2396776442161af9,Dubai City,public/competition-logos/uae_t2.png,,research/db150/logos/new/60cb2396776442161af9.png,,afc-west/logos/assets/60cb2396776442161af9.png,mapped
+2026-01-01,UAE.2,uae_t2,6592c80552a9a4121751,Fujeira,public/competition-logos/uae_t2.png,,,,,missing
+2026-01-01,UAE.2,uae_t2,7e2b7518f60efd14e943,Hatta,public/competition-logos/uae_t2.png,,research/db150/logos/new/7e2b7518f60efd14e943.png,,,mapped
+2026-01-01,UAE.2,uae_t2,962df962b0f0a9248da6,Emirates,public/competition-logos/uae_t2.png,,,,,missing
+2026-01-01,UAE.2,uae_t2,97879fbd56c7e2361162,Al-Majd,public/competition-logos/uae_t2.png,,,,,missing
+2026-01-01,UAE.2,uae_t2,b526aa9d5ae9994bf1a3,Dibba Al-Hisn,public/competition-logos/uae_t2.png,,,,,missing
+2026-01-01,UAE.2,uae_t2,e8664b6fb0581cfd23a6,Al-Jazira Al-Hamra,public/competition-logos/uae_t2.png,,,,,missing
+2026-01-01,UAE.2,uae_t2,ea14e612a3be179a5ed5,Dubai United,public/competition-logos/uae_t2.png,,,,,missing
+2026-01-01,UAE.2,uae_t2,eb98b083686257c80089,Al-Arabi,public/competition-logos/uae_t2.png,,,,,missing
+2026-07-01,ALG.1,alg_t1,0e1e22ef939a0d759287,MB Rouissat,public/competition-logos/alg_t1.png,,,,,missing
+2026-07-01,ALG.1,alg_t1,24a87f63fb8ae270bd83,ES Ben Aknoun,public/competition-logos/alg_t1.png,,,,,missing
+2026-07-01,ALG.1,alg_t1,2a73cba8c1be8e775aff,ASO Chlef,public/competition-logos/alg_t1.png,,,,,missing
+2026-07-01,ALG.1,alg_t1,2d1fff3b59c41dcaf786,MC Oran,public/competition-logos/alg_t1.png,,,,,missing
+2026-07-01,ALG.1,alg_t1,4f8727528fb5c88dfd51,CR Témouchent,public/competition-logos/alg_t1.png,,research/db150/logos/new/4f8727528fb5c88dfd51.png,,,mapped
+2026-07-01,ALG.1,alg_t1,51f52ff4dd627b3cb7fa,JS Kabylie,public/competition-logos/alg_t1.png,,research/db150/logos/new/51f52ff4dd627b3cb7fa.png,,,mapped
+2026-07-01,ALG.1,alg_t1,67632709a74353dcfa27,Olympique Akbou,public/competition-logos/alg_t1.png,,,,,missing
+2026-07-01,ALG.1,alg_t1,6dae2beb9f37c40c2883,ES Sétif,public/competition-logos/alg_t1.png,,,,,missing
+2026-07-01,ALG.1,alg_t1,704a059f4929db8ec8e7,USM Alger,public/competition-logos/alg_t1.png,,research/db150/logos/new/704a059f4929db8ec8e7.png,,,mapped
+2026-07-01,ALG.1,alg_t1,9c2a12e12a9e1fbe0e57,USM Khenchela,public/competition-logos/alg_t1.png,,,,,missing
+2026-07-01,ALG.1,alg_t1,9dd71bd80d8d8452c191,JSM El Biar,public/competition-logos/alg_t1.png,,,,,missing
+2026-07-01,ALG.1,alg_t1,a425a1ed63510cd21556,MC Alger,public/competition-logos/alg_t1.png,,research/db150/logos/new/a425a1ed63510cd21556.png,,,mapped
+2026-07-01,ALG.1,alg_t1,a71a48c068710bbade8c,CS Constantine,public/competition-logos/alg_t1.png,,,,,missing
+2026-07-01,ALG.1,alg_t1,a7c01190d37f339470e8,JS Saoura,public/competition-logos/alg_t1.png,,,,,missing
+2026-07-01,ALG.1,alg_t1,ddb2bfc6440d2370e411,CR Belouizdad,public/competition-logos/alg_t1.png,,,,,missing
+2026-07-01,ALG.1,alg_t1,e06d22e02761df8ca954,US Biskra,public/competition-logos/alg_t1.png,,research/db150/logos/new/e06d22e02761df8ca954.png,,,mapped
+2026-07-01,BRA.1,bra_seriea,005fdd99270eb9334daf,Athletico Paranaense,public/competition-logos/bra_seriea.png,,research/db150/logos/new/005fdd99270eb9334daf.png,,conmebol/logos/065903ec497943f9fb0412c2f625b2f9b2c300ffc4fda32978b0a99d83824030.png,mapped
+2026-07-01,BRA.1,bra_seriea,0ffb0702749700e8c737,Palmeiras,public/competition-logos/bra_seriea.png,,research/db150/logos/new/0ffb0702749700e8c737.png,,conmebol/logos/3acf0b3aa509367628d1da826cddad57b83a3827309039783267f3e60d2668eb.png,mapped
+2026-07-01,BRA.1,bra_seriea,2799bb1f2cf2af3ab7cc,Chapecoense (SC),public/competition-logos/bra_seriea.png,,,,logos/priority/2799bb1f2cf2af3ab7cc.png,private review
+2026-07-01,BRA.1,bra_seriea,3799236a99f62d577798,Bahia,public/competition-logos/bra_seriea.png,,research/db150/logos/new/3799236a99f62d577798.png,,conmebol/logos/7e1f3681148d9a738d18578f9c56c5094a71f83d14073f14cae51755a5392c82.png,mapped
+2026-07-01,BRA.1,bra_seriea,41f22779823ae8a00ccd,Internacional,public/competition-logos/bra_seriea.png,,research/db150/logos/new/41f22779823ae8a00ccd.png,,conmebol/logos/87bc20e7082982dfb33215d0073a25560a68e6509878e0a52c629ef4d4905334.png,mapped
+2026-07-01,BRA.1,bra_seriea,4c6de2b1fb967609a31d,Vitória,public/competition-logos/bra_seriea.png,,research/db150/logos/new/4c6de2b1fb967609a31d.png,,conmebol/logos/289d2827a2cc2ff839d00d6178810a18aef041debaeb5c9ae6cee9d0e1514f5a.png,mapped
+2026-07-01,BRA.1,bra_seriea,4f6c0bd9b963c90d48ef,Vasco da Gama,public/competition-logos/bra_seriea.png,,,,logos/priority/4f6c0bd9b963c90d48ef.png,private review
+2026-07-01,BRA.1,bra_seriea,501599b15ed4cdfaea6b,Fluminense,public/competition-logos/bra_seriea.png,,research/db150/logos/new/501599b15ed4cdfaea6b.png,,conmebol/logos/5180f81a4eb34fa4d299babccddd1e133348b259ff8dd58b1706aadc51f6b2b7.png,mapped
+2026-07-01,BRA.1,bra_seriea,555d7bac5435a34066ee,Santos FC,public/competition-logos/bra_seriea.png,,research/db150/logos/new/555d7bac5435a34066ee.png,,conmebol/logos/7b4ed37a480240cd7c2d2d7a8a88378fe87e4c729f4de6d9cdae79f9e9db1bbc.png,mapped
+2026-07-01,BRA.1,bra_seriea,5dc0275f12c641521f26,São Paulo,public/competition-logos/bra_seriea.png,,research/db150/logos/new/5dc0275f12c641521f26.png,,conmebol/logos/116eef84cf7001cfc6f7da27290a6e58ee29a5a8187e0e21187b1527d5818321.png,mapped
+2026-07-01,BRA.1,bra_seriea,6b0c551da59ff3433378,Grêmio,public/competition-logos/bra_seriea.png,,research/db150/logos/new/6b0c551da59ff3433378.png,,conmebol/logos/2aca02241694a08292c035f84d1e0e62ae46ed528bfbcd74841da0b5fc21426f.png,mapped
+2026-07-01,BRA.1,bra_seriea,77e67fd8a1e9a935ec3c,Red Bull Bragantino,public/competition-logos/bra_seriea.png,,,,logos/priority/77e67fd8a1e9a935ec3c.png,private review
+2026-07-01,BRA.1,bra_seriea,93f7c0c774b097c65c4b,Corinthians,public/competition-logos/bra_seriea.png,,research/db150/logos/new/93f7c0c774b097c65c4b.png,,,mapped
+2026-07-01,BRA.1,bra_seriea,9d6562aa120f4e489dac,Mirassol,public/competition-logos/bra_seriea.png,,research/db150/logos/new/9d6562aa120f4e489dac.png,,conmebol/logos/8eb23d5cb5ddf572fd07fca41768ce7dbc64822df6abf9f908d4d7240c71fab1.png,mapped
+2026-07-01,BRA.1,bra_seriea,9f3264b34bbd88e6c964,Flamengo,public/competition-logos/bra_seriea.png,,research/db150/logos/new/9f3264b34bbd88e6c964.png,,,mapped
+2026-07-01,BRA.1,bra_seriea,9f87e032359055e1cda7,Cruzeiro,public/competition-logos/bra_seriea.png,,,,logos/priority/9f87e032359055e1cda7.png,private review
+2026-07-01,BRA.1,bra_seriea,c5cb925bcf621668c74f,Atlético Mineiro,public/competition-logos/bra_seriea.png,,,,logos/priority/c5cb925bcf621668c74f.png,private review
+2026-07-01,BRA.1,bra_seriea,cc6e2df5581845414f3d,Remo (PA),public/competition-logos/bra_seriea.png,,,,logos/priority/cc6e2df5581845414f3d.png,private review
+2026-07-01,BRA.1,bra_seriea,e408a303071293d1d87e,Botafogo,public/competition-logos/bra_seriea.png,,research/db150/logos/new/e408a303071293d1d87e.png,,conmebol/logos/4646b03763442802ccb6200c86a9c2d0ed03e6c745390ae8247f8c140ef10c4e.png,mapped
+2026-07-01,BRA.1,bra_seriea,f01e3a0003be54c73e09,Coritiba (PR),public/competition-logos/bra_seriea.png,,research/db150/logos/new/f01e3a0003be54c73e09.png,,conmebol/logos/8e10701ad85fef88c0c095a40544da0d46a3826a981d6654be094cc81a65bc15.png,mapped
+2026-07-01,BRA.2,conmebol_bra2,0455a37c7de94a3f5623,Náutico (PE),public/competition-logos/conmebol_bra2.png,,research/db150/logos/new/0455a37c7de94a3f5623.png,,conmebol/logos/b2fd7b239ae32b628652e2c9c411b2928d30d339d59f7bb241d2e0aec8ec7c2f.png,mapped
+2026-07-01,BRA.2,conmebol_bra2,124075343cec978ae409,Fortaleza,public/competition-logos/conmebol_bra2.png,,,,,missing
+2026-07-01,BRA.2,conmebol_bra2,1368d27f32426a69d9dc,São Bernardo (SP),public/competition-logos/conmebol_bra2.png,,research/db150/logos/new/1368d27f32426a69d9dc.png,,conmebol/logos/1f587d5d02356762b721fed40e7ff35e3b90d2660bffd3cad7fd58771f929d12.png,mapped
+2026-07-01,BRA.2,conmebol_bra2,192453eecc90ee8f1193,Atlético Goianiense (GO),public/competition-logos/conmebol_bra2.png,,,,,missing
+2026-07-01,BRA.2,conmebol_bra2,194751f7df2efa2fb272,Goiás (GO),public/competition-logos/conmebol_bra2.png,,,,,missing
+2026-07-01,BRA.2,conmebol_bra2,300930ba9b21e553b53d,Operário Ferroviário (PR),public/competition-logos/conmebol_bra2.png,,research/db150/logos/new/300930ba9b21e553b53d.png,,conmebol/logos/2ff7fcd9fe7090b7456bb89173d4c0b2f6de182c7f347229cf5aa13bf4aa83d5.png,mapped
+2026-07-01,BRA.2,conmebol_bra2,374e95399fe836416392,Criciúma (SC),public/competition-logos/conmebol_bra2.png,,,,,missing
+2026-07-01,BRA.2,conmebol_bra2,4ce894103fea8bab1778,Vila Nova (GO),public/competition-logos/conmebol_bra2.png,,research/db150/logos/new/4ce894103fea8bab1778.png,,conmebol/logos/ea14e02fb2389903ed77f07e2570184c21795279940a857556617c7fb429f5a4.png,mapped
+2026-07-01,BRA.2,conmebol_bra2,54699a97f038c629d4e9,América Mineiro (MG),public/competition-logos/conmebol_bra2.png,,research/db150/logos/new/54699a97f038c629d4e9.png,,conmebol/logos/d9c38732ccca439ac1f4e62567ec80dc5491f8b68dc5ae5de317e6512c68c712.png,mapped
+2026-07-01,BRA.2,conmebol_bra2,5796fb5ce6f07d115419,Avaí (SC),public/competition-logos/conmebol_bra2.png,,,,,missing
+2026-07-01,BRA.2,conmebol_bra2,627a252174d15306dcbf,Sport Recife,public/competition-logos/conmebol_bra2.png,,,,,missing
+2026-07-01,BRA.2,conmebol_bra2,6540a7b846bcad0e26fd,Athletic (MG),public/competition-logos/conmebol_bra2.png,,,,,missing
+2026-07-01,BRA.2,conmebol_bra2,68b3de940d5969213212,Novorizontino (SP),public/competition-logos/conmebol_bra2.png,,,,,missing
+2026-07-01,BRA.2,conmebol_bra2,8dc789b694fd49d84c59,Ponte Preta (SP),public/competition-logos/conmebol_bra2.png,,research/db150/logos/new/8dc789b694fd49d84c59.png,,conmebol/logos/158099c5ba0b7fa846366002d7899eb28b746ff0f4afaf1d3cfba1e0fb2f3f76.png,mapped
+2026-07-01,BRA.2,conmebol_bra2,9381102dd52447bfcb24,Juventude,public/competition-logos/conmebol_bra2.png,,research/db150/logos/new/9381102dd52447bfcb24.png,,conmebol/logos/fe29d0d1107a6a861cf0d2e09856f1136934e24397098bf21c33c5fcd95f4cee.png,mapped
+2026-07-01,BRA.2,conmebol_bra2,9caefd79bff909227a49,Ceará,public/competition-logos/conmebol_bra2.png,,,,,missing
+2026-07-01,BRA.2,conmebol_bra2,b9f5a4343e3205d857bb,Cuiabá (MT),public/competition-logos/conmebol_bra2.png,,research/db150/logos/new/b9f5a4343e3205d857bb.png,,conmebol/logos/e21285658131f9dcb59ad452c2998308313084081a4ad7805849213aa2ce4d21.png,mapped
+2026-07-01,BRA.2,conmebol_bra2,cad8ca1eb8401d8b2ac2,Londrina (PR),public/competition-logos/conmebol_bra2.png,,,,,missing
+2026-07-01,BRA.2,conmebol_bra2,d528c58c360e20c1bab1,CRB (AL),public/competition-logos/conmebol_bra2.png,,research/db150/logos/new/d528c58c360e20c1bab1.png,,conmebol/logos/68651de18424d36b1d199750cdb433be14c52c45995aa48e5d67d7ac46fb660d.png,mapped
+2026-07-01,BRA.2,conmebol_bra2,d6c0aea76b8c18bde712,Botafogo-SP (SP),public/competition-logos/conmebol_bra2.png,,,,,missing
+2026-07-01,CAN.1,cpl,1a2934b92b82c27eea6a,Pacific FC,public/competition-logos/cpl.png,,,,concacaf/review-artwork/d1c1aac70ba4c232c37f972bba52d9c5a0ad6b57d7e82e86d6a7a6f56bd30abb.png,private review
+2026-07-01,CAN.1,cpl,2ad8378b585a026a32c6,Forge FC,public/competition-logos/cpl.png,,,,concacaf/review-artwork/90c087c49e21f8a0ca37f9d4ff40d679224d1e41e49587d32282003af57c0823.png,private review
+2026-07-01,CAN.1,cpl,663cdbe54125817dc3ba,HFX Wanderers FC,public/competition-logos/cpl.png,,,,concacaf/review-artwork/0ca2a4762de852c97a6268167f38a3a0f717440f62178fd50a02f613f4322cd6.png,private review
+2026-07-01,CAN.1,cpl,928c8204d199e32167d3,FC Supra du Québec,public/competition-logos/cpl.png,,research/db150/logos/new/928c8204d199e32167d3.png,,,mapped
+2026-07-01,CAN.1,cpl,9354fc1aa32379b93a44,Vancouver FC,public/competition-logos/cpl.png,,,,concacaf/review-artwork/afa79e49fc591178e0da5fd799eb77649db025eaeb36fd23d2c818b3a84a479b.png,private review
+2026-07-01,CAN.1,cpl,e242437062255090fa9f,Atlético Ottawa,public/competition-logos/cpl.png,,research/db150/logos/new/e242437062255090fa9f.png,,concacaf/logos/a84fec981251a1cf1a2e6ea37b76c36e9b29afd74646c9f6d9cc2640fc05e773.png,mapped
+2026-07-01,CAN.1,cpl,e5ec3394c2ecf1db20c7,Cavalry FC,public/competition-logos/cpl.png,,,,concacaf/review-artwork/25c85bb3f3d780a3dca3a26ebc068ec6e15fc595e7e153aae7687ac886be38c3.png,private review
+2026-07-01,CAN.1,cpl,eaa23cf05b4914dcff91,Inter Toronto FC,public/competition-logos/cpl.png,,research/db150/logos/new/eaa23cf05b4914dcff91.png,,,mapped
+2026-07-01,CHN.1,chn_csl,0366ae5c611fdefab3d9,Zhejiang FC,public/competition-logos/chn_csl.png,,,,,missing
+2026-07-01,CHN.1,chn_csl,103fd3227d7bb43c43be,Shanghai Shenhua FC,public/competition-logos/chn_csl.png,,,,,missing
+2026-07-01,CHN.1,chn_csl,223acd19b4694296df9b,Shenzhen Peng City,public/competition-logos/chn_csl.png,,,,,missing
+2026-07-01,CHN.1,chn_csl,379706b2fc33d98bf639,Wuhan Three Towns,public/competition-logos/chn_csl.png,,,,,missing
+2026-07-01,CHN.1,chn_csl,3c0caab54d9ec047a4cd,Qingdao West Coast,public/competition-logos/chn_csl.png,,,,,missing
+2026-07-01,CHN.1,chn_csl,5c73f96ccb320ceba5bf,Beijing Guoan,public/competition-logos/chn_csl.png,,,,,missing
+2026-07-01,CHN.1,chn_csl,96878a13e41f6bf25db6,Chongqing Tonglianglong,public/competition-logos/chn_csl.png,,,,,missing
+2026-07-01,CHN.1,chn_csl,a95dbb4a69404487d16c,Shandong Taishan,public/competition-logos/chn_csl.png,,,,,missing
+2026-07-01,CHN.1,chn_csl,ab92d6efba148f323249,Chengdu Rongcheng FC,public/competition-logos/chn_csl.png,,,,,missing
+2026-07-01,CHN.1,chn_csl,b51a6d41b7a338f0fdaa,Dalian Yingbo,public/competition-logos/chn_csl.png,,,,,missing
+2026-07-01,CHN.1,chn_csl,bbdd7600721d217ffd41,Tianjin Jinmen Tiger,public/competition-logos/chn_csl.png,,,,,missing
+2026-07-01,CHN.1,chn_csl,bd5f19baac52e20446da,Qingdao Hainiu,public/competition-logos/chn_csl.png,,,,,missing
+2026-07-01,CHN.1,chn_csl,c1a28a92efe41b32bbdb,Shanghai Port FC,public/competition-logos/chn_csl.png,,,,,missing
+2026-07-01,CHN.1,chn_csl,c88384671e1299242337,Henan FC,public/competition-logos/chn_csl.png,,,,,missing
+2026-07-01,CHN.1,chn_csl,d23395c865b501ba0cf7,Yunnan Yukun,public/competition-logos/chn_csl.png,,,,,missing
+2026-07-01,CHN.1,chn_csl,f1ea50eb1d91b3689da6,Liaoning Tieren,public/competition-logos/chn_csl.png,,,,,missing
+2026-07-01,CHN.2,chn_one,0558f9968f78f1aabba8,Nantong Zhiyun,,logos/priority/chn_one.png,,,,missing
+2026-07-01,CHN.2,chn_one,0d1813ad14c13c4174c2,Guangdong GZ-Power,,logos/priority/chn_one.png,,,,missing
+2026-07-01,CHN.2,chn_one,0de82eea25175403c352,Dalian K'un City,,logos/priority/chn_one.png,,,,missing
+2026-07-01,CHN.2,chn_one,1d94bee27f421622e993,Shenzhen Juniors,,logos/priority/chn_one.png,research/db150/logos/new/1d94bee27f421622e993.png,,,mapped
+2026-07-01,CHN.2,chn_one,23fc5648f1ea67cc7ff6,Shanghai Jiading Huilong,,logos/priority/chn_one.png,,,,missing
+2026-07-01,CHN.2,chn_one,6e409c02ff7fd6bd6990,Yanbian Longding,,logos/priority/chn_one.png,,,,missing
+2026-07-01,CHN.2,chn_one,763007cdae0745634f79,Wuxi Wugo,,logos/priority/chn_one.png,,,,missing
+2026-07-01,CHN.2,chn_one,921c502430ffb76feb33,Suzhou Dongwu,,logos/priority/chn_one.png,,,,missing
+2026-07-01,CHN.2,chn_one,9f7ce05c5aba5ed701d1,Shijiazhuang Gongfu,,logos/priority/chn_one.png,,,,missing
+2026-07-01,CHN.2,chn_one,be479642ca71518f8bc8,Nanjing City,,logos/priority/chn_one.png,,,,missing
+2026-07-01,CHN.2,chn_one,ca04ed6df4946bf394f5,Meizhou Hakka,,logos/priority/chn_one.png,,,,missing
+2026-07-01,CHN.2,chn_one,ca6e286a4ee87a590ee2,Foshan Nanshi,,logos/priority/chn_one.png,,,,missing
+2026-07-01,CHN.2,chn_one,dbbe80e3544f5e668e93,Shaanxi Union,,logos/priority/chn_one.png,,,,missing
+2026-07-01,CHN.2,chn_one,e0e9ede99fd6bf0dc9ed,Jiangxi Dingnan United,,logos/priority/chn_one.png,,,,missing
+2026-07-01,CHN.2,chn_one,e76ce10771cdc33c145a,Changchun Yatai,,logos/priority/chn_one.png,,,,missing
+2026-07-01,CHN.2,chn_one,fdd4906da2e3142d2bc1,Guangxi Hengchen,,logos/priority/chn_one.png,,,,missing
+2026-07-01,FIJ.1,fij_premier,349606e03f1f7422da70,Navua,public/competition-logos/fij_premier.png,,,,,missing
+2026-07-01,FIJ.1,fij_premier,5f9ebedcf48be1aaed60,Nadroga,public/competition-logos/fij_premier.png,,,,,missing
+2026-07-01,FIJ.1,fij_premier,709477c313b2aaf4e507,Tailevu Naitasiri,public/competition-logos/fij_premier.png,,,,,missing
+2026-07-01,FIJ.1,fij_premier,7f172271cae96506500d,Nadi,public/competition-logos/fij_premier.png,,,,,missing
+2026-07-01,FIJ.1,fij_premier,89ca09e445f9e68d9f4a,Ba FC,public/competition-logos/fij_premier.png,,research/db150/logos/new/89ca09e445f9e68d9f4a.png,,global-clubs/ofc/assets/ba-fc-logo.png,mapped
+2026-07-01,FIJ.1,fij_premier,abcb1ea3ff85f3acd78c,Labasa,public/competition-logos/fij_premier.png,,,,,missing
+2026-07-01,FIJ.1,fij_premier,bd38f2b5691e9db509a8,Rewa FC,public/competition-logos/fij_premier.png,,,,,missing
+2026-07-01,FIJ.1,fij_premier,c04d897bb12f4024745a,Nasinu,public/competition-logos/fij_premier.png,,,,,missing
+2026-07-01,FIJ.1,fij_premier,d41d3aa4da17f59b9f8f,Suva,public/competition-logos/fij_premier.png,,,,,missing
+2026-07-01,FIJ.1,fij_premier,f303eac6075049d6e6a2,Lautoka,public/competition-logos/fij_premier.png,,,,,missing
+2026-07-01,GHA.1,gha_t1,068c039606776abb5549,FC AshantiGold '04,public/competition-logos/gha_t1.png,,research/db150/logos/new/068c039606776abb5549.png,,,mapped
+2026-07-01,GHA.1,gha_t1,0704cd8d58c1f5dfe4ec,Berekum Chelsea FC,public/competition-logos/gha_t1.png,,research/db150/logos/new/0704cd8d58c1f5dfe4ec.png,,,mapped
+2026-07-01,GHA.1,gha_t1,2320f3d287c056eabecc,Swedru All Blacks United FC,public/competition-logos/gha_t1.png,,,,,missing
+2026-07-01,GHA.1,gha_t1,392a1d3eaabf11d70211,Vision FC,public/competition-logos/gha_t1.png,,research/db150/logos/new/392a1d3eaabf11d70211.png,,,mapped
+2026-07-01,GHA.1,gha_t1,428e9cedb2fd628ff4d5,Wenchi Young Apostles FC,public/competition-logos/gha_t1.png,,,,,missing
+2026-07-01,GHA.1,gha_t1,584e9dbf7b1e91d262f1,Kpando Heart of Lions,public/competition-logos/gha_t1.png,,,,,missing
+2026-07-01,GHA.1,gha_t1,759431ea8298c34b8467,Aduana FC,public/competition-logos/gha_t1.png,,,,,missing
+2026-07-01,GHA.1,gha_t1,7af3279eb13457b2dcb0,Karela United FC,public/competition-logos/gha_t1.png,,research/db150/logos/new/7af3279eb13457b2dcb0.png,,,mapped
+2026-07-01,GHA.1,gha_t1,8628bcfa7ad345fce34f,Port City FC,public/competition-logos/gha_t1.png,,research/db150/logos/new/8628bcfa7ad345fce34f.png,,,mapped
+2026-07-01,GHA.1,gha_t1,9dd45f485f2d8415ff7a,Medeama SC,public/competition-logos/gha_t1.png,,research/db150/logos/new/9dd45f485f2d8415ff7a.png,,,mapped
+2026-07-01,GHA.1,gha_t1,a0cf6eeeaa1db3d36782,FC Samartex,public/competition-logos/gha_t1.png,,research/db150/logos/new/a0cf6eeeaa1db3d36782.png,,,mapped
+2026-07-01,GHA.1,gha_t1,a164625c918f4e01929e,Debibi United FC,public/competition-logos/gha_t1.png,,research/db150/logos/new/a164625c918f4e01929e.png,,,mapped
+2026-07-01,GHA.1,gha_t1,aa39bd17642d8269f925,Asante Kotoko FC,public/competition-logos/gha_t1.png,,research/db150/logos/new/aa39bd17642d8269f925.png,,,mapped
+2026-07-01,GHA.1,gha_t1,bbba6ad50aa0396f2b26,Bechem United FC,public/competition-logos/gha_t1.png,,research/db150/logos/new/bbba6ad50aa0396f2b26.png,,,mapped
+2026-07-01,GHA.1,gha_t1,deb3de9c9d9756d8f032,Accra Hearts of Oak SC,public/competition-logos/gha_t1.png,,,,,missing
+2026-07-01,GHA.1,gha_t1,e28960f2acccc75d7eda,Bibiani Gold Stars,public/competition-logos/gha_t1.png,,research/db150/logos/new/e28960f2acccc75d7eda.png,,,mapped
+2026-07-01,GHA.1,gha_t1,ee96251453770d2ddf2a,Dreams FC,public/competition-logos/gha_t1.png,,research/db150/logos/new/ee96251453770d2ddf2a.png,,,mapped
+2026-07-01,GHA.1,gha_t1,f6ab1384496590e06721,Basake Holy Stars FC,public/competition-logos/gha_t1.png,,research/db150/logos/new/f6ab1384496590e06721.png,,,mapped
+2026-07-01,JPN.1,jpn_j1,1e3e2e72adb7761500de,FC Machida Zelvia,public/competition-logos/jpn_j1.png,,research/db150/logos/new/1e3e2e72adb7761500de.png,,afc-east/logos/1e3e2e72adb7761500de.png,mapped
+2026-07-01,JPN.1,jpn_j1,23ccb746c512e93c0b9f,Nagoya Grampus,public/competition-logos/jpn_j1.png,,,,,missing
+2026-07-01,JPN.1,jpn_j1,249cdb1c2c90ab9e28fc,Gamba Osaka,public/competition-logos/jpn_j1.png,,research/db150/logos/new/249cdb1c2c90ab9e28fc.png,,afc-east/logos/249cdb1c2c90ab9e28fc.png,mapped
+2026-07-01,JPN.1,jpn_j1,2dd4a0f5b78c57e53ddf,JEF United Chiba,public/competition-logos/jpn_j1.png,,,,,missing
+2026-07-01,JPN.1,jpn_j1,42091bb420fd321ff4a0,Cerezo Osaka,public/competition-logos/jpn_j1.png,,,,,missing
+2026-07-01,JPN.1,jpn_j1,4b427fbd52954b7879c7,Fagiano Okayama,public/competition-logos/jpn_j1.png,,,,,missing
+2026-07-01,JPN.1,jpn_j1,6bf30c5a712fc0ed833c,Kyoto Sanga FC,public/competition-logos/jpn_j1.png,,,,,missing
+2026-07-01,JPN.1,jpn_j1,76847b40902b4813389f,Mito HollyHock,public/competition-logos/jpn_j1.png,,,,,missing
+2026-07-01,JPN.1,jpn_j1,859d33b3f1311c55154f,Vissel Kobe,public/competition-logos/jpn_j1.png,,research/db150/logos/new/859d33b3f1311c55154f.png,,afc-east/logos/859d33b3f1311c55154f.png,mapped
+2026-07-01,JPN.1,jpn_j1,9015629d4ad34671b990,Kashiwa Reysol,public/competition-logos/jpn_j1.png,,,,,missing
+2026-07-01,JPN.1,jpn_j1,9901ce18faed945428ee,Sanfrecce Hiroshima,public/competition-logos/jpn_j1.png,,,,,missing
+2026-07-01,JPN.1,jpn_j1,a484b589acaedb75b58a,Yokohama F. Marinos,public/competition-logos/jpn_j1.png,,research/db150/logos/new/a484b589acaedb75b58a.png,,,mapped
+2026-07-01,JPN.1,jpn_j1,aedd627dd4559579acbd,FC Tokyo,public/competition-logos/jpn_j1.png,,research/db150/logos/new/aedd627dd4559579acbd.png,,afc-east/logos/aedd627dd4559579acbd.png,mapped
+2026-07-01,JPN.1,jpn_j1,b29b7db610f82c51571b,Tokyo Verdy,public/competition-logos/jpn_j1.png,,,,,missing
+2026-07-01,JPN.1,jpn_j1,c311df8340d51fb881c3,Avispa Fukuoka,public/competition-logos/jpn_j1.png,,,,,missing
+2026-07-01,JPN.1,jpn_j1,c94ea927bebca8443783,V-Varen Nagasaki,public/competition-logos/jpn_j1.png,,,,,missing
+2026-07-01,JPN.1,jpn_j1,d4f22d08d396af737300,Shimizu S-Pulse,public/competition-logos/jpn_j1.png,,,,,missing
+2026-07-01,JPN.1,jpn_j1,de8380559a15fb1b0b99,Kawasaki Frontale,public/competition-logos/jpn_j1.png,,,,,missing
+2026-07-01,JPN.1,jpn_j1,eedf2ba4e885f04b2448,Urawa Red Diamonds,public/competition-logos/jpn_j1.png,,research/db150/logos/new/eedf2ba4e885f04b2448.png,,,mapped
+2026-07-01,JPN.1,jpn_j1,f43733a9f6b1c17f8243,Kashima Antlers,public/competition-logos/jpn_j1.png,,,,,missing
+2026-07-01,JPN.2,jpn_j2,0d4e7469b2252c79395b,Júbilo Iwata,public/competition-logos/jpn_j2.png,,research/db150/logos/new/0d4e7469b2252c79395b.png,,,mapped
+2026-07-01,JPN.2,jpn_j2,33f8dfbc7fdaba7d29a5,Sagan Tosu,public/competition-logos/jpn_j2.png,,research/db150/logos/new/33f8dfbc7fdaba7d29a5.png,,,mapped
+2026-07-01,JPN.2,jpn_j2,43c92e82bc9a363c5926,Yokohama FC,public/competition-logos/jpn_j2.png,,,,,missing
+2026-07-01,JPN.2,jpn_j2,4943cc7186b6739ed9e1,Vanraure Hachinohe,public/competition-logos/jpn_j2.png,,research/db150/logos/new/4943cc7186b6739ed9e1.png,,,mapped
+2026-07-01,JPN.2,jpn_j2,4ff5deda440b7008cb0d,Kataller Toyama,public/competition-logos/jpn_j2.png,,research/db150/logos/new/4ff5deda440b7008cb0d.png,,,mapped
+2026-07-01,JPN.2,jpn_j2,53d6166cd52986edcdd3,Ventforet Kofu,public/competition-logos/jpn_j2.png,,research/db150/logos/new/53d6166cd52986edcdd3.png,,,mapped
+2026-07-01,JPN.2,jpn_j2,5a6af7cf92e9eb0a6b7a,Albirex Niigata,public/competition-logos/jpn_j2.png,,,,,missing
+2026-07-01,JPN.2,jpn_j2,5f73573dcb88f70c3553,Tegevajaro Miyazaki,public/competition-logos/jpn_j2.png,,research/db150/logos/new/5f73573dcb88f70c3553.png,,,mapped
+2026-07-01,JPN.2,jpn_j2,670f1146872b6050f269,Iwaki FC,public/competition-logos/jpn_j2.png,,research/db150/logos/new/670f1146872b6050f269.png,,,mapped
+2026-07-01,JPN.2,jpn_j2,6c53fd0af774caeb9bfe,Tokushima Vortis,public/competition-logos/jpn_j2.png,,,,,missing
+2026-07-01,JPN.2,jpn_j2,71ef6ad30aaffeecdfa8,Shonan Bellmare,public/competition-logos/jpn_j2.png,,,,,missing
+2026-07-01,JPN.2,jpn_j2,7348181754c07e98c264,RB Omiya Ardija,public/competition-logos/jpn_j2.png,,research/db150/logos/new/7348181754c07e98c264.png,,,mapped
+2026-07-01,JPN.2,jpn_j2,8b37e7367799e8929588,Fujieda MYFC,public/competition-logos/jpn_j2.png,,research/db150/logos/new/8b37e7367799e8929588.png,,,mapped
+2026-07-01,JPN.2,jpn_j2,9258abf250d26a7140c9,FC Imabari,public/competition-logos/jpn_j2.png,,research/db150/logos/new/9258abf250d26a7140c9.png,,,mapped
+2026-07-01,JPN.2,jpn_j2,9d9324b5e26b31d1f1a8,Vegalta Sendai,public/competition-logos/jpn_j2.png,,research/db150/logos/new/9d9324b5e26b31d1f1a8.png,,,mapped
+2026-07-01,JPN.2,jpn_j2,aaa9bd6e250a283b1fb5,Montedio Yamagata,public/competition-logos/jpn_j2.png,,research/db150/logos/new/aaa9bd6e250a283b1fb5.png,,,mapped
+2026-07-01,JPN.2,jpn_j2,ab683df9e7466a46bc9c,Tochigi City FC,public/competition-logos/jpn_j2.png,,research/db150/logos/new/ab683df9e7466a46bc9c.png,,afc-east/logos/ab683df9e7466a46bc9c.png,mapped
+2026-07-01,JPN.2,jpn_j2,c404776bf8b40cde0a15,Oita Trinita,public/competition-logos/jpn_j2.png,,,,,missing
+2026-07-01,JPN.2,jpn_j2,cf2402dea5f9addbc859,Blaublitz Akita,public/competition-logos/jpn_j2.png,,research/db150/logos/new/cf2402dea5f9addbc859.png,,,mapped
+2026-07-01,JPN.2,jpn_j2,f5aaab4c4ff1a6af2a70,Hokkaido Consadole Sapporo,public/competition-logos/jpn_j2.png,,research/db150/logos/new/f5aaab4c4ff1a6af2a70.png,,,mapped
+2026-07-01,JPN.3,jpn_j3,0f90e4c9c7cdd5842ec8,Renofa Yamaguchi,public/competition-logos/jpn_j3.png,,research/db150/logos/new/0f90e4c9c7cdd5842ec8.png,,,mapped
+2026-07-01,JPN.3,jpn_j3,1ab2e65988fbbbfa3475,Gainare Tottori,public/competition-logos/jpn_j3.png,,research/db150/logos/new/1ab2e65988fbbbfa3475.png,,,mapped
+2026-07-01,JPN.3,jpn_j3,3339bb2c94c80dc9bb7b,Ryukyu Okinawa,public/competition-logos/jpn_j3.png,,,,,missing
+2026-07-01,JPN.3,jpn_j3,651da5d9dd090d655306,Roasso Kumamoto,public/competition-logos/jpn_j3.png,,research/db150/logos/new/651da5d9dd090d655306.png,,,mapped
+2026-07-01,JPN.3,jpn_j3,73bb5691f2373a4b5a35,Kochi United,public/competition-logos/jpn_j3.png,,research/db150/logos/new/73bb5691f2373a4b5a35.png,,,mapped
+2026-07-01,JPN.3,jpn_j3,7bb4cf6b7e6e532080a9,Nagano Parceiro,public/competition-logos/jpn_j3.png,,research/db150/logos/new/7bb4cf6b7e6e532080a9.png,,,mapped
+2026-07-01,JPN.3,jpn_j3,7d86ffea8b4224c8b3d5,Nara Club,public/competition-logos/jpn_j3.png,,,,,missing
+2026-07-01,JPN.3,jpn_j3,8c1d73e3908af86aefdb,Ehime FC,public/competition-logos/jpn_j3.png,,research/db150/logos/new/8c1d73e3908af86aefdb.png,,,mapped
+2026-07-01,JPN.3,jpn_j3,94f6598afcaca48c6a67,FC Gifu,public/competition-logos/jpn_j3.png,,research/db150/logos/new/94f6598afcaca48c6a67.png,,,mapped
+2026-07-01,JPN.3,jpn_j3,9c9bdef6d3eb4ac85133,Kagoshima United,public/competition-logos/jpn_j3.png,,research/db150/logos/new/9c9bdef6d3eb4ac85133.png,,,mapped
+2026-07-01,JPN.3,jpn_j3,a5b5d6d99bf4cae697ba,Zweigen Kanazawa,public/competition-logos/jpn_j3.png,,research/db150/logos/new/a5b5d6d99bf4cae697ba.png,,,mapped
+2026-07-01,JPN.3,jpn_j3,a5f2c9b38fd1d6b0e037,SC Sagamihara,public/competition-logos/jpn_j3.png,,research/db150/logos/new/a5f2c9b38fd1d6b0e037.png,,,mapped
+2026-07-01,JPN.3,jpn_j3,a7582fc8401ae66aa2b9,Thespa Gunma,public/competition-logos/jpn_j3.png,,research/db150/logos/new/a7582fc8401ae66aa2b9.png,,,mapped
+2026-07-01,JPN.3,jpn_j3,b01355ebfa9b5bebca96,FC Osaka,public/competition-logos/jpn_j3.png,,research/db150/logos/new/b01355ebfa9b5bebca96.png,,afc-east/logos/b01355ebfa9b5bebca96.png,mapped
+2026-07-01,JPN.3,jpn_j3,b30c2f4a0fbf284e539a,Matsumoto Yamaga,public/competition-logos/jpn_j3.png,,research/db150/logos/new/b30c2f4a0fbf284e539a.png,,,mapped
+2026-07-01,JPN.3,jpn_j3,bbff8bbe7483678827fb,Kamatamare Sanuki,public/competition-logos/jpn_j3.png,,research/db150/logos/new/bbff8bbe7483678827fb.png,,,mapped
+2026-07-01,JPN.3,jpn_j3,c3e87c51a338953524c5,Giravanz Kitakyushu,public/competition-logos/jpn_j3.png,,research/db150/logos/new/c3e87c51a338953524c5.png,,,mapped
+2026-07-01,JPN.3,jpn_j3,ca13d3187eb123b08094,Tochigi SC,public/competition-logos/jpn_j3.png,,research/db150/logos/new/ca13d3187eb123b08094.png,,,mapped
+2026-07-01,JPN.3,jpn_j3,d310dd51ab0fcab64e8b,Reilac Shiga,public/competition-logos/jpn_j3.png,,research/db150/logos/new/d310dd51ab0fcab64e8b.png,,,mapped
+2026-07-01,JPN.3,jpn_j3,e8fb2660e34a2437953c,Fukushima United,public/competition-logos/jpn_j3.png,,research/db150/logos/new/e8fb2660e34a2437953c.png,,,mapped
+2026-07-01,KSA.1,ksa_pro,103d5fc31e74d267e4e7,Al Kholood,public/competition-logos/ksa_pro.png,,,,,missing
+2026-07-01,KSA.1,ksa_pro,1832fc1ad9c53356df9c,Al Ittihad Club,public/competition-logos/ksa_pro.png,,,,,missing
+2026-07-01,KSA.1,ksa_pro,37a05838c5ffa0be6509,Al Qadsiah FC,public/competition-logos/ksa_pro.png,,research/db150/logos/new/37a05838c5ffa0be6509.png,,afc-west/logos/assets/37a05838c5ffa0be6509.png,mapped
+2026-07-01,KSA.1,ksa_pro,3cd2b03ab3f2eaf8016c,NEOM SC,public/competition-logos/ksa_pro.png,,,,,missing
+2026-07-01,KSA.1,ksa_pro,49b17cdb594da588cd6c,Al Shabab FC,public/competition-logos/ksa_pro.png,,,,,missing
+2026-07-01,KSA.1,ksa_pro,594012dd1363c6452bb4,Al-Draih,public/competition-logos/ksa_pro.png,,research/db150/logos/new/594012dd1363c6452bb4.png,,afc-west/logos/assets/594012dd1363c6452bb4.png,mapped
+2026-07-01,KSA.1,ksa_pro,5cc16f087f2e9b566f92,Abha,public/competition-logos/ksa_pro.png,,,,,missing
+2026-07-01,KSA.1,ksa_pro,69f900d432b4e92bc1fa,Al Taawoun FC,public/competition-logos/ksa_pro.png,,,,,missing
+2026-07-01,KSA.1,ksa_pro,794c342ca7e25361b8bb,Al Khaleej,public/competition-logos/ksa_pro.png,,,,,missing
+2026-07-01,KSA.1,ksa_pro,7de9979dfbd6b9f5f51e,Al Nassr FC,public/competition-logos/ksa_pro.png,,research/db150/logos/new/7de9979dfbd6b9f5f51e.png,,,mapped
+2026-07-01,KSA.1,ksa_pro,889bacbd91030c7c191b,Al Ettifaq FC,public/competition-logos/ksa_pro.png,,,,,missing
+2026-07-01,KSA.1,ksa_pro,a34fc5923008ef8b9062,Al Hazem,public/competition-logos/ksa_pro.png,,research/db150/logos/new/a34fc5923008ef8b9062.png,,afc-west/logos/assets/a34fc5923008ef8b9062.png,mapped
+2026-07-01,KSA.1,ksa_pro,abad655774b6d824d812,Al Riyadh,public/competition-logos/ksa_pro.png,,,,,missing
+2026-07-01,KSA.1,ksa_pro,bd7cd699a440407f47bf,Al Fayha,public/competition-logos/ksa_pro.png,,,,,missing
+2026-07-01,KSA.1,ksa_pro,c768be99c6d82490b50e,Al Ahli Saudi FC,public/competition-logos/ksa_pro.png,,,,,missing
+2026-07-01,KSA.1,ksa_pro,e0f984e160ad82a55dae,Al Hilal SFC,public/competition-logos/ksa_pro.png,,research/db150/logos/new/e0f984e160ad82a55dae.png,,,mapped
+2026-07-01,KSA.1,ksa_pro,fa13deeb0e1c92c47b0a,Al-Faysali,public/competition-logos/ksa_pro.png,,,,,missing
+2026-07-01,KSA.1,ksa_pro,fb3cf23714ab7f99ccba,Al Fateh,public/competition-logos/ksa_pro.png,,research/db150/logos/new/fb3cf23714ab7f99ccba.png,,afc-west/logos/assets/fb3cf23714ab7f99ccba.png,mapped
+2026-07-01,KSA.2,ksa_t2,13015062f3c99c837bb9,Al Saqer Saudi Club,public/competition-logos/ksa_t2.png,,,,,missing
+2026-07-01,KSA.2,ksa_t2,36f42ca9e23a2e08204c,Hajer Saudi Club,public/competition-logos/ksa_t2.png,,,,,missing
+2026-07-01,KSA.2,ksa_t2,466ea7dee5aef10f88d6,Al Okhdood,public/competition-logos/ksa_t2.png,,,,,missing
+2026-07-01,KSA.2,ksa_t2,4ef26944abb7ece13e71,Al-Urooba,public/competition-logos/ksa_t2.png,,research/db150/logos/new/4ef26944abb7ece13e71.png,,afc-west/logos/assets/4ef26944abb7ece13e71.png,mapped
+2026-07-01,KSA.2,ksa_t2,5400cd1338e3c25ce800,Al-Jndal,public/competition-logos/ksa_t2.png,,,,,missing
+2026-07-01,KSA.2,ksa_t2,57e2aea3f6eab1dd4065,Damac FC,public/competition-logos/ksa_t2.png,,,,,missing
+2026-07-01,KSA.2,ksa_t2,5d1ca8fa3b1c090aada9,Al Jeel Saudi Club,public/competition-logos/ksa_t2.png,,,,,missing
+2026-07-01,KSA.2,ksa_t2,6fe08034b29f23235642,Al-Ula,public/competition-logos/ksa_t2.png,,,,,missing
+2026-07-01,KSA.2,ksa_t2,8d0aaca9c9664d65a22f,Al-Jabalain,public/competition-logos/ksa_t2.png,,,,,missing
+2026-07-01,KSA.2,ksa_t2,937f5e8ff99017036962,Al-Wahda,public/competition-logos/ksa_t2.png,,,,,missing
+2026-07-01,KSA.2,ksa_t2,949baeb6a8384c6bda1e,Al-Bukiryah,public/competition-logos/ksa_t2.png,,,,,missing
+2026-07-01,KSA.2,ksa_t2,a356dbeede8d0cc3b1ac,Jeddah,public/competition-logos/ksa_t2.png,,,,,missing
+2026-07-01,KSA.2,ksa_t2,a7c94e2bcf4b2cf0f19a,Al-Ta'ee,public/competition-logos/ksa_t2.png,,,,,missing
+2026-07-01,KSA.2,ksa_t2,c3a35e292cbfda90e046,Al-Anwar,public/competition-logos/ksa_t2.png,,,,,missing
+2026-07-01,KSA.2,ksa_t2,c932c0e10cc0c7cc62f7,Al-Ra'ed,public/competition-logos/ksa_t2.png,,,,,missing
+2026-07-01,KSA.2,ksa_t2,d823c735ce90021d12d3,Al-Adala,public/competition-logos/ksa_t2.png,,,,,missing
+2026-07-01,KSA.2,ksa_t2,ddbea21769659f8c0bf5,Al-Zlfe,public/competition-logos/ksa_t2.png,,,,,missing
+2026-07-01,KSA.2,ksa_t2,e901e4fe76b820a02b54,Al Najma,public/competition-logos/ksa_t2.png,,research/db150/logos/new/e901e4fe76b820a02b54.png,,afc-west/logos/assets/e901e4fe76b820a02b54.png,mapped
+2026-07-01,NCL.1,ncl_super,0952869daf9084a1bea1,Horizon Patho,public/competition-logos/ncl_super.png,,,,,missing
+2026-07-01,NCL.1,ncl_super,33894f0a9a4888d1b066,Hienghène Sport,public/competition-logos/ncl_super.png,,,,,missing
+2026-07-01,NCL.1,ncl_super,33d6bf3300458f218517,ASC Gaïca,public/competition-logos/ncl_super.png,,,,,missing
+2026-07-01,NCL.1,ncl_super,36966d6e255469c494ac,AS Lössi,public/competition-logos/ncl_super.png,,,,,missing
+2026-07-01,NCL.1,ncl_super,519b842ae0134f0d122b,SC Ne Drehu,public/competition-logos/ncl_super.png,,,,,missing
+2026-07-01,NCL.1,ncl_super,9f7d802fe272394ebcbd,AS Tiga Sport,public/competition-logos/ncl_super.png,,,,,missing
+2026-07-01,NCL.1,ncl_super,ba9b0ebe93f237158f91,AS Mont-Dore,public/competition-logos/ncl_super.png,,,,,missing
+2026-07-01,NCL.1,ncl_super,c5c548ccebfbd49c6eae,CA Saint-Louis,public/competition-logos/ncl_super.png,,,,,missing
+2026-07-01,NCL.1,ncl_super,d13ea2daa03020698e24,AS Magenta,public/competition-logos/ncl_super.png,,,,,missing
+2026-07-01,NCL.1,ncl_super,ed0dd6e9b7daa57c7dc4,AS Kunié,public/competition-logos/ncl_super.png,,,,,missing
+2026-07-01,NGA.1,nga_t1,0abfb95829aa58a865c7,Warri Wolves FC,public/competition-logos/nga_t1.png,,research/db150/logos/new/0abfb95829aa58a865c7.png,,,mapped
+2026-07-01,NGA.1,nga_t1,0b1e0405ee199e75ee91,Inter Lagos FC,public/competition-logos/nga_t1.png,,,,logos/priority/0b1e0405ee199e75ee91.png,private review
+2026-07-01,NGA.1,nga_t1,0feb10bcbfb93648bfa6,Abia Warriors FC (Umuahia),public/competition-logos/nga_t1.png,,research/db150/logos/new/0feb10bcbfb93648bfa6.png,,,mapped
+2026-07-01,NGA.1,nga_t1,12237ccf4d05a874e7f5,Rangers International FC (Enugu),public/competition-logos/nga_t1.png,,research/db150/logos/new/12237ccf4d05a874e7f5.png,,,mapped
+2026-07-01,NGA.1,nga_t1,20601e070fb343694e86,3SC Shooting Stars (Ibadan),public/competition-logos/nga_t1.png,,,,logos/priority/20601e070fb343694e86.png,private review
+2026-07-01,NGA.1,nga_t1,20e153954b6b9623b946,Ranchers Bees (Kaduna),public/competition-logos/nga_t1.png,,,,,missing
+2026-07-01,NGA.1,nga_t1,30a9467784fd9d7aca2c,Plateau United FC (Jos),public/competition-logos/nga_t1.png,,research/db150/logos/new/30a9467784fd9d7aca2c.png,,,mapped
+2026-07-01,NGA.1,nga_t1,33c202ace3dd1735c176,Barau FC (Kano),public/competition-logos/nga_t1.png,,research/db150/logos/new/33c202ace3dd1735c176.png,,,mapped
+2026-07-01,NGA.1,nga_t1,3e9754747c16b9a1ef1d,Bendel Insurance FC (Benin City),public/competition-logos/nga_t1.png,,,,logos/priority/3e9754747c16b9a1ef1d.png,private review
+2026-07-01,NGA.1,nga_t1,4f34b6d9cd9eaecf475e,Katsina United FC,public/competition-logos/nga_t1.png,,research/db150/logos/new/4f34b6d9cd9eaecf475e.png,,,mapped
+2026-07-01,NGA.1,nga_t1,5adb9cdd4213b86de277,Kano Pillars FC,public/competition-logos/nga_t1.png,,research/db150/logos/new/5adb9cdd4213b86de277.png,,,mapped
+2026-07-01,NGA.1,nga_t1,5cfacc3e565d6793d9be,Niger Tornadoes FC (Minna),public/competition-logos/nga_t1.png,,research/db150/logos/new/5cfacc3e565d6793d9be.png,,,mapped
+2026-07-01,NGA.1,nga_t1,65b5425becb138d9fca4,Nasarawa United FC (Lafia),public/competition-logos/nga_t1.png,,research/db150/logos/new/65b5425becb138d9fca4.png,,,mapped
+2026-07-01,NGA.1,nga_t1,73571f239d9c302ddf07,Kwara United FC (Ilorin),public/competition-logos/nga_t1.png,,research/db150/logos/new/73571f239d9c302ddf07.png,,,mapped
+2026-07-01,NGA.1,nga_t1,8c7761e16feab0249c15,Sporting Lagos,public/competition-logos/nga_t1.png,,,,logos/priority/8c7761e16feab0249c15.png,private review
+2026-07-01,NGA.1,nga_t1,8f5a43ca9b6c08ebe264,Ikorodu City FC (Lagos),public/competition-logos/nga_t1.png,,research/db150/logos/new/8f5a43ca9b6c08ebe264.png,,,mapped
+2026-07-01,NGA.1,nga_t1,a7a4e4c06498260b6e96,Enyimba FC (Aba),public/competition-logos/nga_t1.png,,research/db150/logos/new/a7a4e4c06498260b6e96.png,,,mapped
+2026-07-01,NGA.1,nga_t1,ab614f448e4ee6d891bb,Rivers United,public/competition-logos/nga_t1.png,,research/db150/logos/new/ab614f448e4ee6d891bb.png,,,mapped
+2026-07-01,NGA.1,nga_t1,debddea5eea6fa11c2f4,Kun Khalifat FC (Owerri),public/competition-logos/nga_t1.png,,research/db150/logos/new/debddea5eea6fa11c2f4.png,,,mapped
+2026-07-01,NGA.1,nga_t1,ffc66f97b25f19d90cdb,Doma United FC (Gombe),public/competition-logos/nga_t1.png,,,,,missing
+2026-07-01,PNG.1,png_psl,16b3a3cf6e9b5ced347f,NCD FC,public/competition-logos/png_psl.png,,,,,missing
+2026-07-01,PNG.1,png_psl,1df422d90f3587824834,WaWa FC,public/competition-logos/png_psl.png,,,,,missing
+2026-07-01,PNG.1,png_psl,1e8277f5e9a433399d2a,Agmark FC Morobe Wawens,public/competition-logos/png_psl.png,,,,,missing
+2026-07-01,PNG.1,png_psl,2123f40fb787ba00297c,Gulf Komara FC,public/competition-logos/png_psl.png,,,,,missing
+2026-07-01,PNG.1,png_psl,371c515495b7c5d9c4cf,Admiralty Island FC,public/competition-logos/png_psl.png,,,,,missing
+2026-07-01,PNG.1,png_psl,3acdc925e99935e31e69,PNG Hekari FC,public/competition-logos/png_psl.png,,,,,missing
+2026-07-01,PNG.1,png_psl,6304795c176164e0a6b7,Lae City FC,public/competition-logos/png_psl.png,,,,,missing
+2026-07-01,PNG.1,png_psl,a0ead1363966322b245d,Lae City Dwellers FC,public/competition-logos/png_psl.png,,,,,missing
+2026-07-01,PNG.1,png_psl,b0626f3a4c8ce3523b7b,Finschhafen Bavarians FC,public/competition-logos/png_psl.png,,,,,missing
+2026-07-01,PNG.1,png_psl,e9230a66e56b95c52b6c,Madang United FC,public/competition-logos/png_psl.png,,,,,missing
+2026-07-01,PNG.1,png_psl,ef4acd4844e1b3e19472,Port Moresby Strikers,public/competition-logos/png_psl.png,,,,,missing
+2026-07-01,PNG.1,png_psl,f66832d271933f23f39a,Kula FC,public/competition-logos/png_psl.png,,,,,missing
+2026-07-01,QAT.1,qat_t1,1dff508c6c61e934a641,Al Gharafa SC,public/competition-logos/qat_t1.png,,,,,missing
+2026-07-01,QAT.1,qat_t1,42dd7f6aef80446f4d70,Al-Rayyan,public/competition-logos/qat_t1.png,,,,,missing
+2026-07-01,QAT.1,qat_t1,4460905135757eaddedf,Al Shamal SC,public/competition-logos/qat_t1.png,,,,,missing
+2026-07-01,QAT.1,qat_t1,49f6d0b10ef597e5efd5,Qatar SC,public/competition-logos/qat_t1.png,,research/db150/logos/new/49f6d0b10ef597e5efd5.png,,afc-west/logos/assets/49f6d0b10ef597e5efd5.png,mapped
+2026-07-01,QAT.1,qat_t1,75f9cf729cfeecac5e8c,Al Duhail SC,public/competition-logos/qat_t1.png,,,,,missing
+2026-07-01,QAT.1,qat_t1,889cfb17f90192da7c72,Lusail City,public/competition-logos/qat_t1.png,,,,,missing
+2026-07-01,QAT.1,qat_t1,8ca140df81d8037e3a85,Al-Arabi,public/competition-logos/qat_t1.png,,,,,missing
+2026-07-01,QAT.1,qat_t1,8eceed5d5f97da590ffd,Al Sadd SC,public/competition-logos/qat_t1.png,,,,,missing
+2026-07-01,QAT.1,qat_t1,929a99ab14fde0157954,Al-Siliya,public/competition-logos/qat_t1.png,,,,,missing
+2026-07-01,QAT.1,qat_t1,9331c7736ecf88806eb2,Shahaniya,public/competition-logos/qat_t1.png,,,,,missing
+2026-07-01,QAT.1,qat_t1,b15fc738af9a7c035798,Al Ahli SC,public/competition-logos/qat_t1.png,,,,,missing
+2026-07-01,QAT.1,qat_t1,d1034b8e49e5bc039f65,Al-Wakra,public/competition-logos/qat_t1.png,,,,,missing
+2026-07-01,RSA.1,rsa_premiership,1e03908a0d3958cba2e7,Kruger United,public/competition-logos/rsa_premiership.png,,research/db150/logos/new/1e03908a0d3958cba2e7.png,,,mapped
+2026-07-01,RSA.1,rsa_premiership,2851109080074228b907,Stellenbosch FC,public/competition-logos/rsa_premiership.png,,,,,missing
+2026-07-01,RSA.1,rsa_premiership,37b5b121b90a7412aa32,TS Galaxy,public/competition-logos/rsa_premiership.png,,,,,missing
+2026-07-01,RSA.1,rsa_premiership,585ade69b77e011c6b40,Milford FC,public/competition-logos/rsa_premiership.png,,research/db150/logos/new/585ade69b77e011c6b40.png,,,mapped
+2026-07-01,RSA.1,rsa_premiership,80a8b1be3aa4d740f1c9,Mamelodi Sundowns,public/competition-logos/rsa_premiership.png,,research/db150/logos/new/80a8b1be3aa4d740f1c9.png,,,mapped
+2026-07-01,RSA.1,rsa_premiership,80c3e24cdbb059445772,AmaZulu,public/competition-logos/rsa_premiership.png,,,,,missing
+2026-07-01,RSA.1,rsa_premiership,8c52b90c2fb5f1c82854,Siwelele FC,public/competition-logos/rsa_premiership.png,,,,,missing
+2026-07-01,RSA.1,rsa_premiership,90a9baa43008756c96a2,Kaizer Chiefs,public/competition-logos/rsa_premiership.png,,research/db150/logos/new/90a9baa43008756c96a2.png,,,mapped
+2026-07-01,RSA.1,rsa_premiership,92e3a20df12ec3bc1d43,Durban City,public/competition-logos/rsa_premiership.png,,,,,missing
+2026-07-01,RSA.1,rsa_premiership,96d38d7490e794bf8c7e,Polokwane City,public/competition-logos/rsa_premiership.png,,,,,missing
+2026-07-01,RSA.1,rsa_premiership,9edaf38543c16567fe78,Golden Arrows,public/competition-logos/rsa_premiership.png,,,,,missing
+2026-07-01,RSA.1,rsa_premiership,aa2ded3a051a6d8ec5a3,Sekhukhune United,public/competition-logos/rsa_premiership.png,,,,,missing
+2026-07-01,RSA.1,rsa_premiership,e6be7245bedc7ae4ef7a,Orlando Pirates,public/competition-logos/rsa_premiership.png,,research/db150/logos/new/e6be7245bedc7ae4ef7a.png,,,mapped
+2026-07-01,RSA.1,rsa_premiership,e9ef57e872644ca4398a,Chippa United,public/competition-logos/rsa_premiership.png,,,,,missing
+2026-07-01,RSA.1,rsa_premiership,f0c64606a1b63058d198,Richards Bay FC,public/competition-logos/rsa_premiership.png,,,,,missing
+2026-07-01,RSA.1,rsa_premiership,f562e818bce528185306,Marumo Gallants,public/competition-logos/rsa_premiership.png,,,,,missing
+2026-07-01,SOL.1,sol_s,0179320045e3e2648b8a,Southern United,public/competition-logos/sol_s.png,,,,,missing
+2026-07-01,SOL.1,sol_s,0428c5983a16b77a40df,Honiara City FC,public/competition-logos/sol_s.png,,,,,missing
+2026-07-01,SOL.1,sol_s,1fcfbe096a34c8e79895,Central Coast FC,public/competition-logos/sol_s.png,,,,,missing
+2026-07-01,SOL.1,sol_s,253ec2154500d8c10a08,Green Shield FC,public/competition-logos/sol_s.png,,,,,missing
+2026-07-01,SOL.1,sol_s,287782427e0b024b54b0,Ghupo Wantoks FC,public/competition-logos/sol_s.png,,,,,missing
+2026-07-01,SOL.1,sol_s,679280a37ed66503048f,KOSSA FC,public/competition-logos/sol_s.png,,,,,missing
+2026-07-01,SOL.1,sol_s,7dbbcac572b814118548,Marist FC,public/competition-logos/sol_s.png,,,,,missing
+2026-07-01,SOL.1,sol_s,9ff71b5c4304f632558a,SOSA FC,public/competition-logos/sol_s.png,,,,,missing
+2026-07-01,SOL.1,sol_s,e1dfb794e995dc2a89f1,Laugu United FC,public/competition-logos/sol_s.png,,,,,missing
+2026-07-01,SOL.1,sol_s,f26e9ec6366fe310b536,Malaita Kingz FC,public/competition-logos/sol_s.png,,,,,missing
+2026-07-01,SUI.3,SUI.3,0d1bf9a30cfdf492bc6b,FC Zürich U-21,public/competition-logos/sui-3.png,,club-data/c0-18/crests/0d1bf9a30cfdf492bc6b.png,,,mapped
+2026-07-01,SUI.3,SUI.3,0fd7c2baaa0d7d3222d2,FC Lugano U-21,public/competition-logos/sui-3.png,,club-data/c0-18/crests/0fd7c2baaa0d7d3222d2.png,,,mapped
+2026-07-01,SUI.3,SUI.3,12b4e35af1c8e549a78e,FC Breitenrain,public/competition-logos/sui-3.png,,club-data/c0-18/crests/12b4e35af1c8e549a78e.png,,,mapped
+2026-07-01,SUI.3,SUI.3,13462d8870dcacefad96,FC Grand-Saconnex,public/competition-logos/sui-3.png,,club-data/c0-18/crests/13462d8870dcacefad96.png,,,mapped
+2026-07-01,SUI.3,SUI.3,17690fb2882fe7ec4b63,FC Bulle,public/competition-logos/sui-3.png,,club-data/c0-18/crests/17690fb2882fe7ec4b63.png,,,mapped
+2026-07-01,SUI.3,SUI.3,4794bf235c0a629178aa,FC Luzern U-21,public/competition-logos/sui-3.png,,club-data/c0-18/crests/4794bf235c0a629178aa.png,,,mapped
+2026-07-01,SUI.3,SUI.3,65e1023a72b7ab1e546f,FC Biel-Bienne 1896,public/competition-logos/sui-3.png,,club-data/c0-18/crests/65e1023a72b7ab1e546f.png,,,mapped
+2026-07-01,SUI.3,SUI.3,82c6169d5b896e551047,FC Schaffhausen,public/competition-logos/sui-3.png,,,,,missing
+2026-07-01,SUI.3,SUI.3,a1a4bf664ad65c8bfaa7,SC YF Juventus ZH,public/competition-logos/sui-3.png,,club-data/c0-18/crests/a1a4bf664ad65c8bfaa7.png,,,mapped
+2026-07-01,SUI.3,SUI.3,b0067e9a979d97228803,FC Paradiso,public/competition-logos/sui-3.png,,club-data/c0-18/crests/b0067e9a979d97228803.png,,,mapped
+2026-07-01,SUI.3,SUI.3,b2701ba5f6631b91e596,BSC Young Boys U-21,public/competition-logos/sui-3.png,,club-data/c0-18/crests/b2701ba5f6631b91e596.png,,,mapped
+2026-07-01,SUI.3,SUI.3,cb1da15a9fe8fb9e225c,FC Bavois,public/competition-logos/sui-3.png,,club-data/c0-18/crests/cb1da15a9fe8fb9e225c.png,,,mapped
+2026-07-01,SUI.3,SUI.3,e37caf6abeaeec38a7e9,FC Basel 1893 U-21,public/competition-logos/sui-3.png,,club-data/c0-18/crests/e37caf6abeaeec38a7e9.png,,,mapped
+2026-07-01,SUI.3,SUI.3,e68ff4d176912fb5a785,FC Amical Saint-Prex,public/competition-logos/sui-3.png,,club-data/c0-18/crests/e68ff4d176912fb5a785.png,,,mapped
+2026-07-01,SUI.3,SUI.3,ea99015ecb2dc052a933,SC Brühl St.Gallen,public/competition-logos/sui-3.png,,club-data/c0-18/crests/ea99015ecb2dc052a933.png,,,mapped
+2026-07-01,SUI.3,SUI.3,ee04ccfc31d34a3683bc,AC Bellinzona,public/competition-logos/sui-3.png,,club-data/c0-18/crests/ee04ccfc31d34a3683bc.svg,,,mapped
+2026-07-01,SUI.3,SUI.3,f6fd36b7567cab67d07c,SC Cham,public/competition-logos/sui-3.png,,club-data/c0-18/crests/f6fd36b7567cab67d07c.png,,,mapped
+2026-07-01,SUI.3,SUI.3,f87483aef8f2bc11b137,FC Kreuzlingen,public/competition-logos/sui-3.png,,club-data/c0-18/crests/f87483aef8f2bc11b137.png,,,mapped
+2026-07-01,SUI.4.1,SUI.4.1,1a892cd378d1425dce6f,FC Lausanne-Sport M-21,public/competition-logos/sui-4-1.png,,club-data/c0-18/crests/1a892cd378d1425dce6f.png,,,mapped
+2026-07-01,SUI.4.1,SUI.4.1,2a23baf605c4ca8242f6,Meyrin FC,public/competition-logos/sui-4-1.png,,club-data/c0-18/crests/2a23baf605c4ca8242f6.png,,,mapped
+2026-07-01,SUI.4.1,SUI.4.1,2aebc7a0a1a57a8da928,Servette FC M-21,public/competition-logos/sui-4-1.png,,club-data/c0-18/crests/2aebc7a0a1a57a8da928.png,,,mapped
+2026-07-01,SUI.4.1,SUI.4.1,2ed0a89bda188a96fb2c,Lancy FC,public/competition-logos/sui-4-1.png,,club-data/c0-18/crests/2ed0a89bda188a96fb2c.png,,,mapped
+2026-07-01,SUI.4.1,SUI.4.1,30c7fce8d93d0022a545,FC Prishtina Bern,public/competition-logos/sui-4-1.png,,club-data/c0-18/crests/30c7fce8d93d0022a545.png,,,mapped
+2026-07-01,SUI.4.1,SUI.4.1,35b40f5608358d35caf6,FC Sion M-21,public/competition-logos/sui-4-1.png,,club-data/c0-18/crests/35b40f5608358d35caf6.png,,,mapped
+2026-07-01,SUI.4.1,SUI.4.1,36edd25001b4a367b7fa,CS Chenois,public/competition-logos/sui-4-1.png,,club-data/c0-18/crests/36edd25001b4a367b7fa.png,,,mapped
+2026-07-01,SUI.4.1,SUI.4.1,6149482390f4676cb182,FC Echallens Région,public/competition-logos/sui-4-1.png,,club-data/c0-18/crests/6149482390f4676cb182.png,,,mapped
+2026-07-01,SUI.4.1,SUI.4.1,790e845a58421ff5bcf8,FC Stade-Payerne,public/competition-logos/sui-4-1.png,,club-data/c0-18/crests/790e845a58421ff5bcf8.png,,,mapped
+2026-07-01,SUI.4.1,SUI.4.1,83684738f02cc6695166,FC La Chaux-de-Fonds,public/competition-logos/sui-4-1.png,,club-data/c0-18/crests/83684738f02cc6695166.png,,,mapped
+2026-07-01,SUI.4.1,SUI.4.1,8a1cb6830a5482d9704a,FC Monthey,public/competition-logos/sui-4-1.png,,club-data/c0-18/crests/8a1cb6830a5482d9704a.png,,,mapped
+2026-07-01,SUI.4.1,SUI.4.1,bacfddba24fe4dac58e9,Vevey-Sports,public/competition-logos/sui-4-1.png,,club-data/c0-18/crests/bacfddba24fe4dac58e9.svg,,,mapped
+2026-07-01,SUI.4.1,SUI.4.1,c20e4b3f8e310ec7a9fe,FC Portalban/Gletterens,public/competition-logos/sui-4-1.png,,club-data/c0-18/crests/c20e4b3f8e310ec7a9fe.png,,,mapped
+2026-07-01,SUI.4.1,SUI.4.1,e5522141f40674089f9c,FC Naters Oberwallis,public/competition-logos/sui-4-1.png,,club-data/c0-18/crests/e5522141f40674089f9c.png,,,mapped
+2026-07-01,SUI.4.1,SUI.4.1,ee2ce0cd0307b2ebe1cc,FC Coffrane,public/competition-logos/sui-4-1.png,,club-data/c0-18/crests/ee2ce0cd0307b2ebe1cc.png,,,mapped
+2026-07-01,SUI.4.1,SUI.4.1,west-SUI-97b502be13c3a9951564,USI Azzurri,public/competition-logos/sui-4-1.png,,,,,missing
+2026-07-01,SUI.4.2,SUI.4.2,0755c1741795e7f3c5da,FC Concordia Basel,public/competition-logos/sui-4-1.png,,club-data/c0-18/crests/0755c1741795e7f3c5da.png,,,mapped
+2026-07-01,SUI.4.2,SUI.4.2,0ec8ba4564e04b784852,SC Buochs,public/competition-logos/sui-4-1.png,,club-data/c0-18/crests/0ec8ba4564e04b784852.png,,,mapped
+2026-07-01,SUI.4.2,SUI.4.2,1a298db7f86d9358cd36,SR Delémont,public/competition-logos/sui-4-1.png,,club-data/c0-18/crests/1a298db7f86d9358cd36.png,,,mapped
+2026-07-01,SUI.4.2,SUI.4.2,2cf00343a9e1dedf9a44,Zug 94,public/competition-logos/sui-4-1.png,,club-data/c0-18/crests/2cf00343a9e1dedf9a44.png,,,mapped
+2026-07-01,SUI.4.2,SUI.4.2,482184fd6d6c77ffe422,FC Wohlen,public/competition-logos/sui-4-1.png,,club-data/c0-18/crests/482184fd6d6c77ffe422.png,,,mapped
+2026-07-01,SUI.4.2,SUI.4.2,4adda6fb91b80151f5c2,FC Black Stars Basel,public/competition-logos/sui-4-1.png,,club-data/c0-18/crests/4adda6fb91b80151f5c2.png,,,mapped
+2026-07-01,SUI.4.2,SUI.4.2,569d8aa16e43f557ebc5,Grasshopper Club ZH U-21,public/competition-logos/sui-4-1.png,,club-data/c0-18/crests/569d8aa16e43f557ebc5.png,,,mapped
+2026-07-01,SUI.4.2,SUI.4.2,583da4c175d6b7a98aa1,FC Solothurn,public/competition-logos/sui-4-1.png,,club-data/c0-18/crests/583da4c175d6b7a98aa1.png,,,mapped
+2026-07-01,SUI.4.2,SUI.4.2,79c76129d2ba93e7b80b,FC Courtételle,public/competition-logos/sui-4-1.png,,club-data/c0-18/crests/79c76129d2ba93e7b80b.png,,,mapped
+2026-07-01,SUI.4.2,SUI.4.2,a61c2a8b98015b54f65a,FC Münsingen,public/competition-logos/sui-4-1.png,,club-data/c0-18/crests/a61c2a8b98015b54f65a.png,,,mapped
+2026-07-01,SUI.4.2,SUI.4.2,d48a0748ad7f474935fb,SV Muttenz,public/competition-logos/sui-4-1.png,,club-data/c0-18/crests/d48a0748ad7f474935fb.png,,,mapped
+2026-07-01,SUI.4.2,SUI.4.2,d87b6c871b839f61ff01,FC Langenthal,public/competition-logos/sui-4-1.png,,club-data/c0-18/crests/d87b6c871b839f61ff01.png,,,mapped
+2026-07-01,SUI.4.2,SUI.4.2,e7177202532d7257d5ba,FC Bassecourt,public/competition-logos/sui-4-1.png,,club-data/c0-18/crests/e7177202532d7257d5ba.png,,,mapped
+2026-07-01,SUI.4.2,SUI.4.2,fce7ce2f0f6e928a38f8,FC Schötz,public/competition-logos/sui-4-1.png,,club-data/c0-18/crests/fce7ce2f0f6e928a38f8.png,,,mapped
+2026-07-01,SUI.4.2,SUI.4.2,west-SUI-a61447d52f1aeae4acd9,FC Muri-Gümligen,public/competition-logos/sui-4-1.png,,,,,missing
+2026-07-01,SUI.4.2,SUI.4.2,west-SUI-caf36a097f34e11e4ae8,FC Thun Berner Oberland U-21,public/competition-logos/sui-4-1.png,,club-data/c0-18/crests/b5dc5412f3cd0e848bef.png,,,mapped
+2026-07-01,SUI.4.3,SUI.4.3,3dd62c907628ecd7dfbc,FC Widnau,public/competition-logos/sui-4-1.png,,club-data/c0-18/crests/3dd62c907628ecd7dfbc.png,,,mapped
+2026-07-01,SUI.4.3,SUI.4.3,4185db4b44e16e2283a0,FC Tuggen,public/competition-logos/sui-4-1.png,,club-data/c0-18/crests/4185db4b44e16e2283a0.png,,,mapped
+2026-07-01,SUI.4.3,SUI.4.3,44bf72cd87612b00c3f5,FC Wettswil-Bonstetten,public/competition-logos/sui-4-1.png,,club-data/c0-18/crests/44bf72cd87612b00c3f5.png,,,mapped
+2026-07-01,SUI.4.3,SUI.4.3,6ad70d0888ab3c9c4f1b,FC St. Gallen 1879 U-21,public/competition-logos/sui-4-1.png,,club-data/c0-18/crests/6ad70d0888ab3c9c4f1b.png,,,mapped
+2026-07-01,SUI.4.3,SUI.4.3,6c18c9250e5e46b1b0bc,FC Baden 1897,public/competition-logos/sui-4-1.png,,club-data/c0-18/crests/6c18c9250e5e46b1b0bc.png,,,mapped
+2026-07-01,SUI.4.3,SUI.4.3,78413d4e5f23bc3271d1,FC Freienbach,public/competition-logos/sui-4-1.png,,club-data/c0-18/crests/78413d4e5f23bc3271d1.png,,,mapped
+2026-07-01,SUI.4.3,SUI.4.3,9e2f80e6a5357ae6017f,FC Collina d'Oro,public/competition-logos/sui-4-1.png,,club-data/c0-18/crests/9e2f80e6a5357ae6017f.png,,,mapped
+2026-07-01,SUI.4.3,SUI.4.3,c2261c7820911a9acc9a,FC Winterthur U-21,public/competition-logos/sui-4-1.png,,club-data/c0-18/crests/c2261c7820911a9acc9a.png,,,mapped
+2026-07-01,SUI.4.3,SUI.4.3,d165bd419447737e0df8,AC Taverne,public/competition-logos/sui-4-1.png,,club-data/c0-18/crests/d165bd419447737e0df8.png,,,mapped
+2026-07-01,SUI.4.3,SUI.4.3,da2c8968693dd5d8e2e8,FC Kosova (Zürich),public/competition-logos/sui-4-1.png,,club-data/c0-18/crests/da2c8968693dd5d8e2e8.png,,,mapped
+2026-07-01,SUI.4.3,SUI.4.3,e1406bdc4b2273494ead,FC Dietikon,public/competition-logos/sui-4-1.png,,club-data/c0-18/crests/e1406bdc4b2273494ead.png,,,mapped
+2026-07-01,SUI.4.3,SUI.4.3,e9b9be664ce42a1da91e,FC USV Eschen/Mauren,public/competition-logos/sui-4-1.png,,club-data/c0-18/crests/e9b9be664ce42a1da91e.png,,,mapped
+2026-07-01,SUI.4.3,SUI.4.3,f4338cbfd8da1b0f1441,FC Mendrisio,public/competition-logos/sui-4-1.png,,club-data/c0-18/crests/f4338cbfd8da1b0f1441.png,,,mapped
+2026-07-01,SUI.4.3,SUI.4.3,west-SUI-25bb4085ef4e21c73e30,FC Gossau,public/competition-logos/sui-4-1.png,,,,,missing
+2026-07-01,SUI.4.3,SUI.4.3,west-SUI-d509bab367f40d2fb2b3,FC Locarno,public/competition-logos/sui-4-1.png,,,,,missing
+2026-07-01,SUI.4.3,SUI.4.3,west-SUI-e3193352d581802dbf9c,FC Thalwil,public/competition-logos/sui-4-1.png,,,,,missing
+2026-07-01,THA.1,tha_t1,1b68a6219874f7c69b24,Pattani,public/competition-logos/tha_t1.png,,research/db150/logos/new/1b68a6219874f7c69b24.png,,,mapped
+2026-07-01,THA.1,tha_t1,4c80a03920738c3c7ed1,Sisaket United,public/competition-logos/tha_t1.png,,research/db150/logos/new/4c80a03920738c3c7ed1.png,,,mapped
+2026-07-01,THA.1,tha_t1,5a7fa0cd1f5b08b4ab54,Ratchaburi FC,public/competition-logos/tha_t1.png,,research/db150/logos/new/5a7fa0cd1f5b08b4ab54.png,,,mapped
+2026-07-01,THA.1,tha_t1,72a029211e9a53abbf5c,Bangkok United,public/competition-logos/tha_t1.png,,,,,missing
+2026-07-01,THA.1,tha_t1,733dbd9bf004ab080f84,Sukhothai,public/competition-logos/tha_t1.png,,research/db150/logos/new/733dbd9bf004ab080f84.png,,,mapped
+2026-07-01,THA.1,tha_t1,a211a0beeaa1c451e2de,Chonburi,public/competition-logos/tha_t1.png,,,,,missing
+2026-07-01,THA.1,tha_t1,a42a91f6d1b49a0f3ecb,BG Pathum United,public/competition-logos/tha_t1.png,,,,,missing
+2026-07-01,THA.1,tha_t1,ad816a83854eb76e68f2,PT Prachuap,public/competition-logos/tha_t1.png,,research/db150/logos/new/ad816a83854eb76e68f2.png,,,mapped
+2026-07-01,THA.1,tha_t1,b03ed70c725a124d6ed8,Chiangrai United,public/competition-logos/tha_t1.png,,,,,missing
+2026-07-01,THA.1,tha_t1,bc22bf64771fb390fe06,Rayong,public/competition-logos/tha_t1.png,,research/db150/logos/new/bc22bf64771fb390fe06.png,,,mapped
+2026-07-01,THA.1,tha_t1,d17370d9f2fb38106111,Buriram United,public/competition-logos/tha_t1.png,,,,,missing
+2026-07-01,THA.1,tha_t1,d2205df92825ec63f800,Port FC,public/competition-logos/tha_t1.png,,,,,missing
+2026-07-01,THA.1,tha_t1,d8c71b689f14b2c962e9,Uthai Thani,public/competition-logos/tha_t1.png,,research/db150/logos/new/d8c71b689f14b2c962e9.png,,,mapped
+2026-07-01,THA.1,tha_t1,da0468eae7e1d829f0db,Rasisalai United,public/competition-logos/tha_t1.png,,research/db150/logos/new/da0468eae7e1d829f0db.png,,,mapped
+2026-07-01,THA.1,tha_t1,ddbb66743e4528d76932,Ayutthaya United,public/competition-logos/tha_t1.png,,research/db150/logos/new/ddbb66743e4528d76932.png,,,mapped
+2026-07-01,THA.1,tha_t1,ebaf66cfe2f80adfc573,Lamphun Warriors,public/competition-logos/tha_t1.png,,research/db150/logos/new/ebaf66cfe2f80adfc573.png,,,mapped
+2026-07-01,UAE.1,uae_t1,18259ad48f556b1ff69b,Al Wahda FC,public/competition-logos/uae_t1-fa.png,,,,,missing
+2026-07-01,UAE.1,uae_t1,4ba16b8ae2698fa890e1,Al Wasl FC,public/competition-logos/uae_t1-fa.png,,,,,missing
+2026-07-01,UAE.1,uae_t1,781c394c9b3d36f77969,Khor Fakkan,public/competition-logos/uae_t1-fa.png,,,,,missing
+2026-07-01,UAE.1,uae_t1,7e2b7518f60efd14e943,Hatta,public/competition-logos/uae_t1-fa.png,,research/db150/logos/new/7e2b7518f60efd14e943.png,,,mapped
+2026-07-01,UAE.1,uae_t1,92f9c9c262b9314c3fa7,Dhafra,public/competition-logos/uae_t1-fa.png,,,,,missing
+2026-07-01,UAE.1,uae_t1,954004d5362e4c6b9bac,Al-Nasr (Dubai),public/competition-logos/uae_t1-fa.png,,,,,missing
+2026-07-01,UAE.1,uae_t1,9b935e9d66a05e3ade02,Al-Jazeera,public/competition-logos/uae_t1-fa.png,,,,,missing
+2026-07-01,UAE.1,uae_t1,a6ff265174a46ce68b90,Ajman,public/competition-logos/uae_t1-fa.png,,,,,missing
+2026-07-01,UAE.1,uae_t1,a981726173595cc0bba5,Al Ain FC,public/competition-logos/uae_t1-fa.png,,,,,missing
+2026-07-01,UAE.1,uae_t1,afd64ec82e2d69551b37,Al-Ittihad (Kalba),public/competition-logos/uae_t1-fa.png,,,,,missing
+2026-07-01,UAE.1,uae_t1,bf9d547640075c0585c9,Sharjah FC,public/competition-logos/uae_t1-fa.png,,,,,missing
+2026-07-01,UAE.1,uae_t1,c56b9fabe3f660d477c5,Shabab Al Ahli,public/competition-logos/uae_t1-fa.png,,,,,missing
+2026-07-01,UAE.1,uae_t1,e40ca6c32efdf1170792,Bani Yas,public/competition-logos/uae_t1-fa.png,,,,,missing
+2026-07-01,UAE.1,uae_t1,ea14e612a3be179a5ed5,Dubai United,public/competition-logos/uae_t1-fa.png,,,,,missing

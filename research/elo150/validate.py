@@ -2,18 +2,20 @@
 import csv
 import hashlib
 import json
-import sqlite3
+from snapshot import regional, snapshot
 from collections import Counter, defaultdict
 from pathlib import Path
 from statistics import NormalDist
 
 root = Path(__file__).parent
 engine = Path('src/engine/club')
-db = sqlite3.connect('file:research/db150/FootballSim-1.5.0.sqlite?mode=ro',uri=True)
+db,digest = snapshot()
 audit = json.loads((root/'audit.json').read_text())
 for section,n,editions in [('independentEra',45,6),('holdout',104,9)]:
     panel = audit[section]
     cross = panel['crossConfederation']
+    assert cross['n']==panel['previousScale']['n']
+    assert cross['mse']<panel['previousScale']['control']
     assert cross['n']==panel['pooledControl']['n']==n and cross['editions']==editions
     assert sum(b['n'] for b in cross['reliability'])==n
     assert cross['mse']<cross['equal_strength_mse'] and abs(cross['bias'])<.05
@@ -24,6 +26,9 @@ for section,n,editions in [('independentEra',45,6),('holdout',104,9)]:
         if 'training' in fold:
             assert fold['training'] and all(dates[t]<fold['cutoff'] for t in fold['training'])
 assert audit['holdout']['R6Control']['n']==21
+assert audit["database"] == digest
+for name,checksum in audit['regional'].items():
+    assert hashlib.sha256(regional(name)).hexdigest()==checksum,name
 for name,digest in audit['sha256'].items():
     assert hashlib.sha256(Path(name).read_bytes()).hexdigest()==digest,name
 live = json.loads((engine/'eloGlobalV9.json').read_text())
@@ -49,28 +54,37 @@ dated = set(db.execute('select distinct start,club_id from dated_membership'))
 blocked = set(db.execute('select start,club_id from overlap'))
 reviews = {i for ids, in db.execute('select candidates from review') for i in ids.split('|')}
 sources = {ref:(i,known) for ref,i,known in db.execute(
-    'select ref,club_id,known_by from observation join identity using(raw_id)')}
+    'select ref,coalesce(team,club_id),known_by from observation join identity using(raw_id) left join squad_assignment using(ref)')}
 resolved = {(r['start'],r['id']):r for r in csv.DictReader((root/'resolutions.csv').open())}
-assert blocked<=resolved.keys()
-assert {(s,i) for (s,i) in members if i in reviews and i not in locks} == resolved.keys()-blocked
+assert len(resolved)==29 and not blocked and not reviews
 for key,r in resolved.items():
-    assert index[key]['competition']==r['competition']
-    if key in blocked:
-        assert index[key]['method']=='evidence'
-    else:
+    assert key in members and index[key]['competition']==r['competition']
+    if r['basis']!='edition sequence':
         assert r['competition'].startswith('GRE.4.') and r['basis'].endswith(r['competition'].split('.')[2].split('%20')[0])
-for ids, in db.execute("select candidates from review where association='GRE'"):
-    a,b=ids.split('|')
-    assert resolved['2026-01-01',a]['basis']!=resolved['2026-01-01',b]['basis']
 domestic=json.loads((root/'domestic.json').read_text())
 cups=json.loads((root/'continental.json').read_text())
 forms=json.loads((root/'domestic-form.json').read_text())
-assert sum(len(c['ids']) for season in domestic.values() for c in season.values())==487
+assert sum(len(c['ids']) for season in domestic.values() for c in season.values())==924
 wdl={r['ref']:int(r['played']) for r in csv.DictReader((root/'wdl.csv').open())}
 brazil={r['ref']:int(r['played']) for r in csv.DictReader((root/'brazil.csv').open())}
 assert len(brazil)==60 and Counter(brazil.values())=={38:40,19:20}
 for ref,played in wdl.items():
     assert played>=8 and ref in sources
+new_sources = json.loads((root/'registers.json').read_text())
+registers = {r['ref']:new_sources[r['source']] for r in csv.DictReader((root/'registers.csv').open())}
+panel_games = {r['ref']:int(r['played']) for r in csv.DictReader((root/'panels.csv').open())}
+norway = {ref:(day,w+d+l) for v in json.loads((root/'norway.json').read_text()).values()
+          for ref,_,day,w,d,l in v['table'] if ref}
+ap = json.loads(regional('research/afc-east/region.json'))['performance']
+raw = {(club,code,group):ref for ref,club,code,group in db.execute(
+    "select ref,raw_id,competition,subgroup from observation where edition='2025/26' and ref like 'afc-east:%'")}
+for row in ap:
+    if row['edition']=='2025/26':
+        ref = raw[row['club_id'],row['competition_id'],row['group']]
+        panel_games[ref]=row['played']
+season_refs = {ref:(key,v['bound']) for key,v in json.loads((root/'seasons.json').read_text()).items()
+               for ref in v['refs']}
+season_rows = {r:(c+' '+ed) for r,c,ed in db.execute('select ref,competition,edition from observation')}
 groups = defaultdict(list)
 for col,start in enumerate(['2026-01-01','2026-07-01']):
     seen = set()
@@ -79,12 +93,18 @@ for col,start in enumerate(['2026-01-01','2026-07-01']):
     movers = 0
     for code,field in domestic[start].items():
         assert field['sources'] and (field['known'] is None or field['known']<start)
-        assert all(i in live and live[i][col] is not None for i in field['ids'])
-        assert len({live[i][col] for i in field['ids']})>=3,code
+        ratings = [locks[i][col] if i in locks else live[i][col] for i in field['ids']]
+        assert None not in ratings and len(set(ratings))>=3,code
     for (s,i),r in index.items():
         if s!=start:
             continue
         method = r['method']
+        if int(r['tableGames']):
+            assert r['formBound'] and r['formBound']<start
+            if r['evidence'] not in ('AFC25','BRA25','I3-form'):
+                assert col==1 and r['formBound']=='2026-06-30'
+        else:
+            assert not r['formBound']
         if r['cupRefs']:
             for ref in r['cupRefs'].split('|'):
                 code,n=ref.split(':')
@@ -114,10 +134,22 @@ for col,start in enumerate(['2026-01-01','2026-07-01']):
                     movers += r['tier']!=r['priorRef'].split('.')[1]
             else:
                 assert sources[r['priorRef']][0]==i
-                if r['evidence']=='BRA25':
+                if r['evidence']=='season-prior':
+                    ref = r['priorRef']
+                    assert season_refs[ref]==(season_rows[ref],r['bound'])
+                if r['evidence']=='season-2025':
+                    assert season_rows[r['priorRef']].endswith(' 2025') and r['bound']=='2025-12-31'
+                if r['evidence'].startswith('register-'):
+                    src = registers[r['priorRef']]
+                    assert r['evidence']=='register-'+src['kind']
+                    expected = '2026-06-30' if src['kind'] in ('previous','spring') else '2025-12-31'
+                    assert r['bound']==src.get('date',expected)
+                if r['evidence']=='NFF-match':
+                    assert col==1 and norway[r['priorRef']]==(r['bound'],int(r['tableGames']))
+                elif r['evidence']=='BRA25':
                     assert int(r['tableGames'])==brazil[r['priorRef']]
                 elif int(r['tableGames']) and r['evidence']!='AFC25':
-                    assert col==1 and int(r['tableGames'])==wdl[r['priorRef']]
+                    assert col==1 and int(r['tableGames'])==wdl.get(r['priorRef'],panel_games.get(r['priorRef']))
         if i in locks:
             assert method=='locked' and float(r['estimate'])==locks[i][col]
         elif ((s,i) in blocked or i in reviews) and (s,i) not in resolved:

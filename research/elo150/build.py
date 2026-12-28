@@ -3,6 +3,7 @@ import csv
 import hashlib
 import json
 import random
+from snapshot import regional, snapshot
 import sqlite3
 from collections import Counter, defaultdict
 from datetime import date
@@ -13,16 +14,23 @@ from statistics import mean, median
 from results import edition, fit, matches
 from backtest import evaluate
 from earlier import independent
+from registers import registers
+from tiers import gap_model
 from evidence import adjudicate, evidence, prior_evidence, continental, domestic_form
 from math import log, tanh
 
 out = Path(__file__).parent
 engine = Path('src/engine/club')
-dbfile = Path('research/db150/FootballSim-1.5.0.sqlite')
-db = sqlite3.connect(f'file:{dbfile}?mode=ro', uri=True)
+db,digest = snapshot()
 db.row_factory = sqlite3.Row
 starts = ['2026-01-01','2026-07-01']
-inputs = [out/'entrants.txt',out/'brazil.csv',out/'earlier.py',out/'first-round.csv',out/'evidence.py',out/'backtest.py',out/'wdl.csv',dbfile, out/'results.py', Path('research/db150/revisions.txt')]
+inputs = [out/'tiers.py',out/'entrants.txt',out/'brazil.csv',out/'earlier.py',out/'first-round.csv',out/'evidence.py',out/'backtest.py',out/'wdl.csv',out/'snapshot.py', out/'results.py']
+
+sources = {}
+def source(name):
+    blob = regional(name)
+    sources[name] = hashlib.sha256(blob).hexdigest()
+    return blob
 
 def read(path):
     inputs.append(Path(path))
@@ -38,22 +46,31 @@ owners = dict(db.execute('select id,association from club'))
 aliases = dict(db.execute('select raw_id,club_id from identity'))
 assert all(aliases[i] == i for i in global_ids)
 families = read(engine/'reserveIdentities.json')
-for i,c in read('research/west/west.json')['clubs'].items():
+for i,c in json.loads(source('research/west/west.json'))['clubs'].items():
     if c['family'].get('kind'):
         families[aliases.get(i,i)] = c['family']
-east = Path('research/uefa-east/members.jsonl')
-inputs.append(east)
-for row in map(json.loads,east.open()):
+for row in map(json.loads,source('research/uefa-east/members.jsonl').splitlines()):
     if row['family']:
         families[aliases.get(row['id'],row['id'])] = row['family']
 for path in ['afc-east/region','afc-west/regional','caf/caf','conmebol/archive','global-clubs/ofc/delta']:
-    clubs = read('research/'+path+'.json')['clubs']
+    clubs = json.loads(source('research/'+path+'.json'))['clubs']
     for i,c in (clubs.items() if isinstance(clubs,dict) else ((c['club_id'],c) for c in clubs)):
         if c.get('club_kind') in ('reserve','academy'):
             families[aliases.get(i,i)] = {'kind':c['club_kind']}
 
-choices,separate = adjudicate(db)
-facts,points = evidence(db,read(out/'allocations.json'),read('research/afc-east/region.json'))
+for team,senior in db.execute("select team,senior from squad_assignment where team_role='reserve'"):
+    families[team] = dict(kind='reserve',parent=senior)
+choices = adjudicate(db)
+inputs.append(out/'resolutions.csv')
+asia = json.loads(source('research/afc-east/region.json'))
+facts,points = evidence(db,read(out/'allocations.json'),asia)
+supplement,form_points = registers(db,read,inputs,asia)
+# A club can have a verified earlier entry even when the final table is too late.
+for ref,record in supplement.items():
+    if ref not in facts or record[0]<facts[ref][0]:
+        facts[ref] = record
+for ref,form_point in form_points.items():
+    points.setdefault(ref,form_point)
 cups = read(out/'continental.json')
 domestic = read(out/'domestic.json')
 form = read(out/'domestic-form.json')
@@ -107,6 +124,7 @@ def build(start,col):
             if (h,t-1) in centres and centres[h,t-1]>v]
     fallback = round(median(gaps))
     # Matched opening peers. Non-European associations are provisional assumptions.
+    extrapolate = gap_model(centres)
     def prior(host,tier):
         if host=='BRA':
             top = mean(centres[h,1] for h in ['NED','POR'])
@@ -119,11 +137,11 @@ def build(start,col):
         else:
             top = median(centres[h,1] for h in ['SVK','ROU','BUL'])
         base = max([t for h,t in centres if h==host and t<=tier],default=1)
-        gap = centres.get((host,base-1),0)-centres.get((host,base),0)
-        step = min(180,max(65,gap)) if gap>0 else fallback
-        return round(max(500,centres.get((host,base),top)-(tier-base)*step))
+        if (host,base) in centres:
+            return extrapolate(host,base,tier)
+        return round(max(500,top-(tier-base)*fallback))
 
-    blocked = review - separate
+    blocked = review
     deduced = prior_evidence(start,facts,points,choices)
     fixtures = continental(cups,start)
     performances = domestic_form(form,start)
@@ -199,7 +217,10 @@ def build(start,col):
                     host,depth = code.split('.')[:2]
                     depth = int(depth)
                     method,ref,known,basis = 'domestic',code,field['known'],'I3'
-            if i in performances and i in active:
+            # Complete prior tables also identify returning feeder clubs outside the playable fields.
+            if i in performances and (i in active or performances[i][2].startswith(('GHA.', 'NGA.'))):
+                if method=='staged':
+                    method='evidence'
                 assert not table_games
                 table_games,deviation,ref = performances[i]
                 # Preserve the source tier for movers. A destination-tier
@@ -245,6 +266,7 @@ def build(start,col):
                        len(set(edition(d) for d,j in matches_i)),lo,hi,missing,
                        round(sum(.5*2**(-(date.fromisoformat(start)-d).days/730) for d,j in matches_i),3),
                        max((d.isoformat() for d,j in matches_i),default=''),shift,raw_shift,basis,known,table_games,
+                       ('2025-12-31' if basis in ('BRA25','AFC25') or col==0 else '2026-06-30') if table_games else '',
                        '|'.join(g[1] for g in sorted(matches))])
     audit[start] = dict(counts=counts,spread=spread,continentalGames=sum(map(len,fixtures.values()))//2,medianGap=fallback,includingPlayoffs=len(members),
                         members=sum(any(r['role'] not in ('pool','playoff') for r in rs) for rs in members.values()))
@@ -255,9 +277,11 @@ assert not live.keys() & v8.keys()
 assert global_ids.keys() <= live.keys()
 with (out/'openings.csv').open('w',newline='') as f:
     w = csv.writer(f,lineterminator='\n')
-    w.writerow('start id region host tier role competition group kind parent method confidence estimate priorRef games opponents editions bridgeP05 bridgeP95 disconnectedDraws effectiveGames lastMatch maxEditionShift rawMaxEditionShift evidence bound tableGames cupRefs'.split())
+    w.writerow('start id region host tier role competition group kind parent method confidence estimate priorRef games opponents editions bridgeP05 bridgeP95 disconnectedDraws effectiveGames lastMatch maxEditionShift rawMaxEditionShift evidence bound tableGames formBound cupRefs'.split())
     w.writerows(report)
 (engine/'eloGlobalV9.json').write_text(json.dumps(live,sort_keys=True,separators=(',',':'))+'\n')
+audit['regional'] = sources
+audit['database'] = digest
 audit['sha256'] = {str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs}
 (out/'audit.json').write_text(json.dumps(audit,sort_keys=True,indent=2)+'\n')
 print(audit['holdout'],audit[starts[0]],audit[starts[1]])

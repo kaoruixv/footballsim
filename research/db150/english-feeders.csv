@@ -1,0 +1,65 @@
+competition,source,slot,raw_id,listing,label
+ENG.9.ccln,CC,1,west-ENG-e830f8b3e0538512e51b,Abingdon United,Abingdon United
+ENG.9.ccln,CC,2,west-ENG-ff614491b32665fd3af9,Amersham Town,Amersham Town
+ENG.9.ccln,CC,3,west-ENG-bc42a8c6bc984a6bda64,Ardley United,Ardley United
+ENG.9.ccln,CC,4,west-ENG-e1695517be66ceee4b12,Ashford Town (Middx),Ashford Town (Middlesex)
+ENG.9.ccln,CC,5,west-ENG-2b046faf83a7a78baf0e,British Airways,British Airways
+ENG.9.ccln,CC,6,west-ENG-110d34a410d2d57fac63,Broadfields United,Broadfields United
+ENG.9.ccln,CC,7,west-ENG-639ae81ede30ec8cfcb0,Burnham,Burnham
+ENG.9.ccln,CC,8,west-ENG-b8e27e70dc4c72646c8b,Edgware & Kingsbury,Edgware & Kingsbury
+ENG.9.ccln,CC,9,west-ENG-d83e825d4856c3b47992,Harefield United,Harefield United
+ENG.9.ccln,CC,10,west-ENG-f5ab2ba1c0551b398466,Hilltop,Hilltop
+ENG.9.ccln,CC,11,west-ENG-ab3f9265bde09d8252b3,Holyport,Holyport
+ENG.9.ccln,CC,12,west-ENG-0c3029fdb288e2c4bc76,Kidlington,Kidlington
+ENG.9.ccln,CC,13,west-ENG-ade92fadae59fde858d9,Milton United,Milton United
+ENG.9.ccln,CC,14,west-ENG-9498be79165225bc8472,North Greenford United,North Greenford United
+ENG.9.ccln,CC,15,west-ENG-38a0b65dce619dbbbb7f,North Leigh,North Leigh
+ENG.9.ccln,CC,16,west-ENG-6f62504122669c9811b6,Reading City,Reading City
+ENG.9.ccln,CC,17,west-ENG-4a64db7ad7b247e38b60,Virginia Water,Virginia Water
+ENG.9.ccln,CC,18,west-ENG-e634e4f96e24573b25f4,Wallingford & Crowmarsh,Wallingford & Crowmarsh
+ENG.9.ccln,CC,19,0c9c35f3cec68f6515b5,Windsor & Eton,Windsor & Eton
+ENG.9.ccln,CC,20,west-ENG-5473c4233f6bc851cf31,Wokingham Town,Wokingham Town
+ENG.9.ccls,BFC,1,ec59e7f35b4ee41a42c7,Cobham,Cobham
+ENG.9.ccls,BFC,2,west-ENG-14e62bccaaed1bd767e9,Fleet Town,Fleet Town
+ENG.9.ccls,BFC,5,west-ENG-9b0fb90529e6022cdc85,Redhill,Redhill
+ENG.9.ccls,CC,1,west-ENG-f23e3c69f2f6eef3972b,Abbey Rangers,Abbey Rangers
+ENG.9.ccls,CC,2,west-ENG-540d0131d324e1bb9977,Alton,Alton
+ENG.9.ccls,CC,3,west-ENG-0446ff9869cd936f019f,Badshot Lea,Badshot Lea
+ENG.9.ccls,CC,4,west-ENG-444146b4f44ccf905e8f,Balham,Balham
+ENG.9.ccls,CC,5,west-ENG-164f30e7b97cbdc59c54,Camberley Town,Camberley Town
+ENG.9.ccls,CC,6,west-ENG-fdbf61cbd7648f477c2c,Chipstead,Chipstead
+ENG.9.ccls,CC,7,west-ENG-932e5c9dfe6ce0e64c76,Corinthian-Casuals,Corinthian-Casuals
+ENG.9.ccls,CC,8,west-ENG-39bca4c4352600ca4728,Epsom & Ewell,Epsom & Ewell
+ENG.9.ccls,CC,9,west-ENG-2d1fc8c0f0da67b53caa,Eversley & California,Eversley & California
+ENG.9.ccls,CC,10,west-ENG-f3ca5136e7be30fedd0d,Guildford City,Guildford City
+ENG.9.ccls,CC,11,28ed866a196e5be8a2f9,Horley Town,Horley Town
+ENG.9.ccls,CC,12,west-ENG-23d2590437ecd64e1110,Knaphill,Knaphill
+ENG.9.ccls,CC,13,west-ENG-5db92b508468adb9a081,Sheerwater,Sheerwater
+ENG.9.ccls,CC,14,west-ENG-f9bb8282e784a5c56191,Sutton Common Rovers,Sutton Common Rovers
+ENG.9.ccls,CC,15,west-ENG-45d5bd1192d41b789084,Tadley Calleva,Tadley Calleva
+ENG.9.ccls,CC,16,west-ENG-a1f26be085184be62d8b,Thatcham Town,Thatcham Town
+ENG.9.ccls,CC,17,west-ENG-cd10a126ce23d1a8b259,Tooting & Mitcham United,Tooting & Mitcham United
+ENG.9.nwcp,NW,1,west-ENG-1a71348b9cef4a7c4ace,AFC Liverpool,AFC Liverpool
+ENG.9.nwcp,NW,2,west-ENG-53c8dbb4388a8ca7324a,Abbey Hey,Abbey Hey
+ENG.9.nwcp,NW,3,west-ENG-6f3e2407672570a2caf2,Atherton LR,Atherton Laburnum Rovers
+ENG.9.nwcp,NW,4,west-ENG-4e557e9744746889530b,Barnoldswick Town,Barnoldswick Town
+ENG.9.nwcp,NW,5,west-ENG-fa10cfdea2434d8db236,Burscough,Burscough
+ENG.9.nwcp,NW,6,west-ENG-27cea440482838266638,Chadderton,Chadderton
+ENG.9.nwcp,NW,7,west-ENG-b9aad5162ed31d74d1f4,Charnock Richard,Charnock Richard
+ENG.9.nwcp,NW,8,west-ENG-8728f6b80cddaf83300e,Cheadle Town,Cheadle Town
+ENG.9.nwcp,NW,9,west-ENG-b67908726fb4a25f963b,City of Liverpool,City of Liverpool
+ENG.9.nwcp,NW,10,west-ENG-46a15f2af57f207ae862,Euxton Villa,Euxton Villa
+ENG.9.nwcp,NW,11,west-ENG-66a544e693a7576be108,FC Isle of Man,FC Isle of Man
+ENG.9.nwcp,NW,12,west-ENG-1bb25a518f4ac9974f43,FC St Helens,FC St Helens
+ENG.9.nwcp,NW,13,west-ENG-8c685fd24f9403ec0bf0,Glossop North End,Glossop North End
+ENG.9.nwcp,NW,14,west-ENG-cc6251957799399bdbb7,Irlam,Irlam
+ENG.9.nwcp,NW,15,west-ENG-7e034811fdcb759bc3fc,Longridge Town,Longridge Town
+ENG.9.nwcp,NW,16,west-ENG-4ab2a9451e4437d3e915,Litherland Remyca,Litherland REMYCA
+ENG.9.nwcp,NW,17,a6596ed8583fd3217f4d,Padiham,Padiham
+ENG.9.nwcp,NW,18,west-ENG-3523f6dc95ab10323bee,Pilkington,Pilkington
+ENG.9.nwcp,NW,19,west-ENG-3cd22aa93e4d9ae19bec,Prestwich Heys,Prestwich Heys
+ENG.9.nwcp,NW,20,west-ENG-d66bcaa81de71c6d831d,Ramsbottom United,Ramsbottom United
+ENG.9.nwcp,NW,21,west-ENG-02516ad5dc79c6b6a602,South Liverpool,South Liverpool
+ENG.9.nwcp,NW,22,west-ENG-fd58aa264916634917cc,Stockport Town,Stockport Town
+ENG.9.nwcp,NW,23,west-ENG-932f32e6873934783bb7,West Didsbury & Chorlton,West Didsbury & Chorlton
+ENG.9.nwcp,NW,24,0975c556bec2eb7834e8,Wythenshawe,Wythenshawe

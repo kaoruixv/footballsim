@@ -1,0 +1,26 @@
+[
+  {
+    "competition": "rsa_t3",
+    "start": "2026-01-01",
+    "subgroup": "NW-A",
+    "source": "https://rsssf.org/tablesz/zaf2026.html",
+    "locator": "ABC Motsepe / North West / Stream A, final standings, fourth place, 22 games",
+    "field_size": 12,
+    "expected_links": 11,
+    "action": "hold registration",
+    "issue": "Lerumo Lions appears in the same season in the national second tier. The results table establishes a twelfth entry under the disputed registration name. Confirm the original licence holder and status transfer.",
+    "conflict": "https://www.sabcsport.com/soccer/news/young-lions-stranded-as-safa-north-west-continues-to-fixture-former-club-lerumo-lions"
+  },
+  {
+    "competition": "crc3",
+    "start": "2026-07-01",
+    "subgroup": "D",
+    "source": "https://es.wikipedia.org/wiki/Torneo_Apertura_2026_de_Tercera_Divisi%C3%B3n_de_Costa_Rica",
+    "locator": "Grupo D Sur, five participants with eight games each. The fixtures include a bye.",
+    "field_size": 5,
+    "expected_links": 5,
+    "action": "retain observed field",
+    "issue": "A full double round robin is consistent with five actual participants. Keep the separate congress reports in observation. No sixth ID inferred.",
+    "conflict": null
+  }
+]

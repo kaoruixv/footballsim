@@ -37,6 +37,7 @@ def comparison(folds):
 def evaluate(games, region, r6):
     events = list(dict.fromkeys(edition(d) for d,*_ in games))
     results, folds, pooled, registry = {}, {}, {}, {}
+    previous = {}
     for event in events[1:]:
         cutoff = min(d for d,*_ in games if edition(d)==event)
         past = [g for g in games if g[0]<cutoff and (cutoff-g[0]).days<=1826]
@@ -44,8 +45,9 @@ def evaluate(games, region, r6):
         assert event not in trained
         forecast = fit(past,cutoff,region,trained,predict_unseen=True)
         group = fit(past,cutoff,region,trained,predict_unseen=True,pooled=True)
+        old_fit = fit(past,cutoff,region,trained,predict_unseen=True,regional_scale=140)
         legacy = registry_at(r6,cutoff)
-        for data,control in [(pooled,group),(registry,legacy)]:
+        for data,control in [(pooled,group),(registry,legacy),(previous,old_fit)]:
             matched = [(y,expect(forecast[a]-forecast[b]+h),expect(control[a]-control[b]+h))
                        for d,a,b,y,h in games if edition(d)==event and region[a]!=region[b]
                        and a in control and b in control]
@@ -56,6 +58,7 @@ def evaluate(games, region, r6):
         results[event] = dict(cutoff=str(cutoff),training=trained,**metrics([row[:3] for row in test]))
         folds[event] = [row[:3] for row in test if row[3]]
     rows = sum(folds.values(),[])
+    results['previousScale'] = comparison(previous)
     results['pooledControl'] = comparison(pooled)
     results['R6Control'] = comparison(registry) if registry else {"n":0}
     results['crossConfederation'] = dict(editions=len(folds),**metrics(rows),

@@ -1,3 +1,4 @@
+import {northAmericanCupRule} from './northAmericanCupData'
 import { specialEntries, specialRule } from './specialCups'
 import {registryRule} from './registryRules'
 import type { CupRule, Start } from './types'
@@ -86,6 +87,7 @@ export function cupDefinition(code: string, start?: Start, c4=true): CupRule | u
     generated:true,calendar:'summer',from:['KOR.3','KOR.4'],
     rounds:['05-05','05-27','06-13','08-15','09-19'].map(on=>({on,legs:1 as const}))
   }
+  if(c4&&northAmericanCupRule(code))return northAmericanCupRule(code)
   if(c4&&registryRule(code))return registryRule(code)
   if (c4 && specialRule(code,start)) return specialRule(code,start)
   const [host, name] = code.split('.')

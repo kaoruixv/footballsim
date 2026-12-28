@@ -94,5 +94,25 @@
       "438a6b6107790493498f": "ΠΛΑΤΑΝΙΑΣ",
       "19083dc1ebfde1b21f77": "ΣΠΑΘΑ"
     }
+  },
+  "GRE.4.trikalon%201": {
+    "day": "2025-11-15",
+    "note": "Trikala A round 8 results, standings and next fixtures. Includes a walkover, no eligibility inferred.",
+    "url": "https://www.sportskalampaka.gr/%CE%B1-%CE%B5%CF%81%CE%B1%CF%83%CE%B9%CF%84%CE%B5%CF%87%CE%BD%CE%B9%CE%BA%CE%AE-%CE%B1%CF%80%CE%BF%CF%84%CE%B5%CE%BB%CE%AD%CF%83%CE%BC%CE%B1%CF%84%CE%B1-8%CE%B7%CF%82-%CE%B1%CE%B3%CF%89%CE%BD%CE%B9/",
+    "clubs": {
+      "0ab3a3d9a49dd9a7d3c8": "Α.Ο. ΑΓΙΟΥ ΟΙΚΟΥΜΕΝΙΟΥ",
+      "101e3b7b3e0ffc97a079": "Α.Ο. ΠΥΡΓΟΥ",
+      "4f87ffdbc915f14ca898": "ΔΙΓΕΝΗΣ ΝΕΟΧΩΡΙΟΥ",
+      "69e0c301f66c6b18d172": "Π.Ο. ΦΗΚΗΣ",
+      "873735da8a4f3870f31e": "Α.Ο. ΚΕΦΑΛΟΒΡΥΣΙΑΚΟΣ",
+      "8811a46db5a3e4926cbf": "Α.Ο. ΠΡΙΝΟΥΣ",
+      "910bc613547c0b92d752": "ΒΡΑΧΟΣ ΚΑΣΤΡΑΚΙΟΥ",
+      "94fc3e634ac7e5228c47": "ΔΑ Α.Ο. ΔΗΜΗΤΡΑ/ΑΠΟΛΛΩΝ",
+      "b303172a15d35650411a": "Α.Ο. ΠΟΡΤΑΪΚΟΣ ΠΥΛΗΣ",
+      "cb235f7602b0a538246a": "ΗΡΑΚΛΗΣ ΖΑΡΚΟΥ",
+      "cd168cc05ee1aa4b2d3a": "Α.Ο. ΔΕΝΡΟΧΩΡΙΟΥ",
+      "dce37088c7853a23066a": "Α.Ε. ΤΡΙΚΑΛΩΝ",
+      "e7e403e2a62c3a1283ef": "ΑΠΟΛΛΩΝ ΛΥΓΑΡΙΑΣ"
+    }
   }
 }

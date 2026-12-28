@@ -1,0 +1,23 @@
+{
+  "sources": {
+    "NW": {
+      "url": "https://www.nwcfl.com/news-articles.php?id=9840",
+      "date": "2025-06-24",
+      "position": "Premier Division"
+    },
+    "CC": {
+      "url": "https://footballinberkshire.co.uk/news/football-news/87671/oxford-shift-at-step-5-for-combined-counties-league-premier-divisions/",
+      "date": "2025-05-15",
+      "position": "Premier division North and South"
+    },
+    "BFC": {
+      "date": "2025-10-29",
+      "position": "Balham v Hilltop programme, p6, CCL Premier South table",
+      "url": "https://myclubpro.blob.core.windows.net/images/News/476/483194/Programme29Oct25HilltopLSC-compressed.pdf#page=6"
+    }
+  },
+  "labels": {
+    "Atherton LR": "Atherton Laburnum Rovers",
+    "Ashford Town (Middx)": "Ashford Town (Middlesex)"
+  }
+}

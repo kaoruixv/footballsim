@@ -1,7 +1,8 @@
 """Out-of-fold opening diagnostics only. Neither anchor trains the other."""
 from collections import Counter, defaultdict
 from hashlib import sha256
-import sqlite3
+from snapshot import snapshot
+from tiers import gap_model
 from math import ceil
 from statistics import mean, median
 
@@ -9,7 +10,7 @@ def fold(key):
     return int(sha256(('142/'+key).encode()).hexdigest(),16)%5
 
 def evaluate_masks(rows,edited,origin):
-    db = sqlite3.connect('file:research/db150/FootballSim-1.5.0.sqlite?mode=ro',uri=True)
+    db,digest = snapshot()
     baseline = set(db.execute('select start,club_id,host,tier from membership where baseline=1'))
     db.close()
     report,ledger = {},[]
@@ -64,16 +65,13 @@ def evaluate_masks(rows,edited,origin):
                 for i in train:
                     peers[pool(i)].append(rating(i))
                 centres = {k:median(v) for k,v in peers.items() if len(v)>=6}
-                gaps = [centres[h,t-1]-v for (h,t),v in centres.items()
-                        if (h,t-1) in centres and centres[h,t-1]>v]
-                def predict(i):
+                extrapolate = gap_model(centres)
+                def predict(i,legacy=False):
                     h,t = pool(i)
                     base = max((b for host,b in centres if host==h and b<=t),default=None)
                     if base is None:
-                        return None  # no supported local reference
-                    gap = centres.get((h,base-1),0)-centres[h,base]
-                    step = min(180,max(65,gap)) if gap>0 else round(median(gaps))
-                    return round(max(500,centres[h,base]-(t-base)*step))
+                        return None
+                    return extrapolate(h,base,t,legacy)
                 calibration_errors = defaultdict(list)
                 for i in cal:
                     prediction = predict(i)
@@ -86,8 +84,14 @@ def evaluate_masks(rows,edited,origin):
                     key = r['tier'] if len(calibration_errors[r['tier']])>=50 else 'all'
                     errors = sorted(calibration_errors[key])
                     radius = errors[ceil(.9*(len(errors)+1))-1] if len(errors)>=50 else None
+                    if mode=='league' and key!='all':
+                        # Whole divisions share uncertainty about the missing centre.
+                        # Stabilise the tier quantile with 50 pooled calibration residuals.
+                        pooled = sorted(calibration_errors['all'])
+                        pooled_radius = pooled[ceil(.9*(len(pooled)+1))-1]
+                        radius = (radius*len(errors)+50*pooled_radius)/(len(errors)+50)
                     label = 'originally-estimated' if origin[i][2+int(start=='2026-07-01')] else 'originally-sourced'
-                    ledger.append([start,mode,outer,i,parent[i],r['host'],r['tier'],rating(i),point,radius,len(errors),label,key])
+                    ledger.append([start,mode,outer,i,parent[i],r['host'],r['tier'],rating(i),point,radius,len(errors),label,key,predict(i,True)])
                     results[label].append((rating(i),point,radius))
                     for key in ['all',r['tier']]:
                         results[key].append((rating(i),point,radius))
@@ -99,3 +103,26 @@ def evaluate_masks(rows,edited,origin):
                     coverage=mean(covered) if covered else None,
                     absErrorQuantiles=[sorted(err)[int(q*(len(err)-1))] for q in (.1,.5,.9)] if err else [])
     return report,ledger
+
+def paired_errors(ledger):
+    """Paired changes in absolute error, sampled by association within each start."""
+    from random import Random
+    rng = Random(142)
+    groups = defaultdict(lambda:defaultdict(list))
+    for start,mode,fold_id,i,family,host,tier,y,p,w,n,label,key,old in ledger:
+        if mode!='league' or p is None:
+            continue
+        for tag in ['all',label,tier]:
+            groups[start+' '+tag][host].append(abs(p-y)-abs(old-y))
+    report = {}
+    for name,by_host in sorted(groups.items()):
+        totals = [(sum(v),len(v)) for v in by_host.values()]
+        draws = []
+        for _ in range(1000):
+            sample = rng.choices(totals,k=len(totals))
+            draws.append(sum(v for v,n in sample)/sum(n for v,n in sample))
+        draws.sort()
+        report[name] = dict(hosts=len(totals),n=sum(n for _,n in totals),
+            maeChange=sum(v for v,n in totals)/sum(n for v,n in totals),
+            equalHostChange=mean(v/n for v,n in totals),interval95=[draws[24],draws[974]])
+    return report

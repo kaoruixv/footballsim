@@ -75,6 +75,13 @@ gaps.csv preserves earlier reports. Use [handoff.csv](handoff.csv) and [current 
 to review each host. Follow open field and identity holds before integration. Observe publication
 cutoffs and confirm licensing, reserve status, provincial allocation and source rights for each edition.
 
+## Feeder streams
+
+After rebuilding the database run `python3 -B research/db150/feeder_audit.py` to refresh
+[stream checks](feeder-audit.csv). Evidence for unlinked and uneven fields is in
+[feeder-notes.json](feeder-notes.json). Distinguish published allocations, actual appearances
+and edition-specific eligibility before using those counts.
+
 ## Artwork
 
 See [logo audit](logos/README.md) for the private 1.5.0 catalogue, provenance,

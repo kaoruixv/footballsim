@@ -1,0 +1,2202 @@
+{
+  "AUT.4.burgenland 2026-01-01": {
+    "bound": "2026-06-30",
+    "refs": [
+      "west:3027",
+      "west:3028",
+      "west:3029",
+      "west:3030",
+      "west:3031",
+      "west:3032",
+      "west:3033",
+      "west:3034",
+      "west:3035",
+      "west:3036",
+      "west:3037",
+      "west:3038",
+      "west:3039",
+      "west:3040",
+      "west:3041",
+      "west:3042"
+    ],
+    "sources": [
+      "https://socceryes.com/fixtures.php?league=224&season=2025&view=results"
+    ]
+  },
+  "AUT.4.karnten 2026-01-01": {
+    "bound": "2026-06-30",
+    "refs": [
+      "west:3043",
+      "west:3044",
+      "west:3045",
+      "west:3046",
+      "west:3047",
+      "west:3048",
+      "west:3049",
+      "west:3050",
+      "west:3051",
+      "west:3052",
+      "west:3053",
+      "west:3054",
+      "west:3055",
+      "west:3056",
+      "west:3057",
+      "west:3058"
+    ],
+    "sources": [
+      "https://socceryes.com/fixtures.php?league=225&season=2025&view=results"
+    ]
+  },
+  "AUT.4.noe 2026-01-01": {
+    "bound": "2026-06-30",
+    "refs": [
+      "west:3059",
+      "west:3060",
+      "west:3061",
+      "west:3062",
+      "west:3063",
+      "west:3064",
+      "west:3065",
+      "west:3066",
+      "west:3067",
+      "west:3068",
+      "west:3069",
+      "west:3070",
+      "west:3071",
+      "west:3072",
+      "west:3073",
+      "west:3074"
+    ],
+    "sources": [
+      "https://socceryes.com/fixtures.php?league=226&season=2025&view=results"
+    ]
+  },
+  "AUT.4.ooe 2026-01-01": {
+    "bound": "2026-06-30",
+    "refs": [
+      "west:3075",
+      "west:3076",
+      "west:3077",
+      "west:3078",
+      "west:3079",
+      "west:3080",
+      "west:3081",
+      "west:3082",
+      "west:3083",
+      "west:3084",
+      "west:3085",
+      "west:3086",
+      "west:3087",
+      "west:3088",
+      "west:3089",
+      "west:3090"
+    ],
+    "sources": [
+      "https://socceryes.com/fixtures.php?league=227&season=2025&view=results"
+    ]
+  },
+  "AUT.4.salzburg 2026-01-01": {
+    "bound": "2026-06-30",
+    "refs": [
+      "west:3091",
+      "west:3092",
+      "west:3093",
+      "west:3094",
+      "west:3095",
+      "west:3096",
+      "west:3097",
+      "west:3098",
+      "west:3099",
+      "west:3100",
+      "west:3101",
+      "west:3102",
+      "west:3103",
+      "west:3104",
+      "west:3105",
+      "west:3106"
+    ],
+    "sources": [
+      "https://socceryes.com/fixtures.php?league=228&season=2025&view=results"
+    ]
+  },
+  "AUT.4.steiermark 2026-01-01": {
+    "bound": "2026-06-30",
+    "refs": [
+      "west:3107",
+      "west:3108",
+      "west:3109",
+      "west:3110",
+      "west:3111",
+      "west:3112",
+      "west:3113",
+      "west:3114",
+      "west:3115",
+      "west:3116",
+      "west:3117",
+      "west:3118",
+      "west:3119",
+      "west:3120",
+      "west:3121",
+      "west:3122"
+    ],
+    "sources": [
+      "https://socceryes.com/fixtures.php?league=229&season=2025&view=results"
+    ]
+  },
+  "AUT.4.tirol 2026-01-01": {
+    "bound": "2026-06-30",
+    "refs": [
+      "west:3123",
+      "west:3124",
+      "west:3125",
+      "west:3126",
+      "west:3127",
+      "west:3128",
+      "west:3129",
+      "west:3130",
+      "west:3131",
+      "west:3132",
+      "west:3133",
+      "west:3134",
+      "west:3135",
+      "west:3136"
+    ],
+    "sources": [
+      "https://socceryes.com/fixtures.php?league=230&season=2025&view=results"
+    ]
+  },
+  "AUT.4.vorarlberg 2026-01-01": {
+    "bound": "2026-06-30",
+    "refs": [
+      "west:3137",
+      "west:3138",
+      "west:3139",
+      "west:3140",
+      "west:3141",
+      "west:3142",
+      "west:3143",
+      "west:3144",
+      "west:3145",
+      "west:3146",
+      "west:3147",
+      "west:3148",
+      "west:3149",
+      "west:3150"
+    ],
+    "sources": [
+      "https://socceryes.com/fixtures.php?league=231&season=2025&view=results"
+    ]
+  },
+  "CZE.4.a 2026-01-01": {
+    "bound": "2025-12-31",
+    "refs": [
+      "uefa-east:1718",
+      "uefa-east:1719",
+      "uefa-east:1720",
+      "uefa-east:1721",
+      "uefa-east:1722",
+      "uefa-east:1723",
+      "uefa-east:1724",
+      "uefa-east:1725",
+      "uefa-east:1726",
+      "uefa-east:1727",
+      "uefa-east:1728",
+      "uefa-east:1729",
+      "uefa-east:1730",
+      "uefa-east:1731",
+      "uefa-east:1732",
+      "uefa-east:1733"
+    ],
+    "sources": [
+      "https://www.eurofotbal.cz/souteze/cesko/divize-a/2025-2026/vysledky-rozlosovani/"
+    ]
+  },
+  "CZE.4.c 2026-01-01": {
+    "bound": "2025-12-31",
+    "refs": [
+      "uefa-east:1750",
+      "uefa-east:1751",
+      "uefa-east:1752",
+      "uefa-east:1753",
+      "uefa-east:1754",
+      "uefa-east:1755",
+      "uefa-east:1756",
+      "uefa-east:1757",
+      "uefa-east:1758",
+      "uefa-east:1759",
+      "uefa-east:1760",
+      "uefa-east:1761",
+      "uefa-east:1762",
+      "uefa-east:1763",
+      "uefa-east:1764",
+      "uefa-east:1765"
+    ],
+    "sources": [
+      "https://www.eurofotbal.cz/souteze/cesko/divize-c/2025-2026/vysledky-rozlosovani/"
+    ]
+  },
+  "CZE.4.d 2026-01-01": {
+    "bound": "2025-12-31",
+    "refs": [
+      "uefa-east:1766",
+      "uefa-east:1767",
+      "uefa-east:1768",
+      "uefa-east:1769",
+      "uefa-east:1770",
+      "uefa-east:1771",
+      "uefa-east:1772",
+      "uefa-east:1773",
+      "uefa-east:1774",
+      "uefa-east:1775",
+      "uefa-east:1776",
+      "uefa-east:1777",
+      "uefa-east:1778",
+      "uefa-east:1779",
+      "uefa-east:1780",
+      "uefa-east:1781"
+    ],
+    "sources": [
+      "https://www.eurofotbal.cz/souteze/cesko/divize-d/2025-2026/vysledky-rozlosovani/"
+    ]
+  },
+  "CZE.4.e 2026-01-01": {
+    "bound": "2025-12-31",
+    "refs": [
+      "uefa-east:1782",
+      "uefa-east:1783",
+      "uefa-east:1784",
+      "uefa-east:1785",
+      "uefa-east:1786",
+      "uefa-east:1787",
+      "uefa-east:1788",
+      "uefa-east:1789",
+      "uefa-east:1790",
+      "uefa-east:1791",
+      "uefa-east:1792",
+      "uefa-east:1793",
+      "uefa-east:1794",
+      "uefa-east:1795",
+      "uefa-east:1796",
+      "uefa-east:1797"
+    ],
+    "sources": [
+      "https://www.eurofotbal.cz/souteze/cesko/divize-e/2025-2026/vysledky-rozlosovani/"
+    ]
+  },
+  "CZE.4.f 2026-01-01": {
+    "bound": "2025-12-31",
+    "refs": [
+      "uefa-east:1798",
+      "uefa-east:1799",
+      "uefa-east:1800",
+      "uefa-east:1801",
+      "uefa-east:1802",
+      "uefa-east:1803",
+      "uefa-east:1804",
+      "uefa-east:1805",
+      "uefa-east:1806",
+      "uefa-east:1807",
+      "uefa-east:1808",
+      "uefa-east:1809",
+      "uefa-east:1810",
+      "uefa-east:1811",
+      "uefa-east:1812",
+      "uefa-east:1813"
+    ],
+    "sources": [
+      "https://www.eurofotbal.cz/souteze/cesko/divize-f/2025-2026/vysledky-rozlosovani/"
+    ]
+  },
+  "ESP.6.andalucia-1 2026-01-01": {
+    "bound": "2025-12-31",
+    "refs": [
+      "west:3968",
+      "west:3969",
+      "west:3970",
+      "west:3971",
+      "west:3972",
+      "west:3973",
+      "west:3974",
+      "west:3975",
+      "west:3976",
+      "west:3977",
+      "west:3978",
+      "west:3979",
+      "west:3980",
+      "west:3981",
+      "west:3982",
+      "west:3983"
+    ],
+    "sources": [
+      "https://www.alberoymikasa.com/rfaf-publica-el-calendario-de-division-de-honor-andaluza-para-la-temporada-2025-26/"
+    ]
+  },
+  "ESP.6.andalucia-2 2026-01-01": {
+    "bound": "2025-12-31",
+    "refs": [
+      "west:3984",
+      "west:3985",
+      "west:3986",
+      "west:3987",
+      "west:3988",
+      "west:3989",
+      "west:3990",
+      "west:3991",
+      "west:3992",
+      "west:3993",
+      "west:3994",
+      "west:3995",
+      "west:3996",
+      "west:3997",
+      "west:3998",
+      "west:3999"
+    ],
+    "sources": [
+      "https://www.alberoymikasa.com/rfaf-publica-el-calendario-de-division-de-honor-andaluza-para-la-temporada-2025-26/"
+    ]
+  },
+  "FRA.6.aquitaine-a 2026-01-01": {
+    "bound": "2026-06-30",
+    "refs": [
+      "west:4609",
+      "west:4610",
+      "west:4611",
+      "west:4612",
+      "west:4613",
+      "west:4614",
+      "west:4615",
+      "west:4616",
+      "west:4617",
+      "west:4618",
+      "west:4619",
+      "west:4620",
+      "west:4621",
+      "west:4622"
+    ],
+    "sources": [
+      "https://statfootballclubfrance.fr/resultat.php?id=2154"
+    ]
+  },
+  "FRA.6.aquitaine-b 2026-01-01": {
+    "bound": "2026-06-30",
+    "refs": [
+      "west:4623",
+      "west:4624",
+      "west:4625",
+      "west:4626",
+      "west:4627",
+      "west:4628",
+      "west:4629",
+      "west:4630",
+      "west:4631",
+      "west:4632",
+      "west:4633",
+      "west:4634",
+      "west:4635",
+      "west:4636",
+      "west:4637"
+    ],
+    "sources": [
+      "https://statfootballclubfrance.fr/resultat.php?id=2154"
+    ]
+  },
+  "FRA.6.bfc-a 2026-01-01": {
+    "bound": "2026-06-30",
+    "refs": [
+      "west:4666",
+      "west:4667",
+      "west:4668",
+      "west:4669",
+      "west:4670",
+      "west:4671",
+      "west:4672",
+      "west:4673",
+      "west:4674",
+      "west:4675",
+      "west:4676",
+      "west:4677"
+    ],
+    "sources": [
+      "https://statfootballclubfrance.fr/resultat.php?id=1255"
+    ]
+  },
+  "FRA.6.bfc-b 2026-01-01": {
+    "bound": "2026-06-30",
+    "refs": [
+      "west:4678",
+      "west:4679",
+      "west:4680",
+      "west:4681",
+      "west:4682",
+      "west:4683",
+      "west:4684",
+      "west:4685",
+      "west:4686",
+      "west:4687",
+      "west:4688",
+      "west:4689"
+    ],
+    "sources": [
+      "https://statfootballclubfrance.fr/resultat.php?id=1255"
+    ]
+  },
+  "FRA.6.centre-a 2026-01-01": {
+    "bound": "2026-06-30",
+    "refs": [
+      "west:4718",
+      "west:4719",
+      "west:4720",
+      "west:4721",
+      "west:4722",
+      "west:4723",
+      "west:4724",
+      "west:4725",
+      "west:4726",
+      "west:4727",
+      "west:4728",
+      "west:4729",
+      "west:4730",
+      "west:4731"
+    ],
+    "sources": [
+      "https://statfootballclubfrance.fr/resultat.php?id=1483"
+    ]
+  },
+  "FRA.6.corse-a 2026-01-01": {
+    "bound": "2026-06-30",
+    "refs": [
+      "west:4732",
+      "west:4733",
+      "west:4734",
+      "west:4735",
+      "west:4736",
+      "west:4737",
+      "west:4738",
+      "west:4739",
+      "west:4740",
+      "west:4741",
+      "west:4742",
+      "west:4743"
+    ],
+    "sources": [
+      "https://statfootballclubfrance.fr/resultat.php?id=1548"
+    ]
+  },
+  "FRA.6.grand-est-a 2026-01-01": {
+    "bound": "2026-06-30",
+    "refs": [
+      "west:4744",
+      "west:4745",
+      "west:4746",
+      "west:4747",
+      "west:4748",
+      "west:4749",
+      "west:4750",
+      "west:4751",
+      "west:4752",
+      "west:4753",
+      "west:4754",
+      "west:4755",
+      "west:4756",
+      "west:4757"
+    ],
+    "sources": [
+      "https://statfootballclubfrance.fr/resultat.php?id=1668"
+    ]
+  },
+  "FRA.6.grand-est-b 2026-01-01": {
+    "bound": "2026-06-30",
+    "refs": [
+      "west:4758",
+      "west:4759",
+      "west:4760",
+      "west:4761",
+      "west:4762",
+      "west:4763",
+      "west:4764",
+      "west:4765",
+      "west:4766",
+      "west:4767",
+      "west:4768",
+      "west:4769",
+      "west:4770",
+      "west:4771"
+    ],
+    "sources": [
+      "https://statfootballclubfrance.fr/resultat.php?id=1668"
+    ]
+  },
+  "FRA.6.grand-est-c 2026-01-01": {
+    "bound": "2026-06-30",
+    "refs": [
+      "west:4772",
+      "west:4773",
+      "west:4774",
+      "west:4775",
+      "west:4776",
+      "west:4777",
+      "west:4778",
+      "west:4779",
+      "west:4780",
+      "west:4781",
+      "west:4782",
+      "west:4783",
+      "west:4784",
+      "west:4785"
+    ],
+    "sources": [
+      "https://statfootballclubfrance.fr/resultat.php?id=1668"
+    ]
+  },
+  "FRA.6.hauts-a 2026-01-01": {
+    "bound": "2026-06-30",
+    "refs": [
+      "west:4786",
+      "west:4787",
+      "west:4788",
+      "west:4789",
+      "west:4790",
+      "west:4791",
+      "west:4792",
+      "west:4793",
+      "west:4794",
+      "west:4795",
+      "west:4796",
+      "west:4797",
+      "west:4798",
+      "west:4799"
+    ],
+    "sources": [
+      "https://statfootballclubfrance.fr/resultat.php?id=1830"
+    ]
+  },
+  "FRA.6.hauts-b 2026-01-01": {
+    "bound": "2026-06-30",
+    "refs": [
+      "west:4800",
+      "west:4801",
+      "west:4802",
+      "west:4803",
+      "west:4804",
+      "west:4805",
+      "west:4806",
+      "west:4807",
+      "west:4808",
+      "west:4809",
+      "west:4810",
+      "west:4811",
+      "west:4812",
+      "west:4813"
+    ],
+    "sources": [
+      "https://statfootballclubfrance.fr/resultat.php?id=1830"
+    ]
+  },
+  "FRA.6.loire-a 2026-01-01": {
+    "bound": "2026-06-30",
+    "refs": [
+      "west:4814",
+      "west:4815",
+      "west:4816",
+      "west:4817",
+      "west:4818",
+      "west:4819",
+      "west:4820",
+      "west:4821",
+      "west:4822",
+      "west:4823",
+      "west:4824",
+      "west:4825"
+    ],
+    "sources": [
+      "https://statfootballclubfrance.fr/resultat.php?id=2468"
+    ]
+  },
+  "FRA.6.loire-b 2026-01-01": {
+    "bound": "2026-06-30",
+    "refs": [
+      "west:4826",
+      "west:4827",
+      "west:4828",
+      "west:4829",
+      "west:4830",
+      "west:4831",
+      "west:4832",
+      "west:4833",
+      "west:4834",
+      "west:4835",
+      "west:4836",
+      "west:4837"
+    ],
+    "sources": [
+      "https://statfootballclubfrance.fr/resultat.php?id=2468"
+    ]
+  },
+  "FRA.6.mediterranee-a 2026-01-01": {
+    "bound": "2026-06-30",
+    "refs": [
+      "west:4838",
+      "west:4839",
+      "west:4840",
+      "west:4841",
+      "west:4842",
+      "west:4843",
+      "west:4844",
+      "west:4845",
+      "west:4846",
+      "west:4847",
+      "west:4848",
+      "west:4849",
+      "west:4850"
+    ],
+    "sources": [
+      "https://statfootballclubfrance.fr/resultat.php?id=1940"
+    ]
+  },
+  "FRA.6.normandie-a 2026-01-01": {
+    "bound": "2026-06-30",
+    "refs": [
+      "west:4851",
+      "west:4852",
+      "west:4853",
+      "west:4854",
+      "west:4855",
+      "west:4856",
+      "west:4857",
+      "west:4858",
+      "west:4859",
+      "west:4860",
+      "west:4861",
+      "west:4862"
+    ],
+    "sources": [
+      "https://statfootballclubfrance.fr/resultat.php?id=2026"
+    ]
+  },
+  "FRA.6.normandie-b 2026-01-01": {
+    "bound": "2026-06-30",
+    "refs": [
+      "west:4863",
+      "west:4864",
+      "west:4865",
+      "west:4866",
+      "west:4867",
+      "west:4868",
+      "west:4869",
+      "west:4870",
+      "west:4871",
+      "west:4872",
+      "west:4873",
+      "west:4874"
+    ],
+    "sources": [
+      "https://statfootballclubfrance.fr/resultat.php?id=2026"
+    ]
+  },
+  "FRA.6.occitanie-a 2026-01-01": {
+    "bound": "2026-06-30",
+    "refs": [
+      "west:4875",
+      "west:4876",
+      "west:4877",
+      "west:4878",
+      "west:4879",
+      "west:4880",
+      "west:4881",
+      "west:4882",
+      "west:4883",
+      "west:4884",
+      "west:4885",
+      "west:4886",
+      "west:4887",
+      "west:4888"
+    ],
+    "sources": [
+      "https://statfootballclubfrance.fr/resultat.php?id=2313"
+    ]
+  },
+  "FRA.6.occitanie-b 2026-01-01": {
+    "bound": "2026-06-30",
+    "refs": [
+      "west:4889",
+      "west:4890",
+      "west:4891",
+      "west:4892",
+      "west:4893",
+      "west:4894",
+      "west:4895",
+      "west:4896",
+      "west:4897",
+      "west:4898",
+      "west:4899",
+      "west:4900",
+      "west:4901",
+      "west:4902"
+    ],
+    "sources": [
+      "https://statfootballclubfrance.fr/resultat.php?id=2313"
+    ]
+  },
+  "FRA.6.paris-a 2026-01-01": {
+    "bound": "2026-06-30",
+    "refs": [
+      "west:4903",
+      "west:4904",
+      "west:4905",
+      "west:4906",
+      "west:4907",
+      "west:4908",
+      "west:4909",
+      "west:4910",
+      "west:4911",
+      "west:4912",
+      "west:4913",
+      "west:4914"
+    ],
+    "sources": [
+      "https://statfootballclubfrance.fr/resultat.php?id=2426"
+    ]
+  },
+  "FRA.6.paris-b 2026-01-01": {
+    "bound": "2026-06-30",
+    "refs": [
+      "west:4915",
+      "west:4916",
+      "west:4917",
+      "west:4918",
+      "west:4919",
+      "west:4920",
+      "west:4921",
+      "west:4922",
+      "west:4923",
+      "west:4924",
+      "west:4925",
+      "west:4926"
+    ],
+    "sources": [
+      "https://statfootballclubfrance.fr/resultat.php?id=2426"
+    ]
+  },
+  "HUN.4.b%C3%A1cs-kiskun 2026-01-01": {
+    "bound": "2025-12-31",
+    "refs": [
+      "uefa-east:2158",
+      "uefa-east:2159",
+      "uefa-east:2160",
+      "uefa-east:2161",
+      "uefa-east:2162",
+      "uefa-east:2163",
+      "uefa-east:2164",
+      "uefa-east:2165",
+      "uefa-east:2166",
+      "uefa-east:2167",
+      "uefa-east:2168",
+      "uefa-east:2169",
+      "uefa-east:2170",
+      "uefa-east:2171",
+      "uefa-east:2172",
+      "uefa-east:2173"
+    ],
+    "sources": [
+      "https://adatbank.mlsz.hu/league/65/1/31503/1.html"
+    ]
+  },
+  "HUN.4.b%C3%A9k%C3%A9s 2026-01-01": {
+    "bound": "2025-12-31",
+    "refs": [
+      "uefa-east:2202",
+      "uefa-east:2203",
+      "uefa-east:2204",
+      "uefa-east:2205",
+      "uefa-east:2206",
+      "uefa-east:2207",
+      "uefa-east:2208",
+      "uefa-east:2209",
+      "uefa-east:2210",
+      "uefa-east:2211",
+      "uefa-east:2212"
+    ],
+    "sources": [
+      "https://adatbank.mlsz.hu/league/65/3/31544/1.html"
+    ]
+  },
+  "HUN.4.borsod 2026-01-01": {
+    "bound": "2025-12-31",
+    "refs": [
+      "uefa-east:2055",
+      "uefa-east:2056",
+      "uefa-east:2057",
+      "uefa-east:2058",
+      "uefa-east:2059",
+      "uefa-east:2060",
+      "uefa-east:2061",
+      "uefa-east:2062",
+      "uefa-east:2063",
+      "uefa-east:2064",
+      "uefa-east:2065",
+      "uefa-east:2066",
+      "uefa-east:2067",
+      "uefa-east:2068",
+      "uefa-east:2069",
+      "uefa-east:2070"
+    ],
+    "sources": [
+      "https://adatbank.mlsz.hu/league/65/4/31346/1.html"
+    ]
+  },
+  "HUN.4.budapest 2026-01-01": {
+    "bound": "2025-12-31",
+    "refs": [
+      "uefa-east:2186",
+      "uefa-east:2187",
+      "uefa-east:2188",
+      "uefa-east:2189",
+      "uefa-east:2190",
+      "uefa-east:2191",
+      "uefa-east:2192",
+      "uefa-east:2193",
+      "uefa-east:2194",
+      "uefa-east:2195",
+      "uefa-east:2196",
+      "uefa-east:2197",
+      "uefa-east:2198",
+      "uefa-east:2199",
+      "uefa-east:2200",
+      "uefa-east:2201"
+    ],
+    "sources": [
+      "https://adatbank.mlsz.hu/league/65/5/31531/1.html"
+    ]
+  },
+  "HUN.4.csongr%C3%A1d 2026-01-01": {
+    "bound": "2025-12-31",
+    "refs": [
+      "uefa-east:2174",
+      "uefa-east:2175",
+      "uefa-east:2176",
+      "uefa-east:2177",
+      "uefa-east:2178",
+      "uefa-east:2179",
+      "uefa-east:2180",
+      "uefa-east:2181",
+      "uefa-east:2182",
+      "uefa-east:2183",
+      "uefa-east:2184",
+      "uefa-east:2185"
+    ],
+    "sources": [
+      "https://adatbank.mlsz.hu/league/65/6/31523/1.html"
+    ]
+  },
+  "HUN.4.gy%C5%91r-moson-sopron 2026-01-01": {
+    "bound": "2025-12-31",
+    "refs": [
+      "uefa-east:2087"
+    ],
+    "sources": [
+      "https://adatbank.mlsz.hu/league/65/8/31658/1.html"
+    ]
+  },
+  "HUN.4.hajd%C3%BA-bihar 2026-01-01": {
+    "bound": "2025-12-31",
+    "refs": [
+      "uefa-east:2226",
+      "uefa-east:2227",
+      "uefa-east:2228",
+      "uefa-east:2229",
+      "uefa-east:2230",
+      "uefa-east:2231",
+      "uefa-east:2232",
+      "uefa-east:2233",
+      "uefa-east:2234",
+      "uefa-east:2235",
+      "uefa-east:2236",
+      "uefa-east:2237",
+      "uefa-east:2238",
+      "uefa-east:2239",
+      "uefa-east:2240",
+      "uefa-east:2241"
+    ],
+    "sources": [
+      "https://adatbank.mlsz.hu/league/65/9/31597/1.html"
+    ]
+  },
+  "HUN.4.heves 2026-01-01": {
+    "bound": "2025-12-31",
+    "refs": [
+      "uefa-east:2242",
+      "uefa-east:2243",
+      "uefa-east:2244",
+      "uefa-east:2245",
+      "uefa-east:2246",
+      "uefa-east:2247",
+      "uefa-east:2248",
+      "uefa-east:2249",
+      "uefa-east:2250"
+    ],
+    "sources": [
+      "https://adatbank.mlsz.hu/league/65/10/31643/1.html"
+    ]
+  },
+  "HUN.4.j%C3%A1sz-nagykun-szolnok 2026-01-01": {
+    "bound": "2025-12-31",
+    "refs": [
+      "uefa-east:2142",
+      "uefa-east:2143",
+      "uefa-east:2144",
+      "uefa-east:2145",
+      "uefa-east:2146",
+      "uefa-east:2147",
+      "uefa-east:2148",
+      "uefa-east:2149",
+      "uefa-east:2150",
+      "uefa-east:2151",
+      "uefa-east:2152",
+      "uefa-east:2153",
+      "uefa-east:2154",
+      "uefa-east:2155",
+      "uefa-east:2156",
+      "uefa-east:2157"
+    ],
+    "sources": [
+      "https://adatbank.mlsz.hu/league/65/11/31489/1.html"
+    ]
+  },
+  "HUN.4.kom%C3%A1rom-esztergom 2026-01-01": {
+    "bound": "2025-12-31",
+    "refs": [
+      "uefa-east:2277",
+      "uefa-east:2278",
+      "uefa-east:2279",
+      "uefa-east:2280",
+      "uefa-east:2281",
+      "uefa-east:2282",
+      "uefa-east:2283",
+      "uefa-east:2284",
+      "uefa-east:2285",
+      "uefa-east:2286",
+      "uefa-east:2287",
+      "uefa-east:2288"
+    ],
+    "sources": [
+      "https://adatbank.mlsz.hu/league/65/12/31687/1.html"
+    ]
+  },
+  "HUN.4.n%C3%B3gr%C3%A1d 2026-01-01": {
+    "bound": "2025-12-31",
+    "refs": [
+      "uefa-east:2263",
+      "uefa-east:2264",
+      "uefa-east:2265",
+      "uefa-east:2266",
+      "uefa-east:2267",
+      "uefa-east:2268",
+      "uefa-east:2269",
+      "uefa-east:2270",
+      "uefa-east:2271",
+      "uefa-east:2272",
+      "uefa-east:2273",
+      "uefa-east:2274",
+      "uefa-east:2275",
+      "uefa-east:2276"
+    ],
+    "sources": [
+      "https://adatbank.mlsz.hu/league/65/13/31712/1.html"
+    ]
+  },
+  "HUN.4.pest 2026-01-01": {
+    "bound": "2025-12-31",
+    "refs": [
+      "uefa-east:2289",
+      "uefa-east:2290",
+      "uefa-east:2291",
+      "uefa-east:2292",
+      "uefa-east:2293",
+      "uefa-east:2294",
+      "uefa-east:2295",
+      "uefa-east:2296",
+      "uefa-east:2297",
+      "uefa-east:2298",
+      "uefa-east:2299",
+      "uefa-east:2300",
+      "uefa-east:2301",
+      "uefa-east:2302",
+      "uefa-east:2303",
+      "uefa-east:2304"
+    ],
+    "sources": [
+      "https://adatbank.mlsz.hu/league/65/14/31445/1.html"
+    ]
+  },
+  "HUN.4.somogy 2026-01-01": {
+    "bound": "2025-12-31",
+    "refs": [
+      "uefa-east:2213",
+      "uefa-east:2214",
+      "uefa-east:2215",
+      "uefa-east:2216",
+      "uefa-east:2217",
+      "uefa-east:2218",
+      "uefa-east:2219",
+      "uefa-east:2220",
+      "uefa-east:2221",
+      "uefa-east:2222",
+      "uefa-east:2223",
+      "uefa-east:2224",
+      "uefa-east:2225"
+    ],
+    "sources": [
+      "https://adatbank.mlsz.hu/league/65/15/31582/1.html"
+    ]
+  },
+  "HUN.4.szabolcs 2026-01-01": {
+    "bound": "2025-12-31",
+    "refs": [
+      "uefa-east:2100",
+      "uefa-east:2101",
+      "uefa-east:2102",
+      "uefa-east:2103",
+      "uefa-east:2104",
+      "uefa-east:2105",
+      "uefa-east:2106",
+      "uefa-east:2107",
+      "uefa-east:2108",
+      "uefa-east:2109",
+      "uefa-east:2110",
+      "uefa-east:2111",
+      "uefa-east:2112",
+      "uefa-east:2113",
+      "uefa-east:2114"
+    ],
+    "sources": [
+      "https://adatbank.mlsz.hu/league/65/16/31415/1.html"
+    ]
+  },
+  "HUN.4.tolna 2026-01-01": {
+    "bound": "2025-12-31",
+    "refs": [
+      "uefa-east:2048",
+      "uefa-east:2049",
+      "uefa-east:2050",
+      "uefa-east:2051",
+      "uefa-east:2052",
+      "uefa-east:2053",
+      "uefa-east:2054"
+    ],
+    "sources": [
+      "https://adatbank.mlsz.hu/league/65/17/31522/1.html"
+    ]
+  },
+  "HUN.4.vas 2026-01-01": {
+    "bound": "2025-12-31",
+    "refs": [
+      "uefa-east:2251",
+      "uefa-east:2252",
+      "uefa-east:2253",
+      "uefa-east:2254",
+      "uefa-east:2255",
+      "uefa-east:2256",
+      "uefa-east:2257",
+      "uefa-east:2258",
+      "uefa-east:2259",
+      "uefa-east:2260",
+      "uefa-east:2261",
+      "uefa-east:2262"
+    ],
+    "sources": [
+      "https://adatbank.mlsz.hu/league/65/18/31701/1.html"
+    ]
+  },
+  "HUN.4.zala 2026-01-01": {
+    "bound": "2025-12-31",
+    "refs": [
+      "uefa-east:2128",
+      "uefa-east:2129",
+      "uefa-east:2130",
+      "uefa-east:2131",
+      "uefa-east:2132",
+      "uefa-east:2133",
+      "uefa-east:2134",
+      "uefa-east:2135",
+      "uefa-east:2136",
+      "uefa-east:2137",
+      "uefa-east:2138",
+      "uefa-east:2139",
+      "uefa-east:2140",
+      "uefa-east:2141"
+    ],
+    "sources": [
+      "https://adatbank.mlsz.hu/league/65/20/31672/1.html"
+    ]
+  },
+  "SRB.3.srpska-liga-beograd 2026-01-01": {
+    "bound": "2026-06-30",
+    "refs": [
+      "uefa-east:866",
+      "uefa-east:867",
+      "uefa-east:868",
+      "uefa-east:869",
+      "uefa-east:870",
+      "uefa-east:871",
+      "uefa-east:872",
+      "uefa-east:873",
+      "uefa-east:874",
+      "uefa-east:875",
+      "uefa-east:876",
+      "uefa-east:878",
+      "uefa-east:879"
+    ],
+    "sources": [
+      "https://srbijasport.net/league/8152-srpska-liga-beograd"
+    ]
+  },
+  "SRB.3.srpska-liga-istok 2026-01-01": {
+    "bound": "2026-06-30",
+    "refs": [
+      "uefa-east:819",
+      "uefa-east:820",
+      "uefa-east:821",
+      "uefa-east:822",
+      "uefa-east:823",
+      "uefa-east:824",
+      "uefa-east:825",
+      "uefa-east:826",
+      "uefa-east:827",
+      "uefa-east:828",
+      "uefa-east:829",
+      "uefa-east:830",
+      "uefa-east:831",
+      "uefa-east:832",
+      "uefa-east:833"
+    ],
+    "sources": [
+      "https://srbijasport.net/league/8093-srpska-liga-istok"
+    ]
+  },
+  "SRB.3.srpska-liga-zapad 2026-01-01": {
+    "bound": "2026-06-30",
+    "refs": [
+      "uefa-east:834",
+      "uefa-east:835",
+      "uefa-east:836",
+      "uefa-east:837",
+      "uefa-east:839",
+      "uefa-east:840",
+      "uefa-east:841",
+      "uefa-east:842",
+      "uefa-east:843",
+      "uefa-east:844",
+      "uefa-east:845",
+      "uefa-east:846",
+      "uefa-east:847",
+      "uefa-east:848",
+      "uefa-east:849"
+    ],
+    "sources": [
+      "https://srbijasport.net/league/8053-srpska-liga-zapad"
+    ]
+  },
+  "SRB.4.beogradska-zona 2026-01-01": {
+    "bound": "2026-06-30",
+    "refs": [
+      "uefa-east:1012",
+      "uefa-east:1013",
+      "uefa-east:1014",
+      "uefa-east:1015",
+      "uefa-east:1016",
+      "uefa-east:1017",
+      "uefa-east:1018",
+      "uefa-east:1019",
+      "uefa-east:1020",
+      "uefa-east:1021",
+      "uefa-east:1022",
+      "uefa-east:1023",
+      "uefa-east:1024",
+      "uefa-east:1025"
+    ],
+    "sources": [
+      "https://srbijasport.net/league/8153-beogradska-zona"
+    ]
+  },
+  "SRB.4.vojvodjanska-liga-istok 2026-01-01": {
+    "bound": "2026-06-30",
+    "refs": [
+      "uefa-east:980",
+      "uefa-east:981",
+      "uefa-east:982",
+      "uefa-east:983",
+      "uefa-east:984",
+      "uefa-east:985",
+      "uefa-east:986",
+      "uefa-east:987",
+      "uefa-east:988",
+      "uefa-east:989",
+      "uefa-east:990",
+      "uefa-east:991",
+      "uefa-east:992",
+      "uefa-east:993",
+      "uefa-east:994",
+      "uefa-east:995"
+    ],
+    "sources": [
+      "https://srbijasport.net/league/8088-vojvodjanska-liga-istok"
+    ]
+  },
+  "SRB.4.vojvodjanska-liga-jug 2026-01-01": {
+    "bound": "2026-06-30",
+    "refs": [
+      "uefa-east:1000",
+      "uefa-east:1001",
+      "uefa-east:1002",
+      "uefa-east:1003",
+      "uefa-east:1004",
+      "uefa-east:1005",
+      "uefa-east:1006",
+      "uefa-east:1007",
+      "uefa-east:1008",
+      "uefa-east:1009",
+      "uefa-east:1010",
+      "uefa-east:1011",
+      "uefa-east:996",
+      "uefa-east:997",
+      "uefa-east:998",
+      "uefa-east:999"
+    ],
+    "sources": [
+      "https://srbijasport.net/league/8089-vojvodjanska-liga-jug"
+    ]
+  },
+  "SRB.4.zona-centar 2026-01-01": {
+    "bound": "2026-06-30",
+    "refs": [
+      "uefa-east:916",
+      "uefa-east:917",
+      "uefa-east:918",
+      "uefa-east:919",
+      "uefa-east:920",
+      "uefa-east:921",
+      "uefa-east:922",
+      "uefa-east:923",
+      "uefa-east:924",
+      "uefa-east:925",
+      "uefa-east:926",
+      "uefa-east:927"
+    ],
+    "sources": [
+      "https://srbijasport.net/league/8115-zona-centar"
+    ]
+  },
+  "SRB.4.zona-dunav 2026-01-01": {
+    "bound": "2026-06-30",
+    "refs": [
+      "uefa-east:952",
+      "uefa-east:953",
+      "uefa-east:954",
+      "uefa-east:955",
+      "uefa-east:956",
+      "uefa-east:957",
+      "uefa-east:958",
+      "uefa-east:959",
+      "uefa-east:960",
+      "uefa-east:961",
+      "uefa-east:962",
+      "uefa-east:963"
+    ],
+    "sources": [
+      "https://srbijasport.net/league/8096-zona-dunav"
+    ]
+  },
+  "SRB.4.zona-istok 2026-01-01": {
+    "bound": "2026-06-30",
+    "refs": [
+      "uefa-east:880",
+      "uefa-east:881",
+      "uefa-east:882",
+      "uefa-east:883",
+      "uefa-east:884",
+      "uefa-east:885",
+      "uefa-east:886",
+      "uefa-east:887",
+      "uefa-east:888",
+      "uefa-east:889",
+      "uefa-east:890",
+      "uefa-east:891"
+    ],
+    "sources": [
+      "https://srbijasport.net/league/8092-zona-istok"
+    ]
+  },
+  "SRB.4.zona-jug 2026-01-01": {
+    "bound": "2026-06-30",
+    "refs": [
+      "uefa-east:892",
+      "uefa-east:893",
+      "uefa-east:894",
+      "uefa-east:895",
+      "uefa-east:896",
+      "uefa-east:897",
+      "uefa-east:898",
+      "uefa-east:899",
+      "uefa-east:900",
+      "uefa-east:901",
+      "uefa-east:902",
+      "uefa-east:903"
+    ],
+    "sources": [
+      "https://srbijasport.net/league/8097-zona-jug"
+    ]
+  },
+  "SRB.4.zona-morava 2026-01-01": {
+    "bound": "2026-06-30",
+    "refs": [
+      "uefa-east:928",
+      "uefa-east:929",
+      "uefa-east:930",
+      "uefa-east:931",
+      "uefa-east:932",
+      "uefa-east:933",
+      "uefa-east:934",
+      "uefa-east:935",
+      "uefa-east:936",
+      "uefa-east:937",
+      "uefa-east:938",
+      "uefa-east:939"
+    ],
+    "sources": [
+      "https://srbijasport.net/league/8094-zona-morava"
+    ]
+  },
+  "SRB.4.zona-zapad 2026-01-01": {
+    "bound": "2026-06-30",
+    "refs": [
+      "uefa-east:904",
+      "uefa-east:905",
+      "uefa-east:906",
+      "uefa-east:907",
+      "uefa-east:908",
+      "uefa-east:909",
+      "uefa-east:910",
+      "uefa-east:911",
+      "uefa-east:912",
+      "uefa-east:913",
+      "uefa-east:914",
+      "uefa-east:915"
+    ],
+    "sources": [
+      "https://srbijasport.net/league/8100-zona-zapad"
+    ]
+  },
+  "ab 2026": {
+    "bound": "2026-06-30",
+    "refs": [
+      "concacaf:0",
+      "concacaf:1",
+      "concacaf:2",
+      "concacaf:3",
+      "concacaf:4",
+      "concacaf:6",
+      "concacaf:7"
+    ],
+    "sources": [
+      "https://aplsoccer.ca/article/the-alberta-premier-league-is-back/"
+    ]
+  },
+  "alg_t3 2025/26": {
+    "bound": "2025-12-31",
+    "refs": [
+      "caf:100",
+      "caf:101",
+      "caf:102",
+      "caf:103",
+      "caf:104",
+      "caf:105",
+      "caf:106",
+      "caf:107",
+      "caf:108",
+      "caf:109",
+      "caf:110",
+      "caf:111",
+      "caf:112",
+      "caf:113",
+      "caf:114",
+      "caf:115",
+      "caf:116",
+      "caf:117",
+      "caf:118",
+      "caf:119",
+      "caf:120",
+      "caf:121",
+      "caf:122",
+      "caf:123",
+      "caf:124",
+      "caf:125",
+      "caf:126",
+      "caf:127",
+      "caf:128",
+      "caf:129",
+      "caf:130",
+      "caf:131",
+      "caf:132",
+      "caf:133",
+      "caf:134",
+      "caf:135",
+      "caf:136",
+      "caf:137",
+      "caf:138",
+      "caf:139",
+      "caf:140",
+      "caf:141",
+      "caf:142",
+      "caf:143",
+      "caf:144",
+      "caf:145",
+      "caf:146",
+      "caf:147",
+      "caf:148",
+      "caf:149",
+      "caf:150",
+      "caf:151",
+      "caf:152",
+      "caf:153",
+      "caf:154",
+      "caf:155",
+      "caf:156",
+      "caf:157",
+      "caf:158",
+      "caf:159",
+      "caf:160",
+      "caf:161",
+      "caf:162",
+      "caf:163",
+      "caf:164",
+      "caf:165",
+      "caf:166",
+      "caf:167",
+      "caf:168",
+      "caf:169",
+      "caf:170",
+      "caf:171",
+      "caf:172",
+      "caf:173",
+      "caf:174",
+      "caf:175",
+      "caf:176",
+      "caf:177",
+      "caf:178",
+      "caf:179",
+      "caf:180",
+      "caf:181",
+      "caf:87",
+      "caf:88",
+      "caf:89",
+      "caf:90",
+      "caf:91",
+      "caf:92",
+      "caf:93",
+      "caf:94",
+      "caf:95",
+      "caf:96",
+      "caf:97",
+      "caf:98",
+      "caf:99"
+    ],
+    "sources": [
+      "https://www.lirf.dz/en/article/964"
+    ]
+  },
+  "bc 2026": {
+    "bound": "2026-06-30",
+    "refs": [
+      "concacaf:10",
+      "concacaf:11",
+      "concacaf:12",
+      "concacaf:13",
+      "concacaf:14",
+      "concacaf:8",
+      "concacaf:9"
+    ],
+    "sources": [
+      "https://bcplsoccer.ca/article/2026-british-columbia-premier-league-season-to-kick-off-on-april-2/"
+    ]
+  },
+  "cod_t1 2025/26": {
+    "bound": "2025-12-31",
+    "refs": [
+      "caf:606",
+      "caf:608",
+      "caf:609",
+      "caf:610",
+      "caf:611",
+      "caf:612",
+      "caf:613",
+      "caf:614",
+      "caf:615",
+      "caf:616",
+      "caf:617",
+      "caf:618",
+      "caf:619",
+      "caf:620",
+      "caf:621",
+      "caf:623",
+      "caf:624",
+      "caf:625",
+      "caf:626",
+      "caf:627",
+      "caf:628",
+      "caf:629",
+      "caf:630",
+      "caf:631",
+      "caf:632",
+      "caf:633",
+      "caf:634"
+    ],
+    "sources": [
+      "https://www.radiookapi.net/node/276823"
+    ]
+  },
+  "conmebol_bol2 2026": {
+    "bound": "2026-06-30",
+    "refs": [
+      "conmebol:1526",
+      "conmebol:1527",
+      "conmebol:1528",
+      "conmebol:1529",
+      "conmebol:1530",
+      "conmebol:1531",
+      "conmebol:1532",
+      "conmebol:1533",
+      "conmebol:1534",
+      "conmebol:1535",
+      "conmebol:1536",
+      "conmebol:1537",
+      "conmebol:1538",
+      "conmebol:1539",
+      "conmebol:1540",
+      "conmebol:1541",
+      "conmebol:1542",
+      "conmebol:1543",
+      "conmebol:1544",
+      "conmebol:1545",
+      "conmebol:1546",
+      "conmebol:1547",
+      "conmebol:1548",
+      "conmebol:1549",
+      "conmebol:1550",
+      "conmebol:1551",
+      "conmebol:1552",
+      "conmebol:1553",
+      "conmebol:1554",
+      "conmebol:1555",
+      "conmebol:1556",
+      "conmebol:1557",
+      "conmebol:1558",
+      "conmebol:1559",
+      "conmebol:1560",
+      "conmebol:1561",
+      "conmebol:1562",
+      "conmebol:1563",
+      "conmebol:1564",
+      "conmebol:1565",
+      "conmebol:1566",
+      "conmebol:1567",
+      "conmebol:1568",
+      "conmebol:1569",
+      "conmebol:1570",
+      "conmebol:1571",
+      "conmebol:1572",
+      "conmebol:1573",
+      "conmebol:1574",
+      "conmebol:1575",
+      "conmebol:1576",
+      "conmebol:1577",
+      "conmebol:1578",
+      "conmebol:1579",
+      "conmebol:1580",
+      "conmebol:1581",
+      "conmebol:1582",
+      "conmebol:1583",
+      "conmebol:1584",
+      "conmebol:1585",
+      "conmebol:1586",
+      "conmebol:1587",
+      "conmebol:1588",
+      "conmebol:1589",
+      "conmebol:1590",
+      "conmebol:1591",
+      "conmebol:1592",
+      "conmebol:1593",
+      "conmebol:1594"
+    ],
+    "sources": [
+      "https://fbf.com.bo/arranca-la-copa-simon-bolivar-2026/"
+    ]
+  },
+  "conmebol_per3 2026": {
+    "bound": "2026-06-30",
+    "refs": [
+      "conmebol:751",
+      "conmebol:752",
+      "conmebol:753",
+      "conmebol:754",
+      "conmebol:755",
+      "conmebol:756",
+      "conmebol:757",
+      "conmebol:758",
+      "conmebol:759",
+      "conmebol:760",
+      "conmebol:761",
+      "conmebol:762",
+      "conmebol:764",
+      "conmebol:765",
+      "conmebol:766",
+      "conmebol:767",
+      "conmebol:768",
+      "conmebol:769",
+      "conmebol:770",
+      "conmebol:771",
+      "conmebol:772",
+      "conmebol:773",
+      "conmebol:774",
+      "conmebol:775",
+      "conmebol:776",
+      "conmebol:777",
+      "conmebol:778",
+      "conmebol:779",
+      "conmebol:780",
+      "conmebol:781",
+      "conmebol:782",
+      "conmebol:783",
+      "conmebol:784",
+      "conmebol:785",
+      "conmebol:786",
+      "conmebol:787"
+    ],
+    "sources": [
+      "https://www.futbolperuano.com/liga-3/noticias/se-oficializo-el-fixture-de-la-liga-3-del-2026-583716"
+    ]
+  },
+  "egy_t2 2025/26": {
+    "bound": "2025-12-31",
+    "refs": [
+      "caf:21",
+      "caf:22",
+      "caf:23",
+      "caf:24",
+      "caf:25",
+      "caf:26",
+      "caf:27",
+      "caf:28",
+      "caf:29",
+      "caf:30",
+      "caf:31",
+      "caf:32",
+      "caf:33",
+      "caf:34",
+      "caf:35",
+      "caf:36",
+      "caf:37",
+      "caf:38"
+    ],
+    "sources": [
+      "https://efa.com.eg/media/uvwpooj4/%D8%AC%D8%AF%D9%88%D9%84-%D8%A7%D9%84%D9%82%D8%B3%D9%85-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%85%D8%AC%D9%85%D9%88%D8%B9%D8%A9-%D8%A7%D9%84%D8%A7-%D9%88%D9%84%D9%8A-%D8%A7-%D9%85%D9%88%D8%B3%D9%85-2025-2026-1.pdf#page=1"
+    ]
+  },
+  "egy_t3 2025/26": {
+    "bound": "2025-12-31",
+    "refs": [
+      "caf:897",
+      "caf:898",
+      "caf:899",
+      "caf:900",
+      "caf:901",
+      "caf:902",
+      "caf:903",
+      "caf:904",
+      "caf:905",
+      "caf:906",
+      "caf:907",
+      "caf:908",
+      "caf:909",
+      "caf:910",
+      "caf:911",
+      "caf:912",
+      "caf:913",
+      "caf:914",
+      "caf:915",
+      "caf:916",
+      "caf:917",
+      "caf:918",
+      "caf:919",
+      "caf:920",
+      "caf:921",
+      "caf:922",
+      "caf:923",
+      "caf:924",
+      "caf:925",
+      "caf:926",
+      "caf:927",
+      "caf:928",
+      "caf:929",
+      "caf:930",
+      "caf:931",
+      "caf:932",
+      "caf:933",
+      "caf:934",
+      "caf:935",
+      "caf:936",
+      "caf:937",
+      "caf:938",
+      "caf:939",
+      "caf:940",
+      "caf:941",
+      "caf:942",
+      "caf:943",
+      "caf:944",
+      "caf:945",
+      "caf:946",
+      "caf:947",
+      "caf:948",
+      "caf:949",
+      "caf:950",
+      "caf:951",
+      "caf:952",
+      "caf:953",
+      "caf:954",
+      "caf:955",
+      "caf:956",
+      "caf:957",
+      "caf:958",
+      "caf:959",
+      "caf:960",
+      "caf:961",
+      "caf:962",
+      "caf:963",
+      "caf:964",
+      "caf:965",
+      "caf:966",
+      "caf:967",
+      "caf:968",
+      "caf:969",
+      "caf:970",
+      "caf:971",
+      "caf:972",
+      "caf:973",
+      "caf:974",
+      "caf:975",
+      "caf:976",
+      "caf:977",
+      "caf:978",
+      "caf:979",
+      "caf:980",
+      "caf:981"
+    ],
+    "sources": [
+      "https://www.youm7.com/story/2025/8/13/%D8%A7%D9%86%D8%B7%D9%84%D8%A7%D9%82-%D8%AF%D9%88%D8%B1%D9%89-%D8%A7%D9%84%D9%82%D8%B3%D9%85-%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB-%D9%81%D9%89-%D8%A7%D9%84%D8%B3%D8%A7%D8%AF%D8%B3-%D9%85%D9%86-%D8%B3%D8%A8%D8%AA%D9%85%D8%A8%D8%B1-%D8%A7%D9%84%D9%85%D9%82%D8%A8%D9%84/7088562"
+    ]
+  },
+  "gha_t2 2025/26": {
+    "bound": "2025-12-31",
+    "refs": [
+      "caf:558",
+      "caf:559",
+      "caf:560",
+      "caf:561",
+      "caf:562",
+      "caf:563",
+      "caf:564",
+      "caf:565",
+      "caf:566",
+      "caf:567",
+      "caf:568",
+      "caf:569",
+      "caf:570",
+      "caf:571",
+      "caf:572",
+      "caf:573",
+      "caf:574",
+      "caf:575",
+      "caf:576",
+      "caf:577",
+      "caf:578",
+      "caf:579",
+      "caf:580",
+      "caf:581",
+      "caf:582",
+      "caf:583",
+      "caf:584",
+      "caf:585",
+      "caf:586",
+      "caf:587",
+      "caf:588",
+      "caf:589",
+      "caf:590",
+      "caf:591",
+      "caf:592",
+      "caf:593",
+      "caf:594",
+      "caf:595",
+      "caf:596",
+      "caf:597",
+      "caf:598",
+      "caf:599",
+      "caf:600",
+      "caf:601",
+      "caf:602",
+      "caf:603",
+      "caf:604",
+      "caf:605"
+    ],
+    "sources": [
+      "https://ghanafa.org/2025-26-access-bank-division-one-league-zone-three-fixtures-released",
+      "https://www.ghanafa.org/fixtures-released-for-2025-26-access-bank-division-one-league-zone-one?amp=1",
+      "https://ghanafa.org/fixtures-announced-for-2025-26-access-bank-division-one-league-zone-two"
+    ]
+  },
+  "irn_t1 2025/26": {
+    "bound": "2025-12-31",
+    "refs": [
+      "afc-west:51",
+      "afc-west:52",
+      "afc-west:53",
+      "afc-west:54",
+      "afc-west:55",
+      "afc-west:56",
+      "afc-west:57",
+      "afc-west:58",
+      "afc-west:59",
+      "afc-west:60",
+      "afc-west:61",
+      "afc-west:62",
+      "afc-west:63"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/2025%E2%80%9326_Persian_Gulf_Pro_League"
+    ]
+  },
+  "irn_t2 2025/26": {
+    "bound": "2025-12-31",
+    "refs": [
+      "afc-west:64",
+      "afc-west:65",
+      "afc-west:66",
+      "afc-west:67",
+      "afc-west:68",
+      "afc-west:69",
+      "afc-west:70",
+      "afc-west:71",
+      "afc-west:72",
+      "afc-west:73",
+      "afc-west:74",
+      "afc-west:75",
+      "afc-west:76",
+      "afc-west:77",
+      "afc-west:78",
+      "afc-west:79",
+      "afc-west:80",
+      "afc-west:81"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/2025%E2%80%9326_Azadegan_League"
+    ]
+  },
+  "kor_k4 2026": {
+    "bound": "2026-06-30",
+    "refs": [
+      "afc-east:469",
+      "afc-east:472",
+      "afc-east:475",
+      "afc-east:476",
+      "afc-east:480"
+    ],
+    "sources": [
+      "https://www.kfa.or.kr/layer_popup/popup_live.php?act=news_tv_detail&check_url=bGF5ZXI%3D&div_code=news&idx=27780&lang=KOR"
+    ]
+  },
+  "kor_k5 2026": {
+    "bound": "2026-06-30",
+    "refs": [
+      "afc-east:1976",
+      "afc-east:1977",
+      "afc-east:1978",
+      "afc-east:1979",
+      "afc-east:1980",
+      "afc-east:1981",
+      "afc-east:1982",
+      "afc-east:1983",
+      "afc-east:1984",
+      "afc-east:1985",
+      "afc-east:1986",
+      "afc-east:1987",
+      "afc-east:1988",
+      "afc-east:1989",
+      "afc-east:1990",
+      "afc-east:1991",
+      "afc-east:1992",
+      "afc-east:1993",
+      "afc-east:1994",
+      "afc-east:1995",
+      "afc-east:1996",
+      "afc-east:1997",
+      "afc-east:1998",
+      "afc-east:1999",
+      "afc-east:2000",
+      "afc-east:2001",
+      "afc-east:2002",
+      "afc-east:2003",
+      "afc-east:2004",
+      "afc-east:2005",
+      "afc-east:2006",
+      "afc-east:2007",
+      "afc-east:2008",
+      "afc-east:2009",
+      "afc-east:2010",
+      "afc-east:2011",
+      "afc-east:2012",
+      "afc-east:2013",
+      "afc-east:2014",
+      "afc-east:2015",
+      "afc-east:2016",
+      "afc-east:2017",
+      "afc-east:2018",
+      "afc-east:2019",
+      "afc-east:2020",
+      "afc-east:2021",
+      "afc-east:2022",
+      "afc-east:2023",
+      "afc-east:2024",
+      "afc-east:2025",
+      "afc-east:2026",
+      "afc-east:2027",
+      "afc-east:2028",
+      "afc-east:2029",
+      "afc-east:2030",
+      "afc-east:2031",
+      "afc-east:2032",
+      "afc-east:2033",
+      "afc-east:2034",
+      "afc-east:2035",
+      "afc-east:2036",
+      "afc-east:2037",
+      "afc-east:2038",
+      "afc-east:2039",
+      "afc-east:2040",
+      "afc-east:2041",
+      "afc-east:2042",
+      "afc-east:2043",
+      "afc-east:2044",
+      "afc-east:2045",
+      "afc-east:2046",
+      "afc-east:2047",
+      "afc-east:2048",
+      "afc-east:2049",
+      "afc-east:2050",
+      "afc-east:2051",
+      "afc-east:2052",
+      "afc-east:2053",
+      "afc-east:2054",
+      "afc-east:2055",
+      "afc-east:2056",
+      "afc-east:2057",
+      "afc-east:2058",
+      "afc-east:2059",
+      "afc-east:2060",
+      "afc-east:2061",
+      "afc-east:2062",
+      "afc-east:2063",
+      "afc-east:2064",
+      "afc-east:2065",
+      "afc-east:2066",
+      "afc-east:2067",
+      "afc-east:2068",
+      "afc-east:2069",
+      "afc-east:2070",
+      "afc-east:2071",
+      "afc-east:2072",
+      "afc-east:2073"
+    ],
+    "sources": [
+      "https://www.kfa.or.kr/layer_popup/popup_live.php?act=news_tv_detail&check_url=bGF5ZXI%3D&div_code=news&idx=27970"
+    ]
+  },
+  "ksa_t4 2025/26": {
+    "bound": "2025-12-31",
+    "refs": [
+      "afc-west:468",
+      "afc-west:469",
+      "afc-west:470",
+      "afc-west:471",
+      "afc-west:472",
+      "afc-west:473",
+      "afc-west:474",
+      "afc-west:475",
+      "afc-west:476",
+      "afc-west:477",
+      "afc-west:478",
+      "afc-west:479",
+      "afc-west:480",
+      "afc-west:481",
+      "afc-west:482",
+      "afc-west:483",
+      "afc-west:484",
+      "afc-west:485",
+      "afc-west:486",
+      "afc-west:487",
+      "afc-west:488",
+      "afc-west:489",
+      "afc-west:490",
+      "afc-west:491",
+      "afc-west:492",
+      "afc-west:493",
+      "afc-west:494",
+      "afc-west:495",
+      "afc-west:496",
+      "afc-west:497",
+      "afc-west:498",
+      "afc-west:499",
+      "afc-west:500",
+      "afc-west:501",
+      "afc-west:502",
+      "afc-west:503",
+      "afc-west:504",
+      "afc-west:505",
+      "afc-west:506",
+      "afc-west:507"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/2025%E2%80%9326_Saudi_Third_Division"
+    ]
+  },
+  "mdv_dpl 2026/27": {
+    "bound": "2026-06-25",
+    "refs": [
+      "afc-east:2124",
+      "afc-east:2126",
+      "afc-east:2128"
+    ],
+    "sources": [
+      "https://boalha.mv/competitions/16",
+      "https://staging.edition.mv/news/53632"
+    ]
+  },
+  "nga_t2 2025/26": {
+    "bound": "2025-12-31",
+    "refs": [
+      "caf:506",
+      "caf:507",
+      "caf:508",
+      "caf:509",
+      "caf:510",
+      "caf:511",
+      "caf:512",
+      "caf:513",
+      "caf:514",
+      "caf:515",
+      "caf:516",
+      "caf:517",
+      "caf:518",
+      "caf:519",
+      "caf:520",
+      "caf:521",
+      "caf:522",
+      "caf:523",
+      "caf:524",
+      "caf:525",
+      "caf:526",
+      "caf:527",
+      "caf:528",
+      "caf:529",
+      "caf:530",
+      "caf:531",
+      "caf:532",
+      "caf:533",
+      "caf:534",
+      "caf:535",
+      "caf:536",
+      "caf:537",
+      "caf:538",
+      "caf:539"
+    ],
+    "sources": [
+      "https://sportingtribune.com/race-for-promotion-begins-as-nnl-2025-26-season-kicks-off/"
+    ]
+  },
+  "rsa_t3 2025/26": {
+    "bound": "2025-12-31",
+    "refs": [
+      "additions:109:0",
+      "caf:290",
+      "caf:291",
+      "caf:292",
+      "caf:293",
+      "caf:294",
+      "caf:295",
+      "caf:296",
+      "caf:297",
+      "caf:298",
+      "caf:299",
+      "caf:300",
+      "caf:301",
+      "caf:302",
+      "caf:303",
+      "caf:304",
+      "caf:305",
+      "caf:306",
+      "caf:307",
+      "caf:308",
+      "caf:309",
+      "caf:345",
+      "caf:346",
+      "caf:347",
+      "caf:348",
+      "caf:349",
+      "caf:350",
+      "caf:351",
+      "caf:352",
+      "caf:353",
+      "caf:354",
+      "caf:355",
+      "caf:356",
+      "caf:357",
+      "caf:358",
+      "caf:359",
+      "caf:360",
+      "caf:361",
+      "caf:362",
+      "caf:363",
+      "caf:364",
+      "caf:365",
+      "caf:366",
+      "caf:367",
+      "caf:368",
+      "caf:369",
+      "caf:370",
+      "caf:371",
+      "caf:372",
+      "caf:373",
+      "caf:374",
+      "caf:375",
+      "caf:376",
+      "caf:377",
+      "caf:378",
+      "caf:379",
+      "caf:461",
+      "caf:462",
+      "caf:463",
+      "caf:464",
+      "caf:465",
+      "caf:466",
+      "caf:467",
+      "caf:468",
+      "caf:469",
+      "caf:470",
+      "caf:471",
+      "caf:472",
+      "caf:473"
+    ],
+    "sources": [
+      "https://farpost.co.za/2025/12/01/abc-motsepe-league-wrap-the-fight-for-psl-promotion-continues/",
+      "https://farpost.co.za/2025/11/03/kzn-side-vent-frustrations-at-match-officials/",
+      "https://grocotts.ru.ac.za/publications/GM20251128.pdf#page=27"
+    ]
+  }
+}

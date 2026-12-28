@@ -6,43 +6,17 @@ from statistics import NormalDist
 
 base = Path(__file__).parent
 JAN, JUL = '2026-01-01', '2026-07-01'
-# The active pool used for Elo. Do not give a second strength to a historical entrant.
-transitions = {('ARG',JAN):'conmebol_arg4f', ('YEM',JAN):'yem_t2',
-               ('JAM',JUL):'jam1', ('MDV',JUL):'mdv_dpl', ('VIE',JUL):'vie_v2'}
-
+# I1 now resolves all earlier overlaps, including the Greek district namesakes.
 def adjudicate(db):
-    choices = {}
-    conflicts = []
-    for start,host,i in db.execute('select start,host,club_id from overlap order by start,host,club_id'):
-        code = transitions[host,start]
-        row, = db.execute('select competition from membership where start=? and club_id=? and competition=?',
-                          (start,i,code))
-        choices[start,i] = code
-        conflicts.append([start,i,code,'edition sequence'])
-    for start,i,code in db.execute("select distinct start,club_id,retained from membership_decision"):
-        assert (start,i) not in choices or choices[start,i]==code
-        choices[start,i]=code
-    separate = set()
-    for ids, in db.execute("select candidates from review where association='GRE' order by candidates"):
-        # Same literal label in different local unions. Never collapse the club IDs.
-        unions = set()
-        for i in ids.split('|'):
-            rows = list(db.execute('select start,competition from membership where club_id=? order by start',(i,)))
-            union, = {code.split('.')[2].split('%20')[0] for s,code in rows}
-            assert union not in unions and all(code.startswith('GRE.4.') for s,code in rows)
-            unions.add(union)
-            separate.add(i)
-            conflicts.extend([s,i,code,'separate union '+union] for s,code in rows)
-    with (base/'resolutions.csv').open('w',newline='') as f:
-        w = csv.writer(f,lineterminator='\n')
-        w.writerow(['start','id','competition','basis'])
-        w.writerows(conflicts)
-    return choices, separate
+    assert not db.execute('select 1 from overlap').fetchone()
+    assert not db.execute('select 1 from review').fetchone()
+    with (base/'resolutions.csv').open() as f:
+        return {(r['start'],r['id']):r['competition'] for r in csv.DictReader(f)}
 
 def evidence(db,allocations,asia):
     # Each entry retains the exact raw source pointer. A prior is not a claim
     # about the destination group at the next opening.
-    obs = {r['ref']:r for r in db.execute('select o.*,club_id from observation o join identity using(raw_id)')}
+    obs = {r['ref']:r for r in db.execute('select o.*,coalesce(team,club_id) club_id from observation o join identity using(raw_id) left join squad_assignment using(ref)')}
     participation = set(allocations['participation'])
     fa = set(allocations['fa26'])
     assert len(fa)==293 and len(participation)==2004
@@ -83,9 +57,9 @@ def evidence(db,allocations,asia):
             record(r,'2025-12-31','CONMEBOL25')
         elif code=='jam2' and season=='2026' and '2026/02/07' in r['provenance']:
             record(r,'2026-02-07','JFF')
-        if (host,JUL) in transitions and code==transitions[host,JUL] and season in ('2026-27','2026/27'):
-            if db.execute('select 1 from membership_decision where start=? and club_id=? and retained=? and transition_date<?',(JUL,r['club_id'],code,JUL)).fetchone() or db.execute('select 1 from overlap where start=? and club_id=?',(JUL,r['club_id'])).fetchone():
-                record(r,{'JAM':'2026-05-31','MDV':'2026-06-25','VIE':'2026-06-16'}[host],host)
+        if season=='2025' and code in {'kor_k5','uzb_t1','uzb_t2','uzb_t3','kgz_t2','tjk_t2','tkm_t1','chn_cmal','vie_second','tls_lfa'}:
+            assert r['role'] in ('league','feeder') and 'https://' in r['provenance']
+            record(r,'2025-12-31','season-2025')
 
     tables = defaultdict(list)
     # Participant lists, not final standings. Keep these independent of
@@ -185,7 +159,7 @@ def domestic_form(data,start):
             continue
         rows = section['table']
         assert section['source'].startswith('https://') and len(rows)>=6
-        expected = {'PNG.1':{9},'FIJ.1':{11},'NCL.1':{9},'SOL.1':{10,11}}.get(code,{2*(len(rows)-1)})
+        expected = {'EGY.1':{len(rows)-1},'ALG.2.2':{29,30} if start==JAN else {30},'RSA.1':{28 if start==JAN else 30},'JAM.1':{39},'CAN.1':{28} if start==JAN else {9,10,11},'GHA.2.1':{28},'GHA.2.2':{28},'PNG.1':{9},'FIJ.1':{11},'NCL.1':{9},'SOL.1':{10,11}}.get(code,{2*(len(rows)-1)})
         assert {w+d+l for i,w,d,l in rows}==expected
         assert all(min(w,d,l)>=0 for i,w,d,l in rows)
         assert sum(w-l for i,w,d,l in rows)==0 and sum(d for i,w,d,l in rows)%2==0

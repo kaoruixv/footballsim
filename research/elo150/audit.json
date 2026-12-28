@@ -3,14 +3,14 @@
     "continentalGames": 194,
     "counts": {
       "bridge": 28,
-      "continental": 10,
+      "continental": 8,
       "dated": 161,
-      "domestic": 188,
-      "evidence": 3076,
+      "domestic": 365,
+      "evidence": 7960,
       "locked": 4152,
       "previous": 144,
-      "registry": 118,
-      "staged": 9619
+      "registry": 68,
+      "staged": 4610
     },
     "includingPlayoffs": 17059,
     "medianGap": 114,
@@ -21,38 +21,39 @@
     "continentalGames": 473,
     "counts": {
       "bridge": 26,
-      "continental": 10,
+      "continental": 8,
       "dated": 457,
-      "domestic": 74,
-      "evidence": 3835,
+      "domestic": 193,
+      "evidence": 8186,
       "locked": 4152,
       "previous": 107,
-      "registry": 135,
-      "staged": 8693
+      "registry": 88,
+      "staged": 4272
     },
     "includingPlayoffs": 16798,
     "medianGap": 114,
     "members": 16796,
     "spread": 67.49902458056964
   },
+  "database": "5cccabe38ca10a92577f2fee12d23049ba36e6ea3d385d917a4f3ed4cbc162d9",
   "holdout": {
     "CWC2018": {
-      "bias": -0.06846706814993721,
+      "bias": -0.05877507994772424,
       "cutoff": "2018-12-15",
       "equal_strength_mse": 0.18034889563280282,
-      "log_loss": 0.6546104311927081,
-      "mse": 0.1595022582168267,
+      "log_loss": 0.6453855920649567,
+      "mse": 0.15506069585649263,
       "n": 7,
       "training": [
         "CWC2017"
       ]
     },
     "CWC2019": {
-      "bias": -0.09611481882347647,
+      "bias": -0.10016311234151154,
       "cutoff": "2019-12-11",
       "equal_strength_mse": 0.1739054062388078,
-      "log_loss": 0.7013334299558023,
-      "mse": 0.1602237012755869,
+      "log_loss": 0.6925829380081104,
+      "mse": 0.15596028308221918,
       "n": 8,
       "training": [
         "CWC2017",
@@ -60,11 +61,11 @@
       ]
     },
     "CWC2020": {
-      "bias": -0.13983846348599985,
+      "bias": -0.13835695693492103,
       "cutoff": "2021-02-04",
       "equal_strength_mse": 0.21547069232663046,
-      "log_loss": 0.6411032059745647,
-      "mse": 0.18853891237234743,
+      "log_loss": 0.6252881194198514,
+      "mse": 0.18111166255386477,
       "n": 7,
       "training": [
         "CWC2017",
@@ -73,11 +74,11 @@
       ]
     },
     "CWC2021": {
-      "bias": -0.05070471832194116,
+      "bias": -0.040736623612333316,
       "cutoff": "2022-02-03",
       "equal_strength_mse": 0.22835534495875515,
-      "log_loss": 0.6676346001137999,
-      "mse": 0.20644974574771488,
+      "log_loss": 0.6556482153382694,
+      "mse": 0.20108304489667025,
       "n": 8,
       "training": [
         "CWC2017",
@@ -87,11 +88,11 @@
       ]
     },
     "CWC2022": {
-      "bias": -0.15681660178070086,
+      "bias": -0.15868609932985125,
       "cutoff": "2023-02-01",
       "equal_strength_mse": 0.21487820330617238,
-      "log_loss": 0.6600450831081831,
-      "mse": 0.19789726318944545,
+      "log_loss": 0.6504339773360318,
+      "mse": 0.1932428351902424,
       "n": 7,
       "training": [
         "CWC2018",
@@ -101,11 +102,11 @@
       ]
     },
     "CWC2023": {
-      "bias": -0.06400222313089923,
+      "bias": -0.0589369044916648,
       "cutoff": "2023-12-12",
       "equal_strength_mse": 0.25118497804091616,
-      "log_loss": 0.6064068685385389,
-      "mse": 0.20734560132046895,
+      "log_loss": 0.5780378693973378,
+      "mse": 0.19404407147848754,
       "n": 7,
       "training": [
         "CWC2018",
@@ -116,11 +117,11 @@
       ]
     },
     "CWC2025": {
-      "bias": 0.08873505074967321,
+      "bias": 0.08487680976087927,
       "cutoff": "2025-06-14",
       "equal_strength_mse": 0.1865079365079365,
-      "log_loss": 0.628417495500835,
-      "mse": 0.15488007743336601,
+      "log_loss": 0.6150350006711229,
+      "mse": 0.14893424922515366,
       "n": 63,
       "training": [
         "CWC2020",
@@ -131,11 +132,11 @@
       ]
     },
     "ICC2024": {
-      "bias": 0.12200725026942985,
+      "bias": 0.10393990945991267,
       "cutoff": "2024-09-22",
       "equal_strength_mse": 0.17589877316111413,
-      "log_loss": 0.5732528398112681,
-      "mse": 0.14189947861761973,
+      "log_loss": 0.5622884220513575,
+      "mse": 0.13770330628030708,
       "n": 5,
       "training": [
         "CWC2019",
@@ -146,11 +147,11 @@
       ]
     },
     "ICC2025": {
-      "bias": -0.0568367629150495,
+      "bias": -0.060043042179243264,
       "cutoff": "2025-09-14",
       "equal_strength_mse": 0.20165896925728263,
-      "log_loss": 0.5570983197856296,
-      "mse": 0.1336918784849098,
+      "log_loss": 0.5355082385952,
+      "mse": 0.1236785449026424,
       "n": 5,
       "training": [
         "CWC2020",
@@ -164,81 +165,96 @@
     "R6Control": {
       "control": 0.1930142899378984,
       "editions": 2,
-      "model": 0.1600843556178803,
+      "model": 0.15735327308584376,
       "mseDifference95": [
-        -0.11489081790092061,
-        -0.013645020536276357
+        -0.12828959899810996,
+        -0.013866056347100439
       ],
       "n": 21
     },
     "crossConfederation": {
-      "bias": 0.0024753100383377987,
+      "bias": 0.0005682453711368545,
       "editions": 9,
       "equal_strength_mse": 0.19356499288972814,
-      "log_loss": 0.6275220212357224,
-      "mse": 0.160228346894623,
+      "log_loss": 0.6118395942111742,
+      "mse": 0.15310865405257562,
       "mseDifference95": [
-        -0.03953326376659994,
-        -0.02338064810273304
+        -0.047441544861244515,
+        -0.02903401397775011
       ],
       "n": 104,
       "reliability": [
         {
-          "actual": 0.23529411764705882,
-          "n": 17,
-          "predicted": 0.3719548981230577
+          "actual": 0.0,
+          "n": 3,
+          "predicted": 0.29016003597896894
         },
         {
-          "actual": 0.35714285714285715,
-          "n": 28,
-          "predicted": 0.45215697580013753
+          "actual": 0.21428571428571427,
+          "n": 21,
+          "predicted": 0.3497996013562432
         },
         {
-          "actual": 0.6060606060606061,
-          "n": 33,
-          "predicted": 0.5467963062562131
+          "actual": 0.45652173913043476,
+          "n": 23,
+          "predicted": 0.4551667452062779
         },
         {
-          "actual": 0.76,
-          "n": 25,
-          "predicted": 0.6402820900164994
+          "actual": 0.5769230769230769,
+          "n": 26,
+          "predicted": 0.5548617413557182
         },
         {
-          "actual": 1.0,
-          "n": 1,
-          "predicted": 0.7076088086495214
+          "actual": 0.7391304347826086,
+          "n": 23,
+          "predicted": 0.6541344114768769
+        },
+        {
+          "actual": 0.875,
+          "n": 8,
+          "predicted": 0.7230373582528151
         }
       ]
     },
     "pooledControl": {
-      "control": 0.16251568322920537,
+      "control": 0.15498389907395504,
       "editions": 9,
-      "model": 0.160228346894623,
+      "model": 0.15310865405257562,
       "mseDifference95": [
-        -0.004590608657668914,
-        0.0003936142629330553
+        -0.0037080447193602044,
+        0.0005264714199049292
+      ],
+      "n": 104
+    },
+    "previousScale": {
+      "control": 0.160228346894623,
+      "editions": 9,
+      "model": 0.15310865405257562,
+      "mseDifference95": [
+        -0.00859695402620809,
+        -0.005410845576543447
       ],
       "n": 104
     }
   },
   "independentEra": {
     "CWC2011": {
-      "bias": -0.024963227098659446,
+      "bias": -0.021922819283737578,
       "cutoff": "2011-12-08",
       "equal_strength_mse": 0.1895737115716033,
-      "log_loss": 0.6863998934880219,
-      "mse": 0.18418668500615198,
+      "log_loss": 0.682752140054594,
+      "mse": 0.18245647839290655,
       "n": 8,
       "training": [
         "CWC2010"
       ]
     },
     "CWC2012": {
-      "bias": -0.1226591267966034,
+      "bias": -0.11184657764475106,
       "cutoff": "2012-12-06",
       "equal_strength_mse": 0.2435052223986498,
-      "log_loss": 0.6500580058874111,
-      "mse": 0.22857311155450202,
+      "log_loss": 0.6422148457475024,
+      "mse": 0.22466988689490244,
       "n": 8,
       "training": [
         "CWC2010",
@@ -246,11 +262,11 @@
       ]
     },
     "CWC2013": {
-      "bias": 0.08168524964225007,
+      "bias": 0.09345289210983904,
       "cutoff": "2013-12-11",
       "equal_strength_mse": 0.21277365029155063,
-      "log_loss": 0.6041675227301404,
-      "mse": 0.17477793817103293,
+      "log_loss": 0.5830282185956054,
+      "mse": 0.1647909172836381,
       "n": 8,
       "training": [
         "CWC2010",
@@ -259,11 +275,11 @@
       ]
     },
     "CWC2014": {
-      "bias": -0.010988233560751362,
+      "bias": -0.03508432510283124,
       "cutoff": "2014-12-10",
       "equal_strength_mse": 0.09426842789290082,
-      "log_loss": 0.6950690553757449,
-      "mse": 0.09456551753105057,
+      "log_loss": 0.6985860263992709,
+      "mse": 0.09606418776167565,
       "n": 8,
       "training": [
         "CWC2010",
@@ -273,11 +289,11 @@
       ]
     },
     "CWC2015": {
-      "bias": 0.0773578249093742,
+      "bias": 0.07479983203254204,
       "cutoff": "2015-12-10",
       "equal_strength_mse": 0.23597358901149798,
-      "log_loss": 0.5987318844923843,
-      "mse": 0.20355027648066656,
+      "log_loss": 0.5793438596147955,
+      "mse": 0.19457691430204815,
       "n": 8,
       "training": [
         "CWC2010",
@@ -288,11 +304,11 @@
       ]
     },
     "CWC2016": {
-      "bias": 0.11030569247743166,
+      "bias": 0.11567387537570759,
       "cutoff": "2016-12-08",
       "equal_strength_mse": 0.1654235277314453,
-      "log_loss": 0.5926290423177152,
-      "mse": 0.13792251119225155,
+      "log_loss": 0.5787391172555972,
+      "mse": 0.1315182965079356,
       "n": 8,
       "training": [
         "CWC2011",
@@ -306,73 +322,92 @@
       "n": 0
     },
     "crossConfederation": {
-      "bias": 0.0020825197346640988,
+      "bias": 0.002818214029033609,
       "editions": 6,
       "equal_strength_mse": 0.19441119427183123,
-      "log_loss": 0.6399222151174393,
-      "mse": 0.17372175184373784,
+      "log_loss": 0.628770056992678,
+      "mse": 0.16844796549094704,
       "mseDifference95": [
-        -0.0321942822010193,
-        -0.008939947683913678
+        -0.040658277411172665,
+        -0.010766876075289188
       ],
       "n": 45,
       "reliability": [
         {
-          "actual": 0.0,
-          "n": 1,
-          "predicted": 0.3748558752415607
+          "actual": 0.21428571428571427,
+          "n": 7,
+          "predicted": 0.37071478500289234
         },
         {
-          "actual": 0.3125,
-          "n": 16,
-          "predicted": 0.44740195894047274
+          "actual": 0.35,
+          "n": 10,
+          "predicted": 0.4492375810981583
         },
         {
-          "actual": 0.6363636363636364,
-          "n": 22,
-          "predicted": 0.5513818443932207
+          "actual": 0.625,
+          "n": 20,
+          "predicted": 0.5572415156506053
         },
         {
           "actual": 0.75,
-          "n": 6,
-          "predicted": 0.6237664695000227
+          "n": 8,
+          "predicted": 0.6426213437099441
         }
       ]
     },
     "pooledControl": {
-      "control": 0.17439207541424112,
+      "control": 0.1686472372971318,
       "editions": 6,
-      "model": 0.17372175184373784,
+      "model": 0.16844796549094704,
       "mseDifference95": [
-        -0.0036822792913528616,
-        0.0022939382726645903
+        -0.0030990939324632683,
+        0.002510484478553416
+      ],
+      "n": 45
+    },
+    "previousScale": {
+      "control": 0.17372175184373784,
+      "editions": 6,
+      "model": 0.16844796549094704,
+      "mseDifference95": [
+        -0.00888344400292708,
+        -0.0018269283913755097
       ],
       "n": 45
     }
   },
-  "sha256": {
-    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-integration/research/elo150/allocations.json": "4cb356d592fa39f8d89e15b2496b5fbc4332f21c2b35230637d195d02055e7f4",
-    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-integration/research/elo150/backtest.py": "6c89885ea9c82214a26f368241e938866be42473e554cd4959c77b9d8cb5168e",
-    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-integration/research/elo150/brazil.csv": "8bb8c5e5ce086b4af73bc8e74ff6351459019164c8293e625a477913e2d179fb",
-    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-integration/research/elo150/continental.json": "1b0860831c9cf3b8970655e6cd38cbcf9eb5c91c3d7ee1d4a9a16cca66fcaf96",
-    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-integration/research/elo150/domestic-form.json": "1e16df79d0935d8877518171928e9641200c094f0c56a7ee58e6501e99d45bfc",
-    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-integration/research/elo150/domestic.json": "75e71a8558eafce0bd936cf979eade70004d45ba78bc83f2037fa9166cea18d9",
-    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-integration/research/elo150/earlier.py": "16ad225e8ad1e5b0bccef2c4834e8b7abd3dbb12555783423f7b5bb5fbb2b853",
-    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-integration/research/elo150/entrants.txt": "95d30a64f8f7638be0b1c9110cf3c5d4fe4a0b0ad3efbbf81b775da539f1bf53",
-    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-integration/research/elo150/evidence.py": "20f6a14656b150e4e4657da2549579bc2ef6aa43b37564d804e55f3511ec179f",
-    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-integration/research/elo150/first-round.csv": "cf59aeeb4122cdefa607fed1439c312637cf802475c074dfb983bd1d7b4ff44f",
-    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-integration/research/elo150/results.py": "b7920a2a13132e9dea0182f4f6608911c4384cd1b08f36a08558b01527dd3727",
-    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-integration/research/elo150/wdl.csv": "d242b08372f5976e93c30542cca966b1b19d0aae339ec99225f1473f29012ebc",
-    "ELO-V8-EXCEPTIONS.json": "bda15f3ac7f46212d42daf70b6948377133dfdffb02234c493201163380a6dd9",
+  "regional": {
     "research/afc-east/region.json": "73c0b714db6d09b23137247caf00e6d32a2f6372c8ded2a52a1cbfc6d0c6d53a",
     "research/afc-west/regional.json": "6684840f81d467d29e1ef6b7e1e35b16f5f9c6c0f88f82755bf1c49773f2f972",
     "research/caf/caf.json": "b832e6f6b717a3e74392e1f32700893211aa0573255a1699138fcf5b61565be3",
     "research/conmebol/archive.json": "169a0b30776da4c9b4464cc33499923930ffaa2e71238d111c3b411b4edaca6e",
-    "research/db150/FootballSim-1.5.0.sqlite": "5cccabe38ca10a92577f2fee12d23049ba36e6ea3d385d917a4f3ed4cbc162d9",
-    "research/db150/revisions.txt": "fa50b5a4300e48bf7e8a1b5750a9061b1d71c771b8ec180a5074a1e851b1c2fc",
     "research/global-clubs/ofc/delta.json": "ea7bbdaa3fca9d2d0afff43375d1e255ce76a58bd997ebb612061666d2495976",
     "research/uefa-east/members.jsonl": "eb45aa55ca63236e5c166e4e1edd795967ab7154284fd892fcf1dce40e0b5538",
-    "research/west/west.json": "01ef48fe060682aa5681d68f9a1e615d91cd539b0a5287d9304469b39e1883bf",
+    "research/west/west.json": "01ef48fe060682aa5681d68f9a1e615d91cd539b0a5287d9304469b39e1883bf"
+  },
+  "sha256": {
+    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/allocations.json": "4cb356d592fa39f8d89e15b2496b5fbc4332f21c2b35230637d195d02055e7f4",
+    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/backtest.py": "73fdfaae472f7517d56689926b161e34ba19ee259214a589d4e003896e9ba39d",
+    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/brazil.csv": "8bb8c5e5ce086b4af73bc8e74ff6351459019164c8293e625a477913e2d179fb",
+    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/continental.json": "1b0860831c9cf3b8970655e6cd38cbcf9eb5c91c3d7ee1d4a9a16cca66fcaf96",
+    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/domestic-form.json": "2b1def60586bc53bde1e3a524d1e20ad9d53dace2169cc20c2dd8a8e122a262c",
+    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/domestic.json": "be1ba744305074823969350dba153b3e560006ecef3841b5dd9fab1e0ab250d4",
+    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/earlier.py": "16ad225e8ad1e5b0bccef2c4834e8b7abd3dbb12555783423f7b5bb5fbb2b853",
+    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/entrants.txt": "95d30a64f8f7638be0b1c9110cf3c5d4fe4a0b0ad3efbbf81b775da539f1bf53",
+    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/evidence.py": "9aaec8735342631464fea27af97c82aad7d928adabc029536bdfab6d9d4c2219",
+    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/first-round.csv": "cf59aeeb4122cdefa607fed1439c312637cf802475c074dfb983bd1d7b4ff44f",
+    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/norway.json": "389d4dd7e147cb88945b0f49395cbac4470a9fea978e64d0146b23864896e630",
+    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/panels.csv": "3486ad83e6dd6d7f1121d22b61366b207ca8915121ba9b7965f2a6fb128abc0c",
+    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/registers.csv": "68f2cbc01caa50fedb1e7de7816220a4a112b0e3216730e3fc007614aed61e76",
+    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/registers.json": "97ded2a53c82cb5851e9c6c32f4b830dca95436e693e3b3ab01a1af87b74e1f8",
+    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/registers.py": "690de013b75b7ef9997f917931b62c1e2a142a9411dc591e0c9e67f144dd0f33",
+    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/resolutions.csv": "7fc962d1ed68db49ac1efeeaa861baa31fd6a08c84f4ad65f67224328093c304",
+    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/results.py": "bdcebe0a3418c89a7479561d1b805ff68064230dcbac79c20ac749bdab70316b",
+    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/seasons.json": "92d87530d53b639254af0415c1755de73a0e00f048805cd8379f233aadf5bc49",
+    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/snapshot.py": "b0a2a2e0cd183047ba39a94a805af0d78664455f579d04ea4f9b22533fc970fe",
+    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/tiers.py": "01c60841085ce72efaa1e76196b2a2a7e4d596526a087b2bfc66493ff2632e68",
+    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/wdl.csv": "d242b08372f5976e93c30542cca966b1b19d0aae339ec99225f1473f29012ebc",
+    "ELO-V8-EXCEPTIONS.json": "bda15f3ac7f46212d42daf70b6948377133dfdffb02234c493201163380a6dd9",
     "src/engine/club/eloRatingsV8.json": "cd3eac4f4193de237763d6ec611b72c836d849cbae6822b7b2c246eedb7c95dc",
     "src/engine/club/global/database.json": "5af9c9def5b5e7fe76931d6dd7f25f3f6b9064fc4a2f89813e92b95961e434d2",
     "src/engine/club/reserveIdentities.json": "4783c3b0dd2db498cd9cf68af2ccd7079fab4cb98bb7ca9e3a918ea9e5e572c0"
