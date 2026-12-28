@@ -56,13 +56,14 @@ const templates: Record<string, Template> = {
   FRO: { title: 'Løgmanssteypið', summer: true, semi: true }
 }
 
-// Expanded AFC competition; excluded from legacy catalogues and UEFA-only
-// automatic selection. The championship is not a Korea Cup or AFC route.
+// Expanded AFC cups; excluded from legacy catalogues and UEFA-only
+// automatic selection. Neither is the senior national cup or an AFC route.
 export function afcCupEntries(start:Start) {
-  return start==='2026-07-01'?[{
+  return [{competition:'UAE.LeagueCup',title:'ADIB Cup',season:season(start==='2026-01-01'?2025:2026),
+    status:'generated' as const,tier:null,teams:0,results:0,elo:0,ties:0},...(start==='2026-07-01'?[{
     competition:'KOR.K34Championship',title:'K3–K4 Championship',season:'2026',
     status:'generated' as const,tier:null,teams:0,results:0,elo:0,ties:0
-  }]:[]
+  }]:[])]
 }
 
 export function cupEntries(start: Start) {
@@ -79,6 +80,8 @@ const policies:Record<string,Pick<CupRule,'draw'|'late'|'minHostGap'>>={
   SCO:{late:{round:32,source:'top'}}
 }
 export function cupDefinition(code: string, start?: Start, c4=true): CupRule | undefined {
+  if(c4&&code==='UAE.LeagueCup')return {generated:true,calendar:'winter',from:['UAE.1'],
+    rounds:['02-20','03-20','05-02'].map(on=>({on,legs:1 as const,directKicks:true}))}
   if(c4&&code==='KOR.K34Championship'&&start==='2026-07-01')return {
     generated:true,calendar:'summer',from:['KOR.3','KOR.4'],
     rounds:['05-05','05-27','06-13','08-15','09-19'].map(on=>({on,legs:1 as const}))

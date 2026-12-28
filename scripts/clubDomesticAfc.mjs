@@ -139,5 +139,30 @@ try {
   assert(regional.every(c=>nextJfl.table.some(r=>r.club===c.id)))
   clubEngine.validate(JSON.parse(JSON.stringify(expanded)),expanded.start,expanded.settings)
   console.log('PASS season-specific Korean and Japanese admission gates, regional rollover and saves')
+  for(const start of [jan,jul]){
+    const settings=resolveSelection({'UAE.LeagueCup':'detailed'},start)
+    const initial=create(await db.load(start,settings),41,settings,opts)
+    if(start===jan)assert(ed(initial,'UAE.LeagueCup','2025-26').deferred)
+    const ae=apply(initial,{type:'advance',through:'2028-07-01'})
+    for(const y of ['2026-27','2027-28']){
+      const cup=ed(ae,'UAE.LeagueCup',y)
+      assert(cup.complete&&cup.champion&&cup.table.length===14)
+      assert.equal(cup.fixtures.length,49)
+      const phase=cup.fixtures.filter(f=>f.stage==='league')
+      assert.equal(phase.length,42)
+      for(const row of cup.table){
+        assert.equal(row.played,6)
+        const games=phase.filter(f=>f.home===row.club||f.away===row.club)
+        assert.equal(games.filter(f=>f.home===row.club).length,3)
+        assert.equal(new Set(games.map(f=>f.home===row.club?f.away:f.home)).size,6)
+      }
+      assert(cup.table.slice(0,4).every((r,i)=>cup.fixtures.some(f=>f.stage==='QF'&&f.home===r.club&&f.away===cup.table[7-i].club&&f.directKicks)))
+      assert(cup.fixtures.filter(f=>f.stage==='SF').every(f=>cup.table.findIndex(r=>r.club===f.home)<cup.table.findIndex(r=>r.club===f.away)))
+      assert(cup.fixtures.find(f=>f.stage==='final').neutral)
+      assert(!cup.movements.length)
+    }
+    clubEngine.validate(JSON.parse(JSON.stringify(ae)),ae.start,ae.settings)
+  }
+  console.log('PASS UAE ADIB Cup format, balanced opponents, seeded knockout, both anchors and save validation')
 
 } finally{globalThis.fetch=originalFetch;await server.close()}

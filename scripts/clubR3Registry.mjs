@@ -44,8 +44,8 @@ try {
     const catalogue=new Set([...index.competitions,...generatedEntries(start)].map(p=>p.competition))
     const missing=registry.baselineCatalogueRows.filter(r=>r.start===start&&!catalogue.has(r.competition))
     assert.deepEqual(missing,[])
-    assert.equal(generatedEntries(start,true).length-generatedEntries(start).length,start==='2026-07-01'?44:37)
-    for(const code of ['KSA.1','KSA.2','BRA.1','BRA.2','EGY.1','EGY.2','KOR.1','KOR.2','TUN.1'])assert(generatedEntries(start,true).some(e=>e.competition===code))
+    assert.equal(generatedEntries(start,true).length-generatedEntries(start).length,start==='2026-07-01'?45:38)
+    for(const code of ['UAE.LeagueCup','KSA.1','KSA.2','BRA.1','BRA.2','EGY.1','EGY.2','KOR.1','KOR.2','TUN.1'])assert(generatedEntries(start,true).some(e=>e.competition===code))
     if(start==='2026-07-01')for(const code of ['CHN.1','CHN.2','PNG.1'])assert(generatedEntries(start,true).some(e=>e.competition===code))
     console.log('PASS catalogue',start,catalogue.size)
   }

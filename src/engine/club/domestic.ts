@@ -12,7 +12,7 @@ import { senior } from './eligibility'
 import {rememberTable} from './phases'
 import { finishOrder, promotion } from './progression'
 import { Calendar, day, editionKey, season, validDate, warning } from './calendar'
-import { resolveSlot, roundRobin, standings, emptyRow, unique, type Outcome } from './formats'
+import { resolveSlot, roundRobin, leaguePhase, standings, emptyRow, unique, type Outcome } from './formats'
 import { check, shuffle } from './match'
 import type { CupRule, Draw, Edition, LeagueRule, Pack, Pairing } from './types'
 
@@ -730,8 +730,41 @@ function koreanLowerChampionship(cal:Calendar,p:Pack,year:number,leagues:Map<str
   return e
 }
 
+// 2026/27 ADIB Cup: all 14 top-flight clubs play six distinct opponents,
+// exactly three home and three away, then rank-seeded single-leg knockouts.
+function emiratesLeagueCup(cal:Calendar,p:Pack,year:number,leagues:Map<string,Edition>,rule:CupRule){
+  const league=leagues.get('UAE.1')
+  const ids=league?.table?.map(r=>r.club)??Object.keys(league?.clubs??{})
+  const e=cal.open(p.competition,p.title,season(year),ids)
+  if(year<2026||ids.length!==14){
+    e.deferred=true
+    warning(e,'Earlier knockout edition or complete top-flight membership unavailable; no earlier bracket inferred.')
+    return e
+  }
+  warning(e,'2026/27 six-match league phase and seeded knockouts; future draws and dates projected. No AFC nomination.')
+  const pairs=leaguePhase(ids,6,cal.input.seed,editionKey(e)+'/draw')
+  const dates=['09-19','10-10','10-31','11-14','12-05','01-16']
+  for(const [i,round] of pairs.entries())for(const g of round)
+    cal.game(e,{...g,stage:'league',round:i+1,date:(i===5?year+1:year)+'-'+dates[i]})
+  e.table=standings(ids,e.fixtures,{}, {order:['gd','gf','won','discipline']},cal.input.seed,editionKey(e))
+  if(e.fixtures.some(f=>!f.score))return e
+  const ranked=e.table.slice(0,8).map(r=>r.club)
+  const q=cal.round(e,'QF',ranked.slice(0,4).map((home,i)=>({home,away:ranked[7-i]})),(year+1)+'-'+rule.rounds[0].on,1,false,true)
+  if(!q)return e
+  const semifinal=[[q[0],q[3]],[q[1],q[2]]].map(pair=>{
+    const [home,away]=pair.sort((a,b)=>ranked.indexOf(a)-ranked.indexOf(b))
+    return {home,away}
+  })
+  const sf=cal.round(e,'SF',semifinal,(year+1)+'-'+rule.rounds[1].on,1,false,true)
+  if(!sf)return e
+  const final=cal.tie(e,'final',sf[0],sf[1],(year+1)+'-'+rule.rounds[2].on,1,true,undefined,undefined,true)
+  if(final){e.champion=final.winner;e.complete=true}
+  return e
+}
+
 export function definedCup(cal: Calendar, p: Pack, year: number, leagues: Map<string, Edition>, rule: CupRule,
   previous = new Map<string, Edition>(), european?:ReadonlySet<string>) {
+  if(p.competition==='UAE.LeagueCup')return emiratesLeagueCup(cal,p,year,leagues,rule)
   if(p.competition==='KOR.K34Championship')return koreanLowerChampionship(cal,p,year,leagues,rule)
   const first = year === Number(p.season.slice(0, 4))
   const summer = rule.calendar === 'summer'
