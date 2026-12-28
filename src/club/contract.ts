@@ -17,7 +17,8 @@ export type Row = {
   played: number; won: number; drawn: number; lost: number; gf: number; ga: number;
   gd: number; points: number; adjustment: number;
 };
-export type ClubPreview = {id:string;name:string;crest?:'png'|'svg'};
+// The catalogue projection must preserve identity holds, even without a full profile.
+export type ClubPreview = {id:string;name:string;crest?:'png'|'svg';identityReview?:boolean};
 export type Entry = {
   members?: ClubPreview[];
   competition: string; title: string; tier: number | null; season: string;

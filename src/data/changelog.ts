@@ -12,7 +12,7 @@ export interface UpdateLogEntry {
   highlights: UpdateLogItem[];
 }
 
-export const CURRENT_APP_VERSION = '1.5.1';
+export const CURRENT_APP_VERSION = '1.5.2';
 export const UPDATE_LOG_STORAGE_KEY = 'chronicle_pitch_last_seen_version';
 
 export function formatVersionBadge(version: string): string {
@@ -20,7 +20,12 @@ export function formatVersionBadge(version: string): string {
 }
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
-  {version:CURRENT_APP_VERSION,date:'Dec 2026',title:'Lightweight club simulation and league browsing',highlights:[
+  {version:CURRENT_APP_VERSION,date:'Dec 2026',title:'Club artwork, grounds and match navigation',highlights:[
+    {tag:'DATA',text:'Expanded club and competition artwork mappings, sourced stadium references and club profiles.'},
+    {tag:'FIX',text:'Club association screens use modern names, including Russia, without changing historical national identities.'},
+    {tag:'FIX',text:'Preserve match list position when editing club results and restore the active competition context on reload.'},
+  ]},
+  {version:'1.5.1',date:'Dec 2026',title:'Lightweight club simulation and league browsing',highlights:[
     {tag:'ENGINE',text:'Choose Lightweight or Detailed by competition. Both calculate tactics; lightweight saves scores and available scorers, while old detailed match reports are automatically compacted.'},
     {tag:'UI',text:'Browse competitions by confederation, expand countries with their flags and add parallel divisions such as Serie C together or individually.'},
     {tag:'FIX',text:'Return from Watch Match to the fixture you just watched in the club schedule.'},

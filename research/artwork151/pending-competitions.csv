@@ -1,0 +1,77 @@
+code,title,role
+AFC.challenge,"AFC Challenge League",playable
+AFC.elite,"AFC Champions League Elite",playable
+AFC.two,"AFC Champions League Two",playable
+ALG.3.ce,"Inter-Régions – CE",feeder
+ALG.3.cw,"Inter-Régions – CW",feeder
+ALG.3.e,"Inter-Régions – E",feeder
+ALG.3.se,"Inter-Régions – SE",feeder
+ALG.3.sw-a,"Inter-Régions – SW-A",feeder
+ALG.3.sw-b,"Inter-Régions – SW-B",feeder
+ALG.3.w,"Inter-Régions – W",feeder
+ALG.Cup,"Coupe d’Algérie",playable
+ALG.Supercup,"Supercoupe d’Algérie",playable
+ANG.Supercup,"Supertaça de Angola",playable
+ARG.Cup,"Copa Argentina",playable
+ARG.SuperCup,"Supercopa Argentina",playable
+ARG.Trophy,"Trofeo de Campeones",playable
+BOL.Cup,"Copa Bolivia",playable
+CAF.cc,"CAF Confederation Cup",playable
+CAF.cl,"CAF Champions League",playable
+CAN.Cup,"Canadian Championship",playable
+CCAF.cc,"Concacaf Champions Cup",playable
+CHI.Cup,"Copa Chile",playable
+CHI.LeagueCup,"Copa de la Liga",playable
+CHI.SuperCup,"Supercopa de Chile",playable
+CHN.2,"China League One",playable
+CHN.3,"China League Two",playable
+COL.Cup,"Copa Colombia",playable
+COL.SuperCup,"Superliga de Colombia",playable
+CZE.4.a,"4. ČFL A — feeder pool",feeder
+CZE.4.b,"4. ČFL B — feeder pool",feeder
+CZE.4.c,"4. ČFL C — feeder pool",feeder
+CZE.4.d,"4. MSL D — feeder pool",feeder
+CZE.4.e,"4. MSL E — feeder pool",feeder
+CZE.4.f,"4. MSL F — feeder pool",feeder
+ECU.Cup,"Copa Ecuador",playable
+ECU.SuperCup,"Supercopa Ecuador",playable
+EGY.3.1a,"Second Division B – Group 1A",feeder
+EGY.3.1b,"Second Division B – Group 1B",feeder
+EGY.3.2a,"Second Division B – Group 2A",feeder
+EGY.3.2b,"Second Division B – Group 2B",feeder
+EGY.3.3a,"Second Division B – Group 3A",feeder
+EGY.3.3b,"Second Division B – Group 3B",feeder
+EGY.Cup,"Egypt Cup",playable
+EGY.LeagueCup,"Egypt Capital Cup",playable
+EGY.Supercup,"Egyptian Super Cup",playable
+FIFA.ic,"FIFA Intercontinental Cup",playable
+GHA.Cup,"MTN FA Cup",playable
+GHA.Supercup,"Champion of Champions",playable
+JPN.LeagueCup,"Levain Cup",playable
+KOR.Cup,"Korea Cup",playable
+KOR.K34Championship,"K3–K4 Championship",playable
+KSA.Cup,"King's Cup",playable
+KSA.Supercup,"Saudi Super Cup",playable
+MAR.3,"Championnat National Amateur",feeder
+NZL.3.canterbury,"Canterbury Premiership",playable
+NZL.3.central,"Central League 2",playable
+NZL.3.nelson,"Nelson League",playable
+NZL.3.otago,"Southern Premier League",playable
+NZL.Cup,"Chatham Cup",playable
+OFC.cl,"OFC Men's Champions League",playable
+PAR.Cup,"Copa Paraguay",playable
+PAR.SuperCup,"Supercopa Paraguay",playable
+PER.Cup,"Copa de la Liga",playable
+PER.SuperCup,"Supercopa Peruana",playable
+RSA.LeagueCup,"Carling Knockout",playable
+RSA.MTN8,"MTN8",playable
+TAN.2,"NBC Championship",feeder
+TAN.Supercup,"Community Shield",playable
+TUN.3.1,"Ligue Amateur 1 – Group 1",feeder
+TUN.3.2,"Ligue Amateur 1 – Group 2",feeder
+TUN.3.3,"Ligue Amateur 1 – Group 3",feeder
+TUN.3.4,"Ligue Amateur 1 – Group 4",feeder
+URU.Cup,"Copa AUF Uruguay",playable
+URU.SuperCup,"Supercopa Uruguaya",playable
+USA.USLCup,"USL Cup",playable
+VEN.Cup,"Copa Venezuela",playable

@@ -2,7 +2,7 @@
 Run with the original C0 sqlite archive. No fuzzy matching or fixture inference.
 Existing runtime IDs are the source catalogue's stable IDs.
 """
-import collections, csv, gzip, html, json, pathlib, re, sqlite3, sys
+import collections, csv, gzip, html, json, pathlib, re, sqlite3, sys, subprocess
 root=pathlib.Path(__file__).resolve().parents[1]
 # Apply additive reviewed batches without requiring the private C0 archives.
 refresh=sys.argv[1:]==['--add-observations']
@@ -36,7 +36,7 @@ def local_city(s):
     return parts[0] if all(clean(p) for p in parts) else None
 if refresh:
     existing={k:v for path in root.glob('club-data/profiles/records/*.json') for k,v in json.loads(path.read_text()).items()}
-    assert clubs.keys()==existing.keys()
+    assert clubs.keys()<=existing.keys()
     for id,c in clubs.items():
         assert all(c[field]==existing[id][field] for field in ('name','association'))
         c.update(existing[id])
@@ -171,3 +171,5 @@ coverage['reviewedIdentityClubs']=sum(bool(c.get('identityEvidence')) for c in c
 coverage['topFlight']=counts(set().union(*topflight.values()))
 (out/'coverage.json').write_text(json.dumps(coverage,indent=2)+'\n')
 print(coverage)
+# Reapply exact-ID regional observations and runtime profile stubs after the core refresh.
+subprocess.run([sys.executable,str(root/'scripts/importRegionalProfiles.py')],check=True)

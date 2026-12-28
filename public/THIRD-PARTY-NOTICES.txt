@@ -836,3 +836,81 @@ Club profile supplemental data (R6):
 - Reviewed venue associations and history link to the relevant club or
   stadium operator. Rounded stadium coordinate references are reused from
   the existing FootballSim national venue catalogue. No new crest artwork.
+
+----------------------------------------
+
+Club identification marks (1.5.2 artwork update)
+
+The marks below are sourced from Wikimedia Commons and identified there as PD-textlogo or PD-simple. Club trademarks remain with their respective owners; displayed solely for identification, without implying affiliation or endorsement. See source pages for original details.
+
+0844fb41016948e07b83.png — Jeonbuk Hyundai Motors FC — Commons PD-textlogo
+https://commons.wikimedia.org/wiki/File:Jeonbuk_Hyundai_Motors_FC_logotype.png
+
+0a520d9b4364cd27213e.png — Ydlp19 — Commons PD-textlogo
+https://commons.wikimedia.org/wiki/File:FC_TIAMO_Hirakata_Logo.svg
+
+1e3e2e72adb7761500de.png — FC Machida Zelvia — Commons PD-textlogo
+https://commons.wikimedia.org/wiki/File:FC_Machida_Zelvia_(logo).svg
+
+249cdb1c2c90ab9e28fc.png — Gamba Osaka — Commons PD-textlogo
+https://commons.wikimedia.org/wiki/File:Gamba_Osaka_logo_2021.png
+
+2d209f670aac85f257af.png — Tractor Sports Club — PD-simple
+https://commons.wikimedia.org/wiki/File:Tractor-logo.svg
+
+37a05838c5ffa0be6509.png — Al-Qadsiah Saudi Football Club — PD-simple
+https://commons.wikimedia.org/wiki/File%3AAl-Qadsiah_Logo.svg
+
+49f6d0b10ef597e5efd5.png — Qatar SC — PD-simple
+https://commons.wikimedia.org/wiki/File%3AQSC-Emblem-RGB.svg
+
+4ef26944abb7ece13e71.png — Al-Orobah Saudi Football Club — PD-simple
+https://commons.wikimedia.org/wiki/File%3AAl-Orobah_Logo.svg
+
+648f39a7bf0f5392f4bb.png — Birkenhead United AFC — PD-textlogo
+https://commons.wikimedia.org/wiki/File%3ABirkenhead_United_AFC.png
+
+77e76d378f233f0f168e.png — Solomon Kings FC — PD-textlogo
+https://commons.wikimedia.org/wiki/File%3ASolomon_Kings_FC_logo.png
+
+80cff37b2ed71a1c3551.png — FC Seoul — Commons PD-textlogo
+https://commons.wikimedia.org/wiki/File:FC_Seoul_logotype.png
+
+859d33b3f1311c55154f.png — Vissel Kobe — Commons PD-textlogo
+https://commons.wikimedia.org/wiki/File:Vissel_Kobe_logo.svg
+
+89ca09e445f9e68d9f4a.png — Unknown, via FC Shirts United — PD-textlogo
+https://commons.wikimedia.org/wiki/File%3ABa_FC_Logo.png
+
+a34fc5923008ef8b9062.png — Al-Hazem SC — PD-simple
+https://commons.wikimedia.org/wiki/File%3AAl-Hazem_SC_logo.png
+
+ab683df9e7466a46bc9c.png — Tochigi City FC — Commons PD-textlogo
+https://commons.wikimedia.org/wiki/File:Tochigi_City_FC_Logo.svg
+
+aedd627dd4559579acbd.png — FC Tokyo — Commons PD-textlogo
+https://commons.wikimedia.org/wiki/File:FC_Tokyo_(logo).svg
+
+b01355ebfa9b5bebca96.png — FC Osaka — Commons PD-textlogo
+https://commons.wikimedia.org/wiki/File:FC_Osaka_(logo).svg
+
+e31351918c0418ccd8a9.png — Azul Claro Numazu — Commons PD-textlogo
+https://commons.wikimedia.org/wiki/File:Azul_Claro_Numazu_(logo).svg
+
+e901e4fe76b820a02b54.png — Al-Najma — PD-simple
+https://commons.wikimedia.org/wiki/File%3AAl-Najmah_SC_Logo.svg
+
+2d1fff3b59c41dcaf786.png — Mouloudia Club Oranais — Commons PD-textlogo (simple geometry or lettering). Club trademarks retained. Identification only.
+https://commons.wikimedia.org/wiki/File:MC_Oran_-_logo.png
+
+92e3a20df12ec3bc1d43.png — MSTR Chief xXx — Commons PD-textlogo (simple geometry or lettering). Club trademarks retained. Identification only.
+https://commons.wikimedia.org/wiki/File:Durban_City_FC.png
+
+a425a1ed63510cd21556.png — Choukri DMC — Commons PD-textlogo (simple geometry or lettering). Club trademarks retained. Identification only.
+https://commons.wikimedia.org/wiki/File:Logo_MC_Alger_1921.png
+
+a9f3b9b70d1c624094ac.png — WAF — Commons PD-textlogo (simple geometry or lettering). Club trademarks retained. Identification only.
+https://commons.wikimedia.org/wiki/File:WAF_Logo.jpg
+
+cb2a9b987d892b2f9352.png — Wydad AC — Commons PD-textlogo (simple geometry or lettering). Club trademarks retained. Identification only.
+https://commons.wikimedia.org/wiki/File:Wydad_Athletic_Club_logo.svg

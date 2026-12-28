@@ -1,5 +1,5 @@
 import {useEffect,useMemo,useState} from 'react'
-import {ALL_NATION_LIST} from '../../data/nations'
+import {modernAssociation} from '../../data/nations'
 import {NationFlag} from '../../components/NationFlag'
 import {CompetitionLogo} from '../../components/CompetitionLogo'
 import {view} from '../bridge'
@@ -25,9 +25,10 @@ export function EntityDetails({target,scope}:{target:Exclude<EntityTarget,{kind:
   }
   const g=target.ground
   return <div className="grid gap-2 pt-3 text-sm">
-    <p>{[g.city,g.country].filter(Boolean).join(', ')||'Location unknown'}</p>
+    <p>{[g.city??g.listedLocation,g.country].filter(Boolean).join(', ')||'Location unknown'}</p>
     <p>Capacity: {g.capacity?.toLocaleString()??'Unknown'}</p>
     {g.coordinates&&<p>Approx. coordinates: {g.coordinates.join(', ')}</p>}
+    {g.referenceLocator&&<p className="text-xs text-muted">Listed reference{g.referenceEdition&&' · '+g.referenceEdition}{g.referenceDate&&' · recorded '+g.referenceDate}; venue use and capacity are not verified for the selected date.</p>}
     <a className="text-accent-ink underline" href={g.source} target="_blank" rel="noreferrer">Venue source ↗</a>
     {g.capacitySource&&<a className="text-accent-ink underline" href={g.capacitySource} target="_blank" rel="noreferrer">Capacity source ↗</a>}
   </div>
@@ -53,7 +54,7 @@ function CompetitionDetails({target,scope}:{target:Extract<EntityTarget,{kind:'c
   const [selected,setSelected]=useState(target.season)
   const edition=editions.find(e=>e.season===(selected??editions.at(-1)?.season))
   const code=target.code.split('.')[0]
-  const association=ALL_NATION_LIST.find(n=>n.code===code)
+  const association=modernAssociation(code)
   return <div className="grid gap-3 pt-3">
     <div className="flex items-center gap-2"><CompetitionLogo code={target.code} size={32}/><span className="text-muted text-xs">{target.code}</span>{association&&<AssociationLink code={code} label={association.name}/>}</div>
     {editions.length>0&&<label className="flex flex-wrap items-center gap-2">Edition <select className="fm-control" aria-label="Linked competition season" value={selected??editions.at(-1)?.season} onChange={e=>setSelected(e.target.value)}>
@@ -67,7 +68,7 @@ function CompetitionDetails({target,scope}:{target:Extract<EntityTarget,{kind:'c
   </div>
 }
 function AssociationDetails({code,scope}:{code:string;scope:ProfileScope}){
-  const nation=ALL_NATION_LIST.find(n=>n.code===code)
+  const nation=modernAssociation(code)
   const catalogue=useCatalogue(scope,true)
   const loaded=scope.timeline?.snapshot.packs??[]
   const entries=[...new Map([...(catalogue?.competitions??[]),...loaded].map(e=>[e.competition,e])).values()]

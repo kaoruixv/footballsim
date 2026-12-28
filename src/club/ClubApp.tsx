@@ -4,7 +4,8 @@ import {combinedRequest} from './combinedClient';
 import {calendarView,type ClubView} from './calendarView';
 import type {CombinedJob} from './combined.worker';
 import {projectionJob} from './projectionJob';
-import {useEffect, useRef, useState} from 'react';
+import {useEffect, useLayoutEffect, useRef, useState} from 'react';
+import {clearEditResume,readEditResume} from './editResume';
 import {ClubDatabase} from './database';
 import {branch, change, commit, create, list, currentEloPolicy, readClubBackup, resume, prepareLevel, prepareSimulation, type Summary, type Timeline} from './saves';
 import {Selection} from './Selection';
@@ -19,6 +20,9 @@ export function ClubApp({modes,national,timelineId,combined=false}:{modes:React.
   const [db,setDB]=useState<ClubDatabase>();
   const [saves,setSaves]=useState<Summary[]>([]);
   const [timeline,setTimeline]=useState<ClubView>();
+  const [editResume,setEditResume]=useState(()=>readEditResume(combined));
+  const attemptedResume=useRef(false);
+  const editScroll=useRef<number|undefined>(undefined);
   const [nationalSession,setNationalSession]=useState<Timeline>();
   const [error,setError]=useState('');
   const [progress,setProgress]=useState<TimelineProgress>({label:'Preparing timeline'});
@@ -52,6 +56,20 @@ export function ClubApp({modes,national,timelineId,combined=false}:{modes:React.
     }
   },[timeline]);
 
+  // Resume only from an edit checkpoint; an ordinary reload still opens
+  // the timeline chooser. The save transaction remains the source of truth.
+  useEffect(()=>{
+    if(!db||!editResume||attemptedResume.current)return;
+    attemptedResume.current=true;
+    void run(()=>combined?shared({kind:'open',id:editResume.id}):background({id:editResume.id}));
+  },[db,editResume]);
+  useLayoutEffect(()=>{
+    if(editScroll.current!==undefined&&timeline){
+      window.scrollTo(0,editScroll.current);
+      editScroll.current=undefined;
+    }
+  },[timeline]);
+
   // Publish only after the transaction commits. A failed operation leaves the
   // last good edition, clock and random seed visible together.
   async function run(task:()=>Promise<ClubView>,showWorkshop?:(source:Timeline)=>void) {
@@ -73,6 +91,8 @@ export function ClubApp({modes,national,timelineId,combined=false}:{modes:React.
       }
     } catch (e) {
       session.take();
+      editScroll.current=undefined;
+      if(!timeline&&editResume){clearEditResume(combined);setEditResume(undefined);}
       setError(e instanceof Error?e.message:'Could not save this club timeline.');
     }
     locked.current=false;
@@ -175,7 +195,7 @@ export function ClubApp({modes,national,timelineId,combined=false}:{modes:React.
     </div>}
     {timeline?.snapshot.simulation&&timeline.snapshot.simulation.state.options.realRosters===undefined&&
       <p className="mb-3 rounded-lg border border-line bg-surface p-3">Legacy timeline: previously generated player records are preserved for replay. Start a new club timeline to use dated real rosters only.</p>}
-    {active?<Competition modes={modes} national={national} timelineId={timelineId} key={active.id+String(!!active.snapshot.simulation)} db={db} timeline={active} busy={busy}
+    {active?<Competition modes={modes} national={national} timelineId={timelineId} key={active.id+String(!!active.snapshot.simulation)} db={db} timeline={active} busy={busy} editResume={editResume?.id===active.id?editResume:undefined}
       nationalContent={nationalSession?<FullNationalMode source={nationalSession} busy={busy} error={error}
         back={closeNational}
         update={world=>run(()=>shared({kind:'nationalChange',id:nationalSession.id,revision:nationalSession.revision,world}),setNationalSession)}
@@ -199,6 +219,7 @@ export function ClubApp({modes,national,timelineId,combined=false}:{modes:React.
       }}
       loadWorkshop={show=>run(()=>shared({kind:'workshop',id:active.id,revision:active.revision}),show)}
       back={()=>{
+        clearEditResume(combined);setEditResume(undefined);
         if(combined)session.take();
         else session.releaseClub();
         setTimeline(undefined);setNationalSession(undefined);setError('');window.scrollTo(0,0);
@@ -206,6 +227,7 @@ export function ClubApp({modes,national,timelineId,combined=false}:{modes:React.
       fork={name=>run(()=>active.combinedStart?
         shared({kind:'fork',id:active.id,revision:active.revision,name,destination:crypto.randomUUID()}):commit(branch(active,name)))}
       act={action=>run(async()=>{
+        if(action.type==='edit')editScroll.current=window.scrollY;
         const timeline=active;
         if(action.type==='level')action=await prepareLevel(timeline,action,db);
         if(timeline.combinedStart)return shared({kind:'change',id:timeline.id,revision:timeline.revision,action});
@@ -223,7 +245,7 @@ export function ClubApp({modes,national,timelineId,combined=false}:{modes:React.
         setProgress({label:"Saving timeline"});
         return commit(next);
       })}/>:
-      <Selection db={db} saves={saves} busy={busy} open={id=>run(()=>combined?shared({kind:'open',id}):background({id}))} combined={combined}
+      <Selection db={db} saves={saves} busy={busy} open={id=>{clearEditResume(combined);setEditResume(undefined);return run(()=>combined?shared({kind:'open',id}):background({id}))}} combined={combined}
         backup={async(id)=>{try{
           const raw=await readClubBackup(id);
           const url=URL.createObjectURL(new Blob([JSON.stringify(raw)],{type:'application/json'}));

@@ -18,6 +18,12 @@ export const ALL_NATION_LIST: Nation[] = [
   ...OFC_NATIONS,
 ];
 
+// Club catalogues use present-day association codes, which historical teams can reuse.
+const modernAssociations = new Map(ALL_NATION_LIST.filter(n => !n.isHistorical).map(n => [n.code, n]));
+export function modernAssociation(code: string | undefined): Nation | undefined {
+  return code ? modernAssociations.get(code) : undefined;
+}
+
 export function createBaseNations(): Record<string, Nation> {
   const map: Record<string, Nation> = {};
   for (const nation of ALL_NATION_LIST) {

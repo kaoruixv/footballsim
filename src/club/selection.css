@@ -127,8 +127,12 @@
   padding:10px calc(var(--gutter) + 108px) 10px var(--gutter);color:var(--color-heading)
 }
 .division-bundle summary::-webkit-details-marker{display:none}
-.division-bundle summary svg{flex:none;color:var(--color-muted)}
-.division-bundle details[open] summary svg{transform:rotate(180deg)}
+.division-bundle summary>svg{flex:none;color:var(--color-muted)}
+.division-bundle details[open] summary>svg{transform:rotate(180deg)}
+.division-bundle-label{min-width:0}
+.division-artwork{width:38px;height:38px;display:grid;place-items:center;flex:none;color:var(--color-muted)}
+.division-artwork-grid{grid-template-columns:repeat(2,18px);grid-auto-rows:18px;gap:2px;align-content:center}
+.division-artwork .competition-logo{margin:0;padding:2px;box-shadow:0 1px 3px #0013}
 .division-bundle summary strong{font-size:15px;overflow-wrap:anywhere}
 .division-bundle small{display:block;color:var(--color-muted);font-size:12px}
 .division-bundle>.fm-btn{position:absolute;top:12px;right:var(--gutter);min-height:44px;font-size:12px}
@@ -198,6 +202,10 @@
   .competition-pick{gap:8px;padding:12px 8px 12px var(--gutter)}
   .competition-label strong{font-size:14px}
   .competition-line .competition-logo{max-width:34px;max-height:34px}
+  .division-bundle summary{gap:6px;padding-right:calc(var(--gutter) + 96px)}
+  .division-artwork{width:34px;height:34px}
+  .division-artwork-grid{grid-template-columns:repeat(2,16px);grid-auto-rows:16px}
+  .division-artwork-grid .competition-logo{max-width:16px;max-height:16px}
   .crest-stack{max-width:56px}
   .crest-stack .club-crest{width:21px!important;height:21px!important}
   .setup-launch .fm-btn{font-size:12px;padding-inline:8px;gap:5px}

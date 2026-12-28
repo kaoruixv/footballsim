@@ -1,13 +1,15 @@
 import type {Fixture} from '../contract';
 import {useEffect,useState} from 'react';
+import {validClub} from '../database';
 export type GroundLink={venue:string;from?:string;until?:string;kind:'home'|'shared'|'temporary'|'former'};
-export type Ground={name:string;city?:string;country?:string;capacity?:number;capacitySource?:string;coordinates?:[number,number];coordinateSource?:string;source:string};
+type ReferenceEvidence={source:string;referenceLocator?:string;referenceEdition?:string;referenceDate?:string;referenceScope?:string};
+export type Ground=ReferenceEvidence&{name:string;listedLocation?:string;city?:string;country?:string;capacity?:number;capacitySource?:string;coordinates?:[number,number];coordinateSource?:string};
 export type Profile={id:string;name:string;association:string;crest?:'png'|'svg';founded?:number;city?:string;groundObservation?:string;
   matchVenues?:{competition:string;source:string;matches:{away:string;date:string;name:string}[]};
   history?:{source:string;seasons:{season:string;league:string;place:number}[]};
   honours?:{source:string;titles:string[]};
   referenceSquad?:{source:string;date:string;players:{player:string;position:string}[]};
-  identitySource?:{url:string;path:string;kind:string};identityEvidence?:{field:'founded'|'city';url:string;path:string}[];providerGrounds?:Ground[];grounds?:GroundLink[];squads?:Record<string,{list?:'senior'|'reference';observations?:boolean}>};
+  identitySource?:{url:string;path:string;kind:string};identityEvidence?:{field:'founded'|'city';url:string;path:string}[];providerGrounds?:Ground[];regionalGrounds?:Ground[];reportedGrounds?:Ground[];locationObservations?:({location:string}&ReferenceEvidence)[];grounds?:GroundLink[];squads?:Record<string,{list?:'senior'|'reference';observations?:boolean}>};
 export type ProfileData={profile?:Profile;venues:Record<string,Ground>};
 async function read<T>(path:string,signal:AbortSignal):Promise<T>{
   const res=await fetch(import.meta.env.BASE_URL+'club-profiles/'+path,{signal});
@@ -15,8 +17,9 @@ async function read<T>(path:string,signal:AbortSignal):Promise<T>{
   return res.json();
 }
 export async function loadProfile(id:string,signal:AbortSignal):Promise<ProfileData>{
-  if(!/^[a-f0-9]{20}$/.test(id))return {venues:{}};
-  const records=await read<Record<string,Profile>>('records/'+id.slice(0,2)+'.json',signal);
+  if(!validClub(id))return {venues:{}};
+  const prefix=/^[a-f0-9]{20}$/.test(id)?id.slice(0,2):'other';
+  const records=await read<Record<string,Profile>>('records/'+prefix+'.json',signal);
   const profile=records[id];
   if(profile?.id!==id)return {venues:{}};
   const venues=profile.grounds?.length?(await read<{venues:Record<string,Ground>}>('verified-grounds.json',signal)).venues:{};

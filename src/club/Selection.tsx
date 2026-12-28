@@ -1,14 +1,16 @@
 import {isFeederOnly} from '../engine/club/domesticExpansion'
 import {LeaguePresets} from './LeaguePresets'
 import {useEffect, useMemo, useState} from 'react';
-import {Plus, X, Check, Globe2, Search, SlidersHorizontal, ArrowRight, ChevronDown} from 'lucide-react';
+import {Plus, X, Check, Globe2, Search, SlidersHorizontal, ArrowRight, ChevronDown, Layers} from 'lucide-react';
 import {catalogueForDate, lastCombinedDate, starts, type Catalogue, type Entry, type Level, type Settings, type Start} from './contract';
 import {generatedEntries, validDate, type ClubDatabase} from './database';
 import {hasFormat, opensLater, uefaBundle, resolveSelection} from './bridge';
 import {ClubLink,ClubProfileProvider} from './profiles/context';
 import {CompetitionLogo} from '../components/CompetitionLogo';
+import competitionArtwork from '../data/competitionLogos.json';
+import {bundledCrest} from './Crest';
 import {NationFlag} from '../components/NationFlag';
-import {ALL_NATION_LIST} from '../data/nations';
+import {modernAssociation} from '../data/nations';
 import type {Confederation} from '../types';
 import './selection.css';
 import {playableClubSave,type Summary} from './saves';
@@ -30,13 +32,12 @@ function isEuropean(code:string) {
   return uefaBundle.some(member=>member===code);
 }
 
-const nations=new Map(ALL_NATION_LIST.map(n=>[n.code,n]));
 const regions:Record<Confederation | 'FIFA',string>={
   UEFA:'UEFA', AFC:'AFC', CAF:'CAF', CONCACAF:'CCAF', CONMEBOL:'CONM', OFC:'OFC', FIFA:'FIFA',
 };
 const regionCodes=new Map(Object.entries(regions).map(([name,code])=>[code,name]));
 function regionFor(code:string) {
-  return nations.get(code)?.confederation??regionCodes.get(code);
+  return modernAssociation(code)?.confederation??regionCodes.get(code);
 }
 const levelNames:Record<Level,string>={background:'Lightweight',detailed:'Detailed','database-only':'Database only'};
 const major=new Set(['ENG.1','ESP.1','GER.1','ITA.1','FRA.1']);
@@ -48,7 +49,7 @@ function normalize(text:string) {
 function Crests({entry,match}:{entry:Entry;match?:string}) {
   const members=entry.members??[];
   const featuredClub=members.find(c=>c.id===match);
-  const sample=members.filter(c=>c.crest&&c!==featuredClub).slice(0,featuredClub?2:3);
+  const sample=members.filter(c=>(c.crest||bundledCrest(c))&&c!==featuredClub).slice(0,featuredClub?2:3);
   if(featuredClub)sample.unshift(featuredClub);
   if(!sample.length)return null;
   return <span className="crest-stack">
@@ -68,6 +69,19 @@ function parallelDivisions<T extends Entry>(items:T[]) {
     groups.set(key,group);
   }
   return [...groups.values()];
+}
+
+// Only show genuinely shared artwork as the group mark. Where regional
+// organisers have different marks, show a labelled sample of division artwork.
+export function DivisionArtwork({items}:{items:Entry[]}) {
+  const files:Readonly<Record<string,string>>=competitionArtwork;
+  const mapped=items.filter(e=>Object.hasOwn(files,e.competition));
+  const unique=[...new Map(mapped.map(e=>[files[e.competition],e.competition])).values()];
+  const shared=mapped.length===items.length&&unique.length===1;
+  const title=shared?'Shared division artwork':unique.length?'Division artwork (sample)':'Group artwork unavailable';
+  return <span aria-hidden="true" title={title} className={'division-artwork '+(unique.length>1?'division-artwork-grid':'')}>
+    {!unique.length?<Layers size={24}/>:unique.slice(0,4).map(code=><CompetitionLogo key={code} code={code} size={unique.length>1?18:34}/>)}
+  </span>;
 }
 
 function divisionTitle(items:Entry[]) {
@@ -229,7 +243,7 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
         // A cup follows tier one and precedes every feeder group.
         if(code!=='UEFA')items.sort((a,b)=>(a.tier??1.5)-(b.tier??1.5)||
           a.competition.localeCompare(b.competition,undefined,{numeric:true}));
-        return {code,items,nation:nations.get(code),count:items.filter(e=>settings[e.competition]).length};
+        return {code,items,nation:modernAssociation(code),count:items.filter(e=>settings[e.competition]).length};
       });
       return [{name,countries}];
     });
@@ -299,7 +313,8 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
       <details open={!!search}>
         <summary>
           <ChevronDown size={16}/>
-          <span><strong>{title}</strong>
+          <DivisionArtwork items={items}/>
+          <span className="division-bundle-label"><strong>{title}</strong>
             <small>{items.length} divisions{count?' · '+count+' selected':''}</small>
           </span>
         </summary>

@@ -1,0 +1,629 @@
+{
+  "baseline": "9d09de36",
+  "competition": "BLR.2",
+  "anchors": [
+    "2026-01-01",
+    "2026-07-01"
+  ],
+  "researchDate": "2026-12-28",
+  "directory": "https://stat.football.by/stat/belarus/2026_1/teams/",
+  "scopeNote": "All 18 matched exact opening IDs by current 2026 directory and local club names. ABFF federation site inaccessible in previous pass; specialist Football.by directory is secondary, not an official capacity certificate. Capacity recorded only as provider-listed; no dated tenure inferred. Match reports and venue-switch observations are separate; observations after an opening anchor cannot establish that anchor’s home venue. Keep older provider listings if no authoritative reason to remove; conflicting values must be labelled, not silently harmonized. Club city is a stable identity field, not a claim about where all matches take place. Primary club report corroboration present where found, not universal. No simulation input, roster, fixtures, ratings, or crest changes.",
+  "rows": [
+    {
+      "id": "393d723fd2e1f01854c3",
+      "name": "FC Asipóvičy",
+      "association": "BLR",
+      "city": "Osipovichi",
+      "country": "Belarus",
+      "citySource": "https://stat.football.by/stat/belarus/2026_1/teams/37/",
+      "citySourceScope": "2026 league directory listed club or home location; club city not necessarily all home match venues",
+      "seasonListedGrounds": [
+        {
+          "name": "Yunost Stadium",
+          "sourceName": "Юность",
+          "city": "Osipovichi",
+          "country": "Belarus",
+          "capacity": 1300,
+          "source": "https://stat.football.by/stat/belarus/2026_1/teams/37/",
+          "sourceKind": "specialist local league directory (Football.by)",
+          "sourceSeason": "2026",
+          "observedAt": "2026-12-28",
+          "scope": "season-listed home ground; not dated tenure, exclusive venue, or match-level evidence"
+        }
+      ],
+      "matchObservations": []
+    },
+    {
+      "id": "4e7d8800b3f108177539",
+      "name": "FC Astraviéc",
+      "association": "BLR",
+      "city": "Ostrovets",
+      "country": "Belarus",
+      "citySource": "https://stat.football.by/stat/belarus/2026_1/teams//1244/",
+      "citySourceScope": "2026 league directory listed club or home location; club city not necessarily all home match venues",
+      "seasonListedGrounds": [
+        {
+          "name": "ASK Stadion",
+          "sourceName": "АСК «Стадион»",
+          "city": "Ostrovets",
+          "country": "Belarus",
+          "capacity": 1008,
+          "source": "https://stat.football.by/stat/belarus/2026_1/teams//1244/",
+          "sourceKind": "specialist local league directory (Football.by)",
+          "sourceSeason": "2026",
+          "observedAt": "2026-12-28",
+          "scope": "season-listed home ground; not dated tenure, exclusive venue, or match-level evidence"
+        }
+      ],
+      "matchObservations": []
+    },
+    {
+      "id": "64758b13010b5b6b1a87",
+      "name": "FC Minsk-2",
+      "association": "BLR",
+      "city": "Minsk",
+      "country": "Belarus",
+      "citySource": "https://stat.football.by/stat/belarus/2026_1/teams//470/",
+      "citySourceScope": "2026 league directory listed club or home location; club city not necessarily all home match venues",
+      "seasonListedGrounds": [
+        {
+          "name": "KFP FC Minsk",
+          "sourceName": "КФП ФК «Минск»",
+          "city": "Minsk",
+          "country": "Belarus",
+          "source": "https://stat.football.by/stat/belarus/2026_1/teams//470/",
+          "sourceKind": "specialist local league directory (Football.by)",
+          "sourceSeason": "2026",
+          "observedAt": "2026-12-28",
+          "scope": "season-listed home ground; not dated tenure, exclusive venue, or match-level evidence"
+        },
+        {
+          "name": "FC Minsk Stadium",
+          "sourceName": "стадион ФК «Минск»",
+          "city": "Minsk",
+          "country": "Belarus",
+          "capacity": 2957,
+          "source": "https://stat.football.by/stat/belarus/2026_1/teams//470/",
+          "sourceKind": "specialist local league directory (Football.by)",
+          "sourceSeason": "2026",
+          "observedAt": "2026-12-28",
+          "scope": "season-listed home ground; not dated tenure, exclusive venue, or match-level evidence"
+        }
+      ],
+      "matchObservations": [
+        {
+          "date": "2026-06-06",
+          "name": "KFP FC Minsk",
+          "city": "Minsk",
+          "country": "Belarus",
+          "source": "https://1liga.by/tur-10-2026/",
+          "scope": "match venue or reported venue change only",
+          "notes": "Dated league match report; nominal home against Bumprom."
+        }
+      ],
+      "additionalSources": [
+        {
+          "source": "https://fcisloch.by/show.asp?t=nazvanie",
+          "kind": "official FC Isloch stadium page (venue used by Isloch; undated description)",
+          "notes": "FC Minsk Stadium described as accommodating 3000 spectators, versus 2957 in Football.by season directory. Conflicting capacities; do not silently select one."
+        }
+      ]
+    },
+    {
+      "id": "7266130f09c0fbdaf8f0",
+      "name": "FC Sluck-2024",
+      "association": "BLR",
+      "city": "Slutsk",
+      "country": "Belarus",
+      "citySource": "https://stat.football.by/stat/belarus/2026_1/teams/40/",
+      "citySourceScope": "2026 league directory listed club or home location; club city not necessarily all home match venues",
+      "seasonListedGrounds": [
+        {
+          "name": "City Stadium",
+          "sourceName": "Городской",
+          "city": "Slutsk",
+          "country": "Belarus",
+          "capacity": 1896,
+          "source": "https://stat.football.by/stat/belarus/2026_1/teams/40/",
+          "sourceKind": "specialist local league directory (Football.by)",
+          "sourceSeason": "2026",
+          "observedAt": "2026-12-28",
+          "scope": "season-listed home ground; not dated tenure, exclusive venue, or match-level evidence"
+        },
+        {
+          "name": "State College Stadium",
+          "sourceName": "стадион госколледжа",
+          "city": "Slutsk",
+          "country": "Belarus",
+          "capacity": 1160,
+          "source": "https://stat.football.by/stat/belarus/2026_1/teams/40/",
+          "sourceKind": "specialist local league directory (Football.by)",
+          "sourceSeason": "2026",
+          "observedAt": "2026-12-28",
+          "scope": "season-listed home ground; not dated tenure, exclusive venue, or match-level evidence"
+        }
+      ],
+      "matchObservations": [
+        {
+          "date": "2026-08-29",
+          "name": "City Stadium",
+          "city": "Slutsk",
+          "country": "Belarus",
+          "source": "https://1liga.by/tur-22-2026/",
+          "scope": "match venue or reported venue change only",
+          "notes": "Dated league match report; Slutsk-2024 nominal home against Bumprom."
+        }
+      ]
+    },
+    {
+      "id": "8c8d03add9afd173b36f",
+      "name": "Uni X Labs (Minsk)",
+      "association": "BLR",
+      "city": "Minsk",
+      "country": "Belarus",
+      "citySource": "https://stat.football.by/stat/belarus/2026_1/teams/1359/",
+      "citySourceScope": "2026 league directory listed club or home location; club city not necessarily all home match venues",
+      "seasonListedGrounds": [
+        {
+          "name": "Dinamo-Yuni Stadium",
+          "sourceName": "Динамо-Юни",
+          "city": "Minsk",
+          "country": "Belarus",
+          "capacity": 5200,
+          "source": "https://stat.football.by/stat/belarus/2026_1/teams/1359/",
+          "sourceKind": "specialist local league directory (Football.by)",
+          "sourceSeason": "2026",
+          "observedAt": "2026-12-28",
+          "scope": "season-listed home ground; not dated tenure, exclusive venue, or match-level evidence"
+        }
+      ],
+      "matchObservations": [
+        {
+          "date": "2026-11-04",
+          "name": "Dinamo-Yuni Stadium",
+          "city": "Minsk",
+          "country": "Belarus",
+          "source": "https://dinamo-minsk.by/press-centr/news/20262/noyabr11/nichya-s-yuni-iks-labs",
+          "scope": "match venue or reported venue change only",
+          "notes": "Official opponent club match report; Uni X Labs nominal home, Dinamo reserves shared venue."
+        }
+      ],
+      "additionalSources": [
+        {
+          "source": "https://dinamo-minsk.by/bolelshhikam/abonementy",
+          "kind": "official Dinamo Minsk club 2026 season ticket page",
+          "notes": "Dinamo-Yuni venue exists and hosts some matches; page concerns senior team, not proof of reserve club opening venue."
+        },
+        {
+          "source": "https://by.tribuna.com/football/1113087799-na-stadyyone-dynamayuni-zamyanili-gazon/",
+          "kind": "secondary article reporting ABFF announcement",
+          "notes": "Reports 5200 capacity and reserve-team use of Dinamo-Yuni. This is indirect federation evidence, not direct federation-source access."
+        }
+      ]
+    },
+    {
+      "id": "947cbbe3e82ace806da5",
+      "name": "FC Órša",
+      "association": "BLR",
+      "city": "Orsha",
+      "country": "Belarus",
+      "citySource": "https://stat.football.by/stat/belarus/2026_1/teams/35/",
+      "citySourceScope": "2026 league directory listed club or home location; club city not necessarily all home match venues",
+      "seasonListedGrounds": [
+        {
+          "name": "City Stadium",
+          "sourceName": "Городской стадион",
+          "city": "Orsha",
+          "country": "Belarus",
+          "capacity": 2582,
+          "source": "https://stat.football.by/stat/belarus/2026_1/teams/35/",
+          "sourceKind": "specialist local league directory (Football.by)",
+          "sourceSeason": "2026",
+          "observedAt": "2026-12-28",
+          "scope": "season-listed home ground; not dated tenure, exclusive venue, or match-level evidence"
+        }
+      ],
+      "matchObservations": []
+    },
+    {
+      "id": "971d6a1489fdfed4b31a",
+      "name": "FC Slónim-2017",
+      "association": "BLR",
+      "city": "Slonim",
+      "country": "Belarus",
+      "citySource": "https://stat.football.by/stat/belarus/2026_1/teams/475/",
+      "citySourceScope": "2026 league directory listed club or home location; club city not necessarily all home match venues",
+      "seasonListedGrounds": [
+        {
+          "name": "Yunost Stadium",
+          "sourceName": "Юность",
+          "city": "Slonim",
+          "country": "Belarus",
+          "capacity": 2220,
+          "source": "https://stat.football.by/stat/belarus/2026_1/teams/475/",
+          "sourceKind": "specialist local league directory (Football.by)",
+          "sourceSeason": "2026",
+          "observedAt": "2026-12-28",
+          "scope": "season-listed home ground; not dated tenure, exclusive venue, or match-level evidence"
+        }
+      ],
+      "matchObservations": []
+    },
+    {
+      "id": "9f0425f6a4b01e44648d",
+      "name": "FC Hómieĺ-2",
+      "association": "BLR",
+      "city": "Gomel",
+      "country": "Belarus",
+      "citySource": "https://stat.football.by/stat/belarus/2026_1/teams/768/",
+      "citySourceScope": "2026 league directory listed club or home location; club city not necessarily all home match venues",
+      "seasonListedGrounds": [
+        {
+          "name": "Lokomotiv Stadium (artificial pitch)",
+          "sourceName": "Локомотив (искусст. поле)",
+          "city": "Gomel",
+          "country": "Belarus",
+          "source": "https://stat.football.by/stat/belarus/2026_1/teams/768/",
+          "sourceKind": "specialist local league directory (Football.by)",
+          "sourceSeason": "2026",
+          "observedAt": "2026-12-28",
+          "scope": "season-listed home ground; not dated tenure, exclusive venue, or match-level evidence"
+        }
+      ],
+      "matchObservations": []
+    },
+    {
+      "id": "a97917fbcb560fe4070a",
+      "name": "FC Salihórsk",
+      "association": "BLR",
+      "city": "Soligorsk",
+      "country": "Belarus",
+      "citySource": "https://stat.football.by/stat/belarus/2026_1/teams/1460/",
+      "citySourceScope": "2026 league directory listed club or home location; club city not necessarily all home match venues",
+      "seasonListedGrounds": [
+        {
+          "name": "Shakhtyor Stadium (artificial pitch)",
+          "sourceName": "Шахтер (искусст. поле)",
+          "city": "Soligorsk",
+          "country": "Belarus",
+          "capacity": 2045,
+          "source": "https://stat.football.by/stat/belarus/2026_1/teams/1460/",
+          "sourceKind": "specialist local league directory (Football.by)",
+          "sourceSeason": "2026",
+          "observedAt": "2026-12-28",
+          "scope": "season-listed home ground; not dated tenure, exclusive venue, or match-level evidence"
+        }
+      ],
+      "matchObservations": []
+    },
+    {
+      "id": "ac8e4f9d98f84c1c75ad",
+      "name": "FC Smarhóń",
+      "association": "BLR",
+      "city": "Smorgon",
+      "country": "Belarus",
+      "citySource": "https://stat.football.by/stat/belarus/2026_1/teams/8/",
+      "citySourceScope": "2026 league directory listed club or home location; club city not necessarily all home match venues",
+      "seasonListedGrounds": [
+        {
+          "name": "Yunost Stadium",
+          "sourceName": "Юность",
+          "city": "Smorgon",
+          "country": "Belarus",
+          "capacity": 2625,
+          "source": "https://stat.football.by/stat/belarus/2026_1/teams/8/",
+          "sourceKind": "specialist local league directory (Football.by)",
+          "sourceSeason": "2026",
+          "observedAt": "2026-12-28",
+          "scope": "season-listed home ground; not dated tenure, exclusive venue, or match-level evidence"
+        }
+      ],
+      "matchObservations": []
+    },
+    {
+      "id": "aed2c8c68b9dd892284f",
+      "name": "BATE-2 (Barýsaŭ)",
+      "association": "BLR",
+      "city": "Borisov",
+      "country": "Belarus",
+      "citySource": "https://stat.football.by/stat/belarus/2026_1/teams//462/",
+      "citySourceScope": "2026 league directory listed club or home location; club city not necessarily all home match venues",
+      "seasonListedGrounds": [
+        {
+          "name": "City Stadium",
+          "sourceName": "Городской стадион",
+          "city": "Borisov",
+          "country": "Belarus",
+          "capacity": 5402,
+          "source": "https://stat.football.by/stat/belarus/2026_1/teams//462/",
+          "sourceKind": "specialist local league directory (Football.by)",
+          "sourceSeason": "2026",
+          "observedAt": "2026-12-28",
+          "scope": "season-listed home ground; not dated tenure, exclusive venue, or match-level evidence"
+        }
+      ],
+      "matchObservations": [
+        {
+          "date": "2026-04-10",
+          "name": "Olympiysky sports complex (artificial pitch)",
+          "city": "Minsk",
+          "country": "Belarus",
+          "source": "https://stat.football.by/stat/belarus/2026_1/2/1/",
+          "scope": "match venue or reported venue change only",
+          "notes": "Dated league protocol; BATE-2 nominal home against Smorgon in Minsk, not their club city."
+        }
+      ]
+    },
+    {
+      "id": "b0b621cbafcf17624b4c",
+      "name": "SKA-1938 (Minsk)",
+      "association": "BLR",
+      "city": "Minsk",
+      "country": "Belarus",
+      "citySource": "https://stat.football.by/stat/belarus/2026_1/teams/43/",
+      "citySourceScope": "2026 league directory listed club or home location; club city not necessarily all home match venues",
+      "seasonListedGrounds": [
+        {
+          "name": "RTsOP-Stayki Stadium",
+          "sourceName": "РЦОП-Стайки",
+          "city": "Minsk",
+          "country": "Belarus",
+          "capacity": 1500,
+          "source": "https://stat.football.by/stat/belarus/2026_1/teams/43/",
+          "sourceKind": "specialist local league directory (Football.by)",
+          "sourceSeason": "2026",
+          "observedAt": "2026-12-28",
+          "scope": "season-listed home ground; not dated tenure, exclusive venue, or match-level evidence"
+        }
+      ],
+      "matchObservations": [
+        {
+          "date": "2026-10-10",
+          "name": "RTsOR-BGU",
+          "city": "Minsk",
+          "country": "Belarus",
+          "source": "https://fcvolna-pinsk.by/event/ska-1938-minsk-molodechno-2018/",
+          "scope": "match venue or reported venue change only",
+          "notes": "Volna official club site league event directory; SKA nominal home against Molodechno, additional ground."
+        }
+      ]
+    },
+    {
+      "id": "c21eaf73d7efd2b96344",
+      "name": "Dynáma-2 (Minsk)",
+      "association": "BLR",
+      "city": "Minsk",
+      "country": "Belarus",
+      "citySource": "https://stat.football.by/stat/belarus/2026_1/teams/463/",
+      "citySourceScope": "2026 league directory listed club or home location; club city not necessarily all home match venues",
+      "seasonListedGrounds": [
+        {
+          "name": "Dinamo-Yuni Stadium",
+          "sourceName": "Динамо-Юни",
+          "city": "Minsk",
+          "country": "Belarus",
+          "capacity": 5200,
+          "source": "https://stat.football.by/stat/belarus/2026_1/teams/463/",
+          "sourceKind": "specialist local league directory (Football.by)",
+          "sourceSeason": "2026",
+          "observedAt": "2026-12-28",
+          "scope": "season-listed home ground; not dated tenure, exclusive venue, or match-level evidence"
+        }
+      ],
+      "matchObservations": [
+        {
+          "date": "2026-11-18",
+          "name": "Dinamo-Yuni Stadium",
+          "city": "Minsk",
+          "country": "Belarus",
+          "source": "https://dinamo-minsk.by/press-centr/news/20262/noyabr11/nichya-s-bate-2",
+          "scope": "match venue or reported venue change only",
+          "notes": "Official Dinamo club match report; reserve-team home against BATE-2."
+        }
+      ],
+      "additionalSources": [
+        {
+          "source": "https://dinamo-minsk.by/bolelshhikam/abonementy",
+          "kind": "official Dinamo Minsk club 2026 season ticket page",
+          "notes": "Dinamo-Yuni venue exists and hosts some matches; page concerns senior team, not proof of reserve club opening venue."
+        },
+        {
+          "source": "https://by.tribuna.com/football/1113087799-na-stadyyone-dynamayuni-zamyanili-gazon/",
+          "kind": "secondary article reporting ABFF announcement",
+          "notes": "Reports 5200 capacity and reserve-team use of Dinamo-Yuni. This is indirect federation evidence, not direct federation-source access."
+        }
+      ]
+    },
+    {
+      "id": "c84a83a185bb827d0d8d",
+      "name": "FC Maladziéčna-2018",
+      "association": "BLR",
+      "city": "Molodechno",
+      "country": "Belarus",
+      "citySource": "https://stat.football.by/stat/belarus/2026_1/teams/41/",
+      "citySourceScope": "2026 league directory listed club or home location; club city not necessarily all home match venues",
+      "seasonListedGrounds": [
+        {
+          "name": "City Stadium",
+          "sourceName": "Городской стадион",
+          "city": "Molodechno",
+          "country": "Belarus",
+          "capacity": 4560,
+          "source": "https://stat.football.by/stat/belarus/2026_1/teams/41/",
+          "sourceKind": "specialist local league directory (Football.by)",
+          "sourceSeason": "2026",
+          "observedAt": "2026-12-28",
+          "scope": "season-listed home ground; not dated tenure, exclusive venue, or match-level evidence"
+        }
+      ],
+      "matchObservations": [
+        {
+          "date": "2024",
+          "name": "City Stadium",
+          "city": "Molodechno",
+          "country": "Belarus",
+          "source": "https://fcvolna-pinsk.by/novosti/v-molodechno-volna-ustupila-lideru-chempionata/",
+          "scope": "match venue or reported venue change only",
+          "notes": "Official opponent club report: 2024 historical match, not a 2026 venue guarantee."
+        }
+      ]
+    },
+    {
+      "id": "c8c81a16ce51648bb0bd",
+      "name": "PapierPrám (Hómieĺ)",
+      "association": "BLR",
+      "city": "Gomel",
+      "country": "Belarus",
+      "citySource": "https://stat.football.by/stat/belarus/2026_1/teams/1197/",
+      "citySourceScope": "2026 league directory listed club or home location; club city not necessarily all home match venues",
+      "seasonListedGrounds": [
+        {
+          "name": "SDYuShOR-8 Stadium",
+          "sourceName": "СДЮШОР-8",
+          "city": "Gomel",
+          "country": "Belarus",
+          "capacity": 1500,
+          "source": "https://stat.football.by/stat/belarus/2026_1/teams/1197/",
+          "sourceKind": "specialist local league directory (Football.by)",
+          "sourceSeason": "2026",
+          "observedAt": "2026-12-28",
+          "scope": "season-listed home ground; not dated tenure, exclusive venue, or match-level evidence"
+        },
+        {
+          "name": "Lokomotiv Stadium (artificial pitch)",
+          "sourceName": "Локомотив (искусст. поле)",
+          "city": "Gomel",
+          "country": "Belarus",
+          "source": "https://stat.football.by/stat/belarus/2026_1/teams/1197/",
+          "sourceKind": "specialist local league directory (Football.by)",
+          "sourceSeason": "2026",
+          "observedAt": "2026-12-28",
+          "scope": "season-listed home ground; not dated tenure, exclusive venue, or match-level evidence"
+        }
+      ],
+      "matchObservations": [
+        {
+          "date": "2026-06-13",
+          "name": "SDYuShOR-8 Stadium",
+          "city": "Gomel",
+          "country": "Belarus",
+          "source": "https://1liga.by/tur-11-2026/",
+          "scope": "match venue or reported venue change only",
+          "notes": "Dated league report: nominal home against Soligorsk."
+        },
+        {
+          "date": "2026-06-20",
+          "name": "SDYuShOR-8 Stadium",
+          "city": "Gomel",
+          "country": "Belarus",
+          "source": "https://1liga.by/tur-12-2026/",
+          "scope": "match venue or reported venue change only",
+          "notes": "Dated league report: nominal home against Smorgon."
+        },
+        {
+          "date": "2026-06",
+          "name": "SDYuShOR-8 Stadium",
+          "city": "Gomel",
+          "country": "Belarus",
+          "source": "https://football.by/news/219628",
+          "scope": "match venue or reported venue change only",
+          "notes": "Contemporary reporting of mid-season ground switch to SDYuShOR-8; not proof of entire season."
+        }
+      ]
+    },
+    {
+      "id": "ca442167afdde16d8cee",
+      "name": "Chvália (Pinsk)",
+      "association": "BLR",
+      "city": "Pinsk",
+      "country": "Belarus",
+      "citySource": "https://stat.football.by/stat/belarus/2026_1/teams/19/",
+      "citySourceScope": "2026 league directory listed club or home location; club city not necessarily all home match venues",
+      "seasonListedGrounds": [
+        {
+          "name": "Volna Stadium",
+          "sourceName": "Волна",
+          "city": "Pinsk",
+          "country": "Belarus",
+          "capacity": 3136,
+          "source": "https://stat.football.by/stat/belarus/2026_1/teams/19/",
+          "sourceKind": "specialist local league directory (Football.by)",
+          "sourceSeason": "2026",
+          "observedAt": "2026-12-28",
+          "scope": "season-listed home ground; not dated tenure, exclusive venue, or match-level evidence"
+        }
+      ],
+      "matchObservations": [
+        {
+          "date": "2026-10-18",
+          "name": "Football Academy Stadium",
+          "city": "Pinsk",
+          "country": "Belarus",
+          "source": "https://fcvolna-pinsk.by/novosti/krupnoe-porazhenie-ot-minska-2/",
+          "scope": "match venue or reported venue change only",
+          "notes": "Official club home match report against Minsk-2; actual venue distinct from season directory listing."
+        }
+      ]
+    },
+    {
+      "id": "d2cdadb2e239a6c977e6",
+      "name": "Níva (Dóŭbizna)",
+      "association": "BLR",
+      "city": "Dolbizno",
+      "country": "Belarus",
+      "citySource": "https://stat.football.by/stat/belarus/2026_1/teams/1134/",
+      "citySourceScope": "2026 league directory listed club or home location; club city not necessarily all home match venues",
+      "seasonListedGrounds": [
+        {
+          "name": "Agro-Niva Stadium",
+          "sourceName": "Агро-Нива",
+          "city": "Dolbizno",
+          "country": "Belarus",
+          "capacity": 1000,
+          "source": "https://stat.football.by/stat/belarus/2026_1/teams/1134/",
+          "sourceKind": "specialist local league directory (Football.by)",
+          "sourceSeason": "2026",
+          "observedAt": "2026-12-28",
+          "scope": "season-listed home ground; not dated tenure, exclusive venue, or match-level evidence"
+        }
+      ],
+      "matchObservations": []
+    },
+    {
+      "id": "ec9eb1cba24501c3bcc2",
+      "name": "FC Lída",
+      "association": "BLR",
+      "city": "Lida",
+      "country": "Belarus",
+      "citySource": "https://stat.football.by/stat/belarus/2026_1/teams/27/",
+      "citySourceScope": "2026 league directory listed club or home location; club city not necessarily all home match venues",
+      "seasonListedGrounds": [
+        {
+          "name": "Yunost Stadium",
+          "sourceName": "Юность",
+          "city": "Lida",
+          "country": "Belarus",
+          "capacity": 2965,
+          "source": "https://stat.football.by/stat/belarus/2026_1/teams/27/",
+          "sourceKind": "specialist local league directory (Football.by)",
+          "sourceSeason": "2026",
+          "observedAt": "2026-12-28",
+          "scope": "season-listed home ground; not dated tenure, exclusive venue, or match-level evidence"
+        },
+        {
+          "name": "Start Stadium",
+          "sourceName": "Старт",
+          "city": "Lida",
+          "country": "Belarus",
+          "capacity": 2960,
+          "source": "https://stat.football.by/stat/belarus/2026_1/teams/27/",
+          "sourceKind": "specialist local league directory (Football.by)",
+          "sourceSeason": "2026",
+          "observedAt": "2026-12-28",
+          "scope": "season-listed home ground; not dated tenure, exclusive venue, or match-level evidence"
+        }
+      ],
+      "matchObservations": []
+    }
+  ]
+}

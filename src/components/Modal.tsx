@@ -10,7 +10,7 @@ export function Modal({title,onClose,children,className='overlay'}:{
     const node=ref.current!;
     const opener=document.activeElement;
     node.showModal();
-    node.querySelector<HTMLElement>('[data-initial-focus]')?.focus();
+    node.querySelector<HTMLElement>('[data-initial-focus]')?.focus({preventScroll:true});
     return ()=>{
       node.close();
       if(opener instanceof HTMLElement && opener.isConnected && opener!==document.body) {

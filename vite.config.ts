@@ -20,7 +20,7 @@ function catalogue(start: string) {
   for (const entry of index.competitions) {
     const clubs = Object.values(read('core/' + entry.competition).clubs) as import('./src/club/contract').Club[]
     entry.members = clubs.sort((a,b) => (b.elo ?? 0) - (a.elo ?? 0))
-      .map(({id,name,profile}) => ({id,name,crest:profile?.crest}))
+      .map(({id,name,profile}) => ({id,name,crest:profile?.crest,identityReview:profile?.identityReview}))
   }
   return JSON.stringify(index)
 }

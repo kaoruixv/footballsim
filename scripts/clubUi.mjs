@@ -61,6 +61,29 @@ try{
  const f=edition.fixtures.find(f=>f.score&&f.counts);
  const html=element(Competition,{timeline,db:{},modes:null,busy:false,back(){},fork(){},act(){},loadWorkshop(){}});
  for(const label of ['Club competitions','Coefficients','Settings','Form (5)','Recent results','club-crest','Competition Workshop','Pinned competitions','Manage pins','Unpin current competition','command-bar','side-rail'])assert(html.includes(label),label);
+ // Restore only navigation coordinates; the report must come from the
+ // saved edition, with no draft score or duplicate simulation stored.
+ const {readEditResume,writeEditResume,clearEditResume}=await server.ssrLoadModule('/src/club/editResume.ts');
+ const storage=new Map(),storageDescriptor=Object.getOwnPropertyDescriptor(globalThis,'sessionStorage');
+ Object.defineProperty(globalThis,'sessionStorage',{configurable:true,value:{
+   getItem:key=>storage.get(key)??null,setItem:(key,value)=>storage.set(key,value),removeItem:key=>storage.delete(key)
+ }});
+ const checkpoint={id:timeline.id,competition:edition.competition,season:edition.season,selected:f.id,
+   single:f.id,filter:'played',team:f.home,limit:80,scroll:300,pinsOpen:true};
+ try{
+   writeEditResume(false,checkpoint);
+   assert.deepEqual(readEditResume(false),checkpoint);
+   assert.equal(readEditResume(true),undefined);
+   const restored=element(Competition,{timeline,db:{},modes:null,busy:false,back(){},fork(){},act(){},loadWorkshop(){},editResume:checkpoint});
+   assert.match(restored,/aria-pressed="true">Matches<\/button>/);
+   for(const label of ['Show all matches','Club match centre','Edit result'])assert(restored.includes(label),label);
+   assert.match(restored,/class="fm-disclosure club-pin-manager" open=""/);
+   clearEditResume(false);assert.equal(readEditResume(false),undefined);
+   writeEditResume(false,{...checkpoint,filter:'invalid'});assert.equal(readEditResume(false),undefined);
+ }finally{
+   if(storageDescriptor)Object.defineProperty(globalThis,'sessionStorage',storageDescriptor);
+   else delete globalThis.sessionStorage;
+ }
  const {ClubSettings}=await server.ssrLoadModule('/src/club/ClubSettings.tsx');
  const settingsHtml=element(ClubSettings,{timeline,fork(){},change(){}});
  for(const label of ['Appearance','Simulation settings','Search simulation settings','Filter simulation settings','Timeline','Branch timeline','Premier League simulation level','Premier League · ENG.1','Developer mode: Club Elo inspector'])assert(settingsHtml.includes(label),label);

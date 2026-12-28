@@ -21,7 +21,8 @@ export function movePin(pins:string[],code:string,direction:-1|1):string[]{
   return next
 }
 
-export function CompetitionPins({timelineId,packs,selected,open}:{timelineId:string;packs:Pack[];selected:string;open:(code:string)=>void}){
+export function CompetitionPins({timelineId,packs,selected,open,initiallyExpanded}:{timelineId:string;packs:Pack[];selected:string;initiallyExpanded?:boolean;open:(code:string)=>void}){
+  const [expanded,setExpanded]=useState(!!initiallyExpanded)
   const [pins,setPins]=useState(()=>{
     const defaults=packs.slice(0,6).map(p=>p.competition)
     try{return decodePins(localStorage.getItem(storageKey(timelineId)),defaults)}catch{return defaults}
@@ -62,7 +63,7 @@ export function CompetitionPins({timelineId,packs,selected,open}:{timelineId:str
         {pins.includes(selected)?<PinOff size={16}/>:<Pin size={16}/>}
       </button>
     </div>
-    <details className="fm-disclosure club-pin-manager">
+    <details className="fm-disclosure club-pin-manager" open={expanded} onToggle={event=>setExpanded(event.currentTarget.open)}>
       <summary>Manage pins</summary>
       <div className="club-pin-list">
         {visible.map((code,i)=><div className="club-pin-row" key={code} data-pin-code={code}>

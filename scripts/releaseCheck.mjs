@@ -2,15 +2,35 @@ import {checkProfileAssets} from './checkProfileAssets.mjs'
 // Run after the public build, including on a checkout with private data present.
 import assert from 'node:assert/strict';
 import release from '../src/club/release.json' with {type:'json'};
-import {readdirSync,readFileSync,statSync} from 'node:fs';
+import {readdirSync,readFileSync,statSync,existsSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {join} from 'node:path';
+import {join,resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {loadPrivateArtwork,markerName} from './privateCompetitionArtwork.mjs';
 import {gzipSync} from 'node:zlib';
-import logos from '../src/data/competitionLogos.json' with {type:'json'};
+import baseLogos from '../src/data/competitionLogos.json' with {type:'json'};
+import previewArtwork from '../research/artwork152/local-preview-manifest.json' with {type:'json'};
 
-const dir=process.argv[2]??'dist';
+const args=process.argv.slice(2);
+const localPreview=args.includes('--local-artwork-preview');
+assert(!localPreview||!process.env.CI,'Local artwork preview is not allowed in CI');
+const privateArgs=args.filter(arg=>arg.startsWith('--private-competition-manifest='));
+assert(privateArgs.length<=1,'Duplicate private manifest argument');
+assert(!privateArgs.length||localPreview,'Private competition artwork requires explicit local preview mode');
+const privateArt=privateArgs.length?loadPrivateArtwork(process.cwd(),privateArgs[0].slice('--private-competition-manifest='.length)):null;
+const logos=privateArt?.logos??baseLogos;
+const positional=args.filter(arg=>arg!=='--local-artwork-preview'&&!arg.startsWith('--private-competition-manifest='));
+assert(positional.length<=1&&!positional.some(arg=>arg.startsWith('--')),'Unexpected release check arguments');
+const dir=positional[0]??'dist';
 const top=['THIRD-PARTY-NOTICES.txt','assets','boundaries','club-profiles','clubs','competition-logos','flags','index.html','national-rosters.txt'];
+if(privateArt){
+  assert.equal(resolve(dir),resolve('dist-private'),'Private preview must not use the normal public dist');
+  top.push(markerName);top.sort();
+  assert.equal(readFileSync(join(dir,markerName),'utf8'),privateArt.marker,'Private preview marker mismatch');
+}
 assert.deepEqual(readdirSync(dir).sort(),top,'Unexpected public package contents');
+// A withheld image must not leak into a public build under a different filename.
+const heldHashes=new Set(previewArtwork.filter(row=>row.publicationCleared!==true).map(row=>row.sha256));
 let files=0,bytes=0;
 function walk(path){
   for(const item of readdirSync(path,{withFileTypes:true})){
@@ -19,6 +39,10 @@ function walk(path){
     else {
       assert(item.isFile(),'Unexpected package entry '+name);
       assert(name.startsWith(join(dir,'club-profiles')+'/') || name.startsWith(join(dir,'clubs')+'/') || name.startsWith(join(dir,'competition-logos')+'/') ? /\.(json|svg|png)$/.test(name) : item.name==='LICENSE' || /\.(css|html|js|md|svg|txt)$/.test(name),'Unexpected package file '+name);
+      if(!localPreview && /\.(png|svg|jpe?g|webp|gif|ico)$/i.test(name)){
+        const digest=createHash('sha256').update(readFileSync(name)).digest('hex');
+        assert(!heldHashes.has(digest),'Held artwork bytes in public package: '+name);
+      }
       files++;
       bytes+=statSync(name).size;
     }
@@ -57,8 +81,9 @@ for(const start of ['2026-01-01','2026-07-01']){
     assert(Object.hasOwn(logos,competition),competition+' missing its logo');
     const pack=JSON.parse(readFileSync(join(root,start,'core',competition+'.json')));
     assert.equal(members.length,Object.keys(pack.clubs).length);
-    for(const {id,name,crest} of members){
+    for(const {id,name,crest,identityReview} of members){
       assert.equal(pack.clubs[id].name,name);
+      assert.equal(identityReview,pack.clubs[id].profile?.identityReview,competition+' catalogue identity review '+id);
       if(crest)assert(statSync(join(root,'crests',id+'.'+crest)).size>0);
     }
   }
@@ -82,11 +107,37 @@ const selections=assets.filter(f=>/^national-selections-.*\.js$/.test(f));
 assert.equal(selections.length,1);
 assert(!entry.includes(selections[0]),'Squad evidence must load on demand');
 const source=readFileSync('src/data/historical/nationalSelections.csv','utf8');
-const built=await import(new URL('../dist/assets/'+selections[0],import.meta.url));
+const built=await import(pathToFileURL(resolve(dir,'assets',selections[0])).href);
 assert(built.default===source,'Deferred selection evidence differs from source');
 const initialGzip=chunks.filter(c=>entry.includes(c.file)).reduce((sum,c)=>sum+c.gzip,0);
 assert(initialGzip>0 && initialGzip<=1873284*.75,'Initial JS exceeds the browser budget');
 assert(entry.every(f=>!(/ClubApp-|ClubProfile-|Competition-|projection\.worker-/.test(f))));
 const css=entry.filter(f=>f.endsWith('.css')).map(f=>readFileSync(join(dir,'assets',f)));
 assert(css.reduce((n,f)=>n+gzipSync(f).length,0)<25000,'Initial CSS exceeded 25 kB gzip');
+// All normal package checks above run even for local review. A preview is never
+// a release receipt; default npm/CI packaging refuses unapproved bundled art.
+const held=[];
+for(const row of previewArtwork){
+  const file=row.target.startsWith('public/')?join(dir,row.target.slice('public/'.length)):
+    join(dir,'clubs',release.version,'crests',row.target.split('/').at(-1));
+  if(!existsSync(file))continue;
+  assert.equal(sha256(readFileSync(file)).toString('hex'),row.sha256,'Preview artwork hash '+row.id);
+  if(row.publicationCleared!==true)held.push(row.id);
+  else assert(row.reviewedBy&&row.reviewedAt&&row.reviewNotes,'Missing documented publication clearance '+row.id);
+}
+if(privateArt){
+  const bundledNames=new Set(chunks.flatMap(chunk=>readFileSync(join(dir,'assets',chunk.file),'utf8').match(/private-[a-z0-9-]+\.png/g)??[]));
+  for(const row of privateArt.activeRows){
+    assert.equal(sha256(readFileSync(join(logoDir,row.file))).toString('hex'),row.sha256,'Private competition artwork '+row.code);
+    held.push(row.code);
+    assert(bundledNames.has(row.file),'Private mapping missing from built JS '+row.code);
+  }
+  assert(html.includes('noindex,nofollow'),'Private preview must be marked noindex');
+  assert(!html.includes('googletagmanager.com/gtm.js'),'Private preview should not load analytics');
+}
 console.log({files,bytes,entry,largeChunks:chunks.filter(x=>x.bytes>=500000)});
+if(held.length){
+  const message=`Artwork publication blocked: ${held.length} bundled marks require documented owner review or removal.`;
+  if(localPreview)console.warn('LOCAL PREVIEW ONLY: '+message);
+  else assert.fail(message);
+}

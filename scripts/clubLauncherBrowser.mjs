@@ -140,10 +140,28 @@ try {
       await count(1)
       await p.locator('.simulation-list').getByText('ENG.1',{exact:true}).waitFor({state:'attached'})
       await click('Clear all')
+      async function checkGroupArt(group,expected){
+        const groupArt=group.locator('summary .division-artwork')
+        await groupArt.locator('img.competition-logo').first().waitFor({state:'visible'})
+        await groupArt.scrollIntoViewIfNeeded()
+        const art=await groupArt.locator('img').evaluateAll(async images=>Promise.all(images.map(async img=>{
+          await img.decode(); return {src:img.getAttribute('src'),width:img.naturalWidth}
+        })))
+        assert(art.length>=1&&art.length<=4&&art.every(img=>img.width>0),'Group header artwork must load')
+        if(expected!==undefined)assert.equal(art.length,expected,'Unexpected number of group marks')
+        assert.equal(new Set(art.map(img=>img.src)).size,art.length,'Group artwork must not duplicate shared assets')
+      }
+      await search.fill('Regionalliga')
+      await checkGroupArt(p.locator('#competitions-GER').getByRole('group',{name:'Regionalliga',exact:true}),4)
+      if(date==='2026-01-01'){
+        await search.fill('Serie D')
+        await checkGroupArt(p.locator('#competitions-ITA').getByRole('group',{name:'Serie D',exact:true}),1)
+      }
       await search.fill('Serie C')
       const serieC=p.getByRole('group',{name:'Serie C',exact:true})
       const divisions=['ITA.3.a','ITA.3.b','ITA.3.c']
       assert.deepEqual(await serieC.locator('[data-competition]').evaluateAll(rows=>rows.map(el=>el.dataset.competition)),divisions)
+      await checkGroupArt(serieC)
       await hit(serieC.locator('summary'))
       await hit(serieC.getByRole('button',{name:'Add all Serie C divisions'}))
       await count(3)

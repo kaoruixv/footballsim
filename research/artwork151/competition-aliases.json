@@ -1,0 +1,644 @@
+[
+  {
+    "runtime": "ALG.1",
+    "source": "alg_t1",
+    "file": "alg_t1.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "ALG.2.ce",
+    "source": "alg_t2",
+    "file": "alg_t2.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "ALG.2.cw",
+    "source": "alg_t2",
+    "file": "alg_t2.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "ANG.1",
+    "source": "ang_t1",
+    "file": "ang_t1.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "ARG.1",
+    "source": "arg_lpf",
+    "file": "arg_lpf.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "ARG.2",
+    "source": "conmebol_arg2",
+    "file": "conmebol_arg2.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "BOL.1",
+    "source": "conmebol_bol1",
+    "file": "conmebol_bol1.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "BOL.2",
+    "source": "conmebol_bol2",
+    "file": "conmebol_bol2.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "BRA.1",
+    "source": "bra_seriea",
+    "file": "bra_seriea.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "BRA.2",
+    "source": "conmebol_bra2",
+    "file": "conmebol_bra2.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "CAN.1",
+    "source": "cpl",
+    "file": "cpl.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "CHI.1",
+    "source": "conmebol_chi1",
+    "file": "conmebol_chi1.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "CHI.2",
+    "source": "conmebol_chi2",
+    "file": "conmebol_chi2.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "CHN.1",
+    "source": "chn_csl",
+    "file": "chn_csl.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "COL.1",
+    "source": "conmebol_col1",
+    "file": "conmebol_col1.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "COL.2",
+    "source": "conmebol_col2",
+    "file": "conmebol_col2.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "ECU.1",
+    "source": "conmebol_ecu1",
+    "file": "conmebol_ecu1.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "ECU.2",
+    "source": "conmebol_ecu2",
+    "file": "conmebol_ecu2.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "EGY.1",
+    "source": "egy_premier",
+    "file": "egy_premier.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "EGY.2",
+    "source": "egy_t2",
+    "file": "egy_t2.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "FIJ.1",
+    "source": "fij_premier",
+    "file": "fij_premier.png",
+    "kind": "organizer"
+  },
+  {
+    "runtime": "GHA.1",
+    "source": "gha_t1",
+    "file": "gha_t1.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "GHA.2.1a",
+    "source": "gha_t2",
+    "file": "gha_t2.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "GHA.2.1b",
+    "source": "gha_t2",
+    "file": "gha_t2.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "GHA.2.2",
+    "source": "gha_t2",
+    "file": "gha_t2.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "GHA.2.3",
+    "source": "gha_t2",
+    "file": "gha_t2.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "HKG.1",
+    "source": "hkg_premier",
+    "file": "hkg_premier.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "IDN.1",
+    "source": "idn_super",
+    "file": "idn_super.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "IDN.2.1",
+    "source": "idn_championship",
+    "file": "idn_championship.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "IDN.2.2",
+    "source": "idn_championship",
+    "file": "idn_championship.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "IRN.1",
+    "source": "irn_t1",
+    "file": "irn_t1.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "IRN.2",
+    "source": "irn_t2",
+    "file": "irn_t2.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "IRQ.1",
+    "source": "irq_t1",
+    "file": "irq_t1.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "IRQ.2",
+    "source": "irq_t2",
+    "file": "irq_t2.png",
+    "kind": "organizer"
+  },
+  {
+    "runtime": "JAM.1",
+    "source": "jam1",
+    "file": "jam1.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "JOR.1",
+    "source": "jor_t1",
+    "file": "jor_t1.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "JPN.1",
+    "source": "jpn_j1",
+    "file": "jpn_j1.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "JPN.2",
+    "source": "jpn_j2",
+    "file": "jpn_j2.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "JPN.3",
+    "source": "jpn_j3",
+    "file": "jpn_j3.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "JPN.4",
+    "source": "jpn_jfl",
+    "file": "jpn_jfl.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "KOR.1",
+    "source": "kor_kleague1",
+    "file": "kor_kleague1.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "KOR.2",
+    "source": "kor_kleague2",
+    "file": "kor_kleague2.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "KOR.3",
+    "source": "kor_k3",
+    "file": "kor_k3.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "KOR.4",
+    "source": "kor_k4",
+    "file": "kor_k4.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "KSA.1",
+    "source": "ksa_pro",
+    "file": "ksa_pro.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "KSA.2",
+    "source": "ksa_t2",
+    "file": "ksa_t2.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "KSA.3.1",
+    "source": "ksa_t3",
+    "file": "ksa_t3.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "KSA.3.2",
+    "source": "ksa_t3",
+    "file": "ksa_t3.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "MAR.1",
+    "source": "mar_botola",
+    "file": "mar_botola.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "MAR.2",
+    "source": "mar_t2",
+    "file": "mar_t2.png",
+    "kind": "organizer"
+  },
+  {
+    "runtime": "MAS.1",
+    "source": "mas_super",
+    "file": "mas_super.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "MEX.1",
+    "source": "mex_ligamx",
+    "file": "mex_ligamx.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "NCL.1",
+    "source": "ncl_super",
+    "file": "ncl_super.png",
+    "kind": "organizer"
+  },
+  {
+    "runtime": "NGA.1",
+    "source": "nga_t1",
+    "file": "nga_t1.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "NGA.2.a",
+    "source": "nga_t2",
+    "file": "nga_t2.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "NGA.2.b",
+    "source": "nga_t2",
+    "file": "nga_t2.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "NGA.2.c",
+    "source": "nga_t2",
+    "file": "nga_t2.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "NGA.2.d",
+    "source": "nga_t2",
+    "file": "nga_t2.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "NZL.1",
+    "source": "nzl_championship",
+    "file": "nzl_championship.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "NZL.2.central",
+    "source": "nzl_central",
+    "file": "nzl_central.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "NZL.2.north",
+    "source": "nzl_northern",
+    "file": "nzl_northern.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "NZL.2.south",
+    "source": "nzl_southern",
+    "file": "nzl_southern.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "NZL.3.north",
+    "source": "nzl_nrfl",
+    "file": "nzl_nrfl.png",
+    "kind": "organizer"
+  },
+  {
+    "runtime": "OFC.pro",
+    "source": "ofc_pro",
+    "file": "ofc_pro.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "PAR.1",
+    "source": "conmebol_par1",
+    "file": "conmebol_par1.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "PAR.2",
+    "source": "conmebol_par2",
+    "file": "conmebol_par2.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "PER.1",
+    "source": "conmebol_per1",
+    "file": "conmebol_per1.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "PER.2",
+    "source": "conmebol_per2",
+    "file": "conmebol_per2.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "PNG.1",
+    "source": "png_psl",
+    "file": "png_psl.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "QAT.1",
+    "source": "qat_t1",
+    "file": "qat_t1.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "QAT.2",
+    "source": "qat_t2",
+    "file": "qat_t2.png",
+    "kind": "organizer"
+  },
+  {
+    "runtime": "RSA.1",
+    "source": "rsa_premiership",
+    "file": "rsa_premiership.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "RSA.2",
+    "source": "rsa_t2",
+    "file": "rsa_t2.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "RSA.3.ec-coast",
+    "source": "rsa_t3",
+    "file": "rsa_t3.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "RSA.3.ec-inland",
+    "source": "rsa_t3",
+    "file": "rsa_t3.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "RSA.3.fs",
+    "source": "rsa_t3",
+    "file": "rsa_t3.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "RSA.3.gp",
+    "source": "rsa_t3",
+    "file": "rsa_t3.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "RSA.3.kzn-a",
+    "source": "rsa_t3",
+    "file": "rsa_t3.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "RSA.3.kzn-b",
+    "source": "rsa_t3",
+    "file": "rsa_t3.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "RSA.3.lp-a",
+    "source": "rsa_t3",
+    "file": "rsa_t3.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "RSA.3.lp-b",
+    "source": "rsa_t3",
+    "file": "rsa_t3.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "RSA.3.mp-a",
+    "source": "rsa_t3",
+    "file": "rsa_t3.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "RSA.3.mp-b",
+    "source": "rsa_t3",
+    "file": "rsa_t3.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "RSA.3.nc-a",
+    "source": "rsa_t3",
+    "file": "rsa_t3.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "RSA.3.nc-b",
+    "source": "rsa_t3",
+    "file": "rsa_t3.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "RSA.3.nw-a",
+    "source": "rsa_t3",
+    "file": "rsa_t3.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "RSA.3.nw-b",
+    "source": "rsa_t3",
+    "file": "rsa_t3.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "RSA.3.wc-a",
+    "source": "rsa_t3",
+    "file": "rsa_t3.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "RSA.3.wc-b",
+    "source": "rsa_t3",
+    "file": "rsa_t3.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "SGP.1",
+    "source": "sgp_spl",
+    "file": "sgp_spl.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "SOL.1",
+    "source": "sol_s",
+    "file": "sol_s.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "TAN.1",
+    "source": "tan_t1",
+    "file": "tan_t1.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "THA.1",
+    "source": "tha_t1",
+    "file": "tha_t1.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "THA.2",
+    "source": "tha_t2",
+    "file": "tha_t2.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "TUN.1",
+    "source": "tun_t1",
+    "file": "tun_t1-fa.png",
+    "kind": "organizer"
+  },
+  {
+    "runtime": "TUN.2.a",
+    "source": "tun_t2",
+    "file": "tun_t2.png",
+    "kind": "organizer"
+  },
+  {
+    "runtime": "TUN.2.b",
+    "source": "tun_t2",
+    "file": "tun_t2.png",
+    "kind": "organizer"
+  },
+  {
+    "runtime": "TUN.Supercup",
+    "source": "tun_t1",
+    "file": "tun_t1-fa.png",
+    "kind": "organizer"
+  },
+  {
+    "runtime": "UAE.1",
+    "source": "uae_t1",
+    "file": "uae_t1-fa.png",
+    "kind": "organizer"
+  },
+  {
+    "runtime": "UAE.2",
+    "source": "uae_t2",
+    "file": "uae_t2.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "UAE.LeagueCup",
+    "source": "uae_t1",
+    "file": "uae_t1-fa.png",
+    "kind": "organizer"
+  },
+  {
+    "runtime": "URU.1",
+    "source": "conmebol_uru1",
+    "file": "conmebol_uru1.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "URU.2",
+    "source": "conmebol_uru2",
+    "file": "conmebol_uru2.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "VEN.1",
+    "source": "conmebol_ven1",
+    "file": "conmebol_ven1.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "VEN.2",
+    "source": "conmebol_ven2",
+    "file": "conmebol_ven2.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "VIE.1",
+    "source": "vie_v1",
+    "file": "vie_v1.png",
+    "kind": "league"
+  },
+  {
+    "runtime": "VIE.2",
+    "source": "vie_v2",
+    "file": "vie_v2.png",
+    "kind": "league"
+  }
+]

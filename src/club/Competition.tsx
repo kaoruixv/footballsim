@@ -10,7 +10,8 @@ import {ClubRecord} from './profiles/ClubRecord'
 import {AssociationLink,ClubLink,ClubProfileProvider,CompetitionLink,EntityLink} from './profiles/context'
 import {Workshop,WorkshopHistory} from '../workshop/Entry'
 import {deferredView} from '../components/deferredView';
-import {memo, useCallback, useEffect, useMemo, useState} from 'react';
+import {memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react';
+import {clearEditResume,writeEditResume,type EditResume} from './editResume';
 import {TeamButton,TeamEditor} from '../components/TeamEditor'
 import {observedPlayers,referencePlayers} from '../engine/club/players'
 import {clubHistory} from '../engine/club/coaching'
@@ -38,21 +39,22 @@ import {competitionLabel,coefficientView,positionSnapshots,tableMarks,seasonYear
 
 type Action = Parameters<typeof change>[1];
 type Act = (action:Action)=>void;
-type Props = {modes:React.ReactNode;national?:import('../types').TimelineState;timelineId?:string;timeline:ClubView;openNational:(edition?:string)=>void;closeNational:()=>void;nationalContent?:React.ReactNode;playNational:(competition:string,match:string)=>void;loadWorkshop:(show:(source:Timeline)=>void)=>void;db:ClubDatabase;busy:boolean;back:()=>void;fork:(name:string)=>void;act:Act};
+type Props = {editResume?:EditResume;modes:React.ReactNode;national?:import('../types').TimelineState;timelineId?:string;timeline:ClubView;openNational:(edition?:string)=>void;closeNational:()=>void;nationalContent?:React.ReactNode;playNational:(competition:string,match:string)=>void;loadWorkshop:(show:(source:Timeline)=>void)=>void;db:ClubDatabase;busy:boolean;back:()=>void;fork:(name:string)=>void;act:Act};
 const tabs=['Overview','Table','Matches','Clubs','Stats','History'] as const;
 const CombinedNationalView=deferredView(()=>import('./CombinedNationalView').then(module=>module.CombinedNationalView));
 
 export function Competition(props:Props){return <CrestVersion.Provider value={props.timeline.database}><ClubProfileProvider act={props.act} busy={props.busy} db={props.db} timeline={props.timeline}><CompetitionWorkspace {...props}/></ClubProfileProvider></CrestVersion.Provider>}
 
-function CompetitionWorkspace({modes,national,timelineId,timeline:t,openNational,closeNational,nationalContent,playNational,loadWorkshop,db,busy,back,fork,act}:Props) {
+function CompetitionWorkspace({editResume,modes,national,timelineId,timeline:t,openNational,closeNational,nationalContent,playNational,loadWorkshop,db,busy,back,fork,act}:Props) {
   const {packs,simulation}=t.snapshot;
   const family=rulesFamily(simulation);
   const legacy=family==='C4'?'c4':family==='C3B'?'c3b':family==='C2';
-  const [code,setCode]=useState(()=>(packs.find(p=>hasFormat(p.competition,p.start,legacy))??packs[0]).competition);
+  const [recovery]=useState(()=>editResume&&packs.some(p=>p.competition===editResume.competition)?editResume:undefined);
+  const [code,setCode]=useState(()=>recovery?.competition??(packs.find(p=>hasFormat(p.competition,p.start,legacy))??packs[0]).competition);
   const [workshop,setWorkshop]=useState<Timeline>()
   type Tab=typeof tabs[number]|'Timeline'|'National'|'FullNational'|'Rankings'|'Settings';
   const [returnTab,setReturnTab]=useState<Tab>('Overview');
-  const [tab,setTab]=useState<Tab>(simulation&&t.calendar?'Timeline':'Overview');
+  const [tab,setTab]=useState<Tab>(recovery?'Matches':simulation&&t.calendar?'Timeline':'Overview');
   const [game,setGame]=useState<ScheduledGame>();
   const [profile,setProfile]=useState('');
   const [scope,setScope]=useState('all');
@@ -61,7 +63,11 @@ function CompetitionWorkspace({modes,national,timelineId,timeline:t,openNational
   const inTimeline=tab==='Timeline';
   const fixtures=useMemo(()=>simulation?schedule(simulation.state,t.calendar,code,inTimeline?scope:'all',
     inTimeline?query:'',inTimeline?limit:1,!inTimeline):undefined,[simulation,t.calendar,code,inTimeline,scope,query,limit]);
+  const [recovering,setRecovering]=useState(!!recovery);
+  const [navigation,setNavigation]=useState(0);
+  const combined=!!t.combinedStart||!!t.calendar;
   function navigate(to:Tab,competition=code,fixture?:ScheduledGame,club='') {
+    clearEditResume(combined);setRecovering(false);setNavigation(n=>n+1);
     if(nationalContent&&to!=='FullNational')closeNational();
     setGame(fixture);
     setProfile(club);
@@ -72,7 +78,7 @@ function CompetitionWorkspace({modes,national,timelineId,timeline:t,openNational
   const nationalView=tab==='National';
   const fullNational=tab==='FullNational';
   useEffect(()=>{if(fullNational&&!nationalContent&&!busy)setTab(returnTab)},[fullNational,nationalContent,busy,returnTab]);
-  const showNational=(edition?:string)=>{if(fullNational)return;setReturnTab(tab==='National'?'National':'Overview');setTab('FullNational');openNational(edition)};
+  const showNational=(edition?:string)=>{if(fullNational)return;clearEditResume(combined);setRecovering(false);setNavigation(n=>n+1);setReturnTab(tab==='National'?'National':'Overview');setTab('FullNational');openNational(edition)};
   const [branchName,setBranchName]=useState('');
   const pack=packs.find(p=>p.competition===code)!;
   const current=useMemo(()=>view(t.snapshot,pack),[t.snapshot,pack]);
@@ -86,7 +92,6 @@ function CompetitionWorkspace({modes,national,timelineId,timeline:t,openNational
   const nextFixture=fixtures?.nextClub;
   const nextRound=useMemo(()=>simulation?competitionProgress(currentEdition(simulation.state,code)).rounds[0]:undefined,[simulation,code]);
   const version=(previousDatabase(t.database)||['c0-7','c0-9'].includes(t.database))?t.database:databaseVersion;
-  const combined=!!t.combinedStart||!!t.calendar;
   if(workshop)return <Workshop national={workshop.national?.world??national} timelineId={combined?undefined:timelineId} club={workshop} close={()=>setWorkshop(undefined)}/>
   const hubView=!['Timeline','National','FullNational','Rankings','Settings'].includes(tab);
   return <fieldset disabled={busy} className={"club-shell min-w-0"+(fullNational?" club-shell-embedded":"")}>
@@ -100,7 +105,7 @@ function CompetitionWorkspace({modes,national,timelineId,timeline:t,openNational
       <small>Records & rules</small>
       <button className="club-nav-item" aria-current={tab==='History'?'page':undefined} onClick={()=>navigate('History')}><Archive size={17}/>Archive & trophies</button>
       <button className="club-nav-item" aria-current={tab==='Settings'?'page':undefined} onClick={()=>navigate('Settings')}><SlidersHorizontal size={17}/>Settings</button>
-      <button className="club-nav-item" onClick={()=>combined?loadWorkshop(setWorkshop):setWorkshop(t)}><Trophy size={17}/>Competition Workshop</button>
+      <button className="club-nav-item" onClick={()=>{clearEditResume(combined);setRecovering(false);setNavigation(n=>n+1);combined?loadWorkshop(setWorkshop):setWorkshop(t)}}><Trophy size={17}/>Competition Workshop</button>
     </nav></aside>
     <div className="club-main grid min-w-0 gap-3">
     <header className="command-bar club-command">
@@ -140,7 +145,7 @@ function CompetitionWorkspace({modes,national,timelineId,timeline:t,openNational
     tab==='Settings'?<ClubSettings timeline={t} fork={fork} change={(competition,level)=>act({type:'level',level,competition})}/>:
     nationalView&&t.calendar?<CombinedNationalView key={game?.id??''} calendar={t.calendar} loadHistory={loadWorkshop} date={t.date} game={game} openCompetition={showNational} playMatch={playNational} playThrough={through=>act({type:'advance',through})}/>:<>
     {(!combined||tab!=='Timeline')&&<div className="club-picker flex min-w-0 flex-wrap items-center gap-2">
-      {hubView&&<CompetitionPins timelineId={t.id} packs={packs} selected={code} open={c=>navigate(tab,c)}/>}
+      {hubView&&<CompetitionPins timelineId={t.id} packs={packs} selected={code} initiallyExpanded={recovering&&recovery?.pinsOpen} open={c=>navigate(tab,c)}/>}
       <div className="flex min-w-0 flex-1 basis-52 items-center gap-2">
       <CompetitionLogo code={code} size={32}/>
       <select aria-label="Competition" className="fm-control min-w-0 w-0 grow" value={code}
@@ -187,7 +192,7 @@ function CompetitionWorkspace({modes,national,timelineId,timeline:t,openNational
       {tab==='Stats'&&<ClubStats edition={current} state={simulation?.state}/>}
       {tab==='Table' && <Table switchCompetition={target=>navigate('Table',target)} openFixture={openFixture} edition={current} pack={pack} packs={packs} state={simulation?.state} coefficients={coefficients} preview={!simulation || !hasFormat(code,t.start,legacy)}/>}
       {tab==='Matches'&&simulation&&<SeasonActions edition={currentEdition(simulation.state,code)} act={act}/>}
-      {tab==='Matches' && <Matches key={current.season+(game?.id??'')} focus={game?.id} state={simulation?.state} edition={current} detailed={level==='detailed'} act={act} playable={!!simulation} busy={busy}
+      {tab==='Matches' && <Matches key={current.season+(game?.id??'')} recovery={recovering&&recovery?.season===current.season?recovery:undefined} checkpoint={{id:t.id,combined,navigation}} focus={game?.id} state={simulation?.state} edition={current} detailed={level==='detailed'} act={act} playable={!!simulation} busy={busy}
         editor={simulation&&(level==='detailed'||simulation.state.options.compactReports&&level==='background')?club=><ClubEditor key={club.id} index={evidenceIndex(pack,packs)}
           club={club} db={db} state={simulation.state} pack={pack} settings={t.settings} act={act} version={version}/>:undefined}/>}
       {tab==='Clubs' && <Clubs coefficients={coefficients} profile={profile} edition={current} state={simulation?.state} act={act} key={t.id+pack.competition+level+current.season+profile} db={db} pack={pack} packs={packs} clubs={current.clubs} settings={t.settings} version={version}/>}
@@ -415,14 +420,53 @@ const MatchCard=memo(function MatchCard({fixture,clubs,select}:{fixture:Fixture;
   return <ClubFixtureCard fixture={fixture} clubs={clubs} select={()=>select(fixture.id)}/>
 });
 
-export function Matches({edition:e,state,detailed,act,playable,focus,busy,editor}:{editor?:(club:Club)=>React.ReactNode;state?:State;focus?:string;edition:Edition;detailed:boolean;act?:Act;playable:boolean;busy?:boolean}) {
-  const [selectedMatch,setSelectedMatch]=useState(focus??'');
+export function Matches({edition:e,state,detailed,act,playable,focus,busy,editor,recovery,checkpoint}:{recovery?:EditResume;checkpoint?:{id:string;combined:boolean;navigation:number};editor?:(club:Club)=>React.ReactNode;state?:State;focus?:string;edition:Edition;detailed:boolean;act?:Act;playable:boolean;busy?:boolean}) {
+  const [selectedMatch,setSelectedMatch]=useState(recovery?.selected??focus??'');
   const [openingMode,setOpeningMode]=useState<'report'|'edit'|'watch'>('report');
   const openMatch=useCallback((id:string,mode:'report'|'edit'|'watch'='report')=>{setOpeningMode(mode);setSelectedMatch(id)},[]);
-  const [filter,setFilter]=useState('all');
-  const [limit,setLimit]=useState(40);
-  const [team,setTeam]=useState('');
-  const [single,setSingle]=useState(focus);
+  const [filter,setFilter]=useState(recovery?.filter??'all');
+  const [limit,setLimit]=useState(recovery?.limit??40);
+  const [team,setTeam]=useState(recovery?.team??'');
+  const [single,setSingle]=useState(recovery?.single??focus);
+  const checkpointEnabled=useRef(!!recovery);
+  const lastScroll=useRef(recovery?.scroll);
+  const navigation=useRef(checkpoint?.navigation);
+  useLayoutEffect(()=>{
+    if(navigation.current!==checkpoint?.navigation){
+      checkpointEnabled.current=false;
+      navigation.current=checkpoint?.navigation;
+    }
+  },[checkpoint?.navigation]);
+  const capture=useCallback(()=>{
+    if(!checkpoint||!checkpointEnabled.current)return;
+    writeEditResume(checkpoint.combined,{id:checkpoint.id,competition:e.competition,season:e.season,
+      selected:selectedMatch,single,filter,team,limit,scroll:lastScroll.current??window.scrollY,
+      pinsOpen:!!document.querySelector<HTMLDetailsElement>('.club-pin-manager')?.open});
+  },[checkpoint?.id,checkpoint?.combined,checkpoint?.navigation,e.competition,e.season,selectedMatch,single,filter,team,limit]);
+  useLayoutEffect(()=>{
+    if(recovery)window.scrollTo(0,recovery.scroll);
+  },[]);
+  useEffect(()=>{
+    if(!checkpoint)return;
+    capture();
+    let timer:number|undefined;
+    const scrolled=()=>{
+      lastScroll.current=window.scrollY;
+      if(checkpointEnabled.current){clearTimeout(timer);timer=window.setTimeout(capture,120)}
+    };
+    const persist=()=>capture();
+    window.addEventListener('scroll',scrolled,{passive:true});
+    window.addEventListener('pagehide',persist);
+    return ()=>{clearTimeout(timer);window.removeEventListener('scroll',scrolled);window.removeEventListener('pagehide',persist)};
+  },[capture]);
+  const matchAct:Act|undefined=act&&((action)=>{
+    if(action.type==='edit'&&checkpoint){
+      checkpointEnabled.current=true;
+      lastScroll.current=window.scrollY;
+      capture();
+    }
+    act(action);
+  });
   const legs=useMemo(()=>new Map(e.fixtures.map(g=>[g.id,g])),[e.fixtures]);
   const focused=single&&legs.has(single);
   const matches=useMemo(()=>e.fixtures.filter(visibleFixture)
@@ -467,7 +511,7 @@ export function Matches({edition:e,state,detailed,act,playable,focus,busy,editor
     {selectedMatch&&legs.has(selectedMatch)&&(()=>{
       const f=legs.get(selectedMatch)!;
       return <ClubMatchCentre editor={editor} key={f.id} fixture={f} edition={e} busy={busy} state={state} close={()=>setSelectedMatch('')}
-        initialEditing={openingMode==='edit'} initialWatch={openingMode==='watch'} {...matchControls(e,f,state,act,playable)}/>;
+        initialEditing={openingMode==='edit'} initialWatch={openingMode==='watch'} {...matchControls(e,f,state,matchAct,playable)}/>;
     })()}
     {limit<matches.length && <button className="fm-btn w-full" onClick={()=>setLimit(limit+40)}>Show more matches</button>}
   </div>;

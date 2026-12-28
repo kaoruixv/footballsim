@@ -1,0 +1,194 @@
+{
+  "base": "f6f1375a",
+  "sourceCommit": "1a4144b5",
+  "preservedProfiles": 6402,
+  "profiles": 6624,
+  "scopes": {
+    "2026-01-01": {
+      "playable": {
+        "maintenance": {
+          "clubs": 4875,
+          "profiles": 4753,
+          "name": 3375,
+          "capacity": 2916,
+          "groundLocation": 1243,
+          "coordinates": 165,
+          "reportedOnly": 0
+        },
+        "combined": {
+          "clubs": 4875,
+          "profiles": 4758,
+          "name": 3502,
+          "capacity": 3015,
+          "groundLocation": 1434,
+          "coordinates": 165,
+          "reportedOnly": 2
+        }
+      },
+      "feederOnly": {
+        "maintenance": {
+          "clubs": 551,
+          "profiles": 551,
+          "name": 0,
+          "capacity": 0,
+          "groundLocation": 0,
+          "coordinates": 0,
+          "reportedOnly": 0
+        },
+        "combined": {
+          "clubs": 551,
+          "profiles": 551,
+          "name": 0,
+          "capacity": 0,
+          "groundLocation": 0,
+          "coordinates": 0,
+          "reportedOnly": 63
+        }
+      },
+      "globalPool": {
+        "maintenance": {
+          "clubs": 1438,
+          "profiles": 765,
+          "name": 700,
+          "capacity": 499,
+          "groundLocation": 467,
+          "coordinates": 0,
+          "reportedOnly": 0
+        },
+        "combined": {
+          "clubs": 1438,
+          "profiles": 969,
+          "name": 914,
+          "capacity": 688,
+          "groundLocation": 625,
+          "coordinates": 0,
+          "reportedOnly": 1
+        }
+      }
+    },
+    "2026-07-01": {
+      "playable": {
+        "maintenance": {
+          "clubs": 4233,
+          "profiles": 4075,
+          "name": 2906,
+          "capacity": 2480,
+          "groundLocation": 1217,
+          "coordinates": 150,
+          "reportedOnly": 0
+        },
+        "combined": {
+          "clubs": 4233,
+          "profiles": 4095,
+          "name": 2992,
+          "capacity": 2538,
+          "groundLocation": 1344,
+          "coordinates": 150,
+          "reportedOnly": 4
+        }
+      },
+      "feederOnly": {
+        "maintenance": {
+          "clubs": 128,
+          "profiles": 128,
+          "name": 6,
+          "capacity": 6,
+          "groundLocation": 0,
+          "coordinates": 0,
+          "reportedOnly": 0
+        },
+        "combined": {
+          "clubs": 128,
+          "profiles": 128,
+          "name": 6,
+          "capacity": 6,
+          "groundLocation": 0,
+          "coordinates": 0,
+          "reportedOnly": 12
+        }
+      },
+      "globalPool": {
+        "maintenance": {
+          "clubs": 1459,
+          "profiles": 780,
+          "name": 683,
+          "capacity": 481,
+          "groundLocation": 457,
+          "coordinates": 0,
+          "reportedOnly": 0
+        },
+        "combined": {
+          "clubs": 1459,
+          "profiles": 986,
+          "name": 906,
+          "capacity": 675,
+          "groundLocation": 629,
+          "coordinates": 0,
+          "reportedOnly": 7
+        }
+      }
+    },
+    "union": {
+      "playable": {
+        "maintenance": {
+          "clubs": 5716,
+          "profiles": 5548,
+          "name": 3618,
+          "capacity": 3132,
+          "groundLocation": 1465,
+          "coordinates": 180,
+          "reportedOnly": 0
+        },
+        "combined": {
+          "clubs": 5716,
+          "profiles": 5568,
+          "name": 3770,
+          "capacity": 3247,
+          "groundLocation": 1680,
+          "coordinates": 180,
+          "reportedOnly": 5
+        }
+      },
+      "feederOnly": {
+        "maintenance": {
+          "clubs": 631,
+          "profiles": 631,
+          "name": 0,
+          "capacity": 0,
+          "groundLocation": 0,
+          "coordinates": 0,
+          "reportedOnly": 0
+        },
+        "combined": {
+          "clubs": 631,
+          "profiles": 631,
+          "name": 0,
+          "capacity": 0,
+          "groundLocation": 0,
+          "coordinates": 0,
+          "reportedOnly": 60
+        }
+      },
+      "globalPool": {
+        "maintenance": {
+          "clubs": 705,
+          "profiles": 12,
+          "name": 6,
+          "capacity": 4,
+          "groundLocation": 4,
+          "coordinates": 0,
+          "reportedOnly": 0
+        },
+        "combined": {
+          "clubs": 705,
+          "profiles": 214,
+          "name": 208,
+          "capacity": 190,
+          "groundLocation": 155,
+          "coordinates": 0,
+          "reportedOnly": 0
+        }
+      }
+    }
+  }
+}

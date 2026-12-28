@@ -1,0 +1,300 @@
+[
+  {
+    "id": "0844fb41016948e07b83",
+    "fields": {
+      "2026-01-01": [
+        "KOR.1",
+        "Jeonbuk Hyundai Motors"
+      ],
+      "2026-07-01": [
+        "KOR.1",
+        "Jeonbuk Hyundai Motors"
+      ]
+    },
+    "kind": "wordmark",
+    "source": "https://commons.wikimedia.org/wiki/File:Jeonbuk_Hyundai_Motors_FC_logotype.png",
+    "author": "Jeonbuk Hyundai Motors FC",
+    "rights": "Commons PD-textlogo",
+    "sha256": "104917af50d463664e024d3dea99bac806f91cee114827cbf6fc931a208380bb"
+  },
+  {
+    "id": "0a520d9b4364cd27213e",
+    "fields": {
+      "2026-07-01": [
+        "JPN.4",
+        "Tiamo Hirakata"
+      ]
+    },
+    "kind": "crest",
+    "source": "https://commons.wikimedia.org/wiki/File:FC_TIAMO_Hirakata_Logo.svg",
+    "author": "Ydlp19",
+    "rights": "Commons PD-textlogo",
+    "sha256": "fb9241e80519cb914b634db34224e745fb395840684174703107c12a1b2a4c95"
+  },
+  {
+    "id": "1e3e2e72adb7761500de",
+    "fields": {
+      "2026-07-01": [
+        "JPN.1",
+        "FC Machida Zelvia"
+      ]
+    },
+    "kind": "crest",
+    "source": "https://commons.wikimedia.org/wiki/File:FC_Machida_Zelvia_(logo).svg",
+    "author": "FC Machida Zelvia",
+    "rights": "Commons PD-textlogo",
+    "sha256": "c70fcf7eec13bf659922345322a2eee4019dd279c9027979b2acd89a28570021"
+  },
+  {
+    "id": "249cdb1c2c90ab9e28fc",
+    "fields": {
+      "2026-07-01": [
+        "JPN.1",
+        "Gamba Osaka"
+      ]
+    },
+    "kind": "crest",
+    "source": "https://commons.wikimedia.org/wiki/File:Gamba_Osaka_logo_2021.png",
+    "author": "Gamba Osaka",
+    "rights": "Commons PD-textlogo",
+    "sha256": "c3d81f71d322ec1830bfdfc89edddaf2203801d15540089d61c21694868be456"
+  },
+  {
+    "id": "2d209f670aac85f257af",
+    "fields": {
+      "2026-01-01": [
+        "IRN.1",
+        "Tractor FC"
+      ]
+    },
+    "kind": "crest",
+    "source": "https://commons.wikimedia.org/wiki/File:Tractor-logo.svg",
+    "author": "Tractor Sports Club",
+    "rights": "PD-simple",
+    "sha256": "5ccc10d5619580d33ab0456181f7a06b12cd22d4b51199f979f3389e4f04d8e4"
+  },
+  {
+    "id": "37a05838c5ffa0be6509",
+    "fields": {
+      "2026-01-01": [
+        "KSA.1",
+        "Al Qadsiah FC"
+      ],
+      "2026-07-01": [
+        "KSA.1",
+        "Al Qadsiah FC"
+      ]
+    },
+    "kind": "crest",
+    "source": "https://commons.wikimedia.org/wiki/File%3AAl-Qadsiah_Logo.svg",
+    "author": "Al-Qadsiah Saudi Football Club",
+    "rights": "PD-simple",
+    "sha256": "18a0f21380d9bedbb40aad0865cf136a449d421eda093c306b2d800ae6512c72"
+  },
+  {
+    "id": "49f6d0b10ef597e5efd5",
+    "fields": {
+      "2026-01-01": [
+        "QAT.1",
+        "Qatar SC"
+      ],
+      "2026-07-01": [
+        "QAT.1",
+        "Qatar SC"
+      ]
+    },
+    "kind": "crest",
+    "source": "https://commons.wikimedia.org/wiki/File%3AQSC-Emblem-RGB.svg",
+    "author": "Qatar SC",
+    "rights": "PD-simple",
+    "sha256": "b6cb3c10a6ad1a338613dd74c811cc2e064b911b38e50913a7f8a89fe75d2a81"
+  },
+  {
+    "id": "4ef26944abb7ece13e71",
+    "fields": {
+      "2026-01-01": [
+        "KSA.2",
+        "Al-Urooba"
+      ],
+      "2026-07-01": [
+        "KSA.2",
+        "Al-Urooba"
+      ]
+    },
+    "kind": "crest",
+    "source": "https://commons.wikimedia.org/wiki/File%3AAl-Orobah_Logo.svg",
+    "author": "Al-Orobah Saudi Football Club",
+    "rights": "PD-simple",
+    "sha256": "20758ef18b9a9fd5db7e3ed1b0c7132d696251112427066bdeee9cd29eb5ce9e"
+  },
+  {
+    "id": "648f39a7bf0f5392f4bb",
+    "fields": {
+      "2026-01-01": [
+        "NZL.Cup",
+        "Birkenhead United"
+      ],
+      "2026-07-01": [
+        "NZL.Cup",
+        "Birkenhead United"
+      ]
+    },
+    "kind": "crest",
+    "source": "https://commons.wikimedia.org/wiki/File%3ABirkenhead_United_AFC.png",
+    "author": "Birkenhead United AFC",
+    "rights": "PD-textlogo",
+    "sha256": "f813af0ba8377d47a2a2a3f2caa69d66e555b7dcd6830f140b6ac9c64dff6aaa"
+  },
+  {
+    "id": "77e76d378f233f0f168e",
+    "fields": {
+      "2026-01-01": [
+        "OFC.pro",
+        "Solomon Kings FC"
+      ]
+    },
+    "kind": "crest",
+    "source": "https://commons.wikimedia.org/wiki/File%3ASolomon_Kings_FC_logo.png",
+    "author": "Solomon Kings FC",
+    "rights": "PD-textlogo",
+    "sha256": "207c8009d8bc0ba12c2e728a971798fe04c057cc3fcdb998c0edbdb85d63ca01"
+  },
+  {
+    "id": "80cff37b2ed71a1c3551",
+    "fields": {
+      "2026-01-01": [
+        "KOR.1",
+        "FC Seoul"
+      ],
+      "2026-07-01": [
+        "KOR.1",
+        "FC Seoul"
+      ]
+    },
+    "kind": "wordmark",
+    "source": "https://commons.wikimedia.org/wiki/File:FC_Seoul_logotype.png",
+    "author": "FC Seoul",
+    "rights": "Commons PD-textlogo",
+    "sha256": "b75df955b3374529c6cf9c4af47f014008893c681e36049382db979d7d1ad0b8"
+  },
+  {
+    "id": "859d33b3f1311c55154f",
+    "fields": {
+      "2026-07-01": [
+        "JPN.1",
+        "Vissel Kobe"
+      ]
+    },
+    "kind": "crest",
+    "source": "https://commons.wikimedia.org/wiki/File:Vissel_Kobe_logo.svg",
+    "author": "Vissel Kobe",
+    "rights": "Commons PD-textlogo",
+    "sha256": "dcea8801b8da54222644d7b1fe470040b0e6d1626b86af6e307434a29b686620"
+  },
+  {
+    "id": "89ca09e445f9e68d9f4a",
+    "fields": {
+      "2026-07-01": [
+        "FIJ.1",
+        "Ba FC"
+      ]
+    },
+    "kind": "crest",
+    "source": "https://commons.wikimedia.org/wiki/File%3ABa_FC_Logo.png",
+    "author": "Unknown, via FC Shirts United",
+    "rights": "PD-textlogo",
+    "sha256": "c42a31eef1034564f626a6af2cda78e06f09897e8609f9576826687d47baaee1"
+  },
+  {
+    "id": "a34fc5923008ef8b9062",
+    "fields": {
+      "2026-01-01": [
+        "KSA.1",
+        "Al Hazem"
+      ],
+      "2026-07-01": [
+        "KSA.1",
+        "Al Hazem"
+      ]
+    },
+    "kind": "crest",
+    "source": "https://commons.wikimedia.org/wiki/File%3AAl-Hazem_SC_logo.png",
+    "author": "Al-Hazem SC",
+    "rights": "PD-simple",
+    "sha256": "f2ec57fa3bbd1dcb62c9354b0bf884b8b7f25c3ad45e3f87e0f4ca4ce7a59f79"
+  },
+  {
+    "id": "ab683df9e7466a46bc9c",
+    "fields": {
+      "2026-07-01": [
+        "JPN.2",
+        "Tochigi City FC"
+      ]
+    },
+    "kind": "crest",
+    "source": "https://commons.wikimedia.org/wiki/File:Tochigi_City_FC_Logo.svg",
+    "author": "Tochigi City FC",
+    "rights": "Commons PD-textlogo",
+    "sha256": "0ccd442bdfee1eef9bd4bd705cb97949101c512f9fe441b8e9b75bc0a1703c38"
+  },
+  {
+    "id": "aedd627dd4559579acbd",
+    "fields": {
+      "2026-07-01": [
+        "JPN.1",
+        "FC Tokyo"
+      ]
+    },
+    "kind": "crest",
+    "source": "https://commons.wikimedia.org/wiki/File:FC_Tokyo_(logo).svg",
+    "author": "FC Tokyo",
+    "rights": "Commons PD-textlogo",
+    "sha256": "56b8ead60867a8fc185a5a05caf5b16cda2ff7039810bc3f3ca3e17f33ef7ab6"
+  },
+  {
+    "id": "b01355ebfa9b5bebca96",
+    "fields": {
+      "2026-07-01": [
+        "JPN.3",
+        "FC Osaka"
+      ]
+    },
+    "kind": "crest",
+    "source": "https://commons.wikimedia.org/wiki/File:FC_Osaka_(logo).svg",
+    "author": "FC Osaka",
+    "rights": "Commons PD-textlogo",
+    "sha256": "585d0d05ad799631c4adc804b9bc38eab33ff16d0775a90cffa7d45490751810"
+  },
+  {
+    "id": "e31351918c0418ccd8a9",
+    "fields": {
+      "2026-07-01": [
+        "JPN.4",
+        "Azul Claro Numazu"
+      ]
+    },
+    "kind": "crest",
+    "source": "https://commons.wikimedia.org/wiki/File:Azul_Claro_Numazu_(logo).svg",
+    "author": "Azul Claro Numazu",
+    "rights": "Commons PD-textlogo",
+    "sha256": "52ef56143cc3bbc1543243a6687cdfd32837c899f68998fdd29768248a9fcc8d"
+  },
+  {
+    "id": "e901e4fe76b820a02b54",
+    "fields": {
+      "2026-01-01": [
+        "KSA.1",
+        "Al Najma"
+      ],
+      "2026-07-01": [
+        "KSA.2",
+        "Al Najma"
+      ]
+    },
+    "kind": "crest",
+    "source": "https://commons.wikimedia.org/wiki/File%3AAl-Najmah_SC_Logo.svg",
+    "author": "Al-Najma",
+    "rights": "PD-simple",
+    "sha256": "6d464d320a6bce80bc980d2a22a43e625bf32a7dc4382722dd6624ea85fb50c6"
+  }
+]

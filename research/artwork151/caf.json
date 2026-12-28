@@ -1,0 +1,99 @@
+[
+  {
+    "id": "2d1fff3b59c41dcaf786",
+    "fields": {
+      "2026-01-01": [
+        "ALG.1",
+        "MC Oran"
+      ],
+      "2026-07-01": [
+        "ALG.1",
+        "MC Oran"
+      ]
+    },
+    "match": "Red MCO shield with crescent and star",
+    "author": "Mouloudia Club Oranais",
+    "source": "https://commons.wikimedia.org/wiki/File:MC_Oran_-_logo.png",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/MC_Oran_-_logo.png",
+    "checked": "2026-12-28",
+    "rights": "Commons PD-textlogo (simple geometry or lettering). Club trademarks retained. Identification only.",
+    "source_sha256": "a1166f60ba497b2548594d5325a4c3eec8bb4e60204b2b7ec40d1b853ed9f125",
+    "sha256": "40d7eec76d976f2c7dfec361aa9695ca6b2bf55dd712520bc0a72b16a95f80ac"
+  },
+  {
+    "id": "92e3a20df12ec3bc1d43",
+    "fields": {
+      "2026-01-01": [
+        "RSA.1",
+        "Durban City"
+      ],
+      "2026-07-01": [
+        "RSA.1",
+        "Durban City"
+      ]
+    },
+    "match": "Durban City FC blue DC shield",
+    "author": "MSTR Chief xXx",
+    "source": "https://commons.wikimedia.org/wiki/File:Durban_City_FC.png",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Durban_City_FC.png",
+    "checked": "2026-12-28",
+    "rights": "Commons PD-textlogo (simple geometry or lettering). Club trademarks retained. Identification only.",
+    "source_sha256": "81aed1416dde4d0e0ea0d581282f9f5bf1cd75b8552442cce1acfac36e02f4e5",
+    "sha256": "b580cd2b667598f81297df78738a169b951ce30d00624abc4b757ac4bf620d2a"
+  },
+  {
+    "id": "a425a1ed63510cd21556",
+    "fields": {
+      "2026-01-01": [
+        "ALG.1",
+        "MC Alger"
+      ],
+      "2026-07-01": [
+        "ALG.1",
+        "MC Alger"
+      ]
+    },
+    "match": "MCA green and red shield with star",
+    "author": "Choukri DMC",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo_MC_Alger_1921.png",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/01/Logo_MC_Alger_1921.png",
+    "checked": "2026-12-28",
+    "rights": "Commons PD-textlogo (simple geometry or lettering). Club trademarks retained. Identification only.",
+    "source_sha256": "53869feb92aa24300b2747608bbf4960ec6b10f369ca6e5d1b35af659f353798",
+    "sha256": "c38f29ec0cd413dec215eb29c1e6373e46631db2119e15dc3f070a33a6e03229"
+  },
+  {
+    "id": "a9f3b9b70d1c624094ac",
+    "fields": {
+      "2026-01-01": [
+        "MAR.2",
+        "WAF Fès"
+      ]
+    },
+    "match": "Wydad Athletic de Fès black and white WAF shield",
+    "author": "WAF",
+    "source": "https://commons.wikimedia.org/wiki/File:WAF_Logo.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e5/WAF_Logo.jpg",
+    "checked": "2026-12-28",
+    "rights": "Commons PD-textlogo (simple geometry or lettering). Club trademarks retained. Identification only.",
+    "source_sha256": "072d874b7ed976072d0923829b7c7becce5ed3ada5f4f22ee13f233313b59c03",
+    "sha256": "60a4dfdef2e5aab19b1cf89e262b1e55eeb71a813979fab216ce6d2ba393c47a"
+  },
+  {
+    "id": "cb2a9b987d892b2f9352",
+    "fields": {
+      "2026-01-01": [
+        "MAR.1",
+        "Wydad AC"
+      ]
+    },
+    "match": "WAC Casablanca round Arabic wordmark",
+    "author": "Wydad AC",
+    "source": "https://commons.wikimedia.org/wiki/File:Wydad_Athletic_Club_logo.svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Wydad_Athletic_Club_logo.svg",
+    "checked": "2026-12-28",
+    "rights": "Commons PD-textlogo (simple geometry or lettering). Club trademarks retained. Identification only.",
+    "source_sha256": "98ec76cde260bb14b2217ec1a10c56d0a65d747901a92654aec77d5804a8ef1e",
+    "sha256": "a294d3e9acbb89928af5e5fc83190711ff2dd2cde8a4fc77223491235db11393"
+  }
+]
