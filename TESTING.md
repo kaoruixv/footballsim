@@ -35,7 +35,7 @@ Check scripts against the checked-out branch's `package.json`. Commands below ar
 - Browser: `npm run test:international:browser`; mobile smoke: `npm run test:mobile`
 - Worker/upgrade: `npm run test:worker`, `npm run test:upgrade`, `npm run test:national:resume`
 - Historical timelines/matrix: `npm run test:timelines`, `npm run test:timelines:browser`, `npm run test:national:matrix`
-- Public package check: `npm run test:release` after building; not a substitute for full regression.
+- Public package check: `npm run test:release` after building; not a substitute for full regression. Missing artwork rights-review documentation produces an advisory, not a failing exit; provenance hashes, package contents, required assets, performance budgets and private-build isolation remain hard checks.
 - Use browser configuration from existing scripts (e.g. PLAYWRIGHT_MODULE and CHROME_BIN if required).
 
 ## Efficient execution
