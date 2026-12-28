@@ -46,7 +46,7 @@ try {
         }
       }
     }
-    if (integration && !uefa) assert.equal(seen.size,[1595,1232][col])
+    if (integration && !uefa) assert.equal(seen.size,[1595,1264][col])
     console.log('PASS',start,codes.length,'fields',seen.size,'openings')
   }
 } finally {

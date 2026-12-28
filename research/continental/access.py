@@ -60,7 +60,7 @@ for row in Path(__file__).with_name('east-licences.tsv').read_text().splitlines(
     a,category,name,i=row.split('\t')
     assert clubs[i][0]==a and i not in licences.setdefault(a,{})
     licences[a][i]=category
-assert sum(map(len,licences.values()))==257
+assert sum(map(len,licences.values()))==261
 admissions={r['club_id']:r['competition_id'] for r in africa['continental_entries'] if r['edition']=='2026/27'}
 assert len(admissions)==117
 rank={i:r['rank'] for i,r in africa['caf_ranking_2025'].items()}

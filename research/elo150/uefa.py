@@ -33,7 +33,7 @@ for col,start in enumerate(starts):
     clubs = {i for p in core.glob('*.json') for i in json.loads(p.read_bytes())['clubs']}
     assert clubs and all(map(covered,clubs)), sorted(i for i in clubs if not covered(i))[:5]
     restored = [i for field in fields[start].values() for i in field['ids']]
-    assert len(set(restored))==len(restored)==[0,142][col] and all(map(covered,restored))
+    assert len(set(restored))==len(restored)==[0,174][col] and all(map(covered,restored))
     # Check the research entrant list separately. It does not activate a cup.
     cup = trophy['snapshots'][start]
     entrants = {c['clubId'] for c in cup['entrants']}

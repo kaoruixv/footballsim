@@ -27,6 +27,26 @@ export function domesticChampion(source:Edition,result:DomesticResult){
   if(result==='apertura'||result==='clausura')return source.competition==='MEX.1'?source.periodChampions?.[result==='apertura'?'opening':'closing']:undefined
   return result==='champion'&&source.competition!=='MEX.1'?source.champion:undefined
 }
+// The reviewed national knockout cups are single-elimination. Every
+// entrant except the winner must have lost exactly once before access closes.
+export function settledCup(cup:Edition,cutoff:string,size:number){
+  const remaining=new Set(Object.keys(cup.clubs))
+  if(!cup.complete||cup.deferred||!cup.champion||remaining.size!==size||cup.fixtures.length!==size-1)return false
+  for(const f of cup.fixtures){
+    if(!f.score||!f.counts||!f.date||f.date>=cutoff||!remaining.has(f.home)||!remaining.has(f.away)||
+       f.home===f.away||!f.winner||![f.home,f.away].includes(f.winner))return false
+    const {hg,ag,kicks}=f.score
+    const margin=hg-ag||(kicks?kicks[0]-kicks[1]:0)
+    if(!margin||f.winner!==(margin>0?f.home:f.away))return false
+    remaining.delete(f.winner===f.home?f.away:f.home)
+  }
+  return remaining.has(cup.champion)&&cup.fixtures.at(-1)?.stage==='final'
+}
+
+// Gimcheon Sangmu is ineligible even when the national table is unloaded.
+const militaryId='a2a85e52b67c678a5d84'
+const cafCupRoute='national cup champion (CAF CC IV.1)'
+
 const regions:Record<string,Confederation>={
   CHN:'AFC',JPN:'AFC',KOR:'AFC',SGP:'AFC',HKG:'AFC',JOR:'AFC',MAS:'AFC',VIE:'AFC',IDN:'AFC',IRQ:'AFC',IRN:'AFC',KSA:'AFC',QAT:'AFC',THA:'AFC',UAE:'AFC',
   BRA:'CONMEBOL',ALG:'CAF',GHA:'CAF',NGA:'CAF',RSA:'CAF',MAR:'CAF',TUN:'CAF',EGY:'CAF',CAN:'CONCACAF',JAM:'CONCACAF',MEX:'CONCACAF',USA:'CONCACAF',ANG:'CAF',TAN:'CAF',FIJ:'OFC',NCL:'OFC',PNG:'OFC',SOL:'OFC'
@@ -110,7 +130,7 @@ export function rollingOrder(cal:Calendar,plan:Access,pool:EligiblePool,link:Dom
   let provenance=pool.source
   if(order&&host==='KSA'&&plan.competition==='AFC.two'&&link.result==='table'){
     const cup=cal.editions.find(e=>e.competition==='KSA.Cup'&&e.season===link.season)
-    if(cup?.complete&&!cup.deferred&&cup.champion&&order.includes(cup.champion)&&cup.fixtures.every(f=>f.date<cutoff)){
+    if(cup?.champion&&order.includes(cup.champion)&&settledCup(cup,cutoff,link.season==='2025-26'?4:32)){
       order=[cup.champion,...order.filter(id=>id!==cup.champion)]
       provenance+='; KSA.Cup/'+link.season+' priority with league pass-down'
     }
@@ -118,9 +138,9 @@ export function rollingOrder(cal:Calendar,plan:Access,pool:EligiblePool,link:Dom
   if(order&&host==='KOR'&&link.result==='table'&&plan.ruleSource.startsWith('AFC ')){
     const cupSeason=link.season+'-'+String(Number(link.season)+1).slice(-2)
     const cup=cal.editions.find(e=>e.competition==='KOR.Cup'&&e.season===cupSeason)
-    const leagueOrder=order.filter(id=>cal.clubs[id].name!=='Gimcheon Sangmu')
+    const leagueOrder=order.filter(id=>id!==militaryId)
     order=leagueOrder
-    if(cup?.complete&&!cup.deferred&&cup.champion&&leagueOrder.includes(cup.champion)&&cup.fixtures.every(f=>f.date<cutoff)){
+    if(cup?.champion&&leagueOrder.includes(cup.champion)&&settledCup(cup,cutoff,63)){
       const winner=cup.champion
       if(plan.competition==='AFC.elite'&&members.slice(0,4).includes(winner)){
         order=[...new Set([leagueOrder[0],winner,...leagueOrder])]
@@ -165,7 +185,7 @@ export function regionalPlan(cal:Calendar,data:Regional,competition:Cup,year:num
       plan.pools.push(pool)
       for(const club of field){
         plan.affiliations![club]=plan.confederation
-        if(!licensed(data,year,competition,host,club))(plan.excluded??=[]).push(club)
+        if(club===militaryId||!licensed(data,year,competition,host,club))(plan.excluded??=[]).push(club)
       }
     }
     plan.slots.push({pool:id,rank:1,stage,source:'Association slot '+host,passDown:true})
@@ -179,8 +199,7 @@ export function regionalPlan(cal:Calendar,data:Regional,competition:Cup,year:num
       const id=host+'.Cup',label=season(competition,year-1)
       const source=competition==='CAF.cc'&&count>0&&['EGY','GHA','ALG'].includes(host)&&
         cal.editions.find(e=>e.competition===id&&e.season===label&&e.complete&&!e.deferred)
-      const cutoff=(year-1)+'-07-01'
-      if(source&&source.champion&&source.fixtures.every(f=>!f.counts||f.date<cutoff)){
+      if(source){
         const members=Object.keys(source.clubs)
         plan.pools.push({id,kind:'cup',association:host,members,expected:members.length,complete:true,source:id+'/'+label})
         plan.domestic![id]={competition:id,season:label,result:'champion'}
@@ -188,7 +207,7 @@ export function regionalPlan(cal:Calendar,data:Regional,competition:Cup,year:num
           plan.affiliations![club]='CAF'
           if(!licensed(data,year,competition,host,club))(plan.excluded??=[]).push(club)
         }
-        plan.slots.push({pool:id,rank:1,stage:'regional',source:host+' national cup champion (CAF CC IV.1)',passDown:false})
+        plan.slots.push({pool:id,rank:1,stage:'regional',source:host+' '+cafCupRoute,passDown:false})
         leagueSlots--
       }
       for(let i=0;i<leagueSlots;i++)add(host,'regional')
@@ -230,7 +249,7 @@ export function regionalDraw(cal:Calendar,data:Regional,code:Cup,year:number,ent
     const source=prior(c)
     const final=source?.fixtures.at(-1)
     const club=second&&final?(final.home===source?.champion?final.away:final.home):source?.champion
-    if(!club||!licensed(data,year,code,host(club),club)||higher.some(e=>e.clubs[club]))return
+    if(!club||club===militaryId||!licensed(data,year,code,host(club),club)||higher.some(e=>e.clubs[club]))return
     const existing=entries.find(x=>x.club===club)
     const zone=data.caf?'regional':Object.keys(data.allocation!).find(z=>data.allocation![z][host(club)])
     if(!zone)return
@@ -241,7 +260,9 @@ export function regionalDraw(cal:Calendar,data:Regional,code:Cup,year:number,ent
       existing.source+=';'+route
       return
     }
+    // A titleholder can consume a league nomination, never a protected cup berth.
     const replacement=entries.filter(x=>host(x.club)===host(club)&&!x.source.includes('titleholder')&&
+      !x.source.includes(cafCupRoute)&&
       (!updated||!x.source.includes('runner-up')&&(!indirect||x.stage===stage))).at(-1)
     if(replacement)Object.assign(replacement,{club,stage,source:route})
     else if(!data.caf)entries.push({club,stage,source:route})

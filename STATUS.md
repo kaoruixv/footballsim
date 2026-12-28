@@ -1,5 +1,11 @@
 # Current project status (short handoff)
 
+## 1.5.0 combined verified UEFA and AFC/CAF eligibility refresh · 2026-12-28
+
+- On `codex/150-integration`, ported I1 `ee2ea3c7`/`db4d3165`, I3 UEFA `133d907e`/`e08f84d2`, I2 `41eb256b`/`0d523c58` and AFC/CAF/I5 `04f57f57`/`40add912` atop verified Elo integration `af1c20e6`. Czech D/F add 32 database-only placements; Real Succes now directly in I1. All 174 UEFA opening placements dated and rated, with 53 additional I2 July estimates (7 form, 46 prior-only); leave the other 16 conditional, 37 playable/46 feeder fields held pending admission evidence. I2 global staging 6,957 starts including 4,618 feeders. Senior cup berth protection, Korean military eligibility, feeder licensing and four AFC identity matches (261 licences). No extra playable depth or invented admissions.
+- Generator 147 reviewed partial + 18 combined, 2,147 dated holds and 149 format holds. Catalogue 474/382 including feeders, 315/269 artwork mappings. Strict opening checks: 1,595/1,264 unique clubs with zero fallback. Preserved V8 locks and earlier live V9. PASS 21 targeted checks: reproducible domestic generator, I1 validator and handoff (444 rows), I2 validator, production build/package, both Elo opening audits, UEFA opening/July/feeder, AFC domestic/I5, CAF, domestic continental/access/coefficients, expansion, combined catalogue, registry, receipt. Logs `../qa-150-integration/refresh-11/`.
+- The AFC/CAF source candidate independently passed 101/101 at `d090f127` (not a receipt for this combined tree). Newer I1 `e0d5da07` and I3 `377c9b7f` await verified final handoff and compatible Elo; do not prematurely port. Entity port `67d24b46` verified 15/15 host checks on earlier payload, playback follow-up requires host QA before port. Final combined full release and browser gates pending. No push, main merge or deployment.
+
 ## 1.5.0 integrated opening Elo · 2026-12-28
 
 - Verified `e9215c38` on `codex/150-integration` against source `1837b786` and integration `416c0dbc`. [Map and evidence](research/elo150/README.md). Strict settlement check covers 1,595 unique January and 1,232 July openings with zero fallbacks. Filled 423/71 gaps and included the earlier 260 July UEFA estimates. All previously active cells, V8 locks and V9 balance rules preserved.

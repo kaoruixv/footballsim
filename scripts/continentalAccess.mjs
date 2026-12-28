@@ -14,6 +14,14 @@ try{
    const settings=resolveSelection(Object.fromEntries([...codes,'OFC.pro',...hosts.map(a=>a+'.1')].map(c=>[c,'background'])),start)
    const db=new ClubDatabase()
    const packs=await db.load(start,settings)
+   const challenge=packs.find(p=>p.competition==='AFC.challenge')
+   const {pools,licences}=challenge.continental.regional
+   for(const [host,names] of [['MNG',['Central Stallions']],['MYA',['Dagon Star United','Mahar United',...(jan?['Dagon Port']:[])]]]){
+     for(const name of names){
+       const id=pools[host].find(id=>challenge.clubs[id]?.name===name)
+       assert(id&&licences[host][id]==='ACGL',name+' Challenge licence')
+     }
+   }
    for(let seed=1;seed<=(domestic?2:12);seed++){
      const init=create(packs,seed,settings,{domesticVersion:defaultDomesticVersion,domesticPolicy:'selective-v9',fixturePolicy:'future-template-v1',eloPolicy:currentEloPolicy})
      const advance=(s,through='2029-06-30')=>apply(s,{type:'advance',through})

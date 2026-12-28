@@ -14947,6 +14947,216 @@
       "tier": 4,
       "title": "4. ČFL C — feeder pool"
     },
+    "CZE.4.d": {
+      "associationName": "Czechia",
+      "clubs": [
+        {
+          "association": "CZE",
+          "id": "4d10ab89f396fe06ffd6",
+          "name": "FC Chotěboř"
+        },
+        {
+          "association": "CZE",
+          "id": "6a7a90cc2cf906a93160",
+          "name": "Slovan Havlíčkův Brod"
+        },
+        {
+          "association": "CZE",
+          "id": "76392cc7acf52ec7cd78",
+          "name": "Sokol Tasovice"
+        },
+        {
+          "association": "CZE",
+          "id": "83b0d644fb6843be36bb",
+          "name": "FK Pelhřimov"
+        },
+        {
+          "association": "CZE",
+          "id": "8cde54172a996c17f95d",
+          "name": "Ždírec nad Doubravou"
+        },
+        {
+          "association": "CZE",
+          "id": "970e7a8c1297abe03c78",
+          "name": "FC Žďár nad Sázavou"
+        },
+        {
+          "association": "CZE",
+          "id": "9b776d5581feb611314d",
+          "name": "AFC Humpolec"
+        },
+        {
+          "association": "CZE",
+          "id": "a1de5631e9df3f85d50b",
+          "name": "FC Kuřim"
+        },
+        {
+          "association": "CZE",
+          "id": "a823e5f9576139eb6c3d",
+          "name": "1. SC Znojmo FK"
+        },
+        {
+          "association": "CZE",
+          "id": "bae3b3192396926cff0c",
+          "name": "Dosta Bystrc"
+        },
+        {
+          "association": "CZE",
+          "id": "be042a9ec7eb18eee46b",
+          "name": "Tatran Brno Bohunice"
+        },
+        {
+          "association": "CZE",
+          "id": "dab5831cbcdea2c1a8d3",
+          "name": "FC Velké Meziříčí"
+        },
+        {
+          "association": "CZE",
+          "id": "db2091b3c0ff51f0ddaa",
+          "name": "Spartak Velká Bíteš"
+        },
+        {
+          "association": "CZE",
+          "id": "e5dc66a3af428948cf0c",
+          "name": "FŠ Třebíč"
+        },
+        {
+          "association": "CZE",
+          "id": "f3a9c98ca399671b4431",
+          "name": "Sokol Bedřichov"
+        },
+        {
+          "association": "CZE",
+          "id": "ff3758b803ab2177fe50",
+          "name": "Sparta Brno"
+        }
+      ],
+      "code": "CZE.4.d",
+      "expected": 16,
+      "knownBy": "2026-06-24",
+      "note": "Moravian draw. Group E and reciprocal exchange including reserve eligibility pending. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "06-01",
+        "feederOnly": true,
+        "legs": 2,
+        "opens": "08-08",
+        "provisional": true,
+        "size": 16
+      },
+      "season": "2026-27",
+      "sourceCompetition": "CZE.4.d",
+      "sources": [
+        "https://www.humpolak.cz/rozlosovano-vrchovina-zahaji-s-blanskem-ve-4-lize-tahaky-v-brode-a-humpolci/"
+      ],
+      "tier": 4,
+      "title": "4. MSL D — feeder pool"
+    },
+    "CZE.4.f": {
+      "associationName": "Czechia",
+      "clubs": [
+        {
+          "association": "CZE",
+          "id": "078e039a2ac9b0949e89",
+          "name": "FK Šumperk"
+        },
+        {
+          "association": "CZE",
+          "id": "16abaaecbd8c22f792bf",
+          "name": "FC Hlučín"
+        },
+        {
+          "association": "CZE",
+          "id": "237c58c40ff55b6e2a83",
+          "name": "1. BFK Frýdlant nad Ostravicí"
+        },
+        {
+          "association": "CZE",
+          "id": "34ad45c68f3763d1717c",
+          "name": "Jiskra Rýmařov"
+        },
+        {
+          "association": "CZE",
+          "id": "49fa4c78542b17607b43",
+          "name": "SK Kravaře"
+        },
+        {
+          "association": "CZE",
+          "id": "4fb2cb4418b697ee80b0",
+          "name": "TJ Nový Jičín"
+        },
+        {
+          "association": "CZE",
+          "id": "5f75e8924dd9149e59e6",
+          "name": "TJ Valašské Meziříčí"
+        },
+        {
+          "association": "CZE",
+          "id": "605ef85d19a26d6d5a10",
+          "name": "FC Vratimov"
+        },
+        {
+          "association": "CZE",
+          "id": "677a6654e3b2a7a15348",
+          "name": "SC Pustá Polom"
+        },
+        {
+          "association": "CZE",
+          "id": "6aa63c8fa9cd193de524",
+          "name": "FK Frýdek-Místek B"
+        },
+        {
+          "association": "CZE",
+          "id": "76759dadf49a5ec5ef59",
+          "name": "Stonava"
+        },
+        {
+          "association": "CZE",
+          "id": "802a3d5c3af81f73e821",
+          "name": "FK Bospor Bohumín"
+        },
+        {
+          "association": "CZE",
+          "id": "989480966d6a4c0ec894",
+          "name": "TJ Kovohutě Břidličná"
+        },
+        {
+          "association": "CZE",
+          "id": "9e46df5d453590ed8572",
+          "name": "SFC Opava B"
+        },
+        {
+          "association": "CZE",
+          "id": "af6418bde86e506e9907",
+          "name": "SSK Bílovec"
+        },
+        {
+          "association": "CZE",
+          "id": "b3b187fffed80d675014",
+          "name": "SK Sulko Zábřeh"
+        }
+      ],
+      "code": "CZE.4.f",
+      "expected": 16,
+      "knownBy": "2026-06-23",
+      "note": "Moravian draw. Group E and reciprocal exchange including reserve eligibility pending. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "06-01",
+        "feederOnly": true,
+        "legs": 2,
+        "opens": "08-08",
+        "provisional": true,
+        "size": 16
+      },
+      "season": "2026-27",
+      "sourceCompetition": "CZE.4.f",
+      "sources": [
+        "https://www.fotbalbohumin.cz/cz/aktuality/1354-tezky-los-bospor-zacne-v-hlucine.html"
+      ],
+      "tier": 4,
+      "title": "4. MSL F — feeder pool"
+    },
     "EGY.1": {
       "associationName": "Egypt",
       "clubs": [
@@ -17932,9 +18142,6 @@
       "code": "MDA.3",
       "expected": 16,
       "knownBy": "2026-06-17",
-      "membershipAdditions": [
-        "5d81be83dd034791ba9d"
-      ],
       "note": "Confirmed 16 before July 1. Real Succes withdrawal after cutoff not retroactive. No unverified Liga 1 licence or automatic admission. Exact calendars, incomplete historical results, and future rules remain provisional.",
       "rule": {
         "calendar": "winter",

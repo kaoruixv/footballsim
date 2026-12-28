@@ -907,5 +907,419 @@
     "url": "https://www.lndliguria.it/wp-content/uploads/2026/09/CU-57-SP.pdf#page=5",
     "label": "Vallescrivia",
     "detail": "May official circular, file archive path later"
+  },
+  {
+    "id": "bae3b3192396926cff0c",
+    "host": "CZE",
+    "tier": 4,
+    "known": "2026-06-24",
+    "url": "https://www.humpolak.cz/rozlosovano-vrchovina-zahaji-s-blanskem-ve-4-lize-tahaky-v-brode-a-humpolci/",
+    "label": "Dosta Bystrc",
+    "detail": "I3 verified complete June draw, database-only feeder; no automatic exchange or licence inference."
+  },
+  {
+    "id": "f3a9c98ca399671b4431",
+    "host": "CZE",
+    "tier": 4,
+    "known": "2026-06-24",
+    "url": "https://www.humpolak.cz/rozlosovano-vrchovina-zahaji-s-blanskem-ve-4-lize-tahaky-v-brode-a-humpolci/",
+    "label": "Sokol Bedřichov",
+    "detail": "I3 verified complete June draw, database-only feeder; no automatic exchange or licence inference."
+  },
+  {
+    "id": "49fa4c78542b17607b43",
+    "host": "CZE",
+    "tier": 4,
+    "known": "2026-06-23",
+    "url": "https://www.fotbalbohumin.cz/cz/aktuality/1354-tezky-los-bospor-zacne-v-hlucine.html",
+    "label": "SK Kravaře",
+    "detail": "I3 verified complete June draw, database-only feeder; separate reserve identity; no automatic exchange."
+  },
+  {
+    "id": "6aa63c8fa9cd193de524",
+    "host": "CZE",
+    "tier": 4,
+    "known": "2026-06-23",
+    "url": "https://www.fotbalbohumin.cz/cz/aktuality/1354-tezky-los-bospor-zacne-v-hlucine.html",
+    "label": "FK Frýdek-Místek B",
+    "detail": "I3 verified complete June draw, database-only feeder; separate reserve identity; no automatic exchange."
+  },
+  {
+    "id": "3d1e070be7673b794eaf",
+    "host": "BUL",
+    "tier": 3,
+    "known": "2026-06-29",
+    "url": "https://sportal.bg/news-2026062911131198968",
+    "label": "Botev II (Plovdiv)",
+    "detail": "June 29 report confirms reserve side preparing for southeast third league; no senior club rating or inferred promotion."
+  },
+  {
+    "id": "west-FRA-37402bb8972156a9f0e1",
+    "host": "FRA",
+    "tier": 6,
+    "known": "2026-06-30",
+    "url": "https://statfootballclubfrance.fr/championnat.php?id=2154",
+    "label": "Trélissac-Antonne PFC",
+    "detail": "2025/26 R1 final table, tier 6 under old calendar; does not certify 2026/27 registration."
+  },
+  {
+    "id": "west-FRA-92573f2e67e667519ca4",
+    "host": "FRA",
+    "tier": 6,
+    "known": "2026-06-16",
+    "url": "https://mediterranee.fff.fr/simple/palmares-saison-2025-2026/",
+    "label": "US Mandelieu-La Napoule",
+    "detail": "Regional 1 2025/26; club standings corroborate 24 games, 13 wins, 5 draws, 6 losses; not DNCG admission."
+  },
+  {
+    "id": "west-FRA-214fb0a896eb2f8f3742",
+    "host": "FRA",
+    "tier": 6,
+    "known": "2026-06-10",
+    "url": "https://www.ouest-france.fr/sport/football/sable-sur-sarthe-fc/football-la-dncg-valide-la-montee-du-sable-fc-en-national-2-la-masse-salariale-encadree-4bfbc2ba-64ed-11f1-aca2-dcc741405207",
+    "label": "Sablé FC",
+    "detail": "June 10 DNCG approved promotion from old-tier-6 R1 to renamed National 2 with payroll supervision; I3 field membership separately gated."
+  },
+  {
+    "id": "west-ITA-9e0ec065c9f233112310",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2026-06-08",
+    "url": "https://www.figccrer.it/files/comunicati/2026/7427/cu191.pdf#page=5",
+    "label": "Futura Fornovo Medesano",
+    "detail": "FIGC June 8 entitled Promozione list, not Eccellenza; I3 July five-tier field placement conflicts with this cutoff evidence."
+  },
+  {
+    "id": "west-ITA-bdf3749bb98175ddbe13",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2026-06-08",
+    "url": "https://www.figccrer.it/files/comunicati/2026/7427/cu191.pdf#page=5",
+    "label": "Castellarano",
+    "detail": "FIGC June 8 entitled Promozione list, not Eccellenza; I3 July five-tier field placement conflicts with this cutoff evidence."
+  },
+  {
+    "id": "west-ITA-222e962db8b8d9424613",
+    "host": "ITA",
+    "tier": 5,
+    "known": "2026-04-30",
+    "url": "https://www.lndliguria.it/wp-content/uploads/2026/09/CU-56-SP.pdf#page=3",
+    "label": "Athletic Club Albaro",
+    "detail": "FIGC circular dated April 30 gives 2025/26 Eccellenza final table (8-11-11); not next-season licence."
+  },
+  {
+    "id": "west-ITA-0e2454bceebb667a0bd7",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2026-03-26",
+    "url": "https://www.figctrento.it/site/wp-content/uploads/2026/03/CU_107_26-03-2026.pdf#page=55",
+    "label": "Anaune Val di Non",
+    "detail": "2025/26 Trentino Promozione; dated table March 26, 22 games."
+  },
+  {
+    "id": "west-ITA-ed6446501f341cfa571e",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2026-03-26",
+    "url": "https://www.figctrento.it/site/wp-content/uploads/2026/03/CU_107_26-03-2026.pdf#page=55",
+    "label": "Vipo Trento",
+    "detail": "2025/26 Trentino Promozione; dated table March 26, 22 games."
+  },
+  {
+    "id": "west-ITA-4808f5378bd9883dbd6c",
+    "host": "ITA",
+    "tier": 5,
+    "known": "2025-08-07",
+    "url": "https://www.uniongaia.it/component/jdownloads/?catid=16&id=112%3Acomitato-regionale-veneto-comunicato-ufficiale-n-14&task=download.send#page=3",
+    "label": "Montecchio Maggiore",
+    "detail": "FIGC Veneto August 2025 Eccellenza draw and level-specific cup list; no future admission inferred."
+  },
+  {
+    "id": "west-ITA-85df6a07c9bf5d765f6f",
+    "host": "ITA",
+    "tier": 5,
+    "known": "2025-08-07",
+    "url": "https://www.uniongaia.it/component/jdownloads/?catid=16&id=112%3Acomitato-regionale-veneto-comunicato-ufficiale-n-14&task=download.send#page=3",
+    "label": "LeO Oderzo",
+    "detail": "FIGC Veneto August 2025 Eccellenza draw and level-specific cup list; no future admission inferred."
+  },
+  {
+    "id": "west-ITA-944c417cdb4984009128",
+    "host": "ITA",
+    "tier": 5,
+    "known": "2025-08-07",
+    "url": "https://www.uniongaia.it/component/jdownloads/?catid=16&id=112%3Acomitato-regionale-veneto-comunicato-ufficiale-n-14&task=download.send#page=3",
+    "label": "Eclisse Carenipievigina",
+    "detail": "FIGC Veneto August 2025 Eccellenza draw and level-specific cup list; no future admission inferred."
+  },
+  {
+    "id": "west-ITA-6a6ed115947f43cd2c4a",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2026-05-31",
+    "url": "https://www.figccrer.it/files/comunicati/2026/7361/cu177.pdf#page=1",
+    "label": "Vis Novafeltria",
+    "detail": "FIGC Promozione playoff final scheduled May 31, historical source level only."
+  },
+  {
+    "id": "west-ITA-3a94b8fd9ac18cbf2ace",
+    "host": "ITA",
+    "tier": 4,
+    "known": "2026-04-19",
+    "url": "https://www.sienaclubfedelissimi.it/i-verdetti-di-oggi-siena-ai-playoff-con-prato-e-tau-sansepolcro-retrocesso.html",
+    "label": "Sansepolcro",
+    "detail": "April 19 report confirms Serie D relegation; source tier prior, no future licence inferred."
+  },
+  {
+    "id": "west-ITA-e7bf704c3562a1c39ab5",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2026-05-23",
+    "url": "https://sport.quotidiano.net/locale/calcio/fano-voglia-di-futuro-dopo-f4bbaf64",
+    "label": "Fano",
+    "detail": "May 23 local report confirms sporting promotion from Promozione, not administrative licence."
+  },
+  {
+    "id": "west-ITA-d5db6adee57cf44e407b",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2026-05-16",
+    "url": "https://www.gazzettadasti.it/2026/05/16/san-damiano-celebrato-la-promozione-eccellenza-dello-spartak/",
+    "label": "Spartak San Damiano",
+    "detail": "May 16 report confirms Promozione group D championship, not next-season licence."
+  },
+  {
+    "id": "west-ITA-a6ee256d98e0b19fd8db",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2026-05-03",
+    "url": "https://almanaccocalciosicilia.altervista.org/torneo/promozione-2025-26/",
+    "label": "Alcamo",
+    "detail": "Historical Promozione May 3 first-place playoff result."
+  },
+  {
+    "id": "af8ff4b354c1eb92d9fb",
+    "host": "CZE",
+    "tier": 5,
+    "known": "2026-06-30",
+    "url": "https://fcivancice.cz/tabulka-2025-2026-muzi-a-5-liga-dospeli-jmkfs",
+    "label": "Krumvíř",
+    "detail": "2025/26 adult fifth-tier table, 28 matches; not next season membership."
+  },
+  {
+    "id": "11afa3a3018c8326db31",
+    "host": "BIH",
+    "tier": 4,
+    "known": "2026-06-30",
+    "url": "https://www.nstk.info/club/nk-rijeka/",
+    "label": "NK RIJEKA",
+    "detail": "Tuzla canton federation 2025/26 first cantonal league; FBiH profile identifies Šerići, not Croatian Rijeka."
+  },
+  {
+    "id": "a13e46cf00982a2e6f9d",
+    "host": "KOS",
+    "tier": 3,
+    "known": "2026-03-29",
+    "url": "https://www.sofascore.com/football/match/kf-rilindja-prishtine-kf-flamurtari/qiRbsIQad",
+    "label": "Rilindja Prishtinë",
+    "detail": "Dated 2025/26 Liga e Dytë round 23 fixture; separate club identity."
+  },
+  {
+    "id": "west-ITA-0d9630f1f2dd1e9511ce",
+    "host": "ITA",
+    "tier": 5,
+    "known": "2026-06-16",
+    "url": "https://www.calciogiovanilebasilicata.it/il-matera-1933-nato-dallinvicta-avra-anche-la-sua-academy/",
+    "label": "Matera",
+    "detail": "June 16 report of new Matera 1933 project after Invicta promotion; coarse new-team tier, no transfer of a predecessor rating."
+  },
+  {
+    "id": "west-ITA-7e2c3b941f58c17f7eb6",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2026-06-30",
+    "url": "https://caserta.iamcalcio.it/dettagli/1325/promozione/10648/murese/67987/2025-2026.html",
+    "label": "Murese M.P.",
+    "detail": "Murese 2025/26 Promozione 30 matches, source tier only."
+  },
+  {
+    "id": "west-ITA-02ffe62af1de04ddf608",
+    "host": "ITA",
+    "tier": 5,
+    "known": "2026-03-14",
+    "url": "https://www.aiacnovaravco.it/files/076-del-14.03.2026.pdf#page=1",
+    "label": "Pro Eureka",
+    "detail": "FIGC 2025/26 Eccellenza A list; participation only, not a league points table."
+  },
+  {
+    "id": "west-ITA-5b6baa74ab9424fc643d",
+    "host": "ITA",
+    "tier": 5,
+    "known": "2026-03-14",
+    "url": "https://www.aiacnovaravco.it/files/076-del-14.03.2026.pdf#page=2",
+    "label": "San D. Savio Asti",
+    "detail": "FIGC 2025/26 Eccellenza B list; participation only."
+  },
+  {
+    "id": "west-ITA-2f8b3de33b01306d3141",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2026-06-30",
+    "url": "https://www.soccertrani.it/nuovo-sito/",
+    "label": "Soccer Trani",
+    "detail": "Club history confirms 2025/26 Promozione A title and cup; historical source tier only."
+  },
+  {
+    "id": "west-ITA-10eb786dbd0c3681c93a",
+    "host": "ITA",
+    "tier": 5,
+    "known": "2026-06-09",
+    "url": "https://giornaledellumbria.com/nasce-ufficialmente-lagape-pierantonio-umbertide/",
+    "label": "Agape Pierantonio Umbertide",
+    "detail": "Dated merger announcement June 9, new Eccellenza project; independent opening prior, no parent or predecessor transfer."
+  },
+  {
+    "id": "west-ITA-f370e9717c8a9b8859e6",
+    "host": "ITA",
+    "tier": 5,
+    "known": "2026-06-30",
+    "url": "https://www.crlombardia.it/storage/uploads/files/33124/6a315520dd05b_SocietaAventi%20Diritto_2627_CU125.pdf#page=1",
+    "label": "Muggiò",
+    "detail": "FIGC Fucina di Muggiò maintained 2025/26 Eccellenza title; I1 confirm matricola before field activation."
+  },
+  {
+    "id": "d8116dd7e1cd3e9ad50d",
+    "host": "BIH",
+    "tier": 4,
+    "known": "2026-06-30",
+    "url": "https://www.sportdc.net/club/9083-sloga/stat",
+    "label": "NK SLOGA (P)",
+    "detail": "Prud side 2025/26 first Posavina county league; distinct from Sloga in other regions."
+  },
+  {
+    "id": "20711979156b4d07cedf",
+    "host": "CZE",
+    "tier": 5,
+    "known": "2026-05-19",
+    "url": "https://www.fotbal.cz/souteze/zapasy/zapas/f5fbeddb-6a01-460a-8fe2-19b2c665dd72",
+    "label": "Spartak Hluk",
+    "detail": "FAČR fifth-tier 2025/26 round 23 adult fixture, prior level only."
+  },
+  {
+    "id": "west-ITA-124b7a6aad2ef98b40e3",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2025-12-31",
+    "url": "https://orlandinacalcio.eu/pratico-decisivo-lorlandina-supera-2-0-il-lascari-cefalu/",
+    "label": "Lascari-Cefalù",
+    "detail": "Opponent club reports 2025/26 Promozione B fixture; prior level only."
+  },
+  {
+    "id": "west-ITA-389f692feaa9ed1ee60e",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2025-09-17",
+    "url": "https://siciliasportnews.altervista.org/wp-content/uploads/2025/09/cu65-del-17-settembre-2025-Calendario-Promozione_.pdf#page=14",
+    "label": "Scordia",
+    "detail": "FIGC 2025/26 Promozione D calendar FC Gymnica Scordia; identity must remain distinct from older Scordia clubs."
+  },
+  {
+    "id": "west-ITA-497a5cafd9646780de7d",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2025-09-17",
+    "url": "https://www.sportjonico.it/resi-noti-i-calendari-di-promozione-la-jonica-esordisce-in-trasferta-in-casa-valdinisi-e-santalessio/",
+    "label": "Jonica",
+    "detail": "2025/26 FIGC Promozione calendar coverage; no future admission."
+  },
+  {
+    "id": "west-ITA-81b772e79514db201552",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2026-06-30",
+    "url": "https://www.eccellenzacalcio.it/news/leggi/19428",
+    "label": "Montone",
+    "detail": "Historical 2025/26 senior Promozione results and playoff outcomes; level prior only."
+  },
+  {
+    "id": "west-ITA-8702076513336b2b3647",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2026-06-30",
+    "url": "https://www.eccellenzacalcio.it/news/leggi/19428",
+    "label": "Torgiano",
+    "detail": "Historical 2025/26 senior Promozione results and playoff outcomes; level prior only."
+  },
+  {
+    "id": "west-ITA-c6828a32ed210bde3ee7",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2026-06-30",
+    "url": "https://www.eccellenzacalcio.it/news/leggi/19428",
+    "label": "Padule",
+    "detail": "Historical 2025/26 senior Promozione results and playoff outcomes; level prior only."
+  },
+  {
+    "id": "west-ITA-d5e2223ecbfd18cfe16a",
+    "host": "ITA",
+    "tier": 5,
+    "known": "2026-06-29",
+    "url": "https://www.notiziariocalcio.com/eccellenza/union-monte-definito-l-allenatore-staff-tecnico-squadra-370381",
+    "label": "Union Monte 2026",
+    "detail": "June 29 new first-team staffing announcement for Eccellenza project; separate peer rating, no inherited Elo or registration."
+  },
+  {
+    "id": "68d00384762fcde341c3",
+    "host": "BUL",
+    "tier": 3,
+    "known": "2026-06-12",
+    "url": "https://sportal.bg/news-2026061216084988410",
+    "label": "Krumovgrad (Krumovgrad)",
+    "detail": "June 12 sporting playoff victory confirms return to southeast third tier after previous withdrawal; coarse fresh prior, no carry from former top-tier team."
+  },
+  {
+    "id": "west-ITA-a7dd39f7a7bc8c85f1a7",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2026-06-07",
+    "url": "https://www.lasicilia.net/2026/06/07/akragas-la-forza-del-sacrificio-programmazione-e-grande-spirito-di-squadra/",
+    "label": "Akragas",
+    "detail": "June 7 cup and sporting return to Eccellenza; 2025/26 Promozione source tier, no old Serie D Elo."
+  },
+  {
+    "id": "west-ITA-cb64ab2e7d12484bf18c",
+    "host": "ITA",
+    "tier": 5,
+    "known": "2026-06-25",
+    "url": "https://www.agrigentosport.com/eccellenza-il-priolo-cambia-denominazione-si-trasferisce-ad-augusta/",
+    "label": "Augusta",
+    "detail": "June 25 announced relocation and name-change process for Eccellenza project; new peer rating, no inherited Priolo rating or official admission inference."
+  },
+  {
+    "id": "west-ITA-1440fde683a39edd5126",
+    "host": "ITA",
+    "tier": 5,
+    "known": "2026-06-30",
+    "url": "https://www.crlombardia.it/storage/uploads/files/33124/6a315520dd05b_SocietaAventi%20Diritto_2627_CU125.pdf#page=1",
+    "label": "Juvenes United",
+    "detail": "June FIGC Juvenes Pradalunghese retained Eccellenza title, matricola 77212 matches current FIGC Juvenes United affiliate https://www.figc.it/it/federazione/federazione-trasparente/affiliazioni-e-revoche?page=688; strength only; confirm dated name before activation."
+  },
+  {
+    "id": "west-ITA-f807faa0c26177b0687a",
+    "host": "ITA",
+    "tier": 5,
+    "known": "2026-05-08",
+    "url": "https://www.acfabbrico.it/news/ac-rolo_asd-fabbrico_accordo/",
+    "label": "Rolo Fabbrico",
+    "detail": "Official merger agreement May 8; both parents competed in Eccellenza 2025/26 https://it.wikipedia.org/wiki/Eccellenza_Emilia-Romagna_2025-2026; new peer prior only, no parent Elo imported."
+  },
+  {
+    "id": "f2b0fa2c7c4c5aa89964",
+    "host": "KOS",
+    "tier": 4,
+    "known": "2024-10-20",
+    "url": "https://www.teamstats.net/team/football/istogu-03",
+    "label": "Istogu 03",
+    "detail": "Adult Liga e Tretë Dukagjin team and dated 2024 league fixture; corroborating Dec 2025 cup appearance; stale tier prior only."
   }
 ]

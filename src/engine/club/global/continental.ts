@@ -1,7 +1,8 @@
+import {egyptCupField} from '../egyptCup'
 import {ghanaCupField} from '../ghanaCup'
 import {algeriaCupField} from '../algeriaCup'
 import {confirmedPro2027,pro2027} from './professional'
-import {regionalDraw,regionalPlan,rollingOrder,domesticChampion,type DomesticLink,type DomesticResult} from './regional'
+import {regionalDraw,regionalPlan,rollingOrder,settledCup,domesticChampion,type DomesticLink,type DomesticResult} from './regional'
 import {oceaniaPlan} from './oceania'
 import {northPlan} from './north'
 import {southPlan} from './south'
@@ -86,26 +87,24 @@ export function resolveContinentalAccess(cal:Calendar,p:Pack,plan:Access){
      pools.push({...pool,members:order,expected:order.length,settledOrder:order})
      continue
    }
+   if(['EGY.Cup','GHA.Cup','ALG.Cup'].includes(link.competition)){
+     const host=link.competition.split('.')[0]
+     const field=host==='ALG'?algeriaCupField():host==='GHA'?ghanaCupField():egyptCupField()
+     const expected=field.length
+     const cutoff=(plan.year-1)+'-07-01'
+     if(plan.confederation!=='CAF'||plan.competition!=='CAF.cc'||pool.kind!=='cup'||pool.association!==host||
+        link.membership||link.result!=='champion'||!cal.input.settings[link.competition]||cal.input.settings[link.competition]==='database-only'||source.season!=='2025-26'||
+        Number(link.season.slice(0,4))+1>=plan.year||!settledCup(source,cutoff,expected)||
+        pool.expected!==expected||pool.members.length!==expected||!field.every(id=>source.clubs[id])||
+        new Set(pool.members).size!==expected||!pool.members.every(id=>source.clubs[id]&&cal.clubs[id]?.association===host&&
+          (!affiliations[id]||affiliations[id]==='CAF')))return
+     for(const id of pool.members)affiliations[id]='CAF'
+   }
    if(link.membership==='rolling-edition'){
      const order=rollingOrder(cal,plan,pool,link,affiliations)
      if(!order)return
      pools.push(order)
      continue
-   }
-   if(['EGY.Cup','GHA.Cup','ALG.Cup'].includes(link.competition)){
-     const host=link.competition.split('.')[0]
-     if(host==='GHA'&&!ghanaCupField().every(id=>pool.members.includes(id)))return
-     if(host==='ALG'&&!algeriaCupField().every(id=>pool.members.includes(id)))return
-     const expected=host==='ALG'?64:32
-     const cutoff=(plan.year-1)+'-07-01'
-     if(plan.confederation!=='CAF'||plan.competition!=='CAF.cc'||pool.kind!=='cup'||pool.association!==host||
-        link.result!=='champion'||!cal.input.settings[link.competition]||source.season!=='2025-26'||
-        Number(link.season.slice(0,4))+1>=plan.year||source.fixtures.some(f=>f.counts&&f.date>=cutoff)||
-        pool.expected!==expected||pool.members.length!==expected||Object.keys(source.clubs).length!==expected||
-        new Set(pool.members).size!==expected||!pool.members.every(id=>source.clubs[id]&&cal.clubs[id]?.association===host&&
-          (!affiliations[id]||affiliations[id]==='CAF'))||source.fixtures.length!==expected-1||
-        source.fixtures.find(f=>f.stage==='final')?.winner!==source.champion)return
-     for(const id of pool.members)affiliations[id]='CAF'
    }
    if(link.result==='pool'||link.competition==='USA.1'||['shield','conference-winner','mls-qualifiers','cup-qualifiers'].includes(link.result))return
    if(apertura){

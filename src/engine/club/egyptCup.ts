@@ -24,9 +24,10 @@ const opening:Match[]=[
   ['68b7b52888c62e4603b1','d2f95e97715ae165c2fe','12-26',1,0],
   ['a5e7ae3f2cd22eec95d9','2db66bba79d36ba902d4','12-22',4,2]
 ]
+export const egyptCupField=()=>opening.flatMap(([home,away])=>[home,away])
 export function egyptCup(cal:Calendar,p:Pack,year:number){
   const e=cal.open(p.competition,p.title,season(year),[])
-  const ids=opening.flatMap(([h,a])=>[h,a])
+  const ids=egyptCupField()
   if(year!==2025||cal.input.start!=='2026-01-01'||new Set(ids).size!==32||ids.some(id=>cal.clubs[id]?.association!=='EGY')){
     e.deferred=true;warning(e,'Verified preliminary qualifiers and bracket required; no invented entrants.');return e
   }

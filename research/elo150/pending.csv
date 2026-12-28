@@ -480,9 +480,6 @@ start,region,host,tier,role,competition,kind,count
 2026-07-01,UEFA West,GER,6,feeder,GER.6.verbandsliga-hessen-mitte,,5
 2026-07-01,UEFA West,GER,6,feeder,GER.6.verbandsliga-hessen-nord,,5
 2026-07-01,UEFA West,GER,6,feeder,GER.6.verbandsliga-südwest,,5
-2026-07-01,UEFA West,ITA,5,feeder,ITA.5.basilicata,,5
-2026-07-01,UEFA West,ITA,5,feeder,ITA.5.sicilia-b,,5
-2026-07-01,UEFA West,ITA,5,feeder,ITA.5.umbria,,5
 2026-07-01,UEFA West,NED,6,feeder,NED.6.g,,5
 2026-07-01,UEFA West,POR,4,league,POR.4.d,,5
 2026-07-01,UEFA West,POR,5,feeder,POR.5.aveiro,,5
@@ -583,11 +580,7 @@ start,region,host,tier,role,competition,kind,count
 2026-07-01,UEFA West,GER,6,feeder,GER.6.landesliga-niedersachsen-braunschweig,,4
 2026-07-01,UEFA West,GER,6,feeder,GER.6.saarlandliga,,4
 2026-07-01,UEFA West,GER,6,feeder,GER.6.verbandsliga-südbaden,,4
-2026-07-01,UEFA West,ITA,5,feeder,ITA.5.emilia-romagna-a,,4
-2026-07-01,UEFA West,ITA,5,feeder,ITA.5.sicilia-a,,4
-2026-07-01,UEFA West,ITA,5,feeder,ITA.5.trentino-alto-adige,,4
 2026-07-01,UEFA West,NED,6,feeder,NED.6.a,,4
-2026-07-01,UEFA other,KOS,3,league,KOS.3,,4
 2026-01-01,AFC East,MAC,2,feeder,mac_second,,3
 2026-01-01,AFC West,TJK,2,feeder,tjk_t2,,3
 2026-01-01,AFC West,UZB,2,league,uzb_t2,,3
@@ -703,7 +696,6 @@ start,region,host,tier,role,competition,kind,count
 2026-07-01,UEFA West,GER,6,feeder,GER.6.landesliga-niederrhein-2,,3
 2026-07-01,UEFA West,GER,6,feeder,GER.6.sachsenliga,,3
 2026-07-01,UEFA West,GER,6,feeder,GER.6.verbandsliga-sachsen-anhalt,,3
-2026-07-01,UEFA West,ITA,5,feeder,ITA.5.veneto-b,,3
 2026-07-01,UEFA West,NED,6,feeder,NED.6.c,,3
 2026-07-01,UEFA West,NED,6,feeder,NED.6.d,,3
 2026-07-01,UEFA West,NED,6,feeder,NED.6.e,,3
@@ -782,17 +774,12 @@ start,region,host,tier,role,competition,kind,count
 2026-07-01,Concacaf,MEX,3,league,mx_pp,,2
 2026-07-01,Concacaf,SLV,1,league,slv1,,2
 2026-07-01,OFC,SAM,1,league,sam_upolu,,2
-2026-07-01,UEFA East,BIH,3,league,BIH.3.fbih-sjever,,2
 2026-07-01,UEFA East,BUL,3,league,BUL.3.nw,,2
-2026-07-01,UEFA East,BUL,3,league,BUL.3.se,,2
 2026-07-01,UEFA East,BUL,4,feeder,BUL.4.blagoevgrad%20podgrupa%20%22mesta%22,,2
 2026-07-01,UEFA East,BUL,4,feeder,BUL.4.gabrovo,,2
 2026-07-01,UEFA East,BUL,4,feeder,BUL.4.pernik%20second%20group,,2
 2026-07-01,UEFA East,BUL,4,feeder,BUL.4.shumen%20yuzhna%20podgrupa,,2
 2026-07-01,UEFA East,CRO,4,feeder,CRO.4.centar,,2
-2026-07-01,UEFA East,CZE,4,feeder,CZE.4.d,,2
-2026-07-01,UEFA East,CZE,4,feeder,CZE.4.e,,2
-2026-07-01,UEFA East,CZE,4,feeder,CZE.4.f,,2
 2026-07-01,UEFA East,DEN,6,feeder,DEN.6.jylland%201,,2
 2026-07-01,UEFA East,DEN,6,feeder,DEN.6.jylland%201,reserve,2
 2026-07-01,UEFA East,DEN,6,feeder,DEN.6.sj%C3%A6lland%202,,2
@@ -854,16 +841,13 @@ start,region,host,tier,role,competition,kind,count
 2026-07-01,UEFA West,GER,6,feeder,GER.6.landesliga-bremen,,2
 2026-07-01,UEFA West,GER,6,feeder,GER.6.thüringenliga,,2
 2026-07-01,UEFA West,GER,6,feeder,GER.6.verbandsliga-mecklenburg-vorpommern,,2
-2026-07-01,UEFA West,ITA,5,feeder,ITA.5.calabria,,2
 2026-07-01,UEFA West,ITA,5,feeder,ITA.5.campania-b,,2
-2026-07-01,UEFA West,ITA,5,feeder,ITA.5.emilia-romagna-b,,2
-2026-07-01,UEFA West,ITA,5,feeder,ITA.5.lombardia-b,,2
-2026-07-01,UEFA West,ITA,5,feeder,ITA.5.piemonte-valle-d-aosta-a,,2
-2026-07-01,UEFA West,ITA,5,feeder,ITA.5.piemonte-valle-d-aosta-b,,2
+2026-07-01,UEFA West,ITA,5,feeder,ITA.5.sicilia-b,,2
 2026-07-01,UEFA West,NED,6,feeder,NED.6.b,,2
 2026-07-01,UEFA West,POR,4,league,POR.4.b,,2
 2026-07-01,UEFA West,POR,4,league,POR.4.c,,2
 2026-07-01,UEFA West,POR,5,feeder,POR.5.setubal,,2
+2026-07-01,UEFA other,KOS,3,league,KOS.3,,2
 2026-01-01,AFC East,CHN,3,league,chn_two,reserve,1
 2026-01-01,AFC East,GUM,2,feeder,gum_lagu,,1
 2026-01-01,AFC East,JPN,5,feeder,jpn_regional,reserve,1
@@ -1056,9 +1040,6 @@ start,region,host,tier,role,competition,kind,count
 2026-07-01,UEFA West,ESP,6,feeder,ESP.6.murcia,B,1
 2026-07-01,UEFA West,ESP,6,feeder,ESP.6.murcia,C,1
 2026-07-01,UEFA West,ESP,6,feeder,ESP.6.tenerife,B,1
-2026-07-01,UEFA West,FRA,5,league,FRA.5.a,,1
-2026-07-01,UEFA West,FRA,5,league,FRA.5.b,,1
-2026-07-01,UEFA West,FRA,5,league,FRA.5.g,,1
 2026-07-01,UEFA West,FRA,6,feeder,FRA.6.aquitaine-a,B,1
 2026-07-01,UEFA West,FRA,6,feeder,FRA.6.grand-est-a,B,1
 2026-07-01,UEFA West,FRA,6,feeder,FRA.6.grand-est-c,B,1
@@ -1082,11 +1063,11 @@ start,region,host,tier,role,competition,kind,count
 2026-07-01,UEFA West,GER,6,feeder,GER.6.landesliga-niedersachsen-braunschweig,B,1
 2026-07-01,UEFA West,GER,6,feeder,GER.6.verbandsliga-württemberg,B,1
 2026-07-01,UEFA West,ITA,4,league,ITA.4.g,,1
+2026-07-01,UEFA West,ITA,5,feeder,ITA.5.emilia-romagna-a,,1
+2026-07-01,UEFA West,ITA,5,feeder,ITA.5.emilia-romagna-b,,1
 2026-07-01,UEFA West,ITA,5,feeder,ITA.5.lazio-a,,1
-2026-07-01,UEFA West,ITA,5,feeder,ITA.5.liguria,,1
-2026-07-01,UEFA West,ITA,5,feeder,ITA.5.marche,,1
-2026-07-01,UEFA West,ITA,5,feeder,ITA.5.puglia,,1
-2026-07-01,UEFA West,ITA,5,feeder,ITA.5.veneto-a,,1
+2026-07-01,UEFA West,ITA,5,feeder,ITA.5.piemonte-valle-d-aosta-a,,1
+2026-07-01,UEFA West,ITA,5,feeder,ITA.5.sicilia-a,,1
 2026-07-01,UEFA West,POR,5,feeder,POR.5.braganca,B,1
 2026-07-01,UEFA West,POR,5,feeder,POR.5.castelo-branco,,1
 2026-07-01,UEFA West,POR,5,feeder,POR.5.castelo-branco,B,1

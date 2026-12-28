@@ -11,7 +11,7 @@ The optional verifier needs local Git history, including the baseline and region
 | Start | Host systems | Distinct clubs | Feeders | Clubs with at least one dated placement |
 | --- | ---: | ---: | ---: | ---: |
 | 1 January 2026 | 145 | 17,057 | 8,886 | 5,862 |
-| 1 July 2026 | 145 | 16,796 | 8,573 | 3,996 |
+| 1 July 2026 | 145 | 16,797 | 8,573 | 4,158 |
 
 The [association handoff](handoff.csv) has two rows for each of 222 headings. The professional
 OFC field is a separate host. [Fields](fields.csv) lists each observed competition, its groups,
@@ -20,12 +20,16 @@ combinations. Generic reserve pools are separate. Counts include retrospective a
 evidence. A club can appear under several hosts, in successive stages or in a parallel system.
 The dated column measures clubs with at least one dated report. It cannot certify a complete field.
 
+### UEFA opening evidence
+
+[July ID sets and sources](uefa-draws.json) pin domestic UEFA `133d907e` separately from the older artwork projection. Of 174 placements, 12 Northern Irish clubs were already dated. The 162 additions cover Croatia T3, Czech T3 and T4 A/B/C/D/F, and Moldova T3. The [June 17 draw](https://fmf.md/noutate/17788/liga-2-a-fost-stabilit-programul-meciurilor-editia-202627?lang=ro) includes Real Succes under its existing ID. The [July decision](https://fmf.md/noutate/18098/comitetul-de-organizare-a-competitiilor-al-fmf-decizia-din-16-iulie) explains the later 15-team table. Retain the 16 opening placements. July Czech E, reserve eligibility, upper-tier licences and exchange rules require separate evidence. See I3's `research/domestic150/uefa-feeder-evidence.csv` at the pin for the club-level decisions.
+
 ### Priority handoff
 
 - I3 `a66319b0` supplies 24 January and 25 July reviewed fields. All 375 and 396 placements respectively join dated memberships. [Domestic inputs](domestic-fields.json) retain the full source lists. The field bound applies to membership only. Later supporting links can include fixtures and other details unavailable at kickoff.
-- I2 `ad32ec1f` supplies [17,239 staged targets](staged.csv). [Field counts](staged-status.csv) use current roles and groups. Série D stays feeder-only and Jamaica’s second division now has groups. Query `staged_status` for individual IDs and both classifications. 223 January and 107 July placements have dated support. Leave 16,909 undated. No ratings are activated.
+- I2 `ad32ec1f` supplies [17,239 staged targets](staged.csv). [Field counts](staged-status.csv) use current roles and groups. Série D stays feeder-only and Jamaica’s second division now has groups. Query `staged_status` for individual IDs and both classifications. 223 January and 224 July placements have dated support. Leave 16,792 undated. No ratings are activated.
 - [Source crosswalk](placement-links.csv) follows the original I2 observation to its current reference using raw ID, competition, edition, group and provenance. First-match dates and upper bounds on known participation are distinct. Validate against the original Git objects before refreshing either pin.
-- January has 1,507 dated feeder placements and July has 586. The other 15,367 lack dated confirmation. Use `feeder_review` per source observation, including repeat reports for 35 memberships. Its 10 blocked reports and 408 reserve reviews require separate treatment. All 39 explicit Eastern European movement exclusions across roles are in `promotion_hold`. Some decisions were recorded after kickoff. Verify effective dates, licences and regional pathways before moving any club.
+- January has 1,507 dated feeder placements and July has 666. The other 15,286 lack dated confirmation. Use `feeder_review` per source observation, including repeat reports for 35 memberships. Its 10 blocked reports and 408 reserve reviews require separate treatment. All 39 explicit Eastern European movement exclusions across roles are in `promotion_hold`. Some decisions were recorded after kickoff. Verify effective dates, licences and regional pathways before moving any club.
 - [Playable artwork](playable-art.csv) covers 585 clubs. 206 have existing mappings, 27 have private candidates and 352 have neither. 36 of 37 competition codes have mappings. China League One has a monochrome candidate. [Private previews](priority-art.json) record ten club images and one competition image. Check branding and permission before use. Existing mapped paths are repository-relative, regional candidates are research-relative and new previews are relative to this directory. Preview files stay outside public packs.
 
 ### Feeder checks by stream

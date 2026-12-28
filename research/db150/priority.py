@@ -35,6 +35,17 @@ def corroborate(db):
                        (s,f['code'],c,i,ref,json.dumps(f['sources'])))
             if f['known']:
                 proof(s,ref,f['known'],'I3 reviewed field',pins['i3']+'/'+f['code'],f['sources'][0])
+    # Separate membership evidence from the older runtime/artwork projection.
+    draws=json.loads((OUT/'uefa-draws.json').read_text())
+    s=draws['start']
+    for code,field in draws['groups'].items():
+        edition='2026/27' if code=='MDA.3' else s
+        observed=sorted(i for start,c,e,g,i in refs if start==s and c==code)
+        assert observed==field['ids'],code
+        for i in observed:
+            ref, = refs[s,code,edition,'',i]
+            proof(s,ref,field['known'],'I3 UEFA opening review',draws['revision']+'/'+code,field['sources'][0])
+
     with (OUT/'placement-links.csv').open() as stream:
         for r in csv.DictReader(stream):
             s,ref = r['start'],r['ref']

@@ -48,11 +48,15 @@ export function afcExchange(cal:Calendar,leagues:Map<string,Edition>,fields:Map<
     return e?.complete&&!e.deferred&&e.table?.length&&cal.input.settings[code]!=='database-only'?e:undefined
   }
   const rank=(e:Edition)=>e.table!.map(r=>r.club).filter(id=>fields.get(e.competition)!.includes(id))
-  const allowed=(e:Edition,id:string)=>{
+  const allowed=(e:Edition,id:string,destination?:Edition)=>{
     const a=cal.regulation(e.competition,e.season)
-    return !a?.excluded?.includes(id)&&!a?.forceDown?.includes(id)
+    const to=destination&&cal.regulation(destination.competition,destination.season)
+    return !a?.excluded?.includes(id)&&!a?.forceDown?.includes(id)&&
+      (!a?.promotionLicensed||a.promotionLicensed.includes(id))&&
+      !to?.excluded?.includes(id)&&!to?.forceDown?.includes(id)&&
+      (!to?.promotionLicensed||to.promotionLicensed.includes(id))
   }
-  const approved=(e:Edition,id:string|undefined)=>!!id&&allowed(e,id)&&senior(cal.clubs[id],true)&&
+  const approved=(e:Edition,to:Edition,id:string|undefined)=>!!id&&allowed(e,id,to)&&senior(cal.clubs[id],true)&&
     !cal.input.options.reserveParents?.[id]&&cal.regulation(e.competition,e.season)?.promotionAdmissions?.includes(id)
   const move=(e:Edition,to:Edition,ids:string[],kind:'promotion'|'relegation')=>{
     const from=fields.get(e.competition)!,dest=fields.get(to.competition)!
@@ -74,7 +78,7 @@ export function afcExchange(cal:Calendar,leagues:Map<string,Edition>,fields:Map<
       !incoming.every(id=>{
         const c=cal.clubs[id]
         return !!c&&!c.placeholder&&c.association===e.competition.slice(0,3)&&!occupied.has(id)&&
-          senior(c,true)&&!cal.input.options.reserveParents?.[id]&&!a?.excluded?.includes(id)&&!a?.forceDown?.includes(id)&&
+          senior(c,true)&&!cal.input.options.reserveParents?.[id]&&allowed(e,id)&&
           (!regionRequired||['CHN.3.north','CHN.3.south'].includes(cal.input.options.regions?.[id]??''))
       }))return false
     const current=fields.get(e.competition)!
@@ -95,7 +99,7 @@ export function afcExchange(cal:Calendar,leagues:Map<string,Edition>,fields:Map<
     const currentReserves=fields.get('CHN.2')!.filter(id=>!!owner(id))
     let reserveSlot=false
     const candidates=ranked.slice(0,3).map(id=>{
-      if(!allowed(china,id))return undefined
+      if(!allowed(china,id,one))return undefined
       if(!owner(id))return senior(cal.clubs[id],true)?id:undefined
       if(reserveSlot||!topIds.includes(owner(id)!)||
         !cal.regulation(china.competition,china.season)?.promotionAdmissions?.includes(id))return undefined
@@ -145,7 +149,7 @@ export function afcExchange(cal:Calendar,leagues:Map<string,Edition>,fields:Map<
   const k3=ready('KOR.3'),k2=ready('KOR.2'),k4=ready('KOR.4')
   koreaProfessional: if(k3&&k2){
     const champion=rank(k3)[0],last=rank(k2).at(-1)!
-    if(approved(k3,champion)){
+    if(approved(k3,k2,champion)){
       const tie=cal.tie(k3,'afc-k2-survival',last,champion,date(k3,k2),1)
       if(!tie){k3.complete=false;break koreaProfessional}
       if(tie.winner===champion)swap(k3,k2,[champion],[last])
@@ -154,7 +158,7 @@ export function afcExchange(cal:Calendar,leagues:Map<string,Edition>,fields:Map<
   koreaSemiPro: if(k3?.complete&&k4){
     const [champion,runner]=rank(k4),bottom=rank(k3).reverse()
     const size=fields.get('KOR.3')!.length
-    const direct=approved(k4,champion),challenge=approved(k4,runner)
+    const direct=approved(k4,k3,champion),challenge=approved(k4,k3,runner)
     const up=direct?[champion]:[],down=direct&&size>=16?[bottom[0]]:[]
     const last=bottom[down.length]
     // At 16 the 2026 rule stops guaranteeing no automatic relegation;
@@ -175,8 +179,8 @@ export function afcExchange(cal:Calendar,leagues:Map<string,Edition>,fields:Map<
   const jfl=ready('JPN.4'),j3=ready('JPN.3')
   japanBoundary: if(jfl&&j3){
     const [winner,runner]=rank(jfl),bottom=rank(j3).reverse()
-    const up=approved(jfl,winner)?[winner]:[],down=up.length?[bottom[0]]:[]
-    if(approved(jfl,runner)){
+    const up=approved(jfl,j3,winner)?[winner]:[],down=up.length?[bottom[0]]:[]
+    if(approved(jfl,j3,runner)){
       const incumbent=bottom[down.length]
       const tie=cal.tie(jfl,'afc-j3-survival',runner,incumbent,date(jfl,j3),2)
       if(!tie){jfl.complete=false;break japanBoundary}

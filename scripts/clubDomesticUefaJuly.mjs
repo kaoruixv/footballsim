@@ -24,8 +24,8 @@ try{
       priorsChecked++
     }
   }
-  assert.equal(priorsChecked,48)
-  console.log('PASS 48 dated I2 prior-only openings (33 playable, 15 feeder)')
+  assert.equal(priorsChecked,52)
+  console.log('PASS 52 dated I2 prior-only openings (33 playable, 19 feeder)')
 
   const pack=expansionPack(jul,code)
   assert(validatePack(pack,jul,code));assert.equal(Object.keys(pack.clubs).length,12)

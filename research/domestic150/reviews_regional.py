@@ -132,7 +132,7 @@ field(JUL,'MDA.3','MDA.3','Liga 2 — feeder pool','Moldova',
       'FC Congaz|FC Țarigrad|Real Succes (Chișinău)|Speranța (Drochia)|Constructorul (Leova)|Maiac (Chirsova)|Steaua Nordului (Izvoare)|Locomotiva (Ocnița)|CF Edineț|Atletico (Bălți)|EFA Visoca|FC Chișinău|CMF Cahul|Sheriff-2 (Tiraspol)|Olimp (Comrat)|Atletic (Strășeni)',
       '2026-06-17',['https://fmf.md/noutate/17788/liga-2-a-fost-stabilit-programul-meciurilor-editia-202627?lang=ro'],
       '07-18','06-01',subgroup='',feederOnly=True,note='Confirmed 16 before July 1. Real Succes withdrawal after cutoff not retroactive. No unverified Liga 1 licence or automatic admission.')
-REGIONAL[(JUL,'MDA.3','2026/27','')]['membershipAdditions']=['5d81be83dd034791ba9d']
+# Real Succes is now included directly in the verified I1 opening field.
 
 # FAČR June 18 draw, pages 3–4. A's first row contains club registration
 # 3220321 (Okula Nýrsko, verified in the federation club register).
@@ -145,4 +145,17 @@ for suffix,names in [
           ['https://www.fotbal.cz/rkc/document/download/170408','https://www.fotbal.cz/souteze/club/club/d8fe29e3-e9fd-43d7-a2c1-376af76ed5f8'],
           '08-08','06-01',subgroup='',edition=JUL,season='2026-27',feederOnly=True,
           note='Verified Bohemian feeder field. Exchanges withheld until full Moravian allocation and reserve eligibility review.')
+    REGIONAL[(JUL,code,JUL,'')]['sourceRole']='feeder'
+
+# Opening draw pairings (D) and Bohumín's full autumn opponent list (F).
+# The latter explicitly identifies Petřvald's entry as Frýdek-Místek B.
+for suffix,known,url,names in [
+    ('d','2026-06-24','https://www.humpolak.cz/rozlosovano-vrchovina-zahaji-s-blanskem-ve-4-lize-tahaky-v-brode-a-humpolci/',
+     'Sparta Brno|Spartak Velká Bíteš|FŠ Třebíč|Dosta Bystrc|FC Žďár nad Sázavou|FC Kuřim|FC Chotěboř|Sokol Bedřichov|1. SC Znojmo FK|FC Velké Meziříčí|AFC Humpolec|FK Pelhřimov|Slovan Havlíčkův Brod|Ždírec nad Doubravou|Sokol Tasovice|Tatran Brno Bohunice'),
+    ('f','2026-06-23','https://www.fotbalbohumin.cz/cz/aktuality/1354-tezky-los-bospor-zacne-v-hlucine.html',
+     'FK Bospor Bohumín|FC Hlučín|TJ Kovohutě Břidličná|SSK Bílovec|SC Pustá Polom|TJ Nový Jičín|SK Kravaře|FK Šumperk|FC Vratimov|Jiskra Rýmařov|FK Frýdek-Místek B|TJ Valašské Meziříčí|Stonava|1. BFK Frýdlant nad Ostravicí|SFC Opava B|SK Sulko Zábřeh')]:
+    code='CZE.4.'+suffix
+    field(JUL,code,code,'4. MSL '+suffix.upper()+' — feeder pool','Czechia',names,known,[url],
+          '08-08','06-01',subgroup='',edition=JUL,season='2026-27',feederOnly=True,
+          note='Moravian draw. Group E and reciprocal exchange including reserve eligibility pending.')
     REGIONAL[(JUL,code,JUL,'')]['sourceRole']='feeder'

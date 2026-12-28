@@ -402,6 +402,15 @@ for j,row in enumerate(additional):
         observe(f'additions:{j}:{pos}',i,a,row['t'],row['role'],row['c'],row['edition'],
                 row['g'],status,dict(url=row['url'],note=row['note'],accessed='2026-12-27'),
                 mapped,name=label)
+# FMF drew 16 teams in June. Real Succes withdrew on July 15, after the anchor.
+# Retain the later 15-team observation alongside this opening evidence.
+draws=read('db150/uefa-draws.json')
+moldova=draws['groups']['MDA.3']
+real='5d81be83dd034791ba9d'
+assert real in moldova['ids'] and draws['start']==L
+assert not db.execute('SELECT 1 FROM evidence_rows WHERE start=? AND club_id=?',(L,real)).fetchone()
+observe('fmf:opening:real-succes',real,'MDA',3,'league','MDA.3','2026/27','','reported',
+        moldova['sources'][0],[L],moldova['known'],'dated_source')
 # Preserve source observations, exclude only the stale placement at the selected start.
 membership_decisions=read('db150/membership-decisions.json')
 db.execute('CREATE TABLE membership_decision(start TEXT, club_id TEXT REFERENCES club, excluded TEXT, retained TEXT, transition_date TEXT, sources TEXT, note TEXT, PRIMARY KEY(start,club_id,excluded))')

@@ -68,6 +68,12 @@ try {
     {id:'0e99c1690280a5098533',name:'梅州强民',association:'CHN',elo:null}
   ]
   // Test-only approval list: real I1 IDs, not actual CMAL promotion claims.
+  const blocked=apply(await open({'CHN.3':'detailed'},{reserve:cmal,
+    regions:Object.fromEntries(cmal.map((c,i)=>[c.id,i<2?'CHN.3.north':'CHN.3.south'])),
+    regulations:{'CHN.3/2027':{feederEntrants:cmal.map(c=>c.id),promotionLicensed:cmal.slice(1).map(c=>c.id)}}
+  }),{type:'advance',through:'2027-12-31'})
+  assert.equal(ed(blocked,'CHN.3','2027').feederDecision,undefined)
+  assert(!ed(blocked,'CHN.3','2027').movements.some(m=>m.target==='CHN.CMAL'))
   const cf=apply(await open({'CHN.3':'detailed'},{reserve:cmal,
     regions:Object.fromEntries(cmal.map((c,i)=>[c.id,i<2?'CHN.3.north':'CHN.3.south'])),
     regulations:{'CHN.3/2027':{feederEntrants:cmal.map(c=>c.id)}}
@@ -110,6 +116,10 @@ try {
   clubEngine.validate(JSON.parse(JSON.stringify(j)),j.start,j.settings)
   console.log('PASS K3/K4 and JFL full seasons, licence holds and save validation')
   const k3=ed(k,'KOR.3','2027'),k4=ed(k,'KOR.4','2027')
+  const denied=apply(await open({'KOR.4':'detailed','KOR.K34Championship':'detailed'},{
+    regulations:{'KOR.3/2027':{promotionLicensed:[]},'KOR.4/2027':{promotionAdmissions:[k4.champion]}}
+  }),{type:'advance',through:'2027-12-31'})
+  assert(!ed(denied,'KOR.4','2027').movements.some(m=>m.target==='KOR.3'))
   const admitted=await open({'KOR.4':'detailed','KOR.K34Championship':'detailed'},{
     regulations:{'KOR.3/2027':{promotionAdmissions:[k3.champion]},'KOR.4/2027':{promotionAdmissions:[k4.champion]}}
   })

@@ -5,6 +5,8 @@ try{
  const {ClubDatabase}=await server.ssrLoadModule('/src/club/database.ts')
  const {resolveSelection}=await server.ssrLoadModule('/src/club/bridge.ts')
  const {create,apply,clubEngine,defaultDomesticVersion}=await server.ssrLoadModule('/src/engine/club/index.ts')
+ const {regionalPlan,settledCup}=await server.ssrLoadModule('/src/engine/club/global/regional.ts')
+ const {Calendar}=await server.ssrLoadModule('/src/engine/club/calendar.ts')
  for(const start of ['2026-01-01','2026-07-01']){
   const hosts=start.endsWith('01-01')?['KSA','JOR','SGP','HKG','MAS','VIE','IDN','IRQ','IRN']:['KSA','VIE','IDN','IRQ']
   const codes=['AFC.elite','AFC.two','AFC.challenge',...hosts.map(h=>h+'.1')]
@@ -23,6 +25,7 @@ try{
   }
   const cup=ed('KSA.Cup','2026-27')
   if(cup.complete){
+   assert(settledCup(cup,'2027-07-01',32))
    const access=ed('AFC.two','2027-28').globalQualification.filter(q=>q.source.includes('KSA.Cup/2026-27'))
    if(ed('KSA.1','2026-27').clubs[cup.champion])assert(access.length,'missing Saudi senior cup priority')
   }
@@ -38,6 +41,14 @@ try{
   const league=state.editions.find(e=>e.competition==='KOR.1'&&e.season==='2027')
   const cup=state.editions.find(e=>e.competition==='KOR.Cup'&&e.season==='2027-28')
   assert(league.complete&&cup.complete)
+  const cal=new Calendar(state)
+  cal.editions.push(...state.editions)
+  assert(settledCup(cup,'2028-07-01',63))
+  const military=Object.keys(packs.find(p=>p.competition==='KOR.1').clubs).find(id=>cal.clubs[id].name==='Gimcheon Sangmu')
+  assert(military)
+  const data={pools:{KOR:[military]},nominationPools:[],allocation:{East:{KOR:[1,0,0,0,0,0]}}}
+  const projected=regionalPlan(new Calendar({...state,packs:[]}),data,'AFC.elite',2029)
+  assert(projected.excluded?.includes(military),'military club must also be excluded from frozen nominations')
   const routes=state.editions.filter(e=>['AFC.elite','AFC.two'].includes(e.competition)&&e.season==='2028-29').flatMap(e=>e.globalQualification??[])
   const korean=routes.filter(q=>q.source.includes('KOR.1/2027'))
   assert(korean.length&&korean.every(q=>league.clubs[q.club]&&league.clubs[q.club].name!=='Gimcheon Sangmu'))

@@ -234,6 +234,56 @@
         "https://www.thenafl.co.uk/ncl/",
         "https://www.newsletter.co.uk/sport/football/northern-ireland/nafl-confirm-the-12-clubs-set-to-compete-in-inaugural-conference-league-premier-division-8672554"
       ]
+    },
+    "CZE.4.d": {
+      "code": "CZE.4.d",
+      "ids": [
+        "4d10ab89f396fe06ffd6",
+        "6a7a90cc2cf906a93160",
+        "76392cc7acf52ec7cd78",
+        "83b0d644fb6843be36bb",
+        "8cde54172a996c17f95d",
+        "970e7a8c1297abe03c78",
+        "9b776d5581feb611314d",
+        "a1de5631e9df3f85d50b",
+        "a823e5f9576139eb6c3d",
+        "bae3b3192396926cff0c",
+        "be042a9ec7eb18eee46b",
+        "dab5831cbcdea2c1a8d3",
+        "db2091b3c0ff51f0ddaa",
+        "e5dc66a3af428948cf0c",
+        "f3a9c98ca399671b4431",
+        "ff3758b803ab2177fe50"
+      ],
+      "known": "2026-06-24",
+      "sources": [
+        "https://www.humpolak.cz/rozlosovano-vrchovina-zahaji-s-blanskem-ve-4-lize-tahaky-v-brode-a-humpolci/"
+      ]
+    },
+    "CZE.4.f": {
+      "code": "CZE.4.f",
+      "ids": [
+        "078e039a2ac9b0949e89",
+        "16abaaecbd8c22f792bf",
+        "237c58c40ff55b6e2a83",
+        "34ad45c68f3763d1717c",
+        "49fa4c78542b17607b43",
+        "4fb2cb4418b697ee80b0",
+        "5f75e8924dd9149e59e6",
+        "605ef85d19a26d6d5a10",
+        "677a6654e3b2a7a15348",
+        "6aa63c8fa9cd193de524",
+        "76759dadf49a5ec5ef59",
+        "802a3d5c3af81f73e821",
+        "989480966d6a4c0ec894",
+        "9e46df5d453590ed8572",
+        "af6418bde86e506e9907",
+        "b3b187fffed80d675014"
+      ],
+      "known": "2026-06-23",
+      "sources": [
+        "https://www.fotbalbohumin.cz/cz/aktuality/1354-tezky-los-bospor-zacne-v-hlucine.html"
+      ]
     }
   }
 }

@@ -24234,7 +24234,7 @@
   {
     "baseline": 0,
     "competition": "CRO.3",
-    "dated": 0,
+    "dated": 16,
     "decision": "runtime-reviewed-partial",
     "edition": "2026-07-01",
     "host": "CRO",
@@ -24416,7 +24416,7 @@
   {
     "baseline": 0,
     "competition": "CZE.3.a",
-    "dated": 0,
+    "dated": 16,
     "decision": "runtime-reviewed-partial",
     "edition": "2026-07-01",
     "host": "CZE",
@@ -24429,7 +24429,7 @@
   {
     "baseline": 0,
     "competition": "CZE.3.b",
-    "dated": 0,
+    "dated": 16,
     "decision": "runtime-reviewed-partial",
     "edition": "2026-07-01",
     "host": "CZE",
@@ -24442,7 +24442,7 @@
   {
     "baseline": 0,
     "competition": "CZE.3.msfl",
-    "dated": 0,
+    "dated": 18,
     "decision": "runtime-reviewed-partial",
     "edition": "2026-07-01",
     "host": "CZE",
@@ -24455,7 +24455,7 @@
   {
     "baseline": 0,
     "competition": "CZE.4.a",
-    "dated": 0,
+    "dated": 16,
     "decision": "runtime-reviewed-partial",
     "edition": "2026-07-01",
     "host": "CZE",
@@ -24468,7 +24468,7 @@
   {
     "baseline": 0,
     "competition": "CZE.4.b",
-    "dated": 0,
+    "dated": 16,
     "decision": "runtime-reviewed-partial",
     "edition": "2026-07-01",
     "host": "CZE",
@@ -24481,7 +24481,7 @@
   {
     "baseline": 0,
     "competition": "CZE.4.c",
-    "dated": 0,
+    "dated": 16,
     "decision": "runtime-reviewed-partial",
     "edition": "2026-07-01",
     "host": "CZE",
@@ -24494,8 +24494,8 @@
   {
     "baseline": 0,
     "competition": "CZE.4.d",
-    "dated": 0,
-    "decision": "hold-dated-membership",
+    "dated": 16,
+    "decision": "runtime-reviewed-partial",
     "edition": "2026-07-01",
     "host": "CZE",
     "role": "feeder",
@@ -24520,8 +24520,8 @@
   {
     "baseline": 0,
     "competition": "CZE.4.f",
-    "dated": 0,
-    "decision": "hold-dated-membership",
+    "dated": 16,
+    "decision": "runtime-reviewed-partial",
     "edition": "2026-07-01",
     "host": "CZE",
     "role": "feeder",
@@ -32281,7 +32281,7 @@
   {
     "baseline": 0,
     "competition": "MDA.3",
-    "dated": 0,
+    "dated": 16,
     "decision": "runtime-reviewed-partial",
     "edition": "2026/27",
     "host": "MDA",
@@ -32289,7 +32289,7 @@
     "start": "2026-07-01",
     "subgroup": "",
     "tier": "3",
-    "total": 15
+    "total": 16
   },
   {
     "baseline": 0,

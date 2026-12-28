@@ -1,6 +1,6 @@
 # Global club Elo · 1.5.0 private integration
 
-Based on database 2ec711ae (codex/150-database-cloud), the [calibration protocol](../../docs/global-club-elo.md) from ff238971 and [V9](../../CLUB-BALANCE-V9.md) from 4b20d204. Trial implementation. Statistical release gates remain open.
+Based on database ee2ea3c7 (codex/150-database-cloud), the [calibration protocol](../../docs/global-club-elo.md) from ff238971 and [V9](../../CLUB-BALANCE-V9.md) from 4b20d204. Trial implementation. Statistical release gates remain open.
 
 ## Rebuild and evidence
 
@@ -90,3 +90,9 @@ The paired edition bootstrap intervals for both differences against confederatio
 V8 and earlier follow their original paths. V9 retains the verified scoring settings, K factors and elite damping. Expansion IDs receive the same rounded transfer on opposite sides, without opening randomisation, extra bonuses, pull or swing. Ordinary active V9 clubs keep their policy terms, including in mixed matches. The closed-pool zero-sum claim applies to expansion-only fixtures. Idle V9 clubs keep the last settlement even if a stale table would otherwise pull them toward its mean. Rating history and lookup remain ID-based.
 
 Run `node scripts/clubEloLegacyHash.mjs` and `node scripts/clubEloGlobal.mjs`. Hash controls were captured on 513ad2a2. The paired stress test holds match outcomes fixed across densities to isolate accounting. It does not simulate 100 full careers. Separate real Liga 2/3 exchanges exercise return and reload. Run the linked FIFA integration, V8, V9 balance and selective 2030 gates for changes affecting those paths. No deployment.
+
+### UEFA cutoff closure, I1/I3 receipt
+
+I1 payload ee2ea3c7 pins the June draws from I3 133d907e, including the 16-team Moldova draw and Czech D/F fields. The July export now covers all 174 verified restored openings (78 playable, 96 feeder-only). Czech D/F have 32 clubs, four previously staged openings now covered; no automatic exchange is implied. I1's corrected Moldova count replaces the old 15-team ledger count explicitly. All existing published V9 cells and V8 locks remain exact.
+
+Of the 69 remaining July cases, 53 have newly supported strength estimates (7 complete historical table form, 46 prior-only estimates, including the four I3 draw openings). The other 16 have conditional peer estimates but no runtime entry; [I1/I3 admission handoff](uefa-admission-handoff.csv) gives the exact stable ID, cut-off conflict, investigated source and required decision for each. Four playable and twelve feeder cases are held. France historical R1 source tiers use the old sixth-tier hierarchy; Sablé's June DNCG approval does not activate another field. Futura and Castellarano's June FIGC Promozione entitlement is not proof of July Eccellenza membership. Newly announced mergers receive independent priors, never predecessor Elo. Preserve the remaining 37 playable and 46 feeder field holds; no licensing or cross-group exchange inferred.

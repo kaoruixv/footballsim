@@ -6,7 +6,7 @@ try{
   const {resolveSelection}=await server.ssrLoadModule('/src/club/bridge.ts')
   const {create,apply,clubEngine,defaultDomesticVersion}=await server.ssrLoadModule('/src/engine/club/index.ts')
   const {resolveContinentalAccess,reviewedDomesticPool}=await server.ssrLoadModule('/src/engine/club/global/continental.ts')
-  const {regionalPlan}=await server.ssrLoadModule('/src/engine/club/global/regional.ts')
+  const {regionalPlan,regionalDraw}=await server.ssrLoadModule('/src/engine/club/global/regional.ts')
   const {Calendar}=await server.ssrLoadModule('/src/engine/club/calendar.ts')
   const opts={domesticVersion:defaultDomesticVersion,domesticPolicy:'selective-v9',fixturePolicy:'future-template-v1'}
   const jan='2026-01-01',jul='2026-07-01'
@@ -40,6 +40,26 @@ try{
     assert.equal(auto.slots[0].pool,code)
     assert.equal(resolveContinentalAccess(cal,cup,auto)?.[0].club,source.champion)
     assert.equal(resolveContinentalAccess(cal,cup,regionalPlan(cal,{...regional,licences:{[host]:{}}},'CAF.cc',2027)),undefined)
+    const holder=members.find(id=>id!==source.champion)
+    const previous={...source,competition:'CAF.cc',season:'2026-27',champion:holder}
+    cal.editions.push(previous)
+    const entries=[{club:source.champion,stage:'regional',source:auto.slots[0].source}]
+    regionalDraw(cal,regional,'CAF.cc',2028,entries,[0,0],true)
+    assert.equal(entries[0].club,source.champion,'title defence must not overwrite the protected cup slot')
+    const nominee=members.find(id=>id!==holder&&id!==source.champion)
+    entries.push({club:nominee,stage:'regional',source:'Association slot '+host})
+    regionalDraw(cal,regional,'CAF.cc',2028,entries,[0,0],true)
+    assert.deepEqual(entries.map(e=>e.club),[source.champion,holder])
+    cal.editions.pop()
+    const final=source.fixtures.find(f=>f.stage==='final')
+    for(const change of [{score:final.winner===final.home?{hg:0,ag:1}:{hg:1,ag:0}},{score:undefined},{date:'2026-07-01'},{winner:undefined}]){
+      const invalid=new Calendar(finish)
+      invalid.editions.push({...source,fixtures:source.fixtures.map(f=>f===final?{...f,...change}:f)})
+      assert.equal(resolveContinentalAccess(invalid,cup,plan),undefined)
+      assert.equal(resolveContinentalAccess(invalid,cup,regionalPlan(invalid,regional,'CAF.cc',2027)),undefined)
+    }
+    const wrong={...plan,domestic:{'egypt-cup':{...plan.domestic['egypt-cup'],membership:'rolling-edition'}}}
+    assert.equal(resolveContinentalAccess(cal,cup,wrong),undefined)
     cal.editions.push({...source,competition:'CAF.cl',season:'2026-27'})
     assert.equal(resolveContinentalAccess(cal,cup,auto),undefined)
     cal.editions.pop()

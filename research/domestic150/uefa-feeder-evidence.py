@@ -17,7 +17,12 @@ where m.start=? and m.competition=? order by c.id'''
 def field(code):
     args = (start,code)
     rows = db.execute(query,args).fetchall()
-    assert rows==pinned.execute(query,args).fetchall()
+    original=pinned.execute(query,args).fetchall()
+    if code=='MDA.3':
+        assert len(original)==15 and len(rows)==16
+        assert [r for r in rows if r[0]!='5d81be83dd034791ba9d']==original
+    else:
+        assert rows==original
     return rows
 
 out = csv.writer(sys.stdout,lineterminator='\n')
@@ -35,30 +40,31 @@ for code in ('CZE.3.a','CZE.3.b','CZE.3.msfl','CRO.3','NIR.3'):
     f = reviewed[code]
     rows = field(code)
     assert {r[0] for r in rows}=={c['id'] for c in f['clubs']}
+    assert len(rows)==db.execute('select count(*) from dated_membership where start=? and competition=?',(start,code)).fetchone()[0]
     emit(code,rows,'complete reviewed field',f['knownBy'],f['sources'][0],'playable; no direct continental berth')
 
-# June 18 FAČR draw, three complete Bohemian feeder groups.
-for code in ('CZE.4.a','CZE.4.b','CZE.4.c'):
+# Complete Bohemian and Moravian groups with individually dated draws.
+for code in ('CZE.4.a','CZE.4.b','CZE.4.c','CZE.4.d','CZE.4.f'):
     f=reviewed[code]
     rows=field(code)
     assert {r[0] for r in rows}=={c['id'] for c in f['clubs']}
+    assert len(rows)==db.execute('select count(*) from dated_membership where start=? and competition=?',(start,code)).fetchone()[0]
     emit(code,rows,'complete reviewed feeder field',f['knownBy'],f['sources'][0],
-         'database-only; no automatic exchange until Moravian allocation and licences verified')
+         'database-only; no automatic exchange pending group E, reserve and licence review')
 
-# FMF June 17 confirmed all 16. Real Succes is present in the I1 identity
-# catalogue, but omitted in July membership because it withdrew July 15.
+# I1 now includes Real Succes at the draw and retains its existing identity.
 moldova = field('MDA.3')
-assert len(moldova)==15
+assert {r[0] for r in moldova}=={c['id'] for c in reviewed['MDA.3']['clubs']}
 known = {'Atletic (Strășeni)','Atletico (Bălți)','CF Edineț','CMF Cahul','Constructorul (Leova)',
          'EFA Visoca','FC Chișinău','FC Congaz','FC Țarigrad','Locomotiva (Ocnița)','Maiac (Chirsova)',
          'Olimp (Comrat)','Sheriff-2 (Tiraspol)','Speranța (Drochia)','Steaua Nordului (Izvoare)'}
-assert {r[1] for r in moldova}==known
+assert {r[1] for r in moldova}==known|{"Real Succes (Chișinău)"}
 real = db.execute('select id,name,association from club where id=?',('5d81be83dd034791ba9d',)).fetchall()
 assert real==pinned.execute('select id,name,association from club where id=?',('5d81be83dd034791ba9d',)).fetchall()
 assert real==[('5d81be83dd034791ba9d','Real Succes (Chișinău)','MDA')]
-emit('MDA.3',sorted(moldova+real),'FMF confirmed opening draw','2026-06-17',
+emit('MDA.3',moldova,'FMF confirmed opening draw','2026-06-17',
      'https://fmf.md/noutate/17788/liga-2-a-fost-stabilit-programul-meciurilor-editia-202627?lang=ro',
-     'database-only; I1 cutoff correction and upper exchange/eligibility pending')
+     'database-only; upper exchange and eligibility pending')
 
 # AFFA licensing is not membership and not a license for the higher tier.
 # Explicitly record only names whose identity and July candidate placement match.
@@ -69,3 +75,22 @@ emit('AZE.3',[r for r in aze if r[1] in first],'Tier 3 licence','2026-05-08',
      'https://www.affa.az/index.php/news/lisenziya-komissiyasnn-iclas-keirilib/80732','staged; not confirmed admission or Tier 2 licence')
 emit('AZE.3',[r for r in aze if r[1]=='FC Ağdaş'],'Tier 3 licence on appeal','2026-05-21',
      'https://www.affa.az/index.php/news/affa-nn-apellyasiya-komitsinin-qrar/80815','staged; not confirmed admission or Tier 2 licence')
+
+# AFFA section 4 and note 1. These I Liqa decisions also cover II Liqa.
+higher = [r for r in aze if r[1] in {'FC Şämkir','Dinamo (Bakı)','Qaradağ (Lökbatan)'}]
+assert len(higher)==3
+emit('AZE.3',higher,'Tier 2 licence includes lower divisions (art. 14)','2026-05-08',
+     'https://www.affa.az/index.php/news/lisenziya-komissiyasnn-iclas-keirilib/80732',
+     'candidate only; admission and sporting promotion pending')
+
+# Admission for the opening season cannot pre-authorize next summer.
+east = field('AUT.3.ost')
+for name,decision,day,link in [
+    ('SV Horn','Tier 2 admission granted','2026-04-08',
+     'senat-5-urteile-des-lizenz-und-zulassungsverfahrens-fuer-die-saison-2025-26-2'),
+    ('SV Oberwart','Tier 2 admission refused, no protest filed','2026-04-21',
+     'protestkomitee-lizenz-und-zulassungsverfahren-2026-27')]:
+    match=[r for r in east if r[1]==name]
+    assert len(match)==1
+    emit('AUT.3.ost',match,decision,day,'https://www.oefbl.at/de/news/artikel/'+link,
+         '2026/27 only; no inferred group or subsequent promotion')

@@ -71,7 +71,7 @@ january = {row[0]:row[1:] for row in db.execute("""select club_id,host,tier,comp
     having count(*)=1 and tier!=''""")}
 cups=json.loads((root/'continental.json').read_text())
 forms=json.loads((root/'domestic-form.json').read_text())
-assert sum(len(c['ids']) for season in domestic.values() for c in season.values())==1066
+assert sum(len(c['ids']) for season in domestic.values() for c in season.values())==1098
 wdl={r['ref']:int(r['played']) for r in csv.DictReader((root/'wdl.csv').open())}
 brazil={r['ref']:int(r['played']) for r in csv.DictReader((root/'brazil.csv').open())}
 assert len(brazil)==60 and Counter(brazil.values())=={38:40,19:20}
@@ -100,11 +100,22 @@ individual = {r['id']:r for r in json.loads((root/'uefa-individual.json').read_t
 expansion = prior_fields(json.loads((root/'expansion-history.json').read_text()))
 assert locks == payload('eloRatingsV8')
 old = payload('eloGlobalV9','79a5e89eca764674797f60d3528ccb7025042d62')
+from subprocess import check_output
+old_conditional = {r['id'] for r in csv.DictReader(check_output(['git','show','79a5e89e:research/elo150/uefa-conditional.csv'],text=True).splitlines())}
+with (root/'uefa-admission-handoff.csv').open() as f:
+    unresolved = {r['id'] for r in csv.DictReader(f)}
+assert unresolved <= old_conditional and len(unresolved)==16
+uefa_added = old_conditional-unresolved
+assert len(uefa_added)==53
+previous = payload('eloGlobalV9','1837b786')
 for col,start in enumerate(['2026-01-01','2026-07-01']):
     before = {i:v[col] for i,v in old.items() if v[col] is not None}
     after = {i:v[col] for i,v in live.items() if v[col] is not None}
     assert before.items() <= after.items()
-    assert after.keys()-before.keys() == {i for s,i in expansion if s==start}
+    assert after.keys()-before.keys() == {i for s,i in expansion if s==start} | (uefa_added if col else set())
+    previous_cells = {i:v[col] for i,v in previous.items() if v[col] is not None}
+    assert previous_cells.items() <= after.items()
+    assert after.keys()-previous_cells.keys() == (uefa_added if col else set())
     print('PASS',start,len(after)-len(before),'additional openings, all earlier ratings preserved')
 groups = defaultdict(list)
 for col,start in enumerate(['2026-01-01','2026-07-01']):

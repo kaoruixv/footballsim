@@ -150,6 +150,21 @@ for row in report:
     assert int(row['private_gap_leads'])<=int(row['crest_gaps'])
 print('PASS pinned trees, stable IDs, prior placements, dated evidence, profiles, ratings, private hashes and',len(report),'association/start rows')
 
+# Compare complete July ID sets and source chronology with the frozen I3 review.
+draws=json.loads((out/'uefa-draws.json').read_text())
+start=draws['start']
+review=json.loads(git('show',draws['revision']+':src/engine/club/domesticExpansion.json'))[start]
+assert start=='2026-07-01' and len(draws['groups'])==11
+for code,field in draws['groups'].items():
+    original=review[code]
+    assert (original['knownBy'],original['sources'])==(field['known'],field['sources'])
+    ids=sorted(c['id'] for c in original['clubs'])
+    assert ids==field['ids']==[r[0] for r in db.execute('''SELECT club_id FROM dated_membership
+        WHERE start=? AND competition=? ORDER BY club_id''',(start,code))]
+    assert all(c['association']==db.execute('SELECT association FROM club WHERE id=?',(c['id'],)).fetchone()[0]
+               for c in original['clubs'])
+assert '5d81be83dd034791ba9d' in draws['groups']['MDA.3']['ids']
+
 # Check the I2 and I3 projections against their original, independently pinned inputs.
 pins=json.loads((out/'domestic-fields.json').read_text())
 i3=json.loads(git('show',pins['i3']+':src/engine/club/domesticExpansion.json'))

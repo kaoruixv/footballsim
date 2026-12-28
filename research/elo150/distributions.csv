@@ -641,7 +641,7 @@ start,host,tier,role,kind,confidence,n,p10,p50,p90,modeCount,flag
 2026-07-01,BIH,2,league,,approved,16,1104.0,1258.0,1258.0,10,concentrated
 2026-07-01,BIH,2,league,,prior-only,14,1219.0,1240.0,1286.0,3,spread
 2026-07-01,BIH,3,league,,approved,10,1104.0,1104.0,1104.0,9,flat
-2026-07-01,BIH,3,league,,prior-only,79,1090.0,1160.0,1213.0,6,spread
+2026-07-01,BIH,3,league,,prior-only,79,1088.0,1160.0,1213.0,6,spread
 2026-07-01,BIH,4,feeder,,prior-only,60,1041.0,1084.0,1127.0,18,spread
 2026-07-01,BLR,1,league,,approved,16,1148.0,1314.0,1395.0,2,spread
 2026-07-01,BLR,2,league,,approved,14,998.0,1143.0,1233.0,1,spread
@@ -708,7 +708,7 @@ start,host,tier,role,kind,confidence,n,p10,p50,p90,modeCount,flag
 2026-07-01,CZE,3,league,,prior-only,28,1173.0,1207.0,1270.0,4,spread
 2026-07-01,CZE,3,league,B,approved,9,1169.0,1169.0,1169.0,9,flat
 2026-07-01,CZE,4,feeder,,approved,3,1137.0,1169.0,1169.0,2,small
-2026-07-01,CZE,4,feeder,,prior-only,93,1085.0,1109.0,1152.0,33,spread
+2026-07-01,CZE,4,feeder,,prior-only,93,1072.0,1109.0,1152.0,31,spread
 2026-07-01,DEN,1,league,,approved,12,1468.0,1516.0,1643.0,1,spread
 2026-07-01,DEN,2,league,,approved,12,1273.0,1317.0,1432.0,1,spread
 2026-07-01,DEN,3,league,,approved,12,1151.0,1217.0,1229.0,2,spread
@@ -790,7 +790,7 @@ start,host,tier,role,kind,confidence,n,p10,p50,p90,modeCount,flag
 2026-07-01,FRA,4,league,B,approved,1,1368.0,1368.0,1368.0,1,small
 2026-07-01,FRA,4,league,B,prior-only,1,1303.0,1303.0,1303.0,1,small
 2026-07-01,FRA,5,league,,approved,2,1368.0,1368.0,1368.0,2,small
-2026-07-01,FRA,5,league,,prior-only,81,1182.0,1223.0,1270.0,7,spread
+2026-07-01,FRA,5,league,,prior-only,81,1120.0,1219.0,1270.0,8,spread
 2026-07-01,FRA,5,league,B,prior-only,28,1178.0,1214.0,1270.0,3,spread
 2026-07-01,FRA,6,feeder,,prior-only,264,1096.0,1114.0,1149.0,141,concentrated
 2026-07-01,FRA,6,feeder,B,prior-only,52,1100.0,1114.0,1149.0,23,spread
@@ -875,7 +875,7 @@ start,host,tier,role,kind,confidence,n,p10,p50,p90,modeCount,flag
 2026-07-01,ITA,4,league,,prior-only,43,1147.0,1226.0,1272.0,12,spread
 2026-07-01,ITA,4,league,B,approved,1,1336.0,1336.0,1336.0,1,small
 2026-07-01,ITA,5,feeder,,approved,24,1336.0,1336.0,1336.0,23,flat
-2026-07-01,ITA,5,feeder,,prior-only,439,1009.0,1147.0,1184.0,106,spread
+2026-07-01,ITA,5,feeder,,prior-only,439,1009.0,1147.0,1184.0,95,spread
 2026-07-01,JAM,1,league,,prior-only,14,1375.0,1375.0,1375.0,14,flat
 2026-07-01,JAM,2,feeder,,prior-only,16,1261.0,1261.0,1261.0,16,flat
 2026-07-01,JOR,1,league,,prior-only,10,1261.0,1375.0,1375.0,6,concentrated
@@ -905,7 +905,7 @@ start,host,tier,role,kind,confidence,n,p10,p50,p90,modeCount,flag
 2026-07-01,KOS,1,league,,approved,10,1124.0,1299.0,1382.0,2,spread
 2026-07-01,KOS,2,league,,approved,18,1061.0,1124.0,1288.0,2,spread
 2026-07-01,KOS,3,league,,approved,15,1002.0,1061.0,1061.0,13,concentrated
-2026-07-01,KOS,3,league,,prior-only,4,1016.0,1016.0,1016.0,4,small
+2026-07-01,KOS,3,league,,prior-only,4,904.0,1016.0,1016.0,3,small
 2026-07-01,KSA,1,league,,low,3,1644.0,1662.0,1662.0,1,small
 2026-07-01,KSA,1,league,,prior-only,15,1474.0,1505.0,1544.0,2,spread
 2026-07-01,KSA,2,league,,prior-only,18,1371.0,1405.0,1448.0,3,spread
@@ -947,7 +947,7 @@ start,host,tier,role,kind,confidence,n,p10,p50,p90,modeCount,flag
 2026-07-01,MDA,1,league,,approved,8,1185.0,1350.0,1392.0,1,spread
 2026-07-01,MDA,2,league,,approved,10,915.0,1098.0,1193.0,5,concentrated
 2026-07-01,MDA,2,league,B,approved,1,1019.0,1019.0,1019.0,1,small
-2026-07-01,MDA,3,league,,approved,14,837.0,927.0,953.0,1,spread
+2026-07-01,MDA,3,league,,approved,15,837.0,930.0,965.0,1,spread
 2026-07-01,MDA,3,league,B,approved,1,893.0,893.0,893.0,1,small
 2026-07-01,MDV,1,league,,prior-only,10,1375.0,1375.0,1375.0,10,flat
 2026-07-01,MDV,2,feeder,,prior-only,29,1261.0,1261.0,1261.0,29,flat
