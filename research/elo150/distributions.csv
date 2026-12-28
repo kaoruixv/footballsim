@@ -652,7 +652,7 @@ start,host,tier,role,kind,confidence,n,p10,p50,p90,modeCount,flag
 2026-07-01,BRA,1,league,,low,4,1676.0,1739.0,1750.0,1,small
 2026-07-01,BRA,1,league,,prior-only,16,1481.0,1534.0,1616.0,2,spread
 2026-07-01,BRA,2,league,,prior-only,20,1349.0,1425.0,1468.0,2,spread
-2026-07-01,BRA,3,feeder,,prior-only,20,1200.0,1314.0,1362.0,4,spread
+2026-07-01,BRA,3,feeder,,prior-only,20,1295.0,1314.0,1362.0,6,spread
 2026-07-01,BRA,4,feeder,,prior-only,96,1200.0,1200.0,1200.0,92,flat
 2026-07-01,BRU,1,league,,prior-only,13,1375.0,1375.0,1375.0,13,flat
 2026-07-01,BUL,1,league,,approved,14,1240.0,1363.0,1541.0,1,spread

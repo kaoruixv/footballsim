@@ -4,13 +4,13 @@
     "counts": {
       "bridge": 28,
       "continental": 10,
-      "dated": 107,
+      "dated": 161,
       "domestic": 188,
       "evidence": 3076,
       "locked": 4152,
       "previous": 144,
       "registry": 118,
-      "staged": 9673
+      "staged": 9619
     },
     "includingPlayoffs": 17059,
     "medianGap": 114,
@@ -22,13 +22,13 @@
     "counts": {
       "bridge": 26,
       "continental": 10,
-      "dated": 93,
+      "dated": 457,
       "domestic": 74,
-      "evidence": 4155,
+      "evidence": 3835,
       "locked": 4152,
       "previous": 107,
       "registry": 135,
-      "staged": 8737
+      "staged": 8693
     },
     "includingPlayoffs": 16798,
     "medianGap": 114,
@@ -368,7 +368,7 @@
     "research/afc-west/regional.json": "6684840f81d467d29e1ef6b7e1e35b16f5f9c6c0f88f82755bf1c49773f2f972",
     "research/caf/caf.json": "b832e6f6b717a3e74392e1f32700893211aa0573255a1699138fcf5b61565be3",
     "research/conmebol/archive.json": "169a0b30776da4c9b4464cc33499923930ffaa2e71238d111c3b411b4edaca6e",
-    "research/db150/FootballSim-1.5.0.sqlite": "aca145a2e9b11b0a35cba68073a978aad3167e6d39d690259e1f3f8cfaebe237",
+    "research/db150/FootballSim-1.5.0.sqlite": "5cccabe38ca10a92577f2fee12d23049ba36e6ea3d385d917a4f3ed4cbc162d9",
     "research/db150/revisions.txt": "fa50b5a4300e48bf7e8a1b5750a9061b1d71c771b8ec180a5074a1e851b1c2fc",
     "research/global-clubs/ofc/delta.json": "ea7bbdaa3fca9d2d0afff43375d1e255ce76a58bd997ebb612061666d2495976",
     "research/uefa-east/members.jsonl": "eb45aa55ca63236e5c166e4e1edd795967ab7154284fd892fcf1dce40e0b5538",

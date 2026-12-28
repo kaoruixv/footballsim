@@ -993,12 +993,12 @@
     "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-integration/research/elo150/backtest.py": "6c89885ea9c82214a26f368241e938866be42473e554cd4959c77b9d8cb5168e",
     "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-integration/research/elo150/diagnostics.py": "6bd6905fc1b1fbfb74ade08d76fc38d5d3f0ab99ff72f8708f48d37366d65942",
     "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-integration/research/elo150/masks.py": "448d5627ad4b0780e5596407f0ac2a4d6c429130b3437fb005375cbd23a7c423",
-    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-integration/research/elo150/openings.csv": "4e0e5d061833f6eab729586a7ca221ad274bd713bd650102799aad07cafceefe",
+    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-integration/research/elo150/openings.csv": "c426ba82537e99a727154dce8fd54db1af4732166358aa5bdf7159203b085669",
     "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-integration/research/elo150/promotion.json": "4445a2ca66b9f0a5d977b37d311a816f7464bc8846e7ae1e149d42187b63aebb",
     "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-integration/research/elo150/promotion.py": "f23032c92202f1e26ab76d685d276a9376c2ef783fb5285c9280114555e899ba",
     "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-integration/research/elo150/results.py": "b7920a2a13132e9dea0182f4f6608911c4384cd1b08f36a08558b01527dd3727",
     "ELO-V8-EXCEPTIONS.json": "bda15f3ac7f46212d42daf70b6948377133dfdffb02234c493201163380a6dd9",
-    "research/db150/FootballSim-1.5.0.sqlite": "aca145a2e9b11b0a35cba68073a978aad3167e6d39d690259e1f3f8cfaebe237",
+    "research/db150/FootballSim-1.5.0.sqlite": "5cccabe38ca10a92577f2fee12d23049ba36e6ea3d385d917a4f3ed4cbc162d9",
     "src/engine/club/eloRatingsV2.json": "6883a819297325b8a4c86d203b3d1bd10f6dcd949d7dd6bc9683f4f86904f8e1"
   }
 }
