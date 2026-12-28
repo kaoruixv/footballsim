@@ -28,8 +28,8 @@ export function russianCup(cal:Calendar,p:Pack,year:number,current:Map<string,Ed
   // Seed the autumn draw from opening membership so later Elo settlements
   // cannot change earlier opponents. Older saves retain their original draw.
   const field=(code:string)=>{
-    const league=current.get(code)
-    return cal.input.options.russianCupDraw&&league?Object.keys(league.clubs).sort():table(league)
+    const entrants=table(current.get(code))
+    return cal.input.options.russianCupDraw?entrants.sort():entrants
   }
   const top=field('RUS.1'),first=field('RUS.2')
   const fixed=cal.input.start==='2026-07-01'&&year===2026&&!!rules.groups
