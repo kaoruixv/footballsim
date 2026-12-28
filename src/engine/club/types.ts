@@ -112,6 +112,7 @@ export type CupRule = {
 export type RatingSettlement = {date:string; matches:number; changes:Record<string,{before:number;after:number;played:number}>}
 export type Options = MatchOptions & {
   registryPolicy?: 'registry-v1'
+  afcDomesticPolicy?: 'afc-pathways-v1'
 
   globalPolicy?: 'global-v1'
   fixturePolicy?: 'future-template-v1'
@@ -133,6 +134,10 @@ export type Options = MatchOptions & {
   regulations?: Record<string, {
     league?: Partial<LeagueRule>; cup?: Partial<CupRule>; ranking?: Ranking
     feederEntrants?: string[]
+    // Confirmed domestic promotion admission for this source edition, never an AFC licence.
+    promotionAdmissions?: string[]
+    // Dated confirmation of the exceptional JFL expansion.
+    feederExpansion?: true
     // R3-approved season-specific exception. An absent winner is never inferred.
     qualificationNomination?: {source:string;cup?:import('./qualification').CupOutcome;lastRoute?:import('./qualification').CupOutcome}
     registryField?: import('./registryRules').RegistryField

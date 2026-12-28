@@ -202,6 +202,11 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
     warning(e,'2025 opening phase results and January matchdays 15–16 restored from sourced records.')
   }
   const missing = p && cal.input.start > opening && !p.results.some(r => r.counts)&&!recoverMalta
+  if(rule.championship==='chinaRegional'&&wrongSize&&cal.input.options.afcDomesticPolicy){
+    e.deferred=true
+    warning(e,'Regional field has unresolved administrative vacancies; fixtures and classification withheld.')
+    return e
+  }
   if(rule.championship==='chinaRegional'&&!wrongSize)return chinaRegionalLeague(cal,e,ids,rule,opening,closed,!!missing)
   const regularStart=missing?opening:opening<cal.input.start?cal.input.start:opening
   const regularEndDate=rule.splitOn?finish+'-'+rule.splitOn:rule.split?
@@ -700,11 +705,11 @@ export function cup(cal: Calendar, code: string, title: string, year: number, le
 // trims to a power of two. Later rounds always use the surviving field.
 function koreanLowerChampionship(cal:Calendar,p:Pack,year:number,leagues:Map<string,Edition>,rule:CupRule) {
   const sources=['KOR.3','KOR.4'].map(code=>leagues.get(code))
-  const ids=sources.flatMap(e=>e?Object.keys(e.clubs):[])
+  const ids=sources.flatMap(e=>e?(e.table?.map(r=>r.club)??Object.keys(e.clubs)):[])
   const e=cal.open(p.competition,p.title,String(year),ids)
   // The 2026 quarter-finals preceded the July anchor; do not seed a
   // new bracket or infer survivors from league form.
-  if(year===2026||sources.some(g=>!g||g.deferred)||ids.length!==27){
+  if(year===2026||sources.some(g=>!g||g.deferred)||ids.length<17||ids.length>32){
     e.deferred=true
     warning(e,'Opening bracket or complete K3/K4 field unavailable. No earlier results or trophy inferred.')
     return e

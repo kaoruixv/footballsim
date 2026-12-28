@@ -13,6 +13,7 @@ import {reserveMinimumTier,reserveLevel,reserveRulesEnabled,reserveTeam,reserveT
 import {limitSecondTeams,reserveExits,holdConflictingAdmissions} from './reserveExchange'
 import {multiExchange} from './multiExchange'
 import { regionalPlayoffs,englishPyramid } from './regional'
+import {afcExchange} from './afcDomestic'
 
 // FSGC art. on the national championship. The regular-season winner
 // keeps the title. Seed advantage ends before the two placement finals.
@@ -745,6 +746,7 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
         warning(leagues.get(code)!,'Reserve hierarchy requires a further relegation; verified replacement or lower division unavailable.')
     }
   }
+  afcExchange(cal,leagues,fields,sizes)
   unique([...fields.values()].flat(), 'domestic pyramid')
   for (const [code, e] of leagues) if (e.table) check(fields.get(code)!.length === sizes.get(code), 'Unbalanced exchange')
   return fields

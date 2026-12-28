@@ -22,6 +22,7 @@ import { cup, definedCup, exchange, league, pilotRules } from './domestic'
 import { europe, qualify } from './europe'
 import { domesticRules } from './catalogue'
 import { egyptFields, koreaFields, expansionRules } from './domesticExpansion'
+import {afcFields} from './afcDomestic'
 import {reserveOwner,reserveRulesEnabled} from './reserveRules'
 import { allocations, federationPlayoffs, gibraltarPlayoff, splitPlayoffs, continentalPlayoffs, domesticAccess, hasChampionsPlace } from './access'
 import { cupDefinition } from './cups'
@@ -324,6 +325,7 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
       egyptFields(rules,fields.get('EGY.1')?.length??0,fields.get('EGY.2')?.length??0)
     if(options.domesticPolicy==='selective-v9'&&!options.leagues?.['KOR.1']&&!options.leagues?.['KOR.2'])
       koreaFields(rules,fields.get('KOR.1')?.length??0,fields.get('KOR.2')?.length??0)
+    afcFields(rules,fields,options)
     for (const calendar of ['summer', 'winter'] as const) {
       const summer = calendar === 'summer'
       if (summer ? y < 2026 : date < y + '-07-01') continue
@@ -615,6 +617,7 @@ export function create(packs: Pack[], seed: number, settings: Settings, options:
       options={...options,reserve,reserveParents:parents}
     }
   }
+  if(packs.some(p=>['CHN.3','KOR.3','KOR.4','JPN.4'].includes(p.competition)))options={afcDomesticPolicy:'afc-pathways-v1',...options}
   if(packs.some(p=>isGlobal(p.competition)))options={...options,globalPolicy:'global-v1'}
   if(Object.values(settings).includes('database-only'))options={domesticPolicy:'selective-v1',...options}
   if((options.domesticVersion??defaultDomesticVersion)===defaultDomesticVersion&&packs.every(p=>p.fixtureRevision==='r2-v2'))
@@ -880,6 +883,7 @@ function validate(value: unknown, start: Start, settings: Settings): asserts val
   check(Array.isArray(played) && new Set(played).size === played.length, 'Invalid played IDs')
   for (const score of Object.values(edits)) validateScore(score)
   if(state.regenerations)check(Object.values(state.regenerations).every(n=>Number.isSafeInteger(n)&&n>0),'Invalid regeneration revision')
+  check(options.afcDomesticPolicy===undefined||options.afcDomesticPolicy==='afc-pathways-v1','Invalid AFC domestic policy')
   check(options.naturalPositions===undefined||(options.naturalPositions===true&&options.realRosters!==undefined),'Invalid position policy')
   if(options.teamLevelResults!==undefined){
     check(options.scoringPolicy===currentScoringPolicy&&options.realRosters&&options.teamLevelResults&&
