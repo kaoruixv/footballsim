@@ -67,7 +67,14 @@ assert not scalar("""SELECT count(*) FROM venue_evidence WHERE (latitude IS NULL
     OR abs(latitude)>90 OR abs(longitude)>180 OR source IS NULL""")
 assert not scalar("""SELECT count(*) FROM strength_evidence WHERE disposition!='research only'
     OR source IS NULL OR (category='rating' AND (observed IS NULL OR provider IS NULL))""")
-assert not scalar('SELECT count(*) FROM private_candidates WHERE url IS NULL OR terms IS NULL')
+assert scalar("SELECT count(*) FROM rating_review")==2*scalar("SELECT count(*) FROM strength_evidence WHERE category='rating'")
+assert not scalar("""SELECT count(*) FROM rating_review WHERE timing='review cutoff and permission'
+    AND (date(known_by) IS NULL OR date(observed) IS NULL OR known_by>start OR observed>start)""")
+assert not scalar("""SELECT count(*) FROM venue_evidence WHERE locator LIKE '../club-data/profiles/%'
+    AND json_extract(detail,'$.basis')='grounds' AND json_extract(detail,'$.venue') IS NULL""")
+assert not scalar("""SELECT count(*) FROM boundary_review
+    WHERE (host='ENG' AND tier='9' OR host='ITA' AND tier='5') AND role!='feeder'""")
+assert not scalar("SELECT count(*) FROM private_candidates WHERE coalesce(url,'')='' OR coalesce(terms,'')=''")
 assert not scalar("""SELECT count(*) FROM private_candidates p JOIN artwork a ON p.sha256=a.sha256
     WHERE p.existing_webp IS NOT a.webp""")
 for sha,path in db.execute('SELECT sha256,path FROM private_art'):
