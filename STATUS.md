@@ -1,5 +1,12 @@
 # Current project status (short handoff)
 
+## 1.5.0 I3/I5 major-league refresh · 2026-12-28
+
+- Ported verified I3 `76f94632` payload `8997dd00` as `2798c90d`, I5 `debb66d1` payload `5a0cecdc` as `fa2c9608`, and I3/I5 changing-size contract `3c89f255` as `dd649f2e`. Kept integrated I1 `8c999bd4`, prior UI/QA fixes and pinned V8 locks. Reconciled the changing-size contract in the shared rollingOrder helper instead of creating a second pathway. Egypt/Korea two tiers both starts, Tunisia July T1: nine additional fields, 58 reviewed (28/30), 354/300 playable catalogue entries. Unknown opening scores remain deferred; projected subsequent rules explicitly provisional. Brazil C/D feeder-only.
+- I5: 257 matched AFC licences for 2026/27, CAF participation/eligibility and titleholder paths; actual domestic results take priority when eligible, changing-size fields reconciled against settled movement ledger. Subsequent editions still provisional; do not imply official future quotas. 55 stable registration mappings (23 regional matches) remain pending I1 adoption.
+- PASS regeneration of domestic, continental and Elo audits and validators. Latest I1 2,993 fields: 533 baseline, 58 reviewed, 2,366 dated-membership holds, 36 format holds. Elo ledger unchanged (3,725/4,644 live estimates, 18,312 staged). Of 153 club/start entries across these nine new I3 fields, 53 have no pinned opening rating; I2 should prioritise EGY.2 (18 Jan/16 Jul), EGY.1 (3 Jul), KOR.2 (1 per start), TUN.1 (14 Jul). Do not promote retrospective estimates to dated evidence.
+- PASS production build and 14 targeted regression scripts: domestic expansion/regional/continental, continental access/formats/views/FIFA, R3 registry, combined 1.5, combined catalogue, table insights, Elo global/legacy hash, receipt. Logs `../qa-150-integration/refresh-03/`. Previous isolated reduced suite on `a0264b86` completed 46/65 pass, three subsequently fixed assertions and 16 environment failures; that receipt is not evidence for this new candidate. Browser/full release QA pending. No deployment or main merge.
+
 ## 1.5.0 standings, history and fixtures · 2026-12-28
 
 - Standings `cfa3ab36` and profile UI `1bf68a7e` (integrated as `e3776a2a`). Domestic movement edges and 10% tints, one confirmed INF with tooltip, per-tie updates, dated comparisons and monthly fixtures with match controls. No version or save schema change. No deployment.
