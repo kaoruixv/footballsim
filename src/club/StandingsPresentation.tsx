@@ -1,41 +1,40 @@
 import {useState} from 'react'
-import {LEGEND_DOT,type GroupRowOutcome,type LegendAnnotation} from '../components/GroupStandingsCard'
+import {type GroupRowOutcome} from '../components/GroupStandingsCard'
 import {fixtureMatrix,fixtureScore} from '../engine/fixtureMatrix'
 import type {Edition,Fixture} from './contract'
 import type {TableMark} from './tableInsights'
 import {visibleFixture} from './ClubBracket'
 import {Crest} from './Crest'
 
-const kinds:Record<TableMark['kind'],LegendAnnotation['kind']>={
-  champion:'DIRECT',up:'DIRECT',ucl:'DIRECT',uel:'DIRECT',uecl:'DIRECT',direct:'DIRECT',
-  playoff:'PLAYOFF',promotion:'PLAYOFF',survival:'BUBBLE',comparison:'BUBBLE',down:'RELEGATED'
+const zones={
+  up:['DIRECT','bg-emerald-500'],promotion:['PLAYOFF','bg-blue-500'],
+  survival:['BUBBLE','bg-orange-500'],down:['RELEGATED','bg-red-500']
+} as const
+function zone(m:TableMark){
+  return Object.hasOwn(zones,m.kind)?zones[m.kind as keyof typeof zones]:undefined
 }
-// Table colours can show the current sporting zone, but INF promises only
-// secured outcomes. Prefer the position-based zone when a weaker route is secured.
+const priority=['champion','up','down','ucl','uel','uecl','continental','promotion','survival','direct','playoff']
 export function confirmedMarks(list:TableMark[]=[]){
-  const confirmed=list.filter(m=>!m.provisional)
-  const europe=['ucl','uel','uecl']
-  const strongest=europe.find(kind=>confirmed.some(m=>m.kind===kind))
-  return confirmed.filter(m=>!europe.includes(m.kind)||m.kind===strongest)
+  return list.filter(m=>!m.provisional).sort((a,b)=>priority.indexOf(a.kind)-priority.indexOf(b.kind))
 }
-export function rowOutcome(list:TableMark[]=[]):GroupRowOutcome{
-  const primary=list.find(m=>m.provisional)??list[0]
-  return {kind:primary?kinds[primary.kind]:'NONE',label:confirmedMarks(list).map(m=>m.title).join(' / ')}
+export function rowOutcome(list:TableMark[]=[]):GroupRowOutcome & {primary?:TableMark}{
+  const confirmed=confirmedMarks(list)
+  const movement=confirmed.find(m=>m.kind==='up'||m.kind==='down')??list.find(zone)
+  return {kind:movement?zone(movement)![0]:'NONE',primary:confirmed[0],label:confirmed.map(m=>m.title).join(' / ')}
 }
 export function StandingsLegend({marks}:{marks:Map<string,TableMark[]>}){
-  const annotations=new Map<string,LegendAnnotation>()
-  let provisional=false
+  const annotations=new Map<string,string|undefined>()
   for(const list of marks.values())for(const m of list){
-    const text=m.label+' · '+m.title
-    annotations.set(text,{kind:kinds[m.kind],text})
-    provisional ||= !!m.provisional
+    const colour=zone(m)?.[1]
+    if(!colour&&m.provisional)continue
+    annotations.set(m.label+' · '+m.title,colour)
   }
-  if(!annotations.size)return null
+  if(!marks.size)return null
   return <div className="flex flex-wrap gap-x-4 gap-y-2 p-3 text-xs text-muted" aria-label="Standings legend">
-    {Array.from(annotations.values(),a=><span key={a.text} className="inline-flex items-center gap-1.5">
-      <span className={'h-2 w-2 shrink-0 rounded-full '+LEGEND_DOT[a.kind]}/>{a.text}
+    {Array.from(annotations,([text,colour])=><span key={text} className="inline-flex items-center gap-1.5">
+      {colour&&<span className={'h-2 w-2 shrink-0 rounded-full '+colour}/>}{text}
     </span>)}
-    <span>{provisional?'Left-edge colours show current zones. INF shows only confirmed outcomes.':'INF shows confirmed outcomes.'}</span>
+    <span>INF shows only confirmed outcomes.</span>
   </div>
 }
 

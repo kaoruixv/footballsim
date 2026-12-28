@@ -31,7 +31,7 @@ try{
    const tab=p.getByRole('navigation',{name:'Competition views'});
    await tab.getByRole('button',{name:'Table',exact:true}).click();
    assert.equal(await p.locator('.club-standings tbody tr').count(),20);await fits();
-   assert(await p.locator('.club-standings .club-mark.ucl').count()>0);
+   assert.equal(await p.locator('.club-standings .club-mark.ucl').count(),0,'Opening standings have no confirmed entries');
    assert(await p.locator('.club-standings .club-position').count()>0);
    const markers=await p.locator('.club-standings .club-position').evaluateAll(nodes=>nodes.map(node=>{
      const box=node.getBoundingClientRect()

@@ -66,10 +66,9 @@ try{
  for(const label of ['Appearance','Simulation settings','Search simulation settings','Filter simulation settings','Timeline','Branch timeline','Premier League simulation level','Premier League · ENG.1','Developer mode: Club Elo inspector'])assert(settingsHtml.includes(label),label);
  assert(!html.includes('Developer mode: Club Elo inspector'));
  assert.equal((html.match(/<tr[^>]*data-zone=/g)??[]).length,20,'Overview renders every club');
- assert(html.includes('data-zone="DIRECT"'),'Live qualification zones remain visible');
- for(const row of html.match(/<tr[^>]*data-zone="(?:DIRECT|PLAYOFF|BUBBLE|RELEGATED|UNL_PLAYOFF)"[^>]*>/g)??[]){
-   assert(row.includes('border-l-2')&&!row.includes('bg-'),'Club qualification zones have only a coloured edge');
- }
+ assert.equal((html.match(/data-zone="NONE"/g)??[]).length,17,'European positions are neutral');
+ assert.equal((html.match(/data-zone="RELEGATED"/g)??[]).length,3);
+ assert.match(html,/>#<.*>INF<.*>Club</);
  const {ROW_EDGE_STYLE,ROW_STYLE}=await server.ssrLoadModule('/src/components/GroupStandingsCard.tsx');
  for(const [zone,edge] of Object.entries(ROW_EDGE_STYLE)){
    if(zone==='NONE')continue;

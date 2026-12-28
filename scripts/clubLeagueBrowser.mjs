@@ -1,3 +1,4 @@
+import {checkSplitPoints} from './clubStandingsChecks.mjs'
 import assert from 'node:assert/strict'
 import {preview} from 'vite'
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??'playwright')
@@ -48,7 +49,7 @@ try {
       assert.equal(await tables.nth(0).locator('tbody tr').count(),16)
       assert.equal(await tables.nth(1).locator('tbody tr').count(),6)
       assert.equal(await tables.nth(2).locator('tbody tr').count(),10)
-      for(const value of await tables.locator('tbody td:nth-child(11)').allTextContents())assert.match(value,/^\d+$/)
+      await checkSplitPoints(tables)
       await fits()
       assert.deepEqual(errors,[])
       console.log(width+'px UEFA bundle, automatic higher tier, database pool, R1/R2 tables and effective points passed')

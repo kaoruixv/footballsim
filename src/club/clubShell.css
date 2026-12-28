@@ -92,6 +92,13 @@
 .club-table-panel{min-width:0}
 .club-table-scroll{max-width:100%;overflow-x:auto}
 .club-standings{border-collapse:collapse;font-variant-numeric:tabular-nums}
+.club-standings [data-zone=DIRECT]{--zone:16 185 129}
+.club-standings [data-zone=PLAYOFF]{--zone:59 130 246}
+.club-standings [data-zone=BUBBLE]{--zone:249 115 22}
+.club-standings [data-zone=RELEGATED]{--zone:239 68 68}
+.club-standings tr[data-zone]:not([data-zone=NONE]){
+ border-left:2px solid rgb(var(--zone));background-color:rgb(var(--zone) / 10%)
+}
 .club-standings th,.club-standings td{padding-block:10px}
 .club-standings thead{background:var(--color-raised)}
 .club-standings tbody tr:hover{outline:1px solid var(--color-line);outline-offset:-1px}

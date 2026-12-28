@@ -1,3 +1,4 @@
+import {checkSplitPoints} from './clubStandingsChecks.mjs'
 import assert from 'node:assert/strict'
 import {preview} from 'vite'
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??'playwright')
@@ -18,6 +19,8 @@ try{
     const bracket=p.locator('.club-bracket:visible')
     const saved=n=>p.getByText('Saved · Revision '+n,{exact:true}).waitFor({timeout:120000})
     try{
+      const theme=width<600?'light':'dark'
+      await p.addInitScript(value=>localStorage.setItem('chronicle-pitch-theme',value),theme)
       await p.goto('http://127.0.0.1:'+server.httpServer.address().port+'/')
       await p.getByRole('navigation',{name:'Game mode'}).getByRole('button',{name:'Clubs',exact:true}).click()
       for(const code of ['ENG.2','ENG.EFL','ROU.1','UEFA.cl']){
@@ -75,16 +78,24 @@ try{
       await fits()
       await picker.selectOption('ENG.1')
       await fits()
-      await p.locator('.club-standings tr[data-zone=DIRECT]').first().waitFor()
+      await p.locator('.club-standings tr[data-zone=NONE]').first().waitFor()
       assert.equal(await p.locator('.club-standings .club-mark.provisional').count(),0)
       assert.equal(await p.locator('.club-standings .club-inf').filter({hasText:/\*/}).count(),0)
       assert.equal(await p.locator('.club-standings .club-inf .ucl').count(),0,'Early-season zones do not confirm UEFA entry')
-      const row=p.locator('tr[data-zone=DIRECT]').first()
-      assert(await row.evaluate(r=>getComputedStyle(r).borderLeftWidth==='2px'&&getComputedStyle(r).backgroundColor==='rgba(0, 0, 0, 0)'), 'Qualification zone uses a coloured edge without a row tint')
+      assert.equal(await p.locator('html').getAttribute('data-theme'),theme)
+      const row=p.locator('tr[data-zone=NONE]').first()
+      assert(await row.evaluate(r=>getComputedStyle(r).borderLeftWidth==='0px'&&getComputedStyle(r).backgroundColor==='rgba(0, 0, 0, 0)'), 'Qualification zone stays neutral')
       const relegated=p.locator('tr[data-zone=RELEGATED]').first()
-      assert(await relegated.evaluate(r=>getComputedStyle(r).borderLeftWidth==='2px'&&getComputedStyle(r).backgroundColor==='rgba(0, 0, 0, 0)'))
+      assert(await relegated.evaluate(r=>getComputedStyle(r).borderLeftWidth==='2px'&&getComputedStyle(r).backgroundColor==='rgba(239, 68, 68, 0.1)'))
       assert.notEqual(await row.evaluate(r=>getComputedStyle(r).borderLeftColor),await relegated.evaluate(r=>getComputedStyle(r).borderLeftColor))
       const standing=p.locator('.club-standings:visible').first()
+      assert.deepEqual((await standing.locator('thead th').allTextContents()).slice(0,3).map(s=>s.replace('↕','')),['#','INF','Club'])
+      await picker.selectOption('ENG.2')
+      for(const [kind,rgb] of [['DIRECT','16, 185, 129'],['PLAYOFF','59, 130, 246']]){
+        const zone=standing.locator('tr[data-zone='+kind+']').first()
+        assert.deepEqual(await zone.evaluate(r=>[getComputedStyle(r).borderLeftColor,getComputedStyle(r).backgroundColor]),['rgb('+rgb+')','rgba('+rgb+', 0.1)'])
+      }
+      await picker.selectOption('ENG.1')
       const nameColumn=standing.getByRole('button',{name:'Club',exact:true})
       const initialRanks=await standing.locator('tbody tr').evaluateAll(rows=>rows.map(r=>r.cells[0].innerText))
       const initialNames=await standing.locator('tbody tr th').allTextContents()
@@ -155,12 +166,16 @@ try{
         await p.getByText(phase,{exact:true}).click()
         await fits()
         if(code==='ENG.2'){
+          assert.equal(await standing.locator('tr[data-zone=DIRECT]').count(),3)
+          assert.equal(await standing.locator('tr[data-zone=PLAYOFF]').count(),0)
+          assert.equal(await standing.locator('.club-mark.up').count(),2)
+          assert.equal(await standing.locator('.club-mark.champion').count(),1)
           await bracket.getByText('Leg 2').first().click()
           await dialog.waitFor()
           await click('Close match centre')
         }else{
           assert.equal(await p.locator('.club-standings:visible').count(),3)
-          for(const points of await p.locator('.club-standings:visible tbody td:nth-child(11)').allTextContents())assert.match(points,/^-?\d+$/)
+          await checkSplitPoints(p.locator('.club-standings:visible'))
         }
         console.log(width,code,phase,'passed')
       }
@@ -173,10 +188,12 @@ try{
       for(const name of ['UCL','UEL','UECL']){
         await nav.getByRole('button',{name,exact:true}).click()
         await bracket.locator('[data-stage=final]').waitFor()
-        assert.equal(await p.locator('tr[data-zone=PLAYOFF]').count(),16)
-        assert(await p.locator('tr[data-zone=PLAYOFF]').first().evaluate(r=>getComputedStyle(r).borderLeftWidth==='2px'&&getComputedStyle(r).backgroundColor==='rgba(0, 0, 0, 0)'))
-        assert.equal(await p.locator('.club-inf .direct').count(),8)
-        assert.equal(await p.locator('.club-inf .playoff').count(),16)
+        const rows=p.locator('.club-standings tr[data-zone=NONE]')
+        assert.equal(await rows.count(),36)
+        assert(await rows.first().evaluate(r=>getComputedStyle(r).backgroundColor==='rgba(0, 0, 0, 0)'))
+        assert.equal(await rows.locator('.club-inf .champion').count(),1)
+        assert.equal(await rows.locator('.club-inf .direct').count()+await rows.locator('.club-inf[title*="Round of 16"] .champion').count(),8)
+        assert.equal(await rows.locator('.club-inf .playoff, .club-inf[title*="Knockout playoff"] .champion').count(),16)
         assert.equal(await bracket.getByText(/^Aggregate/).count(),22)
         const stagePicker=bracket.getByLabel('Knockout stage')
         await stagePicker.selectOption('final')

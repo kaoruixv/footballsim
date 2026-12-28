@@ -29,12 +29,12 @@ try{
    for(const [p,count,playoffs] of [[packs[0],4,0],[packs[5],2,2],[packs[6],2,1],[await load('ITA.2'),4,0],[await load('ESP.2'),4,0],[await load('ENG.5'),4,0]]){
      const view=preview(p,{})
      view.table??=Object.keys(p.clubs).map((club,i)=>({...e.table[0],club,rank:i+1,played:0,points:0}))
-     const zones=(v,st)=>[...tableMarks(v,p,packs,[],st)].flatMap(([id,ms])=>ms.filter(m=>['R','RP'].includes(m.label)).map(m=>[view.table.findIndex(r=>r.club===id)+1,m.label,!!m.provisional])).sort((a,b)=>a[0]-b[0])
-     const expected=view.table.slice(-count-playoffs).map((_,i)=>[view.table.length-count-playoffs+i+1,i<playoffs?'RP':'R',true])
+     const zones=(v,st)=>[...tableMarks(v,p,packs,[],st)].flatMap(([id,ms])=>ms.filter(m=>['down','survival'].includes(m.kind)).map(m=>[view.table.findIndex(r=>r.club===id)+1,m.label,!!m.provisional])).sort((a,b)=>a[0]-b[0])
+     const expected=view.table.slice(-count-playoffs).map((_,i)=>[view.table.length-count-playoffs+i+1,i<playoffs?'Pl':'R',true])
      assert.deepEqual(zones(view,state),expected,start+' '+p.competition)
      if(p.competition==='GER.4.bayern'){
        const fixtures=[-5,-4].map((n,i)=>({stage:'oberliga-bayern-'+(i+1),home:'challenger'+i,away:view.table.at(n).club}))
-       assert.deepEqual(zones({...view,fixtures},state).map(r=>r.slice(1)),[['RP',false],['RP',false],['R',true],['R',true],['R',true]])
+       assert.deepEqual(zones({...view,fixtures},state).map(r=>r.slice(1)),[['Pl',false],['Pl',false],['R',true],['R',true],['R',true]])
        assert.equal(zones({...view,season:'2027-28'},state).length,view.table.length-15)
      }
      if(p.competition==='GER.3')assert.deepEqual(zones({...view,season:'2028-29'},state),expected)
@@ -100,7 +100,7 @@ try{
  assert(annexLate.get(fullIds[3]).some(m=>m.label==='UCL'&&!m.provisional))
  assert(annexLate.get(fullIds[4]).some(m=>m.label==='UEL'&&m.provisional),'Top-five side can still fall to 6th')
  const guaranteedUEL={...late,table:late.table.map((r,i)=>i===4?{...r,points:64}:r)}
- assert(tableMarks(guaranteedUEL,pack,lateState.packs,annexHistory,annexState).get(fullIds[4]).some(m=>m.label==='UEL'&&!m.provisional))
+ assert(tableMarks(guaranteedUEL,pack,lateState.packs,annexHistory,annexState).get(fullIds[4]).some(m=>m.label==='UEL'&&m.provisional))
  assert(tableMarks(late,pack,lateState.packs,data.history,annexState).get(fullIds[3]).some(m=>m.label==='UCL'&&m.provisional),'Incomplete access reference cannot confirm a UEFA berth')
  const tied={...late,table:late.table.map((r,i)=>i===1?{...r,points:87}:r)}
  assert(!tableMarks(tied,pack,lateState.packs,data.history,lateState).get(fullIds[0]).some(m=>m.label==='C'))
@@ -133,25 +133,128 @@ try{
  const {rowOutcome,confirmedMarks}=await server.ssrLoadModule('/src/club/StandingsPresentation.tsx')
  const inf=(marks,id)=>confirmedMarks(marks.get(id)).map(m=>m.label)
  assert.deepEqual(inf(marks,fullIds[0]),[],'Provisional league leaders have no INF')
- assert.equal(rowOutcome(marks.get(fullIds[0])).kind,'DIRECT','Unconfirmed UEFA zone remains coloured')
+ assert.equal(rowOutcome(marks.get(fullIds[0])).kind,'NONE','UEFA routes are neutral')
  const closeRace={...late,table:late.table.map((r,i)=>({...r,points:[70,69,68,68,67,60][i]??50-i}))}
  const closeMarks=tableMarks(closeRace,pack,lateState.packs,annexHistory,annexState)
  assert.equal(clinchedRanks(closeRace,pack,annexState).get(fullIds[0]).worst,5)
- assert.deepEqual(inf(closeMarks,fullIds[0]),['UEL'],'Leader only has the fifth-place minimum guaranteed')
- assert.deepEqual(inf(tableMarks({...closeRace,table:closeRace.table.map((r,i)=>i===5?{...r,points:67}:r)},pack,lateState.packs,data.history,lateState),fullIds[0]),['UECL'],'Legacy access guarantees the sixth-place minimum, not UCL')
+ assert.deepEqual(inf(closeMarks,fullIds[0]),[],'A minimum berth is not an exact destination')
+ assert.deepEqual(inf(tableMarks({...closeRace,table:closeRace.table.map((r,i)=>i===5?{...r,points:67}:r)},pack,lateState.packs,data.history,lateState),fullIds[0]),[],'Legacy access also needs a definite destination')
  assert.deepEqual(inf(tableMarks(closeRace,pack,lateState.packs,data.history,annexState),fullIds[0]),[],'Unknown allocation must not appear as confirmed')
  const promotionRace={...lowerLate,table:lowerLate.table.map((r,i)=>({...r,points:[90,89,88,87,86,85,84,83][i]??60-i}))}
  const promotionMarks=tableMarks(promotionRace,lowerPack,[pack,lowerPack],data.history,lateState)
- assert.deepEqual(inf(promotionMarks,lowerIds[0]),['PO'],'Current automatic promotion zone only guarantees a playoff')
+ assert.deepEqual(inf(promotionMarks,lowerIds[0]),[],'Automatic promotion is still possible so a playoff is not guaranteed')
  assert.equal(rowOutcome(promotionMarks.get(lowerIds[0])).kind,'DIRECT')
 
  assert.equal(rowOutcome(challenged.get(fullIds[17])).kind,'BUBBLE')
  assert.equal(rowOutcome(challenged.get(fullIds[19])).kind,'RELEGATED')
+ // A settled head-to-head can rule out an isolated points tie, but not
+ // when a third team can join the mini-table or the pair still has a game.
+ const h2hState={...lateState,options:{...lateState.options,rankings:{'ENG.1':{order:['headPoints','gd']}}}}
+ const h2h={...late,fixtures:fixtures.map(f=>f.home===fullIds[2]&&f.away===fullIds[0]?{...f,score:{hg:0,ag:1}}:f),
+   table:late.table.map((r,i)=>({...r,points:i===1?89:i===2?87:r.points}))}
+ assert.equal(clinchedRanks(h2h,pack,h2hState).get(fullIds[0]).worst,3)
+ const isolated={...h2h,table:h2h.table.map((r,i)=>i===1?{...r,points:85}:r)}
+ assert.equal(clinchedRanks(isolated,pack,h2hState).get(fullIds[0]).worst,1)
+ assert.equal(clinchedRanks(tied,pack,h2hState).get(fullIds[0]).worst,2)
+ assert.deepEqual(inf(playoff,lowerIds[2]),['Pl'])
+ assert.deepEqual(inf(challenged,fullIds[17]),['Pl'])
+ assert.equal(rowOutcome(early.get(fullIds[0])).primary.label,'C')
+ assert.match(rowOutcome(early.get(fullIds[0])).label,/Champion.*UCL/)
+ const denied={...annexState,options:{...annexState.options,regulations:{'UEFA/2027-28':{excluded:[fullIds[3]]}}}}
+ assert.deepEqual(inf(tableMarks(late,pack,lateState.packs,annexHistory,denied),fullIds[3]),[])
+ for(const [competition,label] of Object.entries({'AFC.elite':'ACLE','CAF.cl':'CAFCL','CCAF.cc':'CCC','CONM.lib':'LIB','OFC.cl':'OCL'})){
+   const next={competition,season:/^(AFC|CAF)/.test(competition)?'2027-28':'2027',clubs:e.clubs,
+     globalQualification:[{club:winner,status:'simulated',knownBy:'2027-01-01'}]}
+   const field={...e,season:'2026',complete:true}
+   const read=edition=>tableMarks(field,pack,[pack],[],{...lateState,editions:[edition]})
+   assert.deepEqual(inf(read(next),winner),[label])
+   assert.equal(rowOutcome(read(next).get(winner)).kind,'NONE')
+   assert.deepEqual(inf(read({...next,deferred:true}),winner),[])
+   assert.deepEqual(inf(read({...next,globalQualification:[]}),winner),[])
+ }
+ // Run a real playoff, change the deciding score, and reopen both historical
+ // tables from serialized state. Neither the losers nor stale winners keep Pl.
+ const pair=[pack,lowerPack]
+ const startState=create(pair,42,{'ENG.1':'background','ENG.2':'background'},{domesticPolicy:'selective-v1'})
+ const season=current(startState,'ENG.2').season
+ const done=apply(startState,{type:'advance',through:'2026-06-30'})
+ const edition=s=>s.editions.find(g=>g.competition==='ENG.2'&&g.season===season)
+ const final=edition(done).fixtures.find(f=>f.stage==='promotion-final'&&f.deciding)
+ const semis=edition(done).fixtures.filter(f=>f.stage==='promotion-SF')
+ const firstLeg=semis.find(f=>f.leg===1)
+ const secondLeg=semis.find(f=>f.firstLeg===firstLeg.id)
+ const before=apply(startState,{type:'advance',through:firstLeg.date})
+ const unchanged=JSON.stringify(edition(before).table)
+ const roundStatus=(state,id)=>{
+   const division=edition(state)
+   const result=rowOutcome(tableMarks(division,lowerPack,pair,[],state).get(id))
+   assert.equal(JSON.stringify(division.table),unchanged)
+   return [result.kind,result.primary?.label]
+ }
+ const editLeg=(s,match,score)=>apply(s,{type:'edit',competition:'ENG.2',season,match,score})
+ const one=editLeg(before,firstLeg.id,{hg:2,ag:0})
+ for(const id of [firstLeg.home,firstLeg.away])assert.deepEqual(roundStatus(one,id),['PLAYOFF','Pl'])
+ const penalties=editLeg(one,secondLeg.id,{hg:2,ag:0,regulation:[2,0],kicks:[5,4]})
+ assert.deepEqual(roundStatus(penalties,secondLeg.home),['PLAYOFF','Pl'])
+ assert.deepEqual(roundStatus(penalties,secondLeg.away),['NONE',undefined])
+ const reversed=editLeg(penalties,secondLeg.id,{hg:2,ag:1,regulation:[2,0]})
+ assert.deepEqual(roundStatus(reversed,secondLeg.home),['NONE',undefined])
+ assert.deepEqual(roundStatus(JSON.parse(JSON.stringify(reversed)),secondLeg.away),['PLAYOFF','Pl'])
+ for(const f of semis.filter(f=>f.tie!==firstLeg.tie))assert.deepEqual(roundStatus(reversed,f.home),['PLAYOFF','Pl'])
+ assert.equal(JSON.stringify(edition(done).table),unchanged)
+ const checkFinal=(state,expected)=>{
+   const saved=JSON.parse(JSON.stringify(state))
+   const division=edition(saved)
+   const labels=tableMarks(division,lowerPack,pair,[],saved)
+   const teams=new Set(division.fixtures.filter(f=>f.stage.startsWith('promotion-')).flatMap(f=>[f.home,f.away]))
+   assert.equal(teams.size,4)
+   for(const club of teams){
+     const outcome=rowOutcome(labels.get(club))
+     assert.equal(outcome.kind,club===expected?'DIRECT':'NONE')
+     assert.equal(outcome.primary?.label,club===expected?'P':undefined)
+   }
+ }
+ checkFinal(done,final.winner)
+ const flipped=apply(done,{type:'edit',competition:'ENG.2',season,match:final.id,score:final.winner===final.home?{hg:0,ag:3}:{hg:3,ag:0}})
+ checkFinal(flipped,final.winner===final.home?final.away:final.home)
+ checkFinal(apply(done,{type:'advance',through:'2026-09-01'}),final.winner)
+ // A deciding survival tie is final even while a parallel tie remains open.
+ const mixed={...lateState,options:{...lateState.options,leagues:{'ENG.2':{calendar:'winter',promotion:{to:'ENG.1',automatic:2,challenges:2}}}}}
+ const incumbent=fullIds[16],other=fullIds[17],challenger=lowerIds[2],rival=lowerIds[3]
+ const cross=(fixtures,options=mixed.options)=>{
+   const upper={...late,movements:[]},lower={...lowerLate,fixtures}
+   const state={...mixed,options,editions:[upper,lower]}
+   return (id)=>{
+     const isUpper=fullIds.includes(id)
+     const out=rowOutcome(tableMarks(isUpper?upper:lower,isUpper?pack:lowerPack,pair,[],state).get(id))
+     return [out.kind,out.primary?.label]
+   }
+ }
+ const pendingTie={stage:'survival-2',home:other,away:rival,leg:2,deciding:true}
+ const aggregate={stage:'survival-1',home:incumbent,away:challenger,leg:2,deciding:true,score:{hg:1,ag:0}}
+ const success=cross([pendingTie,{...aggregate,winner:challenger}])
+ assert.deepEqual(success(incumbent),['RELEGATED','R'])
+ assert.deepEqual(success(challenger),['DIRECT','P'])
+ assert.deepEqual(success(other),['BUBBLE','Pl'])
+ assert.deepEqual(success(rival),['PLAYOFF','Pl'])
+ const survives=cross([pendingTie,{...aggregate,winner:incumbent}])
+ for(const id of [incumbent,challenger])assert.deepEqual(survives(id),['NONE',undefined])
+ const bracketRules={...mixed.options,leagues:{'ENG.2':{calendar:'winter',promotion:{to:'ENG.1',automatic:2,playoff:4,includeIncumbent:true}}}}
+ const semifinal={...aggregate,stage:'promotion-SF',winner:incumbent}
+ const active=cross([semifinal],bracketRules)
+ assert.deepEqual(active(incumbent),['BUBBLE','Pl'])
+ assert.deepEqual(active(challenger),['NONE',undefined])
+ const won=cross([semifinal,{...semifinal,stage:'promotion-final',away:rival}],bracketRules)
+ assert.deepEqual(won(incumbent),['NONE',undefined])
+ assert.deepEqual(won(rival),['NONE',undefined])
+ const lost=cross([{...semifinal,winner:challenger}],bracketRules)
+ assert.deepEqual(lost(incumbent),['RELEGATED','R'])
+ assert.deepEqual(lost(challenger),['PLAYOFF','Pl'])
  const uefa={...pack,tier:null,competition:'UEFA.cl'}
  const field=[...e.table,...lower.table.slice(0,16)]
  const leaguePhase=tableMarks({...e,table:field,competition:uefa.competition,champion:field[12].club},uefa,[uefa],[])
- assert.equal([...leaguePhase.values()].filter(list=>rowOutcome(list).kind==='PLAYOFF').length,16)
- assert.equal([...leaguePhase.values()].filter(list=>rowOutcome(list).kind==='DIRECT').length,8)
+ assert.equal([...leaguePhase.values()].filter(list=>rowOutcome(list).kind==='PLAYOFF').length,0)
+ assert.equal([...leaguePhase.values()].filter(list=>rowOutcome(list).kind==='DIRECT').length,0)
  const uefaIds=field.map(r=>r.club)
  const circle=uefaIds.flatMap((home,i)=>[1,2,3,4].map(distance=>({
    id:home+'-'+distance,home,away:uefaIds[(i+distance)%36],stage:'league',counts:true,
@@ -160,9 +263,9 @@ try{
  const livePhase={...e,competition:'UEFA.cl',table:field.map((r,i)=>({...r,played:6,points:i===0?16:i<11?13:i<19?10:5})),fixtures:circle,movements:[]}
  const liveMarks=tableMarks(livePhase,uefa,[uefa],[],lateState)
  assert.equal(clinchedRanks(livePhase,uefa,lateState).get(uefaIds[0]).worst,19)
- assert.deepEqual(inf(liveMarks,uefaIds[0]),['PO'],'UCL leader has at least the knockout playoff secured')
- assert.equal(rowOutcome(liveMarks.get(uefaIds[0])).kind,'DIRECT','Leader still highlighted in the top-eight zone')
- assert.deepEqual(inf(liveMarks,uefaIds[1]),['PO'])
+ assert.deepEqual(inf(liveMarks,uefaIds[0]),[],'Round of 16 remains possible')
+ assert.equal(rowOutcome(liveMarks.get(uefaIds[0])).kind,'NONE','League phase is neutral')
+ assert.deepEqual(inf(liveMarks,uefaIds[1]),[])
  assert.deepEqual(inf(liveMarks,uefaIds[18]),[],'Unsecured playoff zone stays blank')
  const direct={...livePhase,table:livePhase.table.map((r,i)=>({...r,points:i===0?18:i<8?13:10}))}
  assert.deepEqual(inf(tableMarks(direct,uefa,[uefa],[],lateState),uefaIds[0]),['R16'])
@@ -176,7 +279,7 @@ try{
  const bubble=tableMarks(pendingCup,{...pack,tier:null},[],[])
  assert(bubble.get(fullIds[1]).some(m=>m.kind==='comparison'&&m.provisional))
  const drawnCup=tableMarks({...pendingCup,fixtures:[{stage:'R16',home:fullIds[1],away:fullIds[5]}]},{...pack,tier:null},[],[])
- assert.equal(rowOutcome(drawnCup.get(fullIds[1])).kind,'DIRECT')
+ assert.equal(rowOutcome(drawnCup.get(fullIds[1])).kind,'NONE')
  assert(!drawnCup.has(fullIds[6]))
  // Live association gain uses both known English entrants, not only the one that played.
  const clubs={a:{association:'ENG'},b:{association:'ENG'},c:{association:'ITA'}}
