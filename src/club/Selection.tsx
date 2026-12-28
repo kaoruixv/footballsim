@@ -56,6 +56,30 @@ function Crests({entry,match}:{entry:Entry;match?:string}) {
   </span>;
 }
 
+// Regional divisions share an association and a numbered tier. Standalone
+// leagues such as USA.3 and cups keep their own rows.
+function parallelDivisions<T extends Entry>(items:T[]) {
+  const groups=new Map<string,T[]>();
+  for(const entry of items){
+    const prefix=entry.competition.split('.')[0]+'.'+entry.tier;
+    const key=entry.tier&&entry.competition.startsWith(prefix+'.')?prefix:entry.competition;
+    const group=groups.get(key)??[];
+    group.push(entry);
+    groups.set(key,group);
+  }
+  return [...groups.values()];
+}
+
+function divisionTitle(items:Entry[]) {
+  const names=items.map(e=>e.title.split(/ · | [–—] | - (?:Group|Gr\.) /)[0].split(' '));
+  const common=[];
+  for(const [i,word] of names[0].entries()){
+    if(!names.every(name=>name[i]===word))break;
+    common.push(word);
+  }
+  return common.join(' ').replace(/ -$/,'')||'Tier '+items[0].tier;
+}
+
 export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:ClubDatabase;saves:Summary[];
   open:(id:string)=>void; backup:(id:string)=>void; launch:(name:string,start:Start,settings:Settings,date?:string,russiaAccess?:'from-2027-v1',experimental?:boolean,enableCnl?:boolean)=>void; busy:boolean; combined?:boolean}) {
   const [start,setStart]=useState<Start>(starts[0]);
@@ -250,6 +274,35 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
       </div>
     </div>;
   }
+  function divisionRow(items:typeof visible) {
+    if(items.length===1)return pick(items);
+    const title=divisionTitle(items);
+    const count=items.filter(e=>settings[e.competition]).length;
+    const complete=count===items.length;
+    function toggleGroup(){
+      const next={...settings};
+      for(const {competition} of items){
+        if(complete)delete next[competition];
+        else next[competition]??=isFeederOnly(competition)?'database-only':'background';
+      }
+      setSettings(next);
+    }
+    return <div className="division-bundle" key={items[0].competition} role="group" aria-label={title}>
+      <details open={!!search}>
+        <summary>
+          <ChevronDown size={16}/>
+          <span><strong>{title}</strong>
+            <small>{items.length} divisions{count?' · '+count+' selected':''}</small>
+          </span>
+        </summary>
+        {items.map(entry=>pick([entry]))}
+      </details>
+      <button type="button" className="fm-btn" onClick={toggleGroup}
+        aria-label={(complete?'Remove all ':'Add all ')+title+' divisions'}>
+        {complete?'Remove all':'Add all'}
+      </button>
+    </div>;
+  }
   function showPresets(){
     const presets=document.querySelector<HTMLDetailsElement>('#league-presets');
     if(!presets)return;
@@ -370,7 +423,7 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
                   <div hidden={!open} id={'competitions-'+code}>
                     {code==='FIFA'&&<p className="bundle-note">Loads UEFA qualification in the background. Selected continental cups supply their winners. Unselected regions use compact outcomes when available, and unresolved access remains pending.</p>}
                     {europe&&<p className="bundle-note">UCL, UEL and UECL include all qualifying rounds. Select all three together. Domestic leagues run automatically.</p>}
-                    {open&&(europe?pick(items):items.map(entry=>pick([entry])))}
+                    {open&&(europe?pick(items):parallelDivisions(items).map(divisionRow))}
                   </div>
                 </section>;
               })}
