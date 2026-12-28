@@ -141,7 +141,7 @@ export function resolveSelection(requested:Settings,start:Start,policy:Selection
     // Joint draws and statutory reserve playoffs require actual standings.
     // Retain their native builders when they touch the playable boundary.
     while(divisions.some(code=>Number(code.split('.')[1])===active+1 &&
-      (sharedRoute(code) || ['BUL','SRB','MKD'].includes(host) || (policy==='selective-v9' && (host==='WAL'||['ARM.2','GRE.2'].includes(code)||(start==='2026-01-01'&&['CRO','NIR','GRE'].includes(host)))) || (host==='ALB'&&start==='2026-01-01') || rules[code].promotion?.combined || ['KOS.2','KAZ.2','EST.3','NED.2','NED.3','LTU.4','FRO.3'].includes(code) ||
+      (sharedRoute(code) || ['BUL','SRB','MKD'].includes(host) || (policy==='selective-v9' && (host==='WAL'||['ARM.2','GRE.2'].includes(code)||(start==='2026-01-01'&&['CRO','NIR','GRE'].includes(host)))) || (host==='ALB'&&start==='2026-01-01') || (rules[code].promotion?.combined||rules[code].promotion?.survivalPool) || ['KOS.2','KAZ.2','EST.3','NED.2','NED.3','LTU.4','FRO.3'].includes(code) ||
        /^ENG\.[78]\./.test(code)))) active++
     for(const code of divisions) {
       if(Number(code.split('.')[1])>active) settings[code]='database-only'

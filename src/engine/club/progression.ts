@@ -124,6 +124,30 @@ export function finishOrder(cal: Calendar, e: Edition, rule: LeagueRule, date: s
     }
     rows.splice(0,leaders.length,...ranked.map(r=>leaders.find(l=>l.club===r.club)!))
   }
+  if(rule.championship==='neutralSix'){
+    // Jamaican national playoff: third versus sixth and fourth versus fifth.
+    // The two regular-season leaders enter the semifinals.
+    const quarters=cal.round(e,'title-QF',[{home:rows[2].club,away:rows[5].club},{home:rows[3].club,away:rows[4].club}],date,2,true)
+    if(!quarters)return false
+    const pairs=[{home:rows[0].club,away:quarters[1]},{home:rows[1].club,away:quarters[0]}]
+    const semis=cal.round(e,'title-SF',pairs,day(date,10),2,true)
+    if(!semis)return false
+    const losers=pairs.flatMap(p=>[p.home,p.away]).filter(id=>!semis.includes(id))
+    const third=cal.tie(e,'title-third',losers[0],losers[1],day(date,20),1,true)
+    const final=cal.tie(e,'title-final',semis[0],semis[1],day(date,20),1,true)
+    if(!third||!final)return false
+    e.champion=final.winner
+  }
+  if(rule.championship==='seededFour'){
+    // CPL Shield belongs to the regular table; the playoff champion is
+    // separate. The lower seed hosts the first leg and the higher seed the final.
+    const winners=cal.round(e,'title-SF',[0,1].map(i=>({home:rows[3-i].club,away:rows[i].club})),date,2)
+    if(!winners)return false
+    const [home,away]=winners.slice().sort((a,b)=>rows.findIndex(r=>r.club===a)-rows.findIndex(r=>r.club===b))
+    const final=cal.tie(e,'title-final',home,away,day(date,14),1)
+    if(!final)return false
+    e.champion=final.winner
+  }
   if (rule.championship === 'four') {
     const winners = cal.round(e, 'title-SF', [0, 1].map(i => ({ home: rows[i].club, away: rows[3-i].club })), date, 1, true)
     if (!winners) return false
@@ -549,7 +573,16 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
           else pending=true
           continue
         }
-        if (route.includeIncumbent) winner = bracket(cal, e, route, [incumbent, ...candidates.slice(0, 3)], date)
+        if(route.survivalPool){
+          const field=[incumbent,...candidates.slice(0,2)]
+          if(field.length!==3){warning(e,'Survival pool requires three eligible clubs.');continue}
+          const rounds=roundRobin(field,2)
+          const games=rounds.flatMap((pairs,j)=>pairs.map(pair=>cal.game(e,{
+            ...pair,stage:'survival-pool',round:j+1,date:day(date,j*4)
+          })))
+          e.finalPool=standings(field,games,{},rule,cal.input.seed,e.competition+'/'+e.season+'/survival')
+          if(games.every(g=>g.score)){winner=e.finalPool[0].club;e.poolWinner=winner}
+        }else if (route.includeIncumbent) winner = bracket(cal, e, route, [incumbent, ...candidates.slice(0, 3)], date)
         else {
           const legs = route.challengeLegs ?? (route.combined==='runners'?1:2)
           // ABFF draws first hosting rights annually. Only the 2026

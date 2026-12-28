@@ -1,9 +1,10 @@
 import {Calendar,day,warning} from '../calendar'
+import {expansionPack} from '../domesticExpansion'
 import {check,shuffle} from '../match'
 import {roundRobin,leaguePhase,standings,unique} from '../formats'
-import type {Edition,Pack,Row,Ranking} from '../types'
+import type {Edition,Pack,Row,Ranking,Start} from '../types'
 import {continental,cups,season,type Cup,type RecordGame} from './catalogue'
-import {futureAccess,type FutureAccessPlan} from './access'
+import {futureAccess,type FutureAccessPlan,type EligiblePool} from './access'
 import type {Award,Confederation} from './qualification'
 
 const conf:Record<string,Confederation>={AFC:'AFC',CAF:'CAF',CONM:'CONMEBOL',CCAF:'CONCACAF',OFC:'OFC'}
@@ -20,7 +21,18 @@ const byRegion=(groups:string[][])=>groups.map(g=>g.slice(0,4).map((id,i)=>[g[7-
 // take precedence over a sampled complete pool. Never sample a pending table.
 export type Access=FutureAccessPlan & {
  competition:Cup; affiliations?:Record<string,Confederation>; excluded?:string[]; licensed?:string[]
- domestic?:Record<string,{competition:string;season:string;result:'table'|'champion'}>
+ domestic?:Record<string,{competition:string;season:string;result:'table'|'champion'|'pool';membership?:'rolling-edition'}>
+}
+// Build only the domestic part of a future access plan. This does not
+// establish quotas, license eligibility or any other association's routes.
+export function reviewedDomesticPool(start:Start,competition:string,edition:string,result:'table'|'champion'|'pool',id=competition+'/'+edition){
+ const anchor=expansionPack(start,competition)
+ if(!anchor)return
+ const members=Object.keys(anchor.clubs)
+ const pool:EligiblePool={id,kind:'league',association:competition.split('.')[0],members,expected:members.length,
+   source:JSON.stringify(anchor.rules.sources),complete:true}
+ const link:NonNullable<Access['domestic']>[string]={competition,season:edition,result,membership:'rolling-edition'}
+ return {pool,link}
 }
 export function resolveContinentalAccess(cal:Calendar,p:Pack,plan:Access){
  const affiliations={...plan.affiliations,...p.global!.confederations}
@@ -32,7 +44,52 @@ export function resolveContinentalAccess(cal:Calendar,p:Pack,plan:Access){
    const link=plan.domestic?.[pool.id]
    if(!link){pools.push(pool);continue}
    const source=cal.editions.find(e=>e.competition===link.competition&&e.season===link.season)
-   if(!source?.complete)return
+   if(!source?.complete||source.deferred)return
+   if(link.membership==='rolling-edition'){
+     // The author of the complete access plan explicitly opts into a reviewed
+     // domestic league's evolving membership. Do not reinterpret a licence
+     // roster, cup or old frozen plan as permission to admit different clubs.
+     const anchor=expansionPack(cal.input.start,link.competition)
+     const host=link.competition.split('.')[0]
+     const selected=cal.input.settings[link.competition]
+     const sourcePack=cal.input.packs.find(p=>p.competition===link.competition)
+     if(!anchor||!sourcePack||!selected||pool.kind!=='league'||pool.association!==host||
+       !pool.complete||!pool.source||pool.members.length!==pool.expected||
+       new Set(pool.members).size!==pool.expected||
+       Object.keys(anchor.clubs).length!==pool.expected||
+       !pool.members.every(id=>Object.hasOwn(anchor.clubs,id)&&Object.hasOwn(sourcePack.clubs,id))||
+       Object.keys(sourcePack.clubs).length!==pool.expected)return
+     // Actual domestic confederations are fixed by the reviewed country
+     // registry, never inferred from a claimed plan affiliation.
+     const region:Record<string,Confederation>={
+       CHN:'AFC',JPN:'AFC',KSA:'AFC',QAT:'AFC',THA:'AFC',UAE:'AFC',
+       BRA:'CONMEBOL',ALG:'CAF',GHA:'CAF',NGA:'CAF',RSA:'CAF',MAR:'CAF',TUN:'CAF',CAN:'CONCACAF',JAM:'CONCACAF',FIJ:'OFC',NCL:'OFC',PNG:'OFC',SOL:'OFC'
+     }
+     if(region[host]!==plan.confederation)return
+     const cutoff=season(plan.competition,plan.year).length===4?plan.year+'-01-01':(plan.year-1)+'-07-01'
+     if(source.fixtures.some(f=>f.counts&&f.date>=cutoff))return
+     const endYear=Number(link.season.slice(0,4))+(link.season.length===4?0:1)
+     if(endYear>=plan.year)return
+     const members=source.table?.map(r=>r.club)??
+       (selected==='database-only'&&link.result==='pool'&&source.fixtures.length===0?Object.keys(source.clubs):undefined)
+     if(!members||members.length!==pool.expected||new Set(members).size!==members.length||
+       members.some(id=>!source.clubs[id]||cal.clubs[id]?.association!==host||
+         affiliations[id]&&affiliations[id]!==plan.confederation))return
+     for(const id of members)affiliations[id]=plan.confederation
+     if(link.result==='pool'){
+       if(selected!=='database-only')return
+       // A database-only boundary has a transient seeded order, not historical
+       // standings. Use the complete live field, then I5's documented model.
+       pools.push({...pool,members,settledOrder:undefined})
+       continue
+     }
+     if(selected==='database-only')return
+     const order=link.result==='table'?members:source.champion&&members.includes(source.champion)?[source.champion]:undefined
+     if(!order?.length)return
+     pools.push({...pool,members:order,expected:order.length,settledOrder:order})
+     continue
+   }
+   if(link.result==='pool')return
    const order=link.result==='table'?source.table?.map(r=>r.club):source.champion?[source.champion]:undefined
    if(!order?.length||!order.every(id=>pool.members.includes(id)))return
    if(link.result==='table'&&order.length!==pool.expected)return

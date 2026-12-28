@@ -316,7 +316,7 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
   if(before&&(rule.championship==='placement'||before.some((r,i)=>r.club!==e.table![i].club)))
     rememberTable(e,e.splits?'split':'league',before)
   if(!finished)return e
-  e.champion = e.table[0].club
+  if(rule.championship!=='seededFour'&&rule.championship!=='neutralSix')e.champion = e.table[0].club
   if(revisedFederations(cal.input.options.domesticPolicy)&&code.startsWith('SCO.5.'))
     e.champion=e.table.find(r=>!reserveTeam(e.clubs[r.club],cal.input.options))?.club
   e.complete = promotion(cal, e, rule, day(regularEnd, 4))

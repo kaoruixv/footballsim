@@ -1,0 +1,132 @@
+import assert from 'node:assert/strict'
+import {createServer} from 'vite'
+const server=await createServer({optimizeDeps:{noDiscovery:true},server:{middlewareMode:true,hmr:false,ws:false},appType:'custom'})
+try{
+  const {ClubDatabase}=await server.ssrLoadModule('/src/club/database.ts')
+  const {resolveSelection}=await server.ssrLoadModule('/src/club/bridge.ts')
+  const {create,apply,clubEngine,defaultDomesticVersion}=await server.ssrLoadModule('/src/engine/club/index.ts')
+  const {resolveContinentalAccess,reviewedDomesticPool}=await server.ssrLoadModule('/src/engine/club/global/continental.ts')
+  const {Calendar}=await server.ssrLoadModule('/src/engine/club/calendar.ts')
+  const opts={domesticVersion:defaultDomesticVersion,domesticPolicy:'selective-v9',fixturePolicy:'future-template-v1'}
+  const jan='2026-01-01',jul='2026-07-01'
+  const db=new ClubDatabase()
+  // QA-only frozen other-country entrants: not a 2028 access-list claim.
+  const settings=resolveSelection({'BRA.2':'detailed'},jan)
+  settings['CONM.lib']='background'
+  const packs=await db.load(jan,settings)
+  const lib=packs.find(p=>p.competition==='CONM.lib')
+  const brazil=packs.find(p=>p.competition==='BRA.1')
+  const opening=lib.global.qualifications.filter(r=>r.target_competition_id==='conmebol_lib'&&r.target_edition==='2026')
+  assert.equal(opening.length,47)
+  const slots=[]
+  const brazilRoute=reviewedDomesticPool(jan,'BRA.1','2027','table','brazil')
+  const pools=[brazilRoute.pool]
+  let rank=0
+  for(const entrant of opening){
+    const c=lib.clubs[entrant.club_id]
+    if(c.association==='BRA'){
+      slots.push({stage:entrant.entry_stage,pool:'brazil',rank:++rank,source:'QA-only 2026 shape',passDown:false})
+    }else{
+      const id='fixed-'+entrant.club_id
+      pools.push({id,kind:'league',members:[entrant.club_id],expected:1,source:'QA-only 2026 entrant',complete:true,settledOrder:[entrant.club_id]})
+      slots.push({stage:entrant.entry_stage,pool:id,rank:1,source:'QA-only 2026 shape',passDown:false})
+    }
+  }
+  const plan={competition:'CONM.lib',year:2028,confederation:'CONMEBOL',policy:'explicit-frozen-scenario',expected:47,ruleSource:'QA only, not a future access rule',pools,slots,
+    domestic:{brazil:brazilRoute.link}}
+  lib.continental.access=[plan]
+  const initial=create(packs,884,settings,opts)
+  const unfinished=apply(initial,{type:'advance',through:'2027-06-01'})
+  const incompleteCal=new Calendar(unfinished)
+  incompleteCal.editions.push(...unfinished.editions)
+  assert(incompleteCal.editions.some(e=>e.competition==='BRA.1'&&e.season==='2027'&&!e.complete))
+  assert.equal(resolveContinentalAccess(incompleteCal,lib,plan),undefined)
+  const finished=apply(initial,{type:'advance',through:'2028-12-31'})
+  const source=finished.editions.find(e=>e.competition==='BRA.1'&&e.season==='2027')
+  const cup=finished.editions.find(e=>e.competition==='CONM.lib'&&e.season==='2028')
+  assert(source.complete&&cup.complete)
+  const order=source.table.map(r=>r.club)
+  const promoted=order.filter(id=>!brazil.clubs[id])
+  assert.equal(promoted.length,4)
+  assert.deepEqual(cup.globalQualification.filter(r=>finished.editions.find(e=>e.competition==='BRA.1'&&e.season==='2027').clubs[r.club]).map(r=>r.club),order.slice(0,rank))
+  // Every promoted team can be selected via actual final rankings, even
+  // though none belonged to the opening top-tier pool.
+  const full={...plan,expected:20,pools:pools.slice(0,1),slots:order.map((_,i)=>({stage:'test',pool:'brazil',rank:i+1,source:'QA',passDown:false}))}
+  const cal=new Calendar(finished)
+  // Calendar constructor registers packs; the test uses the actual projected editions.
+  cal.editions.push(...finished.editions)
+  assert.deepEqual(resolveContinentalAccess(cal,lib,full).map(x=>x.club),order)
+  const old={...full,domestic:{brazil:{competition:'BRA.1',season:'2027',result:'table'}}}
+  assert.equal(resolveContinentalAccess(cal,lib,old),undefined)
+  const blocked={...full,excluded:[order[0]]}
+  assert.equal(resolveContinentalAccess(cal,lib,blocked),undefined)
+  const licensed={...full,licensed:order.slice(1)}
+  assert.equal(resolveContinentalAccess(cal,lib,licensed),undefined)
+  const wrong={...full,year:2027}
+  assert.equal(resolveContinentalAccess(cal,lib,wrong),undefined)
+  clubEngine.validate(JSON.parse(JSON.stringify(finished)),finished.start,finished.settings)
+  assert.deepEqual(apply(apply(initial,{type:'advance',through:'2027-12-31'}),{type:'advance',through:'2028-12-31'}).editions,finished.editions)
+  console.log('PASS real Brazil promoted IDs, 47-team QA scenario, cutoff, exclusions, licences and deterministic replay')
+
+  const poolSettings=resolveSelection({'BRA.1':'detailed','BRA.2':'database-only','CONM.lib':'background'},jan)
+  assert.equal(poolSettings['BRA.2'],'database-only')
+  const poolPacks=await db.load(jan,poolSettings)
+  const poolEnd=apply(create(poolPacks,424,poolSettings,opts),{type:'advance',through:'2027-12-31'})
+  const poolCal=new Calendar(poolEnd)
+  poolCal.editions.push(...poolEnd.editions)
+  const poolEdition=poolEnd.editions.find(e=>e.competition==='BRA.2'&&e.season==='2027')
+  assert(poolEdition.complete&&!poolEdition.table&&!poolEdition.fixtures.length)
+  const route=reviewedDomesticPool(jan,'BRA.2','2027','pool')
+  const poolPlan={...plan,expected:20,pools:[route.pool],slots:Array.from({length:20},(_,i)=>({stage:'test',pool:route.pool.id,rank:i+1,source:'QA',passDown:false})),domestic:{[route.pool.id]:route.link}}
+  const poolCup=poolPacks.find(p=>p.competition==='CONM.lib')
+  const poolResult=resolveContinentalAccess(poolCal,poolCup,poolPlan)
+  assert.equal(poolResult.length,20)
+  assert.deepEqual(poolResult.map(r=>r.club).sort(),Object.keys(poolEdition.clubs).sort())
+  assert.equal(resolveContinentalAccess(poolCal,poolCup,{...poolPlan,domestic:{[route.pool.id]:{...route.link,result:'table'}}}),undefined)
+  console.log('PASS database-only rolling field uses live members, not a fabricated league table')
+
+  // A real complete July source can nominate an OFC representative even
+  // when that winning club wasn't registered in the original R6 catalogue.
+  const fs={'FIJ.1':'detailed','OFC.cl':'background'}
+  const fp=await db.load(jul,fs)
+  const ofc=fp.find(p=>p.competition==='OFC.cl'),fiji=fp.find(p=>p.competition==='FIJ.1')
+  const rest=ofc.continental.field.filter(id=>ofc.clubs[id].association!=='FIJ')
+  assert.equal(rest.length,7)
+  const fijiRoute=reviewedDomesticPool(jul,'FIJ.1','2026','champion','fiji')
+  const fplan={competition:'OFC.cl',year:2027,confederation:'OFC',policy:'explicit-frozen-scenario',expected:8,ruleSource:'QA-only frozen seven other nominations',
+    pools:[fijiRoute.pool,...rest.map(id=>({id,kind:'league',members:[id],expected:1,source:'QA-only 2026 participant',complete:true,settledOrder:[id]}))],
+    slots:[{stage:'group',pool:'fiji',rank:1,source:'QA',passDown:false},...rest.map(id=>({stage:'group',pool:id,rank:1,source:'QA',passDown:false}))],
+    domestic:{fiji:fijiRoute.link}}
+  ofc.continental.access=[fplan]
+  const fInitial=create(fp,321,fs,opts)
+  const fEnd=apply(fInitial,{type:'advance',through:'2027-12-31'})
+  const champion=fEnd.editions.find(e=>e.competition==='FIJ.1'&&e.season==='2026').champion
+  const fCup=fEnd.editions.find(e=>e.competition==='OFC.cl'&&e.season==='2027')
+  assert(fCup.complete&&fCup.clubs[champion])
+  assert(fCup.globalQualification.some(r=>r.club===champion))
+  assert.equal(Object.keys(fCup.clubs).length,8)
+  assert(!Object.hasOwn(ofc.global.confederations,champion),'Seed must exercise a new I3-only affiliate')
+  clubEngine.validate(JSON.parse(JSON.stringify(fEnd)),fEnd.start,fEnd.settings)
+  console.log('PASS actual completed Fiji league nominates a new I3-only ID into an eight-team OFC QA tournament')
+  // League table and playoff champion are distinct Canadian qualification
+  // sources. A pass-down is used only when explicitly supplied by the plan.
+  const regionalSettings={'CAN.1':'detailed','NGA.1':'background','CCAF.cc':'background','CAF.cl':'background'}
+  const regionalPacks=await db.load(jul,regionalSettings)
+  const regionalEnd=apply(create(regionalPacks,69,regionalSettings,opts),{type:'advance',through:'2027-06-30'})
+  const rc=new Calendar(regionalEnd)
+  rc.editions.push(...regionalEnd.editions)
+  const canada=regionalEnd.editions.find(e=>e.competition==='CAN.1'&&e.season==='2026')
+  const championRoute=reviewedDomesticPool(jul,'CAN.1','2026','champion','cup')
+  const shieldRoute=reviewedDomesticPool(jul,'CAN.1','2026','table','shield')
+  const caPlan={competition:'CCAF.cc',year:2027,confederation:'CONCACAF',policy:'explicit-frozen-scenario',expected:2,ruleSource:'QA only',
+    pools:[championRoute.pool,shieldRoute.pool],slots:[{stage:'test',pool:'cup',rank:1,source:'QA',passDown:false},{stage:'test',pool:'shield',rank:1,source:'QA',passDown:true}],
+    domestic:{cup:championRoute.link,shield:shieldRoute.link}}
+  const caEntries=resolveContinentalAccess(rc,regionalPacks.find(p=>p.competition==='CCAF.cc'),caPlan)
+  assert.deepEqual(caEntries.map(e=>e.club),[canada.champion,canada.table.find(r=>r.club!==canada.champion).club])
+  const nigeria=regionalEnd.editions.find(e=>e.competition==='NGA.1'&&e.season==='2026-27')
+  const nigeriaRoute=reviewedDomesticPool(jul,'NGA.1','2026-27','table','nigeria')
+  const ngPlan={competition:'CAF.cl',year:2028,confederation:'CAF',policy:'explicit-frozen-scenario',expected:1,ruleSource:'QA only',
+    pools:[nigeriaRoute.pool],slots:[{stage:'test',pool:'nigeria',rank:1,source:'QA',passDown:false}],domestic:{nigeria:nigeriaRoute.link}}
+  assert.equal(resolveContinentalAccess(rc,regionalPacks.find(p=>p.competition==='CAF.cl'),ngPlan)[0].club,nigeria.table[0].club)
+  console.log('PASS separate Canadian regular/playoff qualification and Nigerian CAF standings')
+}finally{await server.close()}

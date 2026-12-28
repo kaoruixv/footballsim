@@ -414,7 +414,7 @@ export class Calendar {
     const first = this.game(e, { home, away, stage, tie: ref, date, leg: 1, neutral, deciding: legs === 1, directKicks: legs === 1 && directKicks,
       ...(legs === 1 ? preference : {}) })
     const last = legs === 1 ? first : this.game(e, {
-      home: away, away: home, stage, tie: ref,
+      home: away, away: home, stage, tie: ref, ...(neutral&&e.competition==='JAM.1'?{neutral:true}:{}),
       date: returnDate > first.date ? returnDate : day(first.date, 1), leg: 2, firstLeg: first.id, deciding: true, ...(awayGoalsRule?{awayGoalsRule:true}:{}), ...(directKicks ? { directKicks } : {}), ...preference
     }, first)
     if (last.winner) return { winner: last.winner, loser: last.winner === home ? away : home }
