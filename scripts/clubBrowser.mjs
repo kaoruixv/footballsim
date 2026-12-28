@@ -54,7 +54,7 @@ try {
       // New I3 competition aliases are not yet mapped to reviewed artwork.
       const expanded=['NIR.LeagueCup','POR.LeagueCup','FIN.LeagueCup','NED.Supercup','IRL.PresidentsCup','FRA.Supercup','ITA.Supercup','ENG.EFLTrophy','FIFA.ic','FIFA.cwc','AFC.elite','AFC.two','AFC.challenge','CAF.cl','CAF.cc','CCAF.cc','CCAF.central','CCAF.caribbean','CONM.lib','CONM.sud','CONM.rec','OFC.pro','OFC.cl'];
       const collapsed=p.locator('.country-heading[aria-expanded=false]');
-      for(const [start,count,logoCount] of [['2026-07-01',382,269],['2026-01-01',474,315]]){
+      for(const [start,count,logoCount] of [['2026-07-01',386,272],['2026-01-01',474,315]]){
         await p.locator('.setup-date select').selectOption(start);
         await p.getByText(new RegExp('^'+count+' of '+count+' competitions')).waitFor();
         await collapsed.evaluateAll(rows=>rows.forEach(row=>row.click()));
@@ -63,7 +63,7 @@ try {
         const catalogue=await p.locator('[data-competition]').evaluateAll(els=>els.map(el=>el.dataset.competition));
         assert.equal(catalogue.length,count);
         assert.equal(new Set(catalogue).size,count,'Competitive catalogue must not duplicate stable IDs');
-        for(const code of [...expanded,'KSA.1','KSA.2','KSA.Supercup','KSA.Cup','KSA.3.1','KSA.3.2','BRA.1','BRA.2','UAE.1','QAT.1','THA.1','ALG.1','CAN.1','GHA.1','NGA.1','RSA.1','EGY.1','EGY.2','KOR.1','KOR.2','TUN.1','MEX.1','USA.1','USA.2','USA.3','USA.3.nextpro','USA.Cup','CAN.Cup','USA.USLCup','ARG.1','COL.1','CHI.1','URU.1','ECU.1','PAR.1','PER.1','BOL.1','VEN.1','NZL.1','NZL.Cup','ANG.1','RSA.LeagueCup','UAE.LeagueCup',...(start==='2026-07-01'?['NIR.3','CRO.3','CHN.1','CHN.2','CHN.3','KOR.3','KOR.4','KOR.K34Championship','JPN.4','JPN.LeagueCup','KOR.Cup','IRQ.1','IRQ.2','MDA.3','CZE.4.a','CZE.4.b','CZE.4.c','CZE.4.d','CZE.4.f','PNG.1','JPN.1','JPN.2','JPN.3','FIJ.1','SOL.1','NCL.1','SUI.3','SUI.4.1','SUI.4.2','SUI.4.3']:['UAE.2','QAT.2','THA.2','MAR.1','MAR.2','TUN.1','TUN.2.a','TUN.2.b','ALG.2.ce','ALG.2.cw','RSA.2','JAM.1','TAN.1','IRN.1','IRN.2','IRQ.1','IRQ.2','EGY.LeagueCup','ALG.Cup'])])assert(catalogue.includes(code),'Missing expanded competition '+code);
+        for(const code of [...expanded,'KSA.1','KSA.2','KSA.Supercup','KSA.Cup','KSA.3.1','KSA.3.2','BRA.1','BRA.2','UAE.1','QAT.1','THA.1','ALG.1','CAN.1','GHA.1','NGA.1','RSA.1','EGY.1','EGY.2','KOR.1','KOR.2','TUN.1','MEX.1','USA.1','USA.2','USA.3','USA.3.nextpro','USA.Cup','CAN.Cup','USA.USLCup','ARG.1','COL.1','CHI.1','URU.1','ECU.1','PAR.1','PER.1','BOL.1','VEN.1','NZL.1','NZL.Cup','ANG.1','RSA.LeagueCup','UAE.LeagueCup',...(start==='2026-07-01'?['NIR.3','CRO.3','CHN.1','CHN.2','CHN.3','KOR.3','KOR.4','KOR.K34Championship','JPN.4','JPN.LeagueCup','KOR.Cup','IRQ.1','IRQ.2','MDA.3','CZE.4.a','CZE.4.b','CZE.4.c','CZE.4.d','CZE.4.e','CZE.4.f','SVK.3.zapad','SVK.3.stred','SVK.3.vychod','PNG.1','JPN.1','JPN.2','JPN.3','FIJ.1','SOL.1','NCL.1','SUI.3','SUI.4.1','SUI.4.2','SUI.4.3']:['UAE.2','QAT.2','THA.2','MAR.1','MAR.2','TUN.1','TUN.2.a','TUN.2.b','ALG.2.ce','ALG.2.cw','RSA.2','JAM.1','TAN.1','IRN.1','IRN.2','IRQ.1','IRQ.2','EGY.LeagueCup','ALG.Cup'])])assert(catalogue.includes(code),'Missing expanded competition '+code);
         assert.equal(await rows.count(),logoCount);
         const rendered=await p.locator('[data-competition]').evaluateAll(els=>els.map(el=>[el.dataset.competition,el.querySelector('.competition-logo')?.getAttribute('src')??null]));
         for(const [code,src] of rendered){
@@ -237,7 +237,7 @@ try {
     await p.getByText('Saved · Revision 6').waitFor();
     await click('Club timelines');
     await p.getByLabel('Start date').selectOption('2026-07-01');
-    await p.getByText(/382 of 382/).waitFor();
+    await p.getByText(/386 of 386/).waitFor();
     await p.getByLabel('Search competitions').fill('SWE.1');
     await click(/^Add SWE\.1 /);
     await click('Create club timeline');
@@ -245,7 +245,7 @@ try {
     await fits();
     await click('Club timelines');
     await p.getByLabel('Start date').selectOption('2026-07-01');
-    await p.getByText(/382 of 382/).waitFor();
+    await p.getByText(/386 of 386/).waitFor();
     await click('Filters');
     await p.getByLabel('Association',{exact:true}).selectOption('GER');
     await click(/^Add GER\.Cup /);

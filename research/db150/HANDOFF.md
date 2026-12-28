@@ -11,7 +11,7 @@ The optional verifier needs local Git history, including the baseline and region
 | Start | Host systems | Distinct clubs | Feeders | Clubs with at least one dated placement |
 | --- | ---: | ---: | ---: | ---: |
 | 1 January 2026 | 145 | 17,057 | 8,886 | 5,862 |
-| 1 July 2026 | 145 | 16,797 | 8,573 | 4,158 |
+| 1 July 2026 | 145 | 16,797 | 8,573 | 4,218 |
 
 The [association handoff](handoff.csv) has two rows for each of 222 headings. The professional
 OFC field is a separate host. [Fields](fields.csv) lists each observed competition, its groups,
@@ -22,7 +22,11 @@ The dated column measures clubs with at least one dated report. It cannot certif
 
 ### UEFA opening evidence
 
-[July ID sets and sources](uefa-draws.json) pin domestic UEFA `133d907e` separately from the older artwork projection. Of 174 placements, 12 Northern Irish clubs were already dated. The 162 additions cover Croatia T3, Czech T3 and T4 A/B/C/D/F, and Moldova T3. The [June 17 draw](https://fmf.md/noutate/17788/liga-2-a-fost-stabilit-programul-meciurilor-editia-202627?lang=ro) includes Real Succes under its existing ID. The [July decision](https://fmf.md/noutate/18098/comitetul-de-organizare-a-competitiilor-al-fmf-decizia-din-16-iulie) explains the later 15-team table. Retain the 16 opening placements. July Czech E, reserve eligibility, upper-tier licences and exchange rules require separate evidence. See I3's `research/domestic150/uefa-feeder-evidence.csv` at the pin for the club-level decisions.
+[July ID sets and sources](uefa-draws.json) pin I3 `377c9b7f` (runtime `b59a31f9`). All 234 placements across 15 groups are dated. The [Bzenec schedule](https://www.hodoninsky-fotbal.cz/bzenec-zacne-v-kozlovicich-pote-privita-lanzhot/) supplies Czech E's 16, completing the six database-only groups. Slovakia adds 44 across West, Centre and East. [SFZ 49](https://futbalsfz.sk/uradna-sprava-sfz-c-49-zo-dna-19-6-2026/) records the changes, the [June 24 executive decision](https://futbalsfz.sk/komunike-zo-zasadnutia-vv-sfz-zo-dna-2462026/) approves allocations and [SFZ 50](https://futbalsfz.sk/uradna-sprava-sfz-c-50-zo-dna-26-6-2026/) confirms publication of the draw. The live season list only corroborates team identities. All 60 additions reuse the earlier July memberships and IDs.
+
+Use `uefa_licence_review` for 24 decisions linked to the July field candidates and the 2026/27 licence season. The view separates evidence from admission. Ten Hungarian NB II decisions cannot settle NB III allocation. Respect the tier and appeal status of each application. The Slovak champions require a new licence for the following season, with parent and regional constraints still pending. Czech exchanges require eligible reserves and confirmed regional vacancy handling.
+
+The [June 17 draw](https://fmf.md/noutate/17788/liga-2-a-fost-stabilit-programul-meciurilor-editia-202627?lang=ro) includes Real Succes under its existing ID. The [July decision](https://fmf.md/noutate/18098/comitetul-de-organizare-a-competitiilor-al-fmf-decizia-din-16-iulie) explains the later 15-team table. Retain the 16 opening placements. See I3's `research/domestic150/uefa-feeder-evidence.csv` at the pin for the club-level decisions.
 
 ### Priority handoff
 

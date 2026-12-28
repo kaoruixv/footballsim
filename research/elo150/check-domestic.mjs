@@ -7,7 +7,7 @@ const read = path => JSON.parse(readFileSync(path,'utf8'))
 const integration = process.argv.includes('--integration')
 const uefa = process.argv.includes('--uefa')
 const manifest = read(uefa?'research/elo150/uefa-fields.json':'research/elo150/domestic.json')
-const scoped = code=>!uefa || /^(CRO|CZE|MDA|NIR)\./.test(code)
+const scoped = code=>!uefa || /^(CRO|CZE|MDA|NIR)\./.test(code) || integration && /^SVK\./.test(code)
 const v8 = read('src/engine/club/eloRatingsV8.json')
 const expansion = read('src/engine/club/eloGlobalV9.json')
 const server = await createServer({optimizeDeps:{noDiscovery:true},server:{middlewareMode:true,hmr:false,ws:false},appType:'custom'})
@@ -46,7 +46,8 @@ try {
         }
       }
     }
-    if (integration && !uefa) assert.equal(seen.size,[1595,1264][col])
+    if (integration && !uefa) assert.equal(seen.size,[1595,1324][col])
+    if (integration && uefa) assert.equal(seen.size,234)
     console.log('PASS',start,codes.length,'fields',seen.size,'openings')
   }
 } finally {

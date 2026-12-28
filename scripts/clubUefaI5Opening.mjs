@@ -7,7 +7,7 @@ try{
   const {expansionPack}=await server.ssrLoadModule('/src/engine/club/domesticExpansion.ts')
   const {openingRatingSettlement}=await server.ssrLoadModule('/src/engine/club/eloCalibration.ts')
   const start='2026-07-01'
-  const codes=['CZE.3.a','CZE.3.b','CZE.3.msfl','CRO.3','NIR.3','CZE.4.a','CZE.4.b','CZE.4.c','CZE.4.d','CZE.4.f','MDA.3']
+  const codes=['CZE.3.a','CZE.3.b','CZE.3.msfl','CRO.3','NIR.3','CZE.4.a','CZE.4.b','CZE.4.c','CZE.4.d','CZE.4.e','CZE.4.f','MDA.3','SVK.3.zapad','SVK.3.stred','SVK.3.vychod']
   const packs=codes.map(code=>expansionPack(start,code))
   const v8=read('src/engine/club/eloRatingsV8.json'),v9=read('src/engine/club/eloGlobalV9.json'),prior=read('src/engine/club/uefaOpeningPriors.json')
   const settings=Object.fromEntries(codes.map(c=>[c,c.includes('.4.')||c==='MDA.3'?'database-only':'background']))
@@ -25,7 +25,7 @@ try{
       if(prior[p.competition]?.[id]!==undefined){assert.equal(c.expansionPrior,'peer-v1');projected++}
     }
   }
-  assert.equal(seen.size,174)
-  assert.equal(projected,52)
-  console.log('PASS all 174 restored UEFA club openings with V9: '+locked+' locked, '+projected+' independently dated peer-only estimates')
+  assert.equal(seen.size,234)
+  assert.equal(projected,63)
+  console.log('PASS all 234 restored UEFA club openings with V9: '+locked+' locked, '+projected+' independently dated peer-only estimates')
 }finally{await server.close()}

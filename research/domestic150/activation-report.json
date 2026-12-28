@@ -24507,8 +24507,8 @@
   {
     "baseline": 0,
     "competition": "CZE.4.e",
-    "dated": 0,
-    "decision": "hold-dated-membership",
+    "dated": 16,
+    "decision": "runtime-reviewed-partial",
     "edition": "2026-07-01",
     "host": "CZE",
     "role": "feeder",
@@ -36987,8 +36987,8 @@
   {
     "baseline": 0,
     "competition": "SVK.3.stred",
-    "dated": 0,
-    "decision": "hold-dated-membership",
+    "dated": 14,
+    "decision": "runtime-reviewed-partial",
     "edition": "2026-07-01",
     "host": "SVK",
     "role": "league",
@@ -37000,8 +37000,8 @@
   {
     "baseline": 0,
     "competition": "SVK.3.vychod",
-    "dated": 0,
-    "decision": "hold-dated-membership",
+    "dated": 14,
+    "decision": "runtime-reviewed-partial",
     "edition": "2026-07-01",
     "host": "SVK",
     "role": "league",
@@ -37013,8 +37013,8 @@
   {
     "baseline": 0,
     "competition": "SVK.3.zapad",
-    "dated": 0,
-    "decision": "hold-dated-membership",
+    "dated": 16,
+    "decision": "runtime-reviewed-partial",
     "edition": "2026-07-01",
     "host": "SVK",
     "role": "league",

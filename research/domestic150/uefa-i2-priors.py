@@ -18,7 +18,7 @@ fields=json.loads((root/'src/engine/club/domesticExpansion.json').read_text())[s
 v8=json.loads((elo/'src/engine/club/eloRatingsV8.json').read_text())
 v9=json.loads((elo/'src/engine/club/eloGlobalV9.json').read_text())
 out={}
-for code in ('CRO.3','CZE.3.a','CZE.3.b','CZE.3.msfl','NIR.3','CZE.4.a','CZE.4.b','CZE.4.c','CZE.4.d','CZE.4.f','MDA.3'):
+for code in ('CRO.3','CZE.3.a','CZE.3.b','CZE.3.msfl','NIR.3','SVK.3.zapad','SVK.3.stred','SVK.3.vychod','CZE.4.a','CZE.4.b','CZE.4.c','CZE.4.d','CZE.4.e','CZE.4.f','MDA.3'):
     field=fields[code]
     for club in field['clubs']:
         ident=club['id']
@@ -28,5 +28,5 @@ for code in ('CRO.3','CZE.3.a','CZE.3.b','CZE.3.msfl','NIR.3','CZE.4.a','CZE.4.b
                             group='',known_by=field['knownBy'],source=field['sources'][0])
         assert c['expansionPrior']=='peer-v1'
         out.setdefault(code,{})[ident]=c['estimate']
-assert sum(map(len,out.values()))==52
+assert sum(map(len,out.values()))==63
 print(json.dumps(out,sort_keys=True,indent=2))

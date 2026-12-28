@@ -140,7 +140,7 @@ start,association,tier,competition,edition,group,clubs,runtime_clubs,cutoff_date
 2026-07-01,CZE,4,CZE.4.b,2026-07-01,,16,16,16,feeder,feeder,,restored-feeder-only,
 2026-07-01,CZE,4,CZE.4.c,2026-07-01,,16,16,16,feeder,feeder,,restored-feeder-only,
 2026-07-01,CZE,4,CZE.4.d,2026-07-01,,16,16,16,feeder,feeder,,restored-feeder-only,
-2026-07-01,CZE,4,CZE.4.e,2026-07-01,,16,0,0,feeder,feeder,,hold-feeder-cutoff-and-route,complete group E draw and reserve eligibility for exchange with MSFL
+2026-07-01,CZE,4,CZE.4.e,2026-07-01,,16,16,16,feeder,feeder,,restored-feeder-only,
 2026-07-01,CZE,4,CZE.4.f,2026-07-01,,16,16,16,feeder,feeder,,restored-feeder-only,
 2026-07-01,FRA,4,FRA.4.a,2026-07-01,,16,0,0,league,playable,public/competition-logos/fra-4-a.png,hold-cutoff-or-format,pre-July allocation and DNCG decisions before appeals
 2026-07-01,FRA,4,FRA.4.b,2026-07-01,,16,0,0,league,playable,public/competition-logos/fra-4-a.png,hold-cutoff-or-format,pre-July allocation and DNCG decisions before appeals
@@ -153,10 +153,10 @@ start,association,tier,competition,edition,group,clubs,runtime_clubs,cutoff_date
 2026-07-01,FRA,5,FRA.5.f,2026-07-01,,14,0,0,league,feeder,public/competition-logos/fra5-groups.png,hold-feeder-cutoff-and-route,pre-July allocation and DNCG decisions before appeals
 2026-07-01,FRA,5,FRA.5.g,2026-07-01,,14,0,0,league,feeder,public/competition-logos/fra5-groups.png,hold-feeder-cutoff-and-route,pre-July allocation and DNCG decisions before appeals
 2026-07-01,FRA,5,FRA.5.h,2026-07-01,,13,0,0,league,feeder,public/competition-logos/fra5-groups.png,hold-feeder-cutoff-and-route,pre-July allocation and DNCG decisions before appeals
-2026-07-01,HUN,3,HUN.3.ne,2026-07-01,,16,0,0,league,playable,public/competition-logos/hun-3-ne.png,hold-cutoff-or-format,licences and allocations before July substitutions
-2026-07-01,HUN,3,HUN.3.nw,2026-07-01,,16,0,0,league,playable,public/competition-logos/hun-3-ne.png,hold-cutoff-or-format,licences and allocations before July substitutions
-2026-07-01,HUN,3,HUN.3.se,2026-07-01,,16,0,0,league,playable,public/competition-logos/hun-3-ne.png,hold-cutoff-or-format,licences and allocations before July substitutions
-2026-07-01,HUN,3,HUN.3.sw,2026-07-01,,16,0,0,league,playable,public/competition-logos/hun-3-ne.png,hold-cutoff-or-format,licences and allocations before July substitutions
+2026-07-01,HUN,3,HUN.3.ne,2026-07-01,,16,0,0,league,playable,public/competition-logos/hun-3-ne.png,hold-cutoff-or-format,NB III registration and group allocations before July substitutions; NB II decisions are separate
+2026-07-01,HUN,3,HUN.3.nw,2026-07-01,,16,0,0,league,playable,public/competition-logos/hun-3-ne.png,hold-cutoff-or-format,NB III registration and group allocations before July substitutions; NB II decisions are separate
+2026-07-01,HUN,3,HUN.3.se,2026-07-01,,16,0,0,league,playable,public/competition-logos/hun-3-ne.png,hold-cutoff-or-format,NB III registration and group allocations before July substitutions; NB II decisions are separate
+2026-07-01,HUN,3,HUN.3.sw,2026-07-01,,16,0,0,league,playable,public/competition-logos/hun-3-ne.png,hold-cutoff-or-format,NB III registration and group allocations before July substitutions; NB II decisions are separate
 2026-07-01,ITA,4,ITA.4.a,2026-07-01,,18,0,0,league,playable,public/competition-logos/ita-4-a.png,hold-cutoff-or-format,accepted registrations and group assignments after sporting entitlement
 2026-07-01,ITA,4,ITA.4.b,2026-07-01,,18,0,0,league,playable,public/competition-logos/ita-4-a.png,hold-cutoff-or-format,accepted registrations and group assignments after sporting entitlement
 2026-07-01,ITA,4,ITA.4.c,2026-07-01,,18,0,0,league,playable,public/competition-logos/ita-4-a.png,hold-cutoff-or-format,accepted registrations and group assignments after sporting entitlement
@@ -208,6 +208,6 @@ start,association,tier,competition,edition,group,clubs,runtime_clubs,cutoff_date
 2026-07-01,NED,5,NED.5.c,2026-07-01,,16,0,0,league,feeder,public/competition-logos/ned5-groups.png,hold-feeder-cutoff-and-route,confirmed KNVB allocations before July 3 publication
 2026-07-01,NED,5,NED.5.d,2026-07-01,,16,0,0,league,feeder,public/competition-logos/ned5-groups.png,hold-feeder-cutoff-and-route,confirmed KNVB allocations before July 3 publication
 2026-07-01,NIR,3,NIR.3,2026-07-01,,12,12,12,feeder,playable,public/competition-logos/nir-3.png,restored-reviewed,
-2026-07-01,SVK,3,SVK.3.stred,2026-07-01,,14,0,0,league,playable,public/competition-logos/svk-3-stred.png,hold-cutoff-or-format,complete SFZ allocation before July meetings
-2026-07-01,SVK,3,SVK.3.vychod,2026-07-01,,14,0,0,league,playable,public/competition-logos/svk-3-stred.png,hold-cutoff-or-format,complete SFZ allocation before July meetings
-2026-07-01,SVK,3,SVK.3.zapad,2026-07-01,,16,0,0,league,playable,public/competition-logos/svk-3-stred.png,hold-cutoff-or-format,complete SFZ allocation before July meetings
+2026-07-01,SVK,3,SVK.3.stred,2026-07-01,,14,14,14,league,playable,public/competition-logos/svk-3-stred.png,restored-reviewed,
+2026-07-01,SVK,3,SVK.3.vychod,2026-07-01,,14,14,14,league,playable,public/competition-logos/svk-3-stred.png,restored-reviewed,
+2026-07-01,SVK,3,SVK.3.zapad,2026-07-01,,16,16,16,league,playable,public/competition-logos/svk-3-stred.png,restored-reviewed,

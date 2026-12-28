@@ -1166,7 +1166,7 @@ start,host,tier,role,competition,subgroup,placement,clubs
 2026-07-01,CZE,4,feeder,CZE.4.b,,dated,15
 2026-07-01,CZE,4,feeder,CZE.4.c,,dated,15
 2026-07-01,CZE,4,feeder,CZE.4.d,,dated,16
-2026-07-01,CZE,4,feeder,CZE.4.e,,undated,16
+2026-07-01,CZE,4,feeder,CZE.4.e,,dated,16
 2026-07-01,CZE,4,feeder,CZE.4.f,,dated,15
 2026-07-01,DEN,5,league,DEN.5.1,,undated,9
 2026-07-01,DEN,5,league,DEN.5.2,,undated,10
@@ -1796,9 +1796,9 @@ start,host,tier,role,competition,subgroup,placement,clubs
 2026-07-01,SUI,5,feeder,SUI.5.3,,undated,13
 2026-07-01,SUI,5,feeder,SUI.5.4,,undated,13
 2026-07-01,SUI,5,feeder,SUI.5.5,,undated,13
-2026-07-01,SVK,3,league,SVK.3.stred,,undated,5
-2026-07-01,SVK,3,league,SVK.3.vychod,,undated,4
-2026-07-01,SVK,3,league,SVK.3.zapad,,undated,4
+2026-07-01,SVK,3,league,SVK.3.stred,,dated,5
+2026-07-01,SVK,3,league,SVK.3.vychod,,dated,4
+2026-07-01,SVK,3,league,SVK.3.zapad,,dated,4
 2026-07-01,SVK,4,feeder,SVK.4.bfz,,undated,14
 2026-07-01,SVK,4,feeder,SVK.4.ssfz,,undated,14
 2026-07-01,SVK,4,feeder,SVK.4.vsfz,,undated,13

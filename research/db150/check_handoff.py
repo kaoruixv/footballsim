@@ -154,7 +154,11 @@ print('PASS pinned trees, stable IDs, prior placements, dated evidence, profiles
 draws=json.loads((out/'uefa-draws.json').read_text())
 start=draws['start']
 review=json.loads(git('show',draws['revision']+':src/engine/club/domesticExpansion.json'))[start]
-assert start=='2026-07-01' and len(draws['groups'])==11
+assert start=='2026-07-01' and len(draws['groups'])==15
+assert sum(len(f['ids']) for f in draws['groups'].values())==234
+assert {c for c in draws['groups'] if c.startswith('CZE.4.')}=={'CZE.4.'+g for g in 'abcdef'}
+assert {c:len(f['ids']) for c,f in draws['groups'].items() if c.startswith('SVK.3.')}=={
+    'SVK.3.zapad':16,'SVK.3.stred':14,'SVK.3.vychod':14}
 for code,field in draws['groups'].items():
     original=review[code]
     assert (original['knownBy'],original['sources'])==(field['known'],field['sources'])
@@ -164,6 +168,24 @@ for code,field in draws['groups'].items():
     assert all(c['association']==db.execute('SELECT association FROM club WHERE id=?',(c['id'],)).fetchone()[0]
                for c in original['clubs'])
 assert '5d81be83dd034791ba9d' in draws['groups']['MDA.3']['ids']
+
+ledger=git('show',draws['revision']+':research/domestic150/uefa-feeder-evidence.csv').decode().splitlines()
+rows=list(csv.DictReader(ledger))
+placements=[(r['competition'],r['stable_id']) for r in rows if r['scope']=='membership']
+assert sorted(placements)==sorted((code,i) for code,f in draws['groups'].items() for i in f['ids'])
+licences=[r for r in rows if r['scope']=='licence']
+assert len(licences)==len(draws['licences'])==24
+for r in licences:
+    ident=r['stable_id']
+    decision=draws['licences'][ident]
+    assert r['start']==start and all(r[k]==v for k,v in decision.items())
+    assert r['name']==db.execute('SELECT name FROM club WHERE id=?',(ident,)).fetchone()[0]
+    record,=db.execute('''SELECT detail FROM club_evidence WHERE club_id=? AND category='licence'
+        AND edition='2026/27' AND source=? AND locator=?''',(ident,r['source'],'db150/uefa-draws.json#licences/'+ident))
+    assert json.loads(record[0])==decision
+assert {(start,r['competition'],r['stable_id']) for r in licences}==set(
+    db.execute('SELECT start,competition,club_id FROM uefa_licence_review'))
+assert scalar('SELECT count(*) FROM uefa_licence_review')==24
 
 # Check the I2 and I3 projections against their original, independently pinned inputs.
 pins=json.loads((out/'domestic-fields.json').read_text())

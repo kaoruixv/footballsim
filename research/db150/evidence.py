@@ -85,6 +85,15 @@ def index(db):
                         add(i,category,loc+'/'+provider,dict(obs,system=provider),obs['url'],start)
                 else:
                     add(i,category,loc,r,r.get('sources') or r.get('url'),start)
+    # Competition research is season-scoped. Do not use licences as
+    # placement proofs or as permission to promote a future winner.
+    opening=read('db150/uefa-draws.json')
+    for ident,r in opening['licences'].items():
+        assert r['known_by']<opening['start'] and r['source'].startswith('https://')
+        assert db.execute('SELECT 1 FROM uncontested WHERE start=? AND competition=? AND club_id=?',
+                          (opening['start'],r['competition'],ident)).fetchone()
+        add(ident,'licence','db150/uefa-draws.json#licences/'+ident,r,r['source'],'2026/27')
+
     for i,r in west['clubs'].items():
         if r['family'].get('parent') or r['family'].get('parentByDate'):
             add(i,'affiliation','west/west.json#clubs/'+i+'/family',r['family'])

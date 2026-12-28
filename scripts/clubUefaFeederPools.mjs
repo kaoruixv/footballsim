@@ -8,7 +8,7 @@ try{
   const {create,apply,defaultDomesticVersion,clubEngine}=await server.ssrLoadModule('/src/engine/club/index.ts')
   const {expansionPack,isFeederOnly}=await server.ssrLoadModule('/src/engine/club/domesticExpansion.ts')
   const start='2026-07-01'
-  for(const [upper,codes] of [['MDA.2.a',['MDA.3']],['CZE.3.a',['CZE.4.a','CZE.4.b','CZE.4.c','CZE.4.d','CZE.4.f']]]){
+  for(const [upper,codes] of [['MDA.2.a',['MDA.3']],['CZE.3.a',['CZE.4.a','CZE.4.b','CZE.4.c','CZE.4.d','CZE.4.e','CZE.4.f']]]){
     const settings=resolveSelection({[upper]:'detailed',...Object.fromEntries(codes.map(c=>[c,'detailed']))},start)
     for(const code of codes){
       assert(isFeederOnly(code))

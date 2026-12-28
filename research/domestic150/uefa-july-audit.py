@@ -28,13 +28,11 @@ gaps = {
     'BIH':'entity-specific admission lists and 2026/27 licensing decisions',
     'BUL':'ratified zonal entries and reserve eligibility',
     'CYP':'June admissions and licences preceding the July announcements',
-    'CZE':'complete group E draw and reserve eligibility for exchange with MSFL',
     'FRA':'pre-July allocation and DNCG decisions before appeals',
-    'HUN':'licences and allocations before July substitutions',
+    'HUN':'NB III registration and group allocations before July substitutions; NB II decisions are separate',
     'ITA':'accepted registrations and group assignments after sporting entitlement',
     'KOS':'complete pre-July third-tier registration and promotion procedure',
     'NED':'confirmed KNVB allocations before July 3 publication',
-    'SVK':'complete SFZ allocation before July meetings',
 }
 out = csv.writer(sys.stdout,lineterminator='\n')
 out.writerow(['start','association','tier','competition','edition','group','clubs','runtime_clubs','cutoff_dated','i1_role','requested_role','logo','decision','missing_july_evidence'])

@@ -144,18 +144,41 @@ for suffix,names in [
     field(JUL,code,code,'4. ČFL '+suffix.upper()+' — feeder pool','Czechia',names,'2026-06-18',
           ['https://www.fotbal.cz/rkc/document/download/170408','https://www.fotbal.cz/souteze/club/club/d8fe29e3-e9fd-43d7-a2c1-376af76ed5f8'],
           '08-08','06-01',subgroup='',edition=JUL,season='2026-27',feederOnly=True,
-          note='Verified Bohemian feeder field. Exchanges withheld until full Moravian allocation and reserve eligibility review.')
+          note='Verified Bohemian feeder field. Exchanges withheld until relegation allocation and reserve eligibility review.')
     REGIONAL[(JUL,code,JUL,'')]['sourceRole']='feeder'
 
-# Opening draw pairings (D) and Bohumín's full autumn opponent list (F).
-# The latter explicitly identifies Petřvald's entry as Frýdek-Místek B.
+# Opening pairings (D) and full autumn opponents of Bzenec (E) and Bohumín (F).
+# The Group F report explicitly identifies Petřvald's entry as Frýdek-Místek B.
 for suffix,known,url,names in [
     ('d','2026-06-24','https://www.humpolak.cz/rozlosovano-vrchovina-zahaji-s-blanskem-ve-4-lize-tahaky-v-brode-a-humpolci/',
      'Sparta Brno|Spartak Velká Bíteš|FŠ Třebíč|Dosta Bystrc|FC Žďár nad Sázavou|FC Kuřim|FC Chotěboř|Sokol Bedřichov|1. SC Znojmo FK|FC Velké Meziříčí|AFC Humpolec|FK Pelhřimov|Slovan Havlíčkův Brod|Ždírec nad Doubravou|Sokol Tasovice|Tatran Brno Bohunice'),
+    ('e','2026-06-23','https://www.hodoninsky-fotbal.cz/bzenec-zacne-v-kozlovicich-pote-privita-lanzhot/',
+     'Slovan Bzenec|FK Kozlovice|Sokol Lanžhot|Nové Sady Olomouc|FC Slavičín|Tatran Všechovice|Krumvíř|FC Strání|FK Šternberk|Hanácká Slavia Kroměříž B|1. SK Prostějov B|SK Baťov 1930|FC Brumov|SFK Holešov|MSK Břeclav|Spartak Hluk'),
     ('f','2026-06-23','https://www.fotbalbohumin.cz/cz/aktuality/1354-tezky-los-bospor-zacne-v-hlucine.html',
      'FK Bospor Bohumín|FC Hlučín|TJ Kovohutě Břidličná|SSK Bílovec|SC Pustá Polom|TJ Nový Jičín|SK Kravaře|FK Šumperk|FC Vratimov|Jiskra Rýmařov|FK Frýdek-Místek B|TJ Valašské Meziříčí|Stonava|1. BFK Frýdlant nad Ostravicí|SFC Opava B|SK Sulko Zábřeh')]:
     code='CZE.4.'+suffix
     field(JUL,code,code,'4. MSL '+suffix.upper()+' — feeder pool','Czechia',names,known,[url],
           '08-08','06-01',subgroup='',edition=JUL,season='2026-27',feederOnly=True,
-          note='Moravian draw. Group E and reciprocal exchange including reserve eligibility pending.')
+          note='Moravian draw. Reciprocal exchange held for relegation allocation and reserve eligibility.')
     REGIONAL[(JUL,code,JUL,'')]['sourceRole']='feeder'
+
+# SFZ's June 26 bulletin confirms publication of the approved draw. Cross-check
+# one complete round per group with the June decisions, including Sabinov's
+# reprieve and Medzibrod's admission. The season page is a live cross-check.
+SFZ_DRAW='https://futbalsfz.sk/uradna-sprava-sfz-c-50-zo-dna-26-6-2026/'
+SFZ_GROUPS=[
+    SFZ_DRAW,
+    'https://futbalsfz.sk/komunike-zo-zasadnutia-vv-sfz-zo-dna-2462026/',
+    'https://futbalsfz.sk/uradna-sprava-sfz-c-49-zo-dna-19-6-2026/',
+    'https://futbalsfz.sk/uradna-sprava-sfz-c-48-zo-dna-12-6-2026/',
+    'https://futbalsfz.sk/uradna-sprava-sfz-c-46-zo-dna-29-5-2026/',
+    'https://futbalsfz.sk/3.liga',
+]
+for region,title,names in [
+    ('zapad','Západ','OFK Dunajská Lužná|Spartak Myjava|FK Slovan Duslo Šaľa|AS Trenčín B|FC Baník Prievidza|ŠK 1923 Gabčíkovo|OK Častkovce|MŠK Senec|FC Nitra|MŠK Púchov|FK DAC 1904 Dunajská Streda B|FK Beluša|FK Rača Bratislava|FKM Nové Zámky|KFC Komárno futbal B|TJ Družstevník Veľké Ludince'),
+    ('stred','Stred','FK Čadca|Futbalový klub Podkonice|MŠK Rimavská Sobota|MŠK NOVOHRAD Lučenec|MŠK Námestovo|MFK Ružomberok B|MŠK Kysucké Nové Mesto|MŠK FOMAT Martin|MFK Dolný Kubín|TJ Baník Kalinovo|MFK Dukla Banská Bystrica B|FTC Fiľakovo|TJ Sokol Medzibrod|TJ Tatran Oravské Veselé'),
+    ('vychod','Východ','Partizán Bardejov BŠK|Slávia TU Košice|MFK Spartak Medzev|OFK - SIM Raslavice|MFK Slovan Sabinov|Stará Ľubovňa Redfox Football Club|FK Poprad|MFK Vranov nad Topľou|1.MFK Kežmarok|ŠK Odeva Lipany|FC Lokomotíva Košice|MŠK Tesla Stropkov|Futbalový klub Spišská Nová Ves|MFK Snina')]:
+    code='SVK.3.'+region
+    field(JUL,code,code,'III. liga – '+title,'Slovakia',names,'2026-06-26',SFZ_GROUPS,
+          '08-08','06-06',subgroup='',edition=JUL,season='2026-27',
+          note='June SFZ draw. Regional double round robin. Exchange held pending upper admission, reserve separation and vacancy decisions.')

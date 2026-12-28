@@ -26,31 +26,36 @@ def field(code):
     return rows
 
 out = csv.writer(sys.stdout,lineterminator='\n')
-out.writerow(['start','competition','stable_id','name','evidence','known_by','source','runtime_decision','i2_coverage'])
-def emit(code,rows,evidence,known,source,decision):
+out.writerow(['start','competition','stable_id','name','evidence','known_by','source','runtime_decision','i2_coverage','scope'])
+def emit(code,rows,evidence,known,source,decision,*,scope="membership"):
+    assert known < start and source.startswith("https://")
     for ident,name,association in rows:
         assert association==code.split('.')[0]
         rating = ('v8' if ident in maps[0] and maps[0][ident][1] is not None else
                   'v9' if ident in maps[1] and maps[1][ident][1] is not None else
                   openings.get((start,ident),'missing'))
-        out.writerow([start,code,ident,name,evidence,known,source,decision,rating])
+        out.writerow([start,code,ident,name,evidence,known,source,decision,rating,scope])
 
 reviewed = json.loads((root/'src/engine/club/domesticExpansion.json').read_text())[start]
-for code in ('CZE.3.a','CZE.3.b','CZE.3.msfl','CRO.3','NIR.3'):
+for code in ('CZE.3.a','CZE.3.b','CZE.3.msfl','CRO.3','NIR.3','SVK.3.zapad','SVK.3.stred','SVK.3.vychod'):
     f = reviewed[code]
     rows = field(code)
     assert {r[0] for r in rows}=={c['id'] for c in f['clubs']}
     assert len(rows)==db.execute('select count(*) from dated_membership where start=? and competition=?',(start,code)).fetchone()[0]
-    emit(code,rows,'complete reviewed field',f['knownBy'],f['sources'][0],'playable; no direct continental berth')
+    if code.startswith('SVK.3.'):
+        decision='playable; no exchange pending admission and regional placement'
+    else:
+        decision='playable; no direct continental berth'
+    emit(code,rows,'complete reviewed field',f['knownBy'],f['sources'][0],decision)
 
 # Complete Bohemian and Moravian groups with individually dated draws.
-for code in ('CZE.4.a','CZE.4.b','CZE.4.c','CZE.4.d','CZE.4.f'):
+for code in ('CZE.4.a','CZE.4.b','CZE.4.c','CZE.4.d','CZE.4.e','CZE.4.f'):
     f=reviewed[code]
     rows=field(code)
     assert {r[0] for r in rows}=={c['id'] for c in f['clubs']}
     assert len(rows)==db.execute('select count(*) from dated_membership where start=? and competition=?',(start,code)).fetchone()[0]
     emit(code,rows,'complete reviewed feeder field',f['knownBy'],f['sources'][0],
-         'database-only; no automatic exchange pending group E, reserve and licence review')
+         'database-only; reciprocal route and reserve eligibility pending')
 
 # I1 now includes Real Succes at the draw and retains its existing identity.
 moldova = field('MDA.3')
@@ -66,20 +71,23 @@ emit('MDA.3',moldova,'FMF confirmed opening draw','2026-06-17',
      'https://fmf.md/noutate/17788/liga-2-a-fost-stabilit-programul-meciurilor-editia-202627?lang=ro',
      'database-only; upper exchange and eligibility pending')
 
+def licence(code,rows,evidence,known,source,decision):
+    emit(code,rows,evidence,known,source,decision,scope='licence')
+
 # AFFA licensing is not membership and not a license for the higher tier.
 # Explicitly record only names whose identity and July candidate placement match.
 aze = field('AZE.3')
 first = {'FC Şirvan','Gäncläri (Ağstafa)','Kür-Araz (İmişli)','Marafon','Sheki City','Zəngəzur'}
 assert len([r for r in aze if r[1] in first])==6
-emit('AZE.3',[r for r in aze if r[1] in first],'Tier 3 licence','2026-05-08',
+licence('AZE.3',[r for r in aze if r[1] in first],'Tier 3 licence','2026-05-08',
      'https://www.affa.az/index.php/news/lisenziya-komissiyasnn-iclas-keirilib/80732','staged; not confirmed admission or Tier 2 licence')
-emit('AZE.3',[r for r in aze if r[1]=='FC Ağdaş'],'Tier 3 licence on appeal','2026-05-21',
+licence('AZE.3',[r for r in aze if r[1]=='FC Ağdaş'],'Tier 3 licence on appeal','2026-05-21',
      'https://www.affa.az/index.php/news/affa-nn-apellyasiya-komitsinin-qrar/80815','staged; not confirmed admission or Tier 2 licence')
 
 # AFFA section 4 and note 1. These I Liqa decisions also cover II Liqa.
 higher = [r for r in aze if r[1] in {'FC Şämkir','Dinamo (Bakı)','Qaradağ (Lökbatan)'}]
 assert len(higher)==3
-emit('AZE.3',higher,'Tier 2 licence includes lower divisions (art. 14)','2026-05-08',
+licence('AZE.3',higher,'Tier 2 licence includes lower divisions (art. 14)','2026-05-08',
      'https://www.affa.az/index.php/news/lisenziya-komissiyasnn-iclas-keirilib/80732',
      'candidate only; admission and sporting promotion pending')
 
@@ -92,5 +100,36 @@ for name,decision,day,link in [
      'protestkomitee-lizenz-und-zulassungsverfahren-2026-27')]:
     match=[r for r in east if r[1]==name]
     assert len(match)==1
-    emit('AUT.3.ost',match,decision,day,'https://www.oefbl.at/de/news/artikel/'+link,
+    licence('AUT.3.ost',match,decision,day,'https://www.oefbl.at/de/news/artikel/'+link,
          '2026/27 only; no inferred group or subsequent promotion')
+
+
+# First-instance decisions for the *destination* division. Record under July
+# candidate IDs without dating admission, assuming a group or awarding promotion.
+nb2='https://www.kisalfold.hu/helyi-sport/2026/04/dontott-az-mlsz-mit-gondol-milyen-licencet-kapott-az-eto-es-a-gyirmot'
+for region,names in [
+    ('ne',{'BACSÓ BETON-CIGÁND SE','DEAC'}),
+    ('nw',{'OPUS TIGÁZ TATABÁNYA'}),
+    ('se',{'Monor SE','III. KER. TVE','BÉKÉSCSABA 1912 ELŐRE','ESMTK'}),
+    ('sw',{'Kaposvári Rákóczi FC','PMFC','Budafoki MTE'})]:
+    code='HUN.3.'+region
+    # Compare only the named applicants. A licence makes no claim about
+    # the rest of the group (including the additional NW candidate in I1).
+    licensed=[r for r in db.execute(query,(start,code)) if r[1] in names]
+    assert licensed==[r for r in pinned.execute(query,(start,code)) if r[1] in names]
+    assert len(licensed)==len(names)
+    licence(code,licensed,'NB II first-instance licence for 2026/27','2026-04-24',nb2,
+         'candidate only; NB III admission and next-season licence pending')
+
+# An unsuccessful appeal for tier 2 explains one incoming club in the East.
+# The decision is confined to the application season.
+kosice=[r for r in field('SVK.3.vychod') if r[1]=='Slávia TU Košice']
+assert len(kosice)==1
+licence('SVK.3.vychod',kosice,'Tier 2 licence refusal upheld for 2026/27','2026-05-29',
+     'https://futbalsfz.sk/uradna-sprava-sfz-c-46-zo-dna-29-5-2026/',
+     'confirmed in East; next-season licence requires fresh review')
+leotar=[r for r in field('BIH.2.rs') if r[1]=='Leotar Trebinje']
+assert len(leotar)==1
+licence('BIH.2.rs',leotar,'Tier 1 licence refused at first instance for 2026/27','2026-06-22',
+     'https://www.nfsbih.ba/vijesti/odrzana-sjednica-prvostepene-komisije-za-licenciranje-klubova-3/',
+     'candidate only; appeal and entity field pending')

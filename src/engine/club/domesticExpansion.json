@@ -14716,7 +14716,7 @@
       "code": "CZE.4.a",
       "expected": 16,
       "knownBy": "2026-06-18",
-      "note": "Verified Bohemian feeder field. Exchanges withheld until full Moravian allocation and reserve eligibility review. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "note": "Verified Bohemian feeder field. Exchanges withheld until relegation allocation and reserve eligibility review. Exact calendars, incomplete historical results, and future rules remain provisional.",
       "rule": {
         "calendar": "winter",
         "closes": "06-01",
@@ -14822,7 +14822,7 @@
       "code": "CZE.4.b",
       "expected": 16,
       "knownBy": "2026-06-18",
-      "note": "Verified Bohemian feeder field. Exchanges withheld until full Moravian allocation and reserve eligibility review. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "note": "Verified Bohemian feeder field. Exchanges withheld until relegation allocation and reserve eligibility review. Exact calendars, incomplete historical results, and future rules remain provisional.",
       "rule": {
         "calendar": "winter",
         "closes": "06-01",
@@ -14928,7 +14928,7 @@
       "code": "CZE.4.c",
       "expected": 16,
       "knownBy": "2026-06-18",
-      "note": "Verified Bohemian feeder field. Exchanges withheld until full Moravian allocation and reserve eligibility review. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "note": "Verified Bohemian feeder field. Exchanges withheld until relegation allocation and reserve eligibility review. Exact calendars, incomplete historical results, and future rules remain provisional.",
       "rule": {
         "calendar": "winter",
         "closes": "06-01",
@@ -15034,7 +15034,7 @@
       "code": "CZE.4.d",
       "expected": 16,
       "knownBy": "2026-06-24",
-      "note": "Moravian draw. Group E and reciprocal exchange including reserve eligibility pending. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "note": "Moravian draw. Reciprocal exchange held for relegation allocation and reserve eligibility. Exact calendars, incomplete historical results, and future rules remain provisional.",
       "rule": {
         "calendar": "winter",
         "closes": "06-01",
@@ -15051,6 +15051,111 @@
       ],
       "tier": 4,
       "title": "4. MSL D — feeder pool"
+    },
+    "CZE.4.e": {
+      "associationName": "Czechia",
+      "clubs": [
+        {
+          "association": "CZE",
+          "id": "05c980f0cc715040ad62",
+          "name": "Sokol Lanžhot"
+        },
+        {
+          "association": "CZE",
+          "id": "1a403b07de6d81edce67",
+          "name": "SK Baťov 1930"
+        },
+        {
+          "association": "CZE",
+          "id": "20711979156b4d07cedf",
+          "name": "Spartak Hluk"
+        },
+        {
+          "association": "CZE",
+          "id": "2534ad5f60d85eb129fa",
+          "name": "FK Šternberk"
+        },
+        {
+          "association": "CZE",
+          "id": "3fe1c1d1b7334ff9658d",
+          "name": "FK Kozlovice"
+        },
+        {
+          "association": "CZE",
+          "id": "42e9c393b77a95d0e0fe",
+          "name": "1. SK Prostějov B"
+        },
+        {
+          "association": "CZE",
+          "id": "432c77ef58b9f7b1cd6d",
+          "name": "Tatran Všechovice"
+        },
+        {
+          "association": "CZE",
+          "id": "617680c7e61ea8beadd0",
+          "name": "FC Slavičín"
+        },
+        {
+          "association": "CZE",
+          "id": "714313ca9ffcc3f2ea59",
+          "name": "FC Strání"
+        },
+        {
+          "association": "CZE",
+          "id": "7ab0d6dc914cfdde72ec",
+          "name": "Nové Sady Olomouc"
+        },
+        {
+          "association": "CZE",
+          "id": "8726bb5613bfd604b5e5",
+          "name": "Slovan Bzenec"
+        },
+        {
+          "association": "CZE",
+          "id": "8e1e4e9140fbf9c5f3b4",
+          "name": "SFK Holešov"
+        },
+        {
+          "association": "CZE",
+          "id": "99c1bd96a9ac84c7b89c",
+          "name": "FC Brumov"
+        },
+        {
+          "association": "CZE",
+          "id": "af8ff4b354c1eb92d9fb",
+          "name": "Krumvíř"
+        },
+        {
+          "association": "CZE",
+          "id": "d50497c36e48d7e66e6d",
+          "name": "Hanácká Slavia Kroměříž B"
+        },
+        {
+          "association": "CZE",
+          "id": "e0b74a1c6b6e594c5318",
+          "name": "MSK Břeclav"
+        }
+      ],
+      "code": "CZE.4.e",
+      "expected": 16,
+      "knownBy": "2026-06-23",
+      "note": "Moravian draw. Reciprocal exchange held for relegation allocation and reserve eligibility. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "06-01",
+        "feederOnly": true,
+        "legs": 2,
+        "opens": "08-08",
+        "provisional": true,
+        "size": 16
+      },
+      "season": "2026-27",
+      "sourceCompetition": "CZE.4.e",
+      "sources": [
+        "https://www.hodoninsky-fotbal.cz/bzenec-zacne-v-kozlovicich-pote-privita-lanzhot/"
+      ],
+      "tier": 4,
+      "title": "4. MSL E — feeder pool"
     },
     "CZE.4.f": {
       "associationName": "Czechia",
@@ -15139,7 +15244,7 @@
       "code": "CZE.4.f",
       "expected": 16,
       "knownBy": "2026-06-23",
-      "note": "Moravian draw. Group E and reciprocal exchange including reserve eligibility pending. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "note": "Moravian draw. Reciprocal exchange held for relegation allocation and reserve eligibility. Exact calendars, incomplete historical results, and future rules remain provisional.",
       "rule": {
         "calendar": "winter",
         "closes": "06-01",
@@ -19489,6 +19594,313 @@
       ],
       "tier": 4,
       "title": "1. Liga Classic – 3"
+    },
+    "SVK.3.stred": {
+      "associationName": "Slovakia",
+      "clubs": [
+        {
+          "association": "SVK",
+          "id": "006430cffc9098368c8c",
+          "name": "TJ Sokol Medzibrod"
+        },
+        {
+          "association": "SVK",
+          "id": "1cacbd03b9c7e44a4025",
+          "name": "Futbalový klub Podkonice"
+        },
+        {
+          "association": "SVK",
+          "id": "353c45194de2571856c4",
+          "name": "TJ Baník Kalinovo"
+        },
+        {
+          "association": "SVK",
+          "id": "37f7f51aef402e7b0872",
+          "name": "MFK Dolný Kubín"
+        },
+        {
+          "association": "SVK",
+          "id": "3e545bde6f00e1f0d45a",
+          "name": "FK Čadca"
+        },
+        {
+          "association": "SVK",
+          "id": "5689a7e8478fe42ac505",
+          "name": "FTC Fiľakovo"
+        },
+        {
+          "association": "SVK",
+          "id": "727445d1bc3c333a27b9",
+          "name": "TJ Tatran Oravské Veselé"
+        },
+        {
+          "association": "SVK",
+          "id": "8950c1268b54ceddfefe",
+          "name": "MŠK Rimavská Sobota"
+        },
+        {
+          "association": "SVK",
+          "id": "93cdd37fae7655fb56bb",
+          "name": "MŠK Námestovo"
+        },
+        {
+          "association": "SVK",
+          "id": "96c3ffe6a0648f11f121",
+          "name": "MFK Ružomberok B"
+        },
+        {
+          "association": "SVK",
+          "id": "a04285eff29f494cde7a",
+          "name": "MFK Dukla Banská Bystrica B"
+        },
+        {
+          "association": "SVK",
+          "id": "c71dadbd158f5018cba5",
+          "name": "MŠK FOMAT Martin"
+        },
+        {
+          "association": "SVK",
+          "id": "ddefd9339db65f29892a",
+          "name": "MŠK NOVOHRAD Lučenec"
+        },
+        {
+          "association": "SVK",
+          "id": "e3771af3372da7d908c6",
+          "name": "MŠK Kysucké Nové Mesto"
+        }
+      ],
+      "code": "SVK.3.stred",
+      "expected": 14,
+      "knownBy": "2026-06-26",
+      "note": "June SFZ draw. Regional double round robin. Exchange held pending upper admission, reserve separation and vacancy decisions. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "06-06",
+        "legs": 2,
+        "opens": "08-08",
+        "provisional": true,
+        "size": 14
+      },
+      "season": "2026-27",
+      "sourceCompetition": "SVK.3.stred",
+      "sources": [
+        "https://futbalsfz.sk/uradna-sprava-sfz-c-50-zo-dna-26-6-2026/",
+        "https://futbalsfz.sk/komunike-zo-zasadnutia-vv-sfz-zo-dna-2462026/",
+        "https://futbalsfz.sk/uradna-sprava-sfz-c-49-zo-dna-19-6-2026/",
+        "https://futbalsfz.sk/uradna-sprava-sfz-c-48-zo-dna-12-6-2026/",
+        "https://futbalsfz.sk/uradna-sprava-sfz-c-46-zo-dna-29-5-2026/",
+        "https://futbalsfz.sk/3.liga"
+      ],
+      "tier": 3,
+      "title": "III. liga – Stred"
+    },
+    "SVK.3.vychod": {
+      "associationName": "Slovakia",
+      "clubs": [
+        {
+          "association": "SVK",
+          "id": "18b50f99f4c465242b69",
+          "name": "Partizán Bardejov BŠK"
+        },
+        {
+          "association": "SVK",
+          "id": "4a78848ad80e037746e6",
+          "name": "MFK Slovan Sabinov"
+        },
+        {
+          "association": "SVK",
+          "id": "739b882d44bcb99df2bc",
+          "name": "ŠK Odeva Lipany"
+        },
+        {
+          "association": "SVK",
+          "id": "82f0e641a818054661e9",
+          "name": "1.MFK Kežmarok"
+        },
+        {
+          "association": "SVK",
+          "id": "971664e61cf0c2f5172e",
+          "name": "Futbalový klub Spišská Nová Ves"
+        },
+        {
+          "association": "SVK",
+          "id": "a845ddd52edf392c18cf",
+          "name": "MFK Spartak Medzev"
+        },
+        {
+          "association": "SVK",
+          "id": "b48ba2f795dbae659354",
+          "name": "FC Lokomotíva Košice"
+        },
+        {
+          "association": "SVK",
+          "id": "b9eccace374f626a63de",
+          "name": "MFK Snina"
+        },
+        {
+          "association": "SVK",
+          "id": "cb0fac5ff69056cde83b",
+          "name": "MFK Vranov nad Topľou"
+        },
+        {
+          "association": "SVK",
+          "id": "cfcd2a24787c9c05e095",
+          "name": "Stará Ľubovňa Redfox Football Club"
+        },
+        {
+          "association": "SVK",
+          "id": "e500204a53a90de4fdd6",
+          "name": "OFK - SIM Raslavice"
+        },
+        {
+          "association": "SVK",
+          "id": "eeced7a7051d8204743a",
+          "name": "Slávia TU Košice"
+        },
+        {
+          "association": "SVK",
+          "id": "f9b004b09d9c552d3ca0",
+          "name": "MŠK Tesla Stropkov"
+        },
+        {
+          "association": "SVK",
+          "id": "fd0568aeda6f07f2e93c",
+          "name": "FK Poprad"
+        }
+      ],
+      "code": "SVK.3.vychod",
+      "expected": 14,
+      "knownBy": "2026-06-26",
+      "note": "June SFZ draw. Regional double round robin. Exchange held pending upper admission, reserve separation and vacancy decisions. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "06-06",
+        "legs": 2,
+        "opens": "08-08",
+        "provisional": true,
+        "size": 14
+      },
+      "season": "2026-27",
+      "sourceCompetition": "SVK.3.vychod",
+      "sources": [
+        "https://futbalsfz.sk/uradna-sprava-sfz-c-50-zo-dna-26-6-2026/",
+        "https://futbalsfz.sk/komunike-zo-zasadnutia-vv-sfz-zo-dna-2462026/",
+        "https://futbalsfz.sk/uradna-sprava-sfz-c-49-zo-dna-19-6-2026/",
+        "https://futbalsfz.sk/uradna-sprava-sfz-c-48-zo-dna-12-6-2026/",
+        "https://futbalsfz.sk/uradna-sprava-sfz-c-46-zo-dna-29-5-2026/",
+        "https://futbalsfz.sk/3.liga"
+      ],
+      "tier": 3,
+      "title": "III. liga – Východ"
+    },
+    "SVK.3.zapad": {
+      "associationName": "Slovakia",
+      "clubs": [
+        {
+          "association": "SVK",
+          "id": "154b80b2bf8f7f73f5d1",
+          "name": "TJ Družstevník Veľké Ludince"
+        },
+        {
+          "association": "SVK",
+          "id": "2540d98814b997082aa7",
+          "name": "Spartak Myjava"
+        },
+        {
+          "association": "SVK",
+          "id": "4ef892a73de384042afa",
+          "name": "FK DAC 1904 Dunajská Streda B"
+        },
+        {
+          "association": "SVK",
+          "id": "5bbcf9872608df70ba3d",
+          "name": "FK Slovan Duslo Šaľa"
+        },
+        {
+          "association": "SVK",
+          "id": "8ef594ebdaf02dc880ac",
+          "name": "FKM Nové Zámky"
+        },
+        {
+          "association": "SVK",
+          "id": "90c6fc88ce0247212e6f",
+          "name": "MŠK Senec"
+        },
+        {
+          "association": "SVK",
+          "id": "979f19f2479aa1020a59",
+          "name": "ŠK 1923 Gabčíkovo"
+        },
+        {
+          "association": "SVK",
+          "id": "9c668b83e5d11a34d5c8",
+          "name": "FK Rača Bratislava"
+        },
+        {
+          "association": "SVK",
+          "id": "b79fe698a3720b46f44b",
+          "name": "FC Baník Prievidza"
+        },
+        {
+          "association": "SVK",
+          "id": "d0f22f2f55e0da520bc8",
+          "name": "FK Beluša"
+        },
+        {
+          "association": "SVK",
+          "id": "d2604800d2bf124d2673",
+          "name": "OFK Dunajská Lužná"
+        },
+        {
+          "association": "SVK",
+          "id": "dec059dafb22327ba3f8",
+          "name": "OK Častkovce"
+        },
+        {
+          "association": "SVK",
+          "id": "ece2e62f42c85c966eb2",
+          "name": "KFC Komárno futbal B"
+        },
+        {
+          "association": "SVK",
+          "id": "eef29bf7fb2ebefe7934",
+          "name": "MŠK Púchov"
+        },
+        {
+          "association": "SVK",
+          "id": "f535ac9f9389d8e6ce76",
+          "name": "FC Nitra"
+        },
+        {
+          "association": "SVK",
+          "id": "fb8c73346a2b38840907",
+          "name": "AS Trenčín B"
+        }
+      ],
+      "code": "SVK.3.zapad",
+      "expected": 16,
+      "knownBy": "2026-06-26",
+      "note": "June SFZ draw. Regional double round robin. Exchange held pending upper admission, reserve separation and vacancy decisions. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "06-06",
+        "legs": 2,
+        "opens": "08-08",
+        "provisional": true,
+        "size": 16
+      },
+      "season": "2026-27",
+      "sourceCompetition": "SVK.3.zapad",
+      "sources": [
+        "https://futbalsfz.sk/uradna-sprava-sfz-c-50-zo-dna-26-6-2026/",
+        "https://futbalsfz.sk/komunike-zo-zasadnutia-vv-sfz-zo-dna-2462026/",
+        "https://futbalsfz.sk/uradna-sprava-sfz-c-49-zo-dna-19-6-2026/",
+        "https://futbalsfz.sk/uradna-sprava-sfz-c-48-zo-dna-12-6-2026/",
+        "https://futbalsfz.sk/uradna-sprava-sfz-c-46-zo-dna-29-5-2026/",
+        "https://futbalsfz.sk/3.liga"
+      ],
+      "tier": 3,
+      "title": "III. liga – Západ"
     },
     "THA.1": {
       "associationName": "Thailand",

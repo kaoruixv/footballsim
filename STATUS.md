@@ -1,5 +1,11 @@
 # Current project status (short handoff)
 
+## 1.5.0 latest verified July UEFA groups · 2026-12-28
+
+- Ported I1 `e0d5da07`/`d55d7d78` and I3 `b59a31f9`/`84448f67` onto `8f2b5b82`. Czech E completes all six database-only pools (96 clubs), Slovakia T3 West/Centre/East play 16/14/14 while exchange remains held for admissions, reserve and regional allocation evidence. All 234 reviewed opening placements match dated I1 including 24 scoped licence records. The 60 additional placements already have pinned V8/V9 ratings; no new generic fallbacks, estimates or rating-table changes. 34 playable fields (543 placements) and 45 feeder fields (708 placements) remain held; no further expansion needed for freeze.
+- Generator 151 reviewed partial + 18 combined, 2,143 dated holds and 149 format holds. Catalogue 474/386 including feeders, 315/272 artwork. Strict opening checks 1,595/1,324 unique clubs, zero fallback. All 234 UEFA openings pass (80 locked, 63 independently dated peer-only adapter entries checked). PASS 17 targeted checks including domestic generator, I1 validator/handoff, I2 validator, production build/package, combined and scoped Elo, UEFA openings, July/feeder replay, R5 and continental access, catalogue, registry, expansion and receipt. Logs `../qa-150-integration/refresh-12/`.
+- Entity port `67d24b46` remains host-playback-gated; do not port until final receipt. Then apply entity payload only, reconcile catalogue tests, finalize version/changelog and run/verify full release QA on exact clean frozen candidate. No main merge, push or deployment.
+
 ## 1.5.0 combined verified UEFA and AFC/CAF eligibility refresh · 2026-12-28
 
 - On `codex/150-integration`, ported I1 `ee2ea3c7`/`db4d3165`, I3 UEFA `133d907e`/`e08f84d2`, I2 `41eb256b`/`0d523c58` and AFC/CAF/I5 `04f57f57`/`40add912` atop verified Elo integration `af1c20e6`. Czech D/F add 32 database-only placements; Real Succes now directly in I1. All 174 UEFA opening placements dated and rated, with 53 additional I2 July estimates (7 form, 46 prior-only); leave the other 16 conditional, 37 playable/46 feeder fields held pending admission evidence. I2 global staging 6,957 starts including 4,618 feeders. Senior cup berth protection, Korean military eligibility, feeder licensing and four AFC identity matches (261 licences). No extra playable depth or invented admissions.

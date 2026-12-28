@@ -24,8 +24,8 @@ try{
       priorsChecked++
     }
   }
-  assert.equal(priorsChecked,52)
-  console.log('PASS 52 dated I2 prior-only openings (33 playable, 19 feeder)')
+  assert.equal(priorsChecked,63)
+  console.log('PASS 63 dated I2 prior-only openings (41 playable, 22 feeder)')
 
   const pack=expansionPack(jul,code)
   assert(validatePack(pack,jul,code));assert.equal(Object.keys(pack.clubs).length,12)
@@ -96,6 +96,40 @@ try{
   clubEngine.validate(JSON.parse(JSON.stringify(croEnd)),jul,croSettings)
   assert.deepEqual(apply(apply(croInitial,{type:'advance',through:'2027-07-01'}),{type:'advance',through:'2029-07-01'}).editions,croEnd.editions)
   console.log('PASS July Croatia, 3 rollovers, promotion, qualification isolation and save replay')
+
+  // The three SFZ groups can play, but no future licence, reserve admission
+  // or vacancy award has been approved for the simulated winners.
+  const slovak=['SVK.3.zapad','SVK.3.stred','SVK.3.vychod']
+  const requested=resolveSelection({[slovak[0]]:'detailed'},jul)
+  assert.equal(requested[slovak[0]],'detailed')
+  assert.equal(requested['SVK.2'],'background')
+  const slovakPacks=['SVK.1','SVK.2'].map(readCro).concat(slovak.map(code=>{
+    const pack=expansionPack(jul,code)
+    assert(validatePack(pack,jul,code))
+    assert.equal(expansionPack(jan,code),undefined)
+    assert.equal(pack.results.length,0)
+    assert.notEqual(requested[code],'database-only')
+    assert(requested[code])
+    return pack
+  }))
+  const slovakSettings=Object.fromEntries(slovakPacks.map(p=>[p.competition,requested[p.competition]]))
+  const slovakStart=create(slovakPacks,37,slovakSettings,options)
+  const slovakEnd=apply(slovakStart,{type:'advance',through:'2029-07-01'})
+  for(const [i,code] of slovak.entries()){
+    const size=[16,14,14][i]
+    const original=Object.keys(expansionPack(jul,code).clubs).sort()
+    assert.equal(original.length,size)
+    for(const year of ['2026-27','2027-28','2028-29']){
+      const group=slovakEnd.editions.find(e=>e.competition===code&&e.season===year)
+      assert(group.complete)
+      assert.deepEqual(group.table.map(r=>r.club).sort(),original)
+      assert(group.table.every(r=>r.played===2*(size-1)))
+      assert.equal(group.movements.length,0)
+    }
+  }
+  clubEngine.validate(JSON.parse(JSON.stringify(slovakEnd)),jul,slovakSettings)
+  assert.deepEqual(apply(apply(slovakStart,{type:'advance',through:'2027-07-01'}),{type:'advance',through:'2029-07-01'}).editions,slovakEnd.editions)
+  console.log('PASS Slovakia 16/14/14, three seasons, admission hold and save replay')
 
   const {czechGroups,czechRegion}=await server.ssrLoadModule('/src/engine/club/czechJuly.ts')
   const readCze=c=>JSON.parse(readFileSync('club-data/c0-18/'+jul+'/core/'+c+'.json'))

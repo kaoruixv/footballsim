@@ -1,5 +1,5 @@
 {
-  "revision": "133d907ee849ed9c53563bbb27eb9a699825544b",
+  "revision": "377c9b7f3bf0268684bd0b0c3441dcf23615de8d",
   "start": "2026-07-01",
   "groups": {
     "CRO.3": {
@@ -206,6 +206,30 @@
         "ff3758b803ab2177fe50"
       ]
     },
+    "CZE.4.e": {
+      "known": "2026-06-23",
+      "sources": [
+        "https://www.hodoninsky-fotbal.cz/bzenec-zacne-v-kozlovicich-pote-privita-lanzhot/"
+      ],
+      "ids": [
+        "05c980f0cc715040ad62",
+        "1a403b07de6d81edce67",
+        "20711979156b4d07cedf",
+        "2534ad5f60d85eb129fa",
+        "3fe1c1d1b7334ff9658d",
+        "42e9c393b77a95d0e0fe",
+        "432c77ef58b9f7b1cd6d",
+        "617680c7e61ea8beadd0",
+        "714313ca9ffcc3f2ea59",
+        "7ab0d6dc914cfdde72ec",
+        "8726bb5613bfd604b5e5",
+        "8e1e4e9140fbf9c5f3b4",
+        "99c1bd96a9ac84c7b89c",
+        "af8ff4b354c1eb92d9fb",
+        "d50497c36e48d7e66e6d",
+        "e0b74a1c6b6e594c5318"
+      ]
+    },
     "CZE.4.f": {
       "known": "2026-06-23",
       "sources": [
@@ -274,6 +298,259 @@
         "r3-NIR.3-Rosario%20YC",
         "r3-NIR.3-St%20James%20Swifts"
       ]
+    },
+    "SVK.3.stred": {
+      "known": "2026-06-26",
+      "sources": [
+        "https://futbalsfz.sk/uradna-sprava-sfz-c-50-zo-dna-26-6-2026/",
+        "https://futbalsfz.sk/komunike-zo-zasadnutia-vv-sfz-zo-dna-2462026/",
+        "https://futbalsfz.sk/uradna-sprava-sfz-c-49-zo-dna-19-6-2026/",
+        "https://futbalsfz.sk/uradna-sprava-sfz-c-48-zo-dna-12-6-2026/",
+        "https://futbalsfz.sk/uradna-sprava-sfz-c-46-zo-dna-29-5-2026/",
+        "https://futbalsfz.sk/3.liga"
+      ],
+      "ids": [
+        "006430cffc9098368c8c",
+        "1cacbd03b9c7e44a4025",
+        "353c45194de2571856c4",
+        "37f7f51aef402e7b0872",
+        "3e545bde6f00e1f0d45a",
+        "5689a7e8478fe42ac505",
+        "727445d1bc3c333a27b9",
+        "8950c1268b54ceddfefe",
+        "93cdd37fae7655fb56bb",
+        "96c3ffe6a0648f11f121",
+        "a04285eff29f494cde7a",
+        "c71dadbd158f5018cba5",
+        "ddefd9339db65f29892a",
+        "e3771af3372da7d908c6"
+      ]
+    },
+    "SVK.3.vychod": {
+      "known": "2026-06-26",
+      "sources": [
+        "https://futbalsfz.sk/uradna-sprava-sfz-c-50-zo-dna-26-6-2026/",
+        "https://futbalsfz.sk/komunike-zo-zasadnutia-vv-sfz-zo-dna-2462026/",
+        "https://futbalsfz.sk/uradna-sprava-sfz-c-49-zo-dna-19-6-2026/",
+        "https://futbalsfz.sk/uradna-sprava-sfz-c-48-zo-dna-12-6-2026/",
+        "https://futbalsfz.sk/uradna-sprava-sfz-c-46-zo-dna-29-5-2026/",
+        "https://futbalsfz.sk/3.liga"
+      ],
+      "ids": [
+        "18b50f99f4c465242b69",
+        "4a78848ad80e037746e6",
+        "739b882d44bcb99df2bc",
+        "82f0e641a818054661e9",
+        "971664e61cf0c2f5172e",
+        "a845ddd52edf392c18cf",
+        "b48ba2f795dbae659354",
+        "b9eccace374f626a63de",
+        "cb0fac5ff69056cde83b",
+        "cfcd2a24787c9c05e095",
+        "e500204a53a90de4fdd6",
+        "eeced7a7051d8204743a",
+        "f9b004b09d9c552d3ca0",
+        "fd0568aeda6f07f2e93c"
+      ]
+    },
+    "SVK.3.zapad": {
+      "known": "2026-06-26",
+      "sources": [
+        "https://futbalsfz.sk/uradna-sprava-sfz-c-50-zo-dna-26-6-2026/",
+        "https://futbalsfz.sk/komunike-zo-zasadnutia-vv-sfz-zo-dna-2462026/",
+        "https://futbalsfz.sk/uradna-sprava-sfz-c-49-zo-dna-19-6-2026/",
+        "https://futbalsfz.sk/uradna-sprava-sfz-c-48-zo-dna-12-6-2026/",
+        "https://futbalsfz.sk/uradna-sprava-sfz-c-46-zo-dna-29-5-2026/",
+        "https://futbalsfz.sk/3.liga"
+      ],
+      "ids": [
+        "154b80b2bf8f7f73f5d1",
+        "2540d98814b997082aa7",
+        "4ef892a73de384042afa",
+        "5bbcf9872608df70ba3d",
+        "8ef594ebdaf02dc880ac",
+        "90c6fc88ce0247212e6f",
+        "979f19f2479aa1020a59",
+        "9c668b83e5d11a34d5c8",
+        "b79fe698a3720b46f44b",
+        "d0f22f2f55e0da520bc8",
+        "d2604800d2bf124d2673",
+        "dec059dafb22327ba3f8",
+        "ece2e62f42c85c966eb2",
+        "eef29bf7fb2ebefe7934",
+        "f535ac9f9389d8e6ce76",
+        "fb8c73346a2b38840907"
+      ]
+    }
+  },
+  "licences": {
+    "06bfd4f3c46dec1978e3": {
+      "competition": "AZE.3",
+      "known_by": "2026-05-08",
+      "source": "https://www.affa.az/index.php/news/lisenziya-komissiyasnn-iclas-keirilib/80732",
+      "evidence": "Tier 3 licence",
+      "runtime_decision": "staged; not confirmed admission or Tier 2 licence"
+    },
+    "0f3dea7f817db011887f": {
+      "competition": "HUN.3.sw",
+      "known_by": "2026-04-24",
+      "source": "https://www.kisalfold.hu/helyi-sport/2026/04/dontott-az-mlsz-mit-gondol-milyen-licencet-kapott-az-eto-es-a-gyirmot",
+      "evidence": "NB II first-instance licence for 2026/27",
+      "runtime_decision": "candidate only; NB III admission and next-season licence pending"
+    },
+    "20309d0c979798d59a44": {
+      "competition": "AZE.3",
+      "known_by": "2026-05-08",
+      "source": "https://www.affa.az/index.php/news/lisenziya-komissiyasnn-iclas-keirilib/80732",
+      "evidence": "Tier 2 licence includes lower divisions (art. 14)",
+      "runtime_decision": "candidate only; admission and sporting promotion pending"
+    },
+    "2e10c901fea6813cc2ce": {
+      "competition": "HUN.3.ne",
+      "known_by": "2026-04-24",
+      "source": "https://www.kisalfold.hu/helyi-sport/2026/04/dontott-az-mlsz-mit-gondol-milyen-licencet-kapott-az-eto-es-a-gyirmot",
+      "evidence": "NB II first-instance licence for 2026/27",
+      "runtime_decision": "candidate only; NB III admission and next-season licence pending"
+    },
+    "366168a2c3d85a3c7977": {
+      "competition": "AZE.3",
+      "known_by": "2026-05-08",
+      "source": "https://www.affa.az/index.php/news/lisenziya-komissiyasnn-iclas-keirilib/80732",
+      "evidence": "Tier 3 licence",
+      "runtime_decision": "staged; not confirmed admission or Tier 2 licence"
+    },
+    "42b520f520a8efecd40f": {
+      "competition": "HUN.3.se",
+      "known_by": "2026-04-24",
+      "source": "https://www.kisalfold.hu/helyi-sport/2026/04/dontott-az-mlsz-mit-gondol-milyen-licencet-kapott-az-eto-es-a-gyirmot",
+      "evidence": "NB II first-instance licence for 2026/27",
+      "runtime_decision": "candidate only; NB III admission and next-season licence pending"
+    },
+    "4a8ae0c47ec6e129d806": {
+      "competition": "AZE.3",
+      "known_by": "2026-05-21",
+      "source": "https://www.affa.az/index.php/news/affa-nn-apellyasiya-komitsinin-qrar/80815",
+      "evidence": "Tier 3 licence on appeal",
+      "runtime_decision": "staged; not confirmed admission or Tier 2 licence"
+    },
+    "5671c013bfe5b1282bf6": {
+      "competition": "AZE.3",
+      "known_by": "2026-05-08",
+      "source": "https://www.affa.az/index.php/news/lisenziya-komissiyasnn-iclas-keirilib/80732",
+      "evidence": "Tier 2 licence includes lower divisions (art. 14)",
+      "runtime_decision": "candidate only; admission and sporting promotion pending"
+    },
+    "65c2b9ab29e5e94e20a1": {
+      "competition": "AZE.3",
+      "known_by": "2026-05-08",
+      "source": "https://www.affa.az/index.php/news/lisenziya-komissiyasnn-iclas-keirilib/80732",
+      "evidence": "Tier 3 licence",
+      "runtime_decision": "staged; not confirmed admission or Tier 2 licence"
+    },
+    "7373c81ba6d1cda232f2": {
+      "competition": "AUT.3.ost",
+      "known_by": "2026-04-21",
+      "source": "https://www.oefbl.at/de/news/artikel/protestkomitee-lizenz-und-zulassungsverfahren-2026-27",
+      "evidence": "Tier 2 admission refused, no protest filed",
+      "runtime_decision": "2026/27 only; no inferred group or subsequent promotion"
+    },
+    "8b24466f0236762550ba": {
+      "competition": "BIH.2.rs",
+      "known_by": "2026-06-22",
+      "source": "https://www.nfsbih.ba/vijesti/odrzana-sjednica-prvostepene-komisije-za-licenciranje-klubova-3/",
+      "evidence": "Tier 1 licence refused at first instance for 2026/27",
+      "runtime_decision": "candidate only; appeal and entity field pending"
+    },
+    "8b431d83f782699922c9": {
+      "competition": "AZE.3",
+      "known_by": "2026-05-08",
+      "source": "https://www.affa.az/index.php/news/lisenziya-komissiyasnn-iclas-keirilib/80732",
+      "evidence": "Tier 3 licence",
+      "runtime_decision": "staged; not confirmed admission or Tier 2 licence"
+    },
+    "96995c378ce276fec273": {
+      "competition": "AZE.3",
+      "known_by": "2026-05-08",
+      "source": "https://www.affa.az/index.php/news/lisenziya-komissiyasnn-iclas-keirilib/80732",
+      "evidence": "Tier 3 licence",
+      "runtime_decision": "staged; not confirmed admission or Tier 2 licence"
+    },
+    "9853377e094b2fe6857a": {
+      "competition": "HUN.3.se",
+      "known_by": "2026-04-24",
+      "source": "https://www.kisalfold.hu/helyi-sport/2026/04/dontott-az-mlsz-mit-gondol-milyen-licencet-kapott-az-eto-es-a-gyirmot",
+      "evidence": "NB II first-instance licence for 2026/27",
+      "runtime_decision": "candidate only; NB III admission and next-season licence pending"
+    },
+    "ac4c62a28805768a71bd": {
+      "competition": "HUN.3.se",
+      "known_by": "2026-04-24",
+      "source": "https://www.kisalfold.hu/helyi-sport/2026/04/dontott-az-mlsz-mit-gondol-milyen-licencet-kapott-az-eto-es-a-gyirmot",
+      "evidence": "NB II first-instance licence for 2026/27",
+      "runtime_decision": "candidate only; NB III admission and next-season licence pending"
+    },
+    "b3878cbd1b053defff34": {
+      "competition": "AZE.3",
+      "known_by": "2026-05-08",
+      "source": "https://www.affa.az/index.php/news/lisenziya-komissiyasnn-iclas-keirilib/80732",
+      "evidence": "Tier 3 licence",
+      "runtime_decision": "staged; not confirmed admission or Tier 2 licence"
+    },
+    "c415ecdd435423ec1361": {
+      "competition": "HUN.3.ne",
+      "known_by": "2026-04-24",
+      "source": "https://www.kisalfold.hu/helyi-sport/2026/04/dontott-az-mlsz-mit-gondol-milyen-licencet-kapott-az-eto-es-a-gyirmot",
+      "evidence": "NB II first-instance licence for 2026/27",
+      "runtime_decision": "candidate only; NB III admission and next-season licence pending"
+    },
+    "ca95e9651f94ddf23d1c": {
+      "competition": "AZE.3",
+      "known_by": "2026-05-08",
+      "source": "https://www.affa.az/index.php/news/lisenziya-komissiyasnn-iclas-keirilib/80732",
+      "evidence": "Tier 2 licence includes lower divisions (art. 14)",
+      "runtime_decision": "candidate only; admission and sporting promotion pending"
+    },
+    "cdde48c2714b43019a0b": {
+      "competition": "AUT.3.ost",
+      "known_by": "2026-04-08",
+      "source": "https://www.oefbl.at/de/news/artikel/senat-5-urteile-des-lizenz-und-zulassungsverfahrens-fuer-die-saison-2025-26-2",
+      "evidence": "Tier 2 admission granted",
+      "runtime_decision": "2026/27 only; no inferred group or subsequent promotion"
+    },
+    "eeced7a7051d8204743a": {
+      "competition": "SVK.3.vychod",
+      "known_by": "2026-05-29",
+      "source": "https://futbalsfz.sk/uradna-sprava-sfz-c-46-zo-dna-29-5-2026/",
+      "evidence": "Tier 2 licence refusal upheld for 2026/27",
+      "runtime_decision": "confirmed in East; next-season licence requires fresh review"
+    },
+    "f536ccf2c130d350d0ea": {
+      "competition": "HUN.3.nw",
+      "known_by": "2026-04-24",
+      "source": "https://www.kisalfold.hu/helyi-sport/2026/04/dontott-az-mlsz-mit-gondol-milyen-licencet-kapott-az-eto-es-a-gyirmot",
+      "evidence": "NB II first-instance licence for 2026/27",
+      "runtime_decision": "candidate only; NB III admission and next-season licence pending"
+    },
+    "f560f05275139b4630d0": {
+      "competition": "HUN.3.se",
+      "known_by": "2026-04-24",
+      "source": "https://www.kisalfold.hu/helyi-sport/2026/04/dontott-az-mlsz-mit-gondol-milyen-licencet-kapott-az-eto-es-a-gyirmot",
+      "evidence": "NB II first-instance licence for 2026/27",
+      "runtime_decision": "candidate only; NB III admission and next-season licence pending"
+    },
+    "f62c747d03ece1228e75": {
+      "competition": "HUN.3.sw",
+      "known_by": "2026-04-24",
+      "source": "https://www.kisalfold.hu/helyi-sport/2026/04/dontott-az-mlsz-mit-gondol-milyen-licencet-kapott-az-eto-es-a-gyirmot",
+      "evidence": "NB II first-instance licence for 2026/27",
+      "runtime_decision": "candidate only; NB III admission and next-season licence pending"
+    },
+    "f6578c6890a3113f2372": {
+      "competition": "HUN.3.sw",
+      "known_by": "2026-04-24",
+      "source": "https://www.kisalfold.hu/helyi-sport/2026/04/dontott-az-mlsz-mit-gondol-milyen-licencet-kapott-az-eto-es-a-gyirmot",
+      "evidence": "NB II first-instance licence for 2026/27",
+      "runtime_decision": "candidate only; NB III admission and next-season licence pending"
     }
   }
 }

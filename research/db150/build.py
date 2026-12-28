@@ -571,9 +571,15 @@ CREATE VIEW profile_flags AS
  FROM venue_evidence GROUP BY club_id;
 CREATE VIEW evidence_flags AS
  SELECT club_id,max(category='rating') rating,max(category IN ('ranking','results')) strength,
-        max(category='affiliation') affiliation,max(category='licence') licence,
+        max(category='affiliation') affiliation,max(category='licence' AND locator NOT LIKE 'db150/uefa-draws.json#%') licence,
         max(category='travel_area') travel_area
  FROM club_evidence GROUP BY club_id;
+CREATE VIEW uefa_licence_review AS
+ SELECT m.start,m.competition,e.club_id,e.edition,e.source,e.detail
+ FROM club_evidence e JOIN uncontested m ON m.club_id=e.club_id
+    AND m.competition=json_extract(e.detail,'$.competition')
+    AND m.start='2026-07-01' AND json_extract(e.detail,'$.known_by')<m.start
+ WHERE e.category='licence' AND e.locator LIKE 'db150/uefa-draws.json#licences/%';
 CREATE VIEW art_flags AS
  SELECT club_id,1 staged FROM private_candidates WHERE club_id IS NOT NULL GROUP BY club_id;
 CREATE VIEW roster_audit AS
@@ -586,7 +592,7 @@ export('handoff',"""SELECT a.region,a.label,a.host,d.start,count(r.club_id) club
     coalesce(sum(feeder),0) feeders,coalesce(sum(dated),0) dated,coalesce(sum(conflict),0) conflicts,
     coalesce(sum(ground),0) grounds,coalesce(sum(city),0) cities,coalesce(sum(locality),0) locations,coalesce(sum(capacity),0) capacities,
     coalesce(sum(coordinates),0) coordinates,coalesce(sum(travel_area),0) travel_areas,coalesce(sum(affiliation),0) affiliation_records,
-    coalesce(sum(licence),0) licence_records,coalesce(sum(rating),0) rating_records,coalesce(sum(strength),0) other_strength,
+    coalesce(sum(licence OR u.club_id IS NOT NULL),0) licence_records,coalesce(sum(rating),0) rating_records,coalesce(sum(strength),0) other_strength,
     count(c.path) crest_links, count(r.club_id)-count(c.path) crest_gaps,
     count(CASE WHEN c.path IS NULL THEN staged END) private_gap_leads,
     CASE WHEN count(r.club_id)=0 THEN 'unmapped'
@@ -596,6 +602,7 @@ export('handoff',"""SELECT a.region,a.label,a.host,d.start,count(r.club_id) club
  FROM association a JOIN audit USING(host) CROSS JOIN (SELECT DISTINCT start FROM snapshot) d
  LEFT JOIN roster_audit r ON r.host=a.host AND r.start=d.start
  LEFT JOIN profile_flags USING(club_id) LEFT JOIN evidence_flags USING(club_id)
+ LEFT JOIN (SELECT DISTINCT start,club_id FROM uefa_licence_review) u USING(start,club_id)
  LEFT JOIN art_flags USING(club_id) LEFT JOIN crest c USING(club_id) GROUP BY a.host,d.start ORDER BY a.region,a.label,d.start""")
 priority.reports(db)
 assert not db.execute('PRAGMA foreign_key_check').fetchall()
