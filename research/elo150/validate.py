@@ -5,6 +5,7 @@ import json
 import sqlite3
 from collections import Counter, defaultdict
 from pathlib import Path
+from statistics import NormalDist
 
 root = Path(__file__).parent
 engine = Path('src/engine/club')
@@ -64,14 +65,18 @@ for ids, in db.execute("select candidates from review where association='GRE'"):
 domestic=json.loads((root/'domestic.json').read_text())
 cups=json.loads((root/'continental.json').read_text())
 forms=json.loads((root/'domestic-form.json').read_text())
-assert sum(len(c['ids']) for season in domestic.values() for c in season.values())==116
+assert sum(len(c['ids']) for season in domestic.values() for c in season.values())==487
 wdl={r['ref']:int(r['played']) for r in csv.DictReader((root/'wdl.csv').open())}
+brazil={r['ref']:int(r['played']) for r in csv.DictReader((root/'brazil.csv').open())}
+assert len(brazil)==60 and Counter(brazil.values())=={38:40,19:20}
 for ref,played in wdl.items():
     assert played>=8 and ref in sources
 groups = defaultdict(list)
 for col,start in enumerate(['2026-01-01','2026-07-01']):
     seen = set()
     used = Counter()
+    inferred_centres = defaultdict(set)
+    movers = 0
     for code,field in domestic[start].items():
         assert field['sources'] and (field['known'] is None or field['known']<start)
         assert all(i in live and live[i][col] is not None for i in field['ids'])
@@ -93,10 +98,25 @@ for col,start in enumerate(['2026-01-01','2026-07-01']):
                 assert i in field['ids'] and field['known']==r['bound']
             elif r['evidence']=='I3-form':
                 section=forms[start+' '+r['priorRef']]
-                assert any(k==i and w+d+l==int(r['tableGames']) for k,w,d,l in section['table'])
+                table = section['table']
+                games = int(r['tableGames'])
+                (_,w,d,l), = [row for row in table if row[0]==i]
+                assert w+d+l==games
+                # Recover the implied prior independently. A promoted
+                # champion must share its former peers' original centre.
+                if not r['cupRefs'] and method!='bridge':
+                    score = (3*w+d)/games
+                    scores = [(3*x+y)/(x+y+z) for _,x,y,z in table]
+                    pct = sum((v<score)+.5*(v==score) for v in scores)/len(scores)
+                    z = NormalDist().inv_cdf(max(.05,min(.95,pct)))
+                    offset = round(audit[start]['spread']*z*games/(games+12))
+                    inferred_centres[r['priorRef']].add(int(r['estimate'])-offset)
+                    movers += r['tier']!=r['priorRef'].split('.')[1]
             else:
                 assert sources[r['priorRef']][0]==i
-                if int(r['tableGames']) and r['evidence']!='AFC25':
+                if r['evidence']=='BRA25':
+                    assert int(r['tableGames'])==brazil[r['priorRef']]
+                elif int(r['tableGames']) and r['evidence']!='AFC25':
                     assert col==1 and int(r['tableGames'])==wdl[r['priorRef']]
         if i in locks:
             assert method=='locked' and float(r['estimate'])==locks[i][col]
@@ -131,6 +151,7 @@ for col,start in enumerate(['2026-01-01','2026-07-01']):
             groups[s,r['host'],r['tier'],r['role'],r['kind'],r['confidence']].append(rating)
     assert seen=={i for i,v in live.items() if v[col] is not None}
     assert len(used)==[194,473][col] and set(used.values())=={2}
+    assert movers>0 and all(len(v)==1 for v in inferred_centres.values()),inferred_centres
     assert r6<=seen
     print(start,len(seen),'expansion keys, all approved cells and dated inputs verified')
 

@@ -22,7 +22,7 @@ dbfile = Path('research/db150/FootballSim-1.5.0.sqlite')
 db = sqlite3.connect(f'file:{dbfile}?mode=ro', uri=True)
 db.row_factory = sqlite3.Row
 starts = ['2026-01-01','2026-07-01']
-inputs = [out/'earlier.py',out/'first-round.csv',out/'evidence.py',out/'backtest.py',out/'wdl.csv',dbfile, out/'results.py', Path('research/db150/revisions.txt')]
+inputs = [out/'entrants.txt',out/'brazil.csv',out/'earlier.py',out/'first-round.csv',out/'evidence.py',out/'backtest.py',out/'wdl.csv',dbfile, out/'results.py', Path('research/db150/revisions.txt')]
 
 def read(path):
     inputs.append(Path(path))
@@ -181,7 +181,7 @@ def build(start,col):
                 host = owners[i]
             if i in deduced:
                 observed,known,table_games,deviation,basis = deduced[i]
-                if not dated:
+                if not dated or basis=='BRA25':
                     host = observed['host']
                     depth = int(observed['tier']) if observed['tier'] else None
                     path = observed['role']
@@ -196,9 +196,17 @@ def build(start,col):
                 # returning club's own earlier table instead of a promotion bonus.
                 if not table_games:
                     code,field = active[i]
-                    host,depth = code.split('.')
+                    host,depth = code.split('.')[:2]
                     depth = int(depth)
                     method,ref,known,basis = 'domestic',code,field['known'],'I3'
+            if i in performances and i in active:
+                assert not table_games
+                table_games,deviation,ref = performances[i]
+                # Preserve the source tier for movers. A destination-tier
+                # centre plus champion form would count promotion twice.
+                depth = int(ref.split('.')[1])
+                basis = 'I3-form'
+                known = '2025-12-31' if col==0 else '2026-06-30'
             # Special pathways have no invented national tier.
             value = prior(host,depth or 1)
             if not depth:
@@ -206,11 +214,6 @@ def build(start,col):
                           'transition':{'jpn_vision23':fallback,'jpn_jfl_cup':3*fallback}.get(r['competition'] if r else '',0)}.get(path,0)
             # Domestic and continental competitions are disjoint. Use a
             # single pooled deviation, with a sample-size penalty for short runs.
-            if i in performances and i in active:
-                assert not table_games
-                table_games,deviation,ref = performances[i]
-                basis = 'I3-form'
-                known = '2025-06-30' if col==0 else '2026-06-30'
             if table_games:
                 value += round(spread*deviation)
             if matches:

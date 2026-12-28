@@ -1,5 +1,66 @@
 {
   "2026-01-01": {
+    "BRA.1": {
+      "code": "bra_seriea",
+      "ids": [
+        "005fdd99270eb9334daf",
+        "0ffb0702749700e8c737",
+        "2799bb1f2cf2af3ab7cc",
+        "3799236a99f62d577798",
+        "41f22779823ae8a00ccd",
+        "4c6de2b1fb967609a31d",
+        "4f6c0bd9b963c90d48ef",
+        "501599b15ed4cdfaea6b",
+        "555d7bac5435a34066ee",
+        "5dc0275f12c641521f26",
+        "6b0c551da59ff3433378",
+        "77e67fd8a1e9a935ec3c",
+        "93f7c0c774b097c65c4b",
+        "9d6562aa120f4e489dac",
+        "9f3264b34bbd88e6c964",
+        "9f87e032359055e1cda7",
+        "c5cb925bcf621668c74f",
+        "cc6e2df5581845414f3d",
+        "e408a303071293d1d87e",
+        "f01e3a0003be54c73e09"
+      ],
+      "known": "2025-12-29",
+      "sources": [
+        "https://ge.globo.com/pi/futebol/noticia/2025/12/29/brasileirao-veja-os-156-clubes-das-series-a-b-c-e-d-em-2026.ghtml",
+        "https://www.cbf.com.br/futebol-brasileiro/noticias/detalhes/competicoes-campeonato-brasileiro-serie-b/cbf-divulga-tabela-detalhada-das-primeiras-rodadas-do-brasileirao-2026"
+      ]
+    },
+    "BRA.2": {
+      "code": "conmebol_bra2",
+      "ids": [
+        "0455a37c7de94a3f5623",
+        "124075343cec978ae409",
+        "1368d27f32426a69d9dc",
+        "192453eecc90ee8f1193",
+        "194751f7df2efa2fb272",
+        "300930ba9b21e553b53d",
+        "374e95399fe836416392",
+        "4ce894103fea8bab1778",
+        "54699a97f038c629d4e9",
+        "5796fb5ce6f07d115419",
+        "627a252174d15306dcbf",
+        "6540a7b846bcad0e26fd",
+        "68b3de940d5969213212",
+        "8dc789b694fd49d84c59",
+        "9381102dd52447bfcb24",
+        "9caefd79bff909227a49",
+        "b9f5a4343e3205d857bb",
+        "cad8ca1eb8401d8b2ac2",
+        "d528c58c360e20c1bab1",
+        "d6c0aea76b8c18bde712"
+      ],
+      "known": "2025-12-29",
+      "sources": [
+        "https://ge.globo.com/pi/futebol/noticia/2025/12/29/brasileirao-veja-os-156-clubes-das-series-a-b-c-e-d-em-2026.ghtml",
+        "https://www.cbf.com.br/futebol-brasileiro/noticias/undefined/portuguesa-x-parnahyba/cbf-divulga-documentos-tecnicos-do-brasileirao-da-serie-b-de-2026",
+        "https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/REC_Brasileiro_Serie_B_2026_85d55b9f72.pdf"
+      ]
+    },
     "KSA.1": {
       "code": "ksa_pro",
       "ids": [
@@ -55,9 +116,338 @@
         "https://www.saff.com.sa/en/championship.php?id=334&round=0&week=1",
         "https://resources.saudi-pro-league.pulselive.com/saudi-pro-league/document/2025/12/16/f84fe428-0de8-4c67-960f-92d4becec022/25-26-SPL-Handbook-MASTER-EN-FV.-16122025-EN-.pdf"
       ]
+    },
+    "MAR.1": {
+      "code": "mar_botola",
+      "ids": [
+        "051f5fedc2fb41dde8df",
+        "0b99cb09d40460c7efc5",
+        "1d52f19f40bb753ca26d",
+        "1e51b26ca0dbb8573dd8",
+        "2f85a466be6b1de0b607",
+        "3a11e320ce47457c87ba",
+        "3a79223cded8ae7ef54a",
+        "53e258709c1166b660c9",
+        "681b127fd67e6bcd5b3d",
+        "78bd7c3e669a23f6aa95",
+        "7a8182c2c1a055857e78",
+        "7b11df5f3b2f64df4283",
+        "c2bb2bb1a1358c9798db",
+        "cb2a9b987d892b2f9352",
+        "d5b76e2a12e319d8a00f",
+        "ed4271ee2a4d12dc7689"
+      ],
+      "known": "2025-09-12",
+      "sources": [
+        "https://fr.hespress.com/441093-botola-resultats-et-suite-du-programme-de-la-1ere-journee.html"
+      ]
+    },
+    "MAR.2": {
+      "code": "mar_t2",
+      "ids": [
+        "049dfa4d7a0d3dcf805d",
+        "07203281d30958a9abb3",
+        "08c7ca4eb829ffab5972",
+        "1569131d111839277708",
+        "2005248d4b63646de52c",
+        "509b56f6abb8d8f98cb5",
+        "51e49520bd73f3a8e153",
+        "5efd9afba9d374c4bcad",
+        "704170238d05100a75d0",
+        "771f90802d3a2a730c8f",
+        "94d274a3bed1f9893bf4",
+        "9a56256203ea751b9166",
+        "9bf416b7fbcbb044f0aa",
+        "9f6403acecf362e5f7e0",
+        "a9f3b9b70d1c624094ac",
+        "f32f4289dae78c97666e"
+      ],
+      "known": "2025-09-26",
+      "sources": [
+        "https://fr.hespress.com/442890-botola-pro-d2-un-coup-denvoi-prometteur-pour-la-saison-2025-2026.html",
+        "https://lessentielinfo.com/sport/56933/",
+        "https://en.wikipedia.org/wiki/2025%E2%80%9326_Botola_Pro"
+      ]
+    },
+    "QAT.1": {
+      "code": "qat_t1",
+      "ids": [
+        "1dff508c6c61e934a641",
+        "42dd7f6aef80446f4d70",
+        "4460905135757eaddedf",
+        "49f6d0b10ef597e5efd5",
+        "75f9cf729cfeecac5e8c",
+        "8ca140df81d8037e3a85",
+        "8eceed5d5f97da590ffd",
+        "929a99ab14fde0157954",
+        "9331c7736ecf88806eb2",
+        "a317513b329c66963054",
+        "b15fc738af9a7c035798",
+        "d1034b8e49e5bc039f65"
+      ],
+      "known": "2025-06-22",
+      "sources": [
+        "https://www.qsl.qa/en/qatar-stars-league-20252026"
+      ]
+    },
+    "QAT.2": {
+      "code": "qat_t2",
+      "ids": [
+        "142b50ae7dfed3feb14d",
+        "4ebed3ae593eb8a487a3",
+        "889cfb17f90192da7c72",
+        "a2246aadd3a021657b1c",
+        "bb6a153d6f8e45c857b9",
+        "c856f49c40e6d7faa316",
+        "edbeca516bd292b8ab13",
+        "f2e482584d80eacd935e"
+      ],
+      "known": "2025-11-06",
+      "sources": [
+        "https://www.qfa.qa/en/news/second-division-al-markhiya-holds-top-spot",
+        "https://www.qfa.qa/en/news/lusail-crowned-second-division-champions-for-first-time",
+        "https://www.qfa.qa/en/news/al-sailiya-crowned-second-division-champions"
+      ]
+    },
+    "THA.1": {
+      "code": "tha_t1",
+      "ids": [
+        "1c23a6f6d0d48e3d005a",
+        "436dc5d436c69cb8f738",
+        "5a7fa0cd1f5b08b4ab54",
+        "72a029211e9a53abbf5c",
+        "733dbd9bf004ab080f84",
+        "a211a0beeaa1c451e2de",
+        "a42a91f6d1b49a0f3ecb",
+        "ad816a83854eb76e68f2",
+        "b03ed70c725a124d6ed8",
+        "bc22bf64771fb390fe06",
+        "cdaba14678ec5c657363",
+        "d17370d9f2fb38106111",
+        "d2205df92825ec63f800",
+        "d8c71b689f14b2c962e9",
+        "ddbb66743e4528d76932",
+        "ebaf66cfe2f80adfc573"
+      ],
+      "known": "2025-07-18",
+      "sources": [
+        "https://thaileague.co.th/v1/documents/59/THA_THAI_LEAGUE_1_2025-26_FIXTURES_MD1-3_.pdf"
+      ]
+    },
+    "THA.2": {
+      "code": "tha_t2",
+      "ids": [
+        "1b68a6219874f7c69b24",
+        "1c7efe0c604e4af64bc7",
+        "1d7ec3cbed38e2f951c5",
+        "30131a7936131641d734",
+        "4c80a03920738c3c7ed1",
+        "4ffd086de7aa89aa1f74",
+        "62cdcdda589c304252e7",
+        "70efb961265faeffb592",
+        "9373c87c25df446c8b6c",
+        "946063845e1be0e39c5d",
+        "9f1606123b69323e2bda",
+        "a3b197a3eb5c9addb9d6",
+        "a9f8fafcd8e069e0ac66",
+        "cda57c9774eefc340700",
+        "cee32b3bf1ff24c1df62",
+        "da0468eae7e1d829f0db",
+        "f1ac6340669ac819c8ff",
+        "fd5086d7dbcfc88be0a3"
+      ],
+      "known": "2025-08-15",
+      "sources": [
+        "https://thaileague.co.th/v1/announcements-index/ไทยลีก-ประกาศโปรแกรมการแข่งขันฟุตบอลลีกอาชีพ-ไทยลีก-2-ฤดูกาล-202526-ในเดือน-สิงหาคม-2025/",
+        "https://www.fathailand.org/news-detail/Cp-Ko",
+        "https://en.wikipedia.org/wiki/2025%E2%80%9326_Thai_League_2"
+      ]
+    },
+    "TUN.1": {
+      "code": "tun_t1",
+      "ids": [
+        "0b1a16a2f3f38e41bc7d",
+        "1ce587a4cc2e5b051641",
+        "383716ec26954a48bad1",
+        "3b16bf7599d8cffcea7e",
+        "3cd3bc4ad807f1177017",
+        "500532becce9d0aaf3f8",
+        "65c439a98146761c839c",
+        "84cf9586c9b545b36701",
+        "8b6ed7a5f1c6d389918a",
+        "a19a4e1d2ae12edbefa8",
+        "a508d0c6bc83e420b209",
+        "a8eeca957e82bdef3e38",
+        "bfd73aa4f58f25952f55",
+        "d708d56adb9c31626bc9",
+        "f78a368da0753aad440f",
+        "f954ace5aed1d0ba1337"
+      ],
+      "known": "2025-07-19",
+      "sources": [
+        "https://www.kawarji.com/actu-93253-ligue-1-programme-de-la-premiere-journee-de-la-saison-2025-2026.html",
+        "https://www.ftf.org.tn/fr/wp-content/uploads/2025/08/REGLEMENTS-GENERAUX-Juillet2025-1.pdf"
+      ]
+    },
+    "TUN.2.a": {
+      "code": "tun_t2",
+      "ids": [
+        "01d261213820f988ff45",
+        "16b5e4e590289c39f3a4",
+        "3566f80a478a28fb681c",
+        "4154847100aec1af1de2",
+        "43cbe4a8162f49c77d20",
+        "5e4c06a2d3b58ffdd8b9",
+        "813c512bf7f22d8243ac",
+        "8aeba7a49b3ca631d7da",
+        "af3a6ca51e5c4d01f046",
+        "b72ad57c18495b1c1e77",
+        "bd7a377b633d4433355c",
+        "c725b8c0c22f13974fd9",
+        "d5cc6812710272e9b3db",
+        "f7da8d2926a42a0b9c38"
+      ],
+      "known": "2025-08-21",
+      "sources": [
+        "https://news.gnet.tn/ligue-2-saison-25-26-voici-la-composition-des-deux-groupes/",
+        "https://www.ftf.org.tn/fr/wp-content/uploads/2025/08/REGLEMENTS-GENERAUX-Juillet2025-1.pdf"
+      ]
+    },
+    "TUN.2.b": {
+      "code": "tun_t2",
+      "ids": [
+        "3444433b813c6f986c9d",
+        "6470c411c285d265fdac",
+        "79fc7efa54102ed43303",
+        "7a16ddb81677172f5f80",
+        "8137661247f5d3ff84bd",
+        "8bdc840e8202283d3970",
+        "99d205678202d4a67579",
+        "ba92bf468db53218ea93",
+        "c8bf5e6df8884d00164b",
+        "caadf2b19fddc931f230",
+        "cdec301faac1224cf8ee",
+        "d23ad25074405806e89c",
+        "d28f91d529ff8784a94e",
+        "e8c3d0647b88d19b93cb"
+      ],
+      "known": "2025-08-21",
+      "sources": [
+        "https://news.gnet.tn/ligue-2-saison-25-26-voici-la-composition-des-deux-groupes/",
+        "https://www.ftf.org.tn/fr/wp-content/uploads/2025/08/REGLEMENTS-GENERAUX-Juillet2025-1.pdf"
+      ]
+    },
+    "UAE.1": {
+      "code": "uae_t1",
+      "ids": [
+        "18259ad48f556b1ff69b",
+        "4ba16b8ae2698fa890e1",
+        "62313095f663a2db0d7d",
+        "62c3bd29a2db34449f12",
+        "781c394c9b3d36f77969",
+        "92f9c9c262b9314c3fa7",
+        "954004d5362e4c6b9bac",
+        "9b935e9d66a05e3ade02",
+        "a6ff265174a46ce68b90",
+        "a981726173595cc0bba5",
+        "afd64ec82e2d69551b37",
+        "bf9d547640075c0585c9",
+        "c56b9fabe3f660d477c5",
+        "e40ca6c32efdf1170792"
+      ],
+      "known": "2025-08-11",
+      "sources": [
+        "https://www.uaeproleague.ae/en/news-and-gallery/adnoc-pro-league-559"
+      ]
+    },
+    "UAE.2": {
+      "code": "uae_t2",
+      "ids": [
+        "010f124f2c8aba8dd812",
+        "038fcf242f1cdb2814c2",
+        "13f4f1c7cc471b39e492",
+        "1797fa6f94b468dd9ff4",
+        "3bd1159837f01c07ca8b",
+        "3f0b4376f56eb41a942f",
+        "60cb2396776442161af9",
+        "6592c80552a9a4121751",
+        "7e2b7518f60efd14e943",
+        "962df962b0f0a9248da6",
+        "97879fbd56c7e2361162",
+        "b526aa9d5ae9994bf1a3",
+        "e8664b6fb0581cfd23a6",
+        "ea14e612a3be179a5ed5",
+        "eb98b083686257c80089"
+      ],
+      "known": "2025-07-10",
+      "sources": [
+        "https://www.emaratalyoum.com/sports/local/2025-07-10-1.1958440",
+        "https://www.rsssf.org/tablesu/uae2026.html"
+      ]
     }
   },
   "2026-07-01": {
+    "BRA.1": {
+      "code": "bra_seriea",
+      "ids": [
+        "005fdd99270eb9334daf",
+        "0ffb0702749700e8c737",
+        "2799bb1f2cf2af3ab7cc",
+        "3799236a99f62d577798",
+        "41f22779823ae8a00ccd",
+        "4c6de2b1fb967609a31d",
+        "4f6c0bd9b963c90d48ef",
+        "501599b15ed4cdfaea6b",
+        "555d7bac5435a34066ee",
+        "5dc0275f12c641521f26",
+        "6b0c551da59ff3433378",
+        "77e67fd8a1e9a935ec3c",
+        "93f7c0c774b097c65c4b",
+        "9d6562aa120f4e489dac",
+        "9f3264b34bbd88e6c964",
+        "9f87e032359055e1cda7",
+        "c5cb925bcf621668c74f",
+        "cc6e2df5581845414f3d",
+        "e408a303071293d1d87e",
+        "f01e3a0003be54c73e09"
+      ],
+      "known": "2025-12-29",
+      "sources": [
+        "https://ge.globo.com/pi/futebol/noticia/2025/12/29/brasileirao-veja-os-156-clubes-das-series-a-b-c-e-d-em-2026.ghtml",
+        "https://www.cbf.com.br/futebol-brasileiro/noticias/detalhes/competicoes-campeonato-brasileiro-serie-b/cbf-divulga-tabela-detalhada-das-primeiras-rodadas-do-brasileirao-2026"
+      ]
+    },
+    "BRA.2": {
+      "code": "conmebol_bra2",
+      "ids": [
+        "0455a37c7de94a3f5623",
+        "124075343cec978ae409",
+        "1368d27f32426a69d9dc",
+        "192453eecc90ee8f1193",
+        "194751f7df2efa2fb272",
+        "300930ba9b21e553b53d",
+        "374e95399fe836416392",
+        "4ce894103fea8bab1778",
+        "54699a97f038c629d4e9",
+        "5796fb5ce6f07d115419",
+        "627a252174d15306dcbf",
+        "6540a7b846bcad0e26fd",
+        "68b3de940d5969213212",
+        "8dc789b694fd49d84c59",
+        "9381102dd52447bfcb24",
+        "9caefd79bff909227a49",
+        "b9f5a4343e3205d857bb",
+        "cad8ca1eb8401d8b2ac2",
+        "d528c58c360e20c1bab1",
+        "d6c0aea76b8c18bde712"
+      ],
+      "known": "2025-12-29",
+      "sources": [
+        "https://ge.globo.com/pi/futebol/noticia/2025/12/29/brasileirao-veja-os-156-clubes-das-series-a-b-c-e-d-em-2026.ghtml",
+        "https://www.cbf.com.br/futebol-brasileiro/noticias/undefined/portuguesa-x-parnahyba/cbf-divulga-documentos-tecnicos-do-brasileirao-da-serie-b-de-2026",
+        "https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/REC_Brasileiro_Serie_B_2026_85d55b9f72.pdf"
+      ]
+    },
     "CHN.1": {
       "code": "chn_csl",
       "ids": [
@@ -111,6 +501,121 @@
         "https://news.southcn.com/node_041c82d55b/3de3d3b93e.shtml",
         "https://qidian.sxtvs.com/timing/share/content/10716800",
         "https://resource.ttplus.cn/publish/app/data/2026/02/04/578670/share1.html"
+      ]
+    },
+    "FIJ.1": {
+      "code": "fij_premier",
+      "ids": [
+        "349606e03f1f7422da70",
+        "5f9ebedcf48be1aaed60",
+        "709477c313b2aaf4e507",
+        "7f172271cae96506500d",
+        "89ca09e445f9e68d9f4a",
+        "abcb1ea3ff85f3acd78c",
+        "bd38f2b5691e9db509a8",
+        "c04d897bb12f4024745a",
+        "d41d3aa4da17f59b9f8f",
+        "f303eac6075049d6e6a2"
+      ],
+      "known": null,
+      "sources": [
+        "https://www.rsssf.org/tablesf/fiji2026.html"
+      ]
+    },
+    "JPN.1": {
+      "code": "jpn_j1",
+      "ids": [
+        "1e3e2e72adb7761500de",
+        "23ccb746c512e93c0b9f",
+        "249cdb1c2c90ab9e28fc",
+        "2dd4a0f5b78c57e53ddf",
+        "42091bb420fd321ff4a0",
+        "4b427fbd52954b7879c7",
+        "6bf30c5a712fc0ed833c",
+        "76847b40902b4813389f",
+        "859d33b3f1311c55154f",
+        "9015629d4ad34671b990",
+        "9901ce18faed945428ee",
+        "a484b589acaedb75b58a",
+        "aedd627dd4559579acbd",
+        "b29b7db610f82c51571b",
+        "c311df8340d51fb881c3",
+        "c94ea927bebca8443783",
+        "d4f22d08d396af737300",
+        "de8380559a15fb1b0b99",
+        "eedf2ba4e885f04b2448",
+        "f43733a9f6b1c17f8243"
+      ],
+      "known": "2025-12-19",
+      "sources": [
+        "https://www.jleague.jp/news/article/32852/?mode=pc",
+        "https://www.jleague.jp/news/article/32304/?mode=pc",
+        "https://aboutj.jleague.jp/corporate//about_competitions/season/",
+        "https://aboutj.jleague.jp/mediaguide/digitalbrochure/jleague_mediahandbook/pageindices/index9.html"
+      ]
+    },
+    "JPN.2": {
+      "code": "jpn_j2",
+      "ids": [
+        "0d4e7469b2252c79395b",
+        "33f8dfbc7fdaba7d29a5",
+        "43c92e82bc9a363c5926",
+        "4943cc7186b6739ed9e1",
+        "4ff5deda440b7008cb0d",
+        "53d6166cd52986edcdd3",
+        "5a6af7cf92e9eb0a6b7a",
+        "5f73573dcb88f70c3553",
+        "670f1146872b6050f269",
+        "6c53fd0af774caeb9bfe",
+        "71ef6ad30aaffeecdfa8",
+        "7348181754c07e98c264",
+        "8b37e7367799e8929588",
+        "9258abf250d26a7140c9",
+        "9d9324b5e26b31d1f1a8",
+        "aaa9bd6e250a283b1fb5",
+        "ab683df9e7466a46bc9c",
+        "c404776bf8b40cde0a15",
+        "cf2402dea5f9addbc859",
+        "f5aaab4c4ff1a6af2a70"
+      ],
+      "known": "2025-12-19",
+      "sources": [
+        "https://www.jleague.jp/news/article/32852/?mode=pc",
+        "https://www.jleague.jp/news/article/32304/?mode=pc",
+        "https://aboutj.jleague.jp/corporate//about_competitions/season/",
+        "https://aboutj.jleague.jp/mediaguide/digitalbrochure/jleague_mediahandbook/pageindices/index9.html"
+      ]
+    },
+    "JPN.3": {
+      "code": "jpn_j3",
+      "ids": [
+        "0f90e4c9c7cdd5842ec8",
+        "1ab2e65988fbbbfa3475",
+        "3339bb2c94c80dc9bb7b",
+        "651da5d9dd090d655306",
+        "73bb5691f2373a4b5a35",
+        "7bb4cf6b7e6e532080a9",
+        "7d86ffea8b4224c8b3d5",
+        "8c1d73e3908af86aefdb",
+        "94f6598afcaca48c6a67",
+        "9c9bdef6d3eb4ac85133",
+        "a5b5d6d99bf4cae697ba",
+        "a5f2c9b38fd1d6b0e037",
+        "a7582fc8401ae66aa2b9",
+        "b01355ebfa9b5bebca96",
+        "b30c2f4a0fbf284e539a",
+        "bbff8bbe7483678827fb",
+        "c3e87c51a338953524c5",
+        "ca13d3187eb123b08094",
+        "d310dd51ab0fcab64e8b",
+        "e8fb2660e34a2437953c"
+      ],
+      "known": "2025-12-19",
+      "sources": [
+        "https://www.jleague.jp/news/article/32852/?mode=pc",
+        "https://www.jleague.jp/news/article/32304/?mode=pc",
+        "https://aboutj.jleague.jp/corporate//about_competitions/season/",
+        "https://aboutj.jleague.jp/mediaguide/digitalbrochure/jleague_mediahandbook/pageindices/index9.html"
       ]
     },
     "KSA.1": {
@@ -174,6 +679,26 @@
         "https://en.wikipedia.org/wiki/2026%E2%80%9327_Saudi_Pro_League"
       ]
     },
+    "NCL.1": {
+      "code": "ncl_super",
+      "ids": [
+        "0952869daf9084a1bea1",
+        "33894f0a9a4888d1b066",
+        "33d6bf3300458f218517",
+        "36966d6e255469c494ac",
+        "519b842ae0134f0d122b",
+        "9f7d802fe272394ebcbd",
+        "ba9b0ebe93f237158f91",
+        "c5c548ccebfbd49c6eae",
+        "d13ea2daa03020698e24",
+        "ed0dd6e9b7daa57c7dc4"
+      ],
+      "known": null,
+      "sources": [
+        "https://www.lnc.nc/article/sports/football/football-la-super-ligue-reprend-le-7-mars-dans-un-format-classique",
+        "https://www.rrb.nc/article/football-le-retour-de-la-super-ligue-le-7-mars"
+      ]
+    },
     "PNG.1": {
       "code": "png_psl",
       "ids": [
@@ -193,6 +718,99 @@
       "known": null,
       "sources": [
         "https://rsssf.org/tablesp/png2026.html"
+      ]
+    },
+    "QAT.1": {
+      "code": "qat_t1",
+      "ids": [
+        "1dff508c6c61e934a641",
+        "42dd7f6aef80446f4d70",
+        "4460905135757eaddedf",
+        "49f6d0b10ef597e5efd5",
+        "75f9cf729cfeecac5e8c",
+        "889cfb17f90192da7c72",
+        "8ca140df81d8037e3a85",
+        "8eceed5d5f97da590ffd",
+        "929a99ab14fde0157954",
+        "9331c7736ecf88806eb2",
+        "b15fc738af9a7c035798",
+        "d1034b8e49e5bc039f65"
+      ],
+      "known": "2026-05-01",
+      "sources": [
+        "https://www.qsl.qa/en/qatar-stars-league-20252026",
+        "https://www.qfa.qa/en/news/lusail-crowned-second-division-champions-for-first-time"
+      ]
+    },
+    "SOL.1": {
+      "code": "sol_s",
+      "ids": [
+        "0179320045e3e2648b8a",
+        "0428c5983a16b77a40df",
+        "1fcfbe096a34c8e79895",
+        "253ec2154500d8c10a08",
+        "287782427e0b024b54b0",
+        "679280a37ed66503048f",
+        "7dbbcac572b814118548",
+        "9ff71b5c4304f632558a",
+        "e1dfb794e995dc2a89f1",
+        "f26e9ec6366fe310b536"
+      ],
+      "known": null,
+      "sources": [
+        "https://www.siff.com.sb/siff-s-league-2026-season-set-to-kick-off-in-june.htm"
+      ]
+    },
+    "THA.1": {
+      "code": "tha_t1",
+      "ids": [
+        "1b68a6219874f7c69b24",
+        "4c80a03920738c3c7ed1",
+        "5a7fa0cd1f5b08b4ab54",
+        "72a029211e9a53abbf5c",
+        "733dbd9bf004ab080f84",
+        "a211a0beeaa1c451e2de",
+        "a42a91f6d1b49a0f3ecb",
+        "ad816a83854eb76e68f2",
+        "b03ed70c725a124d6ed8",
+        "bc22bf64771fb390fe06",
+        "d17370d9f2fb38106111",
+        "d2205df92825ec63f800",
+        "d8c71b689f14b2c962e9",
+        "da0468eae7e1d829f0db",
+        "ddbb66743e4528d76932",
+        "ebaf66cfe2f80adfc573"
+      ],
+      "known": "2026-05-23",
+      "sources": [
+        "https://thaileague.co.th/v1/documents/59/THA_THAI_LEAGUE_1_2025-26_FIXTURES_MD1-3_.pdf",
+        "https://en.wikipedia.org/wiki/2025%E2%80%9326_Thai_League_2",
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Thai_League_1"
+      ]
+    },
+    "UAE.1": {
+      "code": "uae_t1",
+      "ids": [
+        "18259ad48f556b1ff69b",
+        "4ba16b8ae2698fa890e1",
+        "781c394c9b3d36f77969",
+        "7e2b7518f60efd14e943",
+        "92f9c9c262b9314c3fa7",
+        "954004d5362e4c6b9bac",
+        "9b935e9d66a05e3ade02",
+        "a6ff265174a46ce68b90",
+        "a981726173595cc0bba5",
+        "afd64ec82e2d69551b37",
+        "bf9d547640075c0585c9",
+        "c56b9fabe3f660d477c5",
+        "e40ca6c32efdf1170792",
+        "ea14e612a3be179a5ed5"
+      ],
+      "known": "2026-06-04",
+      "sources": [
+        "https://www.uaeproleague.ae/en/news-and-gallery/adnoc-pro-league-559",
+        "https://www.rsssf.org/tablesu/uae2026.html",
+        "https://sharjah24.ae/en/articles/2026/06/04/d41"
       ]
     }
   }

@@ -85,6 +85,19 @@ def evidence(db,allocations,asia):
                 record(r,{'JAM':'2026-05-31','MDV':'2026-06-25','VIE':'2026-06-16'}[host],host)
 
     tables = defaultdict(list)
+    # Participant lists, not final standings. Keep these independent of
+    # June results even when the same team also has a complete WDL panel.
+    for ref in (base/'entrants.txt').read_text().splitlines():
+        r = obs[ref]
+        assert r['edition']==JAN and r['competition'].startswith(('GER.6.','ITA.5.'))
+        record(r,'2025-12-31','entrants')
+    with (base/'brazil.csv').open() as f:
+        for row in csv.DictReader(f):
+            r = obs[row['ref']]
+            assert r['edition']=='2025' and r['host']=='BRA'
+            assert db.execute('select name from club where id=?',(r['club_id'],)).fetchone()[0]==row['name']
+            record(r,'2025-12-31','BRA25')
+            tables[r['competition'],''].append((r,*[int(row[k]) for k in ['played','wins','draws','losses']]))
     with (base/'wdl.csv').open() as f:
         for row in csv.DictReader(f):
             r = obs[row['ref']]
@@ -168,12 +181,14 @@ def domestic_form(data,start):
         if date!=start:
             continue
         rows = section['table']
-        games = 9 if code=='PNG.1' else 34
-        assert len(rows)==(12 if code=='PNG.1' else 18)
+        assert section['source'].startswith('https://') and len(rows)>=6
+        expected = {'PNG.1':{9},'FIJ.1':{11},'NCL.1':{9},'SOL.1':{10,11}}.get(code,{2*(len(rows)-1)})
+        assert {w+d+l for i,w,d,l in rows}==expected
+        assert all(min(w,d,l)>=0 for i,w,d,l in rows)
         assert sum(w-l for i,w,d,l in rows)==0 and sum(d for i,w,d,l in rows)%2==0
-        assert all(w+d+l==games for i,w,d,l in rows)
-        scores = [3*w+d for i,w,d,l in rows]
-        for (i,*_),v in zip(rows,scores):
+        scores = [(3*w+d)/(w+d+l) for i,w,d,l in rows]
+        for (i,w,d,l),v in zip(rows,scores):
+            games = w+d+l
             if i is None:
                 continue  # no verified opening ID. Retain only as percentile denominator
             rank = (sum(x<v for x in scores)+scores.count(v)/2)/len(scores)
