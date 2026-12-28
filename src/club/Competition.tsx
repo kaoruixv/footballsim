@@ -410,6 +410,7 @@ export function Matches({edition:e,state,detailed,act,playable,focus,busy,editor
       return <div className="fm-card rounded-md border p-2" key={f.id}>
         <MatchCard fixture={f} clubs={e.clubs} select={openMatch}/>
         {first&&f.score&&<p className="px-2 pt-1 text-xs text-muted">Aggregate {first.ag+f.score.hg} – {first.hg+f.score.ag}</p>}
+        {f.awayGoalsRule&&<p className="px-2 pt-1 text-xs text-muted">Away goals decide a level aggregate; penalties if still tied.</p>}
         {f.drawWinner&&<p className="px-2 pt-1 text-xs text-muted"><ClubLink club={e.clubs[f.drawWinner]}/> advances if level{f.noExtraTime?' on aggregate':' after extra time'}.</p>}
         {f.score?.regulation&&<p className="px-2 pt-1 text-xs text-muted">After extra time · 90 min {f.score.regulation.join(' – ')}</p>}
         {f.winner&&<p className="px-2 pt-1 text-xs text-accent-ink">Tie winner · <ClubLink club={e.clubs[f.winner]}/></p>}

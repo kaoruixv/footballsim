@@ -10,6 +10,29 @@ try{
   const opts={domesticVersion:defaultDomesticVersion,domesticPolicy:'selective-v9',fixturePolicy:'future-template-v1'}
   const jan='2026-01-01',jul='2026-07-01'
   const db=new ClubDatabase()
+  {
+    const selection=resolveSelection({'EGY.Cup':'background'},jan)
+    selection['CAF.cc']='background'
+    const packs=await db.load(jan,selection),cup=packs.find(p=>p.competition==='CAF.cc')
+    const initial=create(packs,73,selection,opts)
+    const finish=apply(initial,{type:'advance',through:'2026-06-30'})
+    const source=finish.editions.find(e=>e.competition==='EGY.Cup'&&e.season==='2025-26')
+    assert(source?.complete&&source.champion)
+    const cal=new Calendar(finish);cal.editions.push(...finish.editions)
+    const members=Object.keys(source.clubs)
+    const plan={competition:'CAF.cc',year:2027,confederation:'CAF',policy:'explicit-frozen-scenario',expected:1,ruleSource:'QA only; no inferred official allocation',
+      pools:[{id:'egypt-cup',kind:'cup',association:'EGY',members,expected:32,complete:true,source:'EFA November bracket'}],
+      slots:[{stage:'regional',pool:'egypt-cup',rank:1,source:'Egypt Cup champion',passDown:false}],
+      domestic:{'egypt-cup':{competition:'EGY.Cup',season:'2025-26',result:'champion'}}}
+    assert.equal(resolveContinentalAccess(cal,cup,plan)?.[0].club,source.champion)
+    assert.equal(resolveContinentalAccess(cal,cup,{...plan,year:2026}),undefined)
+    assert.equal(resolveContinentalAccess(cal,cup,{...plan,excluded:[source.champion]}),undefined)
+    assert.equal(resolveContinentalAccess(cal,cup,{...plan,licensed:members.filter(id=>id!==source.champion)}),undefined)
+    assert.equal(resolveContinentalAccess(cal,cup,{...plan,pools:[{...plan.pools[0],members:members.slice(1),expected:31}]}),undefined)
+    const before=new Calendar(initial);before.editions.push(...initial.editions)
+    assert.equal(resolveContinentalAccess(before,cup,plan),undefined)
+    console.log('PASS Egypt Cup actual champion to explicit CAF Confederation Cup route, cutoff and licence gates')
+  }
   // QA-only frozen other-country entrants: not a 2028 access-list claim.
   const settings=resolveSelection({'BRA.2':'detailed'},jan)
   settings['CONM.lib']='background'

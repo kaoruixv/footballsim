@@ -58,6 +58,17 @@ export function resolveContinentalAccess(cal:Calendar,p:Pack,plan:Access){
      pools.push(order)
      continue
    }
+   if(link.competition==='EGY.Cup'){
+     const cutoff=(plan.year-1)+'-07-01'
+     if(plan.confederation!=='CAF'||plan.competition!=='CAF.cc'||pool.kind!=='cup'||pool.association!=='EGY'||
+        link.result!=='champion'||!cal.input.settings[link.competition]||source.season!=='2025-26'||
+        Number(link.season.slice(0,4))+1>=plan.year||source.fixtures.some(f=>f.counts&&f.date>=cutoff)||
+        pool.expected!==32||pool.members.length!==32||Object.keys(source.clubs).length!==32||
+        new Set(pool.members).size!==32||!pool.members.every(id=>source.clubs[id]&&cal.clubs[id]?.association==='EGY'&&
+          (!affiliations[id]||affiliations[id]==='CAF'))||source.fixtures.length!==31||
+        source.fixtures.find(f=>f.stage==='final')?.winner!==source.champion)return
+     for(const id of pool.members)affiliations[id]='CAF'
+   }
    if(link.result==='pool'||link.competition==='USA.1'||['shield','conference-winner','mls-qualifiers'].includes(link.result))return
    if(apertura){
      const cutoff=season(plan.competition,plan.year).length===4?plan.year+'-01-01':(plan.year-1)+'-07-01'

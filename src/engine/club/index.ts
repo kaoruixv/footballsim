@@ -33,6 +33,7 @@ import { check, playMatch, strength, validateScore, supportedScoringPolicy } fro
 import type { Command, Edition, Fixture, Inputs, Options, Pack, Settings, Start, State } from './types'
 
 import {conferenceRule,refillWales,settleFeeders} from './feeders'
+import {settleCafPools,settleTunisiaPools} from './cafPools'
 import {transitionRegions} from './regionalliga'
 import {promotable} from './eligibility'
 import {openPool,poolOrder,type RatingAt} from './pools'
@@ -245,6 +246,7 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
   }
   const domestic = packs.filter(p => cupRule(p.competition) || ['ENG.FA', 'ENG.EFL'].includes(p.competition))
   const opening = rulesFor(initialWinter)
+  for(const p of packs)check(!opening[p.competition]?.feederOnly||settings[p.competition]==='database-only','CAF regional tiers are feeder only')
   const fields = new Map<string, string[]>()
   const reserveVacancies = new Set<string>()
   const summers = new Map<number, Map<string, Edition>>()
@@ -356,7 +358,7 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
            code==='GER.3'||code.startsWith('GER.4.')||code==='NED.2'||code==='NED.3'||
            revisedFederations(options.domesticPolicy)&&(code==='GRE.2'||code==='GRE.2.a'&&regionalPolicy(options.domesticPolicy)||code==='KAZ.2'||code.startsWith('KAZ.3.')||code.startsWith('SCO.5.')))&&
           !!rule.size&&ids.length!==rule.size&&ids.length>=2
-        const format=vacant?{...rule,size:ids.length}:rule
+        const format=vacant||rule.feederOnly?{...rule,size:ids.length}:rule
         const unified=code==='GRE.2.a'&&regionalPolicy(options.domesticPolicy)&&fields.get('GRE.2.b')?.length===0
         const e=settings[code]==='database-only'
           ? openPool(cal,p,ids,y,format,first,rating)
@@ -392,6 +394,7 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
         else if(ids.length===rules[code]?.size)reserveVacancies.delete(code)
       }
       if(feederPolicy(options.domesticPolicy)&&!summer)settleFeeders(cal,leagues,fields,y,rating)
+      if(options.domesticPolicy==='selective-v9'&&!summer){settleCafPools(cal,leagues,fields,y,rating);settleTunisiaPools(cal,leagues,fields)}
       if(auditedPolicy(options.domesticPolicy)&&!summer&&y===2027)transitionRegions(cal,leagues,fields)
       if(!summer)redraw(cal,leagues,fields,y)
       if(!summer)recycleOberliga(cal,leagues)

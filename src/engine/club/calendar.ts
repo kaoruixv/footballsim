@@ -433,10 +433,10 @@ export class Calendar {
     }, first)
     if (last.winner) return { winner: last.winner, loser: last.winner === home ? away : home }
   }
-  round(e: Edition, stage: string, pairs: Pairing[], date: string, legs = 1, neutral = false, directKicks = false, returnDate?:string) {
+  round(e: Edition, stage: string, pairs: Pairing[], date: string, legs = 1, neutral = false, directKicks = false, returnDate?:string, awayGoalsRule=false) {
     unique(pairs.flatMap(p => [p.home, p.away]), stage)
     const results = pairs.map(({ home, away }, i) => this.tie(e, stage, home, away, date, legs, neutral,
-      stage + '.' + (i + 1), returnDate, directKicks))
+      stage + '.' + (i + 1), returnDate, directKicks,undefined,false,awayGoalsRule))
     if (results.every(r => !!r)) return results.map(r => r!.winner)
   }
 }

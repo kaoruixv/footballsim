@@ -19,14 +19,15 @@ try{
   for(const start of [jan,jul]){
     assert(generatedEntries(start,true).some(e=>e.competition===code))
     assert(!generatedEntries(start,false).some(e=>e.competition===code))
-    const selection=resolveSelection({'RSA.1':'detailed','ANG.1':'background',...(start===jan?{'TAN.1':'background'}:{})},start)
+    const selection=resolveSelection({'RSA.1':'detailed','ANG.1':'background','GHA.1':'background','ALG.1':'background',...(start===jan?{'TAN.1':'background'}:{})},start)
     assert.equal(selection[code],'background')
+    assert.equal(selection['RSA.MTN8'],'background')
     assert(!resolveSelection({'UEFA.cl':'background'},start)[code])
     const packs=await db.load(start,selection)
     const initial=create(packs,73,selection,opts)
     const end=apply(initial,{type:'advance',through:'2029-06-30'})
     const anchors=start===jul?['2026-27','2027-28','2028-29']:['2027-28','2028-29']
-    if(start===jan){for(const season of ['2025-26','2026-27']){const e=ed(end,code,season);assert(e.deferred&&!e.champion&&!e.fixtures.length)}}
+    if(start===jan){const archive=ed(end,code,'2025-26');assert(archive.complete&&archive.fixtures.length===15&&archive.fixtures.every(f=>f.source==='historical'));assert.equal(archive.champion,'e6be7245bedc7ae4ef7a');const e=ed(end,code,'2026-27');assert(e.deferred&&!e.champion&&!e.fixtures.length)}
     for(const season of anchors){
       const e=ed(end,code,season);assert(e.complete&&e.champion)
       const league=ed(end,'RSA.1',season)
@@ -40,6 +41,23 @@ try{
       assert.equal(e.fixtures.find(f=>f.stage==='final').winner,e.champion)
       assert(e.fixtures.find(f=>f.stage==='final').neutral)
     }
+        for(const host of ['ALG','ANG','GHA']){
+      const opening=ed(end,host+'.Supercup',start===jan?'2025-26':'2026-27')
+      assert(opening.complete&&opening.champion&&opening.fixtures.length===1)
+      if(start===jan&&host!=='ALG')assert.equal(opening.fixtures[0].source,'historical')
+      if(start===jan&&host==='ALG')assert.equal(opening.fixtures[0].date,'2026-01-17')
+      assert(ed(end,host+'.Supercup','2027-28').deferred)
+    }
+    const mtn=ed(end,'RSA.MTN8',start===jan?'2025-26':'2026-27')
+    assert(mtn.complete&&mtn.champion&&mtn.fixtures.length===9)
+    if(start===jan){assert(mtn.fixtures.every(f=>f.source==='historical'));assert.equal(mtn.champion,'e6be7245bedc7ae4ef7a')}
+    for(const season of anchors){
+      const e=ed(end,'RSA.MTN8',season)
+      assert(e.complete&&e.fixtures.length===9)
+      assert.deepEqual(['QF','SF','final'].map(s=>e.fixtures.filter(f=>f.stage===s).length),[4,4,1])
+      assert(e.fixtures.filter(f=>f.leg===2).every(f=>f.awayGoalsRule&&f.directKicks&&!f.score.regulation))
+      assert(e.fixtures.find(f=>f.stage==='final').neutral)
+    }
     for(const host of start===jan?['ANG','TAN']:['ANG']){
       const e=ed(end,host+'.1','2027-28');assert(e.complete&&e.champion&&e.table.length===16)
       assert(e.table.every(r=>r.played===30));assert(e.fixtures.every(f=>f.source!=='historical'))
@@ -49,4 +67,71 @@ try{
     assert.deepEqual(apply(apply(initial,{type:'advance',through:'2028-06-30'}),{type:'advance',through:'2029-06-30'}).editions,end.editions)
     console.log('PASS',start,'CAF reviewed fields, cup seeding, rollover, no invented history, qualification standings and save replay')
   }
+  assert(generatedEntries(jan,true).some(e=>e.competition==='EGY.Cup'))
+  assert(!generatedEntries(jul,true).some(e=>e.competition==='EGY.Cup'))
+  assert(!resolveSelection({'EGY.1':'background'},jul)['EGY.Cup'])
+  const egyptSelection=resolveSelection({'EGY.Cup':'detailed'},jan)
+  const egyptPacks=await db.load(jan,egyptSelection)
+  const egyptInitial=create(egyptPacks,73,egyptSelection,opts)
+  const egyptOpening=ed(egyptInitial,'EGY.Cup','2025-26')
+  assert.equal(egyptOpening.fixtures.filter(f=>f.source==='historical').length,18)
+  assert.equal(Object.keys(egyptOpening.clubs).length,32)
+  assert.equal(egyptOpening.fixtures.filter(f=>f.stage==='R32').length,16)
+  assert.equal(egyptOpening.fixtures.find(f=>f.home==='70f4030d7eb6ccd441a9').winner,'d6652addcd19da1726e9')
+  assert(!egyptOpening.champion)
+  const egyptEnd=apply(egyptInitial,{type:'advance',through:'2027-06-30'})
+  const egyptFinal=ed(egyptEnd,'EGY.Cup','2025-26')
+  assert(egyptFinal.complete&&egyptFinal.champion)
+  assert.deepEqual(['R32','R16','QF','SF','final'].map(stage=>egyptFinal.fixtures.filter(f=>f.stage===stage).length),[16,8,4,2,1])
+  assert.equal(egyptFinal.fixtures.filter(f=>f.source==='historical').length,18)
+  assert(egyptFinal.fixtures.filter(f=>f.source!=='historical').every(f=>f.date>=jan))
+  assert(ed(egyptEnd,'EGY.Cup','2026-27').deferred)
+  clubEngine.validate(JSON.parse(JSON.stringify(egyptEnd)),egyptEnd.start,egyptEnd.settings)
+  assert.deepEqual(apply(apply(egyptInitial,{type:'advance',through:'2026-06-30'}),{type:'advance',through:'2027-06-30'}).editions,egyptEnd.editions)
+  console.log('PASS Egypt Cup official opening bracket, historical 18 matches, progression and save replay')
+  const {playMatch}=await server.ssrLoadModule('/src/engine/club/match.ts')
+  const clubs={a:{id:'a',name:'A',association:'RSA',elo:1500},b:{id:'b',name:'B',association:'RSA',elo:1500}}
+  const first={id:'leg1',home:'b',away:'a',tie:'SF.1',score:{hg:1,ag:1},source:'simulated'}
+  const f={id:'leg2',home:'a',away:'b',tie:'SF.1',firstLeg:'leg1',deciding:true,directKicks:true,awayGoalsRule:true,source:'scheduled',date:'2026-09-05',counts:true}
+  assert.equal(playMatch(f,clubs,73,'test',{},false,first,{hg:0,ag:0}).winner,'a')
+  assert.equal(playMatch(f,clubs,73,'test',{},false,first,{hg:2,ag:2}).winner,'b')
+  assert(playMatch(f,clubs,73,'test',{},false,first,{hg:1,ag:1}).score.kicks)
+  const gs=['GHA.2.1a','GHA.2.1b','GHA.2.2','GHA.2.3']
+  const ns=['NGA.2.a','NGA.2.b','NGA.2.c','NGA.2.d']
+  const es=['EGY.3.1a','EGY.3.1b','EGY.3.2a','EGY.3.2b','EGY.3.3a','EGY.3.3b']
+  const selection=resolveSelection({'GHA.1':'background','EGY.1':'background','EGY.3.1a':'detailed','NGA.1':'background'},jan)
+  for(const code of [...gs,...es,...ns])assert.equal(selection[code],'database-only')
+  const packs=await db.load(jan,selection)
+  assert.deepEqual(gs.map(c=>Object.keys(packs.find(p=>p.competition===c).clubs).length),[8,8,16,16])
+  assert.deepEqual(es.map(c=>Object.keys(packs.find(p=>p.competition===c).clubs).length),[14,14,15,14,14,15])
+  assert.deepEqual(ns.map(c=>Object.keys(packs.find(p=>p.competition===c).clubs).length),[9,10,8,7])
+  assert(packs.find(p=>p.competition==='EGY.3.3b').clubs['27a22ea285ee93d7b7a1'])
+  const initial=create(packs,73,selection,opts)
+  const end=apply(initial,{type:'advance',through:'2029-07-01'})
+  for(const [target,groups] of [['GHA.1',gs],['EGY.2',es],['NGA.1',ns]]){
+    for(const code of groups){
+      const opening=ed(end,code,'2025-26')
+      assert(opening.deferred&&!opening.movements.length)
+    }
+    for(let y=2026;y<=2028;y++){
+      const season=y+'-'+String(y+1).slice(-2),next=(y+1)+'-'+String(y+2).slice(-2)
+      const upper=ed(end,target,season),following=ed(end,target,next)
+      const pools=groups.map(c=>ed(end,c,season)),after=groups.map(c=>ed(end,c,next))
+      assert(pools.every(e=>!e.table&&!e.champion&&!e.fixtures.length))
+      const up=pools.flatMap(e=>e.movements.filter(m=>m.kind==='promotion'))
+      const down=upper.movements.filter(m=>m.kind==='relegation'&&groups.includes(m.target))
+      assert.equal(up.length,target==='NGA.1'?4:3)
+      assert.equal(down.length,target==='NGA.1'||target==='EGY.2'&&y===2026?4:3)
+      for(const m of up)assert(following.clubs[m.club]&&!after.some(e=>e.clubs[m.club]))
+      for(const m of down)assert(!following.clubs[m.club]&&after.find(e=>e.competition===m.target).clubs[m.club])
+      const ids=[...Object.keys(following.clubs),...after.flatMap(e=>Object.keys(e.clubs))]
+      assert.equal(new Set(ids).size,ids.length)
+    }
+  }
+  clubEngine.validate(JSON.parse(JSON.stringify(end)),end.start,end.settings)
+  assert.deepEqual(apply(apply(initial,{type:'advance',through:'2028-06-30'}),{type:'advance',through:'2029-07-01'}).editions,end.editions)
+  const restricted=create(packs,73,selection,{...opts,regulations:{'GHA.1/2026-27':{promotionLicensed:[]},'EGY.2/2026-27':{promotionLicensed:[]},'NGA.1/2026-27':{promotionLicensed:[]}}})
+  const blocked=apply(restricted,{type:'advance',through:'2027-07-01'})
+  for(const c of [...gs,...es,...ns])assert(!ed(blocked,c,'2026-27').movements.length)
+  console.log('PASS Ghana, Egypt and Nigeria verified regional pools, geographic exchanges, licensing hold, rollover and save replay')
 }finally{globalThis.fetch=original;await server.close()}

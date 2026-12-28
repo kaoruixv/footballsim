@@ -54,7 +54,9 @@ export function promotable(cal:Calendar,e:Edition,id:string,to:string,fields?:Ma
   if ((cal.input.options.domesticVersion??0)<2) return senior(e.clubs[id])
   if(cal.c45) {
     const admin=cal.regulation(e.competition,e.season)
-    if(admin?.excluded?.includes(id)||admin?.forceDown?.includes(id)) return false
+    if(admin?.excluded?.includes(id)||admin?.forceDown?.includes(id)||admin?.promotionLicensed&&!admin.promotionLicensed.includes(id)) return false
+    const destination=cal.regulation(to,e.season)
+    if(destination?.promotionLicensed&&!destination.promotionLicensed.includes(id))return false
   }
   if(reserveRulesEnabled(cal.input.options)) {
     if(!reserveTeam(e.clubs[id],cal.input.options))return true

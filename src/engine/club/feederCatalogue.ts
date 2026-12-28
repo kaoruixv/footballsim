@@ -36,7 +36,7 @@ export function feederCatalogue(input:Inputs) {
     add('NIR.3','NIR.3',[members.conference.filter(n=>n==='Rosario YC'||n==='St James Swifts')])
     for(const [i,zone] of ['north','south'].entries())
       add('WAL.3.'+zone,'WAL.2.cymru-'+zone,[members.wales[i]])
-  }else add('NIR.3','NIR.2',[members.conference])
+  }else if(!input.packs.some(p=>p.competition==='NIR.3'))add('NIR.3','NIR.2',[members.conference])
   if(input.options.qualificationPolicy==='annex-v3'){
     for(const host of ['CRO','UKR','SWE','ROU','TUR']){
       if(!input.settings[host+'.Cup'])continue

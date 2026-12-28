@@ -58,6 +58,7 @@ export type Promotion = {
 }
 export type LeagueRule = Ranking & {
   calendar: 'summer' | 'winter'; legs?: number; size?: number
+  feederOnly?: boolean; feederTarget?: string
   split?: { chanceLiga?:boolean; regularRank?:boolean; positions?:number[][]; sizes: number[]; legs: number | number[]; carry: Carry | Carry[]; knockout?: number }
   provisional?: boolean; championship?: 'neutralSix' | 'seededFour' | 'four' | 'tie' | 'periods' | 'titlePool' | 'placement' | 'greekTie' | 'mexican' | 'mls' | 'uslc' | 'usl1' | 'nextpro' | 'chinaRegional'; regionalGroups?:string[][]; relegationTie?: number
   interzone?: string; playout?: { bottom:number; gap:number }; excludeAnnulled?: boolean; opens?: string; closes?: string
@@ -138,6 +139,7 @@ export type Options = MatchOptions & {
     promotionAdmissions?: string[]
     // Dated confirmation of the exceptional JFL expansion.
     feederExpansion?: true
+    promotionLicensed?: string[]
     // R3-approved season-specific exception. An absent winner is never inferred.
     qualificationNomination?: {source:string;cup?:import('./qualification').CupOutcome;lastRoute?:import('./qualification').CupOutcome}
     registryField?: import('./registryRules').RegistryField

@@ -42,6 +42,7 @@ export function expansionRules(start:Start,year?:number):Record<string,LeagueRul
   }
   if(year!==undefined&&year>(start==='2026-01-01'?2026:2027)&&rules['KOR.1'])koreaFields(rules,14,15)
   if(year!==undefined&&year>=2027&&rules['USA.1'])rules['USA.1']={...rules['USA.1'],calendar:'winter',opens:'07-17',closes:'04-30'}
+  if(year!==undefined&&year>=2027&&rules['CRO.3']?.promotion)rules['CRO.3'].promotion.challenge=true
   return rules
 }
 export function expansionEntries(start:Start):Catalogue['competitions']{
@@ -58,6 +59,7 @@ export function expansionPack(start:Start,code:string):Pack|undefined{
     releaseReady:false,source:'reviewed research membership',rules:{sources:f.sources,note:f.note},
     clubs:Object.fromEntries(f.clubs.map(c=>[c.id,{...c,elo:null}])),estimates:{},results:structuredClone(f.results??[]),details:[]}
 }
+export function isFeederOnly(code:string){return Object.values(fields).some(anchor=>anchor[code]?.rule.feederOnly)}
 export function isExpansionLeague(code:string,start:Start){return Object.hasOwn(fields[start],code)}
 export function expansionNote(code:string,start:Start){return fields[start][code]?.note}
 

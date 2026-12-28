@@ -1050,6 +1050,667 @@
       "tier": 2,
       "title": "Egyptian Second Division A"
     },
+    "EGY.3.1a": {
+      "associationName": "Egypt",
+      "clubs": [
+        {
+          "association": "EGY",
+          "id": "08683c326b4790583394",
+          "name": "الأقصر"
+        },
+        {
+          "association": "EGY",
+          "id": "126f0cf20bbe8ee5dbe1",
+          "name": "طهطا"
+        },
+        {
+          "association": "EGY",
+          "id": "1547fc2ee928ce1121f7",
+          "name": "المراغة"
+        },
+        {
+          "association": "EGY",
+          "id": "2382916a91745c50c59e",
+          "name": "شبان قنا"
+        },
+        {
+          "association": "EGY",
+          "id": "3613c0e7ce5a8ed0ae78",
+          "name": "الألومنيوم"
+        },
+        {
+          "association": "EGY",
+          "id": "4276956c80f32f9cadd3",
+          "name": "سوهاج"
+        },
+        {
+          "association": "EGY",
+          "id": "47eefc1179f9159d6e5c",
+          "name": "النصر للتعدين"
+        },
+        {
+          "association": "EGY",
+          "id": "4f3b7929ea2b51ec6b68",
+          "name": "البداري"
+        },
+        {
+          "association": "EGY",
+          "id": "5fdea5454252027e4adf",
+          "name": "قوص"
+        },
+        {
+          "association": "EGY",
+          "id": "66286713b5c66adac18d",
+          "name": "المدينة المنورة"
+        },
+        {
+          "association": "EGY",
+          "id": "7c9f9380d8869899ac03",
+          "name": "قفط"
+        },
+        {
+          "association": "EGY",
+          "id": "b1025fe550aacfc7c802",
+          "name": "مكادي"
+        },
+        {
+          "association": "EGY",
+          "id": "f80206b61e4a374cb1cd",
+          "name": "ساحة سوهاج"
+        },
+        {
+          "association": "EGY",
+          "id": "fa8f69669330bcb5326c",
+          "name": "إدفو"
+        }
+      ],
+      "code": "EGY.3.1a",
+      "expected": 14,
+      "knownBy": "2025-09-20",
+      "note": "Verified opening membership. Feeder-only seeded projection, not a historical table. Later registration and licence decisions are not inferred. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "role": "feeder",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-24",
+        "feederOnly": true,
+        "feederTarget": "EGY.2",
+        "legs": 2,
+        "opens": "09-01",
+        "provisional": true,
+        "size": 14
+      },
+      "season": "2025-26",
+      "sourceCompetition": "egy_t3",
+      "sources": [
+        "https://efa.eg/ar/الأخبار/اعتماد-نظام-المسابقات-بالموسم-الجديد-2025-2026/",
+        "https://www.efa.eg/media/r3tiwnxt/شروط-القسم-الثاني-ب-موسم-2025-2026-1.pdf",
+        "https://www.filgoal.com/articles/509650",
+        "https://www.almasryalyoum.com/news/details/4312882",
+        "https://www.dostor.org/5632274",
+        "https://www.cairo24.com/2459496",
+        "https://www.almasryalyoum.com/news/details/3488700",
+        "https://www.almasryalyoum.com/news/details/3493912",
+        "https://www.masrawy.com/sports/sports_news/details/2025/9/10/2851478",
+        "https://efa.com.eg/media/2jxfrz5v/جدول-الدوري-العام-القسم-الثاني-المجموعة-الثانية-ب-موسم-2025-2026.pdf",
+        "https://efa.com.eg/ar/الأخبار/إعادة-قرعة-المجموعة-الثالثة-أ-بدوري-القسم-الثاني-ب/",
+        "https://efa.com.eg/media/laddkxh1/جدول-القسم-الثاني-المجموعة-الثانية-ا-موسم-2025-2026-1.pdf"
+      ],
+      "tier": 3,
+      "title": "Second Division B – Group 1A"
+    },
+    "EGY.3.1b": {
+      "associationName": "Egypt",
+      "clubs": [
+        {
+          "association": "EGY",
+          "id": "0a90b2eac843b3aac09b",
+          "name": "شباب طامية"
+        },
+        {
+          "association": "EGY",
+          "id": "4b6ede3e46ddcf754de4",
+          "name": "ناصر الفكرية"
+        },
+        {
+          "association": "EGY",
+          "id": "578c8cca802cfe959c9d",
+          "name": "جولدن جيت"
+        },
+        {
+          "association": "EGY",
+          "id": "6c89a2b788089b46a92d",
+          "name": "المنيا"
+        },
+        {
+          "association": "EGY",
+          "id": "869e0b6600eed9e50321",
+          "name": "الفيوم"
+        },
+        {
+          "association": "EGY",
+          "id": "88357300b88da5db3279",
+          "name": "تيم إف سي"
+        },
+        {
+          "association": "EGY",
+          "id": "abc713f2ec711a9ea8fc",
+          "name": "مصر للمقاصة"
+        },
+        {
+          "association": "EGY",
+          "id": "b099c1e8606ce85dc179",
+          "name": "كاسكادا"
+        },
+        {
+          "association": "EGY",
+          "id": "b4b94e06ea966d5fa4b8",
+          "name": "تليفونات بني سويف"
+        },
+        {
+          "association": "EGY",
+          "id": "bc92c1360fafcff8b82d",
+          "name": "ملوي"
+        },
+        {
+          "association": "EGY",
+          "id": "d33214d1055077fe12ec",
+          "name": "بني مزار"
+        },
+        {
+          "association": "EGY",
+          "id": "d941b568c27289d42a6a",
+          "name": "سيلا"
+        },
+        {
+          "association": "EGY",
+          "id": "e3d6c8100a317ffdd772",
+          "name": "الإعلاميين"
+        },
+        {
+          "association": "EGY",
+          "id": "efbcb8606b7cb0799ae1",
+          "name": "نجوم مصر"
+        }
+      ],
+      "code": "EGY.3.1b",
+      "expected": 14,
+      "knownBy": "2025-09-20",
+      "note": "Verified opening membership. Feeder-only seeded projection, not a historical table. Later registration and licence decisions are not inferred. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "role": "feeder",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-24",
+        "feederOnly": true,
+        "feederTarget": "EGY.2",
+        "legs": 2,
+        "opens": "09-01",
+        "provisional": true,
+        "size": 14
+      },
+      "season": "2025-26",
+      "sourceCompetition": "egy_t3",
+      "sources": [
+        "https://efa.eg/ar/الأخبار/اعتماد-نظام-المسابقات-بالموسم-الجديد-2025-2026/",
+        "https://www.efa.eg/media/r3tiwnxt/شروط-القسم-الثاني-ب-موسم-2025-2026-1.pdf",
+        "https://www.filgoal.com/articles/509650",
+        "https://www.almasryalyoum.com/news/details/4312882",
+        "https://www.dostor.org/5632274",
+        "https://www.cairo24.com/2459496",
+        "https://www.almasryalyoum.com/news/details/3488700",
+        "https://www.almasryalyoum.com/news/details/3493912",
+        "https://www.masrawy.com/sports/sports_news/details/2025/9/10/2851478",
+        "https://efa.com.eg/media/2jxfrz5v/جدول-الدوري-العام-القسم-الثاني-المجموعة-الثانية-ب-موسم-2025-2026.pdf",
+        "https://efa.com.eg/ar/الأخبار/إعادة-قرعة-المجموعة-الثالثة-أ-بدوري-القسم-الثاني-ب/",
+        "https://efa.com.eg/media/laddkxh1/جدول-القسم-الثاني-المجموعة-الثانية-ا-موسم-2025-2026-1.pdf"
+      ],
+      "tier": 3,
+      "title": "Second Division B – Group 1B"
+    },
+    "EGY.3.2a": {
+      "associationName": "Egypt",
+      "clubs": [
+        {
+          "association": "EGY",
+          "id": "099915b9607881562454",
+          "name": "سرس الليان"
+        },
+        {
+          "association": "EGY",
+          "id": "2b3fa637b15b2ca7f967",
+          "name": "بنها"
+        },
+        {
+          "association": "EGY",
+          "id": "57685e816d12d6a58165",
+          "name": "جمهورية شبين"
+        },
+        {
+          "association": "EGY",
+          "id": "6e528f5cc6f1933636eb",
+          "name": "النجوم"
+        },
+        {
+          "association": "EGY",
+          "id": "758228823e592cda6712",
+          "name": "المستقبل سبورت"
+        },
+        {
+          "association": "EGY",
+          "id": "760219547f01318cd354",
+          "name": "ليفيلز"
+        },
+        {
+          "association": "EGY",
+          "id": "7adc3859c9f7e7866a14",
+          "name": "إيسترن كومباني"
+        },
+        {
+          "association": "EGY",
+          "id": "9b50c979b65a8ba5d7ea",
+          "name": "النصر"
+        },
+        {
+          "association": "EGY",
+          "id": "9dd1de5abb2a2e166d25",
+          "name": "حلوان العام"
+        },
+        {
+          "association": "EGY",
+          "id": "a497361a793804d0827d",
+          "name": "القناطر الخيرية"
+        },
+        {
+          "association": "EGY",
+          "id": "c5e4c6e9e5e093e14ec1",
+          "name": "مصر للتأمين"
+        },
+        {
+          "association": "EGY",
+          "id": "d2f95e97715ae165c2fe",
+          "name": "نادي جي"
+        },
+        {
+          "association": "EGY",
+          "id": "db9ddfd55bc8e74bfd27",
+          "name": "اتحاد الشرطة"
+        },
+        {
+          "association": "EGY",
+          "id": "e17c85f8667185ca1452",
+          "name": "دياموند"
+        },
+        {
+          "association": "EGY",
+          "id": "f2202ca02444d6c35140",
+          "name": "الشمس"
+        }
+      ],
+      "code": "EGY.3.2a",
+      "expected": 15,
+      "knownBy": "2025-09-20",
+      "note": "Verified opening membership. Feeder-only seeded projection, not a historical table. Later registration and licence decisions are not inferred. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "role": "feeder",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-24",
+        "feederOnly": true,
+        "feederTarget": "EGY.2",
+        "legs": 2,
+        "opens": "09-01",
+        "provisional": true,
+        "size": 15
+      },
+      "season": "2025-26",
+      "sourceCompetition": "egy_t3",
+      "sources": [
+        "https://efa.eg/ar/الأخبار/اعتماد-نظام-المسابقات-بالموسم-الجديد-2025-2026/",
+        "https://www.efa.eg/media/r3tiwnxt/شروط-القسم-الثاني-ب-موسم-2025-2026-1.pdf",
+        "https://www.filgoal.com/articles/509650",
+        "https://www.almasryalyoum.com/news/details/4312882",
+        "https://www.dostor.org/5632274",
+        "https://www.cairo24.com/2459496",
+        "https://www.almasryalyoum.com/news/details/3488700",
+        "https://www.almasryalyoum.com/news/details/3493912",
+        "https://www.masrawy.com/sports/sports_news/details/2025/9/10/2851478",
+        "https://efa.com.eg/media/2jxfrz5v/جدول-الدوري-العام-القسم-الثاني-المجموعة-الثانية-ب-موسم-2025-2026.pdf",
+        "https://efa.com.eg/ar/الأخبار/إعادة-قرعة-المجموعة-الثالثة-أ-بدوري-القسم-الثاني-ب/",
+        "https://efa.com.eg/media/laddkxh1/جدول-القسم-الثاني-المجموعة-الثانية-ا-موسم-2025-2026-1.pdf"
+      ],
+      "tier": 3,
+      "title": "Second Division B – Group 2A"
+    },
+    "EGY.3.2b": {
+      "associationName": "Egypt",
+      "clubs": [
+        {
+          "association": "EGY",
+          "id": "124fae6ad368166bb8f2",
+          "name": "منتخب السويس"
+        },
+        {
+          "association": "EGY",
+          "id": "23e20554ad7ddc991941",
+          "name": "مركز شباب النجوم"
+        },
+        {
+          "association": "EGY",
+          "id": "32adec50287a70a93b23",
+          "name": "بورفؤاد"
+        },
+        {
+          "association": "EGY",
+          "id": "5534ebf37c16d38f0474",
+          "name": "قرية عامر"
+        },
+        {
+          "association": "EGY",
+          "id": "6e7fbab5d2a23c0e6ee9",
+          "name": "النصر بالعريش"
+        },
+        {
+          "association": "EGY",
+          "id": "a8a7c89c7c5c3c41698b",
+          "name": "نادي رع"
+        },
+        {
+          "association": "EGY",
+          "id": "a8fecff59439957c064b",
+          "name": "مركز شباب القزازين"
+        },
+        {
+          "association": "EGY",
+          "id": "ab11b4e233c07b3c6070",
+          "name": "الزرقا"
+        },
+        {
+          "association": "EGY",
+          "id": "b52d9719d03d5b621eaa",
+          "name": "6 أكتوبر برمانة"
+        },
+        {
+          "association": "EGY",
+          "id": "dc017ba486aa41307e23",
+          "name": "الرباط والأنوار"
+        },
+        {
+          "association": "EGY",
+          "id": "e4f47bc3cc7368c80bf4",
+          "name": "الشرقية"
+        },
+        {
+          "association": "EGY",
+          "id": "f16874daad5a4d23524e",
+          "name": "نجمة سيناء"
+        },
+        {
+          "association": "EGY",
+          "id": "f2be576fcf251076cd2a",
+          "name": "العبور بالقليوبية"
+        },
+        {
+          "association": "EGY",
+          "id": "feb6caf7abf69319a8b3",
+          "name": "المريخ"
+        }
+      ],
+      "code": "EGY.3.2b",
+      "expected": 14,
+      "knownBy": "2025-09-20",
+      "note": "Verified opening membership. Feeder-only seeded projection, not a historical table. Later registration and licence decisions are not inferred. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "role": "feeder",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-24",
+        "feederOnly": true,
+        "feederTarget": "EGY.2",
+        "legs": 2,
+        "opens": "09-01",
+        "provisional": true,
+        "size": 14
+      },
+      "season": "2025-26",
+      "sourceCompetition": "egy_t3",
+      "sources": [
+        "https://efa.eg/ar/الأخبار/اعتماد-نظام-المسابقات-بالموسم-الجديد-2025-2026/",
+        "https://www.efa.eg/media/r3tiwnxt/شروط-القسم-الثاني-ب-موسم-2025-2026-1.pdf",
+        "https://www.filgoal.com/articles/509650",
+        "https://www.almasryalyoum.com/news/details/4312882",
+        "https://www.dostor.org/5632274",
+        "https://www.cairo24.com/2459496",
+        "https://www.almasryalyoum.com/news/details/3488700",
+        "https://www.almasryalyoum.com/news/details/3493912",
+        "https://www.masrawy.com/sports/sports_news/details/2025/9/10/2851478",
+        "https://efa.com.eg/media/2jxfrz5v/جدول-الدوري-العام-القسم-الثاني-المجموعة-الثانية-ب-موسم-2025-2026.pdf",
+        "https://efa.com.eg/ar/الأخبار/إعادة-قرعة-المجموعة-الثالثة-أ-بدوري-القسم-الثاني-ب/",
+        "https://efa.com.eg/media/laddkxh1/جدول-القسم-الثاني-المجموعة-الثانية-ا-موسم-2025-2026-1.pdf"
+      ],
+      "tier": 3,
+      "title": "Second Division B – Group 2B"
+    },
+    "EGY.3.3a": {
+      "associationName": "Egypt",
+      "clubs": [
+        {
+          "association": "EGY",
+          "id": "00efae1e52c538d11e89",
+          "name": "كوم حمادة"
+        },
+        {
+          "association": "EGY",
+          "id": "158832d3307d9979b259",
+          "name": "الشنواني"
+        },
+        {
+          "association": "EGY",
+          "id": "24fc0d7c52f0ab6b2a83",
+          "name": "سمنود"
+        },
+        {
+          "association": "EGY",
+          "id": "2db66bba79d36ba902d4",
+          "name": "دكرنس"
+        },
+        {
+          "association": "EGY",
+          "id": "39037b2500198d0cfcf6",
+          "name": "نبروه"
+        },
+        {
+          "association": "EGY",
+          "id": "438c9123e2a66d4b7056",
+          "name": "منية النصر"
+        },
+        {
+          "association": "EGY",
+          "id": "4605949aace36c9c9378",
+          "name": "كفر الشيخ"
+        },
+        {
+          "association": "EGY",
+          "id": "48e535a99ac79ca87d27",
+          "name": "ميجا سبورت"
+        },
+        {
+          "association": "EGY",
+          "id": "6ec72c54a2cc62fe6549",
+          "name": "الصيد بالمحلة"
+        },
+        {
+          "association": "EGY",
+          "id": "9357a2e4a21d3a827121",
+          "name": "بني عبيد"
+        },
+        {
+          "association": "EGY",
+          "id": "aff8db36beb237dbe5ea",
+          "name": "بيلا"
+        },
+        {
+          "association": "EGY",
+          "id": "e0899e96d881b6193f03",
+          "name": "اتحاد بسيون"
+        },
+        {
+          "association": "EGY",
+          "id": "e2698ea167adfe5eee81",
+          "name": "بايونيرز"
+        },
+        {
+          "association": "EGY",
+          "id": "f388d7b9c2edb6f71f6e",
+          "name": "شربين"
+        }
+      ],
+      "code": "EGY.3.3a",
+      "expected": 14,
+      "knownBy": "2025-09-20",
+      "note": "Verified opening membership. Feeder-only seeded projection, not a historical table. Later registration and licence decisions are not inferred. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "role": "feeder",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-24",
+        "feederOnly": true,
+        "feederTarget": "EGY.2",
+        "legs": 2,
+        "opens": "09-01",
+        "provisional": true,
+        "size": 14
+      },
+      "season": "2025-26",
+      "sourceCompetition": "egy_t3",
+      "sources": [
+        "https://efa.eg/ar/الأخبار/اعتماد-نظام-المسابقات-بالموسم-الجديد-2025-2026/",
+        "https://www.efa.eg/media/r3tiwnxt/شروط-القسم-الثاني-ب-موسم-2025-2026-1.pdf",
+        "https://www.filgoal.com/articles/509650",
+        "https://www.almasryalyoum.com/news/details/4312882",
+        "https://www.dostor.org/5632274",
+        "https://www.cairo24.com/2459496",
+        "https://www.almasryalyoum.com/news/details/3488700",
+        "https://www.almasryalyoum.com/news/details/3493912",
+        "https://www.masrawy.com/sports/sports_news/details/2025/9/10/2851478",
+        "https://efa.com.eg/media/2jxfrz5v/جدول-الدوري-العام-القسم-الثاني-المجموعة-الثانية-ب-موسم-2025-2026.pdf",
+        "https://efa.com.eg/ar/الأخبار/إعادة-قرعة-المجموعة-الثالثة-أ-بدوري-القسم-الثاني-ب/",
+        "https://efa.com.eg/media/laddkxh1/جدول-القسم-الثاني-المجموعة-الثانية-ا-موسم-2025-2026-1.pdf"
+      ],
+      "tier": 3,
+      "title": "Second Division B – Group 3A"
+    },
+    "EGY.3.3b": {
+      "associationName": "Egypt",
+      "clubs": [
+        {
+          "association": "EGY",
+          "id": "0f6199aabfc4154bffc4",
+          "name": "بدر"
+        },
+        {
+          "association": "EGY",
+          "id": "1d8adff0cba5708ef2c2",
+          "name": "طلائع الأسطول"
+        },
+        {
+          "association": "EGY",
+          "id": "27a22ea285ee93d7b7a1",
+          "name": "أصحاب الجياد"
+        },
+        {
+          "association": "EGY",
+          "id": "2f1457c8069debb83330",
+          "name": "مركز شباب أبو المطامير"
+        },
+        {
+          "association": "EGY",
+          "id": "78f8c258f5f68a6e68d2",
+          "name": "الهلال مطروح"
+        },
+        {
+          "association": "EGY",
+          "id": "7aada4b2c246add8924e",
+          "name": "الأوليمبي"
+        },
+        {
+          "association": "EGY",
+          "id": "7b93574dbe52afa5cbfe",
+          "name": "المجد السكندري"
+        },
+        {
+          "association": "EGY",
+          "id": "892b46f06ea51b17d528",
+          "name": "دلفي"
+        },
+        {
+          "association": "EGY",
+          "id": "8e56183d64c999e0ed0a",
+          "name": "الزهور"
+        },
+        {
+          "association": "EGY",
+          "id": "9791a84b1c62f882a3a3",
+          "name": "الحمام"
+        },
+        {
+          "association": "EGY",
+          "id": "a99bf09f478503e7bbc6",
+          "name": "سبورتنج"
+        },
+        {
+          "association": "EGY",
+          "id": "c6e49b95336612cbc006",
+          "name": "ألعاب دمنهور"
+        },
+        {
+          "association": "EGY",
+          "id": "d348501c160af18764a1",
+          "name": "الحرية"
+        },
+        {
+          "association": "EGY",
+          "id": "dec88a2f5e73fc732ff7",
+          "name": "الإسكندرية للبترول"
+        },
+        {
+          "association": "EGY",
+          "id": "f79db477977497929845",
+          "name": "الرجاء"
+        }
+      ],
+      "code": "EGY.3.3b",
+      "expected": 15,
+      "knownBy": "2025-09-20",
+      "membershipAdditions": [
+        "27a22ea285ee93d7b7a1"
+      ],
+      "note": "Verified opening membership. Feeder-only seeded projection, not a historical table. Later registration and licence decisions are not inferred. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "role": "feeder",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-24",
+        "feederOnly": true,
+        "feederTarget": "EGY.2",
+        "legs": 2,
+        "opens": "09-01",
+        "provisional": true,
+        "size": 15
+      },
+      "season": "2025-26",
+      "sourceCompetition": "egy_t3",
+      "sources": [
+        "https://efa.eg/ar/الأخبار/اعتماد-نظام-المسابقات-بالموسم-الجديد-2025-2026/",
+        "https://www.efa.eg/media/r3tiwnxt/شروط-القسم-الثاني-ب-موسم-2025-2026-1.pdf",
+        "https://www.filgoal.com/articles/509650",
+        "https://www.almasryalyoum.com/news/details/4312882",
+        "https://www.dostor.org/5632274",
+        "https://www.cairo24.com/2459496",
+        "https://www.almasryalyoum.com/news/details/3488700",
+        "https://www.almasryalyoum.com/news/details/3493912",
+        "https://www.masrawy.com/sports/sports_news/details/2025/9/10/2851478",
+        "https://efa.com.eg/media/2jxfrz5v/جدول-الدوري-العام-القسم-الثاني-المجموعة-الثانية-ب-موسم-2025-2026.pdf",
+        "https://efa.com.eg/ar/الأخبار/إعادة-قرعة-المجموعة-الثالثة-أ-بدوري-القسم-الثاني-ب/",
+        "https://efa.com.eg/media/laddkxh1/جدول-القسم-الثاني-المجموعة-الثانية-ا-موسم-2025-2026-1.pdf"
+      ],
+      "tier": 3,
+      "title": "Second Division B – Group 3B"
+    },
     "GHA.1": {
       "associationName": "Ghana",
       "clubs": [
@@ -1163,6 +1824,370 @@
       ],
       "tier": 1,
       "title": "Ghana Premier League"
+    },
+    "GHA.2.1a": {
+      "associationName": "Ghana",
+      "clubs": [
+        {
+          "association": "GHA",
+          "id": "0e6fbe2751c416f7f719",
+          "name": "Tamale City FC"
+        },
+        {
+          "association": "GHA",
+          "id": "673ecb6f4e9ae9bafa2f",
+          "name": "Yapei United FC"
+        },
+        {
+          "association": "GHA",
+          "id": "6bb52bf788bfd7b67ebf",
+          "name": "Bolga All Stars FC"
+        },
+        {
+          "association": "GHA",
+          "id": "86847402b29852b7335c",
+          "name": "Real Tamale United"
+        },
+        {
+          "association": "GHA",
+          "id": "9056aaa2c88bc94a99a4",
+          "name": "Northern City FC"
+        },
+        {
+          "association": "GHA",
+          "id": "e1e064fbb912a9976901",
+          "name": "Wa Power SC"
+        },
+        {
+          "association": "GHA",
+          "id": "ff4f8cccd6c612de3b73",
+          "name": "Sankara Nationals FC"
+        },
+        {
+          "association": "GHA",
+          "id": "ffa8a3712f8dd8e6579e",
+          "name": "TF Exponential FC"
+        }
+      ],
+      "code": "GHA.2.1a",
+      "expected": 8,
+      "knownBy": "2025-09-26",
+      "note": "Verified opening membership. Feeder-only seeded projection, not a historical table. Later registration and licence decisions are not inferred. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "role": "feeder",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-24",
+        "feederOnly": true,
+        "feederTarget": "GHA.1",
+        "legs": 2,
+        "opens": "09-26",
+        "provisional": true,
+        "size": 8
+      },
+      "season": "2025-26",
+      "sourceCompetition": "gha_t2",
+      "sources": [
+        "https://www.ghanafa.org/fixtures-released-for-2025-26-access-bank-division-one-league-zone-one",
+        "https://www.ghanafa.org/fixtures-announced-for-2025-26-access-bank-division-one-league-zone-two",
+        "https://www.ghanafa.org/2025-26-access-bank-division-one-league-zone-three-fixtures-released",
+        "https://cdn.ghanafa.org/2020/01/GFA-DIVISION-ONE-LEAGUE-REGULATIONS-2025-approved-July-1-2025.pdf",
+        "https://www.ghanafa.org/index.php/gfa-confirms-48-clubs-for-2026-27-division-one-league-sason"
+      ],
+      "tier": 2,
+      "title": "Division One League – Zone 1A"
+    },
+    "GHA.2.1b": {
+      "associationName": "Ghana",
+      "clubs": [
+        {
+          "association": "GHA",
+          "id": "1fc1b5636498ce3286f8",
+          "name": "Wamanafo Mighty Royals FC"
+        },
+        {
+          "association": "GHA",
+          "id": "3eac1727ada0be82b832",
+          "name": "KAC Soccer Academy FC"
+        },
+        {
+          "association": "GHA",
+          "id": "7ee6fbb22251c3771782",
+          "name": "Dormaa Unity SC"
+        },
+        {
+          "association": "GHA",
+          "id": "8c18d3efaf7f3e1e078c",
+          "name": "Berekum Arsenal FC"
+        },
+        {
+          "association": "GHA",
+          "id": "a164625c918f4e01929e",
+          "name": "Debibi United FC"
+        },
+        {
+          "association": "GHA",
+          "id": "c2ff989818922a602d78",
+          "name": "Legon Cities FC"
+        },
+        {
+          "association": "GHA",
+          "id": "c9fb5ec01184227b28a0",
+          "name": "Victory Club Warriors FC"
+        },
+        {
+          "association": "GHA",
+          "id": "dca2effbcb61c6add949",
+          "name": "Techiman Liberty Youth"
+        }
+      ],
+      "code": "GHA.2.1b",
+      "expected": 8,
+      "knownBy": "2025-09-26",
+      "note": "Verified opening membership. Feeder-only seeded projection, not a historical table. Later registration and licence decisions are not inferred. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "role": "feeder",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-24",
+        "feederOnly": true,
+        "feederTarget": "GHA.1",
+        "legs": 2,
+        "opens": "09-26",
+        "provisional": true,
+        "size": 8
+      },
+      "season": "2025-26",
+      "sourceCompetition": "gha_t2",
+      "sources": [
+        "https://www.ghanafa.org/fixtures-released-for-2025-26-access-bank-division-one-league-zone-one",
+        "https://www.ghanafa.org/fixtures-announced-for-2025-26-access-bank-division-one-league-zone-two",
+        "https://www.ghanafa.org/2025-26-access-bank-division-one-league-zone-three-fixtures-released",
+        "https://cdn.ghanafa.org/2020/01/GFA-DIVISION-ONE-LEAGUE-REGULATIONS-2025-approved-July-1-2025.pdf",
+        "https://www.ghanafa.org/index.php/gfa-confirms-48-clubs-for-2026-27-division-one-league-sason"
+      ],
+      "tier": 2,
+      "title": "Division One League – Zone 1B"
+    },
+    "GHA.2.2": {
+      "associationName": "Ghana",
+      "clubs": [
+        {
+          "association": "GHA",
+          "id": "068c039606776abb5549",
+          "name": "FC AshantiGold '04"
+        },
+        {
+          "association": "GHA",
+          "id": "12dc5979ef73f7e3a369",
+          "name": "Kumasi King Faisal FC"
+        },
+        {
+          "association": "GHA",
+          "id": "196c4ff12c1b962561c8",
+          "name": "Future Stars FC"
+        },
+        {
+          "association": "GHA",
+          "id": "25d370125ae621b7ad38",
+          "name": "Sekondi Eleven Wise"
+        },
+        {
+          "association": "GHA",
+          "id": "4f3b661264a1f96bca59",
+          "name": "Elmina Sharks FC"
+        },
+        {
+          "association": "GHA",
+          "id": "6c63da7521fd3e4e4c36",
+          "name": "PAC Academy FC"
+        },
+        {
+          "association": "GHA",
+          "id": "72597f59e40d673521ed",
+          "name": "Police National FC"
+        },
+        {
+          "association": "GHA",
+          "id": "9f23425ce547cbd20c57",
+          "name": "New Edubiase FC"
+        },
+        {
+          "association": "GHA",
+          "id": "b093de5ad5248bbf7f6f",
+          "name": "Ebony FC"
+        },
+        {
+          "association": "GHA",
+          "id": "b3f8e35c68a9f512329a",
+          "name": "SEFWI All Stars FC"
+        },
+        {
+          "association": "GHA",
+          "id": "dfde84af7eb01fab2c07",
+          "name": "Soccer Intellectuals FC"
+        },
+        {
+          "association": "GHA",
+          "id": "e7cc216db517db0a520f",
+          "name": "Cape Coast Mysterious Dwarfs"
+        },
+        {
+          "association": "GHA",
+          "id": "e884ec223c34d12a5887",
+          "name": "Sekondi Rospak FC"
+        },
+        {
+          "association": "GHA",
+          "id": "ecdc0aea0a7aa035a9ef",
+          "name": "Nsuopun Fidelity FC"
+        },
+        {
+          "association": "GHA",
+          "id": "ef74906f84c4e7a16341",
+          "name": "Skyy FC Daboase"
+        },
+        {
+          "association": "GHA",
+          "id": "f14eb79ff447a5503a5e",
+          "name": "UCC Youngsters FC"
+        }
+      ],
+      "code": "GHA.2.2",
+      "expected": 16,
+      "knownBy": "2025-09-26",
+      "note": "Verified opening membership. Feeder-only seeded projection, not a historical table. Later registration and licence decisions are not inferred. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "role": "feeder",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-24",
+        "feederOnly": true,
+        "feederTarget": "GHA.1",
+        "legs": 2,
+        "opens": "09-26",
+        "provisional": true,
+        "size": 16
+      },
+      "season": "2025-26",
+      "sourceCompetition": "gha_t2",
+      "sources": [
+        "https://www.ghanafa.org/fixtures-released-for-2025-26-access-bank-division-one-league-zone-one",
+        "https://www.ghanafa.org/fixtures-announced-for-2025-26-access-bank-division-one-league-zone-two",
+        "https://www.ghanafa.org/2025-26-access-bank-division-one-league-zone-three-fixtures-released",
+        "https://cdn.ghanafa.org/2020/01/GFA-DIVISION-ONE-LEAGUE-REGULATIONS-2025-approved-July-1-2025.pdf",
+        "https://www.ghanafa.org/index.php/gfa-confirms-48-clubs-for-2026-27-division-one-league-sason"
+      ],
+      "tier": 2,
+      "title": "Division One League – Zone 2"
+    },
+    "GHA.2.3": {
+      "associationName": "Ghana",
+      "clubs": [
+        {
+          "association": "GHA",
+          "id": "01270593072b392a1868",
+          "name": "FC Nania"
+        },
+        {
+          "association": "GHA",
+          "id": "10b11924652f507231db",
+          "name": "Great Olympics FC"
+        },
+        {
+          "association": "GHA",
+          "id": "2cf827531e0d915f2ac0",
+          "name": "Inter Allies FC"
+        },
+        {
+          "association": "GHA",
+          "id": "32c580650539cc87cc15",
+          "name": "Accra Lions FC"
+        },
+        {
+          "association": "GHA",
+          "id": "47247905cd265449615c",
+          "name": "Okwahu United SC"
+        },
+        {
+          "association": "GHA",
+          "id": "860c26aa332cab0096f7",
+          "name": "True Democracy FC"
+        },
+        {
+          "association": "GHA",
+          "id": "8628bcfa7ad345fce34f",
+          "name": "Port City FC"
+        },
+        {
+          "association": "GHA",
+          "id": "a2b911035a76292d801a",
+          "name": "Na God FC"
+        },
+        {
+          "association": "GHA",
+          "id": "ac6a6832fa58b6b15d6f",
+          "name": "West Africa Football Academy"
+        },
+        {
+          "association": "GHA",
+          "id": "c5207e1d791bd9a947eb",
+          "name": "Golden Warriors FC"
+        },
+        {
+          "association": "GHA",
+          "id": "cea604710903ac4e6224",
+          "name": "Golden Kick FC"
+        },
+        {
+          "association": "GHA",
+          "id": "e1f241fe29ac0afd9f0c",
+          "name": "Home Stars FC"
+        },
+        {
+          "association": "GHA",
+          "id": "e6725031d32139dc6de3",
+          "name": "Hakla SC"
+        },
+        {
+          "association": "GHA",
+          "id": "ee4ae3a89afb9944359c",
+          "name": "Great Ambition FC"
+        },
+        {
+          "association": "GHA",
+          "id": "f44e7c3fbc1fecc880b1",
+          "name": "Koforidua Semper Fi FC"
+        },
+        {
+          "association": "GHA",
+          "id": "f89c0da72ca3b9ecbbbf",
+          "name": "Attram de Visser SC"
+        }
+      ],
+      "code": "GHA.2.3",
+      "expected": 16,
+      "knownBy": "2025-09-26",
+      "note": "Verified opening membership. Feeder-only seeded projection, not a historical table. Later registration and licence decisions are not inferred. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "role": "feeder",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-24",
+        "feederOnly": true,
+        "feederTarget": "GHA.1",
+        "legs": 2,
+        "opens": "09-26",
+        "provisional": true,
+        "size": 16
+      },
+      "season": "2025-26",
+      "sourceCompetition": "gha_t2",
+      "sources": [
+        "https://www.ghanafa.org/fixtures-released-for-2025-26-access-bank-division-one-league-zone-one",
+        "https://www.ghanafa.org/fixtures-announced-for-2025-26-access-bank-division-one-league-zone-two",
+        "https://www.ghanafa.org/2025-26-access-bank-division-one-league-zone-three-fixtures-released",
+        "https://cdn.ghanafa.org/2020/01/GFA-DIVISION-ONE-LEAGUE-REGULATIONS-2025-approved-July-1-2025.pdf",
+        "https://www.ghanafa.org/index.php/gfa-confirms-48-clubs-for-2026-27-division-one-league-sason"
+      ],
+      "tier": 2,
+      "title": "Division One League – Zone 3"
     },
     "JAM.1": {
       "associationName": "Jamaica",
@@ -1937,6 +2962,120 @@
       "tier": 2,
       "title": "Botola Pro 2"
     },
+    "MAR.3": {
+      "associationName": "Morocco",
+      "clubs": [
+        {
+          "association": "MAR",
+          "id": "1e99259c64000a1fe5a0",
+          "name": "Chabab Houara"
+        },
+        {
+          "association": "MAR",
+          "id": "2815b82df7dcf4ab4868",
+          "name": "OC Khouribga"
+        },
+        {
+          "association": "MAR",
+          "id": "2f35fe2581f8bc2eee87",
+          "name": "Rapide Oued Zem"
+        },
+        {
+          "association": "MAR",
+          "id": "340fcf59d3d529e11ff2",
+          "name": "CAY Berrechid"
+        },
+        {
+          "association": "MAR",
+          "id": "4a92a24f92a7812c675c",
+          "name": "Wydad Serghini"
+        },
+        {
+          "association": "MAR",
+          "id": "4ecd30783fe10a4f5a46",
+          "name": "IZ Khémisset"
+        },
+        {
+          "association": "MAR",
+          "id": "5b8355003057e1e8febc",
+          "name": "AJ Sportive"
+        },
+        {
+          "association": "MAR",
+          "id": "606ba829bb6020960046",
+          "name": "Hassania Lazari Oujda"
+        },
+        {
+          "association": "MAR",
+          "id": "64da24e66995f7180f14",
+          "name": "AS Mansouria"
+        },
+        {
+          "association": "MAR",
+          "id": "73e0eb09a41d9ae9c3ac",
+          "name": "Mostakbal Almarsaa"
+        },
+        {
+          "association": "MAR",
+          "id": "9c8028755df27811f40d",
+          "name": "Olympique Youssoufia"
+        },
+        {
+          "association": "MAR",
+          "id": "9db138345f65646eaa9a",
+          "name": "Chabab Fath Casablanca"
+        },
+        {
+          "association": "MAR",
+          "id": "c371d125556b9e894f1c",
+          "name": "Rachad Bernoussi"
+        },
+        {
+          "association": "MAR",
+          "id": "c668b5c85be76aa6edb7",
+          "name": "Olympique Marrakech"
+        },
+        {
+          "association": "MAR",
+          "id": "d391e70205df896c0da2",
+          "name": "Fath Riadi Nador"
+        },
+        {
+          "association": "MAR",
+          "id": "f23e794a698afa646e4a",
+          "name": "AS Mouloudia Assa"
+        }
+      ],
+      "code": "MAR.3",
+      "expected": 16,
+      "knownBy": "2025-09-28",
+      "note": "Two direct and two survival challenge places. Third tier is a database-only pool, not a played table; licensing and deeper replacements remain provisional. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "role": "feeder",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-24",
+        "feederOnly": true,
+        "feederTarget": "MAR.2",
+        "legs": 2,
+        "opens": "09-27",
+        "promotion": {
+          "automatic": 2,
+          "challengeLegs": 2,
+          "challenges": 2,
+          "to": "MAR.2"
+        },
+        "provisional": true,
+        "size": 16
+      },
+      "season": "2025-26",
+      "sourceCompetition": "mar_t3",
+      "sources": [
+        "https://www.golsport.net/2025/09/28/النتائج-الكاملة-للجولة-الأولى-من-بطول/",
+        "https://lopinion.ma/fr/sport/newsroom/lnfa--systeme-revise-pour-la-saison-2025-2026_a83595"
+      ],
+      "tier": 3,
+      "title": "Championnat National Amateur"
+    },
     "MEX.1": {
       "associationName": "Mexico",
       "clubs": [
@@ -2400,6 +3539,308 @@
       ],
       "tier": 1,
       "title": "Nigeria Premier Football League"
+    },
+    "NGA.2.a": {
+      "associationName": "Nigeria",
+      "clubs": [
+        {
+          "association": "NGA",
+          "id": "0b1e0405ee199e75ee91",
+          "name": "Inter Lagos FC"
+        },
+        {
+          "association": "NGA",
+          "id": "125d99f5ff4e39a0c246",
+          "name": "Smart City FC (Lagos)"
+        },
+        {
+          "association": "NGA",
+          "id": "138e1c80ce616f78f0ae",
+          "name": "Sunshine Stars FC (Akure)"
+        },
+        {
+          "association": "NGA",
+          "id": "341c229dc88bb14d3095",
+          "name": "Crown FC (Ogbomosho)"
+        },
+        {
+          "association": "NGA",
+          "id": "8de460c9faa2c1fb5b85",
+          "name": "Gateway United FC (Abeokuta)"
+        },
+        {
+          "association": "NGA",
+          "id": "a27d64c952a663ba1315",
+          "name": "Edel FC (Awka)"
+        },
+        {
+          "association": "NGA",
+          "id": "bd93bab4c9b89b7ebf31",
+          "name": "Abia Comets (Umuahia)"
+        },
+        {
+          "association": "NGA",
+          "id": "dd353e765108fa6a80a2",
+          "name": "Heartland FC (Owerri)"
+        },
+        {
+          "association": "NGA",
+          "id": "fa998e41667f36cc3405",
+          "name": "Beyond Limits FA (Ikenne)"
+        }
+      ],
+      "code": "NGA.2.a",
+      "expected": 9,
+      "knownBy": "2025-12-24",
+      "note": "Verified opening membership. Feeder-only seeded projection, not a historical table. Later registration and licence decisions are not inferred. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "role": "feeder",
+      "rule": {
+        "calendar": "winter",
+        "closes": "04-30",
+        "feederOnly": true,
+        "feederTarget": "NGA.1",
+        "legs": 2,
+        "opens": "11-08",
+        "provisional": true,
+        "size": 9
+      },
+      "season": "2025-26",
+      "sourceCompetition": "nga_t2",
+      "sources": [
+        "https://thenff.com/communique-issued-at-the-end-of-the-16th-annual-general-meeting-of-the-nigeria-national-league-nnl-held-on-tuesday-16th-september-2025-at-5th-chukker-resort-limited-maraban-jos-kaduna-state/",
+        "https://sportingtribune.com/nnl-2025-2026-season-gets-november-8-kick-off-date/",
+        "https://www.africasport.net/news/dakkada-fc-withdraws-from-league-fixtures-revised",
+        "https://thenationonlineng.net/nnl-sanctions-sporting-supreme-with-five-year-bann10m-fine/",
+        "https://www.sports247.ng/nnl-gateway-united-football-club-change-name-to-gateway-football-club/",
+        "https://www.scribd.com/document/964382287/Fixtures-b-2025-1",
+        "https://rsssf.org/tablesn/nig2026.html"
+      ],
+      "tier": 2,
+      "title": "National League – Conference A"
+    },
+    "NGA.2.b": {
+      "associationName": "Nigeria",
+      "clubs": [
+        {
+          "association": "NGA",
+          "id": "000b7be5f36cb6518a74",
+          "name": "Solution FC (Awka)"
+        },
+        {
+          "association": "NGA",
+          "id": "07e9a5c3dd02f73701a2",
+          "name": "Osun United (Osogbo)"
+        },
+        {
+          "association": "NGA",
+          "id": "0d4a4dc5c5e3674bf3c0",
+          "name": "First Bank FC (Lagos)"
+        },
+        {
+          "association": "NGA",
+          "id": "35317d830e9c185fe561",
+          "name": "Stormers SC (Abeokuta)"
+        },
+        {
+          "association": "NGA",
+          "id": "5a42e399593a81b6b1e4",
+          "name": "Ekiti United FC (Ado-Ekiti)"
+        },
+        {
+          "association": "NGA",
+          "id": "8c7761e16feab0249c15",
+          "name": "Sporting Lagos"
+        },
+        {
+          "association": "NGA",
+          "id": "c54a08b5362ebfe3eadf",
+          "name": "Abakaliki FC (Abakaliki)"
+        },
+        {
+          "association": "NGA",
+          "id": "c6aee11fa59bc4a5fd77",
+          "name": "Rovers FC (Calabar)"
+        },
+        {
+          "association": "NGA",
+          "id": "d14a0a532ddde7870034",
+          "name": "Godswill Akpabio FC (Uyo)"
+        },
+        {
+          "association": "NGA",
+          "id": "f1ef8439e610af775973",
+          "name": "Akwa United (Uyo)"
+        }
+      ],
+      "code": "NGA.2.b",
+      "expected": 10,
+      "knownBy": "2025-12-24",
+      "note": "Verified opening membership. Feeder-only seeded projection, not a historical table. Later registration and licence decisions are not inferred. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "role": "feeder",
+      "rule": {
+        "calendar": "winter",
+        "closes": "04-30",
+        "feederOnly": true,
+        "feederTarget": "NGA.1",
+        "legs": 2,
+        "opens": "11-08",
+        "provisional": true,
+        "size": 10
+      },
+      "season": "2025-26",
+      "sourceCompetition": "nga_t2",
+      "sources": [
+        "https://thenff.com/communique-issued-at-the-end-of-the-16th-annual-general-meeting-of-the-nigeria-national-league-nnl-held-on-tuesday-16th-september-2025-at-5th-chukker-resort-limited-maraban-jos-kaduna-state/",
+        "https://sportingtribune.com/nnl-2025-2026-season-gets-november-8-kick-off-date/",
+        "https://www.africasport.net/news/dakkada-fc-withdraws-from-league-fixtures-revised",
+        "https://thenationonlineng.net/nnl-sanctions-sporting-supreme-with-five-year-bann10m-fine/",
+        "https://www.sports247.ng/nnl-gateway-united-football-club-change-name-to-gateway-football-club/",
+        "https://www.scribd.com/document/964382287/Fixtures-b-2025-1",
+        "https://rsssf.org/tablesn/nig2026.html"
+      ],
+      "tier": 2,
+      "title": "National League – Conference B"
+    },
+    "NGA.2.c": {
+      "associationName": "Nigeria",
+      "clubs": [
+        {
+          "association": "NGA",
+          "id": "45f82fe62297bc01b32d",
+          "name": "ABS FC (Ilorin)"
+        },
+        {
+          "association": "NGA",
+          "id": "4d722eb91532a27f3741",
+          "name": "FC Basira (Lafia)"
+        },
+        {
+          "association": "NGA",
+          "id": "64cf8a6b7a2dbb763db4",
+          "name": "Sokoto United FC (Sokoto)"
+        },
+        {
+          "association": "NGA",
+          "id": "65b6b6318245fdec0983",
+          "name": "City FC (Abuja)"
+        },
+        {
+          "association": "NGA",
+          "id": "721280beb8034d6d3793",
+          "name": "Mighty Jets FC (Jos)"
+        },
+        {
+          "association": "NGA",
+          "id": "7aa046601a65b668c7cf",
+          "name": "Kada Warriors (Kaduna)"
+        },
+        {
+          "association": "NGA",
+          "id": "8d1c1f8d5eac1f3e6c8d",
+          "name": "Lobi Stars FC (Makurdi)"
+        },
+        {
+          "association": "NGA",
+          "id": "ffc66f97b25f19d90cdb",
+          "name": "Doma United FC (Gombe)"
+        }
+      ],
+      "code": "NGA.2.c",
+      "expected": 8,
+      "knownBy": "2025-12-24",
+      "note": "Verified opening membership. Feeder-only seeded projection, not a historical table. Later registration and licence decisions are not inferred. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "role": "feeder",
+      "rule": {
+        "calendar": "winter",
+        "closes": "04-30",
+        "feederOnly": true,
+        "feederTarget": "NGA.1",
+        "legs": 2,
+        "opens": "11-08",
+        "provisional": true,
+        "size": 8
+      },
+      "season": "2025-26",
+      "sourceCompetition": "nga_t2",
+      "sources": [
+        "https://thenff.com/communique-issued-at-the-end-of-the-16th-annual-general-meeting-of-the-nigeria-national-league-nnl-held-on-tuesday-16th-september-2025-at-5th-chukker-resort-limited-maraban-jos-kaduna-state/",
+        "https://sportingtribune.com/nnl-2025-2026-season-gets-november-8-kick-off-date/",
+        "https://www.africasport.net/news/dakkada-fc-withdraws-from-league-fixtures-revised",
+        "https://thenationonlineng.net/nnl-sanctions-sporting-supreme-with-five-year-bann10m-fine/",
+        "https://www.sports247.ng/nnl-gateway-united-football-club-change-name-to-gateway-football-club/",
+        "https://www.scribd.com/document/964382287/Fixtures-b-2025-1",
+        "https://rsssf.org/tablesn/nig2026.html"
+      ],
+      "tier": 2,
+      "title": "National League – Conference C"
+    },
+    "NGA.2.d": {
+      "associationName": "Nigeria",
+      "clubs": [
+        {
+          "association": "NGA",
+          "id": "0e8fe6e6b1d3f18c494e",
+          "name": "Bichi First (Kano)"
+        },
+        {
+          "association": "NGA",
+          "id": "20e153954b6b9623b946",
+          "name": "Ranchers Bees (Kaduna)"
+        },
+        {
+          "association": "NGA",
+          "id": "61f50df840fd88377376",
+          "name": "Kebbi United FC (Birnin Kebbi)"
+        },
+        {
+          "association": "NGA",
+          "id": "89492acb24fd11c2a0bb",
+          "name": "Adamawa United FC (Yola)"
+        },
+        {
+          "association": "NGA",
+          "id": "96ea344908e6f08cc178",
+          "name": "Jigawa Golden Stars FC (Dutse)"
+        },
+        {
+          "association": "NGA",
+          "id": "f39de3c4e6c548aa4c37",
+          "name": "Yobe Desert Stars FC (Damaturu)"
+        },
+        {
+          "association": "NGA",
+          "id": "f3c39d9a5a18252a75d6",
+          "name": "Gombe United FC (Gombe)"
+        }
+      ],
+      "code": "NGA.2.d",
+      "expected": 7,
+      "knownBy": "2025-12-24",
+      "note": "Verified opening membership. Feeder-only seeded projection, not a historical table. Later registration and licence decisions are not inferred. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "role": "feeder",
+      "rule": {
+        "calendar": "winter",
+        "closes": "04-30",
+        "feederOnly": true,
+        "feederTarget": "NGA.1",
+        "legs": 2,
+        "opens": "11-08",
+        "provisional": true,
+        "size": 7
+      },
+      "season": "2025-26",
+      "sourceCompetition": "nga_t2",
+      "sources": [
+        "https://thenff.com/communique-issued-at-the-end-of-the-16th-annual-general-meeting-of-the-nigeria-national-league-nnl-held-on-tuesday-16th-september-2025-at-5th-chukker-resort-limited-maraban-jos-kaduna-state/",
+        "https://sportingtribune.com/nnl-2025-2026-season-gets-november-8-kick-off-date/",
+        "https://www.africasport.net/news/dakkada-fc-withdraws-from-league-fixtures-revised",
+        "https://thenationonlineng.net/nnl-sanctions-sporting-supreme-with-five-year-bann10m-fine/",
+        "https://www.sports247.ng/nnl-gateway-united-football-club-change-name-to-gateway-football-club/",
+        "https://www.scribd.com/document/964382287/Fixtures-b-2025-1",
+        "https://rsssf.org/tablesn/nig2026.html"
+      ],
+      "tier": 2,
+      "title": "National League – Conference D"
     },
     "QAT.1": {
       "associationName": "Qatar",
@@ -3409,6 +4850,410 @@
       ],
       "tier": 2,
       "title": "Ligue Professionnelle 2 – B"
+    },
+    "TUN.3.1": {
+      "associationName": "Tunisia",
+      "clubs": [
+        {
+          "association": "TUN",
+          "id": "10ef80d6b8c9c6330349",
+          "name": "النجم الخلادي"
+        },
+        {
+          "association": "TUN",
+          "id": "2a9e1afa7e6b7778219e",
+          "name": "النجم الرادسي"
+        },
+        {
+          "association": "TUN",
+          "id": "36275db0004d26e6ea16",
+          "name": "سهم رأس الجبل"
+        },
+        {
+          "association": "TUN",
+          "id": "406074a99a023a50937e",
+          "name": "نادي منزل تميم"
+        },
+        {
+          "association": "TUN",
+          "id": "40c85cca63a5fce64d5c",
+          "name": "ستير جرزونة"
+        },
+        {
+          "association": "TUN",
+          "id": "410d269e0c5ab7c5121c",
+          "name": "اتحاد الجديدة"
+        },
+        {
+          "association": "TUN",
+          "id": "56aba7e404616e6e77f2",
+          "name": "كوكب منزل جميل"
+        },
+        {
+          "association": "TUN",
+          "id": "5ff1e5615bcc85822d5b",
+          "name": "نادي منزل بوزلفة"
+        },
+        {
+          "association": "TUN",
+          "id": "79acb7b2cc5114168fc6",
+          "name": "منزل عبد الرحمان"
+        },
+        {
+          "association": "TUN",
+          "id": "7b7574ff92ce7f485121",
+          "name": "قرمبالية الرياضية"
+        },
+        {
+          "association": "TUN",
+          "id": "85e897bd49ef622461e0",
+          "name": "اتحاد قليبية"
+        },
+        {
+          "association": "TUN",
+          "id": "c6a1f02269f833edd341",
+          "name": "شبيبة منوبة"
+        },
+        {
+          "association": "TUN",
+          "id": "dee206f3602b72118fdb",
+          "name": "أمل تازركة"
+        },
+        {
+          "association": "TUN",
+          "id": "e3fb41a6610b04ef165f",
+          "name": "مستقبل وادي الليل"
+        }
+      ],
+      "code": "TUN.3.1",
+      "expected": 14,
+      "knownBy": "2025-11-09",
+      "note": "Verified opening membership. Feeder-only seeded projection, not a historical table. Later registration and licence decisions are not inferred. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "role": "feeder",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-17",
+        "feederOnly": true,
+        "feederTarget": "TUN.2.a",
+        "legs": 2,
+        "opens": "10-25",
+        "provisional": true,
+        "size": 14
+      },
+      "season": "2025-26",
+      "sourceCompetition": "tun_t3",
+      "sources": [
+        "https://www.kawarji.com/actu-101500-ligue-2-composition-des-groupes-pour-la-saison-2026-2027.html",
+        "https://www.kawarji.com/actu-94407-composition-des-groupes-de-la-ligue-amateurs-niveau-1.html",
+        "https://www.ftf.org.tn/fr/wp-content/uploads/2025/08/REGLEMENTS-GENERAUX-Juillet2025-1.pdf",
+        "https://www.albayene.tn/كأس-تونس-قرعة-الدور-التمهيدي/رياضة/",
+        "https://www.eyasportnews.tn/sport-40467-نتائج-مقابلات-الدفعة-الثالثة-للجولة-الثالثة-لبطولة-الهواة-المستوى-الأول..html"
+      ],
+      "tier": 3,
+      "title": "Ligue Amateur 1 – Group 1"
+    },
+    "TUN.3.2": {
+      "associationName": "Tunisia",
+      "clubs": [
+        {
+          "association": "TUN",
+          "id": "0291f14a3d193d1a6b2b",
+          "name": "أولمبيك الكاف"
+        },
+        {
+          "association": "TUN",
+          "id": "13fcab8fefb7823f126d",
+          "name": "تالة الرياضية"
+        },
+        {
+          "association": "TUN",
+          "id": "5188bffa80e50265ab18",
+          "name": "نجم الفحص"
+        },
+        {
+          "association": "TUN",
+          "id": "56512090daea40fe9132",
+          "name": "نادي مكثر"
+        },
+        {
+          "association": "TUN",
+          "id": "5da5774ffb55f4865ec3",
+          "name": "نادي حاجب العيون"
+        },
+        {
+          "association": "TUN",
+          "id": "6bf8850572a4010f01a5",
+          "name": "اتحاد سبيطلة"
+        },
+        {
+          "association": "TUN",
+          "id": "9e1e79f09748edfd0fc0",
+          "name": "اتحاد سليانة"
+        },
+        {
+          "association": "TUN",
+          "id": "a1f48e377e471f67ef17",
+          "name": "مرجان طبرقة"
+        },
+        {
+          "association": "TUN",
+          "id": "a3ec168c0fb075a98fd5",
+          "name": "نادي الدهماني"
+        },
+        {
+          "association": "TUN",
+          "id": "aed7de45ce88ec35c5bc",
+          "name": "مستقبل المحمدية"
+        },
+        {
+          "association": "TUN",
+          "id": "b2fc189d7f94c666ceff",
+          "name": "نجم فريانة"
+        },
+        {
+          "association": "TUN",
+          "id": "bf1612b70a58dcfd1ab6",
+          "name": "النادي المجازي"
+        },
+        {
+          "association": "TUN",
+          "id": "d031f4b04a85eba89816",
+          "name": "بئر مشارقة الرياضية"
+        },
+        {
+          "association": "TUN",
+          "id": "f5ebdfdabcfc448d9ef9",
+          "name": "الترجي الكريبي"
+        }
+      ],
+      "code": "TUN.3.2",
+      "expected": 14,
+      "knownBy": "2025-11-09",
+      "note": "Verified opening membership. Feeder-only seeded projection, not a historical table. Later registration and licence decisions are not inferred. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "role": "feeder",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-17",
+        "feederOnly": true,
+        "feederTarget": "TUN.2.a",
+        "legs": 2,
+        "opens": "10-25",
+        "provisional": true,
+        "size": 14
+      },
+      "season": "2025-26",
+      "sourceCompetition": "tun_t3",
+      "sources": [
+        "https://www.kawarji.com/actu-101500-ligue-2-composition-des-groupes-pour-la-saison-2026-2027.html",
+        "https://www.kawarji.com/actu-94407-composition-des-groupes-de-la-ligue-amateurs-niveau-1.html",
+        "https://www.ftf.org.tn/fr/wp-content/uploads/2025/08/REGLEMENTS-GENERAUX-Juillet2025-1.pdf",
+        "https://www.albayene.tn/كأس-تونس-قرعة-الدور-التمهيدي/رياضة/",
+        "https://www.eyasportnews.tn/sport-40467-نتائج-مقابلات-الدفعة-الثالثة-للجولة-الثالثة-لبطولة-الهواة-المستوى-الأول..html"
+      ],
+      "tier": 3,
+      "title": "Ligue Amateur 1 – Group 2"
+    },
+    "TUN.3.3": {
+      "associationName": "Tunisia",
+      "clubs": [
+        {
+          "association": "TUN",
+          "id": "01fd578eb57faae5ddb7",
+          "name": "مشعل الساحلين"
+        },
+        {
+          "association": "TUN",
+          "id": "5ea688c203fd1fc6eeda",
+          "name": "النادي الهلالي"
+        },
+        {
+          "association": "TUN",
+          "id": "63c6d766af5508b24669",
+          "name": "اتحاد قصيبة المديوني"
+        },
+        {
+          "association": "TUN",
+          "id": "6e96ca3793ec5db693b9",
+          "name": "قرقنة الرياضية"
+        },
+        {
+          "association": "TUN",
+          "id": "73528ee025677d79068f",
+          "name": "الأهلي الصفاقسي"
+        },
+        {
+          "association": "TUN",
+          "id": "785dc4daddc7c4d7bfde",
+          "name": "كوكب منزل النور"
+        },
+        {
+          "association": "TUN",
+          "id": "a024aa7bbaaa81786ab6",
+          "name": "مشعل السواسي"
+        },
+        {
+          "association": "TUN",
+          "id": "a46a6c70700d47e61616",
+          "name": "الملعب الصفاقسي"
+        },
+        {
+          "association": "TUN",
+          "id": "aa5d2d02d916b2903fa9",
+          "name": "نسر طبلبة"
+        },
+        {
+          "association": "TUN",
+          "id": "b0083d901d53a653d206",
+          "name": "نادي جبنيانة"
+        },
+        {
+          "association": "TUN",
+          "id": "b5d546762fbec52e5c1c",
+          "name": "نهضة جمال"
+        },
+        {
+          "association": "TUN",
+          "id": "d3334cfd00944dbd6e70",
+          "name": "خطاف القلعة الكبرى"
+        },
+        {
+          "association": "TUN",
+          "id": "e74b164d41b6436af9cd",
+          "name": "أفق كركر"
+        },
+        {
+          "association": "TUN",
+          "id": "f6b9daec01326709b2d1",
+          "name": "الملعب السوسي"
+        }
+      ],
+      "code": "TUN.3.3",
+      "expected": 14,
+      "knownBy": "2025-11-09",
+      "note": "Verified opening membership. Feeder-only seeded projection, not a historical table. Later registration and licence decisions are not inferred. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "role": "feeder",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-17",
+        "feederOnly": true,
+        "feederTarget": "TUN.2.a",
+        "legs": 2,
+        "opens": "10-25",
+        "provisional": true,
+        "size": 14
+      },
+      "season": "2025-26",
+      "sourceCompetition": "tun_t3",
+      "sources": [
+        "https://www.kawarji.com/actu-101500-ligue-2-composition-des-groupes-pour-la-saison-2026-2027.html",
+        "https://www.kawarji.com/actu-94407-composition-des-groupes-de-la-ligue-amateurs-niveau-1.html",
+        "https://www.ftf.org.tn/fr/wp-content/uploads/2025/08/REGLEMENTS-GENERAUX-Juillet2025-1.pdf",
+        "https://www.albayene.tn/كأس-تونس-قرعة-الدور-التمهيدي/رياضة/",
+        "https://www.eyasportnews.tn/sport-40467-نتائج-مقابلات-الدفعة-الثالثة-للجولة-الثالثة-لبطولة-الهواة-المستوى-الأول..html"
+      ],
+      "tier": 3,
+      "title": "Ligue Amateur 1 – Group 3"
+    },
+    "TUN.3.4": {
+      "associationName": "Tunisia",
+      "clubs": [
+        {
+          "association": "TUN",
+          "id": "01d1ea09d5139c26e9d9",
+          "name": "فجر القطار"
+        },
+        {
+          "association": "TUN",
+          "id": "0543a21ba1bb87bf3508",
+          "name": "أمل جربة"
+        },
+        {
+          "association": "TUN",
+          "id": "19febd8dbffe16f11642",
+          "name": "تبلبو قابس"
+        },
+        {
+          "association": "TUN",
+          "id": "45563f9cc86bc1a92694",
+          "name": "تهذيب الصخيرة"
+        },
+        {
+          "association": "TUN",
+          "id": "4fa785aa76a8323f6457",
+          "name": "جمعية جربة"
+        },
+        {
+          "association": "TUN",
+          "id": "6dc63ce92aa9b2d39582",
+          "name": "اتحاد أجيم"
+        },
+        {
+          "association": "TUN",
+          "id": "76af30d1530c2502dd09",
+          "name": "الملعب القفصي"
+        },
+        {
+          "association": "TUN",
+          "id": "7acb2707712138c15d90",
+          "name": "أمل الرقبة"
+        },
+        {
+          "association": "TUN",
+          "id": "88c9acb84365b811f51f",
+          "name": "أولمبيك مدنين"
+        },
+        {
+          "association": "TUN",
+          "id": "a7e1608f5a66408de26f",
+          "name": "مارث الرياضية"
+        },
+        {
+          "association": "TUN",
+          "id": "a8c4e3aae1f6fc85a206",
+          "name": "جريدة توزر"
+        },
+        {
+          "association": "TUN",
+          "id": "c9c4040ecb1e9d0008bc",
+          "name": "واحة قبلي"
+        },
+        {
+          "association": "TUN",
+          "id": "d2d1fede65c54141a352",
+          "name": "كوكب دقاش"
+        },
+        {
+          "association": "TUN",
+          "id": "e6d7cd58c794cf74984b",
+          "name": "نادي المظيلة"
+        }
+      ],
+      "code": "TUN.3.4",
+      "expected": 14,
+      "knownBy": "2025-11-09",
+      "note": "Verified opening membership. Feeder-only seeded projection, not a historical table. Later registration and licence decisions are not inferred. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "role": "feeder",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-17",
+        "feederOnly": true,
+        "feederTarget": "TUN.2.a",
+        "legs": 2,
+        "opens": "10-25",
+        "provisional": true,
+        "size": 14
+      },
+      "season": "2025-26",
+      "sourceCompetition": "tun_t3",
+      "sources": [
+        "https://www.kawarji.com/actu-101500-ligue-2-composition-des-groupes-pour-la-saison-2026-2027.html",
+        "https://www.kawarji.com/actu-94407-composition-des-groupes-de-la-ligue-amateurs-niveau-1.html",
+        "https://www.ftf.org.tn/fr/wp-content/uploads/2025/08/REGLEMENTS-GENERAUX-Juillet2025-1.pdf",
+        "https://www.albayene.tn/كأس-تونس-قرعة-الدور-التمهيدي/رياضة/",
+        "https://www.eyasportnews.tn/sport-40467-نتائج-مقابلات-الدفعة-الثالثة-للجولة-الثالثة-لبطولة-الهواة-المستوى-الأول..html"
+      ],
+      "tier": 3,
+      "title": "Ligue Amateur 1 – Group 4"
     },
     "UAE.1": {
       "associationName": "United Arab Emirates",
@@ -8298,6 +10143,115 @@
       "tier": 3,
       "title": "China League Two"
     },
+    "CRO.3": {
+      "associationName": "Croatia",
+      "clubs": [
+        {
+          "association": "CRO",
+          "id": "0380ba690e198d2bb8c2",
+          "name": "NK Lučko"
+        },
+        {
+          "association": "CRO",
+          "id": "239a87c505b730b50166",
+          "name": "NK Uskok"
+        },
+        {
+          "association": "CRO",
+          "id": "381861beca3eb4e905fe",
+          "name": "NK Koprivnica"
+        },
+        {
+          "association": "CRO",
+          "id": "3ce739a0a1c4ac8816e6",
+          "name": "NK Trnje (Z)"
+        },
+        {
+          "association": "CRO",
+          "id": "414fdb0eac3c9f5c7136",
+          "name": "NK Zagora"
+        },
+        {
+          "association": "CRO",
+          "id": "49e3836e4d52e782fd92",
+          "name": "NK Dugo Selo"
+        },
+        {
+          "association": "CRO",
+          "id": "6e60e6fca2d0ab5f1b2d",
+          "name": "NK Radnik Križevci"
+        },
+        {
+          "association": "CRO",
+          "id": "7d4f0c82383bcf45e0ee",
+          "name": "NK Grobničan"
+        },
+        {
+          "association": "CRO",
+          "id": "8017ce45f588ce71f227",
+          "name": "NK Uljanik (P)"
+        },
+        {
+          "association": "CRO",
+          "id": "a68715c5be159f14a846",
+          "name": "NK Bjelovar"
+        },
+        {
+          "association": "CRO",
+          "id": "b97087235ce03a3c42c2",
+          "name": "NK Solin"
+        },
+        {
+          "association": "CRO",
+          "id": "bd6255c0467ebd97c2fd",
+          "name": "NK Inker"
+        },
+        {
+          "association": "CRO",
+          "id": "c4a6de60b6f8873f18a0",
+          "name": "NK Slavonija Požega"
+        },
+        {
+          "association": "CRO",
+          "id": "d4ea9e1e8abb9a632696",
+          "name": "NK Hrvatski dragovoljac (Z)"
+        },
+        {
+          "association": "CRO",
+          "id": "e2209f656f8d6f513530",
+          "name": "NK Jarun"
+        },
+        {
+          "association": "CRO",
+          "id": "fc21512bedcacb8475e1",
+          "name": "NK Varteks"
+        }
+      ],
+      "code": "CRO.3",
+      "expected": 16,
+      "knownBy": "2026-06-15",
+      "note": "June 15 HNS draw confirms all 16 identities. Retain R3 direct exchange in 2026/27 and later survival challenge. Tier 4 licence and admissions remain held. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-29",
+        "legs": 2,
+        "opens": "08-22",
+        "promotion": {
+          "automatic": 1,
+          "to": "CRO.2"
+        },
+        "provisional": true,
+        "size": 16
+      },
+      "season": "2026-27",
+      "sourceCompetition": "CRO.3",
+      "sources": [
+        "https://hns.family/vijesti/31328/odrzani-zdrijebovi-natjecateljskih-brojeva-supersport-prve-nl-i-druge-nl/",
+        "https://hns.family/files/documents/32073/Glasnik_48-2025.pdf"
+      ],
+      "tier": 3,
+      "title": "SuperSport Druga NL"
+    },
     "EGY.1": {
       "associationName": "Egypt",
       "clubs": [
@@ -9303,6 +11257,113 @@
       ],
       "tier": 1,
       "title": "Ghana Premier League"
+    },
+    "GHA.2.2": {
+      "associationName": "Ghana",
+      "clubs": [
+        {
+          "association": "GHA",
+          "id": "080146b44967e16fcb9c",
+          "name": "Fettehman United"
+        },
+        {
+          "association": "GHA",
+          "id": "12dc5979ef73f7e3a369",
+          "name": "Kumasi King Faisal FC"
+        },
+        {
+          "association": "GHA",
+          "id": "196c4ff12c1b962561c8",
+          "name": "Future Stars FC"
+        },
+        {
+          "association": "GHA",
+          "id": "4f3b661264a1f96bca59",
+          "name": "Elmina Sharks FC"
+        },
+        {
+          "association": "GHA",
+          "id": "6c63da7521fd3e4e4c36",
+          "name": "PAC Academy FC"
+        },
+        {
+          "association": "GHA",
+          "id": "9f23425ce547cbd20c57",
+          "name": "New Edubiase FC"
+        },
+        {
+          "association": "GHA",
+          "id": "b093de5ad5248bbf7f6f",
+          "name": "Ebony FC"
+        },
+        {
+          "association": "GHA",
+          "id": "b3f8e35c68a9f512329a",
+          "name": "SEFWI All Stars FC"
+        },
+        {
+          "association": "GHA",
+          "id": "bf21af06925c77c5ebf8",
+          "name": "Ebiemo FC"
+        },
+        {
+          "association": "GHA",
+          "id": "daafa90dd1ff4cb5ab5f",
+          "name": "Nations FC"
+        },
+        {
+          "association": "GHA",
+          "id": "dfde84af7eb01fab2c07",
+          "name": "Soccer Intellectuals FC"
+        },
+        {
+          "association": "GHA",
+          "id": "e6a6506c5f26a72b0502",
+          "name": "Pro Sports Academy"
+        },
+        {
+          "association": "GHA",
+          "id": "e7cc216db517db0a520f",
+          "name": "Cape Coast Mysterious Dwarfs"
+        },
+        {
+          "association": "GHA",
+          "id": "e884ec223c34d12a5887",
+          "name": "Sekondi Rospak FC"
+        },
+        {
+          "association": "GHA",
+          "id": "ecdc0aea0a7aa035a9ef",
+          "name": "Nsuopun Fidelity FC"
+        },
+        {
+          "association": "GHA",
+          "id": "ef74906f84c4e7a16341",
+          "name": "Skyy FC Daboase"
+        }
+      ],
+      "code": "GHA.2.2",
+      "expected": 16,
+      "knownBy": "2026-06-07",
+      "note": "Verified June sporting field. Other July zones held, so no incomplete national exchange. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "role": "feeder",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-24",
+        "feederOnly": true,
+        "feederTarget": "GHA.1",
+        "legs": 2,
+        "opens": "09-18",
+        "provisional": true,
+        "size": 16
+      },
+      "season": "2026-27",
+      "sourceCompetition": "gha_t2",
+      "sources": [
+        "https://ghanasportsonline.com/access-bank-division-one-league-zone-two-teams-confirmed-for-2026-27-season/"
+      ],
+      "tier": 2,
+      "title": "Division One League – Zone 2"
     },
     "JPN.1": {
       "associationName": "Japan",
@@ -10811,6 +12872,108 @@
       ],
       "tier": 1,
       "title": "Nigeria Premier Football League"
+    },
+    "NIR.3": {
+      "associationName": "Northern Ireland",
+      "clubs": [
+        {
+          "association": "NIR",
+          "id": "2ba634f36637e3ffa1f3",
+          "name": "Oxford Sunnyside"
+        },
+        {
+          "association": "NIR",
+          "id": "3bb2548e0e03a2f8ed38",
+          "name": "Portstewart"
+        },
+        {
+          "association": "NIR",
+          "id": "4c88257f9868e9fe6e61",
+          "name": "Dergview"
+        },
+        {
+          "association": "NIR",
+          "id": "690a2f7024f22ecda938",
+          "name": "Coagh United"
+        },
+        {
+          "association": "NIR",
+          "id": "9cd462528c23e380f38b",
+          "name": "Dollingstown"
+        },
+        {
+          "association": "NIR",
+          "id": "9ed01330fab309721e04",
+          "name": "Ballymacash Rangers"
+        },
+        {
+          "association": "NIR",
+          "id": "d08cc1e8d511854760ff",
+          "name": "Ballyclare Comrades"
+        },
+        {
+          "association": "NIR",
+          "id": "e403602ed3e0272eff08",
+          "name": "Banbridge Town"
+        },
+        {
+          "association": "NIR",
+          "id": "r3-NIR.3-Knockbreda",
+          "name": "Knockbreda"
+        },
+        {
+          "association": "NIR",
+          "id": "r3-NIR.3-Lisburn%20Distillery",
+          "name": "Lisburn Distillery"
+        },
+        {
+          "association": "NIR",
+          "id": "r3-NIR.3-Rosario%20YC",
+          "name": "Rosario YC"
+        },
+        {
+          "association": "NIR",
+          "id": "r3-NIR.3-St%20James%20Swifts",
+          "name": "St James Swifts"
+        }
+      ],
+      "code": "NIR.3",
+      "expected": 12,
+      "knownBy": "2026-06-11",
+      "note": "First Conference Premier field confirmed June 11. Reuses existing promotion and split rules. Exact fixtures, future licensing and League One admissions remain provisional.",
+      "rule": {
+        "calendar": "winter",
+        "legs": 2,
+        "order": [
+          "gd",
+          "gf",
+          "headPoints",
+          "headGd"
+        ],
+        "promotion": {
+          "automatic": 1,
+          "challenge": true,
+          "to": "NIR.2"
+        },
+        "provisional": true,
+        "size": 12,
+        "split": {
+          "carry": "full",
+          "legs": 2,
+          "sizes": [
+            6,
+            6
+          ]
+        }
+      },
+      "season": "2026-27",
+      "sourceCompetition": "NIR.3",
+      "sources": [
+        "https://www.thenafl.co.uk/ncl/",
+        "https://www.newsletter.co.uk/sport/football/northern-ireland/nafl-confirm-the-12-clubs-set-to-compete-in-inaugural-conference-league-premier-division-8672554"
+      ],
+      "tier": 3,
+      "title": "National Conference Premier"
     },
     "PNG.1": {
       "associationName": "Papua New Guinea",

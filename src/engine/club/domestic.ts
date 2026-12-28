@@ -188,7 +188,7 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
   const opening = year + '-' + (rule.opens ?? (summer ? '04-01' : '08-03'))
   const closed = finish + '-' + (rule.closes ?? (summer ? '11-05' : '05-01'))
   const expansion=expansionNote(code,cal.input.start)
-  if(expansion)warning(e,expansion)
+  if(expansion&&(code!=='NIR.3'||cal.input.packs.some(pack=>pack.competition===code)))warning(e,expansion)
   if (rule.provisional) warning(e, 'Partial rules. Membership is retained where linked divisions, licence decisions or format changes are unavailable.')
   const wrongSize = rule.size && ids.length !== rule.size && !(rule.excludeAnnulled && !p)
   if(['uslc','usl1','nextpro'].includes(rule.championship??'')&&!wrongSize)return northAmericanLeague(cal,e,ids,year,rule,p)

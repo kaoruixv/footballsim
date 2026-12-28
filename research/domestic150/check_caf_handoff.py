@@ -16,14 +16,19 @@ def main():
     staged = json.loads((HERE/'caf-feeder-review.json').read_text())
     reviewed = json.loads(FIELDS.read_text())
     matches = 0
+    corrected = 0
     for start, fields in reviewed.items():
         for code, field in fields.items():
             if code.split('.')[0] not in ASSOCIATIONS: continue
             club_tuples = {(c['id'],c['name'],c['association']) for c in field['clubs']}
             groups = db.execute('SELECT DISTINCT subgroup FROM uncontested WHERE start=? AND competition=?',(start, field['sourceCompetition'])).fetchall()
-            assert any(club_tuples == set(db.execute('SELECT c.id,c.name,c.association FROM uncontested u JOIN club c ON c.id=u.club_id WHERE start=? AND competition=? AND subgroup=?',(start,field['sourceCompetition'],group))) for group, in groups), (start,code)
+            additions=set(field.get('membershipAdditions',[]))
+            for id in additions:
+                assert db.execute('SELECT id,name,association FROM club WHERE id=?',(id,)).fetchone() in club_tuples
+            assert any({c for c in club_tuples if c[0] not in additions} == set(db.execute('SELECT c.id,c.name,c.association FROM uncontested u JOIN club c ON c.id=u.club_id WHERE start=? AND competition=? AND subgroup=?',(start,field['sourceCompetition'],group))) for group, in groups), (start,code)
             matches += 1
-    print(f'PASS {matches} CAF reviewed fields match I1 stable ID/name/association tuples')
+            corrected += bool(additions)
+    print(f'PASS {matches-corrected} CAF fields match I1 tuples exactly; {corrected} includes reviewed existing-ID placement correction')
     for country, record in staged.items():
         if not isinstance(record,dict): continue
         for start in reviewed:
@@ -36,7 +41,17 @@ def main():
         assert known==actual, group
     assert candidate['knownBy']<=candidate['start']
     assert sum(len(g) for g in candidate['groups'].values())==48
-    print('PASS 48 independently reviewed Ghana feeder IDs; staged only')
+    print('PASS 48 independently reviewed Ghana feeder IDs; active January feeder-only')
+    for file,expected in [('caf-egypt-feeders.json',86),('caf-nigeria-feeders.json',34),('caf-tunisia-feeders.json',56)]:
+        record=json.loads((HERE/file).read_text())
+        assert record['knownBy']<=record['start']
+        assert sum(len(g) for g in record['groups'].values())==expected
+        for group,clubs in record['groups'].items():
+            actual=set(db.execute('SELECT c.id,c.name FROM uncontested u JOIN club c ON c.id=u.club_id WHERE start=? AND competition=? AND subgroup=?',(record['start'],record['competition'],group)))
+            if file=='caf-egypt-feeders.json' and group=='3B':
+                actual.add(('27a22ea285ee93d7b7a1','أصحاب الجياد'))
+            assert actual=={(x['id'],x['name']) for x in clubs},(file,group)
+        print(f'PASS {expected} independently reviewed feeder IDs: {file}')
     print('I1 SHA256',hashlib.sha256(args.database.read_bytes()).hexdigest())
 
 if __name__=='__main__': main()

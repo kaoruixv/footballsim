@@ -7,7 +7,7 @@ export function ScoreEditor({fixture:f,first,save,cancel,regenerate,busy}:{fixtu
   const [hg,setHome]=useState(String(score.hg));
   const [ag,setAway]=useState(String(score.ag));
   const carry=first?first.ag-first.hg:0;
-  const tied=f.deciding && !f.drawWinner && Number(hg)-Number(ag)+carry===0;
+  const tied=f.deciding && !f.drawWinner && Number(hg)-Number(ag)+carry===0 && (!f.awayGoalsRule||first?.ag===Number(ag));
   const allowExtra=f.deciding&&!f.directKicks&&!f.noExtraTime;
   const [extra,setExtra]=useState(!!score.regulation);
   const [error,setError]=useState('');

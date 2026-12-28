@@ -1,5 +1,11 @@
 # Current project status (short handoff)
 
+## 1.5.0 CAF and UEFA restoration handoff · 2026-12-28
+
+- Ported CAF verified `23dd2381` incremental payloads `db499339`, `3bfd4df4` (aligned with existing I5 away-goals contract), `d4299463`, `e50eae13`, `322c4e85` and I5 Egypt Cup `2f90f41f`; UEFA `d4d27ed9`. Integrated 20 CAF feeder fields (256 dated placements), historical Carling Knockout, MTN8, Algeria/Angola/Ghana super cups, January Egypt Cup and explicit CAF.cc champion route. Restored July Croatia T3 (16 clubs) and Northern Ireland T3 (12); preserves implicit legacy feeder behavior. Retained existing MLS/AFC/Mexico routes, stable IDs, saves and both-start selections.
+- Rebuilt domestic catalogue against existing I1: 90 partial reviewed fields + 18 combined, 2,317 dated holds, 36 format holds; 54/43 expansion entries and 387/320 total catalogue entries (including feeder-only), 315/265 logo mappings. CAF tuple check against I1 cloud `2365b0e7` passed (43 exact, one reviewed existing-ID addition). Newer I1/I2 and MLS cup handoffs are not included in this two-region refresh.
+- PASS final production build, 11 targeted scripts: CAF, UEFA July, MLS, AFC, domestic expansion/regional/continental, combined catalogue, continental access/formats and QA receipt; reproducible generation. Logs `../qa-150-integration/refresh-05/`. Corrected integration-specific catalogue counts and retained existing I5 away-goals behavior for competitions allowing extra time. New UEFA gate registered. Browser/full release QA pending. CAF unsupported registrations and 48 UEFA audited fields remain held; no deployment, push or main merge.
+
 ## 1.5.0 four-region integration checkpoint · 2026-12-28
 
 - Ported verified Liga MX `156836f3` payloads `8d58c32a`/`fe1cddca` and explicit short-season I5 routes; MLS `072fbcaf` payload `20a6bac0` and I5 `7a6e459e`; AFC `7a2a18c6` including `de45fdee`/`ff9228e3` and I5 coverage `962bf600`; CAF verified `b7a98570` payload `68c24ef2` and I5 `c04b441e`. Unified the rolling I5 helper with existing Egypt/Korea movement validation, independent Mexican titles/early Apertura cutoff, MLS mixed affiliations and actual Cup/Shield/conference routes, and Angola/Tanzania. Retained confirmed standings UI, monthly profile fixtures and prior save safeguards.

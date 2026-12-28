@@ -84,3 +84,23 @@ field(JAN,'jam1','JAM.1','Jamaica Premier League','Jamaica',
       '2025-08-24',['https://iriefm.net/cavalier-harbour-view-to-headline-jpl-opening-day-as-2025-26-season-kicks-off-august-24/','https://www.rsssf.org/tablesj/jam2026.html','https://www.jamaicaobserver.com/2026/05/10/fireworks-jpl-play-offs-kick-off-today/'],
       '08-24','05-09',subgroup='',edition='2025-26',legs=3,championship='neutralSix',
       note='39-match regular phase, six-team championship playoff (first two bye, two-legged QF/SF and neutral final/third place). January membership includes both promoted clubs. July field lacks two verified promoted clubs; feeder hold.')
+
+# The inaugural field was officially announced on 11 June, not copied from
+# the January PIL. Keep the existing Conference rule and exact I1 identities.
+REGIONAL[(JUL,'NIR.3',JUL,'')]=dict(
+    code='NIR.3',title='National Conference Premier',associationName='Northern Ireland',
+    expected=12,knownBy='2026-06-11',seasonOverride='2026-27',sourceRole='feeder',
+    sources=['https://www.thenafl.co.uk/ncl/',
+        'https://www.newsletter.co.uk/sport/football/northern-ireland/nafl-confirm-the-12-clubs-set-to-compete-in-inaugural-conference-league-premier-division-8672554'],
+    reviewedNames='Ballyclare Comrades|Ballymacash Rangers|Banbridge Town|Coagh United|Dergview|Dollingstown|Knockbreda|Lisburn Distillery|Oxford Sunnyside|Portstewart|Rosario YC|St James Swifts'.split('|'),
+    rule=dict(calendar='winter',size=12,legs=2,provisional=True,
+        order=['gd','gf','headPoints','headGd'],split=dict(sizes=[6,6],legs=2,carry='full'),
+        promotion=dict(to='NIR.2',automatic=1,challenge=True)),
+    note='First Conference Premier field confirmed June 11. Reuses existing promotion and split rules. Exact fixtures, future licensing and League One admissions remain provisional.')
+
+field(JUL,'CRO.3','CRO.3','SuperSport Druga NL','Croatia',
+      'NK Bjelovar|NK Dugo Selo|NK Grobničan|NK Hrvatski dragovoljac (Z)|NK Inker|NK Jarun|NK Koprivnica|NK Lučko|NK Radnik Križevci|NK Slavonija Požega|NK Solin|NK Trnje (Z)|NK Uljanik (P)|NK Uskok|NK Varteks|NK Zagora',
+      '2026-06-15',['https://hns.family/vijesti/31328/odrzani-zdrijebovi-natjecateljskih-brojeva-supersport-prve-nl-i-druge-nl/',
+      'https://hns.family/files/documents/32073/Glasnik_48-2025.pdf'],'08-22','05-29',
+      subgroup='',edition=JUL,season='2026-27',promotion=dict(to='CRO.2',automatic=1),
+      note='June 15 HNS draw confirms all 16 identities. Retain R3 direct exchange in 2026/27 and later survival challenge. Tier 4 licence and admissions remain held.')

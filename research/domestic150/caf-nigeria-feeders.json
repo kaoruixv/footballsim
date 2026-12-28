@@ -1,0 +1,153 @@
+{
+  "start": "2026-01-01",
+  "competition": "nga_t2",
+  "knownBy": "2025-12-24",
+  "evidence": "September AGM, Gateway November fixture, Dakkada withdrawal and Sporting Supreme expulsion by Dec 24, revised fixtures corroborated by season tables.",
+  "status": "reviewed-projected-feeder-only",
+  "groups": {
+    "A": [
+      {
+        "id": "0b1e0405ee199e75ee91",
+        "name": "Inter Lagos FC"
+      },
+      {
+        "id": "125d99f5ff4e39a0c246",
+        "name": "Smart City FC (Lagos)"
+      },
+      {
+        "id": "138e1c80ce616f78f0ae",
+        "name": "Sunshine Stars FC (Akure)"
+      },
+      {
+        "id": "341c229dc88bb14d3095",
+        "name": "Crown FC (Ogbomosho)"
+      },
+      {
+        "id": "8de460c9faa2c1fb5b85",
+        "name": "Gateway United FC (Abeokuta)"
+      },
+      {
+        "id": "a27d64c952a663ba1315",
+        "name": "Edel FC (Awka)"
+      },
+      {
+        "id": "bd93bab4c9b89b7ebf31",
+        "name": "Abia Comets (Umuahia)"
+      },
+      {
+        "id": "dd353e765108fa6a80a2",
+        "name": "Heartland FC (Owerri)"
+      },
+      {
+        "id": "fa998e41667f36cc3405",
+        "name": "Beyond Limits FA (Ikenne)"
+      }
+    ],
+    "B": [
+      {
+        "id": "000b7be5f36cb6518a74",
+        "name": "Solution FC (Awka)"
+      },
+      {
+        "id": "07e9a5c3dd02f73701a2",
+        "name": "Osun United (Osogbo)"
+      },
+      {
+        "id": "0d4a4dc5c5e3674bf3c0",
+        "name": "First Bank FC (Lagos)"
+      },
+      {
+        "id": "35317d830e9c185fe561",
+        "name": "Stormers SC (Abeokuta)"
+      },
+      {
+        "id": "5a42e399593a81b6b1e4",
+        "name": "Ekiti United FC (Ado-Ekiti)"
+      },
+      {
+        "id": "8c7761e16feab0249c15",
+        "name": "Sporting Lagos"
+      },
+      {
+        "id": "c54a08b5362ebfe3eadf",
+        "name": "Abakaliki FC (Abakaliki)"
+      },
+      {
+        "id": "c6aee11fa59bc4a5fd77",
+        "name": "Rovers FC (Calabar)"
+      },
+      {
+        "id": "d14a0a532ddde7870034",
+        "name": "Godswill Akpabio FC (Uyo)"
+      },
+      {
+        "id": "f1ef8439e610af775973",
+        "name": "Akwa United (Uyo)"
+      }
+    ],
+    "C": [
+      {
+        "id": "45f82fe62297bc01b32d",
+        "name": "ABS FC (Ilorin)"
+      },
+      {
+        "id": "4d722eb91532a27f3741",
+        "name": "FC Basira (Lafia)"
+      },
+      {
+        "id": "64cf8a6b7a2dbb763db4",
+        "name": "Sokoto United FC (Sokoto)"
+      },
+      {
+        "id": "65b6b6318245fdec0983",
+        "name": "City FC (Abuja)"
+      },
+      {
+        "id": "721280beb8034d6d3793",
+        "name": "Mighty Jets FC (Jos)"
+      },
+      {
+        "id": "7aa046601a65b668c7cf",
+        "name": "Kada Warriors (Kaduna)"
+      },
+      {
+        "id": "8d1c1f8d5eac1f3e6c8d",
+        "name": "Lobi Stars FC (Makurdi)"
+      },
+      {
+        "id": "ffc66f97b25f19d90cdb",
+        "name": "Doma United FC (Gombe)"
+      }
+    ],
+    "D": [
+      {
+        "id": "0e8fe6e6b1d3f18c494e",
+        "name": "Bichi First (Kano)"
+      },
+      {
+        "id": "20e153954b6b9623b946",
+        "name": "Ranchers Bees (Kaduna)"
+      },
+      {
+        "id": "61f50df840fd88377376",
+        "name": "Kebbi United FC (Birnin Kebbi)"
+      },
+      {
+        "id": "89492acb24fd11c2a0bb",
+        "name": "Adamawa United FC (Yola)"
+      },
+      {
+        "id": "96ea344908e6f08cc178",
+        "name": "Jigawa Golden Stars FC (Dutse)"
+      },
+      {
+        "id": "f39de3c4e6c548aa4c37",
+        "name": "Yobe Desert Stars FC (Damaturu)"
+      },
+      {
+        "id": "f3c39d9a5a18252a75d6",
+        "name": "Gombe United FC (Gombe)"
+      }
+    ]
+  }
+}

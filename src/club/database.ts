@@ -65,7 +65,7 @@ export function evidenceIndex(pack:Pack, packs:Pack[]):Pick<Pack,'competition'|'
 }
 
 export const validCode = (code:string) => /^[A-Z]{3,4}(?:\.[\w-]+)+$/.test(code);
-export const validClub = (id:string) => /^[a-f0-9]{20}$/.test(id) || /^[a-z]+-[A-Z]{3}-[a-f0-9]{20}$/.test(id)&&isExpansionClubId(id);
+export const validClub = (id:string) => /^[a-f0-9]{20}$/.test(id) || isExpansionClubId(id);
 export const validDate = (d:string) => /^\d{4}-\d\d-\d\d$/.test(d) && Number.isFinite(Date.parse(d))
   && new Date(d).toISOString().slice(0,10) === d;
 export const validScore = (s:Score) => [s.hg,s.ag].every(n=>Number.isSafeInteger(n) && n>=0 && n<=99);

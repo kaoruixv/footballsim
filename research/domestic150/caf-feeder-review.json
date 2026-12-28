@@ -1,17 +1,167 @@
 {
-  "activation": "staged-only; no pool draws, licences or movements generated",
+  "activation": "January Ghana and Egypt groups reviewed and active as feeder-only pools; later registrations and licences staged.",
   "Egypt": {
     "competition": "egy_t3",
-    "2025/26": {"groups": ["1A", "1B", "2A", "2B", "3A", "3B"], "regionalPairs": [["1A", "1B"], ["2A", "2B"], ["3A", "3B"]], "pairEntrants": "subgroup winners", "legs": 2, "promotions": 3, "tier2Relegations": 2, "declaredClubs": 89, "tier3Relegations": 24, "withdrawalsConfirmed": ["Tala Youth Centre", "Assiut Cement"], "gate": "85 retrospective identifiers; reconcile remaining withdrawals and final January registration, licence and relegation regions before activation"},
-    "2026/27": {"groupLayout": "Upper Egypt A/B; Cairo, Canal, Bahri separate", "upperEgypt": {"qualifiersPerSubgroup": 2, "roundRobinLegs": 2, "promotions": 1}, "otherRegions": {"qualifiersPerGroup": 2, "roundRobinLegs": 1, "neutral": true, "promotions": 2}, "tier2Relegations": 4, "published": "2026-07-11", "gate": "after July anchor; the three other group draws list 17 clubs each on July 12 versus 16 per group in I1; reconcile conflicting reports and licences; do not reuse previous three ties"},
-    "sources": ["https://efa.eg/ar/الأخبار/اعتماد-نظام-المسابقات-بالموسم-الجديد-2025-2026/", "https://www.efa.eg/media/r3tiwnxt/شروط-القسم-الثاني-ب-موسم-2025-2026-1.pdf", "https://www.filgoal.com/articles/509650", "https://www.almasryalyoum.com/news/details/4312882", "https://www.dostor.org/5632274", "https://www.cairo24.com/2459496"]
+    "2025/26": {
+      "groups": [
+        "1A",
+        "1B",
+        "2A",
+        "2B",
+        "3A",
+        "3B"
+      ],
+      "regionalPairs": [
+        [
+          "1A",
+          "1B"
+        ],
+        [
+          "2A",
+          "2B"
+        ],
+        [
+          "3A",
+          "3B"
+        ]
+      ],
+      "pairEntrants": "subgroup winners",
+      "legs": 2,
+      "promotions": 3,
+      "tier2Relegations": 2,
+      "declaredClubs": 89,
+      "tier3Relegations": 24,
+      "withdrawalsConfirmed": [
+        "Tala Youth Centre",
+        "Assiut Cement"
+      ],
+      "gate": "86 entries reconciled: 89 declaration, withdrawals of Tala, Assiut Cement and Sharm El Sheikh, missing I1 placement Ashab Al-Geyad restored using existing stable ID. G FC is renamed Alo Egypt; I1 duplicate identity reported, not merged here."
+    },
+    "2026/27": {
+      "groupLayout": "Upper Egypt A/B; Cairo, Canal, Bahri separate",
+      "upperEgypt": {
+        "qualifiersPerSubgroup": 2,
+        "roundRobinLegs": 2,
+        "promotions": 1
+      },
+      "otherRegions": {
+        "qualifiersPerGroup": 2,
+        "roundRobinLegs": 1,
+        "neutral": true,
+        "promotions": 2
+      },
+      "tier2Relegations": 4,
+      "published": "2026-07-11",
+      "gate": "after July anchor; the three other group draws list 17 clubs each on July 12 versus 16 per group in I1; reconcile conflicting reports and licences; do not reuse previous three ties"
+    },
+    "sources": [
+      "https://efa.eg/ar/الأخبار/اعتماد-نظام-المسابقات-بالموسم-الجديد-2025-2026/",
+      "https://www.efa.eg/media/r3tiwnxt/شروط-القسم-الثاني-ب-موسم-2025-2026-1.pdf",
+      "https://www.filgoal.com/articles/509650",
+      "https://www.almasryalyoum.com/news/details/4312882",
+      "https://www.dostor.org/5632274",
+      "https://www.cairo24.com/2459496",
+      "https://www.almasryalyoum.com/news/details/3488700",
+      "https://www.almasryalyoum.com/news/details/3493912",
+      "https://www.masrawy.com/sports/sports_news/details/2025/9/10/2851478",
+      "https://efa.com.eg/media/2jxfrz5v/جدول-الدوري-العام-القسم-الثاني-المجموعة-الثانية-ب-موسم-2025-2026.pdf",
+      "https://efa.com.eg/ar/الأخبار/إعادة-قرعة-المجموعة-الثالثة-أ-بدوري-القسم-الثاني-ب/",
+      "https://efa.com.eg/media/laddkxh1/جدول-القسم-الثاني-المجموعة-الثانية-ا-موسم-2025-2026-1.pdf"
+    ]
   },
-  "Ghana": {"competition": "gha_t2", "2025/26": {"groups": {"1A": 8, "1B": 8, "2": 16, "3": 16}, "promotions": 3, "route": "Zone 1A/1B winners play for one promotion; Zone 2 and 3 winners direct", "gate": "All 48 opening participants corroborated by GFA fixture announcements; regional destinations and individual promotion licences unresolved"}, "2026/27": {"gate": "GFA registered list published after July; transfer/registration and geographic allocation unresolved"}, "sources": ["https://www.ghanafa.org/fixtures-released-for-2025-26-access-bank-division-one-league-zone-one", "https://www.ghanafa.org/fixtures-announced-for-2025-26-access-bank-division-one-league-zone-two", "https://www.ghanafa.org/2025-26-access-bank-division-one-league-zone-three-fixtures-released", "https://cdn.ghanafa.org/2020/01/GFA-DIVISION-ONE-LEAGUE-REGULATIONS-2025-approved-July-1-2025.pdf", "https://www.ghanafa.org/index.php/gfa-confirms-48-clubs-for-2026-27-division-one-league-sason"]},
-  "Nigeria": {"competition": "nga_t2", "route": "Four conference winners, subject to league requirements and Super 4 participation; nonparticipation may pass berth to second", "gate": "34 retrospective identities versus 36 original draw; Dakkada withdrawal and Sporting Supreme expulsion require dated verification; regional assignments and licensing unresolved", "sources": ["https://thenff.com/communique-issued-at-the-end-of-the-16th-annual-general-meeting-of-the-nigeria-national-league-nnl-held-on-tuesday-16th-september-2025-at-5th-chukker-resort-limited-maraban-jos-kaduna-state/"]},
-  "Algeria": {"competition": "alg_t3", "route": "Five regional winners plus one South-West playoff winner", "gate": "US Souf withdrawal, July field not ratified before cutoff, regional eligibility and licences unresolved", "sources": ["https://lnfa.dz/fr/article/16693", "https://www.lnfa.dz/ar/article/16797"]},
-  "Morocco": {"competition": "mar_t3", "route": "Two direct plus two survival challenges; preserve actual confirmed promotions separately", "gate": "Amateur National field unratified; July top two fields not settled before start"},
-  "Tunisia": {"competition": "tun_t3", "route": "Four regional feeder groups into two tier-two groups; four tier-two relegations", "gate": "Missing ratified feeder pathways and destination licences; 2026/27 tier-two group composition announced July 14", "sources": ["https://www.kawarji.com/actu-101500-ligue-2-composition-des-groupes-pour-la-saison-2026-2027.html"]},
-  "South Africa": {"competition": "rsa_t3", "route": "Nine provincial champions; national playoffs; two finalists enter NFD", "gate": "I1 now has 197 January/204 July placements, regional disputes and registration status remain; July second-tier fixtures published July 29 with status transactions; do not backdate", "sources": ["https://farpost.co.za/2026/06/06/nwu-and-hope-fc-secure-mfc-promotion/", "https://farpost.co.za/2026/07/29/nfd-fixtures-released-new-club-name-confirmed-and-status-deal-collapses/"]},
-  "Angola": {"competition": "ang_t2", "route": "Two group winners and winner of runners-up playoff", "gate": "January group registration not yet verified; FAF reports July group allocation unavailable", "sources": ["https://faf.co.ao/SegundaDivisao"]},
-  "Tanzania": {"competition": "tan_t2", "route": "Two direct; two lower contenders and two upper survival contenders play separate ties then final", "gate": "July decisive playoff completed July 16; do not import later-known participant. Tier-two field not dated", "sources": ["https://www.therespondents.co.tz/2026/07/mbeya-city-retain-premier-league-status.html"]}
+  "Ghana": {
+    "competition": "gha_t2",
+    "2025/26": {
+      "groups": {
+        "1A": 8,
+        "1B": 8,
+        "2": 16,
+        "3": 16
+      },
+      "promotions": 3,
+      "route": "Zone 1A/1B winners play for one promotion; Zone 2 and 3 winners direct",
+      "gate": "All 48 opening participants corroborated; projected regional destinations, explicit licence restrictions, no inferred historical results."
+    },
+    "2026/27": {
+      "gate": "Zone Two June 7 full list reviewed. 1A, 1B, 3 not approved as at July anchor; no incomplete exchange."
+    },
+    "sources": [
+      "https://www.ghanafa.org/fixtures-released-for-2025-26-access-bank-division-one-league-zone-one",
+      "https://www.ghanafa.org/fixtures-announced-for-2025-26-access-bank-division-one-league-zone-two",
+      "https://www.ghanafa.org/2025-26-access-bank-division-one-league-zone-three-fixtures-released",
+      "https://cdn.ghanafa.org/2020/01/GFA-DIVISION-ONE-LEAGUE-REGULATIONS-2025-approved-July-1-2025.pdf",
+      "https://www.ghanafa.org/index.php/gfa-confirms-48-clubs-for-2026-27-division-one-league-sason"
+    ]
+  },
+  "Nigeria": {
+    "competition": "nga_t2",
+    "route": "Four conference winners, subject to league requirements and Super 4 participation; nonparticipation may pass berth to second",
+    "gate": "34 January placements reconciled after Dakkada withdrawal, Sporting Supreme expulsion, Gateway status and revised Godswill Akpabio group. July draw after cutoff remains staged. North/South projected allocations and licence gates applied.",
+    "sources": [
+      "https://thenff.com/communique-issued-at-the-end-of-the-16th-annual-general-meeting-of-the-nigeria-national-league-nnl-held-on-tuesday-16th-september-2025-at-5th-chukker-resort-limited-maraban-jos-kaduna-state/",
+      "https://sportingtribune.com/nnl-2025-2026-season-gets-november-8-kick-off-date/",
+      "https://www.africasport.net/news/dakkada-fc-withdraws-from-league-fixtures-revised",
+      "https://thenationonlineng.net/nnl-sanctions-sporting-supreme-with-five-year-bann10m-fine/",
+      "https://www.sports247.ng/nnl-gateway-united-football-club-change-name-to-gateway-football-club/",
+      "https://www.scribd.com/document/964382287/Fixtures-b-2025-1",
+      "https://rsssf.org/tablesn/nig2026.html"
+    ]
+  },
+  "Algeria": {
+    "competition": "alg_t3",
+    "route": "Five regional winners plus one South-West playoff winner",
+    "gate": "LIRF opening group calendar published Aug 10, but US Souf remains in official Nov 11 fixture and later final table (16th); I1 95 rather than 96, withdrawal date and administrative status still unresolved. July draw cutoff and regional destination licences held.",
+    "sources": [
+      "https://lnfa.dz/fr/article/16693",
+      "https://www.lnfa.dz/ar/article/16797",
+      "https://www.lirf.dz/en/article/964",
+      "https://www.lirf.dz/en/match/90714"
+    ]
+  },
+  "Morocco": {
+    "competition": "mar_t3",
+    "route": "Two direct plus two survival challenges; preserve actual confirmed promotions separately",
+    "gate": "All 16 January members corroborated by September first-round report; two direct plus two survival challenges via feeder-only pool. July professional fields and third-tier registration held.",
+    "sources": [
+      "https://www.golsport.net/2025/09/28/النتائج-الكاملة-للجولة-الأولى-من-بطول/",
+      "https://lopinion.ma/fr/sport/newsroom/lnfa--systeme-revise-pour-la-saison-2025-2026_a83595"
+    ]
+  },
+  "Tunisia": {
+    "competition": "tun_t3",
+    "route": "Four regional feeder groups into two tier-two groups; four tier-two relegations",
+    "gate": "All 56 January members corroborated by official group release and contemporaneous fixture/cup reports; July tier 2 groups announced July 14. Geographic allocations projected; deeper registrations not simulated.",
+    "sources": [
+      "https://www.kawarji.com/actu-101500-ligue-2-composition-des-groupes-pour-la-saison-2026-2027.html",
+      "https://www.kawarji.com/actu-94407-composition-des-groupes-de-la-ligue-amateurs-niveau-1.html",
+      "https://www.ftf.org.tn/fr/wp-content/uploads/2025/08/REGLEMENTS-GENERAUX-Juillet2025-1.pdf",
+      "https://www.albayene.tn/كأس-تونس-قرعة-الدور-التمهيدي/رياضة/",
+      "https://www.eyasportnews.tn/sport-40467-نتائج-مقابلات-الدفعة-الثالثة-للجولة-الثالثة-لبطولة-الهواة-المستوى-الأول..html"
+    ]
+  },
+  "South Africa": {
+    "competition": "rsa_t3",
+    "route": "Nine provincial champions; national playoffs; two finalists enter NFD",
+    "gate": "I1 now has 197 January/204 July placements, regional disputes and registration status remain; July second-tier fixtures published July 29 with status transactions; do not backdate",
+    "sources": [
+      "https://farpost.co.za/2026/06/06/nwu-and-hope-fc-secure-mfc-promotion/",
+      "https://farpost.co.za/2026/07/29/nfd-fixtures-released-new-club-name-confirmed-and-status-deal-collapses/"
+    ]
+  },
+  "Angola": {
+    "competition": "ang_t2",
+    "route": "Two group winners and winner of runners-up playoff",
+    "gate": "January group registration not yet verified; FAF reports July group allocation unavailable",
+    "sources": [
+      "https://faf.co.ao/SegundaDivisao"
+    ]
+  },
+  "Tanzania": {
+    "competition": "tan_t2",
+    "route": "Two direct; two lower contenders and two upper survival contenders play separate ties then final",
+    "gate": "July decisive playoff completed July 16; do not import later-known participant. Tier-two field not dated",
+    "sources": [
+      "https://www.therespondents.co.tz/2026/07/mbeya-city-retain-premier-league-status.html"
+    ]
+  }
 }

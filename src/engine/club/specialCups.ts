@@ -1,3 +1,5 @@
+import {egyptCupCode,egyptCup} from './egyptCup'
+import {cafShield,cafShieldEntries,cafShieldCup} from './cafSuperCups'
 import {russianCup,russianCupCode} from './russianCup'
 import {seniorEntrant} from './reserveRules'
 import {federationPolicy} from './federations'
@@ -14,10 +16,11 @@ const shields:Record<string,Template>={
 }
 const scottish='SCO.LeagueCup'
 // 1.5.0-only catalogue entry; not part of the legacy cup inventory.
+export const cafSupercup='RSA.MTN8'
 export const cafLeagueCup='RSA.LeagueCup'
 export function cafCupEntries(start:Start) {
-  return [{competition:cafLeagueCup,title:'Carling Knockout',season:season(start==='2026-01-01'?2025:2026),
-    status:'generated' as const,tier:null,teams:0,results:0,elo:0,ties:0}]
+  return [...cafShieldEntries(start),...[[cafLeagueCup,'Carling Knockout'],[cafSupercup,'MTN8'],...(start==='2026-01-01'?[[egyptCupCode,'Egypt Cup']]:[])].map(([competition,title])=>({competition,title,season:season(start==='2026-01-01'?2025:2026),
+    status:'generated' as const,tier:null,teams:0,results:0,elo:0,ties:0}))]
 }
 // May 23, 2026 final table: the top eight are the seeds for the
 // 2026/27 League Cup, not the cup's actual draw (unpublished on 1 July).
@@ -28,6 +31,38 @@ function carlingCup(cal:Calendar,p:Pack,year:number,current:Map<string,Edition>,
   const prior=previous.get('RSA.1')
   const seeds=year===2026&&cal.input.start==='2026-07-01' ? rsaSeeds.map(name=>field.find(id=>cal.clubs[id].name===name)) :
     prior?.complete&&!prior.deferred?prior.table?.slice(0,8).map(r=>r.club):undefined
+  if(year===2025&&field.length===16){
+    // Complete pre-anchor 2025 Carling Knockout archive.
+    // https://globalsportsarchive.com/en/soccer/competition/carling-black-label-knockout-2025/77573
+    type Archive=[string,string,string,string,number,number,[number,number]?,[number,number]?]
+    const games:Archive[]=[
+      ['R16','10-03','Durban City','Polokwane City',4,1,[1,1]],
+      ['R16','10-04','Orbit College FC','TS Galaxy',0,1,[0,0]],
+      ['R16','10-04','Orlando Pirates','Siwelele FC',1,0],
+      ['R16','10-04','Golden Arrows','Sekhukhune United',3,1],
+      ['R16','10-04','Mamelodi Sundowns','Marumo Gallants',0,0,[0,0],[6,7]],
+      ['R16','10-05','Richards Bay FC','Chippa United',4,1],
+      ['R16','10-05','Stellenbosch FC','Kaizer Chiefs',0,0,[0,0],[5,4]],
+      ['R16','10-05','AmaZulu','Magesi FC',2,3],
+      ['QF','10-25','Richards Bay FC','Durban City',3,1,[1,1]],
+      ['QF','10-26','Golden Arrows','TS Galaxy',2,1,[1,1]],
+      ['QF','10-28','Orlando Pirates','Magesi FC',2,1],
+      ['QF','10-29','Marumo Gallants','Stellenbosch FC',4,0],
+      ['SF','11-08','Richards Bay FC','Orlando Pirates',0,1],
+      ['SF','11-09','Golden Arrows','Marumo Gallants',2,2,[2,2],[2,4]],
+      ['final','12-06','Orlando Pirates','Marumo Gallants',1,0,[0,0]]
+    ]
+    const id=(name:string)=>field.find(c=>cal.clubs[c].name===name)
+    if(games.every(([, ,h,a])=>id(h)&&id(a))){
+      for(const [i,[stage,date,h,a,hg,ag,regulation,kicks]] of games.entries()){
+        const home=id(h)!,away=id(a)!,margin=hg-ag||(kicks?kicks[0]-kicks[1]:0)
+        cal.game(e,{home,away,date:'2025-'+date,stage,tie:stage+'.'+i,leg:1,deciding:true,neutral:stage==='final',
+          source:'historical',score:{hg,ag,...(regulation?{regulation}:{}),...(kicks?{kicks}:{})},winner:margin>0?home:away},undefined,true)
+      }
+      e.champion=e.fixtures.at(-1)?.winner;e.complete=!!e.champion
+      return e
+    }
+  }
   if(year===2025||field.length!==16||seeds?.length!==8||seeds.some(id=>!id||!field.includes(id))) {
     e.deferred=true
     warning(e,'Complete opening league and eight verified prior seeds required; no draw or title inferred.')
@@ -46,13 +81,63 @@ function carlingCup(cal:Calendar,p:Pack,year:number,current:Map<string,Edition>,
   return e
 }
 
+// 2025 results: https://globalsportsarchive.com/en/soccer/competition/mtn-8-2025/76959
+// Regulations: https://images.supersport.com/content/MTN8-Rules-2023-2024_Season.pdf
+// 2025 continued away-goal rule confirmed before the January anchor.
+function mtn8(cal:Calendar,p:Pack,year:number,current:Editions,previous:Editions){
+  const e=cal.open(p.competition,p.title,season(year),[])
+  const field=Object.keys(current.get('RSA.1')?.clubs??{})
+  const id=(name:string)=>field.find(c=>cal.clubs[c].name===name)!
+  if(year===2025){
+    // Eight known participants; nine recorded games, no invented scores.
+    const names=['Orlando Pirates','Polokwane City','Sekhukhune United','TS Galaxy','Stellenbosch FC','AmaZulu','Mamelodi Sundowns','Richards Bay FC']
+    if(names.some(n=>!id(n))){e.deferred=true;warning(e,'Opening MTN8 participants unavailable.');return e}
+    type Hist=[string,number,number,string,string,number,number,number[]?,number[]?]
+    const games:Hist[]=[
+      ['QF',1,1,names[0],names[1],2,0],['QF',2,1,names[2],names[3],3,2],
+      ['QF',3,1,names[4],names[5],3,2,[2,2]],['QF',4,1,names[6],names[7],4,0],
+      ['SF',1,1,names[0],names[6],1,1],['SF',2,1,names[4],names[2],2,0],
+      ['SF',1,2,names[6],names[0],1,1,undefined,[1,4]],['SF',2,2,names[2],names[4],1,1],
+      ['final',1,1,names[0],names[4],3,0,[0,0]]
+    ]
+    const dates=['08-02','08-02','08-03','08-03','08-16','08-16','08-23','08-23','09-13']
+    games.forEach(([stage,num,leg,home,away,hg,ag,reg,kicks],i)=>{
+      const tie=stage+'.'+num,first=leg===2?e.fixtures.find(f=>f.tie===tie&&f.leg===1):undefined
+      const deciding=stage!=='SF'||leg===2
+      const margin=hg-ag+(first?.score?first.score.ag-first.score.hg:0)|| (first?.score?first.score.ag-ag:0)|| (kicks?kicks[0]-kicks[1]:0)
+      cal.game(e,{home:id(home),away:id(away),date:'2025-'+dates[i],stage,tie,leg,firstLeg:first?.id,deciding,
+        ...(leg===2?{directKicks:true,awayGoalsRule:true}:{}),neutral:stage==='final',source:'historical',
+        score:{hg,ag,...(reg?{regulation:reg as [number,number]}:{}),...(kicks?{kicks:kicks as [number,number]}:{})},
+        winner:deciding?(margin>0?id(home):id(away)):undefined},first,true)
+    })
+    e.champion=e.fixtures.at(-1)?.winner;e.complete=!!e.champion
+    return e
+  }
+  const prior=previous.get('RSA.1')
+  const seeds=year===2026&&cal.input.start==='2026-07-01'?rsaSeeds.map(id):prior?.complete&&!prior.deferred?prior.table?.slice(0,8).map(r=>r.club):undefined
+  if(seeds?.length!==8||seeds.some(c=>!c||!field.includes(c))){
+    e.deferred=true;warning(e,'Eight previous league finishers required; no substitute entrants inferred.');return e
+  }
+  const qf=cal.round(e,'QF',seeds.slice(0,4).map((home,i)=>({home,away:seeds[7-i]})),year+'-08-08')
+  warning(e,'Projected calendar and semifinal draw. Semifinals use away goals, then penalty kicks without extra time. No CAF berth.')
+  if(!qf)return e
+  const draw=shuffle(qf,cal.input.seed,editionKey(e)+'/SF')
+  const sf=cal.round(e,'SF',[{home:draw[0],away:draw[1]},{home:draw[2],away:draw[3]}],year+'-08-29',2,false,true,year+'-09-05',true)
+  if(!sf)return e
+  e.champion=cal.tie(e,'final',sf[0],sf[1],year+'-09-19',1,true)?.winner
+  e.complete=!!e.champion
+  return e
+}
+
 export function specialEntries(start:Start) {
   return [...Object.entries(shields).map(([competition,t])=>({competition,title:t.title})),
     {competition:scottish,title:'Premier Sports Cup'}, {competition:russianCupCode,title:'Russian Cup'}].map(t=>({...t,season:season(start==='2026-01-01'?2025:2026),
       status:'generated' as const,tier:null,teams:0,results:0,elo:0,ties:0}))
 }
 export function specialRule(code:string,start?:Start):CupRule|undefined {
-  if(code===cafLeagueCup)return {generated:true,from:['RSA.1'],calendar:'winter',special:true,rounds:[]}
+  if(code===egyptCupCode&&start!=='2026-07-01')return {generated:true,from:['EGY.1','EGY.2','EGY.3.1b','EGY.3.2a','EGY.3.2b','EGY.3.3a'],calendar:'winter',special:true,rounds:[]}
+  if(cafShield(code))return {generated:true,from:[code.split('.')[0]+'.1'],calendar:'winter',special:true,rounds:[]}
+  if(code===cafLeagueCup||code===cafSupercup)return {generated:true,from:['RSA.1'],calendar:'winter',special:true,rounds:[]}
   if(code===russianCupCode)return {generated:true,from:['RUS.1','RUS.2'],calendar:'winter',special:true,rounds:[]}
   const from=shields[code]?.sources ?? (code===scottish?['SCO.1','SCO.2','SCO.3','SCO.4','SCO.5.highland',
     ...(start==='2026-01-01'?['SCO.5.lowland']:['SCO.5.lowland-east','SCO.5.lowland-west'])]:undefined)
@@ -75,7 +160,10 @@ export function spanishSeeds(cal:Calendar,year:number,current:Editions,previous:
 
 export function specialCup(cal:Calendar,p:Pack,year:number,current:Editions,previous:Editions,entries:Set<string>) {
   const code=p.competition
+  if(code===egyptCupCode)return egyptCup(cal,p,year)
   if(code===russianCupCode)return russianCup(cal,p,year,current,previous)
+  if(cafShield(code))return cafShieldCup(cal,p,year,previous)
+  if(code===cafSupercup)return mtn8(cal,p,year,current,previous)
   if(code===cafLeagueCup)return carlingCup(cal,p,year,current,previous)
   const e=cal.open(code,p.title,season(year),[])
   if(p.opening&&p.scheduled&&p.season===e.season){

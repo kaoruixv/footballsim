@@ -1,3 +1,4 @@
+import {isFeederOnly} from '../engine/club/domesticExpansion'
 import {LeaguePresets} from './LeaguePresets'
 import {useEffect, useMemo, useState} from 'react';
 import {Plus, X, Check, Search, SlidersHorizontal, ArrowRight, ChevronDown} from 'lucide-react';
@@ -17,6 +18,7 @@ export const coverage = (e:Entry)=>({
   qualifying_draw:'Qualifying draw', published_draw:'Cup draw', league_phase:'League phase',
 })[e.status];
 export function DetailLevel({entry,value,change,pool}:{pool?:boolean;entry:Entry;value:Level;change:(level:Level)=>void}) {
+  if(isFeederOnly(entry.competition))return <span>Database only</span>;
   return <select className="fm-control" aria-label={entry.title+' simulation level'} value={value}
     onChange={e=>change(e.target.value as Level)}>
     {pool&&<option value="database-only">Database only</option>}<option value="background">Background</option><option value="detailed">Detailed</option>
@@ -91,7 +93,7 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
   const selected=useMemo(()=>entries.filter(e=>settings[e.competition]),[entries,settings]);
   function select(code:string, level?:Level) {
     const next={...settings};
-    if (level) next[code]=level;
+    if (level) next[code]=isFeederOnly(code)?'database-only':level;
     else if(isEuropean(code)){
       for(const member of uefaBundle)delete next[member];
     }
@@ -134,7 +136,7 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
   function addGroup(prefix:string) {
     const next={...settings};
     for (const {competition:code,playable,tier} of entries) {
-      if (inGroup(prefix,code,tier) && playable) next[code]??='background';
+      if (inGroup(prefix,code,tier) && playable) next[code]??=isFeederOnly(code)?'database-only':'background';
     }
     setSettings(next);
   }
@@ -198,7 +200,7 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
     const title=bundle?'UEFA bundle · UCL, UEL and UECL including qualifying rounds':id+' '+items[0].title;
     const details=items.map(entry=>{
       const code=entry.competition;
-      const status=!entry.playable?'Records only':entry.partial?(entry.tier?'Projected fixtures':'Starts next season'):'';
+      const status=isFeederOnly(code)?'Feeder only':!entry.playable?'Records only':entry.partial?(entry.tier?'Projected fixtures':'Starts next season'):'';
       const automatic=!active&&resolved[code];
       const state=active?'Selected · '+levelNames[resolved[code]]:
         automatic?(preview[code]?'Automatic':'At simulation start')+' · '+levelNames[automatic]:'';

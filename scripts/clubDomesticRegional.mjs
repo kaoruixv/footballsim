@@ -39,7 +39,7 @@ try{
     for(const code of ['GHA.1','NGA.1']){
       const d=ed(end,code,'2026-27')
       assert(d.complete);assert(d.table.every(r=>r.played===(code==='GHA.1'?34:38)))
-      assert(!d.movements.some(m=>['promotion','relegation'].includes(m.kind)))
+      assert.equal(d.movements.filter(m=>m.kind==='relegation').length,start===jan?(code==='GHA.1'?3:4):0)
     }
     validate(end)
     console.log('PASS',start,'Canada 112 matches and separate regular title/playoffs; CAF top flights')
@@ -118,7 +118,7 @@ try{
       assert.equal(top.movements.filter(m=>m.kind==='relegation').length,size>19?4:3)
       assert.equal(lower.movements.filter(m=>m.kind==='promotion').length,3)
       assert.equal(Object.keys(nt.clubs).length,Math.max(19,size-1))
-      assert.equal(Object.keys(nl.clubs).length,Object.keys(lower.clubs).length+(size>19?1:0))
+      assert.equal(Object.keys(nl.clubs).length,Object.keys(lower.clubs).length+(size>19?1:0)-(start===jan&&year===2026?1:0))
       for(const m of top.movements.filter(m=>m.kind==='relegation'))assert(nl.clubs[m.club]&&!nt.clubs[m.club])
       for(const m of lower.movements.filter(m=>m.kind==='promotion'))assert(nt.clubs[m.club]&&!nl.clubs[m.club])
     }
