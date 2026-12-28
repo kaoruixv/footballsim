@@ -1,5 +1,13 @@
 # Current project status (short handoff)
 
+## 1.5.0 integration refresh and focused QA · 2026-12-28
+
+- Latest verified I1 `8c999bd4` merged as `5a1cc022`, ledgers rebuilt at `c3c87125`. All four Greek district-name groups now resolved, no unresolved label groups or membership overlaps, 23 deliberate registry/history exclusions, 20,351 clubs. Both cutoffs retain 17,057/16,796 clubs (3,812/3,309 dated). Brazil C/D remain feeder-only. I2/I3/I5 committed tips unchanged; uncommitted research not imported.
+- Integrated analytics `1bf68a7e` as `e3776a2a`, then fixed UEFA selection idempotence and stale catalogue regression scopes at `d0238ab2`. Reviewed Swiss feeder fields now enter the first UEFA selection consistently, other confederations remain opt-in. Legacy R2 ledger still validates all 550 rows; full combined catalogue checks cover 350 January/295 July. No weakened fixture or legacy checks.
+- PASS final `c3c87125` DB/artwork/source/handoff checks, domestic and continental generators, identity audit, Elo build/validation/diagnostics. 33,857 membership/start keys; all 4,152 V8 locks; 3,725/4,644 live expansion estimates; 18,312 staged ratings remain excluded. 49 reviewed domestic fields, 2,375 membership and 36 format eligibility holds (newly corroborated fields must still pass format review).
+- PASS final production build and 13 focused scripts: opening fixtures, league audit, combined catalogue, domestic expansion/regional/continental, continental access/format, 1.5 integration, global Elo/legacy hash, table insights and receipt. Logs `../qa-150-integration/refresh-02/final/`.
+- Reduced 65-check QA began on pinned `a0264b86` in detached `../150-qa-refresh-02` because the integration worktree already had a QA lock. At this handoff: 45 passes, three assertions fixed and rerun on newer candidate, nine Chrome environment failures, eight running/not yet started. Receipt `../qa-club-elo-table/browser-BLuA6u/receipt.json` is the authoritative live record for that *older* commit. Do not count it as a complete pass or reuse it on a different candidate. Browser/mobile/Watch Match and final release receipt remain required. No deployment, no push/main merge.
+
 ## 1.5.0 integration refresh · 2026-12-28
 
 - Merged verified I1 `a3046a4c` (merge `e63887e4`) and ported club profile history, fixtures and live-match controls `1bf68a7e` (`e3776a2a`). Analytics port subject to candidate QA. Other worktrees untouched. Danish holds cleared, four Greek name sets retained, 23 registry/history exclusions, zero overlaps and 20,351 identities. January 17,057 and July 16,796 clubs.
