@@ -4,7 +4,7 @@ from hashlib import sha256
 from functools import lru_cache
 from subprocess import check_output
 
-revision = '8c999bd47125b9d10495e97f009eb832665da8fc'
+revision = '2ec711aeb47e66e6a8c5d3cdedd6f69da382f2d1'
 path = 'research/db150/FootballSim-1.5.0.sqlite'
 
 @lru_cache(None)

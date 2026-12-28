@@ -28,7 +28,7 @@ export function domesticChampion(source:Edition,result:DomesticResult){
   return result==='champion'&&source.competition!=='MEX.1'?source.champion:undefined
 }
 const regions:Record<string,Confederation>={
-  CHN:'AFC',JPN:'AFC',KOR:'AFC',KSA:'AFC',QAT:'AFC',THA:'AFC',UAE:'AFC',
+  CHN:'AFC',JPN:'AFC',KOR:'AFC',SGP:'AFC',HKG:'AFC',JOR:'AFC',MAS:'AFC',VIE:'AFC',IDN:'AFC',IRQ:'AFC',IRN:'AFC',KSA:'AFC',QAT:'AFC',THA:'AFC',UAE:'AFC',
   BRA:'CONMEBOL',ALG:'CAF',GHA:'CAF',NGA:'CAF',RSA:'CAF',MAR:'CAF',TUN:'CAF',EGY:'CAF',CAN:'CONCACAF',JAM:'CONCACAF',MEX:'CONCACAF',USA:'CONCACAF',ANG:'CAF',TAN:'CAF',FIJ:'OFC',NCL:'OFC',PNG:'OFC',SOL:'OFC'
 }
 
@@ -85,7 +85,7 @@ export function rollingOrder(cal:Calendar,plan:Access,pool:EligiblePool,link:Dom
     if(!members||members.length!==expected.size||!members.every(id=>expected.has(id)))return
   }
   if(!members||(!variable&&members.length!==pool.expected)||new Set(members).size!==members.length||
-     members.some(id=>!source.clubs[id]||(mls?!['USA','CAN'].includes(cal.clubs[id]?.association):cal.clubs[id]?.association!==host)||affiliations[id]&&affiliations[id]!==plan.confederation))return
+     members.some(id=>!source.clubs[id]||(mls?!['USA','CAN'].includes(cal.clubs[id]?.association):cal.clubs[id]?.association!==host&&!(host==='MAS'&&cal.clubs[id]?.association==='BRU'&&cal.clubs[id]?.name==='DPMM'))||affiliations[id]&&affiliations[id]!==plan.confederation))return
   if(mls&&(!members.every(id=>pool.members.includes(id)&&source.clubs[id].association===pack.clubs[id]?.association&&cal.clubs[id]?.association===pack.clubs[id]?.association)||source.movements.some(m=>m.kind!=='qualification')))return
   for(const id of members)affiliations[id]=plan.confederation
   if(southTop(link.competition)){
@@ -106,7 +106,32 @@ export function rollingOrder(cal:Calendar,plan:Access,pool:EligiblePool,link:Dom
     }else if(link.result==='table'||link.result==='champion'||link.result==='shield'||link.result==='conference-winner')order=mlsContinentalOrder(source,link.result)
     else return
   }else if(['shield','conference-winner','mls-qualifiers','cup-qualifiers'].includes(link.result))return
-  if(order?.length)return {...pool,members:order,expected:order.length,settledOrder:database?undefined:order}
+  if(host==='MAS'&&order)order=order.filter(id=>cal.clubs[id].association===host)
+  let provenance=pool.source
+  if(order&&host==='KSA'&&plan.competition==='AFC.two'&&link.result==='table'){
+    const cup=cal.editions.find(e=>e.competition==='KSA.Cup'&&e.season===link.season)
+    if(cup?.complete&&!cup.deferred&&cup.champion&&order.includes(cup.champion)&&cup.fixtures.every(f=>f.date<cutoff)){
+      order=[cup.champion,...order.filter(id=>id!==cup.champion)]
+      provenance+='; KSA.Cup/'+link.season+' priority with league pass-down'
+    }
+  }
+  if(order&&host==='KOR'&&link.result==='table'&&plan.ruleSource.startsWith('AFC ')){
+    const cupSeason=link.season+'-'+String(Number(link.season)+1).slice(-2)
+    const cup=cal.editions.find(e=>e.competition==='KOR.Cup'&&e.season===cupSeason)
+    const leagueOrder=order.filter(id=>cal.clubs[id].name!=='Gimcheon Sangmu')
+    order=leagueOrder
+    if(cup?.complete&&!cup.deferred&&cup.champion&&leagueOrder.includes(cup.champion)&&cup.fixtures.every(f=>f.date<cutoff)){
+      const winner=cup.champion
+      if(plan.competition==='AFC.elite'&&members.slice(0,4).includes(winner)){
+        order=[...new Set([leagueOrder[0],winner,...leagueOrder])]
+        provenance+='; KOR.Cup/'+cupSeason+' top-four priority'
+      }else if(plan.competition==='AFC.two'){
+        order=[winner,...leagueOrder.filter(id=>id!==winner)]
+        provenance+='; KOR.Cup/'+cupSeason+' priority with league pass-down'
+      }
+    }
+  }
+  if(order?.length)return {...pool,source:provenance,members:order,expected:order.length,settledOrder:database?undefined:order}
 }
 
 function licensed(data:Regional,year:number,competition:Cup,association:string,club:string){
@@ -146,7 +171,28 @@ export function regionalPlan(cal:Calendar,data:Regional,competition:Cup,year:num
     plan.slots.push({pool:id,rank:1,stage,source:'Association slot '+host,passDown:true})
   }
   if(caf){
-    for(const [host,count] of Object.entries(data.caf![competition]))for(let i=0;i<count;i++)add(host,'regional')
+    for(const [host,count] of Object.entries(data.caf![competition])){
+      let leagueSlots=count
+      // CAF CC regulations IV.1–4: cup champion first, then third in the
+      // league for two-entry associations. A rejected champion's replacement
+      // requires committee approval; do not silently treat it as league pass-down.
+      const id=host+'.Cup',label=season(competition,year-1)
+      const source=competition==='CAF.cc'&&count>0&&['EGY','GHA','ALG'].includes(host)&&
+        cal.editions.find(e=>e.competition===id&&e.season===label&&e.complete&&!e.deferred)
+      const cutoff=(year-1)+'-07-01'
+      if(source&&source.champion&&source.fixtures.every(f=>!f.counts||f.date<cutoff)){
+        const members=Object.keys(source.clubs)
+        plan.pools.push({id,kind:'cup',association:host,members,expected:members.length,complete:true,source:id+'/'+label})
+        plan.domestic![id]={competition:id,season:label,result:'champion'}
+        for(const club of members){
+          plan.affiliations![club]='CAF'
+          if(!licensed(data,year,competition,host,club))(plan.excluded??=[]).push(club)
+        }
+        plan.slots.push({pool:id,rank:1,stage:'regional',source:host+' national cup champion (CAF CC IV.1)',passDown:false})
+        leagueSlots--
+      }
+      for(let i=0;i<leagueSlots;i++)add(host,'regional')
+    }
   }else if(year===2027){
     for(const [stage,hosts] of Object.entries(data.shape![competition]))for(const host of hosts)add(host,stage)
   }else{

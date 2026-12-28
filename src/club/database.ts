@@ -1,3 +1,5 @@
+import {koreanCupAmateurs} from '../engine/club/koreaCup'
+import {algeriaCupCode,algeriaCupClubs} from '../engine/club/algeriaCup'
 import {ghanaCupCode,ghanaCupAmateurs} from '../engine/club/ghanaCup'
 import russianJanuary from '../engine/club/russianCup-2026-01-01.json'
 import russianJuly from '../engine/club/russianCup-2026-07-01.json'
@@ -57,8 +59,9 @@ function generatedCup(start:Start, code:string):Pack | undefined {
   const entry=cupTemplates(start,true).find(e=>e.competition===code);
   if (!entry) return;
   const {competition,season,title,tier,status}=entry;
+  const clubs:Record<string,Club>=code===ghanaCupCode?structuredClone(ghanaCupAmateurs):code===algeriaCupCode?structuredClone(algeriaCupClubs):code==='KOR.Cup'?koreanCupAmateurs():{};
   return {competition,season,title,tier,status,start,releaseReady:false,
-    source:'simulation',rules:{},clubs:code===ghanaCupCode?structuredClone(ghanaCupAmateurs):{},results:[],estimates:{},details:[]};
+    source:'simulation',rules:{},clubs,results:[],estimates:Object.fromEntries(Object.values(clubs).filter(c=>c.estimate!==undefined).map(c=>[c.id,c.estimate!])),details:[]};
 }
 
 // Only the selected, same-start packs may supply observations for clubs
@@ -117,8 +120,13 @@ export function validateSquad(data:Squad,start:Start,club:string) {
 export function validatePack(p:Pack, start:Start, code:string) {
   check(starts.includes(start) && p.start===start && p.competition===code && validCode(code) &&
     p.releaseReady===false && /^\d{4}(-\d\d)?$/.test(p.season) && !!p.title);
-  if(p.status==='generated') check(generatedCup(start,code)?.season===p.season && p.source==='simulation' &&
-    !p.results.length && (code===ghanaCupCode?JSON.stringify(p.clubs)===JSON.stringify(ghanaCupAmateurs):!Object.keys(p.clubs).length) && !p.ties?.length && !p.standings);
+  if(p.status==='generated'){
+    const expected=generatedCup(start,code);
+    check(expected?.season===p.season && p.source==='simulation' && !p.results.length && !p.ties?.length && !p.standings &&
+      Object.keys(p.clubs).length===Object.keys(expected.clubs).length &&
+      (code!==ghanaCupCode&&code!==algeriaCupCode||JSON.stringify(p.clubs)===JSON.stringify(expected.clubs)) &&
+      Object.entries(p.clubs).every(([id,c])=>expected.clubs[id]?.name===c.name&&expected.clubs[id]?.association===c.association&&c.elo===null&&p.estimates[id]===expected.estimates[id]));
+  }
   if(isGlobal(code)){
     check(p.global?.version==='global-v1'&&p.global.start===start&&p.source==='simulation'&&!p.results.length&&!p.scheduled?.length&&
       (continental(code)?!!p.continental&&Object.keys(p.global.confederations).every(id=>Object.hasOwn(p.clubs,id)):Object.keys(p.clubs).length===Object.keys(p.global.confederations).length)&&p.global.qualifications.every(q=>validDate(q.known_by)&&q.known_by<=start&&Object.hasOwn(p.clubs,q.club_id)),

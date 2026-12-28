@@ -5,20 +5,22 @@ import {createServer} from 'vite'
 
 const read = path => JSON.parse(readFileSync(path,'utf8'))
 const integration=process.argv.includes('--integration')
-const manifest = read('research/elo150/domestic.json')
+const uefa=process.argv.includes('--uefa')
+const manifest = read(uefa?'research/elo150/uefa-fields.json':'research/elo150/domestic.json')
 const v8 = read('src/engine/club/eloRatingsV8.json')
 const expansion = read('src/engine/club/eloGlobalV9.json')
 const server = await createServer({optimizeDeps:{noDiscovery:true},server:{middlewareMode:true,hmr:false,ws:false},appType:'custom'})
 try {
-  const {expansionEntries,expansionPack} = await server.ssrLoadModule('/src/engine/club/domesticExpansion.ts')
+  const {expansionEntries,expansionPack,isFeederOnly} = await server.ssrLoadModule('/src/engine/club/domesticExpansion.ts')
   const {openingRatingSettlement} = await server.ssrLoadModule('/src/engine/club/eloCalibration.ts')
   for (const [col,start] of ['2026-01-01','2026-07-01'].entries()) {
-    const codes = expansionEntries(start).map(e=>e.competition).sort()
+    const codes = expansionEntries(start).map(e=>e.competition).filter(code=>!uefa||/^(CRO|CZE|MDA|NIR)\./.test(code)).sort()
     const frozen=Object.keys(manifest[start]).sort()
     if(integration)assert.deepEqual(codes.filter(c=>frozen.includes(c)),frozen)
     else assert.deepEqual(codes,frozen)
+    if(uefa&&col===0)continue
     const packs = codes.map(code=>expansionPack(start,code))
-    const inputs = {packs,seed:142,settings:Object.fromEntries(codes.map(c=>[c,'background'])),start}
+    const inputs = {packs,seed:142,settings:Object.fromEntries(codes.map(c=>[c,isFeederOnly(c)?'database-only':'background'])),start}
     const opening = eloPolicy=>openingRatingSettlement({...inputs,options:{eloPolicy}}).changes
     const current = opening('half-year-v9'), legacy = opening('half-year-v8')
     const seen = new Map(), missing = []

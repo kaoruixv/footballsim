@@ -356,7 +356,8 @@ export function promotion(cal: Calendar, e: Edition, rule: LeagueRule, date: str
     for (let i = 1; field.length; i++) {
       const next = field.pop()!
       const result = cal.tie(e, 'ladder-' + i, ladderLegs === 1 ? next : winner, ladderLegs === 1 ? winner : next,
-        day(date, (i-1) * (ladderLegs === 2 ? 11 : 6)), ladderLegs)
+        day(date, (i-1) * (ladderLegs === 2 ? 11 : 6)), ladderLegs, route.ladderNeutral, undefined, undefined, false,
+        route.higherSeed ? next : undefined, route.higherSeed==='aggregate')
       if (!result) return false
       winner = result.winner
     }

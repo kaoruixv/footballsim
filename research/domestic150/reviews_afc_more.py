@@ -78,3 +78,34 @@ for start,groups in SAUDIGROUPS.items():
             ['https://saff.com.sa/news.php?id=4192','https://www.saff.com.sa/teams.php?id=3&season=26'],
             '10-03','04-10',subgroup='AB'[i] if start==JAN else str(i+1),promotion=dict(to='KSA.2',automatic=1 if start==JAN else 0,combined='afcSaudi'),
             note='Two 16-club groups. 2025/26 group winners promoted plus two-leg runners-up playoff; from 2026/27 four-team semifinal format and three promoted. Later knockout dates/legs projected. Tier 4 unverified admissions held.')
+
+# Iran: 2025/26 registrations before January; July admissions held because
+# the interrupted 2025/26 season and lower promotion were not settled by July 1.
+IRN1='Esteghlal Khuzestan (Ahvaz)|Zob-Ahan (Isfahan)|Tractor FC|Malavan (Bandar-e Anzali)|Kheybar (Khorramabad)|Perspolis (Tehran)|Sepahan SC|Foolad Khuzestan (Ahvaz)|Aluminium (Arak)|Mes (Rafsanjan)|Gol Gohar (Sirjan)|Chadormalou (Ardakan)|Esteghlal FC|Fajr-Sepasi (Shiraz)|Peykan (Tehran)|Shamsazar (Qazvin)'
+IRN2="Nassaji (Mazandaran)|Ario Eslamshahr|Fard Alborz|Sanat-Naft (Abadan)|Nirooye Zamini Tehran|Pars Jonoubi (Jam)|Mes (Kerman)|Damash Gilan|Naft va Gaz Gachsaran|Mes Sungun Azerbaijan|Shenavar-Sazi Qeshm|Palayesh Naft (Bandar Abbas)|Mes Shahr-e Babak|Havadar (Eslamshahr)|Be'sat Kermanshah|Navad Urmia|Shahrdari Noshahr|Saipa (Karadj)"
+field(JAN,'irn_t1','IRN.1','Persian Gulf Pro League','Iran',IRN1,'2025-08-19',[
+    'https://www.persianleague.com/iranian-leagues/iran-pro-league?filtersvar%5Bmday%5D=2076&option=com_joomsport&sid=74&task=calendar'],
+    '08-18','05-23',note='16 clubs, standard two relegations when tier 2 active. Future simulation uses last normal competition structure, not wartime administrative decisions.')
+field(JAN,'irn_t2','IRN.2','Azadegan League','Iran',IRN2,'2025-08-05',[
+    'https://7sobh.com/بخش-ورزش-ها-1007/60023490-مراسم-قرعه-کشی-لیگ-آزادگان-فصل',
+    'https://mail.persianleague.com/iranian-leagues'],
+    '08-28','05-25',promotion=dict(to='IRN.1',automatic=2),note='18 registered clubs, two sporting promotions. July field not known at cutoff.')
+
+IRQ1="Al-Qasim (Al-Qasim)|Al Shorta|Al-Talaba (Baghdad)|Newroz SC (Sulimaniya)|Nafit Maysan (Amara)|Al-Nafit (Baghdad)|Al-Najaf (Najaf)|Air Force SC|Nadi Baghdad Al-Riyadhi|Kahrabaa (Baghdad)|Duhok (Duhok)|Zakho (Zakho)|Mosul|Al-Gharraf (Dhi Qar)|Arbil (Arbil)|Al Zawraa SC|Al-Mina'a (Basra)|Diyala (Baquba)|Al-Karkh (Baghdad)|Al-Karmah"
+IRQ2='Al-Bahri|Peshmerga Sulaymaniya|Naft Al-Wasat|Al-Kadhimiya|Masafi Al-Wasat|Al-Jaish|Karbala|Al-Etisalat|Al-Hashd Al-Shaabi|Al-Jolan|Al-Hussein|Masafi Al-Junoob|Al-Fahad|Ghaz Al-Shamal|Al-Ramadi|Al-Nasiriya|Al-Hudood|Naft Al-Basra|Afak|Maysan'
+IRQ_ROUTE=dict(to='IRQ.1',automatic=2,ladder=2,ladderLegs=1,ladderNeutral=True,higherSeed='after-extra-time',challenge=True,challengeLegs=2,incumbentFirst=True)
+IRQ_RESULTS='https://www.rsssf.org/tablesi/iraq2026.html'
+field(JAN,'irq_t1','IRQ.1','Iraq Stars League','Iraq',IRQ1,'2025-09-15',[
+    'https://www.365scores.com/ar/news/magazine/جدول-ترتيب-الدوري-العراقي-بعد-الجولة-1/',IRQ_RESULTS],
+    '09-15','05-25',note='20 clubs, two direct relegations and eighteenth-place survival playoff.')
+field(JAN,'irq_t2','IRQ.2','Iraqi Premier Division League','Iraq',IRQ2,'2025-10-02',[
+    'https://en.wikipedia.org/wiki/2025%E2%80%9326_Iraqi_Premier_Division_League',IRQ_RESULTS,'https://almadapaper.net/437097/'],
+    '10-02','05-25',promotion=IRQ_ROUTE.copy(),
+    note='20 clubs; third vs fourth winner challenges top-flight eighteenth over two legs. Third-place advances on a tie after extra time; neutral play-out. Future specific hosting and tie dates projected.')
+field(JUL,'irq_t1','IRQ.1','Iraq Stars League','Iraq','|'.join(sorted(set(IRQ1.split('|'))-{'Al-Qasim (Al-Qasim)','Al-Najaf (Najaf)','Nadi Baghdad Al-Riyadhi'}|{'Karbala','Al-Jolan','Ghaz Al-Shamal'})),
+    '2026-06-13',[IRQ_RESULTS,'https://en.wikipedia.org/wiki/2026%E2%80%9327_Iraq_Stars_League'],
+    '09-15','05-25',note='Three entrants settled by June 13 promotion playoff. Sporting lower field independently checked below.')
+
+field(JUL,'irq_t2','IRQ.2','Iraqi Premier Division League','Iraq','|'.join(sorted(set(IRQ2.split('|'))-{'Karbala','Al-Jolan','Ghaz Al-Shamal','Al-Bahri','Afak'}|{'Al-Qasim (Al-Qasim)','Al-Najaf (Najaf)','Nadi Baghdad Al-Riyadhi','الشطرة','مصافي الشمال'})),
+    '2026-06-13',['https://ninanews.com/website/News/Details?Key=1296099','https://en.wikipedia.org/wiki/2026%E2%80%9327_Iraqi_Premier_Division_League',IRQ_RESULTS,'https://almadapaper.net/437097/'],
+    '10-02','05-25',promotion=IRQ_ROUTE.copy(),note='Two third-tier newcomers and three top-tier relegations known before cutoff. Preserve Arabic I1 names and IDs. No playable third tier; future competition format uses 2025/26 template.')

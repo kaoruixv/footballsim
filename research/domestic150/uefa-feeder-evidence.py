@@ -37,6 +37,14 @@ for code in ('CZE.3.a','CZE.3.b','CZE.3.msfl','CRO.3','NIR.3'):
     assert {r[0] for r in rows}=={c['id'] for c in f['clubs']}
     emit(code,rows,'complete reviewed field',f['knownBy'],f['sources'][0],'playable; no direct continental berth')
 
+# June 18 FAČR draw, three complete Bohemian feeder groups.
+for code in ('CZE.4.a','CZE.4.b','CZE.4.c'):
+    f=reviewed[code]
+    rows=field(code)
+    assert {r[0] for r in rows}=={c['id'] for c in f['clubs']}
+    emit(code,rows,'complete reviewed feeder field',f['knownBy'],f['sources'][0],
+         'database-only; no automatic exchange until Moravian allocation and licences verified')
+
 # FMF June 17 confirmed all 16. Real Succes is present in the I1 identity
 # catalogue, but omitted in July membership because it withdrew July 15.
 moldova = field('MDA.3')
@@ -50,7 +58,7 @@ assert real==pinned.execute('select id,name,association from club where id=?',('
 assert real==[('5d81be83dd034791ba9d','Real Succes (Chișinău)','MDA')]
 emit('MDA.3',sorted(moldova+real),'FMF confirmed opening draw','2026-06-17',
      'https://fmf.md/noutate/17788/liga-2-a-fost-stabilit-programul-meciurilor-editia-202627?lang=ro',
-     'staged feeder: correct I1 cutoff and verify upper exchange/eligibility')
+     'database-only; I1 cutoff correction and upper exchange/eligibility pending')
 
 # AFFA licensing is not membership and not a license for the higher tier.
 # Explicitly record only names whose identity and July candidate placement match.

@@ -1,3 +1,5 @@
+import {japanLeagueCup} from './japanLeagueCup'
+import {koreaCup} from './koreaCup'
 import {northAmericanLeague} from './northAmerican'
 import {mlsLeague} from './mls'
 import {southTop} from './southData'
@@ -834,8 +836,37 @@ function saudiKingCup(cal:Calendar,p:Pack,year:number,previous:Map<string,Editio
   return e
 }
 
+// SAFF Super Cup regulations arts. 2–3: league and cup top two,
+// league ranks 3/4 replace duplicates; neutral direct-penalty knockout.
+function saudiSupercup(cal:Calendar,p:Pack,year:number,previous:Map<string,Edition>){
+  const published=year===2026&&cal.input.start==='2026-07-01'
+  const league=previous.get('KSA.1'),cup=previous.get('KSA.Cup')
+  const ranked=published?['7de9979dfbd6b9f5f51e','e0f984e160ad82a55dae','c768be99c6d82490b50e']:
+    league?.complete?league.table?.map(r=>r.club)??[]:[]
+  const final=cup?.complete?cup.fixtures.find(f=>f.stage==='final'&&f.winner):undefined
+  const cupTop=published?['e0f984e160ad82a55dae','103d5fc31e74d267e4e7']:
+    final?[final.winner!,final.winner===final.home?final.away:final.home]:[]
+  const direct=[...ranked.slice(0,2),...cupTop]
+  const ids=[...new Set([...direct,...ranked])].slice(0,4)
+  const e=cal.open(p.competition,p.title,season(year),ids.filter(id=>!!cal.clubs[id]))
+  if(year<2026||cupTop.length!==2||ranked.length<2||ids.length!==4||ids.some(id=>!cal.clubs[id])){
+    e.deferred=true;warning(e,'Past edition or complete previous league/cup results unavailable; no super cup entrants inferred.');return e
+  }
+  warning(e,'SAFF league and cup top two, league pass-down for duplicates. Neutral semifinals and final, direct penalties. Future dates, draws and withdrawals projected.')
+  const order=new Set(direct).size===4?[direct[0],direct[3],direct[2],direct[1]]:
+    shuffle(ids,cal.input.seed,editionKey(e)+'/draw')
+  const sf=cal.round(e,'SF',[{home:order[0],away:order[1]},{home:order[2],away:order[3]}],year+'-08-12',1,true,true)
+  if(!sf)return e
+  const result=cal.tie(e,'final',sf[0],sf[1],year+'-08-16',1,true,undefined,undefined,true)
+  if(result){e.champion=result.winner;e.complete=true}
+  return e
+}
+
 export function definedCup(cal: Calendar, p: Pack, year: number, leagues: Map<string, Edition>, rule: CupRule,
   previous = new Map<string, Edition>(), european?:ReadonlySet<string>) {
+  if(p.competition==='JPN.LeagueCup')return japanLeagueCup(cal,p,year,leagues,previous)
+  if(p.competition==='KOR.Cup')return koreaCup(cal,p,year,leagues,european??new Set())
+  if(p.competition==='KSA.Supercup')return saudiSupercup(cal,p,year,previous)
   if(p.competition==='KSA.Cup')return saudiKingCup(cal,p,year,previous,rule)
   if(p.competition==='UAE.LeagueCup')return emiratesLeagueCup(cal,p,year,leagues,rule)
   if(p.competition==='KOR.K34Championship')return koreanLowerChampionship(cal,p,year,leagues,rule)

@@ -1,0 +1,47 @@
+{
+  "source": "https://globalsportsarchive.com/en/soccer/competition/coupe-dalgerie-mobilis-2025-2026/77916",
+  "supplemental": [
+    {
+      "id": "79ebbb37f21cd977e651",
+      "name": "MC Sidi Ali Boussidi",
+      "seed": "ALG|cup-2025-26|mc sidi ali boussidi",
+      "association": "ALG"
+    },
+    {
+      "id": "262f5483016cad2c7de1",
+      "name": "DRB Kadiria",
+      "seed": "ALG|cup-2025-26|drb kadiria",
+      "association": "ALG"
+    },
+    {
+      "id": "2dc370cf2693fd987fec",
+      "name": "OM Mers El Hadjadj",
+      "seed": "ALG|cup-2025-26|om mers el hadjadj",
+      "association": "ALG"
+    },
+    {
+      "id": "d02c8eef9d90b161496c",
+      "name": "CRB Tessala",
+      "seed": "ALG|cup-2025-26|crb tessala",
+      "association": "ALG"
+    },
+    {
+      "id": "3518c0f1a43175edcba0",
+      "name": "NRB Bethioua",
+      "seed": "ALG|cup-2025-26|nrb bethioua",
+      "association": "ALG"
+    }
+  ],
+  "known": [
+    {
+      "id": "25ef20ed16cd036a4ac4",
+      "name": "ESF Bir El Ater",
+      "association": "ALG"
+    },
+    {
+      "id": "ba6d691cfd917c2ba5e9",
+      "name": "FCB Frendai",
+      "association": "ALG"
+    }
+  ]
+}

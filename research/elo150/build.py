@@ -16,6 +16,7 @@ from backtest import evaluate
 from earlier import independent
 from registers import registers
 from tiers import gap_model
+from europe import prior_tables
 from evidence import adjudicate, evidence, prior_evidence, continental, domestic_form
 from math import log, tanh
 
@@ -73,7 +74,15 @@ for ref,form_point in form_points.items():
     points.setdefault(ref,form_point)
 cups = read(out/'continental.json')
 domestic = read(out/'domestic.json')
+for anchor,extra in read(out/'uefa-fields.json').items():
+    assert not domestic[anchor].keys() & extra.keys()
+    domestic[anchor].update(extra)
+january = {row[0]:row[1:] for row in db.execute("""select club_id,host,tier,competition
+    from dated_membership where start='2026-01-01' group by club_id
+    having count(*)=1 and tier!=''""")}
 form = read(out/'domestic-form.json')
+inputs.extend([out/'europe.py',out/'europe.csv'])
+europe = prior_tables(out/'europe.csv')
 review = {i for row in db.execute('select candidates from review') for i in row[0].split('|')}
 region = global_ids | dict.fromkeys(r6['uefa'].values(),'UEFA')
 # Historical guests outside R6 use existing identifiers. No additional registration.
@@ -147,7 +156,11 @@ def build(start,col):
     performances = domestic_form(form,start)
     active = {i:(code,r) for code,r in domestic[start].items() for i in r['ids']}
     for i,(code,field) in active.items():
-        assert any(m['competition']==field['code'] for m in members[i])
+        if (start,code,i)==('2026-07-01','MDA.3','5d81be83dd034791ba9d'):
+            # Real Succes was drawn on June 17. The I1 list reflects a July withdrawal.
+            assert i in v8 and field['known']=='2026-06-17' and '/17788/' in field['sources'][0]
+        else:
+            assert any(m['competition']==field['code'] for m in members[i])
         assert field['sources'] and (field['known']<start if field['known'] else any(m['dated'] for m in members[i]))
     spread = median((quant(v,.9)-quant(v,.1))/2.563 for v in pools.values()
                     if len(v)>=10 and Counter(v).most_common(1)[0][1]<len(v)/2)
@@ -199,7 +212,7 @@ def build(start,col):
                 host = owners[i]
             if i in deduced:
                 observed,known,table_games,deviation,basis = deduced[i]
-                if not dated or basis=='BRA25':
+                if not dated or (tier and table_games) or basis=='BRA25':
                     host = observed['host']
                     depth = int(observed['tier']) if observed['tier'] else None
                     path = observed['role']
@@ -228,6 +241,27 @@ def build(start,col):
                 depth = int(ref.split('.')[1])
                 basis = 'I3-form'
                 known = '2025-12-31' if col==0 else '2026-06-30'
+            if (start,i) in europe:
+                assert not table_games and i not in performances
+                ref,table_games,deviation,known = europe[start,i]
+                assert ref.split('.')[0]==host
+                depth = int(ref.split('.')[1])
+                method,basis = 'evidence','UEFA-form'
+            # Only reuse a stable ID, never an alias or a parent club.
+            # A stale table gets half weight and cannot displace newer form.
+            if col and not table_games and (starts[0],i) in europe:
+                pool,n,z,cutoff = europe[starts[0],i]
+                country,source_tier,_ = pool.split('.')
+                if country==host and (method=='staged' or depth==int(source_tier)):
+                    depth = int(source_tier)
+                    ref,table_games,deviation,known = pool,n,z/2,cutoff
+                    method,basis = 'evidence','UEFA-carry'
+            if col and method=='staged' and i in january and regions.get(host,'').startswith('UEFA'):
+                # Earlier participation supports a tier prior only, never July admission.
+                country,source_tier,ref = january[i]
+                assert country==host
+                depth = int(source_tier)
+                method,basis,known = 'evidence','I1-January','2026-01-01'
             # Special pathways have no invented national tier.
             value = prior(host,depth or 1)
             if not depth:
@@ -266,7 +300,7 @@ def build(start,col):
                        len(set(edition(d) for d,j in matches_i)),lo,hi,missing,
                        round(sum(.5*2**(-(date.fromisoformat(start)-d).days/730) for d,j in matches_i),3),
                        max((d.isoformat() for d,j in matches_i),default=''),shift,raw_shift,basis,known,table_games,
-                       ('2025-12-31' if basis in ('BRA25','AFC25') or col==0 else '2026-06-30') if table_games else '',
+                       ('2025-12-31' if basis in ('BRA25','AFC25','UEFA-carry') or col==0 else '2026-06-30') if table_games else '',
                        '|'.join(g[1] for g in sorted(matches))])
     audit[start] = dict(counts=counts,spread=spread,continentalGames=sum(map(len,fixtures.values()))//2,medianGap=fallback,includingPlayoffs=len(members),
                         members=sum(any(r['role'] not in ('pool','playoff') for r in rs) for rs in members.values()))
@@ -282,6 +316,6 @@ with (out/'openings.csv').open('w',newline='') as f:
 (engine/'eloGlobalV9.json').write_text(json.dumps(live,sort_keys=True,separators=(',',':'))+'\n')
 audit['regional'] = sources
 audit['database'] = digest
-audit['sha256'] = {str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs}
+audit['sha256'] = {str(p.resolve().relative_to(Path.cwd().resolve())):hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs}
 (out/'audit.json').write_text(json.dumps(audit,sort_keys=True,indent=2)+'\n')
 print(audit['holdout'],audit[starts[0]],audit[starts[1]])

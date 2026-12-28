@@ -1,3 +1,5 @@
+import {ghanaCupField} from '../ghanaCup'
+import {algeriaCupField} from '../algeriaCup'
 import {confirmedPro2027,pro2027} from './professional'
 import {regionalDraw,regionalPlan,rollingOrder,domesticChampion,type DomesticLink,type DomesticResult} from './regional'
 import {oceaniaPlan} from './oceania'
@@ -90,14 +92,18 @@ export function resolveContinentalAccess(cal:Calendar,p:Pack,plan:Access){
      pools.push(order)
      continue
    }
-   if(link.competition==='EGY.Cup'){
+   if(['EGY.Cup','GHA.Cup','ALG.Cup'].includes(link.competition)){
+     const host=link.competition.split('.')[0]
+     if(host==='GHA'&&!ghanaCupField().every(id=>pool.members.includes(id)))return
+     if(host==='ALG'&&!algeriaCupField().every(id=>pool.members.includes(id)))return
+     const expected=host==='ALG'?64:32
      const cutoff=(plan.year-1)+'-07-01'
-     if(plan.confederation!=='CAF'||plan.competition!=='CAF.cc'||pool.kind!=='cup'||pool.association!=='EGY'||
+     if(plan.confederation!=='CAF'||plan.competition!=='CAF.cc'||pool.kind!=='cup'||pool.association!==host||
         link.result!=='champion'||!cal.input.settings[link.competition]||source.season!=='2025-26'||
         Number(link.season.slice(0,4))+1>=plan.year||source.fixtures.some(f=>f.counts&&f.date>=cutoff)||
-        pool.expected!==32||pool.members.length!==32||Object.keys(source.clubs).length!==32||
-        new Set(pool.members).size!==32||!pool.members.every(id=>source.clubs[id]&&cal.clubs[id]?.association==='EGY'&&
-          (!affiliations[id]||affiliations[id]==='CAF'))||source.fixtures.length!==31||
+        pool.expected!==expected||pool.members.length!==expected||Object.keys(source.clubs).length!==expected||
+        new Set(pool.members).size!==expected||!pool.members.every(id=>source.clubs[id]&&cal.clubs[id]?.association===host&&
+          (!affiliations[id]||affiliations[id]==='CAF'))||source.fixtures.length!==expected-1||
         source.fixtures.find(f=>f.stage==='final')?.winner!==source.champion)return
      for(const id of pool.members)affiliations[id]='CAF'
    }

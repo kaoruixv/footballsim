@@ -1,6 +1,7 @@
 import {southRules,southEntries,southPack,names} from './southData'
 import data from './domesticExpansion.json'
 import nz from './newZealand.json'
+import uefaPriors from './uefaOpeningPriors.json'
 import type {LeagueRule,Start,Row} from './types'
 import type {Pack, Catalogue} from '../../club/contract'
 
@@ -62,9 +63,10 @@ export function expansionAssociations(start:Start){
 export function expansionPack(start:Start,code:string):Pack|undefined{
   const f=fields[start][code]
   if(!f)return southPack(start,code)
+  const priors:Record<string,number>=start==='2026-07-01'?(uefaPriors as Record<string,Record<string,number>>)[code]??{}:{}
   return {competition:code,title:f.title,season:f.season,tier:f.tier,start,status:f.results?.length?'provisional_results':'retrospective_membership_only',
     releaseReady:false,source:'reviewed research membership',rules:{sources:f.sources,note:f.note},
-    clubs:Object.fromEntries(f.clubs.map(c=>[c.id,{...c,elo:null}])),estimates:{},results:structuredClone(f.results??[]),details:[]}
+    clubs:Object.fromEntries(f.clubs.map(c=>[c.id,{...c,elo:null,...(priors[c.id]!==undefined?{estimate:priors[c.id],expansionPrior:'peer-v1' as const}:{})}])),estimates:{...priors},results:structuredClone(f.results??[]),details:[]}
 }
 export function isFeederOnly(code:string){return Object.values(fields).some(anchor=>anchor[code]?.rule?.feederOnly)}
 export function isExpansionLeague(code:string,start:Start){return !!southRules[code]||Object.hasOwn(fields[start],code)}

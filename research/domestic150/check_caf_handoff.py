@@ -70,6 +70,16 @@ def main():
                 actual.add(('27a22ea285ee93d7b7a1','أصحاب الجياد'))
             assert actual=={(x['id'],x['name']) for x in clubs},(file,group)
         print(f'PASS {expected} independently reviewed feeder IDs: {file}')
+    cup=json.loads((HERE/'caf-algeria-cup-identities.json').read_text())
+    for c in cup['known']:
+        assert db.execute('SELECT name,association FROM club WHERE id=?',(c['id'],)).fetchone()==(c['name'],c['association'])
+    for c in cup['supplemental']:
+        assert not db.execute('SELECT 1 FROM club WHERE id=? OR (name=? AND association=?)',(c['id'],c['name'],c['association'])).fetchone()
+        assert hashlib.sha256(('footballsim-global-v1:'+c['seed']).encode()).hexdigest()[:20]==c['id']
+    archive=json.loads((HERE.parents[1]/'src/engine/club/algeriaCup-2025.json').read_text())
+    assert set(archive['clubs'])=={c['id'] for c in cup['known']+cup['supplemental']}
+    assert len(archive['matches'])==48
+    print('PASS Algeria national cup supplemental identities and I1 crosswalk')
     print('I1 SHA256',hashlib.sha256(args.database.read_bytes()).hexdigest())
 
 if __name__=='__main__': main()

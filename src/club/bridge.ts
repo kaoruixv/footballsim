@@ -114,6 +114,7 @@ export function fullBackground(settings:Settings,start:Start,federations=false,p
     include(code)
     if(code!==host+'.1')continue
     if(policy==='selective-v9'&&cupDefinition(host+'.Supercup',start)?.special&&['ANG','ALG','GHA','EGY','TUN','TAN'].includes(host))include(host+'.Supercup')
+    if(host==='EGY'&&policy==='selective-v9'&&cupDefinition('EGY.LeagueCup',start))include('EGY.LeagueCup')
     if(host==='RSA'&&policy==='selective-v9'){include('RSA.LeagueCup');include('RSA.MTN8')}
     if(south[code])for(const cup of southCups)if(cup.competition.startsWith(host+'.'))include(cup.competition)
     if(host==='ENG'){
@@ -148,7 +149,7 @@ export function resolveSelection(requested:Settings,start:Start,policy:Selection
   }
   // These cup fields require the linked league memberships, not an invented
   // pool ranking. Selecting the competition pins its minimum league depth.
-  for(const [code,depth] of [['ENG.EFLTrophy',4],['NIR.LeagueCup',2],['POR.LeagueCup',2],['KOR.K34Championship',4],['KSA.Cup',2]] as const)if(requested[code]){
+  for(const [code,depth] of [['ENG.EFLTrophy',4],['NIR.LeagueCup',2],['POR.LeagueCup',2],['KOR.K34Championship',4],['KOR.Cup',4],['JPN.LeagueCup',3],['KSA.Cup',2],['KSA.Supercup',2]] as const)if(requested[code]){
     const host=code.split('.')[0];depths.set(host,Math.max(depths.get(host)??0,depth))
   }
   for(const host of new Set(Object.keys(settings).map(c=>c.split('.')[0]))){

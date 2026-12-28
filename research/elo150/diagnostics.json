@@ -1172,15 +1172,15 @@
     }
   },
   "sha256": {
-    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/audit.json": "018bf8ee2d6222e965b79f7f41bbd02e71953f11c1b89e23ccdb0b36f7701b97",
+    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/audit.json": "d66c1d0c46bae1d32909b4ad699d7c3542fea0de3097d45c224c986ea86cc466",
     "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/backtest.py": "73fdfaae472f7517d56689926b161e34ba19ee259214a589d4e003896e9ba39d",
     "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/diagnostics.py": "d82d2622b49f6391906a3040613f88dbd4ec1e9f8d2cfd12568d7bb93de6a05e",
     "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/masks.py": "6e0e83f9d46604ee73bd166362c4794ec1135801624fe8c7140710ed59f4afae",
-    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/openings.csv": "75206a5ba65cae96afce1d1f8487a13f275aa2021ce58a613c3ee83e6336d466",
+    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/openings.csv": "e12fc58d55a919b08722f8d629947e705eb5293b03b4278bfd3cc6fb9757d52d",
     "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/promotion.json": "4445a2ca66b9f0a5d977b37d311a816f7464bc8846e7ae1e149d42187b63aebb",
     "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/promotion.py": "f23032c92202f1e26ab76d685d276a9376c2ef783fb5285c9280114555e899ba",
     "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/results.py": "bdcebe0a3418c89a7479561d1b805ff68064230dcbac79c20ac749bdab70316b",
-    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/snapshot.py": "b0a2a2e0cd183047ba39a94a805af0d78664455f579d04ea4f9b22533fc970fe",
+    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/snapshot.py": "650804986543910bc5ee9899396945e7bfaa8bd813e6a2f4ccd1c5ebdd02b19e",
     "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/tiers.py": "01c60841085ce72efaa1e76196b2a2a7e4d596526a087b2bfc66493ff2632e68",
     "ELO-V8-EXCEPTIONS.json": "bda15f3ac7f46212d42daf70b6948377133dfdffb02234c493201163380a6dd9",
     "src/engine/club/eloRatingsV2.json": "6883a819297325b8a4c86d203b3d1bd10f6dcd949d7dd6bc9683f4f86904f8e1"

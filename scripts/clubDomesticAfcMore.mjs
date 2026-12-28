@@ -48,6 +48,39 @@ try {
   }
   clubEngine.validate(JSON.parse(JSON.stringify(first)),first.start,first.settings)
   console.log('PASS January six AFC associations, triple leagues, group promotion, Vietnam eligibility and saves')
+  const west=await done(jan,{'IRN.2':'detailed','IRQ.2':'detailed'})
+  for(const [code,n] of [['IRN.1',16],['IRN.2',18],['IRQ.1',20],['IRQ.2',20]]){
+    assert(ed(west,code,'2025-26').deferred,code)
+    for(const year of ['2026-27','2027-28','2028-29']){
+      const e=ed(west,code,year)
+      assert(e.complete&&e.table.length===n&&e.table.every(r=>r.played===2*(n-1)),code+' '+year)
+    }
+  }
+  for(const y of ['2026-27','2027-28']){
+    const ir=ed(west,'IRN.2',y),iq=ed(west,'IRQ.2',y)
+    assert.equal(ir.movements.filter(m=>m.target==='IRN.1').length,2)
+    const n=iq.movements.filter(m=>m.target==='IRQ.1').length
+    assert(n===2||n===3)
+    assert.equal(iq.fixtures.filter(f=>f.stage==='ladder-1').length,1)
+    assert.equal(iq.fixtures.filter(f=>f.stage==='survival').length,2)
+  }
+  clubEngine.validate(JSON.parse(JSON.stringify(west)),west.start,west.settings)
+  const iraqJuly=await done(jul,{'IRQ.1':'detailed'})
+  const iraqOpening=ed(iraqJuly,'IRQ.1','2026-27')
+  assert(iraqOpening.complete&&iraqOpening.table.length===20)
+  for(const name of ['Karbala','Al-Jolan','Ghaz Al-Shamal']) assert(Object.values(iraqOpening.clubs).some(c=>c.name===name))
+  assert(expansionPack(jul,'IRQ.2')&&!expansionPack(jul,'IRN.1'))
+  const iraqBoth=await done(jul,{'IRQ.2':'detailed'})
+  for(const y of ['2026-27','2027-28','2028-29']){
+    const e=ed(iraqBoth,'IRQ.2',y)
+    assert(e.complete&&e.table.length===20&&e.table.every(r=>r.played===38))
+    const f=e.fixtures.find(f=>f.stage==='ladder-1')
+    assert(f.neutral&&f.drawWinner===e.table[2].club&&!f.noExtraTime)
+  }
+  clubEngine.validate(JSON.parse(JSON.stringify(iraqBoth)),iraqBoth.start,iraqBoth.settings)
+  clubEngine.validate(JSON.parse(JSON.stringify(iraqJuly)),iraqJuly.start,iraqJuly.settings)
+  console.log('PASS Iran and Iraq league fields, promotion ladder, both-anchor cutoff and saves')
+
   for(const start of [jan,jul]){
     const state=await done(start,{'KSA.3.1':'detailed'})
     for(const y of ['2026-27','2027-28','2028-29']){
@@ -82,6 +115,60 @@ try {
     clubEngine.validate(JSON.parse(JSON.stringify(s)),s.start,s.settings)
   }
   console.log('PASS Saudi King Cup both opening draws, pot rule, future rollover and saves')
+  for(const start of [jan,jul]){
+    const state=await done(start,{'KSA.Supercup':'detailed','KSA.Cup':'background'})
+    if(start===jul){
+      const first=ed(state,'KSA.Supercup','2026-27')
+      assert(first.complete&&first.fixtures.length===3)
+      assert.deepEqual(Object.values(first.clubs).map(c=>c.name).sort(),['Al Ahli Saudi FC','Al Hilal SFC','Al Kholood','Al Nassr FC'])
+    }
+    for(const y of ['2027-28','2028-29']){
+      const e=ed(state,'KSA.Supercup',y)
+      const prior=y==='2027-28'?'2026-27':'2027-28'
+      const league=ed(state,'KSA.1',prior),cup=ed(state,'KSA.Cup',prior)
+      if(cup.deferred){assert(e.deferred);continue}
+      const final=cup.fixtures.find(f=>f.stage==='final')
+      const expected=[...new Set([...league.table.slice(0,2).map(r=>r.club),final.home,final.away,...league.table.map(r=>r.club)])].slice(0,4)
+      assert(e.complete&&e.fixtures.length===3)
+      assert.deepEqual(Object.keys(e.clubs).sort(),expected.sort())
+      assert(e.fixtures.every(f=>f.neutral&&f.directKicks))
+    }
+    clubEngine.validate(JSON.parse(JSON.stringify(state)),state.start,state.settings)
+  }
+  console.log('PASS Saudi Super Cup four-club qualification, direct penalties and saves')
+  {
+    const state=await done(jul,{'KOR.Cup':'detailed'})
+    const opening=ed(state,'KOR.Cup','2026-27')
+    assert(opening.complete&&opening.champion&&Object.keys(opening.clubs).length===63)
+    assert.equal(opening.fixtures.length,62)
+    assert.equal(opening.fixtures.filter(f=>f.source==='historical').length,4)
+    assert.equal(opening.fixtures.filter(f=>f.publishedPairing).length,55)
+    assert(!Object.values(opening.clubs).some(c=>c.name==='Jeonbuk Hyundai Motors N'))
+    assert(!state.settings['KOR.5'])
+    for(const year of ['2027-28','2028-29']){
+      const cup=ed(state,'KOR.Cup',year)
+      assert(cup.complete&&cup.fixtures.length===62&&Object.keys(cup.clubs).length===63)
+      assert(cup.fixtures.every(f=>f.date>=state.start))
+    }
+    clubEngine.validate(JSON.parse(JSON.stringify(state)),state.start,state.settings)
+    console.log('PASS Korea senior Cup historical preliminaries, published bracket, K5 cup-only entrants, calendar and saves')
+  }
+  {
+    const state=await done(jul,{'JPN.LeagueCup':'detailed'})
+    for(const year of ['2026-27','2027-28','2028-29']){
+      const cup=ed(state,'JPN.LeagueCup',year)
+      assert(cup.complete&&cup.champion&&cup.fixtures.length===65&&Object.keys(cup.clubs).length===60)
+      for(const [stage,n] of [['R1',22],['R2',16],['R3',8],['R4',4],['R4-continental',2],['QF',8],['SF',4],['final',1]])assert.equal(cup.fixtures.filter(f=>f.stage===stage).length,n)
+      assert(cup.fixtures.every(f=>f.date>=state.start))
+      if(year==='2026-27'){
+        assert.equal(cup.fixtures.filter(f=>f.publishedPairing).length,52)
+        assert(cup.fixtures.filter(f=>f.stage==='R4-continental').every(f=>f.date<(year.slice(0,4)+'-10-14')))
+        const final=cup.fixtures.find(f=>f.stage==='final');assert(final.neutral)
+      }
+    }
+    clubEngine.validate(JSON.parse(JSON.stringify(state)),state.start,state.settings)
+    console.log('PASS Japan Levain Cup published bracket, six qualifiers, two-leg Prime rounds, future formats and saves')
+  }
   const july=await done(jul,{'IDN.1':'detailed','VIE.1':'detailed'})
   for(const code of ['IDN.1','VIE.1'])assert(ed(july,code,'2026-27').complete)
   clubEngine.validate(JSON.parse(JSON.stringify(july)),july.start,july.settings)

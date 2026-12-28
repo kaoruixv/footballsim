@@ -54,7 +54,7 @@ export type Promotion = {
   to: string; automatic: number; playoff?: 4 | 5 | 6; semiLegs?: 1 | 2; finalLegs?: 1 | 2
   higherSeed?: 'after-extra-time' | 'aggregate'; homeFinal?: boolean; automaticGap?: number
   challenge?: boolean; challenges?: number; incumbentFirst?: boolean; challengeLegs?: 1 | 2; challengeKicks?:boolean
-  ladder?: number; ladderLegs?: 1 | 2; includeIncumbent?: boolean
+  ladder?: number; ladderLegs?: 1 | 2; ladderNeutral?:boolean; includeIncumbent?: boolean
 }
 export type LeagueRule = Ranking & {
   calendar: 'summer' | 'winter'; legs?: number; size?: number

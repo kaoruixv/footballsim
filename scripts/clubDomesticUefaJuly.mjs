@@ -11,6 +11,22 @@ try{
   const {finalStandings}=await server.ssrLoadModule('/src/engine/club/domesticSeason.ts')
   const options={domesticVersion:7,domesticPolicy:'selective-v9',fixturePolicy:'future-template-v1'}
   const code='NIR.3',jul='2026-07-01',jan='2026-01-01'
+  const priors=JSON.parse(readFileSync('src/engine/club/uefaOpeningPriors.json'))
+  const {openingRatingSettlement}=await server.ssrLoadModule('/src/engine/club/eloCalibration.ts')
+  let priorsChecked=0
+  for(const [league,ids] of Object.entries(priors)){
+    const p=expansionPack(jul,league)
+    const opening=openingRatingSettlement({start:jul,packs:[p],settings:{[league]:'background'},seed:42,options:{...options,eloPolicy:'half-year-v8'}})
+    for(const [id,value] of Object.entries(ids)){
+      assert.equal(p.clubs[id].estimate,value)
+      assert.equal(p.clubs[id].expansionPrior,'peer-v1')
+      assert.equal(opening.changes[id].before,value)
+      priorsChecked++
+    }
+  }
+  assert.equal(priorsChecked,48)
+  console.log('PASS 48 dated I2 prior-only openings (33 playable, 15 feeder)')
+
   const pack=expansionPack(jul,code)
   assert(validatePack(pack,jul,code));assert.equal(Object.keys(pack.clubs).length,12)
   assert(!expansionPack(jan,code))

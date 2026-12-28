@@ -124,3 +124,25 @@ field(JUL,'CZE.3.msfl','CZE.3.msfl','Moravskoslezská fotbalová liga','Czechia'
       '2026-06-18',['https://www.msfl.cz/novinky/1','https://noproxy.eurofotbal.cz/souteze/cesko/msfl/2025-2026/tabulky/',CFL_LICENCES],
       '08-08','06-06',subgroup='',edition=JUL,season='2026-27',promotion=dict(to='CZE.2',automatic=1),
       note='June 8 promotion declaration plus final 2025/26 table: Třinec up, Hlučín and Start Brno down, Artis B/Uherský Brod/Havířov up. No national-tier relegated entrant. Future regional allocation projected; Tier 4 replacements held.')
+
+# June opening draw, not the retrospective 15-club table. Real Succes submitted
+# its withdrawal on July 15; the stable I1 identity exists but July placement
+# is missing. Keep this pool database-only until licence/upper exchange review.
+field(JUL,'MDA.3','MDA.3','Liga 2 — feeder pool','Moldova',
+      'FC Congaz|FC Țarigrad|Real Succes (Chișinău)|Speranța (Drochia)|Constructorul (Leova)|Maiac (Chirsova)|Steaua Nordului (Izvoare)|Locomotiva (Ocnița)|CF Edineț|Atletico (Bălți)|EFA Visoca|FC Chișinău|CMF Cahul|Sheriff-2 (Tiraspol)|Olimp (Comrat)|Atletic (Strășeni)',
+      '2026-06-17',['https://fmf.md/noutate/17788/liga-2-a-fost-stabilit-programul-meciurilor-editia-202627?lang=ro'],
+      '07-18','06-01',subgroup='',feederOnly=True,note='Confirmed 16 before July 1. Real Succes withdrawal after cutoff not retroactive. No unverified Liga 1 licence or automatic admission.')
+REGIONAL[(JUL,'MDA.3','2026/27','')]['membershipAdditions']=['5d81be83dd034791ba9d']
+
+# FAČR June 18 draw, pages 3–4. A's first row contains club registration
+# 3220321 (Okula Nýrsko, verified in the federation club register).
+for suffix,names in [
+    ('a','Okula Nýrsko|SK Spartak Příbram|Strakonice 1908|FC Rokycany|FK Komárov|Slavoj Český Krumlov|SK Hořovice|Petřín Plzeň|Jiskra Domažlice B|TJ Hluboká nad Vltavou|Spartak Soběslav|FC Táborsko akademie|FC Milevsko|SK Doubravka|Křimice|Dynamo České Budějovice B'),
+    ('b','Baník Sokolov 1948|FC Chomutov|Meteor Praha|SK Štětí|SK Slaný|Hvězda Cheb|1. FC Karlovy Vary|FK Ostrov|Tempo Praha|Sokol Hostouň|FK Brandýs nad Labem|SK Újezd Praha|Slovan Velvary|Slavoj Vyšehrad|SK Rapid Psáry|FK Ústí nad Labem B'),
+    ('c','FC Hlinsko|Dvůr Králové nad Labem|TJ Svitavy|Čechie Vykáň|Jiskra Ústí nad Orlicí|MFK Trutnov|FK Přepeře|SK Vysoké Mýto|Chlumec nad Cidlinou|SK Kosmonosy|Spartak Police nad Metují|FK Turnov|MFK Chrudim B|FK Letohrad|Slavia Hradec Králové|SK Sparta Kolín')]:
+    code='CZE.4.'+suffix
+    field(JUL,code,code,'4. ČFL '+suffix.upper()+' — feeder pool','Czechia',names,'2026-06-18',
+          ['https://www.fotbal.cz/rkc/document/download/170408','https://www.fotbal.cz/souteze/club/club/d8fe29e3-e9fd-43d7-a2c1-376af76ed5f8'],
+          '08-08','06-01',subgroup='',edition=JUL,season='2026-27',feederOnly=True,
+          note='Verified Bohemian feeder field. Exchanges withheld until full Moravian allocation and reserve eligibility review.')
+    REGIONAL[(JUL,code,JUL,'')]['sourceRole']='feeder'

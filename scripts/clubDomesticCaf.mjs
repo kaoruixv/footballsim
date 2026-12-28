@@ -179,6 +179,37 @@ try{
     assert.deepEqual(apply(apply(initial,{type:'advance',through:'2026-06-30'}),{type:'advance',through:'2027-06-30'}).editions,end.editions)
   }
   console.log('PASS Ghana FA Cup dated R32 field, 10 historical results, seeded later draws and save replay')
+  {
+    const settings=resolveSelection({'ALG.Cup':'detailed'},jan)
+    const initial=create(await db.load(jan,settings),73,settings,opts)
+    const opening=ed(initial,'ALG.Cup','2025-26')
+    assert.equal(opening.fixtures.filter(f=>f.source==='historical').length,48)
+    assert.equal(Object.keys(opening.clubs).length,64)
+    const end=apply(initial,{type:'advance',through:'2027-06-30'}),cup=ed(end,'ALG.Cup','2025-26')
+    assert(cup.complete&&cup.champion)
+    assert.deepEqual(['R64','R32','R16','QF','SF','final'].map(s=>cup.fixtures.filter(f=>f.stage===s).length),[32,16,8,4,2,1])
+    assert(ed(end,'ALG.Cup','2026-27').deferred&&!resolveSelection({'ALG.1':'background'},jul)['ALG.Cup'])
+    clubEngine.validate(JSON.parse(JSON.stringify(end)),end.start,end.settings)
+    assert.deepEqual(apply(apply(initial,{type:'advance',through:'2026-06-30'}),{type:'advance',through:'2027-06-30'}).editions,end.editions)
+  }
+  console.log('PASS Algeria Cup complete December national field, 48 results, seeded later rounds, future hold and replay')
+  {
+    const settings=resolveSelection({'EGY.LeagueCup':'detailed'},jan)
+    const initial=create(await db.load(jan,settings),73,settings,opts)
+    const opening=ed(initial,'EGY.LeagueCup','2025-26')
+    assert.equal(opening.fixtures.filter(f=>f.source==='historical').length,33)
+    assert.equal(Object.keys(opening.clubs).length,21)
+    const end=apply(initial,{type:'advance',through:'2027-06-30'}),cup=ed(end,'EGY.LeagueCup','2025-26')
+    assert(cup.complete&&cup.champion)
+    assert.deepEqual(cup.splits.map(g=>g.length),[7,7,7])
+    assert.equal(cup.table.length,21);assert(cup.table.every(r=>r.played===6))
+    for(const club of Object.keys(cup.clubs))assert.equal(cup.fixtures.filter(f=>f.stage.startsWith('group-')&&f.home===club).length,3)
+    assert.deepEqual(['group-1','group-2','group-3','QF','SF','third-place','final'].map(s=>cup.fixtures.filter(f=>f.stage===s).length),[21,21,21,8,4,1,1])
+    assert(ed(end,'EGY.LeagueCup','2026-27').deferred&&!resolveSelection({'EGY.1':'background'},jul)['EGY.LeagueCup'])
+    clubEngine.validate(JSON.parse(JSON.stringify(end)),end.start,end.settings)
+    assert.deepEqual(apply(apply(initial,{type:'advance',through:'2026-06-30'}),{type:'advance',through:'2027-06-30'}).editions,end.editions)
+  }
+  console.log('PASS Egypt Capital Cup three opening groups, 33 results, two-leg knockout and save replay')
   const {playMatch}=await server.ssrLoadModule('/src/engine/club/match.ts')
   const clubs={a:{id:'a',name:'A',association:'RSA',elo:1500},b:{id:'b',name:'B',association:'RSA',elo:1500}}
   const first={id:'leg1',home:'b',away:'a',tie:'SF.1',score:{hg:1,ag:1},source:'simulated'}

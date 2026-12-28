@@ -1,6 +1,6 @@
 # Global club Elo · 1.5.0 private integration
 
-Based on database 8c999bd4 (codex/150-database-cloud), the [calibration protocol](../../docs/global-club-elo.md) from ff238971 and [V9](../../CLUB-BALANCE-V9.md) from 4b20d204. Trial implementation. Statistical release gates remain open.
+Based on database 2ec711ae (codex/150-database-cloud), the [calibration protocol](../../docs/global-club-elo.md) from ff238971 and [V9](../../CLUB-BALANCE-V9.md) from 4b20d204. Trial implementation. Statistical release gates remain open.
 
 ## Rebuild and evidence
 
@@ -12,15 +12,22 @@ From the repository root run `python3 -B research/elo150/build.py` then `python3
 | Bridge | 28 | 26 | Historical participant correction |
 | Registry | 68 | 88 | R6 association peer only |
 | Previous | 144 | 107 | Earlier top-flight participation |
-| Dated | 161 | 457 | Database peer estimate |
-| Evidence | 7,960 | 8,186 | Historical participation or table |
-| Domestic | 365 | 193 | Domestic field or earlier results |
+| Dated | 2,096 | 938 | Database peer estimate |
+| Evidence | 7,172 | 8,152 | Historical participation or table |
+| Domestic | 38 | 53 | Domestic field or earlier results |
 | Continental | 8 | 8 | Group results |
-| Staged | 4,610 | 4,272 | Retrospective pool excluded from runtime |
+| Staged | 3,790 | 3,965 | Retrospective pool excluded from runtime |
 
-The seven methods between locked and staged supply 8,734 January and 9,065 July estimates to eloGlobalV9.json, including all 381 R6 clubs and, together with the locked ratings, all 924 club/start entries in 58 domestic fields. Keep the underlying R6 metadata intact for older policies. A dated observation on a new club outranks the estimate. No score, roster or membership is created. For staged rows a regional importer can call pack.opening_club with an independently verified dated membership and its source, on original startup data only. It returns a new Club with an estimate and expansionPrior flag. Preserve the evidence in the regional manifest. Do not use the retrospective mapping itself as proof. See pending.csv for the remaining queue by competition and team type.
+The seven methods between locked and staged supply 9,554 January and 9,372 July estimates to eloGlobalV9.json, including all 381 R6 clubs and, together with the locked ratings, all 1,066 club/start entries in 67 domestic fields. Keep the underlying R6 metadata intact for older policies. A dated observation on a new club outranks the estimate. No score, roster or membership is created. For staged rows a regional importer can call pack.opening_club with an independently verified dated membership and its source, on original startup data only. It returns a new Club with an estimate and expansionPrior flag. Preserve the evidence in the regional manifest. Do not use the retrospective mapping itself as proof. See pending.csv for the remaining queue by competition and team type.
 
-Of the 9,967 previously staged starts, 1,935 now have an estimate and one Belgian alias maps to a locked ID. I1 adds 851 other staged keys. Of 8,882 pending, 6,005 are feeders and 1,628 league entries. The estimates marked prior-only include 7,908 January and 5,739 July live rows with no table or continental form. Do not use these to establish eligibility or to seed a returning club.
+Compared with 25e9d3b4, 1,127 UEFA starts leave staging, including 958 feeders. The global queue falls from 8,882 to 7,755 including 5,047 feeders and 1,459 league entries. UEFA accounts for 2,845 feeders and 584 league entries. Flat prior-only groups fall from 347 to 324 across the full ledger including staged rows. No random spread was added. Live estimates without table or continental form number 7,513 in January and 5,333 in July. All non-UEFA values and live coverage are unchanged.
+
+## Standalone UEFA handoff
+
+* Run `python3 -B research/elo150/uefa.py > /tmp/uefa-v9.json` after validation. Use this subset as eloGlobalV9.json in an isolated UEFA integration checkout. It contains 6,433 January and 5,590 July estimates. Keep V8 intact. This filters ratings only. Competition selection remains with I3. The export verifies all 3,645 January and 2,799 July core club IDs, plus the 336 FA Trophy candidate IDs per start and 16 January fourth-round ties from West 98527bae. The entrant check does not enable the competition.
+* Run `python3 -B research/elo150/uefa-coverage.py` for [coverage by field](uefa-coverage.csv) against I3 2db4920d and I1 2ec711ae. January has ratings for all 879 baseline and 743 held feeder placements. July covers 137 baseline and all 142 restored placements. Of 37 held playable fields and 48 held feeder fields, 173 playable and 156 feeder placements lack earlier evidence. Use staged_ids to prioritize research. Registration, licensing and format holds apply even where every club has an estimate.
+* uefa-fields.json freezes the nine additions from 99a896d2. In an I5 dece3f38 overlay run `node research/elo150/check-domestic.mjs --uefa`. Five playable fields and four database-only pools have 48 locks, 77 prior table estimates and 17 other priors. All 33 previously staged playable clubs have form. Preserve the 48 I3 fallback entries for older policies. Real Succes remains in the June 17 draw despite the later withdrawal. Automatic exchange for those four feeder fields awaits regional and licence decisions.
+* europe.csv contains 198 comparison tables. Source line numbers locate the original extraction. Blank IDs contribute to the percentile distribution only. The 1,714 linked rows use earlier seasons or pre-cutoff standings, including partial Spanish calendars, Hungarian round 13 and the November Czech Divize B table. Source-tier points per game use the same clipped midrank and games/(games+12) shrinkage as the existing panels. For 214 July entries without newer form, halve the January deviation for the same stable ID at the same depth or when only the prior tier is known. A unique dated January I1 placement supplies a tier only for 38 other July entries. These are modelling assumptions at prior-only confidence. Never infer a promotion, club identity merger or cup place from an estimate.
 
 ## Dated evidence
 
@@ -53,7 +60,7 @@ backtest.py trains before each tournament with no current labels. earlier.py iso
 
 The previous 140 Elo regional scale scored .16023 and .17372. Scales 180 and 220 improved both eras. Use the smaller change because the older sample at 220 lost the advantage over regional pooling. The edition bootstrap intervals for 180 minus 140 are [−.00860, −.00541] and [−.00888, −.00183]. This is exploratory model selection on the same two periods. The 100-point participant cap and V9 update rules remain in place.
 
-The paired edition bootstrap intervals for both differences against confederation only include zero. The dated R6 comparison favours the model (.15735 vs .19301) on only 21 games across two editions. The 63-game 2025 Club World Cup still has +.085 first-listed bias. Retain low confidence. distributions.csv flags 347 flat prior-only strata plus 42 approved ones. Preserve ties until individual evidence improves.
+The paired edition bootstrap intervals for both differences against confederation only include zero. The dated R6 comparison favours the model (.15735 vs .19301) on only 21 games across two editions. The 63-game 2025 Club World Cup still has +.085 first-listed bias. Retain low confidence. distributions.csv flags 324 flat prior-only strata plus 42 approved ones. Preserve ties until individual evidence improves.
 
 ## Additional diagnostics
 

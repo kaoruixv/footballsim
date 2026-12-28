@@ -2612,7 +2612,12 @@
         "https://www.ghanafa.org/fixtures-announced-for-2025-26-access-bank-division-one-league-zone-two",
         "https://www.ghanafa.org/2025-26-access-bank-division-one-league-zone-three-fixtures-released",
         "https://cdn.ghanafa.org/2020/01/GFA-DIVISION-ONE-LEAGUE-REGULATIONS-2025-approved-July-1-2025.pdf",
-        "https://www.ghanafa.org/index.php/gfa-confirms-48-clubs-for-2026-27-division-one-league-sason"
+        "https://www.ghanafa.org/index.php/gfa-confirms-48-clubs-for-2026-27-division-one-league-sason",
+        "https://www.ghanafa.org/2025-26-access-bank-division-one-league-zone-three-final-table",
+        "https://ghanasportsonline.com/nukunu-sa-seal-spot-in-2026-27-division-one-league-after-playoff-victory/",
+        "https://ghanasportsonline.com/7th-wave-fc-win-greater-accra-division-two-title-secure-division-one-promotion/",
+        "https://www.ghanafa.org/eastern-regional-division-two-middle-league-set-to-kick-off-on-may-1",
+        "https://www.ghanafa.org/berekum-city-and-steadfast-fc-back-in-the-mix-zone-one-preview"
       ],
       "tier": 2,
       "title": "Division One League – Zone 1A"
@@ -2683,7 +2688,12 @@
         "https://www.ghanafa.org/fixtures-announced-for-2025-26-access-bank-division-one-league-zone-two",
         "https://www.ghanafa.org/2025-26-access-bank-division-one-league-zone-three-fixtures-released",
         "https://cdn.ghanafa.org/2020/01/GFA-DIVISION-ONE-LEAGUE-REGULATIONS-2025-approved-July-1-2025.pdf",
-        "https://www.ghanafa.org/index.php/gfa-confirms-48-clubs-for-2026-27-division-one-league-sason"
+        "https://www.ghanafa.org/index.php/gfa-confirms-48-clubs-for-2026-27-division-one-league-sason",
+        "https://www.ghanafa.org/2025-26-access-bank-division-one-league-zone-three-final-table",
+        "https://ghanasportsonline.com/nukunu-sa-seal-spot-in-2026-27-division-one-league-after-playoff-victory/",
+        "https://ghanasportsonline.com/7th-wave-fc-win-greater-accra-division-two-title-secure-division-one-promotion/",
+        "https://www.ghanafa.org/eastern-regional-division-two-middle-league-set-to-kick-off-on-may-1",
+        "https://www.ghanafa.org/berekum-city-and-steadfast-fc-back-in-the-mix-zone-one-preview"
       ],
       "tier": 2,
       "title": "Division One League – Zone 1B"
@@ -2794,7 +2804,12 @@
         "https://www.ghanafa.org/fixtures-announced-for-2025-26-access-bank-division-one-league-zone-two",
         "https://www.ghanafa.org/2025-26-access-bank-division-one-league-zone-three-fixtures-released",
         "https://cdn.ghanafa.org/2020/01/GFA-DIVISION-ONE-LEAGUE-REGULATIONS-2025-approved-July-1-2025.pdf",
-        "https://www.ghanafa.org/index.php/gfa-confirms-48-clubs-for-2026-27-division-one-league-sason"
+        "https://www.ghanafa.org/index.php/gfa-confirms-48-clubs-for-2026-27-division-one-league-sason",
+        "https://www.ghanafa.org/2025-26-access-bank-division-one-league-zone-three-final-table",
+        "https://ghanasportsonline.com/nukunu-sa-seal-spot-in-2026-27-division-one-league-after-playoff-victory/",
+        "https://ghanasportsonline.com/7th-wave-fc-win-greater-accra-division-two-title-secure-division-one-promotion/",
+        "https://www.ghanafa.org/eastern-regional-division-two-middle-league-set-to-kick-off-on-may-1",
+        "https://www.ghanafa.org/berekum-city-and-steadfast-fc-back-in-the-mix-zone-one-preview"
       ],
       "tier": 2,
       "title": "Division One League – Zone 2"
@@ -2905,7 +2920,12 @@
         "https://www.ghanafa.org/fixtures-announced-for-2025-26-access-bank-division-one-league-zone-two",
         "https://www.ghanafa.org/2025-26-access-bank-division-one-league-zone-three-fixtures-released",
         "https://cdn.ghanafa.org/2020/01/GFA-DIVISION-ONE-LEAGUE-REGULATIONS-2025-approved-July-1-2025.pdf",
-        "https://www.ghanafa.org/index.php/gfa-confirms-48-clubs-for-2026-27-division-one-league-sason"
+        "https://www.ghanafa.org/index.php/gfa-confirms-48-clubs-for-2026-27-division-one-league-sason",
+        "https://www.ghanafa.org/2025-26-access-bank-division-one-league-zone-three-final-table",
+        "https://ghanasportsonline.com/nukunu-sa-seal-spot-in-2026-27-division-one-league-after-playoff-victory/",
+        "https://ghanasportsonline.com/7th-wave-fc-win-greater-accra-division-two-title-secure-division-one-promotion/",
+        "https://www.ghanafa.org/eastern-regional-division-two-middle-league-set-to-kick-off-on-may-1",
+        "https://www.ghanafa.org/berekum-city-and-steadfast-fc-back-in-the-mix-zone-one-preview"
       ],
       "tier": 2,
       "title": "Division One League – Zone 3"
@@ -3266,6 +3286,491 @@
       ],
       "tier": 2,
       "title": "Championship — Group 2"
+    },
+    "IRN.1": {
+      "associationName": "Iran",
+      "clubs": [
+        {
+          "association": "IRN",
+          "id": "0349445cba95377ef21c",
+          "name": "Esteghlal Khuzestan (Ahvaz)"
+        },
+        {
+          "association": "IRN",
+          "id": "19230f02464076e6734e",
+          "name": "Zob-Ahan (Isfahan)"
+        },
+        {
+          "association": "IRN",
+          "id": "2d209f670aac85f257af",
+          "name": "Tractor FC"
+        },
+        {
+          "association": "IRN",
+          "id": "2f9f5c828623cd0a8405",
+          "name": "Malavan (Bandar-e Anzali)"
+        },
+        {
+          "association": "IRN",
+          "id": "343b741f1e3162318f60",
+          "name": "Kheybar (Khorramabad)"
+        },
+        {
+          "association": "IRN",
+          "id": "3a191245daf8b6be2ccd",
+          "name": "Perspolis (Tehran)"
+        },
+        {
+          "association": "IRN",
+          "id": "5591f6761c5a5f3a1ca7",
+          "name": "Sepahan SC"
+        },
+        {
+          "association": "IRN",
+          "id": "5fe4bcfdad3d36920844",
+          "name": "Foolad Khuzestan (Ahvaz)"
+        },
+        {
+          "association": "IRN",
+          "id": "6712a5335f6d324236b2",
+          "name": "Aluminium (Arak)"
+        },
+        {
+          "association": "IRN",
+          "id": "7166e989ce1859247b84",
+          "name": "Mes (Rafsanjan)"
+        },
+        {
+          "association": "IRN",
+          "id": "a58122477124f7230678",
+          "name": "Gol Gohar (Sirjan)"
+        },
+        {
+          "association": "IRN",
+          "id": "bfa271d05dbf8be6f7f2",
+          "name": "Chadormalou (Ardakan)"
+        },
+        {
+          "association": "IRN",
+          "id": "c0b41515c5548da0fa85",
+          "name": "Esteghlal FC"
+        },
+        {
+          "association": "IRN",
+          "id": "db5c591529bdd2f271c2",
+          "name": "Fajr-Sepasi (Shiraz)"
+        },
+        {
+          "association": "IRN",
+          "id": "f2f7ef140abf6b4cccaf",
+          "name": "Peykan (Tehran)"
+        },
+        {
+          "association": "IRN",
+          "id": "fb2d05072bc26cf4f099",
+          "name": "Shamsazar (Qazvin)"
+        }
+      ],
+      "code": "IRN.1",
+      "expected": 16,
+      "knownBy": "2025-08-19",
+      "note": "16 clubs, standard two relegations when tier 2 active. Future simulation uses last normal competition structure, not wartime administrative decisions. Opening scores unavailable; future dates and subsequent regulations projected.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-23",
+        "legs": 2,
+        "opens": "08-18",
+        "provisional": true,
+        "size": 16
+      },
+      "season": "2025-26",
+      "sourceCompetition": "irn_t1",
+      "sources": [
+        "https://www.persianleague.com/iranian-leagues/iran-pro-league?filtersvar%5Bmday%5D=2076&option=com_joomsport&sid=74&task=calendar"
+      ],
+      "tier": 1,
+      "title": "Persian Gulf Pro League"
+    },
+    "IRN.2": {
+      "associationName": "Iran",
+      "clubs": [
+        {
+          "association": "IRN",
+          "id": "045f211cab0212c705ea",
+          "name": "Nassaji (Mazandaran)"
+        },
+        {
+          "association": "IRN",
+          "id": "055bb80248e075ef70c4",
+          "name": "Ario Eslamshahr"
+        },
+        {
+          "association": "IRN",
+          "id": "0a5f0fae7b1cca12807c",
+          "name": "Fard Alborz"
+        },
+        {
+          "association": "IRN",
+          "id": "184f2b2722c4bc62e94e",
+          "name": "Sanat-Naft (Abadan)"
+        },
+        {
+          "association": "IRN",
+          "id": "3aa98de179f05f0104c2",
+          "name": "Nirooye Zamini Tehran"
+        },
+        {
+          "association": "IRN",
+          "id": "3b53d1a4cc1aae813aa7",
+          "name": "Pars Jonoubi (Jam)"
+        },
+        {
+          "association": "IRN",
+          "id": "3dfd667ca8d6cee49659",
+          "name": "Mes (Kerman)"
+        },
+        {
+          "association": "IRN",
+          "id": "3ef2b62715619f927fd6",
+          "name": "Damash Gilan"
+        },
+        {
+          "association": "IRN",
+          "id": "4cf2023224f8a32c76cc",
+          "name": "Naft va Gaz Gachsaran"
+        },
+        {
+          "association": "IRN",
+          "id": "62e0b54c8b8f20a47d90",
+          "name": "Mes Sungun Azerbaijan"
+        },
+        {
+          "association": "IRN",
+          "id": "7b385732c408ad59baae",
+          "name": "Shenavar-Sazi Qeshm"
+        },
+        {
+          "association": "IRN",
+          "id": "975b6d146b3d792f6bb6",
+          "name": "Palayesh Naft (Bandar Abbas)"
+        },
+        {
+          "association": "IRN",
+          "id": "9ba68a389005fc08b08f",
+          "name": "Mes Shahr-e Babak"
+        },
+        {
+          "association": "IRN",
+          "id": "9d7cbffa2ab7c57650ae",
+          "name": "Havadar (Eslamshahr)"
+        },
+        {
+          "association": "IRN",
+          "id": "b282a7f7aebccac35df2",
+          "name": "Be'sat Kermanshah"
+        },
+        {
+          "association": "IRN",
+          "id": "d9a96fc3492f3ad18aa2",
+          "name": "Navad Urmia"
+        },
+        {
+          "association": "IRN",
+          "id": "eec1ebf698d271c91140",
+          "name": "Shahrdari Noshahr"
+        },
+        {
+          "association": "IRN",
+          "id": "fbb42ac39ca77f02fcbf",
+          "name": "Saipa (Karadj)"
+        }
+      ],
+      "code": "IRN.2",
+      "expected": 18,
+      "knownBy": "2025-08-05",
+      "note": "18 registered clubs, two sporting promotions. July field not known at cutoff. Opening scores unavailable; future dates and subsequent regulations projected.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-25",
+        "legs": 2,
+        "opens": "08-28",
+        "promotion": {
+          "automatic": 2,
+          "to": "IRN.1"
+        },
+        "provisional": true,
+        "size": 18
+      },
+      "season": "2025-26",
+      "sourceCompetition": "irn_t2",
+      "sources": [
+        "https://7sobh.com/بخش-ورزش-ها-1007/60023490-مراسم-قرعه-کشی-لیگ-آزادگان-فصل",
+        "https://mail.persianleague.com/iranian-leagues"
+      ],
+      "tier": 2,
+      "title": "Azadegan League"
+    },
+    "IRQ.1": {
+      "associationName": "Iraq",
+      "clubs": [
+        {
+          "association": "IRQ",
+          "id": "139815884ec27a240783",
+          "name": "Al-Qasim (Al-Qasim)"
+        },
+        {
+          "association": "IRQ",
+          "id": "16710025bed7e09d2a90",
+          "name": "Al Shorta"
+        },
+        {
+          "association": "IRQ",
+          "id": "1ea3deb7ea9f1a4705c5",
+          "name": "Al-Talaba (Baghdad)"
+        },
+        {
+          "association": "IRQ",
+          "id": "28a7ae40b128af9f2e0f",
+          "name": "Newroz SC (Sulimaniya)"
+        },
+        {
+          "association": "IRQ",
+          "id": "57c51699fbecf66e3ba4",
+          "name": "Nafit Maysan (Amara)"
+        },
+        {
+          "association": "IRQ",
+          "id": "594b2e90b8c90e9c28e5",
+          "name": "Al-Nafit (Baghdad)"
+        },
+        {
+          "association": "IRQ",
+          "id": "70899f82b70d9e0387bd",
+          "name": "Al-Najaf (Najaf)"
+        },
+        {
+          "association": "IRQ",
+          "id": "83044e825de76fdc1829",
+          "name": "Air Force SC"
+        },
+        {
+          "association": "IRQ",
+          "id": "83e0902c94bcc79f1768",
+          "name": "Nadi Baghdad Al-Riyadhi"
+        },
+        {
+          "association": "IRQ",
+          "id": "84b3839b1156ef812d29",
+          "name": "Kahrabaa (Baghdad)"
+        },
+        {
+          "association": "IRQ",
+          "id": "89da248d4eeb25d7e112",
+          "name": "Duhok (Duhok)"
+        },
+        {
+          "association": "IRQ",
+          "id": "8b566566f23e7264c4b5",
+          "name": "Zakho (Zakho)"
+        },
+        {
+          "association": "IRQ",
+          "id": "9fdb63c6c60fad8aacb3",
+          "name": "Mosul"
+        },
+        {
+          "association": "IRQ",
+          "id": "a968ebf11853b87df7d9",
+          "name": "Al-Gharraf (Dhi Qar)"
+        },
+        {
+          "association": "IRQ",
+          "id": "b78bb174f4785453c84e",
+          "name": "Arbil (Arbil)"
+        },
+        {
+          "association": "IRQ",
+          "id": "c4e169fa375ddc6494c5",
+          "name": "Al Zawraa SC"
+        },
+        {
+          "association": "IRQ",
+          "id": "d58899070e451592ef54",
+          "name": "Al-Mina'a (Basra)"
+        },
+        {
+          "association": "IRQ",
+          "id": "d8f26d9936b9472dd1f1",
+          "name": "Diyala (Baquba)"
+        },
+        {
+          "association": "IRQ",
+          "id": "deb29c0e85a5d46a9b97",
+          "name": "Al-Karkh (Baghdad)"
+        },
+        {
+          "association": "IRQ",
+          "id": "ef367b7c9f114737bdde",
+          "name": "Al-Karmah"
+        }
+      ],
+      "code": "IRQ.1",
+      "expected": 20,
+      "knownBy": "2025-09-15",
+      "note": "20 clubs, two direct relegations and eighteenth-place survival playoff. Opening scores unavailable; future dates and subsequent regulations projected.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-25",
+        "legs": 2,
+        "opens": "09-15",
+        "provisional": true,
+        "size": 20
+      },
+      "season": "2025-26",
+      "sourceCompetition": "irq_t1",
+      "sources": [
+        "https://www.365scores.com/ar/news/magazine/جدول-ترتيب-الدوري-العراقي-بعد-الجولة-1/",
+        "https://www.rsssf.org/tablesi/iraq2026.html"
+      ],
+      "tier": 1,
+      "title": "Iraq Stars League"
+    },
+    "IRQ.2": {
+      "associationName": "Iraq",
+      "clubs": [
+        {
+          "association": "IRQ",
+          "id": "0daf229b90f207ce682a",
+          "name": "Al-Bahri"
+        },
+        {
+          "association": "IRQ",
+          "id": "14400d81e5793f10e895",
+          "name": "Peshmerga Sulaymaniya"
+        },
+        {
+          "association": "IRQ",
+          "id": "14c02b822dd2766a3377",
+          "name": "Naft Al-Wasat"
+        },
+        {
+          "association": "IRQ",
+          "id": "23bc28d170a0c6773649",
+          "name": "Al-Kadhimiya"
+        },
+        {
+          "association": "IRQ",
+          "id": "41a26d7553be38bba7e6",
+          "name": "Masafi Al-Wasat"
+        },
+        {
+          "association": "IRQ",
+          "id": "482944e830ff877314d7",
+          "name": "Al-Jaish"
+        },
+        {
+          "association": "IRQ",
+          "id": "59fb2d5167bf10f1abdc",
+          "name": "Karbala"
+        },
+        {
+          "association": "IRQ",
+          "id": "7496bcaf4c323b8ef05b",
+          "name": "Al-Etisalat"
+        },
+        {
+          "association": "IRQ",
+          "id": "7b48d6cbae198e85adde",
+          "name": "Al-Hashd Al-Shaabi"
+        },
+        {
+          "association": "IRQ",
+          "id": "7c45a4fe7e4341076d19",
+          "name": "Al-Jolan"
+        },
+        {
+          "association": "IRQ",
+          "id": "7d02513989ae56ae62cc",
+          "name": "Al-Hussein"
+        },
+        {
+          "association": "IRQ",
+          "id": "9fdab4493fe55df5e711",
+          "name": "Masafi Al-Junoob"
+        },
+        {
+          "association": "IRQ",
+          "id": "c32b06babb3cf70c6867",
+          "name": "Al-Fahad"
+        },
+        {
+          "association": "IRQ",
+          "id": "c6ddb0987721fff63855",
+          "name": "Ghaz Al-Shamal"
+        },
+        {
+          "association": "IRQ",
+          "id": "c6fb5ef35c21bf2f35a2",
+          "name": "Al-Ramadi"
+        },
+        {
+          "association": "IRQ",
+          "id": "d7c3d594f15b97b62479",
+          "name": "Al-Nasiriya"
+        },
+        {
+          "association": "IRQ",
+          "id": "d8b657192cf4ab594422",
+          "name": "Al-Hudood"
+        },
+        {
+          "association": "IRQ",
+          "id": "e8e183735f06c84ddec8",
+          "name": "Naft Al-Basra"
+        },
+        {
+          "association": "IRQ",
+          "id": "ea8c8b1cb8b2229722bf",
+          "name": "Afak"
+        },
+        {
+          "association": "IRQ",
+          "id": "f1474ef33666aff82c3c",
+          "name": "Maysan"
+        }
+      ],
+      "code": "IRQ.2",
+      "expected": 20,
+      "knownBy": "2025-10-02",
+      "note": "20 clubs; third vs fourth winner challenges top-flight eighteenth over two legs. Third-place advances on a tie after extra time; neutral play-out. Future specific hosting and tie dates projected. Opening scores unavailable; future dates and subsequent regulations projected.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-25",
+        "legs": 2,
+        "opens": "10-02",
+        "promotion": {
+          "automatic": 2,
+          "challenge": true,
+          "challengeLegs": 2,
+          "higherSeed": "after-extra-time",
+          "incumbentFirst": true,
+          "ladder": 2,
+          "ladderLegs": 1,
+          "ladderNeutral": true,
+          "to": "IRQ.1"
+        },
+        "provisional": true,
+        "size": 20
+      },
+      "season": "2025-26",
+      "sourceCompetition": "irq_t2",
+      "sources": [
+        "https://en.wikipedia.org/wiki/2025%E2%80%9326_Iraqi_Premier_Division_League",
+        "https://www.rsssf.org/tablesi/iraq2026.html",
+        "https://almadapaper.net/437097/"
+      ],
+      "tier": 2,
+      "title": "Iraqi Premier Division League"
     },
     "JAM.1": {
       "associationName": "Jamaica",
@@ -14124,6 +14629,324 @@
       "tier": 3,
       "title": "Moravskoslezská fotbalová liga"
     },
+    "CZE.4.a": {
+      "associationName": "Czechia",
+      "clubs": [
+        {
+          "association": "CZE",
+          "id": "02ee487467aef2296195",
+          "name": "SK Doubravka"
+        },
+        {
+          "association": "CZE",
+          "id": "0bfe1d94aa50f99985ae",
+          "name": "Petřín Plzeň"
+        },
+        {
+          "association": "CZE",
+          "id": "12ce23e4cf37929ddd69",
+          "name": "TJ Hluboká nad Vltavou"
+        },
+        {
+          "association": "CZE",
+          "id": "33d377dc588326e848cc",
+          "name": "Okula Nýrsko"
+        },
+        {
+          "association": "CZE",
+          "id": "4f961c5cd6acee3c2800",
+          "name": "Dynamo České Budějovice B"
+        },
+        {
+          "association": "CZE",
+          "id": "66aadcf0a5f2df56fb30",
+          "name": "FC Milevsko"
+        },
+        {
+          "association": "CZE",
+          "id": "6ed9adbbf1fa4c153b9a",
+          "name": "Slavoj Český Krumlov"
+        },
+        {
+          "association": "CZE",
+          "id": "73aa7b0d8fcd493724b1",
+          "name": "FK Komárov"
+        },
+        {
+          "association": "CZE",
+          "id": "80ddb3f45455de7c5442",
+          "name": "Křimice"
+        },
+        {
+          "association": "CZE",
+          "id": "a193e57cfd9050ccf219",
+          "name": "SK Hořovice"
+        },
+        {
+          "association": "CZE",
+          "id": "b4de37fa7d315d95a9a9",
+          "name": "FC Táborsko akademie"
+        },
+        {
+          "association": "CZE",
+          "id": "c6f5b75b9c84e7d3e059",
+          "name": "FC Rokycany"
+        },
+        {
+          "association": "CZE",
+          "id": "d8945a78caa0714c58df",
+          "name": "SK Spartak Příbram"
+        },
+        {
+          "association": "CZE",
+          "id": "ec0e7a9dcb6364987dbb",
+          "name": "Strakonice 1908"
+        },
+        {
+          "association": "CZE",
+          "id": "ecdfd4782b8a5b3f09b5",
+          "name": "Spartak Soběslav"
+        },
+        {
+          "association": "CZE",
+          "id": "ee9ea09b597bbad67895",
+          "name": "Jiskra Domažlice B"
+        }
+      ],
+      "code": "CZE.4.a",
+      "expected": 16,
+      "knownBy": "2026-06-18",
+      "note": "Verified Bohemian feeder field. Exchanges withheld until full Moravian allocation and reserve eligibility review. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "06-01",
+        "feederOnly": true,
+        "legs": 2,
+        "opens": "08-08",
+        "provisional": true,
+        "size": 16
+      },
+      "season": "2026-27",
+      "sourceCompetition": "CZE.4.a",
+      "sources": [
+        "https://www.fotbal.cz/rkc/document/download/170408",
+        "https://www.fotbal.cz/souteze/club/club/d8fe29e3-e9fd-43d7-a2c1-376af76ed5f8"
+      ],
+      "tier": 4,
+      "title": "4. ČFL A — feeder pool"
+    },
+    "CZE.4.b": {
+      "associationName": "Czechia",
+      "clubs": [
+        {
+          "association": "CZE",
+          "id": "173e18e797613e03b20a",
+          "name": "FC Chomutov"
+        },
+        {
+          "association": "CZE",
+          "id": "2686ea734d7982ba3030",
+          "name": "Slavoj Vyšehrad"
+        },
+        {
+          "association": "CZE",
+          "id": "3b0226eb16c14615ad79",
+          "name": "Hvězda Cheb"
+        },
+        {
+          "association": "CZE",
+          "id": "4046b0d0bbf846237eb4",
+          "name": "Meteor Praha"
+        },
+        {
+          "association": "CZE",
+          "id": "53a0bf20edc75902e256",
+          "name": "SK Slaný"
+        },
+        {
+          "association": "CZE",
+          "id": "54e3438b345197a0cf9f",
+          "name": "FK Ostrov"
+        },
+        {
+          "association": "CZE",
+          "id": "5b5d9f1e8fe80aa1c7b1",
+          "name": "Slovan Velvary"
+        },
+        {
+          "association": "CZE",
+          "id": "5e5ac7fbb048dd8c1a6f",
+          "name": "Sokol Hostouň"
+        },
+        {
+          "association": "CZE",
+          "id": "8c166db435ab6715fdaa",
+          "name": "1. FC Karlovy Vary"
+        },
+        {
+          "association": "CZE",
+          "id": "96c83f858ae0828fa53e",
+          "name": "SK Rapid Psáry"
+        },
+        {
+          "association": "CZE",
+          "id": "9acfd734a0d583c3c141",
+          "name": "FK Brandýs nad Labem"
+        },
+        {
+          "association": "CZE",
+          "id": "a1a0e085e4e3010057a6",
+          "name": "SK Štětí"
+        },
+        {
+          "association": "CZE",
+          "id": "a3d30b3bc09d40c441c8",
+          "name": "Tempo Praha"
+        },
+        {
+          "association": "CZE",
+          "id": "b989c114c7755215bd53",
+          "name": "SK Újezd Praha"
+        },
+        {
+          "association": "CZE",
+          "id": "e726b49c022f89fb3102",
+          "name": "FK Ústí nad Labem B"
+        },
+        {
+          "association": "CZE",
+          "id": "f08608381c92e3539d07",
+          "name": "Baník Sokolov 1948"
+        }
+      ],
+      "code": "CZE.4.b",
+      "expected": 16,
+      "knownBy": "2026-06-18",
+      "note": "Verified Bohemian feeder field. Exchanges withheld until full Moravian allocation and reserve eligibility review. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "06-01",
+        "feederOnly": true,
+        "legs": 2,
+        "opens": "08-08",
+        "provisional": true,
+        "size": 16
+      },
+      "season": "2026-27",
+      "sourceCompetition": "CZE.4.b",
+      "sources": [
+        "https://www.fotbal.cz/rkc/document/download/170408",
+        "https://www.fotbal.cz/souteze/club/club/d8fe29e3-e9fd-43d7-a2c1-376af76ed5f8"
+      ],
+      "tier": 4,
+      "title": "4. ČFL B — feeder pool"
+    },
+    "CZE.4.c": {
+      "associationName": "Czechia",
+      "clubs": [
+        {
+          "association": "CZE",
+          "id": "0b5241f3882145daf047",
+          "name": "SK Vysoké Mýto"
+        },
+        {
+          "association": "CZE",
+          "id": "20b6628e15a9cd2cc4a5",
+          "name": "MFK Trutnov"
+        },
+        {
+          "association": "CZE",
+          "id": "22022cf1254556b27c8d",
+          "name": "Čechie Vykáň"
+        },
+        {
+          "association": "CZE",
+          "id": "2336e259b813bfa5f0f2",
+          "name": "FC Hlinsko"
+        },
+        {
+          "association": "CZE",
+          "id": "3b7dfee936123d33e52a",
+          "name": "Dvůr Králové nad Labem"
+        },
+        {
+          "association": "CZE",
+          "id": "4d396053e12cf51e76e0",
+          "name": "TJ Svitavy"
+        },
+        {
+          "association": "CZE",
+          "id": "65cbabd3662c13f3d762",
+          "name": "SK Sparta Kolín"
+        },
+        {
+          "association": "CZE",
+          "id": "6df7d0c6268da3ff97e5",
+          "name": "Spartak Police nad Metují"
+        },
+        {
+          "association": "CZE",
+          "id": "9d5ca085ba77b20a789b",
+          "name": "Slavia Hradec Králové"
+        },
+        {
+          "association": "CZE",
+          "id": "c922231bdc34505c0f80",
+          "name": "FK Turnov"
+        },
+        {
+          "association": "CZE",
+          "id": "c96e18b0d4614d30caf4",
+          "name": "SK Kosmonosy"
+        },
+        {
+          "association": "CZE",
+          "id": "d6d218a42d62f212e737",
+          "name": "Jiskra Ústí nad Orlicí"
+        },
+        {
+          "association": "CZE",
+          "id": "e52ddf9c448b8ac7411f",
+          "name": "FK Letohrad"
+        },
+        {
+          "association": "CZE",
+          "id": "e8aacc7a9ed77a9f4a4d",
+          "name": "MFK Chrudim B"
+        },
+        {
+          "association": "CZE",
+          "id": "f7999114c5e24c229d13",
+          "name": "FK Přepeře"
+        },
+        {
+          "association": "CZE",
+          "id": "fde2046601eb602ac6ee",
+          "name": "Chlumec nad Cidlinou"
+        }
+      ],
+      "code": "CZE.4.c",
+      "expected": 16,
+      "knownBy": "2026-06-18",
+      "note": "Verified Bohemian feeder field. Exchanges withheld until full Moravian allocation and reserve eligibility review. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "06-01",
+        "feederOnly": true,
+        "legs": 2,
+        "opens": "08-08",
+        "provisional": true,
+        "size": 16
+      },
+      "season": "2026-27",
+      "sourceCompetition": "CZE.4.c",
+      "sources": [
+        "https://www.fotbal.cz/rkc/document/download/170408",
+        "https://www.fotbal.cz/souteze/club/club/d8fe29e3-e9fd-43d7-a2c1-376af76ed5f8"
+      ],
+      "tier": 4,
+      "title": "4. ČFL C — feeder pool"
+    },
     "EGY.1": {
       "associationName": "Egypt",
       "clubs": [
@@ -15351,6 +16174,269 @@
       ],
       "tier": 1,
       "title": "Indonesia Super League"
+    },
+    "IRQ.1": {
+      "associationName": "Iraq",
+      "clubs": [
+        {
+          "association": "IRQ",
+          "id": "16710025bed7e09d2a90",
+          "name": "Al Shorta"
+        },
+        {
+          "association": "IRQ",
+          "id": "1ea3deb7ea9f1a4705c5",
+          "name": "Al-Talaba (Baghdad)"
+        },
+        {
+          "association": "IRQ",
+          "id": "28a7ae40b128af9f2e0f",
+          "name": "Newroz SC (Sulimaniya)"
+        },
+        {
+          "association": "IRQ",
+          "id": "57c51699fbecf66e3ba4",
+          "name": "Nafit Maysan (Amara)"
+        },
+        {
+          "association": "IRQ",
+          "id": "594b2e90b8c90e9c28e5",
+          "name": "Al-Nafit (Baghdad)"
+        },
+        {
+          "association": "IRQ",
+          "id": "59fb2d5167bf10f1abdc",
+          "name": "Karbala"
+        },
+        {
+          "association": "IRQ",
+          "id": "7c45a4fe7e4341076d19",
+          "name": "Al-Jolan"
+        },
+        {
+          "association": "IRQ",
+          "id": "83044e825de76fdc1829",
+          "name": "Air Force SC"
+        },
+        {
+          "association": "IRQ",
+          "id": "84b3839b1156ef812d29",
+          "name": "Kahrabaa (Baghdad)"
+        },
+        {
+          "association": "IRQ",
+          "id": "89da248d4eeb25d7e112",
+          "name": "Duhok (Duhok)"
+        },
+        {
+          "association": "IRQ",
+          "id": "8b566566f23e7264c4b5",
+          "name": "Zakho (Zakho)"
+        },
+        {
+          "association": "IRQ",
+          "id": "9fdb63c6c60fad8aacb3",
+          "name": "Mosul"
+        },
+        {
+          "association": "IRQ",
+          "id": "a968ebf11853b87df7d9",
+          "name": "Al-Gharraf (Dhi Qar)"
+        },
+        {
+          "association": "IRQ",
+          "id": "b78bb174f4785453c84e",
+          "name": "Arbil (Arbil)"
+        },
+        {
+          "association": "IRQ",
+          "id": "c4e169fa375ddc6494c5",
+          "name": "Al Zawraa SC"
+        },
+        {
+          "association": "IRQ",
+          "id": "c6ddb0987721fff63855",
+          "name": "Ghaz Al-Shamal"
+        },
+        {
+          "association": "IRQ",
+          "id": "d58899070e451592ef54",
+          "name": "Al-Mina'a (Basra)"
+        },
+        {
+          "association": "IRQ",
+          "id": "d8f26d9936b9472dd1f1",
+          "name": "Diyala (Baquba)"
+        },
+        {
+          "association": "IRQ",
+          "id": "deb29c0e85a5d46a9b97",
+          "name": "Al-Karkh (Baghdad)"
+        },
+        {
+          "association": "IRQ",
+          "id": "ef367b7c9f114737bdde",
+          "name": "Al-Karmah"
+        }
+      ],
+      "code": "IRQ.1",
+      "expected": 20,
+      "knownBy": "2026-06-13",
+      "note": "Three entrants settled by June 13 promotion playoff. Sporting lower field independently checked below. Opening scores unavailable; future dates and subsequent regulations projected.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-25",
+        "legs": 2,
+        "opens": "09-15",
+        "provisional": true,
+        "size": 20
+      },
+      "season": "2026-27",
+      "sourceCompetition": "irq_t1",
+      "sources": [
+        "https://www.rsssf.org/tablesi/iraq2026.html",
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Iraq_Stars_League"
+      ],
+      "tier": 1,
+      "title": "Iraq Stars League"
+    },
+    "IRQ.2": {
+      "associationName": "Iraq",
+      "clubs": [
+        {
+          "association": "IRQ",
+          "id": "0a30653353f74301e9db",
+          "name": "مصافي الشمال"
+        },
+        {
+          "association": "IRQ",
+          "id": "139815884ec27a240783",
+          "name": "Al-Qasim (Al-Qasim)"
+        },
+        {
+          "association": "IRQ",
+          "id": "14400d81e5793f10e895",
+          "name": "Peshmerga Sulaymaniya"
+        },
+        {
+          "association": "IRQ",
+          "id": "14c02b822dd2766a3377",
+          "name": "Naft Al-Wasat"
+        },
+        {
+          "association": "IRQ",
+          "id": "23bc28d170a0c6773649",
+          "name": "Al-Kadhimiya"
+        },
+        {
+          "association": "IRQ",
+          "id": "41a26d7553be38bba7e6",
+          "name": "Masafi Al-Wasat"
+        },
+        {
+          "association": "IRQ",
+          "id": "482944e830ff877314d7",
+          "name": "Al-Jaish"
+        },
+        {
+          "association": "IRQ",
+          "id": "70899f82b70d9e0387bd",
+          "name": "Al-Najaf (Najaf)"
+        },
+        {
+          "association": "IRQ",
+          "id": "7496bcaf4c323b8ef05b",
+          "name": "Al-Etisalat"
+        },
+        {
+          "association": "IRQ",
+          "id": "7b48d6cbae198e85adde",
+          "name": "Al-Hashd Al-Shaabi"
+        },
+        {
+          "association": "IRQ",
+          "id": "7d02513989ae56ae62cc",
+          "name": "Al-Hussein"
+        },
+        {
+          "association": "IRQ",
+          "id": "83e0902c94bcc79f1768",
+          "name": "Nadi Baghdad Al-Riyadhi"
+        },
+        {
+          "association": "IRQ",
+          "id": "9fdab4493fe55df5e711",
+          "name": "Masafi Al-Junoob"
+        },
+        {
+          "association": "IRQ",
+          "id": "b8125213e56658bcd4a9",
+          "name": "الشطرة"
+        },
+        {
+          "association": "IRQ",
+          "id": "c32b06babb3cf70c6867",
+          "name": "Al-Fahad"
+        },
+        {
+          "association": "IRQ",
+          "id": "c6fb5ef35c21bf2f35a2",
+          "name": "Al-Ramadi"
+        },
+        {
+          "association": "IRQ",
+          "id": "d7c3d594f15b97b62479",
+          "name": "Al-Nasiriya"
+        },
+        {
+          "association": "IRQ",
+          "id": "d8b657192cf4ab594422",
+          "name": "Al-Hudood"
+        },
+        {
+          "association": "IRQ",
+          "id": "e8e183735f06c84ddec8",
+          "name": "Naft Al-Basra"
+        },
+        {
+          "association": "IRQ",
+          "id": "f1474ef33666aff82c3c",
+          "name": "Maysan"
+        }
+      ],
+      "code": "IRQ.2",
+      "expected": 20,
+      "knownBy": "2026-06-13",
+      "note": "Two third-tier newcomers and three top-tier relegations known before cutoff. Preserve Arabic I1 names and IDs. No playable third tier; future competition format uses 2025/26 template. Opening scores unavailable; future dates and subsequent regulations projected.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-25",
+        "legs": 2,
+        "opens": "10-02",
+        "promotion": {
+          "automatic": 2,
+          "challenge": true,
+          "challengeLegs": 2,
+          "higherSeed": "after-extra-time",
+          "incumbentFirst": true,
+          "ladder": 2,
+          "ladderLegs": 1,
+          "ladderNeutral": true,
+          "to": "IRQ.1"
+        },
+        "provisional": true,
+        "size": 20
+      },
+      "season": "2026-27",
+      "sourceCompetition": "irq_t2",
+      "sources": [
+        "https://ninanews.com/website/News/Details?Key=1296099",
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Iraqi_Premier_Division_League",
+        "https://www.rsssf.org/tablesi/iraq2026.html",
+        "https://almadapaper.net/437097/"
+      ],
+      "tier": 2,
+      "title": "Iraqi Premier Division League"
     },
     "JPN.1": {
       "associationName": "Japan",
@@ -16758,6 +17844,114 @@
       ],
       "tier": 3,
       "title": "Saudi Second Division — Group 2"
+    },
+    "MDA.3": {
+      "associationName": "Moldova",
+      "clubs": [
+        {
+          "association": "MDA",
+          "id": "0377b0829faf0bb42b27",
+          "name": "CMF Cahul"
+        },
+        {
+          "association": "MDA",
+          "id": "183c6e812cc2dd43da1d",
+          "name": "FC Congaz"
+        },
+        {
+          "association": "MDA",
+          "id": "3c98ea2d23f274dc0415",
+          "name": "Locomotiva (Ocnița)"
+        },
+        {
+          "association": "MDA",
+          "id": "5c164ed96b87583108d6",
+          "name": "Atletic (Strășeni)"
+        },
+        {
+          "association": "MDA",
+          "id": "5d81be83dd034791ba9d",
+          "name": "Real Succes (Chișinău)"
+        },
+        {
+          "association": "MDA",
+          "id": "6b7ad08d94ada0b03677",
+          "name": "CF Edineț"
+        },
+        {
+          "association": "MDA",
+          "id": "773e2f2c1ae08e560e71",
+          "name": "Maiac (Chirsova)"
+        },
+        {
+          "association": "MDA",
+          "id": "79acb185b26a509db3bd",
+          "name": "Sheriff-2 (Tiraspol)"
+        },
+        {
+          "association": "MDA",
+          "id": "a77d426f10c473845a98",
+          "name": "Constructorul (Leova)"
+        },
+        {
+          "association": "MDA",
+          "id": "ae430cdc3393a94e6241",
+          "name": "Atletico (Bălți)"
+        },
+        {
+          "association": "MDA",
+          "id": "aea781c43c7d32688d95",
+          "name": "Steaua Nordului (Izvoare)"
+        },
+        {
+          "association": "MDA",
+          "id": "c578be3bdf59d9a9c7b8",
+          "name": "EFA Visoca"
+        },
+        {
+          "association": "MDA",
+          "id": "e6b5ca05f2770b92ed57",
+          "name": "Speranța (Drochia)"
+        },
+        {
+          "association": "MDA",
+          "id": "ed0f46d7c357db9096af",
+          "name": "FC Chișinău"
+        },
+        {
+          "association": "MDA",
+          "id": "eff862815c5bcfcc2fd6",
+          "name": "Olimp (Comrat)"
+        },
+        {
+          "association": "MDA",
+          "id": "fbec2b43c2ea28b13b25",
+          "name": "FC Țarigrad"
+        }
+      ],
+      "code": "MDA.3",
+      "expected": 16,
+      "knownBy": "2026-06-17",
+      "membershipAdditions": [
+        "5d81be83dd034791ba9d"
+      ],
+      "note": "Confirmed 16 before July 1. Real Succes withdrawal after cutoff not retroactive. No unverified Liga 1 licence or automatic admission. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "06-01",
+        "feederOnly": true,
+        "legs": 2,
+        "opens": "07-18",
+        "provisional": true,
+        "size": 16
+      },
+      "season": "2026-27",
+      "sourceCompetition": "MDA.3",
+      "sources": [
+        "https://fmf.md/noutate/17788/liga-2-a-fost-stabilit-programul-meciurilor-editia-202627?lang=ro"
+      ],
+      "tier": 3,
+      "title": "Liga 2 — feeder pool"
     },
     "MEX.1": {
       "associationName": "Mexico",

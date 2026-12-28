@@ -6,32 +6,45 @@ try{
   const {resolveSelection}=await server.ssrLoadModule('/src/club/bridge.ts')
   const {create,apply,clubEngine,defaultDomesticVersion}=await server.ssrLoadModule('/src/engine/club/index.ts')
   const {resolveContinentalAccess,reviewedDomesticPool}=await server.ssrLoadModule('/src/engine/club/global/continental.ts')
+  const {regionalPlan}=await server.ssrLoadModule('/src/engine/club/global/regional.ts')
   const {Calendar}=await server.ssrLoadModule('/src/engine/club/calendar.ts')
   const opts={domesticVersion:defaultDomesticVersion,domesticPolicy:'selective-v9',fixturePolicy:'future-template-v1'}
   const jan='2026-01-01',jul='2026-07-01'
   const db=new ClubDatabase()
-  {
-    const selection=resolveSelection({'EGY.Cup':'background'},jan)
+  for(const host of ['EGY','GHA','ALG']){
+    const code=host+'.Cup'
+    const selection=resolveSelection({[code]:'background'},jan)
     selection['CAF.cc']='background'
     const packs=await db.load(jan,selection),cup=packs.find(p=>p.competition==='CAF.cc')
     const initial=create(packs,73,selection,opts)
     const finish=apply(initial,{type:'advance',through:'2026-06-30'})
-    const source=finish.editions.find(e=>e.competition==='EGY.Cup'&&e.season==='2025-26')
+    const source=finish.editions.find(e=>e.competition===code&&e.season==='2025-26')
     assert(source?.complete&&source.champion)
     const cal=new Calendar(finish);cal.editions.push(...finish.editions)
     const members=Object.keys(source.clubs)
     const plan={competition:'CAF.cc',year:2027,confederation:'CAF',policy:'explicit-frozen-scenario',expected:1,ruleSource:'QA only; no inferred official allocation',
-      pools:[{id:'egypt-cup',kind:'cup',association:'EGY',members,expected:32,complete:true,source:'EFA November bracket'}],
-      slots:[{stage:'regional',pool:'egypt-cup',rank:1,source:'Egypt Cup champion',passDown:false}],
-      domestic:{'egypt-cup':{competition:'EGY.Cup',season:'2025-26',result:'champion'}}}
+      pools:[{id:'egypt-cup',kind:'cup',association:host,members,expected:members.length,complete:true,source:'Verified opening cup field'}],
+      slots:[{stage:'regional',pool:'egypt-cup',rank:1,source:host+' Cup champion',passDown:false}],
+      domestic:{'egypt-cup':{competition:code,season:'2025-26',result:'champion'}}}
     assert.equal(resolveContinentalAccess(cal,cup,plan)?.[0].club,source.champion)
     assert.equal(resolveContinentalAccess(cal,cup,{...plan,year:2026}),undefined)
     assert.equal(resolveContinentalAccess(cal,cup,{...plan,excluded:[source.champion]}),undefined)
     assert.equal(resolveContinentalAccess(cal,cup,{...plan,licensed:members.filter(id=>id!==source.champion)}),undefined)
-    assert.equal(resolveContinentalAccess(cal,cup,{...plan,pools:[{...plan.pools[0],members:members.slice(1),expected:31}]}),undefined)
+    assert.equal(resolveContinentalAccess(cal,cup,{...plan,pools:[{...plan.pools[0],members:members.slice(1),expected:members.length-1}]}),undefined)
     const before=new Calendar(initial);before.editions.push(...initial.editions)
     assert.equal(resolveContinentalAccess(before,cup,plan),undefined)
-    console.log('PASS Egypt Cup actual champion to explicit CAF Confederation Cup route, cutoff and licence gates')
+    // Automatic access uses the completed cup rather than sampling the league.
+    const regional={pools:{[host]:members},caf:{'CAF.cc':{[host]:1}},nominationPools:[]}
+    const auto=regionalPlan(cal,regional,'CAF.cc',2027)
+    assert.equal(auto.slots.length,1)
+    assert.equal(auto.slots[0].pool,code)
+    assert.equal(resolveContinentalAccess(cal,cup,auto)?.[0].club,source.champion)
+    assert.equal(resolveContinentalAccess(cal,cup,regionalPlan(cal,{...regional,licences:{[host]:{}}},'CAF.cc',2027)),undefined)
+    cal.editions.push({...source,competition:'CAF.cl',season:'2026-27'})
+    assert.equal(resolveContinentalAccess(cal,cup,auto),undefined)
+    cal.editions.pop()
+    assert.equal(regionalPlan(before,regional,'CAF.cc',2027).slots[0].pool,host+'.1')
+    console.log('PASS '+host+' Cup actual champion to explicit CAF Confederation Cup route, cutoff and licence gates')
   }
   // QA-only frozen other-country entrants: not a 2028 access-list claim.
   const settings=resolveSelection({'BRA.2':'detailed'},jan)

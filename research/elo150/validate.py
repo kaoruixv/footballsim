@@ -62,9 +62,15 @@ for key,r in resolved.items():
     if r['basis']!='edition sequence':
         assert r['competition'].startswith('GRE.4.') and r['basis'].endswith(r['competition'].split('.')[2].split('%20')[0])
 domestic=json.loads((root/'domestic.json').read_text())
+for anchor,extra in json.loads((root/'uefa-fields.json').read_text()).items():
+    assert not domestic[anchor].keys() & extra.keys()
+    domestic[anchor].update(extra)
+january = {row[0]:row[1:] for row in db.execute("""select club_id,host,tier,competition
+    from dated_membership where start='2026-01-01' group by club_id
+    having count(*)=1 and tier!=''""")}
 cups=json.loads((root/'continental.json').read_text())
 forms=json.loads((root/'domestic-form.json').read_text())
-assert sum(len(c['ids']) for season in domestic.values() for c in season.values())==924
+assert sum(len(c['ids']) for season in domestic.values() for c in season.values())==1066
 wdl={r['ref']:int(r['played']) for r in csv.DictReader((root/'wdl.csv').open())}
 brazil={r['ref']:int(r['played']) for r in csv.DictReader((root/'brazil.csv').open())}
 assert len(brazil)==60 and Counter(brazil.values())=={38:40,19:20}
@@ -85,6 +91,10 @@ for row in ap:
 season_refs = {ref:(key,v['bound']) for key,v in json.loads((root/'seasons.json').read_text()).items()
                for ref in v['refs']}
 season_rows = {r:(c+' '+ed) for r,c,ed in db.execute('select ref,competition,edition from observation')}
+regional_tables = defaultdict(list)
+with (root/'europe.csv').open() as f:
+    for v in csv.DictReader(f):
+        regional_tables[v['start'],v['pool']].append((v['id'],*[int(v[k]) for k in ('wins','draws','losses')]))
 groups = defaultdict(list)
 for col,start in enumerate(['2026-01-01','2026-07-01']):
     seen = set()
@@ -101,7 +111,7 @@ for col,start in enumerate(['2026-01-01','2026-07-01']):
         method = r['method']
         if int(r['tableGames']):
             assert r['formBound'] and r['formBound']<start
-            if r['evidence'] not in ('AFC25','BRA25','I3-form'):
+            if r['evidence'] not in ('AFC25','BRA25','I3-form','UEFA-form','UEFA-carry'):
                 assert col==1 and r['formBound']=='2026-06-30'
         else:
             assert not r['formBound']
@@ -116,9 +126,22 @@ for col,start in enumerate(['2026-01-01','2026-07-01']):
             if r['evidence']=='I3':
                 field=domestic[start][r['priorRef']]
                 assert i in field['ids'] and field['known']==r['bound']
-            elif r['evidence']=='I3-form':
-                section=forms[start+' '+r['priorRef']]
-                table = section['table']
+            elif r['evidence']=='I1-January':
+                assert col and r['bound']=='2026-01-01' and r['region'].startswith('UEFA')
+                assert (r['host'],r['priorRef'])==january[i][::2]
+            elif r['evidence'] in ('I3-form','UEFA-form','UEFA-carry'):
+                carry = r['evidence']=='UEFA-carry'
+                if carry:
+                    jan=index['2026-01-01',i]
+                    assert col and jan['evidence']=='UEFA-form' and jan['priorRef']==r['priorRef']
+                    assert r['formBound']==r['bound']=='2025-12-31'
+                    assert not any(i==t[0] for (date,_),panel in regional_tables.items() if date==start for t in panel)
+                    table=regional_tables['2026-01-01',r['priorRef']]
+                elif r['evidence']=='UEFA-form':
+                    assert r['formBound']==r['bound']==('2025-12-31' if col==0 else '2026-06-30')
+                    table=regional_tables[start,r['priorRef']]
+                else:
+                    table=forms[start+' '+r['priorRef']]['table']
                 games = int(r['tableGames'])
                 (_,w,d,l), = [row for row in table if row[0]==i]
                 assert w+d+l==games
@@ -129,7 +152,7 @@ for col,start in enumerate(['2026-01-01','2026-07-01']):
                     scores = [(3*x+y)/(x+y+z) for _,x,y,z in table]
                     pct = sum((v<score)+.5*(v==score) for v in scores)/len(scores)
                     z = NormalDist().inv_cdf(max(.05,min(.95,pct)))
-                    offset = round(audit[start]['spread']*z*games/(games+12))
+                    offset = round(audit[start]['spread']*z*games/(games+12)*(.5 if carry else 1))
                     inferred_centres[r['priorRef']].add(int(r['estimate'])-offset)
                     movers += r['tier']!=r['priorRef'].split('.')[1]
             else:
