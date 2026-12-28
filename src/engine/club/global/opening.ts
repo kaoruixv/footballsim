@@ -1,3 +1,8 @@
+import oceanData from './oceania.json'
+import northData from './north.json'
+import southData from './south.json'
+import candidates from './january.json'
+import type {JanuaryPools} from './january'
 import data from './opening.json'
 import type {Club,Start} from '../types'
 import type {Cup,Opening,RecordGame} from './catalogue'
@@ -15,6 +20,17 @@ export function opening(code:Cup,start:Start,clubs:Record<string,Club>):Opening{
    'CONM.lib':data.libDraw,'CCAF.central':data.ca,'CCAF.caribbean':[...data.cb,...data.sh],'OFC.cl':data.of
  }
  const field=code==='CONM.sud'?[...data.direct,...(july?data.sudDraw:[])]:july?published[code]??[]:[]
+ const january:JanuaryPools={pools:{},fixed:{}}
+ if(!july){
+   if(code==='OFC.cl')field.push(...candidates.pools.ofc)
+   const hosts=code==='CCAF.central'?['CRC','GUA','HON','SLV','PAN','NCA','BLZ']:
+     code==='CCAF.caribbean'?['JAM','TRI','HAI','SUR','DOM','CUW','shield']:[]
+   for(const host of hosts){
+     january.pools[host]=(candidates.pools as Record<string,string[]>)[host]
+     const fixed=(candidates.fixed as Record<string,string[]>)[host]
+     if(fixed)january.fixed[host]=fixed
+   }
+ }
  const games:Opening['games']={}
  for(const key of sections[code]){
    const rows=(data as unknown as Record<string,RecordGame[]>)[key]
@@ -45,10 +61,20 @@ export function opening(code:Cup,start:Start,clubs:Record<string,Club>):Opening{
    [10,2,3],[10,1,0],[13,3,0],[13,1,2],[16,0,2],[16,3,1],
    [9,5,7],[9,6,4],[12,4,7],[12,5,6],[15,7,6],[15,4,5]
  ].map(([d,h,a])=>['2026-08-'+String(d).padStart(2,'0'),data.of[h],data.of[a]])
- const ids=new Set([...(qualifying?data.qual:[]),...(next??[]),...field,...Object.values(games).flat().flatMap(r=>r.slice(1,3) as string[])])
+ const south=code==='CONM.lib'||code==='CONM.sud'?{pools:southData.pools,ranking:southData.ranking}:undefined
+ const {clubs:northClubs,...inputs}=northData[start]
+ const north=code==='CCAF.cc'?inputs:undefined
+ const ocean=code==='OFC.cl'?oceanData[start].pools:undefined
+ const ids=new Set([
+   ...Object.values(ocean??{}).flat(),...(north?Object.keys(northClubs):[]),
+   ...Object.values(south?.pools??{}).flat(),...Object.values(january.pools).flat(),
+   ...(qualifying?data.qual:[]),...(next??[]),...field,
+   ...Object.values(games).flat().flatMap(r=>r.slice(1,3) as string[])
+ ])
+ const sources:Record<string,string[]>[]=[data.additions,candidates.clubs,southData.clubs,northClubs,oceanData[start].clubs]
  for(const id of ids)if(!clubs[id]){
-   const [association,name]=(data.additions as Record<string,string[]>)[id]
+   const [association,name]=sources.find(s=>Object.hasOwn(s,id))![id]
    clubs[id]={id,name,association,elo:null,estimate:1450,globalRating:{status:'estimated',model:'participation-prior-v1',confidence:'low',asOf:start,sourceIds:['continental/'+code]}}
  }
- return {field,games,...(qualifying?{qualifying}:{}),...(next?{next}:{})}
+ return {field,games,calendar:2027,...(ocean?{ocean}:{}),...(north?{north}:{}),...(south?{south}:{}),...(Object.keys(january.pools).length?{january}:{}),...(qualifying?{qualifying}:{}),...(next?{next}:{})}
 }

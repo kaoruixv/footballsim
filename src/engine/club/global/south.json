@@ -1,0 +1,1103 @@
+{
+  "clubs": {
+    "046577ece3a1047cab1a": [
+      "ARG",
+      "Gimnasia y Esgrima (M)"
+    ],
+    "07d86053cf0d14c07d9a": [
+      "ARG",
+      "River Plate"
+    ],
+    "0eab446a062698ecc4fe": [
+      "ARG",
+      "Instituto"
+    ],
+    "145408e1eaedfa267be9": [
+      "ARG",
+      "San Lorenzo"
+    ],
+    "21c3f1c918bca56693ce": [
+      "ARG",
+      "Independiente Rivadavia"
+    ],
+    "3358dbc318ff3d7ef05c": [
+      "ARG",
+      "Belgrano"
+    ],
+    "3cc4714ec4f8bb3bb02e": [
+      "ARG",
+      "Rosario Central"
+    ],
+    "4b45651da490be68213a": [
+      "ARG",
+      "Atlético Tucumán"
+    ],
+    "5979cf57ce4b7180df39": [
+      "ARG",
+      "Vélez Sarsfield"
+    ],
+    "6abf85772e00b624ef6c": [
+      "ARG",
+      "Racing Club"
+    ],
+    "73de811eb271f94f60e7": [
+      "ARG",
+      "Tigre"
+    ],
+    "8b801db59d6cb3b15280": [
+      "ARG",
+      "Deportivo Riestra"
+    ],
+    "8dd7acf7ef4791c3ea84": [
+      "ARG",
+      "Unión de Santa Fe"
+    ],
+    "9a16e2c5742ce6fd0fa5": [
+      "ARG",
+      "Boca Juniors"
+    ],
+    "9c88de6a3f0aeab5def9": [
+      "ARG",
+      "Estudiantes de La Plata"
+    ],
+    "a1e904077432cb8961ab": [
+      "ARG",
+      "Platense"
+    ],
+    "ab5fa8f90914515c75ab": [
+      "ARG",
+      "Talleres"
+    ],
+    "b01e3769da49c4baa18b": [
+      "ARG",
+      "Huracán"
+    ],
+    "b21912edc381db75be60": [
+      "ARG",
+      "Argentinos Juniors"
+    ],
+    "c0a7459444371eae1d10": [
+      "ARG",
+      "Independiente"
+    ],
+    "c100eb4adb34e9ac1e2f": [
+      "ARG",
+      "Newell’s Old Boys"
+    ],
+    "c1c13e7ec97e13d69360": [
+      "ARG",
+      "Lanús"
+    ],
+    "c700873a84d031fb12e2": [
+      "ARG",
+      "Aldosivi"
+    ],
+    "caf8193d743102db89a7": [
+      "ARG",
+      "Banfield"
+    ],
+    "d4740a4f86583fffcf67": [
+      "ARG",
+      "Central Córdoba (Santiago del Estero)"
+    ],
+    "d7d02e6903f9773bc5be": [
+      "ARG",
+      "Estudiantes (RC)"
+    ],
+    "e514c5b9e55b11ac5e98": [
+      "ARG",
+      "Gimnasia La Plata"
+    ],
+    "e52deef55fafc8121910": [
+      "ARG",
+      "Defensa y Justicia"
+    ],
+    "ec752e92af61e2ff42b9": [
+      "ARG",
+      "Sarmiento"
+    ],
+    "fe5dc00a4da05537d698": [
+      "ARG",
+      "Barracas Central"
+    ],
+    "005fdd99270eb9334daf": [
+      "BRA",
+      "Athletico Paranaense"
+    ],
+    "0ffb0702749700e8c737": [
+      "BRA",
+      "Palmeiras"
+    ],
+    "2799bb1f2cf2af3ab7cc": [
+      "BRA",
+      "Chapecoense (SC)"
+    ],
+    "3799236a99f62d577798": [
+      "BRA",
+      "Bahia"
+    ],
+    "41f22779823ae8a00ccd": [
+      "BRA",
+      "Internacional"
+    ],
+    "4c6de2b1fb967609a31d": [
+      "BRA",
+      "Vitória"
+    ],
+    "4f6c0bd9b963c90d48ef": [
+      "BRA",
+      "Vasco da Gama"
+    ],
+    "501599b15ed4cdfaea6b": [
+      "BRA",
+      "Fluminense"
+    ],
+    "555d7bac5435a34066ee": [
+      "BRA",
+      "Santos FC"
+    ],
+    "5dc0275f12c641521f26": [
+      "BRA",
+      "São Paulo"
+    ],
+    "6b0c551da59ff3433378": [
+      "BRA",
+      "Grêmio"
+    ],
+    "77e67fd8a1e9a935ec3c": [
+      "BRA",
+      "Red Bull Bragantino"
+    ],
+    "93f7c0c774b097c65c4b": [
+      "BRA",
+      "Corinthians"
+    ],
+    "9d6562aa120f4e489dac": [
+      "BRA",
+      "Mirassol"
+    ],
+    "9f3264b34bbd88e6c964": [
+      "BRA",
+      "Flamengo"
+    ],
+    "9f87e032359055e1cda7": [
+      "BRA",
+      "Cruzeiro"
+    ],
+    "c5cb925bcf621668c74f": [
+      "BRA",
+      "Atlético Mineiro"
+    ],
+    "cc6e2df5581845414f3d": [
+      "BRA",
+      "Remo (PA)"
+    ],
+    "e408a303071293d1d87e": [
+      "BRA",
+      "Botafogo"
+    ],
+    "f01e3a0003be54c73e09": [
+      "BRA",
+      "Coritiba (PR)"
+    ],
+    "0bd316d4c62d2960485e": [
+      "BOL",
+      "Independiente Petrolero"
+    ],
+    "29795207f2657239c75a": [
+      "BOL",
+      "The Strongest"
+    ],
+    "3faee2b7bb5a65de23b4": [
+      "BOL",
+      "Aurora"
+    ],
+    "528d527e6fd912958d72": [
+      "BOL",
+      "Guabirá"
+    ],
+    "53543788218a9906cc3e": [
+      "BOL",
+      "Oriente Petrolero"
+    ],
+    "6453aa762e6131b27670": [
+      "BOL",
+      "Universitario de Vinto"
+    ],
+    "6f5a9f844beed3368f82": [
+      "BOL",
+      "Blooming"
+    ],
+    "7e65011d595ae6ad7b70": [
+      "BOL",
+      "Bolívar"
+    ],
+    "82adda856e966bbaab68": [
+      "BOL",
+      "Real Oruro"
+    ],
+    "9909d5d55014c48b3687": [
+      "BOL",
+      "Real Tomayapo"
+    ],
+    "af13f826aea48ea0fe0f": [
+      "BOL",
+      "ABB"
+    ],
+    "b55908788b44e18a452d": [
+      "BOL",
+      "Real Potosí"
+    ],
+    "f0aeda2b8430d4dc4882": [
+      "BOL",
+      "Always Ready"
+    ],
+    "f59a8b1bea62c4bcf9ce": [
+      "BOL",
+      "Nacional Potosí"
+    ],
+    "fa3c5d583a333cf74d72": [
+      "BOL",
+      "GV San José"
+    ],
+    "ffe482bce57b8ce4243d": [
+      "BOL",
+      "San Antonio Bulo Bulo"
+    ],
+    "028466d50dd4ecb79a91": [
+      "CHI",
+      "Palestino"
+    ],
+    "0a1483fe6cfde221178d": [
+      "CHI",
+      "Cobresal"
+    ],
+    "33fe74bfc126b1e29548": [
+      "CHI",
+      "Audax Italiano"
+    ],
+    "537f8c4db01b3466a5e6": [
+      "CHI",
+      "Coquimbo Unido"
+    ],
+    "5de30042acfb50c30281": [
+      "CHI",
+      "O’Higgins"
+    ],
+    "79d0cd4e951e163a6bf0": [
+      "CHI",
+      "Universidad de Concepción"
+    ],
+    "7e14dd0feb569e2b38be": [
+      "CHI",
+      "Colo-Colo"
+    ],
+    "8617712b5ce267d65ceb": [
+      "CHI",
+      "Universidad Católica (Chile)"
+    ],
+    "a28417f797f3ebdb3973": [
+      "CHI",
+      "Ñublense"
+    ],
+    "a33876b6cf8c0e818384": [
+      "CHI",
+      "Deportes Limache"
+    ],
+    "c2a63fe1e0e90989b413": [
+      "CHI",
+      "Deportes La Serena"
+    ],
+    "c6f05cc47fe7b323f75b": [
+      "CHI",
+      "Everton"
+    ],
+    "c9f9dafbc9af83d8ab5b": [
+      "CHI",
+      "Universidad de Chile"
+    ],
+    "d72025cb4c3242e4a507": [
+      "CHI",
+      "Unión La Calera"
+    ],
+    "e93e4f66bafa2334ee45": [
+      "CHI",
+      "Deportes Concepción"
+    ],
+    "f93d6428212805eced1a": [
+      "CHI",
+      "Huachipato"
+    ],
+    "044d51448877f319f48b": [
+      "COL",
+      "Cúcuta Deportivo"
+    ],
+    "246799388d1c55d3f905": [
+      "COL",
+      "Fortaleza"
+    ],
+    "2758c516dabd792461a8": [
+      "COL",
+      "Águilas Doradas"
+    ],
+    "379bd9fad6a51938ae84": [
+      "COL",
+      "Boyacá Chicó"
+    ],
+    "3cc7ceaa8aa5b4a61ea0": [
+      "COL",
+      "Independiente Medellín"
+    ],
+    "3e48ca0369529f71128c": [
+      "COL",
+      "Deportivo Cali"
+    ],
+    "440dabfb34d553238e4f": [
+      "COL",
+      "Atlético Nacional"
+    ],
+    "4465330cb20e9b6c4eb5": [
+      "COL",
+      "Jaguares"
+    ],
+    "48fb9e47f66cd99740b5": [
+      "COL",
+      "Deportivo Pasto"
+    ],
+    "58983897af9054affa74": [
+      "COL",
+      "América de Cali"
+    ],
+    "71851f4bb13222653484": [
+      "COL",
+      "Once Caldas"
+    ],
+    "87877768fc9be92cee16": [
+      "COL",
+      "Internacional de Bogotá"
+    ],
+    "8989210d0e0d9384095f": [
+      "COL",
+      "Llaneros"
+    ],
+    "bbce7cb44081dc907377": [
+      "COL",
+      "Deportes Tolima"
+    ],
+    "c3624d4eac860137c869": [
+      "COL",
+      "Atlético Bucaramanga"
+    ],
+    "cba8533d28f9a9031c16": [
+      "COL",
+      "Alianza"
+    ],
+    "cf3413c2f95dd675cb06": [
+      "COL",
+      "Millonarios"
+    ],
+    "dd3f6afd2a17acbd8cdc": [
+      "COL",
+      "Independiente Santa Fe"
+    ],
+    "e08ef78b901d7a38af91": [
+      "COL",
+      "Deportivo Pereira"
+    ],
+    "fb1d3c361090fe9d8a95": [
+      "COL",
+      "Junior FC"
+    ],
+    "2dff0b839fad40cb2e73": [
+      "ECU",
+      "Técnico Universitario"
+    ],
+    "3f997a686606a53a7220": [
+      "ECU",
+      "Macará"
+    ],
+    "42293ecb3c77566b6aa2": [
+      "ECU",
+      "Emelec"
+    ],
+    "5916d3f5ad8b7d0f5add": [
+      "ECU",
+      "Deportivo Cuenca"
+    ],
+    "6a7a880fa9e14b0e686f": [
+      "ECU",
+      "LDU Quito"
+    ],
+    "6f74d385ca7af93ab6ee": [
+      "ECU",
+      "Delfín"
+    ],
+    "72f288f87b2dc32b8ac4": [
+      "ECU",
+      "Orense"
+    ],
+    "7c3f0e154fe123f59a6b": [
+      "ECU",
+      "Universidad Católica (Ecuador)"
+    ],
+    "9bc188cac78518b24a95": [
+      "ECU",
+      "Manta"
+    ],
+    "a3e4d388cfa194c2b306": [
+      "ECU",
+      "Mushuc Runa"
+    ],
+    "c4649aeb6ac385d2ec4c": [
+      "ECU",
+      "Guayaquil City"
+    ],
+    "c75fa2b6e5f916d336a9": [
+      "ECU",
+      "Aucas"
+    ],
+    "d44b5c3b5c96bb0f55e2": [
+      "ECU",
+      "Leones"
+    ],
+    "e5d8f9fb90c7811dd91b": [
+      "ECU",
+      "Independiente del Valle"
+    ],
+    "f4904f53dcbe970209fa": [
+      "ECU",
+      "Barcelona SC"
+    ],
+    "fd7db2673ceba9cbc018": [
+      "ECU",
+      "Libertad"
+    ],
+    "4aff596a942a806f1f5c": [
+      "PAR",
+      "Cerro Porteño"
+    ],
+    "86ccb1d2993920adf0aa": [
+      "PAR",
+      "Nacional"
+    ],
+    "88e036d35dc944c9b5e1": [
+      "PAR",
+      "Sportivo Ameliano"
+    ],
+    "9f7d0d09f43e15861dd5": [
+      "PAR",
+      "Libertad"
+    ],
+    "a5de0183e5c5f2bba5be": [
+      "PAR",
+      "Sportivo Luqueño"
+    ],
+    "af5dd23de4b5d6504a63": [
+      "PAR",
+      "Recoleta"
+    ],
+    "b70714ad88de55bfb203": [
+      "PAR",
+      "2 de Mayo"
+    ],
+    "babb9b24c6614bfe93e0": [
+      "PAR",
+      "Sportivo Trinidense"
+    ],
+    "c97de53d3313e38fb8a9": [
+      "PAR",
+      "Rubio Ñu"
+    ],
+    "e59227e87e9701411914": [
+      "PAR",
+      "San Lorenzo"
+    ],
+    "f39bbd94559cf7f604e4": [
+      "PAR",
+      "Olimpia"
+    ],
+    "fde2aa31d6122916f153": [
+      "PAR",
+      "Guaraní"
+    ],
+    "0dbd2344f66f0edacd58": [
+      "PER",
+      "Sport Boys"
+    ],
+    "186812613b297a83165a": [
+      "PER",
+      "Melgar"
+    ],
+    "2192f242fd4fa0f5ebf4": [
+      "PER",
+      "Sport Huancayo"
+    ],
+    "3a28e2c86d7af08586ce": [
+      "PER",
+      "Cusco FC"
+    ],
+    "3d747318416a3a9a4f27": [
+      "PER",
+      "Juan Pablo II College"
+    ],
+    "46e149f2ed8a9cf273b1": [
+      "PER",
+      "Universitario"
+    ],
+    "544d1ee5764ce7431f15": [
+      "PER",
+      "Cajamarca"
+    ],
+    "656aa90a07f5aa887ac5": [
+      "PER",
+      "Deportivo Moquegua"
+    ],
+    "692e0bd1001f8dc5dc12": [
+      "PER",
+      "Atlético Grau"
+    ],
+    "8d70b0bff45090534a02": [
+      "PER",
+      "ADT"
+    ],
+    "a0f15d683cd42abbdb25": [
+      "PER",
+      "Alianza Atlético"
+    ],
+    "a77055460b89f257626e": [
+      "PER",
+      "Los Chankas"
+    ],
+    "ad213eb7893bba8cfb0d": [
+      "PER",
+      "Deportivo Garcilaso"
+    ],
+    "bf2afcb2699263eb910c": [
+      "PER",
+      "UTC"
+    ],
+    "d0dd4938e2f7084b0b39": [
+      "PER",
+      "Alianza Lima"
+    ],
+    "e5721dc984a25fc2e95f": [
+      "PER",
+      "Sporting Cristal"
+    ],
+    "ed48d103bb1738c38b7a": [
+      "PER",
+      "Cienciano"
+    ],
+    "fc565a218b9d49d65c95": [
+      "PER",
+      "Comerciantes Unidos"
+    ],
+    "136faa1828d8fc51e984": [
+      "URU",
+      "Cerro Largo"
+    ],
+    "228e7ee658f9d5d6ed7b": [
+      "URU",
+      "Albion"
+    ],
+    "25f91c87bdbf93a9d21a": [
+      "URU",
+      "Defensor Sporting"
+    ],
+    "30d0bfcccdd98d4a842a": [
+      "URU",
+      "Montevideo City Torque"
+    ],
+    "3206b00e5866a9406d19": [
+      "URU",
+      "Peñarol"
+    ],
+    "3ce1b67829b7faa0592b": [
+      "URU",
+      "Montevideo Wanderers"
+    ],
+    "442693119ab9a49f92c5": [
+      "URU",
+      "Juventud de Las Piedras"
+    ],
+    "6052e76516338506c29f": [
+      "URU",
+      "Racing"
+    ],
+    "6ad51ed861141f572f92": [
+      "URU",
+      "Liverpool FC (Montevideo)"
+    ],
+    "82ff9d1ae95f28e3145e": [
+      "URU",
+      "Boston River"
+    ],
+    "9317c89c4f69ed6c65b7": [
+      "URU",
+      "Progreso"
+    ],
+    "a999fe03920332c2ee7f": [
+      "URU",
+      "Cerro"
+    ],
+    "d10385f679bf006a8a43": [
+      "URU",
+      "Central Español"
+    ],
+    "d3559154c5c696133c99": [
+      "URU",
+      "Nacional"
+    ],
+    "f02856c7e82a9c67e7ec": [
+      "URU",
+      "Danubio"
+    ],
+    "f443d55147323b412de6": [
+      "URU",
+      "Deportivo Maldonado"
+    ],
+    "0a524cf3f06f7dc3491e": [
+      "VEN",
+      "Metropolitanos"
+    ],
+    "18d6b027fc6370966dad": [
+      "VEN",
+      "Estudiantes de Mérida"
+    ],
+    "1cbbfcd831c2d4d28d36": [
+      "VEN",
+      "Trujillanos"
+    ],
+    "351c2889cf34d4ceb695": [
+      "VEN",
+      "Academia Puerto Cabello"
+    ],
+    "54a3507971a296ed9b9a": [
+      "VEN",
+      "Portuguesa"
+    ],
+    "6e23186cac8b04153239": [
+      "VEN",
+      "Zamora"
+    ],
+    "8426ca95b38bbb548633": [
+      "VEN",
+      "Monagas"
+    ],
+    "884a9f5929796b499cce": [
+      "VEN",
+      "Caracas"
+    ],
+    "c7c68e8eadddb372864e": [
+      "VEN",
+      "Rayo Zuliano"
+    ],
+    "c89d0cdac9b9d48c80cf": [
+      "VEN",
+      "Universidad Central"
+    ],
+    "ceb87478cc464706e362": [
+      "VEN",
+      "Anzoátegui"
+    ],
+    "ecfeeb88a28f7048ef1f": [
+      "VEN",
+      "Deportivo La Guaira"
+    ],
+    "ed67ac62344ac2885795": [
+      "VEN",
+      "Carabobo"
+    ],
+    "fa320abcf73693b6cdf7": [
+      "VEN",
+      "Deportivo Táchira"
+    ]
+  },
+  "pools": {
+    "ARG": [
+      "046577ece3a1047cab1a",
+      "07d86053cf0d14c07d9a",
+      "0eab446a062698ecc4fe",
+      "145408e1eaedfa267be9",
+      "21c3f1c918bca56693ce",
+      "3358dbc318ff3d7ef05c",
+      "3cc4714ec4f8bb3bb02e",
+      "4b45651da490be68213a",
+      "5979cf57ce4b7180df39",
+      "6abf85772e00b624ef6c",
+      "73de811eb271f94f60e7",
+      "8b801db59d6cb3b15280",
+      "8dd7acf7ef4791c3ea84",
+      "9a16e2c5742ce6fd0fa5",
+      "9c88de6a3f0aeab5def9",
+      "a1e904077432cb8961ab",
+      "ab5fa8f90914515c75ab",
+      "b01e3769da49c4baa18b",
+      "b21912edc381db75be60",
+      "c0a7459444371eae1d10",
+      "c100eb4adb34e9ac1e2f",
+      "c1c13e7ec97e13d69360",
+      "c700873a84d031fb12e2",
+      "caf8193d743102db89a7",
+      "d4740a4f86583fffcf67",
+      "d7d02e6903f9773bc5be",
+      "e514c5b9e55b11ac5e98",
+      "e52deef55fafc8121910",
+      "ec752e92af61e2ff42b9",
+      "fe5dc00a4da05537d698"
+    ],
+    "BRA": [
+      "005fdd99270eb9334daf",
+      "0ffb0702749700e8c737",
+      "2799bb1f2cf2af3ab7cc",
+      "3799236a99f62d577798",
+      "41f22779823ae8a00ccd",
+      "4c6de2b1fb967609a31d",
+      "4f6c0bd9b963c90d48ef",
+      "501599b15ed4cdfaea6b",
+      "555d7bac5435a34066ee",
+      "5dc0275f12c641521f26",
+      "6b0c551da59ff3433378",
+      "77e67fd8a1e9a935ec3c",
+      "93f7c0c774b097c65c4b",
+      "9d6562aa120f4e489dac",
+      "9f3264b34bbd88e6c964",
+      "9f87e032359055e1cda7",
+      "c5cb925bcf621668c74f",
+      "cc6e2df5581845414f3d",
+      "e408a303071293d1d87e",
+      "f01e3a0003be54c73e09"
+    ],
+    "BOL": [
+      "0bd316d4c62d2960485e",
+      "29795207f2657239c75a",
+      "3faee2b7bb5a65de23b4",
+      "528d527e6fd912958d72",
+      "53543788218a9906cc3e",
+      "6453aa762e6131b27670",
+      "6f5a9f844beed3368f82",
+      "7e65011d595ae6ad7b70",
+      "82adda856e966bbaab68",
+      "9909d5d55014c48b3687",
+      "af13f826aea48ea0fe0f",
+      "b55908788b44e18a452d",
+      "f0aeda2b8430d4dc4882",
+      "f59a8b1bea62c4bcf9ce",
+      "fa3c5d583a333cf74d72",
+      "ffe482bce57b8ce4243d"
+    ],
+    "CHI": [
+      "028466d50dd4ecb79a91",
+      "0a1483fe6cfde221178d",
+      "33fe74bfc126b1e29548",
+      "537f8c4db01b3466a5e6",
+      "5de30042acfb50c30281",
+      "79d0cd4e951e163a6bf0",
+      "7e14dd0feb569e2b38be",
+      "8617712b5ce267d65ceb",
+      "a28417f797f3ebdb3973",
+      "a33876b6cf8c0e818384",
+      "c2a63fe1e0e90989b413",
+      "c6f05cc47fe7b323f75b",
+      "c9f9dafbc9af83d8ab5b",
+      "d72025cb4c3242e4a507",
+      "e93e4f66bafa2334ee45",
+      "f93d6428212805eced1a"
+    ],
+    "COL": [
+      "044d51448877f319f48b",
+      "246799388d1c55d3f905",
+      "2758c516dabd792461a8",
+      "379bd9fad6a51938ae84",
+      "3cc7ceaa8aa5b4a61ea0",
+      "3e48ca0369529f71128c",
+      "440dabfb34d553238e4f",
+      "4465330cb20e9b6c4eb5",
+      "48fb9e47f66cd99740b5",
+      "58983897af9054affa74",
+      "71851f4bb13222653484",
+      "87877768fc9be92cee16",
+      "8989210d0e0d9384095f",
+      "bbce7cb44081dc907377",
+      "c3624d4eac860137c869",
+      "cba8533d28f9a9031c16",
+      "cf3413c2f95dd675cb06",
+      "dd3f6afd2a17acbd8cdc",
+      "e08ef78b901d7a38af91",
+      "fb1d3c361090fe9d8a95"
+    ],
+    "ECU": [
+      "2dff0b839fad40cb2e73",
+      "3f997a686606a53a7220",
+      "42293ecb3c77566b6aa2",
+      "5916d3f5ad8b7d0f5add",
+      "6a7a880fa9e14b0e686f",
+      "6f74d385ca7af93ab6ee",
+      "72f288f87b2dc32b8ac4",
+      "7c3f0e154fe123f59a6b",
+      "9bc188cac78518b24a95",
+      "a3e4d388cfa194c2b306",
+      "c4649aeb6ac385d2ec4c",
+      "c75fa2b6e5f916d336a9",
+      "d44b5c3b5c96bb0f55e2",
+      "e5d8f9fb90c7811dd91b",
+      "f4904f53dcbe970209fa",
+      "fd7db2673ceba9cbc018"
+    ],
+    "PAR": [
+      "4aff596a942a806f1f5c",
+      "86ccb1d2993920adf0aa",
+      "88e036d35dc944c9b5e1",
+      "9f7d0d09f43e15861dd5",
+      "a5de0183e5c5f2bba5be",
+      "af5dd23de4b5d6504a63",
+      "b70714ad88de55bfb203",
+      "babb9b24c6614bfe93e0",
+      "c97de53d3313e38fb8a9",
+      "e59227e87e9701411914",
+      "f39bbd94559cf7f604e4",
+      "fde2aa31d6122916f153"
+    ],
+    "PER": [
+      "0dbd2344f66f0edacd58",
+      "186812613b297a83165a",
+      "2192f242fd4fa0f5ebf4",
+      "3a28e2c86d7af08586ce",
+      "3d747318416a3a9a4f27",
+      "46e149f2ed8a9cf273b1",
+      "544d1ee5764ce7431f15",
+      "656aa90a07f5aa887ac5",
+      "692e0bd1001f8dc5dc12",
+      "8d70b0bff45090534a02",
+      "a0f15d683cd42abbdb25",
+      "a77055460b89f257626e",
+      "ad213eb7893bba8cfb0d",
+      "bf2afcb2699263eb910c",
+      "d0dd4938e2f7084b0b39",
+      "e5721dc984a25fc2e95f",
+      "ed48d103bb1738c38b7a",
+      "fc565a218b9d49d65c95"
+    ],
+    "URU": [
+      "136faa1828d8fc51e984",
+      "228e7ee658f9d5d6ed7b",
+      "25f91c87bdbf93a9d21a",
+      "30d0bfcccdd98d4a842a",
+      "3206b00e5866a9406d19",
+      "3ce1b67829b7faa0592b",
+      "442693119ab9a49f92c5",
+      "6052e76516338506c29f",
+      "6ad51ed861141f572f92",
+      "82ff9d1ae95f28e3145e",
+      "9317c89c4f69ed6c65b7",
+      "a999fe03920332c2ee7f",
+      "d10385f679bf006a8a43",
+      "d3559154c5c696133c99",
+      "f02856c7e82a9c67e7ec",
+      "f443d55147323b412de6"
+    ],
+    "VEN": [
+      "0a524cf3f06f7dc3491e",
+      "18d6b027fc6370966dad",
+      "1cbbfcd831c2d4d28d36",
+      "351c2889cf34d4ceb695",
+      "54a3507971a296ed9b9a",
+      "6e23186cac8b04153239",
+      "8426ca95b38bbb548633",
+      "884a9f5929796b499cce",
+      "c7c68e8eadddb372864e",
+      "c89d0cdac9b9d48c80cf",
+      "ceb87478cc464706e362",
+      "ecfeeb88a28f7048ef1f",
+      "ed67ac62344ac2885795",
+      "fa320abcf73693b6cdf7"
+    ]
+  },
+  "ranking": {
+    "0ffb0702749700e8c737": 1,
+    "9f3264b34bbd88e6c964": 2,
+    "07d86053cf0d14c07d9a": 3,
+    "9a16e2c5742ce6fd0fa5": 4,
+    "3206b00e5866a9406d19": 5,
+    "c5cb925bcf621668c74f": 6,
+    "5dc0275f12c641521f26": 7,
+    "d3559154c5c696133c99": 8,
+    "6abf85772e00b624ef6c": 9,
+    "6a7a880fa9e14b0e686f": 10,
+    "501599b15ed4cdfaea6b": 11,
+    "005fdd99270eb9334daf": 12,
+    "41f22779823ae8a00ccd": 13,
+    "6b0c551da59ff3433378": 14,
+    "f39bbd94559cf7f604e4": 15,
+    "e5d8f9fb90c7811dd91b": 16,
+    "9f7d0d09f43e15861dd5": 17,
+    "9c88de6a3f0aeab5def9": 18,
+    "e408a303071293d1d87e": 19,
+    "4aff596a942a806f1f5c": 20,
+    "c1c13e7ec97e13d69360": 21,
+    "93f7c0c774b097c65c4b": 22,
+    "7e65011d595ae6ad7b70": 23,
+    "c0a7459444371eae1d10": 24,
+    "7e14dd0feb569e2b38be": 25,
+    "5979cf57ce4b7180df39": 26,
+    "555d7bac5435a34066ee": 27,
+    "f4904f53dcbe970209fa": 28,
+    "9f87e032359055e1cda7": 29,
+    "440dabfb34d553238e4f": 30,
+    "124075343cec978ae409": 31,
+    "46e149f2ed8a9cf273b1": 32,
+    "e52deef55fafc8121910": 33,
+    "fb1d3c361090fe9d8a95": 34,
+    "8617712b5ce267d65ceb": 35,
+    "58983897af9054affa74": 36,
+    "145408e1eaedfa267be9": 37,
+    "e5721dc984a25fc2e95f": 38,
+    "c9f9dafbc9af83d8ab5b": 39,
+    "d0dd4938e2f7084b0b39": 40,
+    "29795207f2657239c75a": 41,
+    "42293ecb3c77566b6aa2": 42,
+    "77e67fd8a1e9a935ec3c": 43,
+    "fde2aa31d6122916f153": 44,
+    "3cc7ceaa8aa5b4a61ea0": 45,
+    "ab5fa8f90914515c75ab": 46,
+    "b21912edc381db75be60": 47,
+    "3cc4714ec4f8bb3bb02e": 48,
+    "186812613b297a83165a": 49,
+    "fa320abcf73693b6cdf7": 50,
+    "3e48ca0369529f71128c": 51,
+    "028466d50dd4ecb79a91": 52,
+    "dd3f6afd2a17acbd8cdc": 53,
+    "cf3413c2f95dd675cb06": 54,
+    "884a9f5929796b499cce": 56,
+    "bbce7cb44081dc907377": 57,
+    "71851f4bb13222653484": 58,
+    "c100eb4adb34e9ac1e2f": 59,
+    "7c3f0e154fe123f59a6b": 60,
+    "4f6c0bd9b963c90d48ef": 61,
+    "b01e3769da49c4baa18b": 62,
+    "3799236a99f62d577798": 63,
+    "f0aeda2b8430d4dc4882": 64,
+    "4f678129a0ec6cd302b8": 65,
+    "192453eecc90ee8f1193": 66,
+    "af2aff8009a746c87f42": 67,
+    "e08ef78b901d7a38af91": 68,
+    "621c65f05107af424dfe": 69,
+    "ce572802c72f6a928d23": 70,
+    "f93d6428212805eced1a": 71,
+    "de73034f71d017d8d83e": 72,
+    "9caefd79bff909227a49": 73,
+    "d4740a4f86583fffcf67": 74,
+    "ed48d103bb1738c38b7a": 76,
+    "f02856c7e82a9c67e7ec": 77,
+    "54699a97f038c629d4e9": 78,
+    "6f74d385ca7af93ab6ee": 79,
+    "25f91c87bdbf93a9d21a": 80,
+    "d72025cb4c3242e4a507": 81,
+    "537f8c4db01b3466a5e6": 82,
+    "a3e4d388cfa194c2b306": 83,
+    "6052e76516338506c29f": 84,
+    "6ad51ed861141f572f92": 85,
+    "c3624d4eac860137c869": 86,
+    "53543788218a9906cc3e": 87,
+    "8721f152a5decbdcddda": 88,
+    "b9f5a4343e3205d857bb": 89,
+    "86ccb1d2993920adf0aa": 90,
+    "8dd7acf7ef4791c3ea84": 91,
+    "f59a8b1bea62c4bcf9ce": 92,
+    "0a524cf3f06f7dc3491e": 93,
+    "3ce1b67829b7faa0592b": 95,
+    "194751f7df2efa2fb272": 96,
+    "73de811eb271f94f60e7": 97,
+    "a28417f797f3ebdb3973": 98,
+    "88e036d35dc944c9b5e1": 99,
+    "33fe74bfc126b1e29548": 100,
+    "c75fa2b6e5f916d336a9": 101,
+    "18d6b027fc6370966dad": 102,
+    "4b45651da490be68213a": 103,
+    "136faa1828d8fc51e984": 104,
+    "8426ca95b38bbb548633": 105,
+    "ffe482bce57b8ce4243d": 106,
+    "3358dbc318ff3d7ef05c": 107,
+    "a5de0183e5c5f2bba5be": 108,
+    "709955f3fe1265ea4e01": 109,
+    "6f5a9f844beed3368f82": 110,
+    "4fdd997812fc1b04d893": 112,
+    "ecfeeb88a28f7048ef1f": 114,
+    "caf8193d743102db89a7": 115,
+    "ac743eb3c2d6d7d48aee": 118,
+    "474179169c1eebee7940": 122,
+    "82ff9d1ae95f28e3145e": 123,
+    "2799bb1f2cf2af3ab7cc": 125,
+    "ed67ac62344ac2885795": 128,
+    "0a1483fe6cfde221178d": 131,
+    "4c6de2b1fb967609a31d": 132,
+    "692e0bd1001f8dc5dc12": 134,
+    "30d0bfcccdd98d4a842a": 135,
+    "ad213eb7893bba8cfb0d": 136,
+    "5916d3f5ad8b7d0f5add": 137,
+    "405f09b162e2ec3836e9": 138,
+    "e514c5b9e55b11ac5e98": 140,
+    "3a28e2c86d7af08586ce": 142,
+    "2520e1e41bd55c6907b6": 143,
+    "2192f242fd4fa0f5ebf4": 145,
+    "cba8533d28f9a9031c16": 146,
+    "79d0cd4e951e163a6bf0": 151,
+    "dc28935caeadc5d791e8": 153,
+    "0e596250c345282dadb6": 156,
+    "a4f2c87772d648eaeffa": 158,
+    "0bd316d4c62d2960485e": 159,
+    "627a252174d15306dcbf": 161,
+    "aaae015a5eb3e1e04615": 164,
+    "5de30042acfb50c30281": 166,
+    "528d527e6fd912958d72": 169,
+    "8dc789b694fd49d84c59": 170,
+    "9909d5d55014c48b3687": 172,
+    "c7c68e8eadddb372864e": 172,
+    "2fdba905bce067f7657f": 175,
+    "76364b93edcc48f0576e": 176,
+    "f01e3a0003be54c73e09": 178,
+    "c89d0cdac9b9d48c80cf": 179,
+    "9317c89c4f69ed6c65b7": 180,
+    "adff2c3cad99cfa6d0fa": 188,
+    "0dbd2344f66f0edacd58": 189,
+    "2758c516dabd792461a8": 193,
+    "374e95399fe836416392": 194,
+    "efd341109061a68aecb0": 194,
+    "7e4708d906bae0453f39": 198,
+    "b55908788b44e18a452d": 199,
+    "a999fe03920332c2ee7f": 200,
+    "e93e4f66bafa2334ee45": 202,
+    "fad40de03262e340143f": 206,
+    "3f997a686606a53a7220": 211,
+    "2dff0b839fad40cb2e73": 217,
+    "8d70b0bff45090534a02": 218,
+    "6453aa762e6131b27670": 218,
+    "d566145d38fbc78946ff": 221,
+    "1cbbfcd831c2d4d28d36": 222,
+    "a1e904077432cb8961ab": 223,
+    "c4fb5b334883d0ac1206": 224,
+    "379bd9fad6a51938ae84": 224,
+    "48fb9e47f66cd99740b5": 229,
+    "25b27005d481ef3671aa": 231,
+    "9381102dd52447bfcb24": 232,
+    "9f84537e05e7c0edcb52": 232,
+    "1777b0f7762d640b1e14": 232,
+    "7f89553493b6942e5cb0": 232,
+    "f443d55147323b412de6": 232,
+    "0455a37c7de94a3f5623": 241,
+    "72f288f87b2dc32b8ac4": 247,
+    "b70714ad88de55bfb203": 247,
+    "8c25426329d10f30bea5": 254,
+    "c4649aeb6ac385d2ec4c": 256,
+    "5efb58208bf48a224bac": 256,
+    "5796fb5ce6f07d115419": 263,
+    "cb133e95f4ffb36243b2": 265,
+    "6dd162017e62cacf1787": 267,
+    "fc565a218b9d49d65c95": 276,
+    "a0f15d683cd42abbdb25": 283,
+    "442693119ab9a49f92c5": 287,
+    "d10385f679bf006a8a43": 287,
+    "c77bd8e23eac37c0246e": 287,
+    "7e30b308680856caa65a": 287
+  }
+}

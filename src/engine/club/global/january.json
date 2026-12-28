@@ -1,0 +1,864 @@
+{
+  "pools": {
+    "CRC": [
+      "407c3758e00c4dc169d8",
+      "448ddffdcd7fced275ab",
+      "492263a2d247c0ee50b7",
+      "4c663887c9e4cb3939b5",
+      "836e34b2a397def141bb",
+      "97521282a74c7c5a5f72",
+      "99b26fb8f90171b35f3b",
+      "b2e1af4f7aca37d3cef1",
+      "de23a04fd7982d58da93",
+      "e09cdf190f105b2a9d31"
+    ],
+    "SLV": [
+      "09489335ed63d46800e2",
+      "1304d7c803d54121d6cc",
+      "404dabfe8f0d21b2ab5f",
+      "530ed2eb541276dff4fa",
+      "59cc69ba2f5314e2e001",
+      "5d84a5791ac628334bd0",
+      "785ddfca670fbd53b13a",
+      "7eea26385025a33bfc03",
+      "7f6e5b7f87e5c05870ee",
+      "9ba75dacab4fa02e0810",
+      "c79d4d7e41e6cabea204",
+      "fe97a71a688a3ccb66c4"
+    ],
+    "GUA": [
+      "1eab91d962661b84dcfd",
+      "41bc6c5b9cbd43440c04",
+      "5fa5327162874b56dd62",
+      "6e2e25aa90ee07e5909d",
+      "86e446f3abcc1b891cda",
+      "9ddcad0852cafdf223a3",
+      "acf1a284de4bde0fe9fa",
+      "ae02351b4bc3f174fd03",
+      "b04e9c5f3a0cc0de6ed9",
+      "bf1161c25035e6dc81a1",
+      "c8751f7ab10f3c9c2dfd",
+      "f6e2d3964aa57c13d84b"
+    ],
+    "HON": [
+      "3afe84d86ce4de16391b",
+      "431b73da43f32137093e",
+      "815ad18ce901ef18b858",
+      "880890e45378e126780b",
+      "97c83d408cc305037c42",
+      "bb6e7d515414cd966186",
+      "c6dcdc037563fba6af9e",
+      "e75e1107e0f486709cb3",
+      "f157dbd0c7647ce23d5e",
+      "f1ad23f114ecf4ae62af",
+      "ffc6ff73dce1c89086bf"
+    ],
+    "PAN": [
+      "0b34aac1922833f1ac3b",
+      "337d864f271714e99b94",
+      "3e6bbdf325f24a5db432",
+      "4c8f3bc44f6d6272cb7d",
+      "6973db7226764c4b5a76",
+      "784a12701b96464de522",
+      "83ef8a6138e733ca8dce",
+      "91baba666181efcbd38f",
+      "aa4fe5f9ad8212107d70",
+      "b6fdda7aefcd89d66387",
+      "d8feb48d09fe32c8b11d",
+      "ff579638ca6f54ef33b4"
+    ],
+    "JAM": [
+      "28a3ad0d974ef3621b05",
+      "2ddc4c576e926bd3f80e",
+      "32c13bbf7f16fe7ac807",
+      "33bb9ec2aa0839d08f8d",
+      "455c3403eb0ff288c6d4",
+      "5b0751874c30e9908af9",
+      "61b1b55d6d9cbd724ed7",
+      "79c404494f175b89ee6e",
+      "7f12a56b2b5a490e3c39",
+      "869b0d122ad3fa7d2582",
+      "9431171c118b373d3f7a",
+      "acf817111d34498f713d",
+      "c172e65aef41e04afe2d",
+      "ffaaed9a6f969f3e6d9e"
+    ],
+    "TRI": [
+      "03b0bbdfaa6617af3a47",
+      "131393d54644bb907831",
+      "43989c009c6c762093e6",
+      "47690361cd1949b946f9",
+      "61e563d3aa8c38989101",
+      "6962ca333aff49f811f5",
+      "79251794dea2356eeae9",
+      "7da3e17e4d8f33101ebc",
+      "806350f93c791b519c9f",
+      "cd019479aa38d3837234",
+      "d26b0806d089c73c0641",
+      "ed76c9f48fe73cc5dcb1"
+    ],
+    "DOM": [
+      "3a67b7df939e662bec6d",
+      "4da1fc174562f3f97587",
+      "6ded579c960560a447b6",
+      "6e2729991ef12ce84af9",
+      "823ec346462672d3388c",
+      "8c717460c28f5817a3cb",
+      "b16fe7fef8d32f1a635b",
+      "b61235672f79c5ee894f",
+      "bfc83dedc9e514368195",
+      "d4c4e60d70fb4c8a7336"
+    ],
+    "BLZ": [
+      "47ecbb5bb53ce1fee5e6",
+      "66b6adb0181cd337897d",
+      "6b8ef80697c0e2ac1282",
+      "745b758db93dbdc6838b",
+      "7dadaf80afc5d21c2d9b",
+      "976d2f9a457663301b7b",
+      "ca71c35eabd4a42e9a98"
+    ],
+    "NCA": [
+      "02b6f462502b80ee5de8",
+      "338b640a4cfafcb7099b",
+      "5a3c1847bffdc34abdf6",
+      "6c60f6a543c41062f5ad",
+      "6e4c51c48f1d18fec169",
+      "8033bae04e2c062b621c",
+      "8c1c5159189d87330604",
+      "b4574df8492377741a33",
+      "b768c771c41ce03ca15e",
+      "e5045cfd1b174a049be0"
+    ],
+    "HAI": [
+      "01c239b5bccd578407c1",
+      "3907716d8579f9d4c77a",
+      "6cd41d53d7162c124f61",
+      "747b84da32d803ae7a57",
+      "8f26394a441ad8665365",
+      "d60d1ead2db23d62c1a4",
+      "ee91aadd3b46c7e09596",
+      "f298db729933cc9945b7"
+    ],
+    "SUR": [
+      "22232a5009e25a1ef94f",
+      "724069dc617fbbbd5026",
+      "9b78649316233b415bbe",
+      "aa8274a92b4726693f26",
+      "b5477d4ecb41ac8df662",
+      "be9ea42ef076e9d8f23f",
+      "d360e100ee17af3bd4f0",
+      "ed3baa7049f82214b1b2",
+      "fb2ceb50571eae1a045f"
+    ],
+    "CUW": [
+      "1506030eb6a336f670f7",
+      "344ee6b46c5df75797c7",
+      "444917e501fd29af4226",
+      "7d98313d5fdf432c07d3",
+      "80e1c3c05826113d4a03",
+      "aadfededc51c897af9bf",
+      "c3476caf3a5a5a97d82d",
+      "edf5b20450925ecbe2ad",
+      "f033f153196aad2cda3a",
+      "fed3580b6f34851d4254"
+    ],
+    "shield": [
+      "0d0736750ef2f85dda11",
+      "0ebff92cb28763e7a33c",
+      "0f8b90eb7ead4c7f4d98",
+      "21d36cecf624d3190ee9",
+      "40eb985c31dd52e1f638",
+      "4da1686a0e6f3c12626c",
+      "656e97dc2bad2a5e2537",
+      "7519aaae4b405b456b79",
+      "7f70187965ef10c4cbfc",
+      "82008dd4ef8217a698c2",
+      "898789d1344e46c5839f",
+      "96409696ce58611047c5",
+      "a75d19a9de942d4e3f89",
+      "ab30bd7ced8d7f2b5d84",
+      "f15c352139c2a96eb5be",
+      "f7079960bf26b7f9b3bf"
+    ],
+    "ofc": [
+      "1fcfbe096a34c8e79895",
+      "6304795c176164e0a6b7",
+      "7d03336f59291e618be6",
+      "8d17ebf994f8d3e1b7aa",
+      "9f7d802fe272394ebcbd",
+      "bd38f2b5691e9db509a8",
+      "de65db62f8d4e1c1d305"
+    ]
+  },
+  "fixed": {
+    "BLZ": [
+      "6b8ef80697c0e2ac1282"
+    ],
+    "NCA": [
+      "8c1c5159189d87330604"
+    ],
+    "CRC": [
+      "836e34b2a397def141bb"
+    ],
+    "GUA": [
+      "86e446f3abcc1b891cda",
+      "b04e9c5f3a0cc0de6ed9"
+    ],
+    "SLV": [
+      "5d84a5791ac628334bd0"
+    ],
+    "PAN": [
+      "3e6bbdf325f24a5db432"
+    ],
+    "DOM": [
+      "8c717460c28f5817a3cb"
+    ],
+    "HON": [
+      "f157dbd0c7647ce23d5e",
+      "431b73da43f32137093e"
+    ]
+  },
+  "clubs": {
+    "01c239b5bccd578407c1": [
+      "HAI",
+      "Juventus FC Cayes"
+    ],
+    "02b6f462502b80ee5de8": [
+      "NCA",
+      "Real Madriz"
+    ],
+    "03b0bbdfaa6617af3a47": [
+      "TRI",
+      "Point Fortin Civic"
+    ],
+    "09489335ed63d46800e2": [
+      "SLV",
+      "Isidro Metapán"
+    ],
+    "0b34aac1922833f1ac3b": [
+      "PAN",
+      "C. D. Universitario"
+    ],
+    "0d0736750ef2f85dda11": [
+      "SKN",
+      "St Paul’s United FC"
+    ],
+    "0ebff92cb28763e7a33c": [
+      "VIR",
+      "Helenites SC"
+    ],
+    "0f8b90eb7ead4c7f4d98": [
+      "ATG",
+      "All Saints United"
+    ],
+    "1304d7c803d54121d6cc": [
+      "SLV",
+      "Cacahuatique"
+    ],
+    "131393d54644bb907831": [
+      "TRI",
+      "Club Sando"
+    ],
+    "1506030eb6a336f670f7": [
+      "CUW",
+      "Centro Dominguito"
+    ],
+    "1eab91d962661b84dcfd": [
+      "GUA",
+      "Achuapa"
+    ],
+    "1fcfbe096a34c8e79895": [
+      "SOL",
+      "Central Coast FC"
+    ],
+    "21d36cecf624d3190ee9": [
+      "TCA",
+      "SWA Sharks FC"
+    ],
+    "22232a5009e25a1ef94f": [
+      "SUR",
+      "Voorwaarts"
+    ],
+    "28a3ad0d974ef3621b05": [
+      "JAM",
+      "Racing United"
+    ],
+    "2ddc4c576e926bd3f80e": [
+      "JAM",
+      "Montego Bay United"
+    ],
+    "32c13bbf7f16fe7ac807": [
+      "JAM",
+      "Chapelton Maroons"
+    ],
+    "337d864f271714e99b94": [
+      "PAN",
+      "Veraguas United F. C."
+    ],
+    "338b640a4cfafcb7099b": [
+      "NCA",
+      "Real Estelí"
+    ],
+    "33bb9ec2aa0839d08f8d": [
+      "JAM",
+      "Dunbeholden"
+    ],
+    "344ee6b46c5df75797c7": [
+      "CUW",
+      "Victory Boys"
+    ],
+    "3907716d8579f9d4c77a": [
+      "HAI",
+      "Racing FC Gonaïves"
+    ],
+    "3a67b7df939e662bec6d": [
+      "DOM",
+      "O&M FC"
+    ],
+    "3afe84d86ce4de16391b": [
+      "HON",
+      "Génesis"
+    ],
+    "3e6bbdf325f24a5db432": [
+      "PAN",
+      "C. D. Plaza Amador"
+    ],
+    "404dabfe8f0d21b2ab5f": [
+      "SLV",
+      "Fuerte San Francisco"
+    ],
+    "407c3758e00c4dc169d8": [
+      "CRC",
+      "Puntarenas"
+    ],
+    "40eb985c31dd52e1f638": [
+      "BRB",
+      "Weymouth Wales FC"
+    ],
+    "41bc6c5b9cbd43440c04": [
+      "GUA",
+      "Comunicaciones"
+    ],
+    "431b73da43f32137093e": [
+      "HON",
+      "CD Marathón"
+    ],
+    "43989c009c6c762093e6": [
+      "TRI",
+      "Police FC"
+    ],
+    "444917e501fd29af4226": [
+      "CUW",
+      "RKSV Scherpenheuvel"
+    ],
+    "448ddffdcd7fced275ab": [
+      "CRC",
+      "San Carlos"
+    ],
+    "455c3403eb0ff288c6d4": [
+      "JAM",
+      "Tivoli Gardens"
+    ],
+    "47690361cd1949b946f9": [
+      "TRI",
+      "San Juan Jabloteh"
+    ],
+    "47ecbb5bb53ce1fee5e6": [
+      "BLZ",
+      "Belmopan"
+    ],
+    "492263a2d247c0ee50b7": [
+      "CRC",
+      "Liberia"
+    ],
+    "4c663887c9e4cb3939b5": [
+      "CRC",
+      "Guadalupe"
+    ],
+    "4c8f3bc44f6d6272cb7d": [
+      "PAN",
+      "Sporting San Miguelito"
+    ],
+    "4da1686a0e6f3c12626c": [
+      "GUY",
+      "Slingerz Football Club"
+    ],
+    "4da1fc174562f3f97587": [
+      "DOM",
+      "Atlético Pantoja"
+    ],
+    "530ed2eb541276dff4fa": [
+      "SLV",
+      "Alianza"
+    ],
+    "59cc69ba2f5314e2e001": [
+      "SLV",
+      "Águila"
+    ],
+    "5a3c1847bffdc34abdf6": [
+      "NCA",
+      "CS Sébaco"
+    ],
+    "5b0751874c30e9908af9": [
+      "JAM",
+      "Cavalier"
+    ],
+    "5d84a5791ac628334bd0": [
+      "SLV",
+      "Luis Ángel Firpo"
+    ],
+    "5fa5327162874b56dd62": [
+      "GUA",
+      "Guastatoya"
+    ],
+    "61b1b55d6d9cbd724ed7": [
+      "JAM",
+      "Waterhouse"
+    ],
+    "61e563d3aa8c38989101": [
+      "TRI",
+      "AC Port of Spain"
+    ],
+    "6304795c176164e0a6b7": [
+      "PNG",
+      "Lae City FC"
+    ],
+    "656e97dc2bad2a5e2537": [
+      "AIA",
+      "Roaring Lions FC"
+    ],
+    "66b6adb0181cd337897d": [
+      "BLZ",
+      "Napoles"
+    ],
+    "6962ca333aff49f811f5": [
+      "TRI",
+      "Caledonia AIA FC"
+    ],
+    "6973db7226764c4b5a76": [
+      "PAN",
+      "Alianza F. C."
+    ],
+    "6b8ef80697c0e2ac1282": [
+      "BLZ",
+      "Verdes"
+    ],
+    "6c60f6a543c41062f5ad": [
+      "NCA",
+      "UNAN Managua"
+    ],
+    "6cd41d53d7162c124f61": [
+      "HAI",
+      "Cavaly AS"
+    ],
+    "6ded579c960560a447b6": [
+      "DOM",
+      "Salcedo FC"
+    ],
+    "6e2729991ef12ce84af9": [
+      "DOM",
+      "Atlético San Cristóbal"
+    ],
+    "6e2e25aa90ee07e5909d": [
+      "GUA",
+      "Aurora"
+    ],
+    "6e4c51c48f1d18fec169": [
+      "NCA",
+      "Managua FC"
+    ],
+    "724069dc617fbbbd5026": [
+      "SUR",
+      "Flora"
+    ],
+    "745b758db93dbdc6838b": [
+      "BLZ",
+      "Progresso"
+    ],
+    "747b84da32d803ae7a57": [
+      "HAI",
+      "Violette AC"
+    ],
+    "7519aaae4b405b456b79": [
+      "PUR",
+      "Metropolitan FA"
+    ],
+    "784a12701b96464de522": [
+      "PAN",
+      "Herrera F. C."
+    ],
+    "785ddfca670fbd53b13a": [
+      "SLV",
+      "Platense"
+    ],
+    "79251794dea2356eeae9": [
+      "TRI",
+      "La Horquetta Rangers"
+    ],
+    "79c404494f175b89ee6e": [
+      "JAM",
+      "Spanish Town Police F.C."
+    ],
+    "7d03336f59291e618be6": [
+      "NZL",
+      "Auckland City FC"
+    ],
+    "7d98313d5fdf432c07d3": [
+      "CUW",
+      "Undeba"
+    ],
+    "7da3e17e4d8f33101ebc": [
+      "TRI",
+      "Prison Service FC"
+    ],
+    "7dadaf80afc5d21c2d9b": [
+      "BLZ",
+      "Wagiya"
+    ],
+    "7eea26385025a33bfc03": [
+      "SLV",
+      "FAS"
+    ],
+    "7f12a56b2b5a490e3c39": [
+      "JAM",
+      "Harbour View"
+    ],
+    "7f6e5b7f87e5c05870ee": [
+      "SLV",
+      "Zacatecoluca"
+    ],
+    "7f70187965ef10c4cbfc": [
+      "LCA",
+      "La Cleary"
+    ],
+    "8033bae04e2c062b621c": [
+      "NCA",
+      "ART Jalapa"
+    ],
+    "806350f93c791b519c9f": [
+      "TRI",
+      "Central FC"
+    ],
+    "80e1c3c05826113d4a03": [
+      "CUW",
+      "Jong Holland"
+    ],
+    "815ad18ce901ef18b858": [
+      "HON",
+      "Olancho"
+    ],
+    "82008dd4ef8217a698c2": [
+      "CAY",
+      "Elite Sports Club"
+    ],
+    "823ec346462672d3388c": [
+      "DOM",
+      "Atlántico FC"
+    ],
+    "836e34b2a397def141bb": [
+      "CRC",
+      "LD Alajuelense"
+    ],
+    "83ef8a6138e733ca8dce": [
+      "PAN",
+      "San Francisco F. C."
+    ],
+    "869b0d122ad3fa7d2582": [
+      "JAM",
+      "Arnett Gardens"
+    ],
+    "86e446f3abcc1b891cda": [
+      "GUA",
+      "Antigua"
+    ],
+    "880890e45378e126780b": [
+      "HON",
+      "Victoria"
+    ],
+    "898789d1344e46c5839f": [
+      "VIN",
+      "North Leeward Predators FC"
+    ],
+    "8c1c5159189d87330604": [
+      "NCA",
+      "Diriangén"
+    ],
+    "8c717460c28f5817a3cb": [
+      "DOM",
+      "Cibao FC"
+    ],
+    "8d17ebf994f8d3e1b7aa": [
+      "TAH",
+      "AS Vénus"
+    ],
+    "8f26394a441ad8665365": [
+      "HAI",
+      "AS Capoise"
+    ],
+    "91baba666181efcbd38f": [
+      "PAN",
+      "Árabe Unido"
+    ],
+    "9431171c118b373d3f7a": [
+      "JAM",
+      "Mount Pleasant FA"
+    ],
+    "96409696ce58611047c5": [
+      "DMA",
+      "Dublanc FC"
+    ],
+    "97521282a74c7c5a5f72": [
+      "CRC",
+      "Pérez Zeledón"
+    ],
+    "976d2f9a457663301b7b": [
+      "BLZ",
+      "Port Layola"
+    ],
+    "97c83d408cc305037c42": [
+      "HON",
+      "Real España"
+    ],
+    "99b26fb8f90171b35f3b": [
+      "CRC",
+      "Herediano"
+    ],
+    "9b78649316233b415bbe": [
+      "SUR",
+      "SV Robinhood"
+    ],
+    "9ba75dacab4fa02e0810": [
+      "SLV",
+      "Hércules"
+    ],
+    "9ddcad0852cafdf223a3": [
+      "GUA",
+      "Marquense"
+    ],
+    "9f7d802fe272394ebcbd": [
+      "NCL",
+      "AS Tiga Sport"
+    ],
+    "a75d19a9de942d4e3f89": [
+      "SMA",
+      "SCSA Eagles"
+    ],
+    "aa4fe5f9ad8212107d70": [
+      "PAN",
+      "Umecit F. C."
+    ],
+    "aa8274a92b4726693f26": [
+      "SUR",
+      "Transvaal"
+    ],
+    "aadfededc51c897af9bf": [
+      "CUW",
+      "Barber"
+    ],
+    "ab30bd7ced8d7f2b5d84": [
+      "VGB",
+      "Virgin Gorda United Club"
+    ],
+    "acf1a284de4bde0fe9fa": [
+      "GUA",
+      "Mixco"
+    ],
+    "acf817111d34498f713d": [
+      "JAM",
+      "Portmore United FC"
+    ],
+    "ae02351b4bc3f174fd03": [
+      "GUA",
+      "Malacateco"
+    ],
+    "b04e9c5f3a0cc0de6ed9": [
+      "GUA",
+      "Municipal"
+    ],
+    "b16fe7fef8d32f1a635b": [
+      "DOM",
+      "Atlético Vega Real"
+    ],
+    "b2e1af4f7aca37d3cef1": [
+      "CRC",
+      "Sporting"
+    ],
+    "b4574df8492377741a33": [
+      "NCA",
+      "Walter Ferretti"
+    ],
+    "b5477d4ecb41ac8df662": [
+      "SUR",
+      "Inter Moengotapoe"
+    ],
+    "b61235672f79c5ee894f": [
+      "DOM",
+      "Jarabacoa FC"
+    ],
+    "b6fdda7aefcd89d66387": [
+      "PAN",
+      "Tauro F. C."
+    ],
+    "b768c771c41ce03ca15e": [
+      "NCA",
+      "Indígenas de Matagalpa"
+    ],
+    "bb6e7d515414cd966186": [
+      "HON",
+      "Choloma"
+    ],
+    "bd38f2b5691e9db509a8": [
+      "FIJ",
+      "Rewa FC"
+    ],
+    "be9ea42ef076e9d8f23f": [
+      "SUR",
+      "Leo Victor"
+    ],
+    "bf1161c25035e6dc81a1": [
+      "GUA",
+      "Atlético Mictlán"
+    ],
+    "bfc83dedc9e514368195": [
+      "DOM",
+      "Moca FC"
+    ],
+    "c172e65aef41e04afe2d": [
+      "JAM",
+      "Molynes United"
+    ],
+    "c3476caf3a5a5a97d82d": [
+      "CUW",
+      "Jong Colombia"
+    ],
+    "c6dcdc037563fba6af9e": [
+      "HON",
+      "Platense"
+    ],
+    "c79d4d7e41e6cabea204": [
+      "SLV",
+      "Municipal Limeño"
+    ],
+    "c8751f7ab10f3c9c2dfd": [
+      "GUA",
+      "Xelajú MC"
+    ],
+    "ca71c35eabd4a42e9a98": [
+      "BLZ",
+      "Benque Viejo United"
+    ],
+    "cd019479aa38d3837234": [
+      "TRI",
+      "Eagles FC"
+    ],
+    "d26b0806d089c73c0641": [
+      "TRI",
+      "1976 FC Phoenix"
+    ],
+    "d360e100ee17af3bd4f0": [
+      "SUR",
+      "Inter Wanica"
+    ],
+    "d4c4e60d70fb4c8a7336": [
+      "DOM",
+      "Delfines del Este FC"
+    ],
+    "d60d1ead2db23d62c1a4": [
+      "HAI",
+      "Baltimore SC"
+    ],
+    "d8feb48d09fe32c8b11d": [
+      "PAN",
+      "Unión Coclé F. C."
+    ],
+    "de23a04fd7982d58da93": [
+      "CRC",
+      "CS Cartaginés"
+    ],
+    "de65db62f8d4e1c1d305": [
+      "VAN",
+      "Galaxy FC"
+    ],
+    "e09cdf190f105b2a9d31": [
+      "CRC",
+      "Deportivo Saprissa"
+    ],
+    "e5045cfd1b174a049be0": [
+      "NCA",
+      "Rancho Santana FC"
+    ],
+    "e75e1107e0f486709cb3": [
+      "HON",
+      "UPNFM"
+    ],
+    "ed3baa7049f82214b1b2": [
+      "SUR",
+      "Broki"
+    ],
+    "ed76c9f48fe73cc5dcb1": [
+      "TRI",
+      "Defence Force FC"
+    ],
+    "edf5b20450925ecbe2ad": [
+      "CUW",
+      "Inter Willemstad"
+    ],
+    "ee91aadd3b46c7e09596": [
+      "HAI",
+      "Ouanaminthe FC"
+    ],
+    "f033f153196aad2cda3a": [
+      "CUW",
+      "Atlétiko Saliña"
+    ],
+    "f157dbd0c7647ce23d5e": [
+      "HON",
+      "CD Olimpia"
+    ],
+    "f15c352139c2a96eb5be": [
+      "GRN",
+      "St. John’s Sports Club"
+    ],
+    "f1ad23f114ecf4ae62af": [
+      "HON",
+      "FC Motagua"
+    ],
+    "f298db729933cc9945b7": [
+      "HAI",
+      "Racing Club Haïtien"
+    ],
+    "f6e2d3964aa57c13d84b": [
+      "GUA",
+      "Cobán Imperial"
+    ],
+    "f7079960bf26b7f9b3bf": [
+      "ARU",
+      "SV Britannia"
+    ],
+    "fb2ceb50571eae1a045f": [
+      "SUR",
+      "SV Notch"
+    ],
+    "fe97a71a688a3ccb66c4": [
+      "SLV",
+      "Inter"
+    ],
+    "fed3580b6f34851d4254": [
+      "CUW",
+      "SUBT"
+    ],
+    "ff579638ca6f54ef33b4": [
+      "PAN",
+      "C. A. Independiente"
+    ],
+    "ffaaed9a6f969f3e6d9e": [
+      "JAM",
+      "Treasure Beach F.C."
+    ],
+    "ffc6ff73dce1c89086bf": [
+      "HON",
+      "Juticalpa"
+    ]
+  }
+}

@@ -18,8 +18,19 @@ export const continental=(code:string):code is Cup=>Object.hasOwn(cups,code)
 export const season=(code:string,y:number)=>/^(AFC|CAF)\./.test(code)?(y-1)+'-'+String(y).slice(-2):String(y)
 export const upstream:Partial<Record<Cup,Cup[]>>={
   'AFC.two':['AFC.elite'],'AFC.challenge':['AFC.elite','AFC.two'],
-  'CONM.sud':['CONM.lib'],'CONM.rec':['CONM.lib','CONM.sud'],
+  'CONM.lib':['CONM.sud'],'CONM.sud':['CONM.lib'],'CONM.rec':['CONM.lib','CONM.sud'],
   'CCAF.cc':['CCAF.central','CCAF.caribbean']
 }
 export type RecordGame=[string,string,string,number?,number?,[number,number]?]
-export type Opening={qualifying?:RecordGame[];next?:string[];access?:import("./continental").Access[];games:Record<string,RecordGame[]>;field:string[]}
+export type Opening={
+  calendar?:2027
+  ocean?:Record<string,string[]>
+  north?:import('./north').NorthScenario
+  south?:import('./south').SouthScenario
+  january?:import('./january').JanuaryPools
+  qualifying?:RecordGame[]
+  next?:string[]
+  access?:import('./continental').Access[]
+  games:Record<string,RecordGame[]>
+  field:string[]
+}

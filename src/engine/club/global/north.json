@@ -1,0 +1,675 @@
+{
+  "2026-01-01": {
+    "clubs": {
+      "0dc5c66fed8ee24c6d9a": [
+        "MEX",
+        "CF Pachuca"
+      ],
+      "300cd47e690b46dccef2": [
+        "MEX",
+        "Atlas FC"
+      ],
+      "361ff55cbaea09ae6ba7": [
+        "MEX",
+        "CD Guadalajara"
+      ],
+      "5b80e3feaf685cdc0f63": [
+        "MEX",
+        "CF Monterrey"
+      ],
+      "5d8ad0c3ffd1191e2a94": [
+        "MEX",
+        "Pumas UNAM"
+      ],
+      "65edd5c3f497bbe7f8e2": [
+        "MEX",
+        "Puebla FC"
+      ],
+      "66179ed94aca82e0d327": [
+        "MEX",
+        "Club América"
+      ],
+      "6a757e6dfd9dd848369d": [
+        "MEX",
+        "Atlético San Luis"
+      ],
+      "8a9a1e4a62af29e8432e": [
+        "MEX",
+        "Deportivo Toluca FC"
+      ],
+      "92590e7711884f0668d1": [
+        "MEX",
+        "Club Tijuana"
+      ],
+      "9820cb6a7c1432668ae4": [
+        "MEX",
+        "Santos Laguna"
+      ],
+      "9d79a3b65ea7c5fa63d0": [
+        "MEX",
+        "Querétaro FC"
+      ],
+      "c404e0df7809681cbe1b": [
+        "MEX",
+        "Club León"
+      ],
+      "cd8a78043d6784c2a07a": [
+        "MEX",
+        "Cruz Azul"
+      ],
+      "cd916494e41dac162efc": [
+        "MEX",
+        "Tigres UANL"
+      ],
+      "db81498102655c7e5bb4": [
+        "MEX",
+        "Mazatlán FC"
+      ],
+      "f533eedd19fde3c99f4e": [
+        "MEX",
+        "FC Juárez"
+      ],
+      "fe8c7889e5ddafc18b11": [
+        "MEX",
+        "Necaxa"
+      ],
+      "1a2934b92b82c27eea6a": [
+        "CAN",
+        "Pacific FC"
+      ],
+      "2ad8378b585a026a32c6": [
+        "CAN",
+        "Forge FC"
+      ],
+      "663cdbe54125817dc3ba": [
+        "CAN",
+        "HFX Wanderers FC"
+      ],
+      "928c8204d199e32167d3": [
+        "CAN",
+        "FC Supra du Québec"
+      ],
+      "9354fc1aa32379b93a44": [
+        "CAN",
+        "Vancouver FC"
+      ],
+      "e242437062255090fa9f": [
+        "CAN",
+        "Atlético Ottawa"
+      ],
+      "e5ec3394c2ecf1db20c7": [
+        "CAN",
+        "Cavalry FC"
+      ],
+      "eaa23cf05b4914dcff91": [
+        "CAN",
+        "Inter Toronto FC"
+      ],
+      "02f44125c00984b31e88": [
+        "USA",
+        "San Diego FC"
+      ],
+      "090fe135eab6a81dd416": [
+        "USA",
+        "St Louis City SC"
+      ],
+      "100bca29b7a7a2e0c802": [
+        "USA",
+        "Real Salt Lake"
+      ],
+      "1e6bc6ca684b9842e348": [
+        "USA",
+        "Sporting Kansas City"
+      ],
+      "2985abdc2e598f63f2fe": [
+        "USA",
+        "New York City FC"
+      ],
+      "35254edda0bb216e91dc": [
+        "USA",
+        "San Jose Earthquakes"
+      ],
+      "3e00b610dc1347022bef": [
+        "USA",
+        "Inter Miami CF"
+      ],
+      "41535735b1fef6ddacf9": [
+        "USA",
+        "FC Cincinnati"
+      ],
+      "425956a1f111d170c164": [
+        "USA",
+        "FC Dallas"
+      ],
+      "46d3f05a93858ff68ab5": [
+        "USA",
+        "New England Revolution"
+      ],
+      "63541f085f93ceb9d134": [
+        "USA",
+        "Atlanta United"
+      ],
+      "6559659147656b9e139d": [
+        "USA",
+        "Portland Timbers"
+      ],
+      "67da91d5491b6ea2d4f4": [
+        "USA",
+        "Chicago Fire FC"
+      ],
+      "6df512ec067c7f0399eb": [
+        "USA",
+        "Houston Dynamo FC"
+      ],
+      "78347d24dc9a0753261f": [
+        "USA",
+        "Seattle Sounders FC"
+      ],
+      "7c2e7733c3a3c8b6d33a": [
+        "USA",
+        "Minnesota United FC"
+      ],
+      "88aa1feb6de7785d0f6a": [
+        "USA",
+        "Colorado Rapids"
+      ],
+      "8c6c641a84fa0b8df2e8": [
+        "USA",
+        "Columbus Crew"
+      ],
+      "8e1046e7cca288ee83a2": [
+        "USA",
+        "Charlotte FC"
+      ],
+      "95066f2d408158b4ab35": [
+        "USA",
+        "DC United"
+      ],
+      "9d9a7d9e82c4ced0c3fb": [
+        "CAN",
+        "Toronto FC"
+      ],
+      "aa8bab1bceaf78a18aed": [
+        "USA",
+        "Philadelphia Union"
+      ],
+      "af1fe375697b89b944a2": [
+        "USA",
+        "Los Angeles FC"
+      ],
+      "bec32d465ed2b0a6aa2a": [
+        "USA",
+        "Austin FC"
+      ],
+      "c86fd0fd96b9813f35a2": [
+        "CAN",
+        "CF Montréal"
+      ],
+      "d55cab64cb8946dd305d": [
+        "USA",
+        "LA Galaxy"
+      ],
+      "dcf9ce558752dd525fcb": [
+        "USA",
+        "Orlando City SC"
+      ],
+      "e3f9c64ae58b1e8214ba": [
+        "USA",
+        "New York Red Bulls"
+      ],
+      "e5f910c13b23049bb342": [
+        "CAN",
+        "Vancouver Whitecaps FC"
+      ],
+      "fa27e618e1e83890b5a6": [
+        "USA",
+        "Nashville SC"
+      ]
+    },
+    "pools": {
+      "MEX": [
+        "0dc5c66fed8ee24c6d9a",
+        "300cd47e690b46dccef2",
+        "361ff55cbaea09ae6ba7",
+        "5b80e3feaf685cdc0f63",
+        "5d8ad0c3ffd1191e2a94",
+        "65edd5c3f497bbe7f8e2",
+        "66179ed94aca82e0d327",
+        "6a757e6dfd9dd848369d",
+        "8a9a1e4a62af29e8432e",
+        "92590e7711884f0668d1",
+        "9820cb6a7c1432668ae4",
+        "9d79a3b65ea7c5fa63d0",
+        "c404e0df7809681cbe1b",
+        "cd8a78043d6784c2a07a",
+        "cd916494e41dac162efc",
+        "db81498102655c7e5bb4",
+        "f533eedd19fde3c99f4e",
+        "fe8c7889e5ddafc18b11"
+      ],
+      "CAN": [
+        "1a2934b92b82c27eea6a",
+        "2ad8378b585a026a32c6",
+        "663cdbe54125817dc3ba",
+        "928c8204d199e32167d3",
+        "9354fc1aa32379b93a44",
+        "e242437062255090fa9f",
+        "e5ec3394c2ecf1db20c7",
+        "eaa23cf05b4914dcff91"
+      ],
+      "USA": [
+        "02f44125c00984b31e88",
+        "090fe135eab6a81dd416",
+        "100bca29b7a7a2e0c802",
+        "1e6bc6ca684b9842e348",
+        "2985abdc2e598f63f2fe",
+        "35254edda0bb216e91dc",
+        "3e00b610dc1347022bef",
+        "41535735b1fef6ddacf9",
+        "425956a1f111d170c164",
+        "46d3f05a93858ff68ab5",
+        "63541f085f93ceb9d134",
+        "6559659147656b9e139d",
+        "67da91d5491b6ea2d4f4",
+        "6df512ec067c7f0399eb",
+        "78347d24dc9a0753261f",
+        "7c2e7733c3a3c8b6d33a",
+        "88aa1feb6de7785d0f6a",
+        "8c6c641a84fa0b8df2e8",
+        "8e1046e7cca288ee83a2",
+        "95066f2d408158b4ab35",
+        "9d9a7d9e82c4ced0c3fb",
+        "aa8bab1bceaf78a18aed",
+        "af1fe375697b89b944a2",
+        "bec32d465ed2b0a6aa2a",
+        "c86fd0fd96b9813f35a2",
+        "d55cab64cb8946dd305d",
+        "dcf9ce558752dd525fcb",
+        "e3f9c64ae58b1e8214ba",
+        "e5f910c13b23049bb342",
+        "fa27e618e1e83890b5a6"
+      ]
+    },
+    "east": [
+      "2985abdc2e598f63f2fe",
+      "3e00b610dc1347022bef",
+      "41535735b1fef6ddacf9",
+      "46d3f05a93858ff68ab5",
+      "63541f085f93ceb9d134",
+      "67da91d5491b6ea2d4f4",
+      "8c6c641a84fa0b8df2e8",
+      "8e1046e7cca288ee83a2",
+      "95066f2d408158b4ab35",
+      "9d9a7d9e82c4ced0c3fb",
+      "aa8bab1bceaf78a18aed",
+      "c86fd0fd96b9813f35a2",
+      "dcf9ce558752dd525fcb",
+      "e3f9c64ae58b1e8214ba",
+      "fa27e618e1e83890b5a6"
+    ],
+    "playoffs": [
+      "02f44125c00984b31e88",
+      "100bca29b7a7a2e0c802",
+      "2985abdc2e598f63f2fe",
+      "3e00b610dc1347022bef",
+      "41535735b1fef6ddacf9",
+      "425956a1f111d170c164",
+      "6559659147656b9e139d",
+      "67da91d5491b6ea2d4f4",
+      "78347d24dc9a0753261f",
+      "7c2e7733c3a3c8b6d33a",
+      "8c6c641a84fa0b8df2e8",
+      "8e1046e7cca288ee83a2",
+      "aa8bab1bceaf78a18aed",
+      "af1fe375697b89b944a2",
+      "bec32d465ed2b0a6aa2a",
+      "dcf9ce558752dd525fcb",
+      "e5f910c13b23049bb342",
+      "fa27e618e1e83890b5a6"
+    ],
+    "mex": [
+      "8a9a1e4a62af29e8432e",
+      "cd916494e41dac162efc"
+    ]
+  },
+  "2026-07-01": {
+    "clubs": {
+      "0dc5c66fed8ee24c6d9a": [
+        "MEX",
+        "CF Pachuca"
+      ],
+      "1167f7bf8cc55cc39bd3": [
+        "MEX",
+        "Atlante"
+      ],
+      "300cd47e690b46dccef2": [
+        "MEX",
+        "Atlas FC"
+      ],
+      "361ff55cbaea09ae6ba7": [
+        "MEX",
+        "CD Guadalajara"
+      ],
+      "5b80e3feaf685cdc0f63": [
+        "MEX",
+        "CF Monterrey"
+      ],
+      "5d8ad0c3ffd1191e2a94": [
+        "MEX",
+        "Pumas UNAM"
+      ],
+      "65edd5c3f497bbe7f8e2": [
+        "MEX",
+        "Puebla FC"
+      ],
+      "66179ed94aca82e0d327": [
+        "MEX",
+        "Club América"
+      ],
+      "6a757e6dfd9dd848369d": [
+        "MEX",
+        "Atlético San Luis"
+      ],
+      "8a9a1e4a62af29e8432e": [
+        "MEX",
+        "Deportivo Toluca FC"
+      ],
+      "92590e7711884f0668d1": [
+        "MEX",
+        "Club Tijuana"
+      ],
+      "9820cb6a7c1432668ae4": [
+        "MEX",
+        "Santos Laguna"
+      ],
+      "9d79a3b65ea7c5fa63d0": [
+        "MEX",
+        "Querétaro FC"
+      ],
+      "c404e0df7809681cbe1b": [
+        "MEX",
+        "Club León"
+      ],
+      "cd8a78043d6784c2a07a": [
+        "MEX",
+        "Cruz Azul"
+      ],
+      "cd916494e41dac162efc": [
+        "MEX",
+        "Tigres UANL"
+      ],
+      "f533eedd19fde3c99f4e": [
+        "MEX",
+        "FC Juárez"
+      ],
+      "fe8c7889e5ddafc18b11": [
+        "MEX",
+        "Necaxa"
+      ],
+      "1a2934b92b82c27eea6a": [
+        "CAN",
+        "Pacific FC"
+      ],
+      "2ad8378b585a026a32c6": [
+        "CAN",
+        "Forge FC"
+      ],
+      "663cdbe54125817dc3ba": [
+        "CAN",
+        "HFX Wanderers FC"
+      ],
+      "928c8204d199e32167d3": [
+        "CAN",
+        "FC Supra du Québec"
+      ],
+      "9354fc1aa32379b93a44": [
+        "CAN",
+        "Vancouver FC"
+      ],
+      "e242437062255090fa9f": [
+        "CAN",
+        "Atlético Ottawa"
+      ],
+      "e5ec3394c2ecf1db20c7": [
+        "CAN",
+        "Cavalry FC"
+      ],
+      "eaa23cf05b4914dcff91": [
+        "CAN",
+        "Inter Toronto FC"
+      ],
+      "02f44125c00984b31e88": [
+        "USA",
+        "San Diego FC"
+      ],
+      "090fe135eab6a81dd416": [
+        "USA",
+        "St Louis City SC"
+      ],
+      "100bca29b7a7a2e0c802": [
+        "USA",
+        "Real Salt Lake"
+      ],
+      "1e6bc6ca684b9842e348": [
+        "USA",
+        "Sporting Kansas City"
+      ],
+      "2985abdc2e598f63f2fe": [
+        "USA",
+        "New York City FC"
+      ],
+      "35254edda0bb216e91dc": [
+        "USA",
+        "San Jose Earthquakes"
+      ],
+      "3e00b610dc1347022bef": [
+        "USA",
+        "Inter Miami CF"
+      ],
+      "41535735b1fef6ddacf9": [
+        "USA",
+        "FC Cincinnati"
+      ],
+      "425956a1f111d170c164": [
+        "USA",
+        "FC Dallas"
+      ],
+      "46d3f05a93858ff68ab5": [
+        "USA",
+        "New England Revolution"
+      ],
+      "63541f085f93ceb9d134": [
+        "USA",
+        "Atlanta United"
+      ],
+      "6559659147656b9e139d": [
+        "USA",
+        "Portland Timbers"
+      ],
+      "67da91d5491b6ea2d4f4": [
+        "USA",
+        "Chicago Fire FC"
+      ],
+      "6df512ec067c7f0399eb": [
+        "USA",
+        "Houston Dynamo FC"
+      ],
+      "78347d24dc9a0753261f": [
+        "USA",
+        "Seattle Sounders FC"
+      ],
+      "7c2e7733c3a3c8b6d33a": [
+        "USA",
+        "Minnesota United FC"
+      ],
+      "88aa1feb6de7785d0f6a": [
+        "USA",
+        "Colorado Rapids"
+      ],
+      "8c6c641a84fa0b8df2e8": [
+        "USA",
+        "Columbus Crew"
+      ],
+      "8e1046e7cca288ee83a2": [
+        "USA",
+        "Charlotte FC"
+      ],
+      "95066f2d408158b4ab35": [
+        "USA",
+        "DC United"
+      ],
+      "9d9a7d9e82c4ced0c3fb": [
+        "CAN",
+        "Toronto FC"
+      ],
+      "aa8bab1bceaf78a18aed": [
+        "USA",
+        "Philadelphia Union"
+      ],
+      "af1fe375697b89b944a2": [
+        "USA",
+        "Los Angeles FC"
+      ],
+      "bec32d465ed2b0a6aa2a": [
+        "USA",
+        "Austin FC"
+      ],
+      "c86fd0fd96b9813f35a2": [
+        "CAN",
+        "CF Montréal"
+      ],
+      "d55cab64cb8946dd305d": [
+        "USA",
+        "LA Galaxy"
+      ],
+      "dcf9ce558752dd525fcb": [
+        "USA",
+        "Orlando City SC"
+      ],
+      "e3f9c64ae58b1e8214ba": [
+        "USA",
+        "New York Red Bulls"
+      ],
+      "e5f910c13b23049bb342": [
+        "CAN",
+        "Vancouver Whitecaps FC"
+      ],
+      "fa27e618e1e83890b5a6": [
+        "USA",
+        "Nashville SC"
+      ]
+    },
+    "pools": {
+      "MEX": [
+        "0dc5c66fed8ee24c6d9a",
+        "1167f7bf8cc55cc39bd3",
+        "300cd47e690b46dccef2",
+        "361ff55cbaea09ae6ba7",
+        "5b80e3feaf685cdc0f63",
+        "5d8ad0c3ffd1191e2a94",
+        "65edd5c3f497bbe7f8e2",
+        "66179ed94aca82e0d327",
+        "6a757e6dfd9dd848369d",
+        "8a9a1e4a62af29e8432e",
+        "92590e7711884f0668d1",
+        "9820cb6a7c1432668ae4",
+        "9d79a3b65ea7c5fa63d0",
+        "c404e0df7809681cbe1b",
+        "cd8a78043d6784c2a07a",
+        "cd916494e41dac162efc",
+        "f533eedd19fde3c99f4e",
+        "fe8c7889e5ddafc18b11"
+      ],
+      "CAN": [
+        "1a2934b92b82c27eea6a",
+        "2ad8378b585a026a32c6",
+        "663cdbe54125817dc3ba",
+        "928c8204d199e32167d3",
+        "9354fc1aa32379b93a44",
+        "e242437062255090fa9f",
+        "e5ec3394c2ecf1db20c7",
+        "eaa23cf05b4914dcff91"
+      ],
+      "USA": [
+        "02f44125c00984b31e88",
+        "090fe135eab6a81dd416",
+        "100bca29b7a7a2e0c802",
+        "1e6bc6ca684b9842e348",
+        "2985abdc2e598f63f2fe",
+        "35254edda0bb216e91dc",
+        "3e00b610dc1347022bef",
+        "41535735b1fef6ddacf9",
+        "425956a1f111d170c164",
+        "46d3f05a93858ff68ab5",
+        "63541f085f93ceb9d134",
+        "6559659147656b9e139d",
+        "67da91d5491b6ea2d4f4",
+        "6df512ec067c7f0399eb",
+        "78347d24dc9a0753261f",
+        "7c2e7733c3a3c8b6d33a",
+        "88aa1feb6de7785d0f6a",
+        "8c6c641a84fa0b8df2e8",
+        "8e1046e7cca288ee83a2",
+        "95066f2d408158b4ab35",
+        "9d9a7d9e82c4ced0c3fb",
+        "aa8bab1bceaf78a18aed",
+        "af1fe375697b89b944a2",
+        "bec32d465ed2b0a6aa2a",
+        "c86fd0fd96b9813f35a2",
+        "d55cab64cb8946dd305d",
+        "dcf9ce558752dd525fcb",
+        "e3f9c64ae58b1e8214ba",
+        "e5f910c13b23049bb342",
+        "fa27e618e1e83890b5a6"
+      ]
+    },
+    "east": [
+      "2985abdc2e598f63f2fe",
+      "3e00b610dc1347022bef",
+      "41535735b1fef6ddacf9",
+      "46d3f05a93858ff68ab5",
+      "63541f085f93ceb9d134",
+      "67da91d5491b6ea2d4f4",
+      "8c6c641a84fa0b8df2e8",
+      "8e1046e7cca288ee83a2",
+      "95066f2d408158b4ab35",
+      "9d9a7d9e82c4ced0c3fb",
+      "aa8bab1bceaf78a18aed",
+      "c86fd0fd96b9813f35a2",
+      "dcf9ce558752dd525fcb",
+      "e3f9c64ae58b1e8214ba",
+      "fa27e618e1e83890b5a6"
+    ],
+    "playoffs": [
+      "02f44125c00984b31e88",
+      "100bca29b7a7a2e0c802",
+      "2985abdc2e598f63f2fe",
+      "3e00b610dc1347022bef",
+      "41535735b1fef6ddacf9",
+      "425956a1f111d170c164",
+      "6559659147656b9e139d",
+      "67da91d5491b6ea2d4f4",
+      "78347d24dc9a0753261f",
+      "7c2e7733c3a3c8b6d33a",
+      "8c6c641a84fa0b8df2e8",
+      "8e1046e7cca288ee83a2",
+      "aa8bab1bceaf78a18aed",
+      "af1fe375697b89b944a2",
+      "bec32d465ed2b0a6aa2a",
+      "dcf9ce558752dd525fcb",
+      "e5f910c13b23049bb342",
+      "fa27e618e1e83890b5a6"
+    ],
+    "mex": [
+      "cd8a78043d6784c2a07a",
+      "8a9a1e4a62af29e8432e",
+      "361ff55cbaea09ae6ba7",
+      "cd916494e41dac162efc",
+      "66179ed94aca82e0d327",
+      "5d8ad0c3ffd1191e2a94",
+      "0dc5c66fed8ee24c6d9a",
+      "5b80e3feaf685cdc0f63",
+      "92590e7711884f0668d1"
+    ]
+  }
+}

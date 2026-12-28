@@ -213,6 +213,17 @@ export class Calendar {
     }
     for (const p of input.packs) {
       check(p.start === input.start, 'Mixed historical starts')
+      // These published continental matches bypass arrange(). Reserve their
+      // dates before any domestic template is projected, in either pack order.
+      if(p.continental?.calendar){
+        const {games,qualifying}=p.continental
+        for(const rows of [games.ofc,games.pro,games.elite,qualifying]){
+          for(const [date,home,away] of rows??[])if(date>=input.start){
+            this.fixed.add(date,home)
+            this.fixed.add(date,away)
+          }
+        }
+      }
       for (const [id, c] of Object.entries(p.clubs)) {
         check(id === c.id, 'Club ID mismatch')
         register(c, p.estimates?.[id])

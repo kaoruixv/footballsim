@@ -1,3 +1,7 @@
+import {oceaniaPlan} from './oceania'
+import {northPlan} from './north'
+import {southPlan} from './south'
+import {regionalProjection} from './january'
 import {Calendar,day,warning} from '../calendar'
 import {expansionPack} from '../domesticExpansion'
 import {check,shuffle} from '../match'
@@ -106,7 +110,7 @@ export function resolveContinentalAccess(cal:Calendar,p:Pack,plan:Access){
 class Event {
  e:Edition
  region:Confederation
- constructor(readonly cal:Calendar,readonly code:Cup,readonly y:number){
+ constructor(readonly cal:Calendar,readonly code:Cup,readonly y:number,readonly updated=false){
    this.e=cal.open(code,cups[code][0],season(code,y),[])
    this.region=conf[code.split('.')[0]]
  }
@@ -115,7 +119,7 @@ class Event {
  draw(ids:string[],key:string){return shuffle(ids.slice().sort(),this.cal.input.seed,this.code+'/'+this.y+'/'+key)}
  register(ids:string[]){for(const id of unique(ids,this.code))this.cal.add(this.e,id)}
  finish(id:string){this.e.champion=id;this.e.complete=true}
- round(stage:string,draw:string[][],md:string,legs=2,neutral=false,dates?:RecordGame[]){
+ round(stage:string,draw:string[][],md:string,legs=2,neutral=false,dates?:{0:string}[]){
    const field=unique(draw.flat(),stage)
    check(field.length===2*draw.length&&field.length>0&&field.every(Boolean),'Invalid '+stage)
    const direct=this.region==='CAF'||this.region==='CONMEBOL'&&stage!=='final'
@@ -152,12 +156,24 @@ class Event {
    ;(this.e.phaseTables??={})[stage]=rows
    return rows
  }
+ groupDate(md:string,gap:number,group:number,round:number){
+   if(this.updated){
+     if(this.region==='CONMEBOL')return day(this.date(md),[0,7,21,28,42,49][round])
+     if(this.region==='CAF')return this.date(['11-27','12-04','12-18','01-08','01-15','01-22'][round])
+     if(this.code==='AFC.two'){
+       const dates=group<4?['09-15','10-13','10-27','11-03','11-24','12-08']:['09-16','10-14','10-28','11-04','11-25','12-02']
+       return this.date(dates[round])
+     }
+     if(this.code==='AFC.challenge')return day(this.date(group<3?'10-17':'10-18'),round*3)
+   }
+   return day(this.date(md),round*gap)
+ }
  groups(groups:string[][],md:string,legs=2,gap=7,offset=0){
    this.register(groups.flat())
    this.e.splits=groups
    const result=groups.map((g,i)=>{
      const stage=label(i+offset)
-     roundRobin(g,legs).forEach((r,j)=>r.forEach(pair=>this.cal.game(this.e,{...pair,stage,date:day(this.date(md),j*gap),round:j+1,neutral:this.region==='OFC'||this.code==='AFC.challenge'})))
+     roundRobin(g,legs).forEach((r,j)=>r.forEach(pair=>this.cal.game(this.e,{...pair,stage,date:this.groupDate(md,gap,i,j),round:j+1,neutral:this.region==='OFC'||this.code==='AFC.challenge'})))
      return this.table(stage,g).map(r=>r.club)
    })
    if(this.e.fixtures.every(f=>f.score))return result
@@ -210,7 +226,10 @@ class Event {
 }
 
 type Links={elite?:string[][];two?:string[][];drop?:string[];third?:string[];central?:string[];caribbean?:string[]}
-function south(t:Event,p:Pack,links:Links,stage:(s:string)=>string[],opening:boolean){
+function south(t:Event,p:Pack,links:Links,stage:(s:string)=>string[],opening:boolean,ranking?:Record<string,number>){
+ const next=t.y===2027
+ const seed=(ids:string[])=>ranking?ids.slice().sort((a,b)=>(ranking[a]??999)-(ranking[b]??999)||a.localeCompare(b)):ids
+ const groupsStart=next?'04-06':'04-07'
  const lib=t.code==='CONM.lib',july=opening&&p.start==='2026-07-01'
  const data=p.continental!, games=data.games
  let groups:string[][]|undefined
@@ -224,28 +243,44 @@ function south(t:Event,p:Pack,links:Links,stage:(s:string)=>string[],opening:boo
    const direct=stage('group_stage_direct'),first=stage('phase_1'),second=stage('phase_2')
    if(direct.length!==28||first.length!==6||second.length!==13)return t.pending('Awaiting 28 direct, 13 second and six first-stage entrants.')
    t.register([...direct,...first,...second])
-   const r1=t.round('Phase 1',opening?games.lk.filter((_,i)=>!(i%2)).map(([,h,a])=>[h,a]):pairs(first),'02-03',2,false,opening?games.lk:undefined)
+   const seeded=seed(first)
+   const phase1=ranking?t.draw(seeded.slice(3),'phase1').map((id,i)=>[id,seeded[i]]):pairs(first)
+   const r1=t.round('Phase 1',opening?games.lk.filter((_,i)=>!(i%2)).map(([,h,a])=>[h,a]):phase1,next?'02-02':'02-03',2,false,opening?games.lk:undefined)
    if(!r1)return
+   let phase2=pairs([...second,...r1.win])
+   if(ranking){
+     const pot=seed(second)
+     for(let i=0;i<256;i++){
+       phase2=t.draw([...pot.slice(8),...r1.win],'phase2/'+i).map((id,j)=>[id,pot[j]])
+       if(phase2.every(([a,b])=>r1.win.includes(a)||t.cal.clubs[a].association!==t.cal.clubs[b].association))break
+       if(i===255)return t.pending('No legal second-stage draw.')
+     }
+   }
    const r2=t.round('Phase 2',opening?[
      [r1.win[1],second[9]],[r1.win[0],second[6]],[r1.win[2],second[10]],[second[8],second[0]],
      [second[1],second[2]],[second[12],second[5]],[second[4],second[3]],[second[11],second[7]]
-   ]:pairs([...second,...r1.win]),'02-17')
+   ]:phase2,next?'02-16':'02-17')
    if(!r2)return
-   const r3=t.round('Phase 3',[0,1,2,3].map(i=>[r2.win[i],r2.win[7-i]]),'03-03')
+   const r3=t.round('Phase 3',[0,1,2,3].map(i=>[r2.win[i],r2.win[7-i]]),next?'03-02':'03-03')
    if(!r3)return
    links.drop=r3.lose
-   const draw=t.pots([...direct,...r3.win],8,r3.win)
-   if(draw)groups=t.groups(draw,'04-07',2,10)
+   const ordered=ranking?[...direct.slice(0,2),...seed(direct.slice(2))]:direct
+   const draw=t.pots([...ordered,...r3.win],8,r3.win)
+   if(draw)groups=t.groups(draw,groupsStart,2,10)
  }else{
    const direct=opening?data.field:stage('direct')
    const first=opening?games.sk.map(([,a,b])=>[a,b]):pairs(stage('first'))
    if(first.length!==16||direct.length!==12)return t.pending('Awaiting domestic Sudamericana places.')
+   if(ranking)for(let i=0;i<first.length;i+=2){
+     const national=t.draw([...first[i],...first[i+1]],'national/'+i)
+     first.splice(i,2,...pairs(national))
+   }
    t.register([...direct,...first.flat()])
-   const r=t.round('First stage',first,'03-03',1,false,opening?games.sk:undefined)
+   const r=t.round('First stage',first,next?'02-23':'03-03',next?2:1,false,opening?games.sk:undefined)
    if(!r)return
    if(!links.drop)return t.pending('Awaiting Libertadores third-stage results.')
-   const draw=t.pots([...direct,...r.win,...links.drop],8,links.drop)
-   if(draw)groups=t.groups(draw,'04-07',2,10)
+   const draw=t.pots([...seed([...direct,...r.win]),...links.drop],8,links.drop)
+   if(draw)groups=t.groups(draw,groupsStart,2,10)
  }
  if(!groups)return
  const winners=groups.map(g=>g[0]),runners=groups.map(g=>g[1])
@@ -256,22 +291,23 @@ function south(t:Event,p:Pack,links:Links,stage:(s:string)=>string[],opening:boo
  }else{
    if(!links.third)return t.pending('Awaiting Libertadores third places.')
    const seeded=Object.values(t.e.phaseTables!).map(g=>g[1]).sort(best)
-   const po=t.round('Knockout play-offs',july?pairs(data.field.slice(12)):links.third.map((id,i)=>[id,seeded[7-i].club]),'07-21')
+   const po=t.round('Knockout play-offs',july?pairs(data.field.slice(12)):links.third.map((id,i)=>[id,seeded[7-i].club]),next?'07-20':'07-21')
    if(!po)return
    draw=july?[3,0,7,1,6,4,5,2].map((j,i)=>[po.win[j],winners[[3,2,0,1,4,5,7,6][i]]]):t.draw(po.win,'R16').map((id,i)=>[id,winners[i]])
  }
- const r=t.round('R16',draw,'08-11')
+ const r=t.round('R16',draw,next?'08-10':'08-11')
  if(!r)return
- const q=t.round('QF',pairs(r.win),'09-08')
+ const q=t.round('QF',pairs(r.win),next?'09-07':'09-08')
  if(!q)return
  const semis=july?[[q.win[0],q.win[3]],[q.win[1],q.win[2]]]:pairs(q.win)
- const sf=t.round('SF',semis,'10-13')
- if(sf)t.final(sf.win,lib?'11-28':'11-21')
+ const sf=t.round('SF',semis,next?'10-12':'10-13')
+ if(sf)t.final(sf.win,next?(lib?'11-27':'11-20'):lib?'11-28':'11-21')
 }
 
 function north(t:Event,p:Pack,links:Links,previous:Links,stage:(s:string)=>string[],opening:boolean){
  const {games,field}=p.continental!
  if(t.code==='CCAF.cc'){
+   const next=t.y===2027
    const byes=stage('round_of_16'),first=stage('round_one')
    if(!opening){
      for(const region of [previous.central,previous.caribbean]){
@@ -281,20 +317,33 @@ function north(t:Event,p:Pack,links:Links,previous:Links,stage:(s:string)=>strin
    }
    if(byes.length!==5||first.length!==22)return t.pending('Awaiting Champions Cup places and byes.')
    t.register([...first,...byes])
+   if(next&&p.continental?.north&&!p.continental.access?.some(a=>a.year===2027&&a.competition===t.code)){
+     // Project ranking pots using the pinned opening prior, with seeded lots
+     // for ties. Never use changing Elo to redraw an already played stage.
+     const rank=(ids:string[])=>t.draw(ids,'pots').sort((a,b)=>(p.clubs[b]?.estimate??1450)-(p.clubs[a]?.estimate??1450))
+     const seeds=rank(first)
+     first.splice(0,22,...t.draw(seeds.slice(0,11),'seeded'),...seeds.slice(11))
+     byes.splice(0,5,...rank(byes))
+   }
    const draw=opening?games.nc.filter((_,i)=>!(i%2)).map(([,a,b])=>[a,b]):t.draw(first.slice(11),'R1').map((a,i)=>[a,first[i]])
-   const r=t.round('Round one',draw,'02-03',2,false,opening?games.nc:undefined)
+   const r=t.round('Round one',draw,next?'02-02':'02-03',2,false,opening?games.nc:undefined)
    if(!r)return
    const b=opening?[byes[0],byes[3],byes[2],byes[4],byes[1]]:byes,w=r.win
-   const r16=t.round('R16',[[w[0],b[0]],[w[1],b[1]],[w[3],w[2]],[w[4],b[2]],[w[5],b[3]],[w[7],w[6]],[w[9],w[10]],[w[8],b[4]]],'03-10')
+   const r16=t.round('R16',[[w[0],b[0]],[w[1],b[1]],[w[3],w[2]],[w[4],b[2]],[w[5],b[3]],[w[7],w[6]],[w[9],w[10]],[w[8],b[4]]],next?'03-09':'03-10')
    if(!r16)return
-   const q=t.round('QF',pairs(r16.win),'04-07')
+   const q=t.round('QF',pairs(r16.win),next?'04-06':'04-07')
    if(!q)return
-   const sf=t.round('SF',pairs(q.win),'04-28')
-   if(sf)t.final(sf.win,'05-30',1,false)
+   const sf=t.round('SF',pairs(q.win),next?'04-27':'04-28')
+   if(sf)t.final(sf.win,next?'06-05':'05-30',1,false)
    return
  }
  const central=t.code==='CCAF.central'
  let teams=opening&&field.length?field.slice():stage('group')
+ const projected=opening&&!teams.length&&p.continental!.january
+ if(projected){
+   teams=regionalProjection(projected,central,t.cal.clubs,t.cal.input.seed)
+   warning(t.e,'January projection. Unresolved domestic places use seeded background results. Draw and seeding are provisional.')
+ }
  if(opening&&!central&&teams.length===30){
    const sh=teams.splice(8)
    const r=t.round('Shield first round',pairs(sh.slice(0,12)),'07-23',1,true)
@@ -368,15 +417,17 @@ function eliteDraw(t:Event,clubs:string[],zone:string){
 
 function asiaAfrica(t:Event,p:Pack,links:Links,stage:(s:string)=>string[],opening:boolean){
  const games=p.continental!.games
+ const calendar=t.updated
  if(t.region==='CAF'){
    let groups:string[][]|undefined
    if(opening)groups=t.recorded(t.code==='CAF.cl'?games.cl:games.conf)
    else{
      const first=stage('preliminary'),second=stage('second')
      let qualified=stage('group')
+     t.register([...first,...second,...qualified])
      if(first.length){
        if(first.length%2||first.length/2+second.length!==32)return t.pending('Incomplete CAF preliminary draw.')
-       const q=t.round('First preliminary',pairs(first),'09-11')
+       const q=t.round('First preliminary',pairs(first),calendar?'09-04':'09-11')
        if(!q)return
        second.push(...q.win)
      }
@@ -391,13 +442,17 @@ function asiaAfrica(t:Event,p:Pack,links:Links,stage:(s:string)=>string[],openin
    }
    if(!groups)return
    const order=t.draw(['1','2','3'],'QF')
-   const q=t.round('QF',groups.map((g,i)=>[g[1],groups[(i+Number(order[0]))%4][0]]),'03-13')
+   const q=t.round('QF',groups.map((g,i)=>[g[1],groups[(i+Number(order[0]))%4][0]]),calendar?'02-26':'03-13')
    if(!q)return
-   const sf=t.round('SF',pairs(q.win),'04-11')
+   const sf=t.round('SF',pairs(q.win),calendar?'04-09':'04-11')
    if(sf)t.final(sf.win,'05-16',2,false)
    return
  }
  const elite=t.code==='AFC.elite',two=t.code==='AFC.two'
+ const windows=(west:string,east:string,count:number):[string][]=>Array.from({length:count*2},(_,i)=>{
+   const dates=i<count?west:east
+   return [t.date(dates.split('/')[i%2])]
+ })
  const next=t.y===2027?p.continental!.next:undefined
  const regional=[stage('West'),stage('East')]
  if(next||stage('West preliminary').length||stage('East preliminary').length){
@@ -441,8 +496,10 @@ function asiaAfrica(t:Event,p:Pack,links:Links,stage:(s:string)=>string[],openin
      else {
        const draw=eliteDraw(t,clubs,zone)
        if(!draw)return t.pending('No legal regional league draw.')
+       const dates=calendar&&i===1?['09-15','10-13','10-27','11-03','11-24','12-01','02-09','02-16']:
+         ['09-14','10-12','10-26','11-02','11-23','12-07','02-08','02-15']
        draw.forEach((r,j)=>r.forEach(pair=>
-       t.cal.game(t.e,{...pair,stage:zone,round:j+1,date:t.date(['09-14','10-12','10-26','11-02','11-23','12-07','02-08','02-15'][j])})))
+         t.cal.game(t.e,{...pair,stage:zone,round:j+1,date:t.date(dates[j])})))
      }
      zones.push(t.table(zone,clubs).map(r=>r.club))
    }
@@ -462,7 +519,7 @@ function asiaAfrica(t:Event,p:Pack,links:Links,stage:(s:string)=>string[],openin
    if(!groups)return
    if(two){
      const draw=opening?games.ak.filter((_,i)=>!(i%2)).map(([,a,b])=>[a,b]):adjacent(groups)
-     const r=t.round('R16',draw,'02-10',2,false,opening?games.ak:undefined)
+     const r=t.round('R16',draw,'02-10',2,false,opening?games.ak:calendar?windows('02-09/02-16','02-10/02-17',8):undefined)
      if(!r)return
      eight=opening?[0,2,3,1,4,7,6,5].map(i=>r.win[i]):r.win
    }else{
@@ -472,16 +529,19 @@ function asiaAfrica(t:Event,p:Pack,links:Links,stage:(s:string)=>string[],openin
      eight=[second,west[(idx+1)%3],west[(idx+2)%3],west[idx],...adjacent(groups.slice(3)).flat()]
    }
  }
- const q=t.round('QF',pairs(eight),elite?'04-16':'03-04',elite?1:2,elite)
+ const quarter=calendar&&!elite?two?windows('03-02/03-16','03-10/03-17',4):windows('03-03/03-17','03-11/03-18',4):undefined
+ const q=t.round('QF',pairs(eight),elite?(calendar?'04-23':'04-16'):'03-04',elite?1:2,elite,quarter)
  if(!q)return
- const sf=t.round('SF',pairs(q.win),elite?'04-20':'04-08',elite?1:2,elite)
- if(sf)t.final(sf.win,elite?'04-25':'05-16',1,elite)
+ const semi=calendar&&!elite?two?windows('04-06/04-13','04-07/04-14',2):windows('04-07/04-14','04-08/04-15',2):undefined
+ const sf=t.round('SF',pairs(q.win),elite?(calendar?'04-27':'04-20'):'04-08',elite?1:2,elite,semi)
+ if(sf)t.final(sf.win,calendar?(elite?'05-01':two?'05-15':'05-08'):elite?'04-25':'05-16',1,elite)
 }
 
 function oceania(t:Event,p:Pack,stage:(s:string)=>string[],opening:boolean){
  if(t.code==='OFC.cl'){
-   const teams=opening&&p.continental!.field.length?p.continental!.field:stage('group')
+   const teams=opening&&p.continental!.field.length?p.continental!.field.slice():stage('group')
    if(opening){
+     t.register(teams)
      const qualifying=p.continental!.qualifying!
      for(const row of qualifying){
        const [date,home,away,hg]=row
@@ -490,24 +550,30 @@ function oceania(t:Event,p:Pack,stage:(s:string)=>string[],opening:boolean){
      }
      const ranked=t.table('Qualifying',idsOf(qualifying))
      if(t.e.fixtures.some(f=>!f.score))return
-     if(teams.length===7)teams.push(ranked[0].club)
+     if(teams.length===7){
+       teams.push(ranked[0].club)
+       teams.splice(0,8,...t.draw(teams,'February group draw'))
+     }
      if(!teams.length){
        t.register([ranked[0].club])
        return t.pending('Qualifying winner decided. Awaiting the seven national qualifiers.')
      }
      check(teams.includes(ranked[0].club),'OFC qualifying winner missing from field')
    }
+   const next=t.y===2027
    const preliminary=stage('qualifying')
+   if(!opening)t.register([...teams,...preliminary])
    if(preliminary.length>=2){
-     const q=t.groups([preliminary],'01-31',1,3,2)
+     const q=t.groups([preliminary],next?'02-06':'01-31',1,3,2)
      if(!q)return
      teams.push(q[0][0])
+     teams.splice(0,teams.length,...t.draw(teams,'national group draw'))
    }
    if(teams.length!==8)return t.pending('Awaiting national playoff and qualifying tournament winners.')
-   const groups=opening&&p.continental!.games.ofc?t.recorded(p.continental!.games.ofc):t.groups(split(teams,4),'08-09',1,3)
+   const groups=opening&&p.continental!.games.ofc?t.recorded(p.continental!.games.ofc):t.groups(split(teams,4),next?'08-29':'08-09',1,3)
    if(!groups)return
-   const sf=t.round('SF',adjacent(groups),'08-19',1,true)
-   if(sf)t.final(sf.win,'08-22')
+   const sf=t.round('SF',adjacent(groups),next?'09-08':'08-19',1,true)
+   if(sf)t.final(sf.win,next?'09-11':'08-22')
    return
  }
  const clubs=stage('league_stage')
@@ -595,10 +661,20 @@ export function continentalEvents(cal:Calendar,packs:Pack[]){
      if(!p||!p.global||!p.continental)continue
      const label=season(code,y)
      if(y>2026&&cal.input.date<(label.length===4?y+'-01-01':(y-1)+'-07-01'))continue
-     const t=new Event(cal,code,y),opening=y===2026
+     const t=new Event(cal,code,y,p.continental.calendar===y),opening=y===2026
      const archive=records[code]
      if(opening&&start==='2026-07-01'&&archive){historical(t,p,archive);continue}
-     const plan=p.continental.access?.find(a=>a.year===y&&a.competition===code&&a.confederation===t.region)
+     const pinned=p.continental.access?.find(a=>a.year===y&&a.competition===code&&a.confederation===t.region)
+     const scenario=!pinned&&y===2027&&p.continental.south
+     const northern=!pinned&&y===2027&&code==='CCAF.cc'&&p.continental.north
+     if(northern)warning(t.e,'Projected North American access. Unsettled routes and cup places use top-flight pools. Regional qualifiers come from the two played cups.')
+     const ocean=!pinned&&y===2027&&code==='OFC.cl'&&p.continental.ocean
+     if(ocean)warning(t.e,'Projected OFC access. Unloaded domestic pathways use frozen eligible pools. Professional licences are separate.')
+     let plan=pinned
+     if(ocean)plan=oceaniaPlan(cal,ocean)
+     if(northern)plan=northPlan(cal,northern)
+     if(scenario&&(code==='CONM.lib'||code==='CONM.sud'))plan=southPlan(cal,scenario,code)
+     if(scenario)warning(t.e,'Projected 2027 access. League order substitutes for unresolved cups and split seasons. Unloaded leagues use frozen 2026 pools. Seeding uses December 2025 rankings.')
      const supplied=plan&&(!opening||!p.continental.field.length&&['CCAF.central','CCAF.caribbean','OFC.cl'].includes(code))
      const entries=supplied?resolveContinentalAccess(cal,p,plan!):opening?p.global.qualifications.filter(r=>r.target_competition_id===targets[code]&&['2026','2025/26'].includes(r.target_edition))
        .map(r=>({club:r.club_id,stage:r.entry_stage,source:r.source_ids})):y===2027&&p.continental.next?[]:undefined
@@ -614,7 +690,7 @@ export function continentalEvents(cal:Calendar,packs:Pack[]){
          else t.pending('Awaiting both prior CONMEBOL champions.')
        }
      }else if(!entries)t.pending('Awaiting a complete edition-specific sporting access list.')
-     else if(t.region==='CONMEBOL')south(t,p,links,stage,opening)
+     else if(t.region==='CONMEBOL')south(t,p,links,stage,opening,scenario?scenario.ranking:undefined)
      else if(t.region==='CONCACAF')north(t,p,links,previous,stage,opening)
      else if(t.region==='OFC')representative=oceania(t,p,stage,opening)??undefined
      else asiaAfrica(t,p,links,stage,opening)
@@ -624,6 +700,12 @@ export function continentalEvents(cal:Calendar,packs:Pack[]){
        t.e.globalQualification=entries.filter(r=>t.e.clubs[r.club]).map(r=>({
          club:r.club,confederation:t.region,source:r.source,status:'simulated',route:r.stage,knownBy:cal.input.date
        }))
+     }
+     if(code==='CCAF.cc'&&!opening&&t.e.globalQualification&&t.e.fixtures.length){
+       for(const [cup,field] of [['CCAF.central',previous.central],['CCAF.caribbean',previous.caribbean]] as const){
+         field?.forEach((club,i)=>t.e.globalQualification!.push({club,confederation:t.region,source:cup+'/'+(y-1),
+           status:'simulated',route:i?'round_one':'round_of_16',knownBy:cal.input.date}))
+       }
      }
      if(premier[code]&&t.e.champion){
        const club=code==='OFC.pro'?representative:t.e.champion
