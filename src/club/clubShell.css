@@ -92,10 +92,10 @@
 .club-table-panel{min-width:0}
 .club-table-scroll{max-width:100%;overflow-x:auto}
 .club-standings{border-collapse:collapse;font-variant-numeric:tabular-nums}
-.club-standings [data-zone=DIRECT]{--zone:16 185 129}
-.club-standings [data-zone=PLAYOFF]{--zone:59 130 246}
-.club-standings [data-zone=BUBBLE]{--zone:249 115 22}
-.club-standings [data-zone=RELEGATED]{--zone:239 68 68}
+:is(.club-standings,.league-chart) [data-zone=DIRECT]{--zone:16 185 129}
+:is(.club-standings,.league-chart) [data-zone=PLAYOFF]{--zone:59 130 246}
+:is(.club-standings,.league-chart) [data-zone=BUBBLE]{--zone:249 115 22}
+:is(.club-standings,.league-chart) [data-zone=RELEGATED]{--zone:239 68 68}
 .club-standings tr[data-zone]:not([data-zone=NONE]){
  border-left:2px solid rgb(var(--zone));background-color:rgb(var(--zone) / 10%)
 }
@@ -132,4 +132,16 @@
  .club-advance-options input{width:100%;min-width:0}
  .club-match-actions{max-height:28dvh;overflow:auto;padding:6px;gap:4px}
  .club-match-actions .fm-btn{flex:1 1 110px;padding:6px;font-size:12px}
+}
+
+.club-schedule-row{display:grid;grid-template-columns:18px 18px 12px minmax(0,1fr) auto;align-items:center;gap:8px;min-height:44px;flex:1;min-width:0;padding:6px 8px;text-align:left}
+.club-schedule-row>span:first-child{white-space:nowrap}
+.history-modes button[aria-pressed=true]{background:var(--color-accent-ink);color:var(--color-surface);border-color:transparent}
+.club-schedule-row:hover{background:var(--color-inset)}
+.club-schedule-row .club-form .D{background:#eab340;color:#271b00}
+.club-profile [data-next]{border-inline-start:2px solid var(--color-accent)}
+@media(max-width:480px){
+ .club-schedule-row{gap:4px;padding-inline:4px;font-size:11px}
+ .club-profile{padding:12px}
+ .league-chart text{font-size:18px}
 }

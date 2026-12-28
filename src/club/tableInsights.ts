@@ -55,8 +55,11 @@ export function accessView(history:SeasonScores[],entryYear:number,state?:State)
 }
 
 // Date-based reconstruction, not the order in which users press Simulate.
-// In special period/knockout formats only the regular phase and authoritative
-// current position are shown; a generic aggregate would misstate split ranks.
+// Unsupported knockout phases must never replace a regular-season point.
+export type HistoryPoint={
+  date:string;positions:Record<string,number>;points:Record<string,number>
+  played:Record<string,number>;games:Edition['fixtures']
+}
 export function positionSnapshots(e:Edition,pack?:Pack,state?:State,onlyPrevious=false) {
   if(!e.table?.length||!pack||pack.tier===null)return []
   const year=seasonYear(e.season)
@@ -64,12 +67,14 @@ export function positionSnapshots(e:Edition,pack?:Pack,state?:State,onlyPrevious
   const ids=e.table.map(r=>r.club)
   const eligible=new Set(ids)
   const split=rule?.split
-  const supportsSplit=!!split&&!!e.splits&&split.knockout===undefined
+  const supportsSplit=!!split&&!!e.splits
   const matches=e.fixtures.filter(f=>f.score&&f.counts&&!f.historicalUnknown&&f.date&&eligible.has(f.home)&&eligible.has(f.away))
   const regular=matches.filter(f=>!f.stage||f.stage==='league')
   const splitGames=supportsSplit?matches.filter(f=>/^split-\d+$/.test(f.stage??'')):[]
-  const tracked=[...regular,...splitGames]
+  const periods=e.periods?matches.filter(f=>/^(opening|closing)(-top|-bottom)?$/.test(f.stage??'')):[]
+  const tracked=[...regular,...splitGames,...periods]
   const dates=[...new Set(tracked.map(f=>f.date!))].sort()
+  if(!dates.length)return []
   const original=pack.season===e.season
   const adjustments:Record<string,number>={}
   if(original)for(const [id,r] of Object.entries(pack.standings??{}))if(eligible.has(id))adjustments[id]=r.adjustment
@@ -78,21 +83,52 @@ export function positionSnapshots(e:Edition,pack?:Pack,state?:State,onlyPrevious
     for(const d of pack.deductions)if(eligible.has(d.club))adjustments[d.club]=(adjustments[d.club]??0)+d.delta
   }
   const ranking={...rule,...state?.options.rankings?.[e.competition],...state?.options.regulations?.[e.competition+'/'+e.season]?.ranking}
-  const latest=tracked.map(f=>f.date!).sort().at(-1)
-  const snapshots:{date:string;positions:Record<string,number>}[]=[]
-  if(onlyPrevious&&latest!==dates.at(-1))return []
+  const lastMatch=dates.at(-1)!
+  // Source totals alone cannot establish a dated sequence. Do not infer
+  // missing matches from the difference between the two.
+  if(!e.splits&&!e.periods&&e.table.some(r=>r.played>regular.filter(f=>f.home===r.club||f.away===r.club).length))return []
+  if(!onlyPrevious&&original)for(const d of pack.deductions??[]){
+    if(d.knownBy>dates[0]&&d.knownBy<=(state?.date??lastMatch)&&!dates.includes(d.knownBy))dates.push(d.knownBy)
+  }
+  dates.sort()
+  const snapshots:HistoryPoint[]=[]
+  function add(date:string,rows:NonNullable<Edition['table']>){
+    const positions=Object.fromEntries(rows.map((r,i)=>[r.club,i+1]))
+    const points:Record<string,number>={},played:Record<string,number>={}
+    if(!onlyPrevious)for(const r of rows){points[r.club]=r.points;played[r.club]=r.played}
+    snapshots.push({date,positions,points,played,games:onlyPrevious?[]:tracked.filter(f=>f.date===date)})
+  }
+  const saved=state?.editions?.find(g=>g.competition===e.competition&&g.season===e.season)?.phaseTables
+  const final=saved?.[e.splits?'split':'league']??e.table
+  const useFinal=!e.periods&&(!e.splits||supportsSplit&&split.knockout===undefined&&splitGames.length>0)
+    &&(!e.fixtures.some(f=>f.stage&&['playout','relegation','promotion-decider','title'].includes(f.stage))||!!saved?.[e.splits?'split':'league'])
   for(const date of onlyPrevious?dates.slice(-2,-1):dates){
-    if(date===latest)continue
+    if(date===dates.at(-1)&&useFinal&&
+      (!pack.deductions?.some(d=>original&&d.knownBy>date))){add(date,final);continue}
     const known=original&&pack.deductions?.length?Object.fromEntries(Object.keys(adjustments).map(id=>[id,pack.deductions!.filter(d=>d.club===id&&d.knownBy<=date).reduce((n,d)=>n+d.delta,0)])):adjustments
     const key=e.competition+'/'+e.season
     const before=regular.filter(f=>f.date!<=date)
     let rows=standings(ids,before,known,ranking,state?.seed??0,key)
+    if(periods.length){
+      const stage=periods.some(f=>f.stage==='closing'&&f.date!<=date)?'closing':'opening'
+      const games=periods.filter(f=>f.stage===stage&&f.date!<=date)
+      if(!games.length)continue
+      rows=standings(ids,games,stage==='opening'?known:{},ranking,state?.seed??0,key+stage)
+      if(periods.some(f=>f.stage!.startsWith(stage+'-')&&f.date!<=date)){
+        const cut=rows.length/2
+        rows=['top','bottom'].flatMap((side,i)=>{
+          const group=rows.slice(i*cut,(i+1)*cut),name=stage+'-'+side
+          return standings(group.map(r=>r.club),periods.filter(f=>f.stage===name&&f.date!<=date),{},ranking,state?.seed??0,key+name,group,games)
+        })
+      }
+    }
     // Use actual split membership and the engine's carry rules. Never combine
     // different groups into an ordinary round-robin table.
     if(supportsSplit&&splitGames.some(f=>f.date!<=date)){
       let offset=0
       rows=e.splits!.flatMap((members,i)=>{
         const group=rows.filter(r=>members.includes(r.club))
+        if(i===split!.knockout){offset+=members.length;return group}
         const policy=Array.isArray(split!.carry)?split!.carry[i]:split!.carry
         const local={...ranking}
         const prior=policy==='reset'?[]:before.filter(g=>members.includes(g.home)&&members.includes(g.away))
@@ -124,9 +160,8 @@ export function positionSnapshots(e:Edition,pack?:Pack,state?:State,onlyPrevious
         return result
       })
     }
-    snapshots.push({date,positions:Object.fromEntries(rows.map(r=>[r.club,r.rank]))})
+    add(date,rows)
   }
-  if(!onlyPrevious&&latest)snapshots.push({date:latest,positions:Object.fromEntries(e.table.map((r,i)=>[r.club,i+1]))})
   return snapshots
 }
 

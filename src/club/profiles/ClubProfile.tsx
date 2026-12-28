@@ -1,3 +1,5 @@
+import {Schedule} from './Schedule'
+import {matchControls} from '../matchControls'
 import {deferredView} from '../../components/deferredView';
 import {ClubSquad} from './ClubSquad';
 import {ColumnSorting} from '../../components/ColumnSort'
@@ -39,12 +41,12 @@ export function ClubProfile({club,scope,data}:{club:ProfileClub;scope:ProfileSco
   const assoc=profile?.association??('association' in club?club.association:scope.association);
   const nation=UEFA_NATIONS.find(n=>n.code===assoc);
   const confirmed=referenceGround(data?.data,timeline?.date??start);
-  const [selected,setSelected]=useState<(typeof record.played)[number]>();
-  const [competition,setCompetition]=useState('');
-  const competitions=[...new Set(record.rows.map(row=>row.key.split('/')[0]))];
-  const filter=(matches:typeof record.played)=>competition?matches.filter(m=>m.edition.competition===competition):matches;
-  const played=filter(record.played),upcoming=filter(record.upcoming);
-  const [limit,setLimit]=useState(10);
+  const [selection,select]=useState<{code:string;season:string;match:string}>()
+  const setSelected=({edition,fixture}:(typeof record.played)[number])=>select({code:edition.competition,season:edition.season,match:fixture.id})
+  const edition=record.editions.find(e=>e.competition===selection?.code&&e.season===selection.season)
+  const fixture=edition?.fixtures.find(f=>f.id===selection?.match)
+  const active=edition&&record.state&&record.latest.get(edition.competition)===edition.season&&
+    !edition.deferred&&timeline?.settings[edition.competition]!=='database-only'
   const [section,setSection]=useState('Overview');
   const [showEvidence,setShowEvidence]=useState(false);
   const [squad,setSquad]=useState<Squad|Evidence>();
@@ -104,17 +106,9 @@ export function ClubProfile({club,scope,data}:{club:ProfileClub;scope:ProfileSco
       </button>}
       {activeRoster?.length||squad?<ClubSquad roster={activeRoster} squad={squad} start={start}/>:
       squadError?<p role="alert">Squad data could not be loaded. <button className="fm-btn" onClick={()=>setSquadError(false)}>Retry</button></p>:(squadKind||evidenceAvailable)&&db?<p role="status">Loading squad…</p>:<p className="text-xs text-muted">{!data?"Checking availability…":"No additional dated squad available. No players inferred."}</p>}</>}
-    {section==='Fixtures'&&<>
-      <select className="fm-control min-w-0 max-w-full" aria-label="Filter profile fixtures by competition"
-        value={competition} onChange={e=>{setCompetition(e.target.value);setLimit(10)}}>
-        <option value="">All competitions</option>
-        {competitions.map(code=><option key={code} value={code}>{record.title(code)}</option>)}
-      </select>
-      <h3 className="font-bold">Upcoming fixtures</h3>{fixtureRows(upcoming.slice(0,limit))}<h3 className="font-bold">Previous results</h3>{fixtureRows(played.slice(0,limit))}
-      {Math.max(upcoming.length,played.length)>limit&&<button type="button" className="fm-btn" onClick={()=>setLimit(n=>n+10)}>Show more fixtures and results</button>}</>}
-    {selected&&<ProfileMatch fixture={selected.fixture} edition={selected.edition} state={record.state}
-      close={()=>setSelected(undefined)}
-      blocked={!!selected.fixture.firstLeg&&!selected.edition.fixtures.find(f=>f.id===selected.fixture.firstLeg)?.score}/>}
+    {section==='Fixtures'&&<Schedule id={club.id} record={record} today={timeline?.date} data={data?.data} open={setSelected}/>}
+    {edition&&fixture&&<ProfileMatch fixture={fixture} edition={edition} state={record.state} busy={scope.busy}
+      close={()=>select(undefined)} {...matchControls(edition,fixture,record.state,active?scope.act:undefined)}/>}
     {section==='History'&&<><h3 className="font-bold">Honours in this timeline</h3>{record.honours.length?<ul>{record.honours.map(e=><li key={e.competition+'/'+e.season}>{record.title(e.competition)} · {e.season}</li>)}</ul>:<p className="text-xs text-muted">No completed titles recorded in this timeline.</p>}
       {profile?.history&&<section className="rounded bg-inset p-3 text-sm">
         <h3 className="font-bold">Historical league finishes</h3>

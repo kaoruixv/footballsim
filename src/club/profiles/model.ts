@@ -29,5 +29,5 @@ export function clubProfileRecord(timeline:ClubView|undefined,id:string){
   const current=leagues.filter(e=>latest.get(e.competition)===e.season);
   const honours=editions.filter(e=>e.complete&&e.champion===id);
   const coefficients=timeline?coefficientView(packs,state):undefined;
-  return {title,played,upcoming,rows,leagues,current,honours,coefficients,state,packs};
+  return {editions,latest,title,played,upcoming,rows,leagues,current,honours,coefficients,state,packs};
 }

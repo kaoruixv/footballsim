@@ -16,6 +16,8 @@ try{
    await p.route('**/*',route=>new URL(route.request().url()).hostname==='127.0.0.1'?route.continue():route.abort());
    const click=name=>p.getByRole('button',{name,exact:typeof name==='string'}).first().click();
    const fits=async()=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),width+'px page overflow');
+   const scheme=[320,1280].includes(width)?'light':'dark'
+   await p.addInitScript(value=>localStorage.setItem('chronicle-pitch-theme',value),scheme)
    await p.goto(`http://127.0.0.1:${server.httpServer.address().port}/`);
    await p.getByRole('navigation',{name:'Game mode'}).getByRole('button',{name:'Clubs',exact:true}).click();
    await p.getByLabel('Search competitions').fill('Arsenal');
@@ -76,11 +78,21 @@ try{
    await fits();
    await profile.getByRole('button',{name:'Back to squad'}).click();
    await profile.getByRole('button',{name:'Fixtures',exact:true}).click();
-   await profile.getByText('Previous results',{exact:true}).waitFor();await fits();
-   await profile.getByRole('button',{name:'Show more fixtures and results'}).click();
-   assert(await profile.locator('li').count()>10);
+   const schedule=profile.getByRole('region',{name:'Club schedule'})
+   await schedule.waitFor();await fits()
+   assert.equal(await p.locator('html').getAttribute('data-theme'),scheme)
+   assert(await profile.getByLabel('Fixture season').isVisible())
+   assert(await schedule.locator('li').count()>10)
+   assert(await schedule.locator('h3').count()>1)
+   assert(await schedule.locator('[data-next]').evaluate(el=>el.closest('[role=region]').scrollTop>0))
+   if(process.env.QA_DIR)await schedule.screenshot({path:process.env.QA_DIR+'/profile-schedule-'+width+'.png'})
+   assert(await schedule.locator('[data-next] .club-schedule-row>span:first-child').evaluate(el=>el.clientHeight<24&&el.scrollWidth<=el.clientWidth))
+   const expand=schedule.getByRole('button',{name:/Fixture information/}).first()
+   await expand.click()
+   assert.equal(await expand.getAttribute('aria-expanded'),'true')
    if((await profile.getAttribute('aria-label'))?.includes('Arsenal'))
-     await profile.getByRole('link',{name:/Emirates Stadium/}).first().waitFor();
+     assert(await schedule.getByRole('link',{name:/Emirates Stadium/,includeHidden:true}).count()>0)
+   await fits()
    const competition=profile.getByLabel('Filter profile fixtures by competition');
    await competition.selectOption('ENG.1');
    await inspectMatch();
@@ -88,6 +100,23 @@ try{
    await profile.getByRole('button',{name:'History',exact:true}).click();
    await profile.getByText('League season results',{exact:true}).waitFor();
    await profile.getByRole('img',{name:'League position by recorded match date'}).waitFor();await fits();
+   await profile.getByLabel('Compare clubs').selectOption({index:1})
+   const chart=profile.locator('svg.league-chart')
+   assert.equal(await chart.locator('g path[stroke-linejoin]').count(),2)
+   assert(await chart.locator('[data-zone=RELEGATED]').count()>0)
+   const selected=profile.getByRole('region',{name:'Selected date'})
+   const latest=await selected.innerText()
+   const box=await chart.boundingBox()
+   if(width<600)await chart.tap({position:{x:box.width*.13,y:30}})
+   else await chart.hover({position:{x:box.width*.13,y:30}})
+   assert.notEqual(await selected.innerText(),latest)
+   if(process.env.QA_DIR)await chart.locator('..').screenshot({path:process.env.QA_DIR+'/profile-history-'+width+'.png'})
+   await profile.getByRole('button',{name:'Points',exact:true}).click()
+   await profile.getByRole('img',{name:'League points by recorded match date'}).waitFor()
+   await profile.getByRole('button',{name:'Elo',exact:true}).click()
+   await profile.getByText('No saved Elo checkpoints for this season.').waitFor()
+   await fits()
+   assert(await profile.locator('.club-profile').evaluate(el=>el.scrollWidth<=el.clientWidth+1))
    await profile.getByRole('button',{name:'Stadium',exact:true}).click();
    await profile.getByText('Sourced ground history',{exact:true}).waitFor();
    assert(profileRequests.length>0);assert.equal(await profile.getByText('Elo',{exact:true}).count(),0);
@@ -165,6 +194,49 @@ try{
    await p.getByText('Saved · Revision 7',{exact:true}).waitFor()
    assert.equal(await clock.getAttribute('datetime'),'2026-01-04')
    await fits()
+   // Profile controls must act on live data, even after the result changes.
+   await nav.getByRole('button',{name:'Club competitions'}).click()
+   await tab.getByRole('button',{name:'Table',exact:true}).click()
+   await opener.click()
+   await profile.getByRole('button',{name:'Fixtures',exact:true}).click()
+   const next=schedule.locator('[data-next] .club-schedule-row')
+   await next.waitFor()
+   const opponent=(await next.getAttribute('aria-label')).split(' · ')[1]
+   await next.click()
+   await centre.getByRole('button',{name:'Sim Match',exact:true}).click()
+   await p.getByText('Saved · Revision 8',{exact:true}).waitFor()
+   await centre.getByRole('button',{name:'Edit result',exact:true}).click()
+   await centre.getByLabel('Home goals').fill('9')
+   await centre.getByLabel('Away goals').fill('0')
+   await centre.getByRole('button',{name:'Save score'}).click()
+   await p.getByText('Saved · Revision 9',{exact:true}).waitFor()
+   await centre.getByRole('button',{name:'Close match centre'}).click()
+   const updated=schedule.locator('.club-schedule-row').filter({hasText:opponent}).filter({hasText:/9–0|0–9/})
+   assert.equal(await updated.count(),1)
+   await profile.getByRole('button',{name:'History',exact:true}).click()
+   assert.match(await selected.innerText(),/9–0/)
+   await profile.getByRole('button',{name:'Elo',exact:true}).click()
+   await profile.getByRole('img',{name:'League elo by recorded match date'}).waitFor()
+   assert.match(await selected.innerText(),/\d+\.\d Elo/)
+   await fits()
+   if(width===320||width===1440){
+     const previous=await profile.getByLabel('Position history season').inputValue()
+     const club=await opener.getAttribute('aria-label')
+     await p.keyboard.press('Escape')
+     await profile.waitFor({state:'hidden'})
+     await click('+1 Season')
+     await p.getByText('Saved · Revision 10',{exact:true}).waitFor({timeout:120000})
+     await p.locator('.club-standings:visible').getByRole('button',{name:club,exact:true}).first().click()
+     await profile.getByRole('button',{name:'History',exact:true}).click()
+     await profile.getByLabel('Position history season').selectOption(previous)
+     await profile.getByRole('img',{name:'League position by recorded match date'}).waitFor()
+     await profile.getByRole('button',{name:'Fixtures',exact:true}).click()
+     await profile.getByLabel('Fixture season').selectOption(previous.split('/')[1])
+     assert.equal(await updated.count(),1)
+     assert.equal(await schedule.locator('[data-next]').count(),0)
+     await inspectMatch()
+     await fits()
+   }
    assert.deepEqual(errors,[]);
    console.log(width+'px · club shell, form, crests, match centre, edit, rankings, settings, schedule and playback passed');
   }finally{await context.close()}

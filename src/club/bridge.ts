@@ -179,8 +179,8 @@ export function preview(pack:Pack, edits:Record<string,Score>):Edition {
       adjust(r.home,r.hg,r.ag,score.hg,score.ag);
       adjust(r.away,r.ag,r.hg,score.ag,score.hg);
     }
-    return {id,home:r.home,away:r.away,date:r.date,counts:r.counts,
-      source:score?'edited':'historical',score:score??{hg:r.hg,ag:r.ag}};
+    return {id,home:r.home,away:r.away,date:r.date,counts:r.counts,round:r.round,
+      source:score?'edited':'historical',score:score??{hg:r.hg,ag:r.ag,regulation:r.regulation,kicks:r.kicks}};
   });
   for (const f of pack.scheduled??[]) {
     fixtures.push({...f,publishedPairing:true,publishedDate:pack.opening?.provisional.includes(f.home+'/'+f.away)?undefined:true,counts:true,source:'scheduled',id:matchId(key,[f.round,f.home,f.away].join('-'))});

@@ -312,5 +312,43 @@ try{
  assert.equal(prior.positions[ids[1]],1)
  assert.equal(prior.positions[ids[3]],3)
  assert.equal(positionSnapshots(split,fakePack,state).at(-1).positions[ids[3]],3)
+ // Date order, games in hand, and administrative changes are independent
+ // of the source matchday number. Playoff scores do not enter the trace.
+ const roll=positionSnapshots(split,fakePack,state)
+ assert.equal(roll[1].points[ids[0]],0)
+ assert.equal(roll[1].points[ids[1]],3)
+ assert.equal(roll[1].played[ids[1]],1)
+ const delayed={...games[1],date:'2031-08-04',round:1,originalDate:'2031-08-01'}
+ const after={...split,splits:undefined,fixtures:[delayed,{...games[0],round:1},
+   game('po','promotion-final','2031-08-06',ids[1],ids[3],8,0)],
+   table:ids.map(club=>({club,played:1,points:club===ids[0]?1:club===ids[2]?3:0}))}
+ const historyPack={...fakePack,deductions:[{knownBy:'2031-08-02',club:ids[0],delta:-2}]}
+ const daily=positionSnapshots(after,historyPack,state)
+ assert.deepEqual(daily.map(s=>s.date),['2031-08-01','2031-08-02','2031-08-04'])
+ assert.deepEqual(daily.map(s=>s.points[ids[0]]),[3,1,1])
+ assert.deepEqual(daily.map(s=>s.played[ids[2]]),[0,0,1])
+ assert.deepEqual(daily[1].games,[])
+ assert.equal(daily[2].games[0].round,1)
+ assert.deepEqual(positionSnapshots({...after,fixtures:[delayed]},historyPack,state),[])
+ const {eloPoints}=await server.ssrLoadModule('/src/club/profiles/LeagueHistory.tsx')
+ const ledger=['2031-01-01','2031-07-01','2032-01-01','2032-07-01','2033-01-01'].map((date,i)=>({date,changes:{[ids[0]]:{after:1400+i}}}))
+ const checkpoints=eloPoints(after,daily,{ratingHistory:ledger})
+ assert.deepEqual(checkpoints.map(p=>p.values[ids[0]]),[1401,1402,1403])
+ assert.equal(checkpoints[0].values[ids[1]],undefined)
+ assert.equal(checkpoints[0].league,undefined)
+ assert.equal(checkpoints[1].league.date,delayed.date)
+ const {matchSummary}=await server.ssrLoadModule('/src/club/profiles/Schedule.tsx')
+ const leg={...games[0],score:{hg:2,ag:1}}
+ const tie={...leg,home:leg.away,away:leg.home,id:'return',firstLeg:leg.id,score:{hg:1,ag:0,regulation:[1,0],kicks:[3,4]}}
+ const readMatch=fixture=>matchSummary(leg.home,{edition:{...after,fixtures:[leg,fixture]},fixture})
+ assert.equal(readMatch(tie).extras,'AET · Pens 4–3 · Agg 2–2')
+ assert.equal(readMatch(tie).venue,'A')
+ assert.equal(readMatch(tie).result,'L')
+ assert.equal(readMatch({...tie,neutral:true}).venue,'N')
+ assert.equal(readMatch({...leg,score:undefined,counts:false}).status,'Cancelled')
+ assert.equal(readMatch({...leg,counts:false}).status,'Annulled')
+ assert.equal(readMatch({...leg,score:undefined}).status,'Upcoming')
+ assert.equal(readMatch({...leg,score:undefined,originalDate:'2031-07-20'}).status,'Postponed')
+ assert.equal(readMatch({...leg,historicalUnknown:true}).score,undefined)
  console.log('Club table insights: cutoff, dynamic rank 10 allocation, position snapshots, arrows, provisional and confirmed status passed')
 }finally{await server.close()}

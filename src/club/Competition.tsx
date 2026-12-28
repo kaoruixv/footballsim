@@ -1,3 +1,4 @@
+import {matchControls} from './matchControls'
 import {movementFixture} from './playoffOutcomes'
 import {continental,cups} from '../engine/club/global/catalogue'
 import {useColumnSort} from '../components/ColumnSort'
@@ -40,7 +41,7 @@ type Props = {modes:React.ReactNode;national?:import('../types').TimelineState;t
 const tabs=['Overview','Table','Matches','Clubs','Stats','History'] as const;
 const CombinedNationalView=deferredView(()=>import('./CombinedNationalView').then(module=>module.CombinedNationalView));
 
-export function Competition(props:Props){return <CrestVersion.Provider value={props.timeline.database}><ClubProfileProvider db={props.db} timeline={props.timeline}><CompetitionWorkspace {...props}/></ClubProfileProvider></CrestVersion.Provider>}
+export function Competition(props:Props){return <CrestVersion.Provider value={props.timeline.database}><ClubProfileProvider act={props.act} busy={props.busy} db={props.db} timeline={props.timeline}><CompetitionWorkspace {...props}/></ClubProfileProvider></CrestVersion.Provider>}
 
 function CompetitionWorkspace({modes,national,timelineId,timeline:t,openNational,closeNational,nationalContent,playNational,loadWorkshop,db,busy,back,fork,act}:Props) {
   const {packs,simulation}=t.snapshot;
@@ -421,13 +422,8 @@ export function Matches({edition:e,state,detailed,act,playable,focus,busy,editor
     </div>
     {selectedMatch&&legs.has(selectedMatch)&&(()=>{
       const f=legs.get(selectedMatch)!;
-      const blocked=!!f.firstLeg&&!legs.get(f.firstLeg)?.score;
       return <ClubMatchCentre editor={editor} key={f.id} fixture={f} edition={e} busy={busy} state={state} close={()=>setSelectedMatch('')}
-        initialEditing={openingMode==='edit'} initialWatch={openingMode==='watch'} blocked={blocked}
-        edit={act&&f.counts&&!f.historicalUnknown&&!blocked&&(!!f.score||playable)?score=>act({type:'edit',competition:e.competition,match:f.id,score}):undefined}
-        regenerate={act&&state&&f.score&&f.counts&&!f.historicalUnknown&&f.source!=='historical'&&f.date&&f.date>=(state.options.historicalCutoff??state.start)?
-          score=>act({type:'regenerate',competition:e.competition,season:e.season,match:f.id,score}):undefined}
-        play={act&&playable&&f.counts&&!f.score&&!f.historicalUnknown&&f.date?()=>act({type:'simulate',competition:e.competition,match:f.id}):undefined}/>;
+        initialEditing={openingMode==='edit'} initialWatch={openingMode==='watch'} {...matchControls(e,f,state,act,playable)}/>;
     })()}
     {limit<matches.length && <button className="fm-btn w-full" onClick={()=>setLimit(limit+40)}>Show more matches</button>}
   </div>;

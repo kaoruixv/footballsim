@@ -5,12 +5,12 @@ import {useProfileData} from './data';
 import {Modal} from '../../components/Modal';
 import {deferredView} from '../../components/deferredView';
 import {X} from 'lucide-react';
-import type {Club,ClubPreview,Start,Catalogue} from '../contract';
+import type {Command,Club,ClubPreview,Start,Catalogue} from '../contract';
 import type {ClubDatabase} from '../database';
 import type {ClubView} from '../calendarView';
 
 export type ProfileClub=Club|ClubPreview;
-export type ProfileScope={db?:ClubDatabase;timeline?:ClubView;start?:Start;competition?:string;competitionTitle?:string;association?:string;catalogue?:Catalogue};
+export type ProfileScope={busy?:boolean;act?:(command:Command)=>void;db?:ClubDatabase;timeline?:ClubView;start?:Start;competition?:string;competitionTitle?:string;association?:string;catalogue?:Catalogue};
 const Context=createContext<((club:ProfileClub)=>void)|undefined>(undefined);
 const ProfileBody=deferredView(()=>import('./ClubProfile').then(m=>m.ClubProfile));
 export function ClubProfileProvider({children,...scope}:ProfileScope&{children:ReactNode}){
@@ -26,7 +26,7 @@ export function ClubProfileProvider({children,...scope}:ProfileScope&{children:R
         <div className="flex min-w-0 items-center gap-3"><CrestVersion.Provider value={crestVersion}><Crest club={verifiedCrest&&club?{id:club.id,name:club.name,crest:verifiedCrest}:identity} size={48}/></CrestVersion.Provider><h2 className="min-w-0 break-words text-xl font-extrabold text-heading">{club.name}</h2></div>
         <button data-initial-focus aria-label="Close club profile" onClick={close}><X size={20}/></button>
       </header>
-      {/* Keep a read-only match opened from a profile from replacing its parent profile. */}
+      {/* Keep a match opened from a profile from replacing its parent profile. */}
       <Context.Provider value={undefined}>
         <ProfileBody key={club.id} club={club} scope={scope} data={data}/>
       </Context.Provider>

@@ -56,7 +56,7 @@ export type Fixture = {
   historicalUnknown?:true; publishedDate?:true; neutral?:boolean;
   players?:import('../engine/management').PlayerReport;
   id:string; home:string; away:string; originalDate?:string; date?:string; counts:boolean;
-  stage?:string; leg?:number; firstLeg?:string; winner?:string; deciding?:boolean; directKicks?:boolean; drawWinner?:string; noExtraTime?:boolean; tie?:string;
+  round?:number; stage?:string; leg?:number; firstLeg?:string; winner?:string; deciding?:boolean; directKicks?:boolean; drawWinner?:string; noExtraTime?:boolean; tie?:string;
   kickoff?:import('../engine/club/types').Fixture['kickoff'];
   detail?:import('../engine/club/types').Fixture['detail'];
   score?:Score; source:'historical'|'edited'|'simulated'|'scheduled';
