@@ -259,7 +259,12 @@ export function tableMarks(e:Edition,pack:Pack|undefined,packs:Pack[],history:Se
   }
   const year=seasonYear(e.season)
   const finalAccess=!!state?.editions.some(x=>x.competition.startsWith('UEFA.')&&seasonYear(x.season)===year+1&&x.entries)
-  if(e.champion&&pack)put(e.champion,{label:'C',title:e.competition.startsWith('LVA.3.')?'Zone winner':'Champion',kind:'champion'})
+  if(e.periodChampions&&pack?.tier){
+    for(const id of new Set(Object.values(e.periodChampions)))if(id){
+      const opening=e.periodChampions.opening===id,closing=e.periodChampions.closing===id
+      put(id,{label:opening&&closing?'A/C':opening?'A':'C',title:opening&&closing?'Apertura and Clausura champion':opening?'Apertura champion':'Clausura champion',kind:'champion'})
+    }
+  }else if(e.champion&&pack)put(e.champion,{label:'C',title:e.competition.startsWith('LVA.3.')?'Zone winner':'Champion',kind:'champion'})
   for(const m of e.movements){
     if(m.kind==='qualification'){
       // Actual entry lists supersede domestic nominations, including cup and EPS adjustments.
@@ -303,7 +308,7 @@ export function tableMarks(e:Edition,pack:Pack|undefined,packs:Pack[],history:Se
   if(pack.tier===null)return marks
   const playoff=new Set(e.fixtures.filter(f=>f.stage?.startsWith('europe-')||f.stage==='play-in').flatMap(f=>[f.home,f.away]))
 
-  if(!e.champion&&!continental(e.competition))for(const [id,r] of clinched)if(r.worst===1)put(id,{label:'C',title:'Champion · mathematically secured',kind:'champion'})
+  if(!e.champion&&!e.periodChampions&&!continental(e.competition))for(const [id,r] of clinched)if(r.worst===1)put(id,{label:'C',title:'Champion · mathematically secured',kind:'champion'})
   // Only issued entries count. A projected pool, a nomination or a place in
   // a future pack does not establish admission. Annual AFC/CAF feeder leagues
   // feed the following July start, just as winter leagues do.

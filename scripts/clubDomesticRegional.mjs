@@ -11,7 +11,8 @@ globalThis.fetch=async url=>{
 try{
   const {ClubDatabase,validClub}=await server.ssrLoadModule('/src/club/database.ts')
   const {resolveSelection}=await server.ssrLoadModule('/src/club/bridge.ts')
-  const {create,apply,clubEngine,defaultDomesticVersion}=await server.ssrLoadModule('/src/engine/club/index.ts')
+  const {create,apply,clubEngine,defaultDomesticVersion,leaguePhases}=await server.ssrLoadModule('/src/engine/club/index.ts')
+  const {tableMarks}=await server.ssrLoadModule('/src/club/tableInsights.ts')
   const db=new ClubDatabase()
   const opts={domesticVersion:defaultDomesticVersion,domesticPolicy:'selective-v9',fixturePolicy:'future-template-v1'}
   const jan='2026-01-01',jul='2026-07-01'
@@ -59,6 +60,11 @@ try{
       const e=ed(end,'MEX.1',season),restored=season==='2025-26'
       assert(e.complete&&e.periodChampions.opening&&e.periodChampions.closing)
       assert.equal(e.champion,e.periodChampions.closing)
+      const {completedRounds,current}=leaguePhases(e)
+      const phases=[...completedRounds,current]
+      assert(phases.some(p=>p.label==='Apertura')&&phases.some(p=>p.label==='Clausura final'))
+      const marks=tableMarks(e,end.packs.find(p=>p.competition==='MEX.1'),end.packs,[],end)
+      for(const club of Object.values(e.periodChampions))assert(marks.get(club)?.some(m=>m.kind==='champion'))
       assert(e.table.every(r=>r.played===34))
       assert.equal(e.movements.length,0)
       for(const stage of restored?['closing']:['opening','closing']){

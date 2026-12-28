@@ -358,7 +358,7 @@ function History({editions,act,detailed,pack,packs,state,coefficients}:{editions
   if(!editions.length) return <p className="p-4">Completed seasons will appear here.</p>;
   return <>{editions.map(e=><div key={seasonId(e.competition,e.season)} className="border-b border-line">
     <button className="fm-btn m-3" aria-expanded={selected===e.season} onClick={()=>{setFocus(undefined);setSelected(selected===e.season?'':e.season)}}>
-      <CompetitionLogo code={e.competition} size={20}/>{e.season}</button>{e.champion&&<ClubLink club={e.clubs[e.champion]}/>}
+      <CompetitionLogo code={e.competition} size={20}/>{e.season}</button>{e.periodChampions?Object.entries(e.periodChampions).map(([period,id])=>id&&<span key={period} className="mr-3 inline-flex items-center gap-1 text-sm">{period==='opening'?'Apertura':'Clausura'} · <ClubLink club={e.clubs[id]}/></span>):e.champion&&<ClubLink club={e.clubs[e.champion]}/>}
     {selected===e.season && <>
       <p className="px-4 text-xs text-amber-ink">Editing an earlier season recalculates dependent results and places. Branch first to keep both histories.</p>
       <Table openFixture={f=>setFocus(last=>({id:f.id,request:(last?.request??0)+1}))} edition={e} pack={pack} packs={packs} state={state} coefficients={coefficients}/>
