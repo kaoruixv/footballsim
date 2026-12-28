@@ -1,10 +1,10 @@
 # Current project status (short handoff)
 
-## 1.5.1 maintenance audit · 2026-12-28
+## 1.5.1 integrated candidate · 2026-12-28
 
-- `codex/151-maintenance` from the 1.5.0 CI follow-up. Verified fix `7d0a265e`. Reproduced at 320px when closing a watched club fixture. The schedule now keeps the result in view as focus returns and still jumps to the next fixture on filter or calendar changes.
-- Targeted QA 14/14 fresh PASS at `7d0a265e` ([receipt](../qa-club-elo-table/browser-divLOU/receipt.json)). Includes Watch Match through report and return at 320/390/1280/1440, save recovery, mobile reload, both combined starts and V8 replay hashes. Save and playback checks reproduced no other failures.
-- Profile comparisons and playback ports already present. Keep dated admission and format holds pending evidence. Next scope any further verified carryovers before version/changelog freeze and full release QA. Local branch only.
+- `codex/151-maintenance` on 1.5.0 CI follow-up. Watch Match return (7d0a265e), fixture replay and progress (41774f51), CAF qualification regression, generated roster requests and versioned Russian Cup field (through 8eccde6e). Preserve older draws. Regional datasets remain subject to dated membership, licence and rights holds.
+- 1.5.1 picker (06e08667 through 52f34187) groups flags and country lists under six confederations and FIFA. Regional Quick add and collapsible parallel divisions keep per-competition values. Selecting a country via search keeps it available after clearing filters.
+- Earlier Watch Match audit 14/14. Chrome advanced all 386 July playable competitions to 2027-07-01 and reopened the save at 06e08667. Initial full run exposed collapsed England after search. Corrected clubBrowser passed at 52f34187. Final picker build and launcher passed 320/390/1280 px across both dates and modes, including Serie C full/partial selection and re-add. Next run and verify the full receipt on the clean candidate. No publication.
 
 ## CI evidence reuse and bounded checkout · 2026-12-28
 

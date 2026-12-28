@@ -126,7 +126,14 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
     }));
   },[data,anchor]);
   const selected=useMemo(()=>entries.filter(e=>settings[e.competition]),[entries,settings]);
+  // Keep the open list available for picking a replacement after removing
+  // its last selected competition.
+  function keepOpen(competition:string) {
+    const code=competition.split('.')[0];
+    setExpanded(previous=>({...previous,[code]:true}));
+  }
   function select(code:string, level?:Level) {
+    if(!level)keepOpen(code);
     const next={...settings};
     if (level) next[code]=isFeederOnly(code)?'database-only':level;
     else if(isEuropean(code)){
@@ -280,6 +287,7 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
     const count=items.filter(e=>settings[e.competition]).length;
     const complete=count===items.length;
     function toggleGroup(){
+      if(complete)keepOpen(items[0].competition);
       const next={...settings};
       for(const {competition} of items){
         if(complete)delete next[competition];
