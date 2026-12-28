@@ -1,7 +1,7 @@
 import type {ActivePlayer,PlayerPosition} from '../../types'
 import type {Evidence,Squad} from '../../club/contract'
 import {assignRoles,fitsRole} from '../roleAssignment'
-import {roleGrids,gridRole,validGrid,eraFormations,fallbackShapes,supportsFormation,variation,recover,type Form,type TeamPlan} from '../management'
+import {roleGrids,gridRole,validGrid,eraFormations,fallbackShapes,supportsFormation,variation,type Form,type TeamPlan} from '../management'
 
 export type RealRosters=Record<string,ActivePlayer[]>
 
@@ -47,7 +47,7 @@ const unique=(rows:ActivePlayer[])=>{
 }
 function eligiblePlayers(roster:readonly ActivePlayer[],plan:TeamPlan,day:number,form:Form){
   return unique(roster.filter(p=>p.isReal&&!plan.omitted?.includes(p.id)&&
-    !recover(form[p.id],day).ban&&recover(form[p.id],day).until<=day))
+    !form[p.id]?.ban&&(!form[p.id]||form[p.id].until<=day)))
 }
 export function enoughRealPlayers(roster:readonly ActivePlayer[],plan:TeamPlan={},day=0,form:Form={},year=2026,naturalOnly=true,extended=false){
   const eligible=eligiblePlayers(roster,plan,day,form)

@@ -30,6 +30,8 @@ export function configure(state:State,cmd:Extract<Command,{type:'manage'}>):Stat
 
 type Args=Parameters<typeof playMatch>
 type Entry={args:Args;settled?:Fixture;plans:Coaching['log'][string]}
+type Replay={index:number;signature:string;homePrior?:string;awayPrior?:string}
+export type ProjectionCache={fixtures:Map<string,Fixture>;inputs:Map<string,Replay>}
 type Build=(input:Inputs,play:typeof playMatch)=>State
 
 // Only recorded, countable fixtures played in this save serve suspensions.
@@ -47,7 +49,7 @@ function loadFixture(form:Form,key:string,day:number,id:string,f:Fixture,banServ
 // Discover the affected fixtures, replay their player loads in play order,
 // then feed their scores back through the unchanged competition builder.
 // A changed draw may expose another round, so stop only at stable inputs.
-export function managedProjection(input:Inputs,previous:State|undefined,build:Build,strictReplay=true,prediction?:Map<string,Fixture>,report?:ReportProgress) {
+export function managedProjection(input:Inputs,previous:State|undefined,build:Build,strictReplay=true,prediction?:ProjectionCache,report?:ReportProgress) {
   const modern=usesMatchDynamics(input.options.scoringPolicy)
   const coach:Coaching=input.options.coaching??{teams:{},log:{},enabled:false}
   check(typeof coach.enabled==='boolean'&&coach.log&&coach.teams&&!Array.isArray(coach.log)&&!Array.isArray(coach.teams),'Invalid management settings')
@@ -72,10 +74,9 @@ export function managedProjection(input:Inputs,previous:State|undefined,build:Bu
   if(modern)windows.forEach((batch,i)=>{
     for(const key of batch.matches)recorded.set(key,i)
   })
-  const cached=prediction??new Map<string,Fixture>()
+  const cached=prediction?.fixtures??new Map<string,Fixture>()
   const canReuse=modern&&!input.options.coaching&&!windows.length
-  type Replay={index:number;signature:string;homePrior?:string;awayPrior?:string}
-  let prior=new Map<string,Replay>()
+  let prior=prediction?.inputs??new Map<string,Replay>()
   const emptyPlans={}
   for(let pass=0;pass<128;pass++){
     const pending=new Map<string,Entry>()
@@ -98,7 +99,12 @@ export function managedProjection(input:Inputs,previous:State|undefined,build:Bu
       // slot after a table settles. The two legs must carry the same draw.
       if(hit&&hit.home===f.home&&hit.away===f.away&&hit.date===f.date&&
         hit.tie===f.tie&&hit.firstLeg===f.firstLeg)return hit
-      // Only provisional. A fixed return score may require a different first leg.
+      // A provisional pairing only needs a score to expose the next round.
+      // Every new pairing is resolved with its full squads in kickoff order.
+      if(prediction&&!args[7]&&args[4]?.realRosters?.[f.home]?.length&&args[4].realRosters[f.away]?.length)
+        return playMatch(f,args[1],args[2],key,args[4],false,args[6],undefined,
+          {teams:{},forms:{},day:dateDay(f.date),teamOnly:true})
+      // A fixed return score may require a different first leg.
       return playMatch(f,args[1],args[2],key,args[4],detailed,args[6],args[7])
     })
     // The dependency builder visits competitions separately. The replay
@@ -159,10 +165,19 @@ export function managedProjection(input:Inputs,previous:State|undefined,build:Bu
       const {formationLog:_,...rest}=coach
       return {...next,options:{...input.options,coaching:{...rest,log,...Object.keys(formationLog).length?{formationLog}:{}}}}
     }
+    if(prediction)prediction.inputs=replay
     prior=replay
-    // Rebuild availability, suspensions and morale even for reused reports.
+    // Rebuild prior loads only for clubs with an unresolved kickoff.
+    // The full settled fixture still goes back to the competition builder.
     cached.clear()
-    resolveGames(input,pending,keys,cached,coach,opening,recorded,report)
+    const affected=canReuse&&changed.size<last.size?keys.filter(key=>{
+      const entry=pending.get(key)!
+      const f=entry.args[0]
+      if(!entry.settled||changed.has(f.home)||changed.has(f.away))return true
+      cached.set(key,entry.settled)
+      return false
+    }):keys
+    resolveGames(input,pending,affected,cached,coach,opening,recorded,report)
   }
   throw new Error('Club player replay did not converge')
 }
