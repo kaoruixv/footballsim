@@ -358,7 +358,7 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
             <div className="association-grid">
               {countries.map(({code,items,nation,count})=>{
                 const europe=code==='UEFA';
-                const open=expanded[code]??filtered;
+                const open=expanded[code]??(filtered||count>0);
                 return <section className="country-group" key={code} data-association={code}>
                   <button type="button" className="country-heading" aria-expanded={open} aria-controls={'competitions-'+code}
                     onClick={()=>setExpanded(previous=>({...previous,[code]:!open}))}>

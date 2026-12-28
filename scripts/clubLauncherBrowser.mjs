@@ -127,7 +127,8 @@ try {
       await click('Clear filters')
       if(width<600)await click('Review (1)')
       await p.locator('.selection-row select').selectOption('detailed')
-      await hit(p.locator('[aria-controls="competitions-ENG"]'))
+      assert.equal(await p.locator('[aria-controls="competitions-ENG"]').getAttribute('aria-expanded'),'true',
+        'Clearing filters must reopen the selected association')
       await england.locator('[data-competition="ENG.2"]').getByText(/Background/).waitFor()
       assert.equal(await p.locator('.selection-row').count(),1)
       await click(/^Add ENG\.2 /)
