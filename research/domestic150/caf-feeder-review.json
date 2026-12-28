@@ -1,5 +1,5 @@
 {
-  "activation": "January Ghana and Egypt groups reviewed and active as feeder-only pools; later registrations and licences staged.",
+  "activation": "Reviewed January and July feeder fields are active only at agreed depths; later registrations and licences staged.",
   "Egypt": {
     "competition": "egy_t3",
     "2025/26": {
@@ -125,10 +125,12 @@
   "Morocco": {
     "competition": "mar_t3",
     "route": "Two direct plus two survival challenges; preserve actual confirmed promotions separately",
-    "gate": "All 16 January members corroborated by September first-round report; two direct plus two survival challenges via feeder-only pool. July professional fields and third-tier registration held.",
+    "gate": "All 16 January members corroborated by September first-round report; two direct plus two survival challenges via feeder-only pool. July professional fields and third-tier registration held. Top flight concluded July 5, after July 1; final relegations and survival play-offs unavailable at cutoff.",
     "sources": [
       "https://www.golsport.net/2025/09/28/النتائج-الكاملة-للجولة-الأولى-من-بطول/",
-      "https://lopinion.ma/fr/sport/newsroom/lnfa--systeme-revise-pour-la-saison-2025-2026_a83595"
+      "https://lopinion.ma/fr/sport/newsroom/lnfa--systeme-revise-pour-la-saison-2025-2026_a83595",
+      "https://snrtnews.com/article/154545",
+      "https://medias24.com/2026/07/05/botola-le-mas-champion-du-maroc-41-ans-apres-son-dernier-sacre-1716539/"
     ]
   },
   "Tunisia": {
@@ -146,10 +148,18 @@
   "South Africa": {
     "competition": "rsa_t3",
     "route": "Nine provincial champions; national playoffs; two finalists enter NFD",
-    "gate": "I1 now has 197 January/204 July placements, regional disputes and registration status remain; July second-tier fixtures published July 29 with status transactions; do not backdate",
+    "gate": "July NFD sporting field decided June 13; Leicesterford replaces erroneous JDR registration (not identity merge). January all 16 streams / 199 clubs: 197 latest I1 placements plus Mathaithai and Sivutsa (withdrawal/absence from retrospective tables); September Alabama Leeds replaces speculative GM5 registration until dated transfer evidence. KZN Ditlou distinct I1 ID from cloud handoff. Nine provincial champions, three national pools, best runner-up and two semifinal winners projected; current geography and returned feeder origin; explicit ineligibility holds. July regional draws remain held.",
     "sources": [
       "https://farpost.co.za/2026/06/06/nwu-and-hope-fc-secure-mfc-promotion/",
-      "https://farpost.co.za/2026/07/29/nfd-fixtures-released-new-club-name-confirmed-and-status-deal-collapses/"
+      "https://farpost.co.za/2026/07/29/nfd-fixtures-released-new-club-name-confirmed-and-status-deal-collapses/",
+      "https://leicesterfordcity.co.za/six-new-names-as-psl-release-first-division-draft-fixtures/",
+      "https://farpost.co.za/2026/05/26/abc-motsepe-league-national-playoffs-draw-confirmed-3/",
+      "https://farpost.co.za/2026/06/04/abc-motsepe-league-national-playoffs-semi-finalists-confirmed-2/",
+      "https://leicesterfordcity.co.za/new-season-new-psl-club-new-home-ground/",
+      "https://casricstars.com/history/",
+      "https://sekhukhuneunitedfc.co.za/club-announcement-official-relocation-of-sekhukhune-united-fc-to-limpopo-province/",
+      "https://thebeesfc.com/stadium/",
+      "https://lerumolionsfc.co.za/"
     ]
   },
   "Angola": {
@@ -163,9 +173,11 @@
   "Tanzania": {
     "competition": "tan_t2",
     "route": "Two direct; two lower contenders and two upper survival contenders play separate ties then final",
-    "gate": "July decisive playoff completed July 16; do not import later-known participant. Tier-two field not dated",
+    "gate": "January all 16 membership IDs corroborated by official pre-anchor matches; Championship pool only. Two direct and possible third via played two-legged upper survival ties, lower qualifier seeded. July playoff completed July 16; July field held.",
     "sources": [
-      "https://www.therespondents.co.tz/2026/07/mbeya-city-retain-premier-league-status.html"
+      "https://www.therespondents.co.tz/2026/07/mbeya-city-retain-premier-league-status.html",
+      "https://ligikuu.co.tz/championship-league/season-2025-2026/",
+      "https://www.ligikuu.co.tz/wp-content/uploads/2026/01/KANUNI-CHAMPIONSHIP-20252026.pdf"
     ]
   }
 }

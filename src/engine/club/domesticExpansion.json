@@ -2910,6 +2910,363 @@
       "tier": 2,
       "title": "Division One League – Zone 3"
     },
+    "HKG.1": {
+      "associationName": "Hong Kong",
+      "clubs": [
+        {
+          "association": "HKG",
+          "id": "106d0e0f68eba26775dd",
+          "name": "Kitchee"
+        },
+        {
+          "association": "HKG",
+          "id": "38ed3190c507ed42931d",
+          "name": "Kowloon City"
+        },
+        {
+          "association": "HKG",
+          "id": "4f6f16d3d1d732427451",
+          "name": "Rangers"
+        },
+        {
+          "association": "HKG",
+          "id": "618dfb1208b13473a3fa",
+          "name": "HKFC"
+        },
+        {
+          "association": "HKG",
+          "id": "6924c1fe7072496477a7",
+          "name": "Lee Man"
+        },
+        {
+          "association": "HKG",
+          "id": "6ff80b730316f9f22f45",
+          "name": "Southern"
+        },
+        {
+          "association": "HKG",
+          "id": "a9fc116eace823a52706",
+          "name": "Tai Po FC"
+        },
+        {
+          "association": "HKG",
+          "id": "b2e2e7cdd18fc15991c7",
+          "name": "North District"
+        },
+        {
+          "association": "HKG",
+          "id": "cc355022df7c80e3adc1",
+          "name": "Eastern"
+        },
+        {
+          "association": "HKG",
+          "id": "f5e9c48915c62d60896e",
+          "name": "Eastern District"
+        }
+      ],
+      "code": "HKG.1",
+      "expected": 10,
+      "knownBy": "2025-08-29",
+      "note": "18 home-away games plus four in title/challenging groups. No inferred automatic admission from First Division. Opening scores unavailable; future dates and subsequent regulations projected.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-24",
+        "legs": 2,
+        "opens": "08-29",
+        "provisional": true,
+        "size": 10,
+        "split": {
+          "carry": "full",
+          "legs": 1,
+          "sizes": [
+            5,
+            5
+          ]
+        }
+      },
+      "season": "2025-26",
+      "sourceCompetition": "hkg_premier",
+      "sources": [
+        "https://www.hkfa.com/en/news/latest-news/21938/detail"
+      ],
+      "tier": 1,
+      "title": "Hong Kong Premier League"
+    },
+    "IDN.1": {
+      "associationName": "Indonesia",
+      "clubs": [
+        {
+          "association": "IDN",
+          "id": "0b2f0e84bc8c2775830a",
+          "name": "Persebaya"
+        },
+        {
+          "association": "IDN",
+          "id": "3f7d7d8c75222d85941d",
+          "name": "Bali United"
+        },
+        {
+          "association": "IDN",
+          "id": "4406ab864a542adf37fe",
+          "name": "Semen Padang"
+        },
+        {
+          "association": "IDN",
+          "id": "4aa029957ea79cf14ce4",
+          "name": "PSM"
+        },
+        {
+          "association": "IDN",
+          "id": "51dd1a422c02ef06c719",
+          "name": "Malut United"
+        },
+        {
+          "association": "IDN",
+          "id": "614649f8fabf0ba69931",
+          "name": "Dewa United FC"
+        },
+        {
+          "association": "IDN",
+          "id": "6550da31670cfb7232d4",
+          "name": "Persija"
+        },
+        {
+          "association": "IDN",
+          "id": "65c4990687fce2e1ef3e",
+          "name": "PSBS"
+        },
+        {
+          "association": "IDN",
+          "id": "697b8793802adfc60b12",
+          "name": "Persita"
+        },
+        {
+          "association": "IDN",
+          "id": "7a8bd62da7e8f162f280",
+          "name": "Persis"
+        },
+        {
+          "association": "IDN",
+          "id": "88593a4e191a43ca4f6d",
+          "name": "Persijap"
+        },
+        {
+          "association": "IDN",
+          "id": "98ca19522510bffbe699",
+          "name": "Arema"
+        },
+        {
+          "association": "IDN",
+          "id": "a1b6495b0264d739c4f5",
+          "name": "Borneo Samarinda"
+        },
+        {
+          "association": "IDN",
+          "id": "a821da474aee68e29d37",
+          "name": "Madura United"
+        },
+        {
+          "association": "IDN",
+          "id": "b5fb7fb77181c2ea8d69",
+          "name": "PSIM"
+        },
+        {
+          "association": "IDN",
+          "id": "d28f61e038e11571f097",
+          "name": "Persib Bandung"
+        },
+        {
+          "association": "IDN",
+          "id": "f48f945b8c220f0558b5",
+          "name": "Persik"
+        },
+        {
+          "association": "IDN",
+          "id": "f9c912580d84ff332ee5",
+          "name": "Bhayangkara Presisi"
+        }
+      ],
+      "code": "IDN.1",
+      "expected": 18,
+      "knownBy": "2025-09-01",
+      "note": "18 registered clubs, three relegations when Championship active. Opening scores unavailable; future dates and subsequent regulations projected.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-23",
+        "legs": 2,
+        "opens": "08-08",
+        "provisional": true,
+        "size": 18
+      },
+      "season": "2025-26",
+      "sourceCompetition": "idn_super",
+      "sources": [
+        "https://assets.ligaindonesiabaru.com/uploads/files/eng-_-competition-regulation-super-league-2025-26.pdf",
+        "https://www.ligaindonesiabaru.com/news/detail/-jadwal-lengkap-pekan-1-bri-super-league-2025-26--tiga-tim-promosi-buka-musim-baru"
+      ],
+      "tier": 1,
+      "title": "Indonesia Super League"
+    },
+    "IDN.2.1": {
+      "associationName": "Indonesia",
+      "clubs": [
+        {
+          "association": "IDN",
+          "id": "1980eea3b65ee436163f",
+          "name": "PSPS"
+        },
+        {
+          "association": "IDN",
+          "id": "3d9efa283f2bc8d64818",
+          "name": "Persekat"
+        },
+        {
+          "association": "IDN",
+          "id": "4a852fb34441b212304a",
+          "name": "Bekasi City"
+        },
+        {
+          "association": "IDN",
+          "id": "524098941c6d6c44b08a",
+          "name": "Garudayaksa"
+        },
+        {
+          "association": "IDN",
+          "id": "745d3743bc8a16c89f02",
+          "name": "Persiraja"
+        },
+        {
+          "association": "IDN",
+          "id": "934a79c8f84cf07eb140",
+          "name": "PSMS"
+        },
+        {
+          "association": "IDN",
+          "id": "b42a8209fb16bef6bd45",
+          "name": "Sumsel United"
+        },
+        {
+          "association": "IDN",
+          "id": "c948bac88920799aff99",
+          "name": "Sriwijaya"
+        },
+        {
+          "association": "IDN",
+          "id": "cdb0bbc5ac99cf01373b",
+          "name": "Persikad"
+        },
+        {
+          "association": "IDN",
+          "id": "fc378e0df3368dbe5397",
+          "name": "Adhyaksa Banten"
+        }
+      ],
+      "code": "IDN.2.1",
+      "expected": 10,
+      "knownBy": "2025-09-01",
+      "note": "Two groups, winners directly up, runners-up compete for third place; final between group winners. Third-pass home allocation based on second-pass ranking. Lower regional admission held. Opening scores unavailable; future dates and subsequent regulations projected.",
+      "rule": {
+        "calendar": "winter",
+        "championship": "indonesiaTriple",
+        "closes": "05-02",
+        "legs": 3,
+        "opens": "09-13",
+        "promotion": {
+          "automatic": 1,
+          "combined": "afcGroupRunners",
+          "to": "IDN.1"
+        },
+        "provisional": true,
+        "size": 10
+      },
+      "season": "2025-26",
+      "sourceCompetition": "idn_championship",
+      "sources": [
+        "https://assets.ligaindonesiabaru.com/uploads/files/regulasi-pegadaian-championship-2025-26.pdf"
+      ],
+      "tier": 2,
+      "title": "Championship — Group 1"
+    },
+    "IDN.2.2": {
+      "associationName": "Indonesia",
+      "clubs": [
+        {
+          "association": "IDN",
+          "id": "288f4c6707f9f900844d",
+          "name": "Persipura"
+        },
+        {
+          "association": "IDN",
+          "id": "2e9d6ccf3707beca22cf",
+          "name": "Persiku"
+        },
+        {
+          "association": "IDN",
+          "id": "3af034899b3d927b664b",
+          "name": "Deltras"
+        },
+        {
+          "association": "IDN",
+          "id": "3ef4ce3cef64ae29c828",
+          "name": "PSS"
+        },
+        {
+          "association": "IDN",
+          "id": "545610eb173ff6764619",
+          "name": "Kendal Tornado"
+        },
+        {
+          "association": "IDN",
+          "id": "daa1d544a8bd7e4a04e8",
+          "name": "Persiba"
+        },
+        {
+          "association": "IDN",
+          "id": "e0528da532c848dc13de",
+          "name": "PSIS"
+        },
+        {
+          "association": "IDN",
+          "id": "e30ef22c6cb8638e823b",
+          "name": "Barito Putera"
+        },
+        {
+          "association": "IDN",
+          "id": "e8997ff27d85966d4a92",
+          "name": "Persela"
+        },
+        {
+          "association": "IDN",
+          "id": "f88f9f3c24ff6a494e9c",
+          "name": "Persipal"
+        }
+      ],
+      "code": "IDN.2.2",
+      "expected": 10,
+      "knownBy": "2025-09-01",
+      "note": "Two groups, winners directly up, runners-up compete for third place; final between group winners. Third-pass home allocation based on second-pass ranking. Lower regional admission held. Opening scores unavailable; future dates and subsequent regulations projected.",
+      "rule": {
+        "calendar": "winter",
+        "championship": "indonesiaTriple",
+        "closes": "05-02",
+        "legs": 3,
+        "opens": "09-13",
+        "promotion": {
+          "automatic": 1,
+          "combined": "afcGroupRunners",
+          "to": "IDN.1"
+        },
+        "provisional": true,
+        "size": 10
+      },
+      "season": "2025-26",
+      "sourceCompetition": "idn_championship",
+      "sources": [
+        "https://assets.ligaindonesiabaru.com/uploads/files/regulasi-pegadaian-championship-2025-26.pdf"
+      ],
+      "tier": 2,
+      "title": "Championship — Group 2"
+    },
     "JAM.1": {
       "associationName": "Jamaica",
       "clubs": [
@@ -3006,6 +3363,81 @@
       ],
       "tier": 1,
       "title": "Jamaica Premier League"
+    },
+    "JOR.1": {
+      "associationName": "Jordan",
+      "clubs": [
+        {
+          "association": "JOR",
+          "id": "0a418515480018008e4c",
+          "name": "Al Wehdat"
+        },
+        {
+          "association": "JOR",
+          "id": "33462a6f14f527b4174f",
+          "name": "Al-Jazeera"
+        },
+        {
+          "association": "JOR",
+          "id": "3c4131060d44687ac6aa",
+          "name": "Sama Al-Sarhan"
+        },
+        {
+          "association": "JOR",
+          "id": "773779c39f90f5e99a15",
+          "name": "Al-Ahli"
+        },
+        {
+          "association": "JOR",
+          "id": "88f9ec15e888ab9724c1",
+          "name": "Shabab Al-Ordon Al-Qadisiya"
+        },
+        {
+          "association": "JOR",
+          "id": "96385986813e304f39f2",
+          "name": "Al-Salt"
+        },
+        {
+          "association": "JOR",
+          "id": "9bcb19119618956c40d8",
+          "name": "Al Hussein"
+        },
+        {
+          "association": "JOR",
+          "id": "b086940afd0e5c61454f",
+          "name": "Al-Buq'aa"
+        },
+        {
+          "association": "JOR",
+          "id": "db995a62d7551a988a91",
+          "name": "Al-Ramtha"
+        },
+        {
+          "association": "JOR",
+          "id": "e32b4f386fa00946f57c",
+          "name": "Al-Faysali"
+        }
+      ],
+      "code": "JOR.1",
+      "expected": 10,
+      "knownBy": "2025-08-07",
+      "note": "Ten clubs play three rounds. Second-tier admission field not verified. Opening scores unavailable; future dates and subsequent regulations projected.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "04-30",
+        "legs": 3,
+        "opens": "07-31",
+        "provisional": true,
+        "size": 10
+      },
+      "season": "2025-26",
+      "sourceCompetition": "jor_t1",
+      "sources": [
+        "https://jordantimes.com/news/sports/faisali-play-ramtha-in-pro-league-friday",
+        "https://jordantimes.com/news/sports/pro-league-kicks-off-thursday"
+      ],
+      "tier": 1,
+      "title": "Jordan Pro League"
     },
     "KOR.1": {
       "associationName": "South Korea",
@@ -3467,6 +3899,228 @@
       "tier": 2,
       "title": "Saudi First Division League"
     },
+    "KSA.3.1": {
+      "associationName": "Saudi Arabia",
+      "clubs": [
+        {
+          "association": "KSA",
+          "id": "00da6bdb9f3ceddf22ba",
+          "name": "Najran SC"
+        },
+        {
+          "association": "KSA",
+          "id": "016a503ed4259b762348",
+          "name": "Al Ain Saudi Club"
+        },
+        {
+          "association": "KSA",
+          "id": "0a31f15336fbb0d8eb51",
+          "name": "Al Sharq Saudi Club"
+        },
+        {
+          "association": "KSA",
+          "id": "4e82e76565bf9b47ee20",
+          "name": "Al Sahel SC"
+        },
+        {
+          "association": "KSA",
+          "id": "504115c67f1c868d3864",
+          "name": "Al Sadd Saudi Club"
+        },
+        {
+          "association": "KSA",
+          "id": "54902136dac0a0b15a5b",
+          "name": "Al Nujoom Saudi Club"
+        },
+        {
+          "association": "KSA",
+          "id": "5866506ab79400f02ce4",
+          "name": "Jubbah Saudi Club"
+        },
+        {
+          "association": "KSA",
+          "id": "5d1ca8fa3b1c090aada9",
+          "name": "Al Jeel Saudi Club"
+        },
+        {
+          "association": "KSA",
+          "id": "6ecd835a0c9e93f9dbf1",
+          "name": "Jerash Saudi Club"
+        },
+        {
+          "association": "KSA",
+          "id": "7f40bc34da751932cae0",
+          "name": "Al Taraji Saudi Club"
+        },
+        {
+          "association": "KSA",
+          "id": "933edde0fc2ac1255766",
+          "name": "Al Entsar Saudi Club"
+        },
+        {
+          "association": "KSA",
+          "id": "9a0e8aaf358afa0b6e3e",
+          "name": "Al Washim Saudi Club"
+        },
+        {
+          "association": "KSA",
+          "id": "a8bfb9957de4d687179e",
+          "name": "Taweek Saudi Club"
+        },
+        {
+          "association": "KSA",
+          "id": "a9467fb62e0bf5ba5b08",
+          "name": "Afif SC"
+        },
+        {
+          "association": "KSA",
+          "id": "b66c2ce6ba380a0e082e",
+          "name": "Al Rawdah SC"
+        },
+        {
+          "association": "KSA",
+          "id": "ed4ab492aa58d5a466e7",
+          "name": "Al Shoalah Saudi Club"
+        }
+      ],
+      "code": "KSA.3.1",
+      "expected": 16,
+      "knownBy": "2025-10-03",
+      "note": "Two 16-club groups. 2025/26 group winners promoted plus two-leg runners-up playoff; from 2026/27 four-team semifinal format and three promoted. Later knockout dates/legs projected. Tier 4 unverified admissions held. Opening scores unavailable; future dates and subsequent regulations projected.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "04-10",
+        "legs": 2,
+        "opens": "10-03",
+        "promotion": {
+          "automatic": 1,
+          "combined": "afcSaudi",
+          "to": "KSA.2"
+        },
+        "provisional": true,
+        "size": 16
+      },
+      "season": "2025-26",
+      "sourceCompetition": "ksa_t3",
+      "sources": [
+        "https://saff.com.sa/news.php?id=3664",
+        "https://www.saff.com.sa/en/championship.php?id=335",
+        "https://www.saff.com.sa/uploadcenter/saffFiles6Enjw1759670146.pdf"
+      ],
+      "tier": 3,
+      "title": "Saudi Second Division — Group 1"
+    },
+    "KSA.3.2": {
+      "associationName": "Saudi Arabia",
+      "clubs": [
+        {
+          "association": "KSA",
+          "id": "10b95220739e39e46f74",
+          "name": "Al Kawkab Saudi Club"
+        },
+        {
+          "association": "KSA",
+          "id": "13015062f3c99c837bb9",
+          "name": "Al Saqer Saudi Club"
+        },
+        {
+          "association": "KSA",
+          "id": "18a61aa4bbea7a9ede4d",
+          "name": "Al Qous SC"
+        },
+        {
+          "association": "KSA",
+          "id": "36f42ca9e23a2e08204c",
+          "name": "Hajer Saudi Club"
+        },
+        {
+          "association": "KSA",
+          "id": "61eb0858ae6d47cb1f08",
+          "name": "Arar Saudi Club"
+        },
+        {
+          "association": "KSA",
+          "id": "757884f156ee707bc636",
+          "name": "Hetten Saudi Club"
+        },
+        {
+          "association": "KSA",
+          "id": "9514253b23fb8e69f889",
+          "name": "Al Qalah Saudi Club"
+        },
+        {
+          "association": "KSA",
+          "id": "9ebef111692a4478dc7f",
+          "name": "Al Safa Saudi Club"
+        },
+        {
+          "association": "KSA",
+          "id": "a87bdd48252d45305d06",
+          "name": "Ohod Saudi Club"
+        },
+        {
+          "association": "KSA",
+          "id": "ac4330a5be299c4bba8c",
+          "name": "Al Nairiyah SC"
+        },
+        {
+          "association": "KSA",
+          "id": "c032a1145bc66c2688d9",
+          "name": "Wej Saudi Club"
+        },
+        {
+          "association": "KSA",
+          "id": "c6afbbb60fc77973d254",
+          "name": "Al Leewa Saudi Club"
+        },
+        {
+          "association": "KSA",
+          "id": "cc4597a49f2e2688271f",
+          "name": "Al Rayyan Saudi Club"
+        },
+        {
+          "association": "KSA",
+          "id": "ddddcf0189a3c5248e9b",
+          "name": "Al Gottah Saudi Club"
+        },
+        {
+          "association": "KSA",
+          "id": "efbe78699f6b67db8046",
+          "name": "Mudhar Saudi Club"
+        },
+        {
+          "association": "KSA",
+          "id": "fbd235ae68c340bd37eb",
+          "name": "Bisha Saudi Club"
+        }
+      ],
+      "code": "KSA.3.2",
+      "expected": 16,
+      "knownBy": "2025-10-03",
+      "note": "Two 16-club groups. 2025/26 group winners promoted plus two-leg runners-up playoff; from 2026/27 four-team semifinal format and three promoted. Later knockout dates/legs projected. Tier 4 unverified admissions held. Opening scores unavailable; future dates and subsequent regulations projected.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "04-10",
+        "legs": 2,
+        "opens": "10-03",
+        "promotion": {
+          "automatic": 1,
+          "combined": "afcSaudi",
+          "to": "KSA.2"
+        },
+        "provisional": true,
+        "size": 16
+      },
+      "season": "2025-26",
+      "sourceCompetition": "ksa_t3",
+      "sources": [
+        "https://saff.com.sa/news.php?id=3664",
+        "https://www.saff.com.sa/en/championship.php?id=335",
+        "https://www.saff.com.sa/uploadcenter/saffFiles6Enjw1759670146.pdf"
+      ],
+      "tier": 3,
+      "title": "Saudi Second Division — Group 2"
+    },
     "MAR.1": {
       "associationName": "Morocco",
       "clubs": [
@@ -3796,6 +4450,96 @@
       ],
       "tier": 3,
       "title": "Championnat National Amateur"
+    },
+    "MAS.1": {
+      "associationName": "Malaysia",
+      "clubs": [
+        {
+          "association": "MAS",
+          "id": "10cd5f55f53eba7dc9aa",
+          "name": "Terengganu"
+        },
+        {
+          "association": "MAS",
+          "id": "2e59bc966104dc23bca6",
+          "name": "PDRM F.C."
+        },
+        {
+          "association": "MAS",
+          "id": "4b099f835a9dd9b526c8",
+          "name": "Sabah"
+        },
+        {
+          "association": "MAS",
+          "id": "536d77c19985f4c629e3",
+          "name": "Johor Darul Ta’zim FC"
+        },
+        {
+          "association": "BRU",
+          "id": "54fb3c903a7882585adf",
+          "name": "DPMM"
+        },
+        {
+          "association": "MAS",
+          "id": "71ffea5487c192945a9e",
+          "name": "Kuala Lumpur City"
+        },
+        {
+          "association": "MAS",
+          "id": "84458adf3948007012aa",
+          "name": "Negeri Sembilan"
+        },
+        {
+          "association": "MAS",
+          "id": "cf47d114933a784b57ad",
+          "name": "Immigration"
+        },
+        {
+          "association": "MAS",
+          "id": "d139f38da6a68aa60e51",
+          "name": "Kelantan The Real Warriors"
+        },
+        {
+          "association": "MAS",
+          "id": "d6093f518713156a0dd8",
+          "name": "Melaka"
+        },
+        {
+          "association": "MAS",
+          "id": "e531798af20824f52363",
+          "name": "Kuching City"
+        },
+        {
+          "association": "MAS",
+          "id": "e68c9bbce17a34500409",
+          "name": "Selangor FC"
+        },
+        {
+          "association": "MAS",
+          "id": "f8ee1f534acafbbf77d1",
+          "name": "Penang"
+        }
+      ],
+      "code": "MAS.1",
+      "expected": 13,
+      "knownBy": "2025-06-20",
+      "note": "Thirteen licensed clubs including invited Brunei DPMM; preserve BRU affiliation, no automatic A1 promotion. Opening scores unavailable; future dates and subsequent regulations projected.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-23",
+        "legs": 2,
+        "opens": "08-08",
+        "provisional": true,
+        "size": 13
+      },
+      "season": "2025-26",
+      "sourceCompetition": "mas_super",
+      "sources": [
+        "https://www.malaysianfootballleague.com/Content/Post/Watch/3738",
+        "https://www.bernama.com/en/news.php?id=2436287"
+      ],
+      "tier": 1,
+      "title": "Malaysia Super League"
     },
     "MEX.1": {
       "associationName": "Mexico",
@@ -4936,6 +5680,1551 @@
       "tier": 2,
       "title": "Motsepe Foundation Championship"
     },
+    "RSA.3.ec-coast": {
+      "associationName": "South Africa",
+      "clubs": [
+        {
+          "association": "RSA",
+          "id": "1234fb41252dec0d1c94",
+          "name": "Buffalo City Relatives"
+        },
+        {
+          "association": "RSA",
+          "id": "196dcaf0b4e8e01cf51c",
+          "name": "Komani United"
+        },
+        {
+          "association": "RSA",
+          "id": "237e01657f99f25a566c",
+          "name": "Camdeboo Football Academy"
+        },
+        {
+          "association": "RSA",
+          "id": "2587925c07138175378c",
+          "name": "Gqeberha United"
+        },
+        {
+          "association": "RSA",
+          "id": "28b7547209d1702749de",
+          "name": "Amavarara"
+        },
+        {
+          "association": "RSA",
+          "id": "450b3eecd32d2d5db919",
+          "name": "Makana Rhini United"
+        },
+        {
+          "association": "RSA",
+          "id": "593145356eb37d4d8cef",
+          "name": "Emi"
+        },
+        {
+          "association": "RSA",
+          "id": "6172d8e9dba1bd2a60f7",
+          "name": "Sundays River Valley Academy"
+        },
+        {
+          "association": "RSA",
+          "id": "8c296b8779f8e980f68c",
+          "name": "Seven Stars"
+        },
+        {
+          "association": "RSA",
+          "id": "a581e9b0c58ab6cd5def",
+          "name": "Old Grey"
+        }
+      ],
+      "code": "RSA.3.ec-coast",
+      "expected": 10,
+      "knownBy": "2025-11-17",
+      "note": "Pre-anchor stream registration; database-only. National exchange requires all provincial champions and applicable licences. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "role": "feeder",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-17",
+        "feederOnly": true,
+        "feederTarget": "RSA.2",
+        "legs": 2,
+        "opens": "11-15",
+        "provisional": true,
+        "size": 10
+      },
+      "season": "2025-26",
+      "sourceCompetition": "rsa_t3",
+      "sources": [
+        "https://farpost.co.za/2025/11/17/ct-spurs-begin-life-in-abc-motsepe-league-in-style/"
+      ],
+      "tier": 3,
+      "title": "ABC Motsepe League – EC-coast"
+    },
+    "RSA.3.ec-inland": {
+      "associationName": "South Africa",
+      "clubs": [
+        {
+          "association": "RSA",
+          "id": "27c95a8d55363997d2c0",
+          "name": "SA Spear of the Nation"
+        },
+        {
+          "association": "RSA",
+          "id": "3f08ad0cc497e9d6db7b",
+          "name": "FC Battalion"
+        },
+        {
+          "association": "RSA",
+          "id": "54ee56c1954c565dfdc5",
+          "name": "Bush Bucks"
+        },
+        {
+          "association": "RSA",
+          "id": "5aa7e7141b4db41e5716",
+          "name": "Amaxesibe"
+        },
+        {
+          "association": "RSA",
+          "id": "76f715693c756fb8c5e4",
+          "name": "FC Ravens"
+        },
+        {
+          "association": "RSA",
+          "id": "7cd484df5a1923145941",
+          "name": "Buzana Pondo City"
+        },
+        {
+          "association": "RSA",
+          "id": "a666392401b1b238cef8",
+          "name": "Sinenkani"
+        },
+        {
+          "association": "RSA",
+          "id": "b66d0bee94590633dfce",
+          "name": "Matta Milan"
+        },
+        {
+          "association": "RSA",
+          "id": "d49aa9817c062f5e4401",
+          "name": "Mighty Eagles"
+        },
+        {
+          "association": "RSA",
+          "id": "d85ed9aece3eff4c718d",
+          "name": "Fast Eleven"
+        }
+      ],
+      "code": "RSA.3.ec-inland",
+      "expected": 10,
+      "knownBy": "2025-11-17",
+      "note": "Pre-anchor stream registration; database-only. National exchange requires all provincial champions and applicable licences. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "role": "feeder",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-17",
+        "feederOnly": true,
+        "feederTarget": "RSA.2",
+        "legs": 2,
+        "opens": "11-15",
+        "provisional": true,
+        "size": 10
+      },
+      "season": "2025-26",
+      "sourceCompetition": "rsa_t3",
+      "sources": [
+        "https://farpost.co.za/2025/11/17/ct-spurs-begin-life-in-abc-motsepe-league-in-style/"
+      ],
+      "tier": 3,
+      "title": "ABC Motsepe League – EC-inland"
+    },
+    "RSA.3.fs": {
+      "associationName": "South Africa",
+      "clubs": [
+        {
+          "association": "RSA",
+          "id": "1467c25e33fb31612ca4",
+          "name": "Brave Eleven"
+        },
+        {
+          "association": "RSA",
+          "id": "335832d813e92e32a283",
+          "name": "African Warriors"
+        },
+        {
+          "association": "RSA",
+          "id": "348a55e79487144434a6",
+          "name": "Motsomotle"
+        },
+        {
+          "association": "RSA",
+          "id": "3572f39d12032a9b0864",
+          "name": "Bloemfontein Young Tigers"
+        },
+        {
+          "association": "RSA",
+          "id": "388fb675c6aac052d406",
+          "name": "Sibanye Stillwater"
+        },
+        {
+          "association": "RSA",
+          "id": "42f07b5aeccb9f7ef379",
+          "name": "Super Eagles"
+        },
+        {
+          "association": "RSA",
+          "id": "49c68d442a471aef182d",
+          "name": "Kovsies"
+        },
+        {
+          "association": "RSA",
+          "id": "5df2f37dd5a4371179a0",
+          "name": "Mathaithai FC"
+        },
+        {
+          "association": "RSA",
+          "id": "66fd0cc24619d3705385",
+          "name": "Mangaung United"
+        },
+        {
+          "association": "RSA",
+          "id": "7193e206b9230ef2ad35",
+          "name": "Remember Elite Soccer Academy"
+        },
+        {
+          "association": "RSA",
+          "id": "7937fe6c5a58701f1a70",
+          "name": "Free State United"
+        },
+        {
+          "association": "RSA",
+          "id": "7debe8f5ded0556ceac8",
+          "name": "Mountain Eagles"
+        },
+        {
+          "association": "RSA",
+          "id": "9f0e555588fcf26978d8",
+          "name": "Kamele FC"
+        },
+        {
+          "association": "RSA",
+          "id": "a8e6beab20c166fad0f7",
+          "name": "Tower United"
+        },
+        {
+          "association": "RSA",
+          "id": "d37b5e08992c93a30227",
+          "name": "Welkom Real Stars"
+        },
+        {
+          "association": "RSA",
+          "id": "dc7575a7147a5e2fa3e3",
+          "name": "Mangaung City"
+        },
+        {
+          "association": "RSA",
+          "id": "fcfe5e6fd1dbb6ae5dc5",
+          "name": "Central University of Free State"
+        },
+        {
+          "association": "RSA",
+          "id": "ffac7bc700d207614e9d",
+          "name": "Sasolburg United"
+        }
+      ],
+      "code": "RSA.3.fs",
+      "expected": 18,
+      "knownBy": "2025-11-12",
+      "note": "Pre-anchor fixture archive; feeder-only. National exchange gated on all provincial fields. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "role": "feeder",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-17",
+        "feederOnly": true,
+        "feederTarget": "RSA.2",
+        "legs": 2,
+        "opens": "10-11",
+        "provisional": true,
+        "size": 18
+      },
+      "season": "2025-26",
+      "sourceCompetition": "rsa_t3",
+      "sources": [
+        "https://www.scribd.com/document/1029696190/ABC-Motsepe-League-Fixture-2026",
+        "https://inqaku.com/match/view?match_no=47&s=l&stream_id=23902",
+        "https://mathaithaifc.co.za/mathaithai-fc-withdraw-from-2025-26-free-state-abc-motsepe-league/"
+      ],
+      "supplementalClubs": [
+        {
+          "association": "RSA",
+          "id": "5df2f37dd5a4371179a0",
+          "name": "Mathaithai FC",
+          "reason": "Opening 18-club fixtures; SAFA withdrawal approval March 2026. Missing I1 identity; deterministic research ID pending I1 import.",
+          "seed": "gc_ce5b8f81-6c99-5649-8fae-2f611c5a9e7d",
+          "source": "https://www.scribd.com/document/1029696190/ABC-Motsepe-League-Fixture-2026"
+        }
+      ],
+      "tier": 3,
+      "title": "ABC Motsepe League – FS"
+    },
+    "RSA.3.gp": {
+      "associationName": "South Africa",
+      "clubs": [
+        {
+          "association": "RSA",
+          "id": "0d5c61361f14c3be06d5",
+          "name": "Leruma United"
+        },
+        {
+          "association": "RSA",
+          "id": "10e0b294ad9e65511677",
+          "name": "JBM"
+        },
+        {
+          "association": "RSA",
+          "id": "177f7870e74bc2e6aad4",
+          "name": "Dinoko City"
+        },
+        {
+          "association": "RSA",
+          "id": "1b1ce48c20ec323883de",
+          "name": "Mike-1 Stars"
+        },
+        {
+          "association": "RSA",
+          "id": "48e5b23f1b664b90d3cf",
+          "name": "Orlando Pirates B"
+        },
+        {
+          "association": "RSA",
+          "id": "4c5581f22f4cbfd8b337",
+          "name": "Dube Continental"
+        },
+        {
+          "association": "RSA",
+          "id": "64ca0a9ca9b062fd28f0",
+          "name": "Rrr Rams"
+        },
+        {
+          "association": "RSA",
+          "id": "6f9e3da814041cc4f7ad",
+          "name": "Tshwane Univ. of Technology"
+        },
+        {
+          "association": "RSA",
+          "id": "84c4afc5e2f27cb11810",
+          "name": "La Masia"
+        },
+        {
+          "association": "RSA",
+          "id": "89cd3683006c69f2d3ed",
+          "name": "University of Johannesburg"
+        },
+        {
+          "association": "RSA",
+          "id": "924afada5d2248e6b055",
+          "name": "Free Agents"
+        },
+        {
+          "association": "RSA",
+          "id": "980ebd50b65afe3ae4fb",
+          "name": "Tembisa Hollywood Thunder"
+        },
+        {
+          "association": "RSA",
+          "id": "b3ce36425d1dd42071f8",
+          "name": "Tshwane South College"
+        },
+        {
+          "association": "RSA",
+          "id": "be290780a05eb674441c",
+          "name": "Young Pirates"
+        },
+        {
+          "association": "RSA",
+          "id": "d2b51edb945bbe645975",
+          "name": "Mabopane JM"
+        },
+        {
+          "association": "RSA",
+          "id": "d3ab6c52de365e800c6d",
+          "name": "Jomo Cosmos"
+        },
+        {
+          "association": "RSA",
+          "id": "d408f51e28d22dd36c19",
+          "name": "Wits University"
+        },
+        {
+          "association": "RSA",
+          "id": "e7bbc266db85500b600b",
+          "name": "Soweto Super United M-17"
+        }
+      ],
+      "code": "RSA.3.gp",
+      "expected": 18,
+      "knownBy": "2025-11-10",
+      "note": "Pre-anchor match archive or dated opening draw; database-only. Future provincial registrations and licensing provisional. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "role": "feeder",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-17",
+        "feederOnly": true,
+        "feederTarget": "RSA.2",
+        "legs": 2,
+        "opens": "10-11",
+        "provisional": true,
+        "size": 18
+      },
+      "season": "2025-26",
+      "sourceCompetition": "rsa_t3",
+      "sources": [
+        "https://farpost.co.za/2025/11/03/kzn-side-vent-frustrations-at-match-officials/",
+        "https://farpost.co.za/2025/11/10/ex-baroka-coach-lands-new-job-in-abc-motsepe-league/"
+      ],
+      "tier": 3,
+      "title": "ABC Motsepe League – GP"
+    },
+    "RSA.3.kzn-a": {
+      "associationName": "South Africa",
+      "clubs": [
+        {
+          "association": "RSA",
+          "id": "117b07dcc23374302ac0",
+          "name": "Asande"
+        },
+        {
+          "association": "RSA",
+          "id": "208fdae79c6e8551de0e",
+          "name": "Summerfield Dynamos"
+        },
+        {
+          "association": "RSA",
+          "id": "235c698facb58d3d708b",
+          "name": "Tornado"
+        },
+        {
+          "association": "RSA",
+          "id": "58d8eb9a22162800da12",
+          "name": "Umvoti"
+        },
+        {
+          "association": "RSA",
+          "id": "6cc9962847d58333e3f0",
+          "name": "Umlazi Young Lions"
+        },
+        {
+          "association": "RSA",
+          "id": "8904310db7f775daa949",
+          "name": "Umzinto United"
+        },
+        {
+          "association": "RSA",
+          "id": "b4aad667644619e9be97",
+          "name": "Njampela"
+        },
+        {
+          "association": "RSA",
+          "id": "c13a9d08158ecffb7c0d",
+          "name": "Hellenic"
+        },
+        {
+          "association": "RSA",
+          "id": "d628d0694a2a1349527f",
+          "name": "University of KwaZuluNatal"
+        },
+        {
+          "association": "RSA",
+          "id": "f580f5a3f8051f6cd4fe",
+          "name": "Ulundi United"
+        },
+        {
+          "association": "RSA",
+          "id": "f8b4ad131c82a0063edc",
+          "name": "Durban Pioneers"
+        },
+        {
+          "association": "RSA",
+          "id": "f8fdef642807e0fe784d",
+          "name": "Good Fellas"
+        }
+      ],
+      "code": "RSA.3.kzn-a",
+      "expected": 12,
+      "knownBy": "2025-11-29",
+      "note": "Pre-anchor fixture archive; feeder-only. National exchange gated on all provincial fields. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "role": "feeder",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-17",
+        "feederOnly": true,
+        "feederTarget": "RSA.2",
+        "legs": 2,
+        "opens": "10-11",
+        "provisional": true,
+        "size": 12
+      },
+      "season": "2025-26",
+      "sourceCompetition": "rsa_t3",
+      "sources": [
+        "https://diskizone.com/leagues/abc-motsepe-kwazulu-natal-stream-a-20?seasonID=17",
+        "https://diskizone.com/MatchDetails/MatchDetails?matchId=2759546",
+        "https://diskizone.com/MatchDetails/MatchDetails?matchId=2759547",
+        "https://diskizone.com/MatchDetails/MatchDetails?matchId=2759549",
+        "https://diskizone.com/MatchDetails/MatchDetails?matchId=2759551",
+        "https://diskizone.com/MatchDetails/MatchDetails?matchId=2759553",
+        "https://diskizone.com/MatchDetails/MatchDetails?matchId=2759554",
+        "https://diskizone.com/MatchDetails/MatchDetails?matchId=2759555",
+        "https://diskizone.com/MatchDetails/MatchDetails?matchId=2759557"
+      ],
+      "tier": 3,
+      "title": "ABC Motsepe League – KZN-A"
+    },
+    "RSA.3.kzn-b": {
+      "associationName": "South Africa",
+      "clubs": [
+        {
+          "association": "RSA",
+          "id": "0739ad916b05729445a5",
+          "name": "Falcons"
+        },
+        {
+          "association": "RSA",
+          "id": "14129cb3643df41703f6",
+          "name": "Ditlou FC (KwaZulu-Natal)"
+        },
+        {
+          "association": "RSA",
+          "id": "3cd54b23ba163e475942",
+          "name": "Newcastle All Stars"
+        },
+        {
+          "association": "RSA",
+          "id": "5e43f5b87c7141319586",
+          "name": "Chess"
+        },
+        {
+          "association": "RSA",
+          "id": "7dbd7164e3f77dea901f",
+          "name": "Mkhambathi"
+        },
+        {
+          "association": "RSA",
+          "id": "7ef364f450d4b52330a0",
+          "name": "KwaMashu Durban Knights"
+        },
+        {
+          "association": "RSA",
+          "id": "842128f3f33469f1c8fb",
+          "name": "Masinga United"
+        },
+        {
+          "association": "RSA",
+          "id": "982852cd13a713455331",
+          "name": "Umshwathi United"
+        },
+        {
+          "association": "RSA",
+          "id": "a839287e6ec8f5f9c131",
+          "name": "Umgungundlovu United"
+        },
+        {
+          "association": "RSA",
+          "id": "b7ed5184aad4382bb1d4",
+          "name": "Drakensberg"
+        },
+        {
+          "association": "RSA",
+          "id": "bcad5f211367a8faf4fd",
+          "name": "Ethekwini Coastal"
+        },
+        {
+          "association": "RSA",
+          "id": "e07eb749a83464de547a",
+          "name": "Newcastle Warriors"
+        }
+      ],
+      "code": "RSA.3.kzn-b",
+      "expected": 12,
+      "knownBy": "2025-12-06",
+      "note": "Pre-anchor match archive or dated opening draw; database-only. Future provincial registrations and licensing provisional. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "role": "feeder",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-17",
+        "feederOnly": true,
+        "feederTarget": "RSA.2",
+        "legs": 2,
+        "opens": "10-11",
+        "provisional": true,
+        "size": 12
+      },
+      "season": "2025-26",
+      "sourceCompetition": "rsa_t3",
+      "sources": [
+        "https://diskizone.com/leagues/abc-motsepe-kwazulu-natal-stream-b-21?seasonID=17",
+        "https://isolezwe.co.za/ezemidlalo/ezinye-ezemidlalo/2025-10-15-umpangase-udalula-izinhloso-zoMsinga-ngesicoco-seligi-yeMotsepe/",
+        "https://farpost.co.za/2024/07/20/ex-chiefs-midfielder-siphelele-ntshangase-finds-new-club/"
+      ],
+      "tier": 3,
+      "title": "ABC Motsepe League – KZN-B"
+    },
+    "RSA.3.lp-a": {
+      "associationName": "South Africa",
+      "clubs": [
+        {
+          "association": "RSA",
+          "id": "040ace7614ebe3e9572c",
+          "name": "Lebash Football Academy"
+        },
+        {
+          "association": "RSA",
+          "id": "2dffe7f16c801d6c23fc",
+          "name": "Phalaborwa United"
+        },
+        {
+          "association": "RSA",
+          "id": "4d27eaa3aa936d21d8db",
+          "name": "Baduzah Celtics"
+        },
+        {
+          "association": "RSA",
+          "id": "9616337a8605591491da",
+          "name": "Vondwe XI Bullets"
+        },
+        {
+          "association": "RSA",
+          "id": "9e1910595f52f3faf63c",
+          "name": "Mukondeni Young Chiefs"
+        },
+        {
+          "association": "RSA",
+          "id": "a3cc3553fdcaf86dcd62",
+          "name": "White Vultures"
+        },
+        {
+          "association": "RSA",
+          "id": "c62f107f99d7f9507256",
+          "name": "Mpheni Home Defenders"
+        },
+        {
+          "association": "RSA",
+          "id": "c9be1f95f181eb693333",
+          "name": "Nkowankowa Continental"
+        },
+        {
+          "association": "RSA",
+          "id": "d06827714c32c2ecfcf4",
+          "name": "Tshakhuma Tsha Madzivhandila"
+        },
+        {
+          "association": "RSA",
+          "id": "d22ee9b6eac9368d2d0d",
+          "name": "Musina United"
+        },
+        {
+          "association": "RSA",
+          "id": "de93b906ce03abbf4aa6",
+          "name": "The Dolphins"
+        },
+        {
+          "association": "RSA",
+          "id": "dedb5b60ba322e3412ed",
+          "name": "Tzaneen United"
+        }
+      ],
+      "code": "RSA.3.lp-a",
+      "expected": 12,
+      "knownBy": "2025-12-01",
+      "note": "Pre-anchor stream registration; database-only. National exchange requires all provincial champions and applicable licences. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "role": "feeder",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-17",
+        "feederOnly": true,
+        "feederTarget": "RSA.2",
+        "legs": 2,
+        "opens": "11-15",
+        "provisional": true,
+        "size": 12
+      },
+      "season": "2025-26",
+      "sourceCompetition": "rsa_t3",
+      "sources": [
+        "https://farpost.co.za/2025/12/01/abc-motsepe-league-wrap-the-fight-for-psl-promotion-continues/"
+      ],
+      "tier": 3,
+      "title": "ABC Motsepe League – LP-A"
+    },
+    "RSA.3.lp-b": {
+      "associationName": "South Africa",
+      "clubs": [
+        {
+          "association": "RSA",
+          "id": "0ce99bb8479ef64ac100",
+          "name": "Mighty"
+        },
+        {
+          "association": "RSA",
+          "id": "3cd7555ec3b3da14b5a7",
+          "name": "Tubatse United"
+        },
+        {
+          "association": "RSA",
+          "id": "3f260cb77fb0e6ea9435",
+          "name": "Mokopane PJ Stars United"
+        },
+        {
+          "association": "RSA",
+          "id": "3fea7ac800ff308e67f8",
+          "name": "City Motors"
+        },
+        {
+          "association": "RSA",
+          "id": "6649cffbc062b60546f0",
+          "name": "Ramatlahohle Mohalakwena United"
+        },
+        {
+          "association": "RSA",
+          "id": "6c39d4f2def9b1448ed7",
+          "name": "Gosebe United"
+        },
+        {
+          "association": "RSA",
+          "id": "6f029c5d4d043ede3f3d",
+          "name": "University of Limpopo Academy"
+        },
+        {
+          "association": "RSA",
+          "id": "9e6ef458113d3520b0b0",
+          "name": "Mohlabile United"
+        },
+        {
+          "association": "RSA",
+          "id": "a8038db47b1bd842d932",
+          "name": "Makotoponmg Bahumi"
+        },
+        {
+          "association": "RSA",
+          "id": "accccb3b460d20dc1633",
+          "name": "Eleven Fast Tigers"
+        },
+        {
+          "association": "RSA",
+          "id": "b8512119ab186404d27b",
+          "name": "Royal Pirates"
+        },
+        {
+          "association": "RSA",
+          "id": "c82e2101cf4c2e1ea9c6",
+          "name": "Ditlou FC"
+        }
+      ],
+      "code": "RSA.3.lp-b",
+      "expected": 12,
+      "knownBy": "2025-12-01",
+      "note": "Pre-anchor stream registration; database-only. National exchange requires all provincial champions and applicable licences. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "role": "feeder",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-17",
+        "feederOnly": true,
+        "feederTarget": "RSA.2",
+        "legs": 2,
+        "opens": "11-15",
+        "provisional": true,
+        "size": 12
+      },
+      "season": "2025-26",
+      "sourceCompetition": "rsa_t3",
+      "sources": [
+        "https://limsportszone.co.za/limpopo-abc-motsepe-league-kicks-off-this-weekend/",
+        "https://farpost.co.za/2025/12/01/abc-motsepe-league-wrap-the-fight-for-psl-promotion-continues/",
+        "https://farpost.co.za/2025/11/10/ex-baroka-coach-lands-new-job-in-abc-motsepe-league/"
+      ],
+      "tier": 3,
+      "title": "ABC Motsepe League – LP-B"
+    },
+    "RSA.3.mp-a": {
+      "associationName": "South Africa",
+      "clubs": [
+        {
+          "association": "RSA",
+          "id": "01f44eba582e59599143",
+          "name": "FC Sivutsa NPC"
+        },
+        {
+          "association": "RSA",
+          "id": "08719414ca031c201432",
+          "name": "Amsterdam United"
+        },
+        {
+          "association": "RSA",
+          "id": "42e28e3e92181a8a647b",
+          "name": "Home Defenders"
+        },
+        {
+          "association": "RSA",
+          "id": "5b6bac58bccc009f51ac",
+          "name": "Secunda M Stars"
+        },
+        {
+          "association": "RSA",
+          "id": "7bc5a4c5dd8131a08c7c",
+          "name": "Shimadel"
+        },
+        {
+          "association": "RSA",
+          "id": "7f8508f0d7303c2c7a8c",
+          "name": "Home Culture Express"
+        },
+        {
+          "association": "RSA",
+          "id": "80d25c799ad7145ecd67",
+          "name": "Carolina Young Boys"
+        },
+        {
+          "association": "RSA",
+          "id": "8484cba4163a7b9b614c",
+          "name": "Machidi Lion Brothers"
+        },
+        {
+          "association": "RSA",
+          "id": "9247f6f49284cb4b8b7c",
+          "name": "Phezulu"
+        },
+        {
+          "association": "RSA",
+          "id": "cf171549f5e96f728659",
+          "name": "Whitbank City Lads"
+        },
+        {
+          "association": "RSA",
+          "id": "e0f4b4220e06bb83a122",
+          "name": "Middelburg United"
+        },
+        {
+          "association": "RSA",
+          "id": "e70aed7fbf3de926c3fd",
+          "name": "KwaNdebele United"
+        },
+        {
+          "association": "RSA",
+          "id": "fdee5d15730ed897cdae",
+          "name": "Tiger Boys"
+        }
+      ],
+      "code": "RSA.3.mp-a",
+      "expected": 13,
+      "knownBy": "2025-12-07",
+      "note": "Pre-anchor match archive or dated opening draw; database-only. Future provincial registrations and licensing provisional. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "role": "feeder",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-17",
+        "feederOnly": true,
+        "feederTarget": "RSA.2",
+        "legs": 2,
+        "opens": "10-11",
+        "provisional": true,
+        "size": 13
+      },
+      "season": "2025-26",
+      "sourceCompetition": "rsa_t3",
+      "sources": [
+        "https://farpost.co.za/2025/11/03/kzn-side-vent-frustrations-at-match-officials/",
+        "https://diskizone.com/leagues/abc-motsepe-mpumalanga-stream-a-50?seasonID=17",
+        "https://www.citizen.co.za/witbank-news/uncategorized/2025/12/03/citylads-edge-sivutsa-in-abc-motsepe-league/"
+      ],
+      "supplementalClubs": [
+        {
+          "association": "RSA",
+          "id": "01f44eba582e59599143",
+          "name": "FC Sivutsa NPC",
+          "reason": "Verified pre-anchor field, missing I1 identity; deterministic research ID pending I1 import.",
+          "seed": "gc_830357d5-dd79-5655-8124-21feeae3cdf5",
+          "source": "https://farpost.co.za/2025/11/03/kzn-side-vent-frustrations-at-match-officials/"
+        }
+      ],
+      "tier": 3,
+      "title": "ABC Motsepe League – MP-A"
+    },
+    "RSA.3.mp-b": {
+      "associationName": "South Africa",
+      "clubs": [
+        {
+          "association": "RSA",
+          "id": "0e7bbad03434d357f0c3",
+          "name": "Zebras"
+        },
+        {
+          "association": "RSA",
+          "id": "15aa30e707e66f214e58",
+          "name": "Junior Callies"
+        },
+        {
+          "association": "RSA",
+          "id": "4736602df126febab964",
+          "name": "Sibange Young Bucks"
+        },
+        {
+          "association": "RSA",
+          "id": "a7767763af395ecc42c8",
+          "name": "Acornhoek United"
+        },
+        {
+          "association": "RSA",
+          "id": "bd1114667e4b655e6e09",
+          "name": "KaMhlushwa Real Madrid"
+        },
+        {
+          "association": "RSA",
+          "id": "bd3c9367815fb27d0b56",
+          "name": "Liver Brothers"
+        },
+        {
+          "association": "RSA",
+          "id": "c92d721cbbcf7f2471a0",
+          "name": "Luthuli Brigades"
+        },
+        {
+          "association": "RSA",
+          "id": "ca2d69ee1900425e384e",
+          "name": "Fernie Battalion"
+        },
+        {
+          "association": "RSA",
+          "id": "cfc42c05d9e58befea86",
+          "name": "Makhonjwa All Stars"
+        },
+        {
+          "association": "RSA",
+          "id": "db3c5eed2a5aed9cf6be",
+          "name": "Dankie Son"
+        }
+      ],
+      "code": "RSA.3.mp-b",
+      "expected": 10,
+      "knownBy": "2025-12-01",
+      "note": "Pre-anchor stream registration; database-only. National exchange requires all provincial champions and applicable licences. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "role": "feeder",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-17",
+        "feederOnly": true,
+        "feederTarget": "RSA.2",
+        "legs": 2,
+        "opens": "11-15",
+        "provisional": true,
+        "size": 10
+      },
+      "season": "2025-26",
+      "sourceCompetition": "rsa_t3",
+      "sources": [
+        "https://farpost.co.za/2025/12/01/abc-motsepe-league-wrap-the-fight-for-psl-promotion-continues/"
+      ],
+      "tier": 3,
+      "title": "ABC Motsepe League – MP-B"
+    },
+    "RSA.3.nc-a": {
+      "associationName": "South Africa",
+      "clubs": [
+        {
+          "association": "RSA",
+          "id": "090bebfa2c8fe47c341b",
+          "name": "Rasta Far Eagles"
+        },
+        {
+          "association": "RSA",
+          "id": "6af9410cb0d67850fa4c",
+          "name": "Kakamas United"
+        },
+        {
+          "association": "RSA",
+          "id": "78213fb426a687061e20",
+          "name": "Young Ones"
+        },
+        {
+          "association": "RSA",
+          "id": "7c584cdf46a421f5271e",
+          "name": "Tsantsabane Stars"
+        },
+        {
+          "association": "RSA",
+          "id": "811fdc6c56e98d2e80eb",
+          "name": "Kakamas Sundowns"
+        },
+        {
+          "association": "RSA",
+          "id": "8e87b7b9ebec23a657e4",
+          "name": "Benfica"
+        },
+        {
+          "association": "RSA",
+          "id": "9eb9e544645c520a4c02",
+          "name": "Kakamas Juventus"
+        },
+        {
+          "association": "RSA",
+          "id": "b8c6f2a03c623105d46b",
+          "name": "NC Professionals"
+        },
+        {
+          "association": "RSA",
+          "id": "c0451d82719d7cec4ff7",
+          "name": "Postmasburg"
+        },
+        {
+          "association": "RSA",
+          "id": "c1e858808a7d70bcca95",
+          "name": "Upington Tornado"
+        },
+        {
+          "association": "RSA",
+          "id": "e3dd4c3b30088db9101c",
+          "name": "Amalawus"
+        },
+        {
+          "association": "RSA",
+          "id": "f8964ed7c42dbde50bff",
+          "name": "Olympics"
+        }
+      ],
+      "code": "RSA.3.nc-a",
+      "expected": 12,
+      "knownBy": "2025-12-06",
+      "note": "Pre-anchor match archive or dated opening draw; database-only. Future provincial registrations and licensing provisional. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "role": "feeder",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-17",
+        "feederOnly": true,
+        "feederTarget": "RSA.2",
+        "legs": 2,
+        "opens": "10-11",
+        "provisional": true,
+        "size": 12
+      },
+      "season": "2025-26",
+      "sourceCompetition": "rsa_t3",
+      "sources": [
+        "https://diskizone.com/leagues/abc-motsepe-northern-cape-stream-a-25?seasonID=17",
+        "https://diskizone.com/MatchDetails/MatchDetails?matchId=2832410"
+      ],
+      "tier": 3,
+      "title": "ABC Motsepe League – NC-A"
+    },
+    "RSA.3.nc-b": {
+      "associationName": "South Africa",
+      "clubs": [
+        {
+          "association": "RSA",
+          "id": "298a078a22d20d572b8e",
+          "name": "Kimberley Saints"
+        },
+        {
+          "association": "RSA",
+          "id": "2a14f04c7f5d8b9f33ea",
+          "name": "Destiny United"
+        },
+        {
+          "association": "RSA",
+          "id": "4eb5d51de33318fbe44e",
+          "name": "Ocean Swallows"
+        },
+        {
+          "association": "RSA",
+          "id": "523b95d813cb17f19595",
+          "name": "G Stasie"
+        },
+        {
+          "association": "RSA",
+          "id": "57bac014faff63750edc",
+          "name": "Pearls United"
+        },
+        {
+          "association": "RSA",
+          "id": "5b4b722300b297eea257",
+          "name": "Mighty Reds"
+        },
+        {
+          "association": "RSA",
+          "id": "b82d7ce9e4be1572d0f8",
+          "name": "Blues FC Development"
+        },
+        {
+          "association": "RSA",
+          "id": "b97c1b2d95e7e2e12494",
+          "name": "Mighty Movers"
+        },
+        {
+          "association": "RSA",
+          "id": "ba405aa69ea61788b8de",
+          "name": "SPU"
+        },
+        {
+          "association": "RSA",
+          "id": "ec6c6e4d67d5f3066d80",
+          "name": "Gaza United"
+        },
+        {
+          "association": "RSA",
+          "id": "f86a2c338167f9d3cbb5",
+          "name": "United Rovers"
+        },
+        {
+          "association": "RSA",
+          "id": "fe72cdae23e89e03b4cc",
+          "name": "Jacksa Spears"
+        }
+      ],
+      "code": "RSA.3.nc-b",
+      "expected": 12,
+      "knownBy": "2025-12-14",
+      "note": "Pre-anchor match archive or dated opening draw; database-only. Future provincial registrations and licensing provisional. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "role": "feeder",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-17",
+        "feederOnly": true,
+        "feederTarget": "RSA.2",
+        "legs": 2,
+        "opens": "10-11",
+        "provisional": true,
+        "size": 12
+      },
+      "season": "2025-26",
+      "sourceCompetition": "rsa_t3",
+      "sources": [
+        "https://diskizone.com/leagues/abc-motsepe-northern-cape-stream-b-26?seasonID=17"
+      ],
+      "tier": 3,
+      "title": "ABC Motsepe League – NC-B"
+    },
+    "RSA.3.nw-a": {
+      "associationName": "South Africa",
+      "clubs": [
+        {
+          "association": "RSA",
+          "id": "01b2443f40f4816962c8",
+          "name": "Lethabong United"
+        },
+        {
+          "association": "RSA",
+          "id": "1270e3b388388b4f5a49",
+          "name": "Spain FC"
+        },
+        {
+          "association": "RSA",
+          "id": "3890aaac00f542c8a58e",
+          "name": "Bokone NW FC"
+        },
+        {
+          "association": "RSA",
+          "id": "503ceaed1c5755032f45",
+          "name": "NWU Tawana FC"
+        },
+        {
+          "association": "RSA",
+          "id": "56ae3312ed31c9d9acac",
+          "name": "Jack All Stars"
+        },
+        {
+          "association": "RSA",
+          "id": "576f590be8fcf633830b",
+          "name": "Cheeky Boys"
+        },
+        {
+          "association": "RSA",
+          "id": "5a46d4ee9b30f889b735",
+          "name": "NW Signal"
+        },
+        {
+          "association": "RSA",
+          "id": "6706a60f8914bca657e0",
+          "name": "Platinum City Rovers"
+        },
+        {
+          "association": "RSA",
+          "id": "9a92eb7a590ff421ac6d",
+          "name": "Thaba Tshwane"
+        },
+        {
+          "association": "RSA",
+          "id": "cd706a04220a1a9ab140",
+          "name": "Kgositile FC"
+        },
+        {
+          "association": "RSA",
+          "id": "ebfd30c09ef5257e0d9f",
+          "name": "Army Rockets FC"
+        }
+      ],
+      "code": "RSA.3.nw-a",
+      "expected": 11,
+      "knownBy": "2025-09-30",
+      "note": "Pre-anchor stream registration; database-only. National exchange requires all provincial champions and applicable licences. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "role": "feeder",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-17",
+        "feederOnly": true,
+        "feederTarget": "RSA.2",
+        "legs": 2,
+        "opens": "11-15",
+        "provisional": true,
+        "size": 11
+      },
+      "season": "2025-26",
+      "sourceCompetition": "rsa_t3",
+      "sources": [
+        "https://www.thegotoguy.co.za/post/north-west-abc-motsepe-league-2025-26-streams-announced"
+      ],
+      "tier": 3,
+      "title": "ABC Motsepe League – NW-A"
+    },
+    "RSA.3.nw-b": {
+      "associationName": "South Africa",
+      "clubs": [
+        {
+          "association": "RSA",
+          "id": "075536c13feb8e318a47",
+          "name": "Indomitable Lions"
+        },
+        {
+          "association": "RSA",
+          "id": "11fe6b929ccbb4b4adc4",
+          "name": "Real Movers"
+        },
+        {
+          "association": "RSA",
+          "id": "3989d4b0950a2cd9ca45",
+          "name": "Montshioa Swallows"
+        },
+        {
+          "association": "RSA",
+          "id": "40c2dc25712aa1b39cb1",
+          "name": "Mahika Champions"
+        },
+        {
+          "association": "RSA",
+          "id": "5585af95890c75dddc13",
+          "name": "Nkamodira"
+        },
+        {
+          "association": "RSA",
+          "id": "55a30e8195f110e7fd5e",
+          "name": "Belligerators"
+        },
+        {
+          "association": "RSA",
+          "id": "58d0fa08ce833c48728a",
+          "name": "Alabama Leeds FC"
+        },
+        {
+          "association": "RSA",
+          "id": "79d91de8967954ee54fe",
+          "name": "Milan"
+        },
+        {
+          "association": "RSA",
+          "id": "8610a2f2d2803c3c5573",
+          "name": "North West University"
+        },
+        {
+          "association": "RSA",
+          "id": "9b1d561868f68e498e57",
+          "name": "Stilfontein Real Hearts"
+        },
+        {
+          "association": "RSA",
+          "id": "cac28f50b9135ede2deb",
+          "name": "Homeboys United"
+        },
+        {
+          "association": "RSA",
+          "id": "fd421e45e159822eb713",
+          "name": "Thames"
+        }
+      ],
+      "code": "RSA.3.nw-b",
+      "expected": 12,
+      "knownBy": "2025-09-30",
+      "membershipExclusions": [
+        "81c8a1b63e239c50b817"
+      ],
+      "note": "September official stream announcement lists Alabama Leeds, not retrospective I1 GM5 United; no pre-January transfer evidence. Distinct IDs, no identity merge; later administrative registration provisional.",
+      "role": "feeder",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-17",
+        "feederOnly": true,
+        "feederTarget": "RSA.2",
+        "legs": 2,
+        "opens": "10-11",
+        "provisional": true,
+        "size": 12
+      },
+      "season": "2025-26",
+      "sourceCompetition": "rsa_t3",
+      "sources": [
+        "https://www.thegotoguy.co.za/post/north-west-abc-motsepe-league-2025-26-streams-announced",
+        "https://www.thegotoguy.co.za/post/ikageng-stadium-to-host-thrilling-pre-season-friendly-matches-on-august-16"
+      ],
+      "supplementalClubs": [
+        {
+          "association": "RSA",
+          "id": "58d0fa08ce833c48728a",
+          "name": "Alabama Leeds FC",
+          "reason": "Verified pre-anchor field, missing I1 identity; deterministic research ID pending I1 import.",
+          "seed": "gc_2ce6fe59-349a-5659-8d13-63a77dc2bc58",
+          "source": "https://www.thegotoguy.co.za/post/north-west-abc-motsepe-league-2025-26-streams-announced"
+        }
+      ],
+      "tier": 3,
+      "title": "ABC Motsepe League – NW-B"
+    },
+    "RSA.3.wc-a": {
+      "associationName": "South Africa",
+      "clubs": [
+        {
+          "association": "RSA",
+          "id": "0d31036d36faf83bb7e3",
+          "name": "Hope FC/Sea Point Swifts"
+        },
+        {
+          "association": "RSA",
+          "id": "1bf42aa1c42ea35a23c0",
+          "name": "Santos"
+        },
+        {
+          "association": "RSA",
+          "id": "3e50f0e15b9aef8e5009",
+          "name": "Junction Rovers"
+        },
+        {
+          "association": "RSA",
+          "id": "45687004ec71f8da63b1",
+          "name": "Ubuntu"
+        },
+        {
+          "association": "RSA",
+          "id": "540f89962b1089fbc50d",
+          "name": "Young Bafana"
+        },
+        {
+          "association": "RSA",
+          "id": "7154faa806725751cef4",
+          "name": "FN Rangers"
+        },
+        {
+          "association": "RSA",
+          "id": "94129a9435e56df36264",
+          "name": "Inter City"
+        },
+        {
+          "association": "RSA",
+          "id": "acad1509aaf88d0dac8a",
+          "name": "Hanover Park"
+        },
+        {
+          "association": "RSA",
+          "id": "ae0179f43775bb0c5c36",
+          "name": "Seaside Spurs"
+        },
+        {
+          "association": "RSA",
+          "id": "b39822709a98593120b1",
+          "name": "Hout Bay United"
+        },
+        {
+          "association": "RSA",
+          "id": "b5a96db12893062a8b92",
+          "name": "Vasco da Gama"
+        },
+        {
+          "association": "RSA",
+          "id": "c13cc29b7f5e50e1cc78",
+          "name": "Cape Town Spurs"
+        },
+        {
+          "association": "RSA",
+          "id": "eec7cefce6174dddf50e",
+          "name": "Zizwe United/Ikapa Sporting"
+        }
+      ],
+      "code": "RSA.3.wc-a",
+      "expected": 13,
+      "knownBy": "2025-12-03",
+      "note": "Pre-anchor stream registration; database-only. National exchange requires all provincial champions and applicable licences. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "role": "feeder",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-17",
+        "feederOnly": true,
+        "feederTarget": "RSA.2",
+        "legs": 2,
+        "opens": "11-15",
+        "provisional": true,
+        "size": 13
+      },
+      "season": "2025-26",
+      "sourceCompetition": "rsa_t3",
+      "sources": [
+        "https://farpost.co.za/2025/12/01/abc-motsepe-league-wrap-the-fight-for-psl-promotion-continues/",
+        "https://farpost.co.za/2025/12/03/santos-win-appeal-after-expulsion-from-abc-league/"
+      ],
+      "tier": 3,
+      "title": "ABC Motsepe League – WC-A"
+    },
+    "RSA.3.wc-b": {
+      "associationName": "South Africa",
+      "clubs": [
+        {
+          "association": "RSA",
+          "id": "12bcfd78d8a1a8878bce",
+          "name": "Ammar Soccer Academy"
+        },
+        {
+          "association": "RSA",
+          "id": "15f489096b7d75f3ed65",
+          "name": "Mbekweni Cosmos"
+        },
+        {
+          "association": "RSA",
+          "id": "53c1a2f93503296363f1",
+          "name": "Ubuntu Spartans"
+        },
+        {
+          "association": "RSA",
+          "id": "58cb121b5864ecae6f14",
+          "name": "Bayhill United"
+        },
+        {
+          "association": "RSA",
+          "id": "7edb90906a13d787d40d",
+          "name": "Diadora"
+        },
+        {
+          "association": "RSA",
+          "id": "85f4b48d66bae6eccf95",
+          "name": "Nanini Na All Stars"
+        },
+        {
+          "association": "RSA",
+          "id": "8af1389569df9b558a88",
+          "name": "Maties FC"
+        },
+        {
+          "association": "RSA",
+          "id": "8fef9bb26afe912f2714",
+          "name": "Batalions FC"
+        },
+        {
+          "association": "RSA",
+          "id": "c098e67900b296bc640b",
+          "name": "Hillside"
+        },
+        {
+          "association": "RSA",
+          "id": "c8f0a2bc2d66a2f5a098",
+          "name": "Grassy Park United"
+        },
+        {
+          "association": "RSA",
+          "id": "d5441cb18624183dc1ae",
+          "name": "Royal Blues"
+        },
+        {
+          "association": "RSA",
+          "id": "fa5d80ff792a4d96809e",
+          "name": "Barceloma"
+        }
+      ],
+      "code": "RSA.3.wc-b",
+      "expected": 12,
+      "knownBy": "2025-12-13",
+      "note": "Pre-anchor fixture archive; feeder-only. National exchange gated on all provincial fields. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "role": "feeder",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-17",
+        "feederOnly": true,
+        "feederTarget": "RSA.2",
+        "legs": 2,
+        "opens": "10-11",
+        "provisional": true,
+        "size": 12
+      },
+      "season": "2025-26",
+      "sourceCompetition": "rsa_t3",
+      "sources": [
+        "https://diskizone.com/leagues/abc-motsepe-western-cape-stream-b-11?seasonID=17"
+      ],
+      "tier": 3,
+      "title": "ABC Motsepe League – WC-B"
+    },
+    "SGP.1": {
+      "associationName": "Singapore",
+      "clubs": [
+        {
+          "association": "SGP",
+          "id": "0391f775c54b3912197c",
+          "name": "Hougang United"
+        },
+        {
+          "association": "SGP",
+          "id": "053e26479a09a4aadfa6",
+          "name": "Lion City Sailors FC"
+        },
+        {
+          "association": "SGP",
+          "id": "1bad0c7540d97aec3c1b",
+          "name": "Albirex Niigata (S)"
+        },
+        {
+          "association": "SGP",
+          "id": "3c4b6d36935fcfda00fc",
+          "name": "Tampines Rovers FC"
+        },
+        {
+          "association": "SGP",
+          "id": "8d25f4e5cc6bd9397af7",
+          "name": "Young Lions"
+        },
+        {
+          "association": "SGP",
+          "id": "bfb175bd04f3d5f31183",
+          "name": "Geylang International"
+        },
+        {
+          "association": "SGP",
+          "id": "cccc415cf73d0b32079f",
+          "name": "Balestier Khalsa"
+        },
+        {
+          "association": "SGP",
+          "id": "f925a4f41917d090d0f6",
+          "name": "Tanjong Pagar United"
+        }
+      ],
+      "code": "SGP.1",
+      "expected": 8,
+      "knownBy": "2025-07-02",
+      "note": "Eight teams, triple round robin. SPL2 is developmental and SFL parallel, not automatic promotion. Opening scores unavailable; future dates and subsequent regulations projected.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-15",
+        "legs": 3,
+        "opens": "08-23",
+        "provisional": true,
+        "size": 8
+      },
+      "season": "2025-26",
+      "sourceCompetition": "sgp_spl",
+      "sources": [
+        "https://spl.sg/news/singapore-premier-league-introduces-fine-tuned-enhancements-to-improve-competitiveness-and-development-pathways/",
+        "https://spl.sg/news/singapore-premier-league-2025-26-to-kick-off-with-community-shield-on-16-aug/"
+      ],
+      "tier": 1,
+      "title": "Singapore Premier League"
+    },
     "TAN.1": {
       "associationName": "Tanzania",
       "clubs": [
@@ -5039,6 +7328,116 @@
       ],
       "tier": 1,
       "title": "NBC Premier League"
+    },
+    "TAN.2": {
+      "associationName": "Tanzania",
+      "clubs": [
+        {
+          "association": "TAN",
+          "id": "2af0d7cfaa97a213c93e",
+          "name": "B19"
+        },
+        {
+          "association": "TAN",
+          "id": "33b95ed0cbbcd885f5c1",
+          "name": "Mbeya Kwanza FC"
+        },
+        {
+          "association": "TAN",
+          "id": "362b11997581414cc2b8",
+          "name": "Barberian FC"
+        },
+        {
+          "association": "TAN",
+          "id": "4f42c9166a2c72e6e9dd",
+          "name": "Gunners"
+        },
+        {
+          "association": "TAN",
+          "id": "5cf6d2af7eb089314779",
+          "name": "Transit Camp FC"
+        },
+        {
+          "association": "TAN",
+          "id": "66c44348c9aa5bf150da",
+          "name": "Bigman"
+        },
+        {
+          "association": "TAN",
+          "id": "78c4d5c1fdec318e291c",
+          "name": "KenGold FC"
+        },
+        {
+          "association": "TAN",
+          "id": "9415923e3607fa2142a8",
+          "name": "African Sports FC"
+        },
+        {
+          "association": "TAN",
+          "id": "9c77fd678f363e36c752",
+          "name": "Kagera Sugar FC"
+        },
+        {
+          "association": "TAN",
+          "id": "9fedafa5a656c95478a5",
+          "name": "Mbuni FC"
+        },
+        {
+          "association": "TAN",
+          "id": "c3443c401a9a99014473",
+          "name": "Stand United FC"
+        },
+        {
+          "association": "TAN",
+          "id": "d2797e1c3685ed8112cf",
+          "name": "Geita Gold FC"
+        },
+        {
+          "association": "TAN",
+          "id": "dcbd0b6922371622cc00",
+          "name": "Songea United"
+        },
+        {
+          "association": "TAN",
+          "id": "e399feb0b4c860fb6fd0",
+          "name": "Hausung"
+        },
+        {
+          "association": "TAN",
+          "id": "e3bc73cecef3d6fc7890",
+          "name": "Polisi Tanzania FC"
+        },
+        {
+          "association": "TAN",
+          "id": "e7be95de9c6e17bd1a2a",
+          "name": "TMA Stars FC"
+        }
+      ],
+      "code": "TAN.2",
+      "expected": 16,
+      "knownBy": "2025-12-28",
+      "note": "January official pre-anchor results confirm field, no historical feeder table inferred. Two direct and one possible playoff transfer; future calendar/eligibility projected. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "role": "feeder",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-24",
+        "feederOnly": true,
+        "feederTarget": "TAN.1",
+        "legs": 2,
+        "opens": "09-20",
+        "provisional": true,
+        "size": 16
+      },
+      "season": "2025-26",
+      "sourceCompetition": "tan_t2",
+      "sources": [
+        "https://ligikuu.co.tz/championship-league/season-2025-2026/",
+        "https://ligikuu.co.tz/event/14000/",
+        "https://ligikuu.co.tz/team/kiluvya-fc/",
+        "https://www.ligikuu.co.tz/wp-content/uploads/2026/01/KANUNI-CHAMPIONSHIP-20252026.pdf"
+      ],
+      "tier": 2,
+      "title": "NBC Championship"
     },
     "THA.1": {
       "associationName": "Thailand",
@@ -9525,6 +11924,191 @@
       ],
       "tier": 3,
       "title": "MLS NEXT Pro"
+    },
+    "VIE.1": {
+      "associationName": "Vietnam",
+      "clubs": [
+        {
+          "association": "VIE",
+          "id": "05cd4b414ea487d117b7",
+          "name": "Haiphong"
+        },
+        {
+          "association": "VIE",
+          "id": "13551f26a779af36ed54",
+          "name": "Becamex Ho Chi Minh City"
+        },
+        {
+          "association": "VIE",
+          "id": "25ffaa99fe7e1ad0b9de",
+          "name": "Dong A Thanh Hoa"
+        },
+        {
+          "association": "VIE",
+          "id": "316201701ed076c6925f",
+          "name": "Hoang Anh Gia Lai"
+        },
+        {
+          "association": "VIE",
+          "id": "3a97e6d34d591d2d72c5",
+          "name": "Hanoi FC"
+        },
+        {
+          "association": "VIE",
+          "id": "48f724234fdf48014d7d",
+          "name": "SHB Da Nang"
+        },
+        {
+          "association": "VIE",
+          "id": "6f9a3bbed4ca3e9daab0",
+          "name": "PVF-CAND"
+        },
+        {
+          "association": "VIE",
+          "id": "7294748504f66ab17f75",
+          "name": "Cong An Ha Noi FC"
+        },
+        {
+          "association": "VIE",
+          "id": "823e778ac2c4ec777085",
+          "name": "Song Lam Nghe An"
+        },
+        {
+          "association": "VIE",
+          "id": "842b66b46533ff5b0a06",
+          "name": "Nam Dinh FC"
+        },
+        {
+          "association": "VIE",
+          "id": "a661b4bf76a66c8c0bf6",
+          "name": "The Cong-Viettel"
+        },
+        {
+          "association": "VIE",
+          "id": "d029ddf6cb49ddc467db",
+          "name": "Ninh Binh"
+        },
+        {
+          "association": "VIE",
+          "id": "e58346e0620bf8df8b01",
+          "name": "Cong An Ho Chi Minh City"
+        },
+        {
+          "association": "VIE",
+          "id": "f0fb32193b46d753d9d4",
+          "name": "Hong Linh Ha Tinh"
+        }
+      ],
+      "code": "VIE.1",
+      "expected": 14,
+      "knownBy": "2025-09-24",
+      "note": "PVF-CAND replaced Quang Nam before season. One automatic relegation and one survival playoff in 2025/26. Opening scores unavailable; future dates and subsequent regulations projected.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "06-07",
+        "legs": 2,
+        "opens": "08-15",
+        "provisional": true,
+        "size": 14
+      },
+      "season": "2025-26",
+      "sourceCompetition": "vie_v1",
+      "sources": [
+        "https://vpf.vn/wp-content/uploads/2025/08/2025-09-24-Dieu-le-Giai-VDQG-LPBank-2025-26-ban-cap-nhat.pdf"
+      ],
+      "tier": 1,
+      "title": "V.League 1"
+    },
+    "VIE.2": {
+      "associationName": "Vietnam",
+      "clubs": [
+        {
+          "association": "VIE",
+          "id": "07da2f6312391ad9dd44",
+          "name": "Khatoco Khanh Hoa"
+        },
+        {
+          "association": "VIE",
+          "id": "174cec1d5d09a20923bd",
+          "name": "Ho Chi Minh City FC"
+        },
+        {
+          "association": "VIE",
+          "id": "354bcb16ec5ad9cbb65b",
+          "name": "Truong Tuoi Dong Nai"
+        },
+        {
+          "association": "VIE",
+          "id": "4cf7f2847636cc65d37c",
+          "name": "Long An"
+        },
+        {
+          "association": "VIE",
+          "id": "6be485027746ec56d9df",
+          "name": "Quang Ninh"
+        },
+        {
+          "association": "VIE",
+          "id": "9c92ec086d34de600aba",
+          "name": "Ho Chi Minh City Youth"
+        },
+        {
+          "association": "VIE",
+          "id": "a608cdec39c90cf2a807",
+          "name": "Bac Ninh"
+        },
+        {
+          "association": "VIE",
+          "id": "ac0bb94f051ec0174973",
+          "name": "Quy Nhon United"
+        },
+        {
+          "association": "VIE",
+          "id": "c2be32a8e60db01efe27",
+          "name": "PVF-CAND B"
+        },
+        {
+          "association": "VIE",
+          "id": "c53106a4ece0e22e3cd0",
+          "name": "Dong Thap"
+        },
+        {
+          "association": "VIE",
+          "id": "e81a486ab03b1dcc5761",
+          "name": "Van Hien University"
+        },
+        {
+          "association": "VIE",
+          "id": "fdd319bb07b742ae5c1d",
+          "name": "Gia Dinh"
+        }
+      ],
+      "code": "VIE.2",
+      "expected": 12,
+      "knownBy": "2025-09-11",
+      "note": "Revised twelve-team field, preserve registration IDs. Reserve and youth promotion barred. Opening scores unavailable; future dates and subsequent regulations projected.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-30",
+        "legs": 2,
+        "opens": "09-19",
+        "promotion": {
+          "automatic": 1,
+          "challenge": true,
+          "challengeLegs": 1,
+          "to": "VIE.1"
+        },
+        "provisional": true,
+        "size": 12
+      },
+      "season": "2025-26",
+      "sourceCompetition": "vie_v2",
+      "sources": [
+        "https://vpf.vn/tin-tuc/tin-hang-nhat/thong-cao-bao-chi-le-boc-tham-xep-lich-thi-dau-lan-2-giai-bong-da-hnqg-bia-sao-vang-2025-26/",
+        "https://vpf.vn/wp-content/uploads/2025/08/2025-09-24-Dieu-le-Giai-VDQG-LPBank-2025-26-ban-cap-nhat.pdf"
+      ],
+      "tier": 2,
+      "title": "V.League 2"
     }
   },
   "2026-07-01": {
@@ -11198,6 +13782,348 @@
       "tier": 3,
       "title": "SuperSport Druga NL"
     },
+    "CZE.3.a": {
+      "associationName": "Czechia",
+      "clubs": [
+        {
+          "association": "CZE",
+          "id": "0a5a635ece5e0ba7004c",
+          "name": "Dukla Praha B"
+        },
+        {
+          "association": "CZE",
+          "id": "1b9bab8c60b7c3deba8f",
+          "name": "SK Benešov"
+        },
+        {
+          "association": "CZE",
+          "id": "29b4dbd5b215d60699a1",
+          "name": "Viktoria Plzeň B"
+        },
+        {
+          "association": "CZE",
+          "id": "36907f74d98fc3dd2ba9",
+          "name": "Admira Praha"
+        },
+        {
+          "association": "CZE",
+          "id": "43dce09a942ac000e863",
+          "name": "Jiskra Domažlice"
+        },
+        {
+          "association": "CZE",
+          "id": "4c99b200e31c1f9522b8",
+          "name": "Bohemians 1905 B"
+        },
+        {
+          "association": "CZE",
+          "id": "5193e7b09c05aebe8c9c",
+          "name": "Dynamo České Budějovice"
+        },
+        {
+          "association": "CZE",
+          "id": "52fbcdf9225d47ecc480",
+          "name": "Loko Praha"
+        },
+        {
+          "association": "CZE",
+          "id": "7c57873469946f542adb",
+          "name": "Sparta Praha B"
+        },
+        {
+          "association": "CZE",
+          "id": "8aafb3cc5b3b9f31c963",
+          "name": "FK Příbram B"
+        },
+        {
+          "association": "CZE",
+          "id": "9d5a2931fa2127b0ecd2",
+          "name": "Slavia Praha C"
+        },
+        {
+          "association": "CZE",
+          "id": "aa5f515644d56c2272b6",
+          "name": "FC Písek"
+        },
+        {
+          "association": "CZE",
+          "id": "cca999fac13b0c829966",
+          "name": "Aritma Praha"
+        },
+        {
+          "association": "CZE",
+          "id": "f5a64f56f1c15fa4aadf",
+          "name": "Motorlet Praha"
+        },
+        {
+          "association": "CZE",
+          "id": "f688b265f940d27882b6",
+          "name": "FK Králův Dvůr"
+        },
+        {
+          "association": "CZE",
+          "id": "f972be5ad84b0e9b0e81",
+          "name": "Povltavská FA"
+        }
+      ],
+      "code": "CZE.3.a",
+      "expected": 16,
+      "knownBy": "2026-06-18",
+      "note": "Full dated draw. Shared two-leg Bohemian promotion tie; 2026 licensing exception is reflected in the opening field only. Future Bohemian group allocation projected; Tier 4 replacements held. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "06-06",
+        "legs": 2,
+        "opens": "08-08",
+        "promotion": {
+          "automatic": 0,
+          "combined": "regionalTie",
+          "to": "CZE.2"
+        },
+        "provisional": true,
+        "size": 16
+      },
+      "season": "2026-27",
+      "sourceCompetition": "CZE.3.a",
+      "sources": [
+        "https://www.fotbal.cz/rkc/document/download/170408",
+        "https://www.lfafotbal.cz/clanek/950-vysledky-licencniho-rizeni-a-vliv-na-slozeni-chance-narodni-ligy-pro-sezonu-26-27",
+        "https://www.fotbal.cz/rkc/baraz-se-odehraje-postup-je-jisty-ceska-lipa-a-kladno-miri-do-chance-narodni-ligy/a24216"
+      ],
+      "tier": 3,
+      "title": "Česká fotbalová liga – A"
+    },
+    "CZE.3.b": {
+      "associationName": "Czechia",
+      "clubs": [
+        {
+          "association": "CZE",
+          "id": "16ee3dbc655da3951066",
+          "name": "MFK Chrudim"
+        },
+        {
+          "association": "CZE",
+          "id": "17239e1ab7732abe0bfe",
+          "name": "FK Čáslav"
+        },
+        {
+          "association": "CZE",
+          "id": "191fe9d155516cf4df22",
+          "name": "FK Jablonec B"
+        },
+        {
+          "association": "CZE",
+          "id": "2276a80f09543090fb99",
+          "name": "FK Varnsdorf"
+        },
+        {
+          "association": "CZE",
+          "id": "29bd2aa3e58c0d4943e6",
+          "name": "Neratovice-Byškovice"
+        },
+        {
+          "association": "CZE",
+          "id": "403e413f300317034d0a",
+          "name": "FK Teplice B"
+        },
+        {
+          "association": "CZE",
+          "id": "453cf2b1b82825db3f8f",
+          "name": "Sokol Brozany"
+        },
+        {
+          "association": "CZE",
+          "id": "49c3c36cc37741802dd0",
+          "name": "FK Velké Hamry"
+        },
+        {
+          "association": "CZE",
+          "id": "5363c4ef66b541be4651",
+          "name": "Slovan Liberec B"
+        },
+        {
+          "association": "CZE",
+          "id": "59838c2d154209e9c9a4",
+          "name": "SK Zápy"
+        },
+        {
+          "association": "CZE",
+          "id": "a55283e5270a491fd515",
+          "name": "FK Horní Ředice"
+        },
+        {
+          "association": "CZE",
+          "id": "bc2a86ae495908581d97",
+          "name": "SK Benátky nad Jizerou"
+        },
+        {
+          "association": "CZE",
+          "id": "bf7394e0aa9c72e00b04",
+          "name": "FK Mladá Boleslav B"
+        },
+        {
+          "association": "CZE",
+          "id": "bf914cf0a6dbace779c1",
+          "name": "FK Pardubice B"
+        },
+        {
+          "association": "CZE",
+          "id": "c8c8d6a71ec6400035df",
+          "name": "FC Hradec Králové B"
+        },
+        {
+          "association": "CZE",
+          "id": "e6b2ec5ad13947f4206e",
+          "name": "FK Baník Most - Souš"
+        }
+      ],
+      "code": "CZE.3.b",
+      "expected": 16,
+      "knownBy": "2026-06-18",
+      "note": "Full dated draw. Shared two-leg Bohemian promotion tie; 2026 licensing exception is reflected in the opening field only. Future Bohemian group allocation projected; Tier 4 replacements held. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "06-06",
+        "legs": 2,
+        "opens": "08-08",
+        "promotion": {
+          "automatic": 0,
+          "combined": "regionalTie",
+          "to": "CZE.2"
+        },
+        "provisional": true,
+        "size": 16
+      },
+      "season": "2026-27",
+      "sourceCompetition": "CZE.3.b",
+      "sources": [
+        "https://www.fotbal.cz/rkc/document/download/170408",
+        "https://www.lfafotbal.cz/clanek/950-vysledky-licencniho-rizeni-a-vliv-na-slozeni-chance-narodni-ligy-pro-sezonu-26-27",
+        "https://www.fotbal.cz/rkc/baraz-se-odehraje-postup-je-jisty-ceska-lipa-a-kladno-miri-do-chance-narodni-ligy/a24216"
+      ],
+      "tier": 3,
+      "title": "Česká fotbalová liga – B"
+    },
+    "CZE.3.msfl": {
+      "associationName": "Czechia",
+      "clubs": [
+        {
+          "association": "CZE",
+          "id": "0fe5509daea01c4c2d84",
+          "name": "SK Uničov"
+        },
+        {
+          "association": "CZE",
+          "id": "118958493c46699f3cff",
+          "name": "MFK Havířov"
+        },
+        {
+          "association": "CZE",
+          "id": "41bdd020226164380ef9",
+          "name": "RSM Hodonín"
+        },
+        {
+          "association": "CZE",
+          "id": "5e02ef080f4da848d960",
+          "name": "FC Zlín B"
+        },
+        {
+          "association": "CZE",
+          "id": "6a0c74cafc30bd4e5ff5",
+          "name": "FC Vsetín"
+        },
+        {
+          "association": "CZE",
+          "id": "6c03f6428692ee1668d0",
+          "name": "MFK Vítkovice"
+        },
+        {
+          "association": "CZE",
+          "id": "70dbc26805cf22253156",
+          "name": "FK Blansko"
+        },
+        {
+          "association": "CZE",
+          "id": "799cc28023f61a370863",
+          "name": "FK SK Polanka"
+        },
+        {
+          "association": "CZE",
+          "id": "869c45cc61d07b294b4d",
+          "name": "TJ Unie Hlubina"
+        },
+        {
+          "association": "CZE",
+          "id": "93d6439768ed340e51cf",
+          "name": "SK Hranice"
+        },
+        {
+          "association": "CZE",
+          "id": "a1ce2675c6c6311432d2",
+          "name": "1. FC Slovácko B"
+        },
+        {
+          "association": "CZE",
+          "id": "abf2f1561ab808c64f87",
+          "name": "Sigma Olomouc B"
+        },
+        {
+          "association": "CZE",
+          "id": "ad7f97ae52a9b91f6ec8",
+          "name": "MFK Karviná B"
+        },
+        {
+          "association": "CZE",
+          "id": "c0c886a571d20dd7dfb3",
+          "name": "SFK Vrchovina"
+        },
+        {
+          "association": "CZE",
+          "id": "cbeb040a46cbe598808c",
+          "name": "Zbrojovka Brno B"
+        },
+        {
+          "association": "CZE",
+          "id": "d37bbc2fe0121f5ee695",
+          "name": "ČSK Uherský Brod"
+        },
+        {
+          "association": "CZE",
+          "id": "d5e6aad7de3c4ba7ef9a",
+          "name": "FK Frýdek-Místek"
+        },
+        {
+          "association": "CZE",
+          "id": "f4e5c1f722e165816d8f",
+          "name": "Artis Brno B"
+        }
+      ],
+      "code": "CZE.3.msfl",
+      "expected": 18,
+      "knownBy": "2026-06-18",
+      "note": "June 8 promotion declaration plus final 2025/26 table: Třinec up, Hlučín and Start Brno down, Artis B/Uherský Brod/Havířov up. No national-tier relegated entrant. Future regional allocation projected; Tier 4 replacements held. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "06-06",
+        "legs": 2,
+        "opens": "08-08",
+        "promotion": {
+          "automatic": 1,
+          "to": "CZE.2"
+        },
+        "provisional": true,
+        "size": 18
+      },
+      "season": "2026-27",
+      "sourceCompetition": "CZE.3.msfl",
+      "sources": [
+        "https://www.msfl.cz/novinky/1",
+        "https://noproxy.eurofotbal.cz/souteze/cesko/msfl/2025-2026/tabulky/",
+        "https://www.lfafotbal.cz/clanek/950-vysledky-licencniho-rizeni-a-vliv-na-slozeni-chance-narodni-ligy-pro-sezonu-26-27"
+      ],
+      "tier": 3,
+      "title": "Moravskoslezská fotbalová liga"
+    },
     "EGY.1": {
       "associationName": "Egypt",
       "clubs": [
@@ -12310,6 +15236,121 @@
       ],
       "tier": 2,
       "title": "Division One League – Zone 2"
+    },
+    "IDN.1": {
+      "associationName": "Indonesia",
+      "clubs": [
+        {
+          "association": "IDN",
+          "id": "0b2f0e84bc8c2775830a",
+          "name": "Persebaya"
+        },
+        {
+          "association": "IDN",
+          "id": "3ef4ce3cef64ae29c828",
+          "name": "PSS"
+        },
+        {
+          "association": "IDN",
+          "id": "3f7d7d8c75222d85941d",
+          "name": "Bali United"
+        },
+        {
+          "association": "IDN",
+          "id": "4aa029957ea79cf14ce4",
+          "name": "PSM"
+        },
+        {
+          "association": "IDN",
+          "id": "51dd1a422c02ef06c719",
+          "name": "Malut United"
+        },
+        {
+          "association": "IDN",
+          "id": "524098941c6d6c44b08a",
+          "name": "Garudayaksa"
+        },
+        {
+          "association": "IDN",
+          "id": "614649f8fabf0ba69931",
+          "name": "Dewa United FC"
+        },
+        {
+          "association": "IDN",
+          "id": "6550da31670cfb7232d4",
+          "name": "Persija"
+        },
+        {
+          "association": "IDN",
+          "id": "697b8793802adfc60b12",
+          "name": "Persita"
+        },
+        {
+          "association": "IDN",
+          "id": "88593a4e191a43ca4f6d",
+          "name": "Persijap"
+        },
+        {
+          "association": "IDN",
+          "id": "98ca19522510bffbe699",
+          "name": "Arema"
+        },
+        {
+          "association": "IDN",
+          "id": "a1b6495b0264d739c4f5",
+          "name": "Borneo Samarinda"
+        },
+        {
+          "association": "IDN",
+          "id": "a821da474aee68e29d37",
+          "name": "Madura United"
+        },
+        {
+          "association": "IDN",
+          "id": "b5fb7fb77181c2ea8d69",
+          "name": "PSIM"
+        },
+        {
+          "association": "IDN",
+          "id": "d28f61e038e11571f097",
+          "name": "Persib Bandung"
+        },
+        {
+          "association": "IDN",
+          "id": "f48f945b8c220f0558b5",
+          "name": "Persik"
+        },
+        {
+          "association": "IDN",
+          "id": "f9c912580d84ff332ee5",
+          "name": "Bhayangkara Presisi"
+        },
+        {
+          "association": "IDN",
+          "id": "fc378e0df3368dbe5397",
+          "name": "Adhyaksa Banten"
+        }
+      ],
+      "code": "IDN.1",
+      "expected": 18,
+      "knownBy": "2026-05-23",
+      "note": "Three sporting entrants confirmed in May. Use stable promoted identity, do not import post-cutoff franchise names or second-tier draw. Opening scores unavailable; future dates and subsequent regulations projected.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-23",
+        "legs": 2,
+        "opens": "08-14",
+        "provisional": true,
+        "size": 18
+      },
+      "season": "2026-27",
+      "sourceCompetition": "idn_super",
+      "sources": [
+        "https://mediaindonesia.com/sepak-bola/888667/usai-laga-final-pss-sleman-dan-garudayaksa-bersiap-naik-kelas",
+        "https://assets.ligaindonesiabaru.com/uploads/files/eng-_-competition-regulation-super-league-2025-26.pdf"
+      ],
+      "tier": 1,
+      "title": "Indonesia Super League"
     },
     "JPN.1": {
       "associationName": "Japan",
@@ -13498,6 +16539,226 @@
       "tier": 2,
       "title": "Saudi First Division League"
     },
+    "KSA.3.1": {
+      "associationName": "Saudi Arabia",
+      "clubs": [
+        {
+          "association": "KSA",
+          "id": "016a503ed4259b762348",
+          "name": "Al Ain Saudi Club"
+        },
+        {
+          "association": "KSA",
+          "id": "4e82e76565bf9b47ee20",
+          "name": "Al Sahel SC"
+        },
+        {
+          "association": "KSA",
+          "id": "61eb0858ae6d47cb1f08",
+          "name": "Arar Saudi Club"
+        },
+        {
+          "association": "KSA",
+          "id": "647d1c9a6f03795fbf9c",
+          "name": "Al Qwarah"
+        },
+        {
+          "association": "KSA",
+          "id": "720f8076bd5a05fd9acf",
+          "name": "Baish"
+        },
+        {
+          "association": "KSA",
+          "id": "757884f156ee707bc636",
+          "name": "Hetten Saudi Club"
+        },
+        {
+          "association": "KSA",
+          "id": "7f40bc34da751932cae0",
+          "name": "Al Taraji Saudi Club"
+        },
+        {
+          "association": "KSA",
+          "id": "9514253b23fb8e69f889",
+          "name": "Al Qalah Saudi Club"
+        },
+        {
+          "association": "KSA",
+          "id": "9ebef111692a4478dc7f",
+          "name": "Al Safa Saudi Club"
+        },
+        {
+          "association": "KSA",
+          "id": "a9467fb62e0bf5ba5b08",
+          "name": "Afif SC"
+        },
+        {
+          "association": "KSA",
+          "id": "ac4330a5be299c4bba8c",
+          "name": "Al Nairiyah SC"
+        },
+        {
+          "association": "KSA",
+          "id": "c032a1145bc66c2688d9",
+          "name": "Wej Saudi Club"
+        },
+        {
+          "association": "KSA",
+          "id": "cc4597a49f2e2688271f",
+          "name": "Al Rayyan Saudi Club"
+        },
+        {
+          "association": "KSA",
+          "id": "ddddcf0189a3c5248e9b",
+          "name": "Al Gottah Saudi Club"
+        },
+        {
+          "association": "KSA",
+          "id": "e9e68a3abb0e75b63d04",
+          "name": "Al-Batin"
+        },
+        {
+          "association": "KSA",
+          "id": "efbe78699f6b67db8046",
+          "name": "Mudhar Saudi Club"
+        }
+      ],
+      "code": "KSA.3.1",
+      "expected": 16,
+      "knownBy": "2026-05-20",
+      "note": "Two 16-club groups. 2025/26 group winners promoted plus two-leg runners-up playoff; from 2026/27 four-team semifinal format and three promoted. Later knockout dates/legs projected. Tier 4 unverified admissions held. Opening scores unavailable; future dates and subsequent regulations projected.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "04-10",
+        "legs": 2,
+        "opens": "10-03",
+        "promotion": {
+          "automatic": 0,
+          "combined": "afcSaudi",
+          "to": "KSA.2"
+        },
+        "provisional": true,
+        "size": 16
+      },
+      "season": "2026-27",
+      "sourceCompetition": "ksa_t3",
+      "sources": [
+        "https://saff.com.sa/news.php?id=4192",
+        "https://www.saff.com.sa/teams.php?id=3&season=26"
+      ],
+      "tier": 3,
+      "title": "Saudi Second Division — Group 1"
+    },
+    "KSA.3.2": {
+      "associationName": "Saudi Arabia",
+      "clubs": [
+        {
+          "association": "KSA",
+          "id": "00da6bdb9f3ceddf22ba",
+          "name": "Najran SC"
+        },
+        {
+          "association": "KSA",
+          "id": "0a31f15336fbb0d8eb51",
+          "name": "Al Sharq Saudi Club"
+        },
+        {
+          "association": "KSA",
+          "id": "0a4524fb224b1c93f80d",
+          "name": "Al-Arabi"
+        },
+        {
+          "association": "KSA",
+          "id": "10b95220739e39e46f74",
+          "name": "Al Kawkab Saudi Club"
+        },
+        {
+          "association": "KSA",
+          "id": "18a61aa4bbea7a9ede4d",
+          "name": "Al Qous SC"
+        },
+        {
+          "association": "KSA",
+          "id": "319fa071d40d05c27dad",
+          "name": "Qilwah"
+        },
+        {
+          "association": "KSA",
+          "id": "54902136dac0a0b15a5b",
+          "name": "Al Nujoom Saudi Club"
+        },
+        {
+          "association": "KSA",
+          "id": "5866506ab79400f02ce4",
+          "name": "Jubbah Saudi Club"
+        },
+        {
+          "association": "KSA",
+          "id": "6ecd835a0c9e93f9dbf1",
+          "name": "Jerash Saudi Club"
+        },
+        {
+          "association": "KSA",
+          "id": "933edde0fc2ac1255766",
+          "name": "Al Entsar Saudi Club"
+        },
+        {
+          "association": "KSA",
+          "id": "9a0e8aaf358afa0b6e3e",
+          "name": "Al Washim Saudi Club"
+        },
+        {
+          "association": "KSA",
+          "id": "9e200c9d193972460cc5",
+          "name": "Al Hada"
+        },
+        {
+          "association": "KSA",
+          "id": "b66c2ce6ba380a0e082e",
+          "name": "Al Rawdah SC"
+        },
+        {
+          "association": "KSA",
+          "id": "c6afbbb60fc77973d254",
+          "name": "Al Leewa Saudi Club"
+        },
+        {
+          "association": "KSA",
+          "id": "d67063eb07fb23ed13ed",
+          "name": "Al-Jubail"
+        },
+        {
+          "association": "KSA",
+          "id": "ed4ab492aa58d5a466e7",
+          "name": "Al Shoalah Saudi Club"
+        }
+      ],
+      "code": "KSA.3.2",
+      "expected": 16,
+      "knownBy": "2026-05-20",
+      "note": "Two 16-club groups. 2025/26 group winners promoted plus two-leg runners-up playoff; from 2026/27 four-team semifinal format and three promoted. Later knockout dates/legs projected. Tier 4 unverified admissions held. Opening scores unavailable; future dates and subsequent regulations projected.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "04-10",
+        "legs": 2,
+        "opens": "10-03",
+        "promotion": {
+          "automatic": 0,
+          "combined": "afcSaudi",
+          "to": "KSA.2"
+        },
+        "provisional": true,
+        "size": 16
+      },
+      "season": "2026-27",
+      "sourceCompetition": "ksa_t3",
+      "sources": [
+        "https://saff.com.sa/news.php?id=4192",
+        "https://www.saff.com.sa/teams.php?id=3&season=26"
+      ],
+      "tier": 3,
+      "title": "Saudi Second Division — Group 2"
+    },
     "MEX.1": {
       "associationName": "Mexico",
       "clubs": [
@@ -14193,6 +17454,122 @@
       ],
       "tier": 1,
       "title": "Betway Premiership"
+    },
+    "RSA.2": {
+      "associationName": "South Africa",
+      "clubs": [
+        {
+          "association": "RSA",
+          "id": "029c57484619693a6c9e",
+          "name": "The Bees"
+        },
+        {
+          "association": "RSA",
+          "id": "04495aa04636aa26ff5e",
+          "name": "Hope FC"
+        },
+        {
+          "association": "RSA",
+          "id": "1303a839f6a970e35235",
+          "name": "Gomora United"
+        },
+        {
+          "association": "RSA",
+          "id": "2eb43b4a48dfc6760e1c",
+          "name": "Orbit College FC"
+        },
+        {
+          "association": "RSA",
+          "id": "4b376b3484f8f6fd9248",
+          "name": "Hungry Lions"
+        },
+        {
+          "association": "RSA",
+          "id": "792f52add65700830b8e",
+          "name": "Highbury FC"
+        },
+        {
+          "association": "RSA",
+          "id": "8a299ddcd39da6fabab5",
+          "name": "Upington City"
+        },
+        {
+          "association": "RSA",
+          "id": "949e5301f3a5080e27a1",
+          "name": "Midlands Wanderers"
+        },
+        {
+          "association": "RSA",
+          "id": "98d81591a408b8e4248e",
+          "name": "Casric Stars"
+        },
+        {
+          "association": "RSA",
+          "id": "a08c5eca90ef64a442d9",
+          "name": "Venda FC"
+        },
+        {
+          "association": "RSA",
+          "id": "a238c0101e99ea86d600",
+          "name": "Cape Town City"
+        },
+        {
+          "association": "RSA",
+          "id": "af1dac03cb2eb815d6c3",
+          "name": "Leicesterford City"
+        },
+        {
+          "association": "RSA",
+          "id": "d1da54d03e2c83c2efaa",
+          "name": "NWU Students"
+        },
+        {
+          "association": "RSA",
+          "id": "d50172907ec4d093c20a",
+          "name": "Magesi FC"
+        },
+        {
+          "association": "RSA",
+          "id": "dfec75ac01bd712b0fec",
+          "name": "Lerumo Lions"
+        },
+        {
+          "association": "RSA",
+          "id": "fe60adc02ccb223ba32f",
+          "name": "University of Pretoria"
+        }
+      ],
+      "code": "RSA.2",
+      "expected": 16,
+      "knownBy": "2026-06-13",
+      "membershipRedirects": {
+        "fbd89ec7b68486880d01": "af1dac03cb2eb815d6c3"
+      },
+      "note": "June sporting field. Leicesterford status purchase predates both anchors; JDR not a club identity merge. Later July transactions not backdated. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-10",
+        "legs": 2,
+        "opens": "08-22",
+        "promotion": {
+          "automatic": 1,
+          "challenge": true,
+          "survivalPool": true,
+          "to": "RSA.1"
+        },
+        "provisional": true,
+        "size": 16
+      },
+      "season": "2026-27",
+      "sourceCompetition": "rsa_t2",
+      "sources": [
+        "https://www.timeslive.co.za/sport/soccer/2026-05-17-cape-town-city-reach-playoffs-with-win-on-final-day-of-motsepe-championship/",
+        "https://www.psl.co.za/news/article/5615184-milford-earn-betway-premiership-statu",
+        "https://farpost.co.za/2026/06/06/nwu-and-hope-fc-secure-mfc-promotion/",
+        "https://leicesterfordcity.co.za/six-new-names-as-psl-release-first-division-draft-fixtures/"
+      ],
+      "tier": 2,
+      "title": "Motsepe Foundation Championship"
     },
     "SOL.1": {
       "associationName": "Solomon Islands",
@@ -19244,6 +22621,101 @@
       ],
       "tier": 3,
       "title": "MLS NEXT Pro"
+    },
+    "VIE.1": {
+      "associationName": "Vietnam",
+      "clubs": [
+        {
+          "association": "VIE",
+          "id": "05cd4b414ea487d117b7",
+          "name": "Haiphong"
+        },
+        {
+          "association": "VIE",
+          "id": "25ffaa99fe7e1ad0b9de",
+          "name": "Dong A Thanh Hoa"
+        },
+        {
+          "association": "VIE",
+          "id": "316201701ed076c6925f",
+          "name": "Hoang Anh Gia Lai"
+        },
+        {
+          "association": "VIE",
+          "id": "354bcb16ec5ad9cbb65b",
+          "name": "Truong Tuoi Dong Nai"
+        },
+        {
+          "association": "VIE",
+          "id": "3a97e6d34d591d2d72c5",
+          "name": "Hanoi FC"
+        },
+        {
+          "association": "VIE",
+          "id": "48f724234fdf48014d7d",
+          "name": "SHB Da Nang"
+        },
+        {
+          "association": "VIE",
+          "id": "7294748504f66ab17f75",
+          "name": "Cong An Ha Noi FC"
+        },
+        {
+          "association": "VIE",
+          "id": "823e778ac2c4ec777085",
+          "name": "Song Lam Nghe An"
+        },
+        {
+          "association": "VIE",
+          "id": "842b66b46533ff5b0a06",
+          "name": "Nam Dinh FC"
+        },
+        {
+          "association": "VIE",
+          "id": "a608cdec39c90cf2a807",
+          "name": "Bac Ninh"
+        },
+        {
+          "association": "VIE",
+          "id": "a661b4bf76a66c8c0bf6",
+          "name": "The Cong-Viettel"
+        },
+        {
+          "association": "VIE",
+          "id": "d029ddf6cb49ddc467db",
+          "name": "Ninh Binh"
+        },
+        {
+          "association": "VIE",
+          "id": "e58346e0620bf8df8b01",
+          "name": "Cong An Ho Chi Minh City"
+        },
+        {
+          "association": "VIE",
+          "id": "f0fb32193b46d753d9d4",
+          "name": "Hong Linh Ha Tinh"
+        }
+      ],
+      "code": "VIE.1",
+      "expected": 14,
+      "knownBy": "2026-06-12",
+      "note": "Sporting promotion and relegation settled by June. Lower tier admissions await evidence. Opening scores unavailable; future dates and subsequent regulations projected.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-22",
+        "legs": 2,
+        "opens": "09-04",
+        "provisional": true,
+        "size": 14
+      },
+      "season": "2026-27",
+      "sourceCompetition": "vie_v1",
+      "sources": [
+        "https://thanhnien.vn/clb-becamex-tphcm-chia-tay-v-league-185260607212923.htm",
+        "https://vietnamnews.vn/sports/1783372/ba-c-ninh-win-playoff-promoted-to-v-league-1.html"
+      ],
+      "tier": 1,
+      "title": "V.League 1"
     }
   }
 }

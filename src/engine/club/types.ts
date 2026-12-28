@@ -49,7 +49,7 @@ export type Ranking = {
 }
 export type Carry = 'full' | 'half' | 'floor' | 'reset' | 'meetings-half' | 'meetings-floor'
 export type Promotion = {
-  periods?: number[]; eliminatorLegs?: 1 | 2; expansion?: number; combined?: 'cross'|'national'|'regionalTie'|'bestEight'|'runners'|'scotland'|'poland'|'swiss'|'hungary'|'latvia'|'portugal'|'dutch'|'moldova'|'estonia'|'champions'|'bulgaria'|'groupFinal'
+  periods?: number[]; eliminatorLegs?: 1 | 2; expansion?: number; combined?: 'cross'|'national'|'regionalTie'|'bestEight'|'runners'|'scotland'|'poland'|'swiss'|'hungary'|'latvia'|'portugal'|'dutch'|'moldova'|'estonia'|'champions'|'bulgaria'|'groupFinal'|'afcGroupRunners'|'afcSaudi'
   neutralGroupFinal?: boolean; survivalPool?: boolean; koreanExpansion?: boolean; equalFinalExtraTime?: boolean; parallelPlayoff?: boolean; rankDraw90?: boolean
   to: string; automatic: number; playoff?: 4 | 5 | 6; semiLegs?: 1 | 2; finalLegs?: 1 | 2
   higherSeed?: 'after-extra-time' | 'aggregate'; homeFinal?: boolean; automaticGap?: number
@@ -60,7 +60,7 @@ export type LeagueRule = Ranking & {
   calendar: 'summer' | 'winter'; legs?: number; size?: number
   feederOnly?: boolean; feederTarget?: string
   split?: { chanceLiga?:boolean; regularRank?:boolean; positions?:number[][]; sizes: number[]; legs: number | number[]; carry: Carry | Carry[]; knockout?: number }
-  provisional?: boolean; championship?: 'neutralSix' | 'seededFour' | 'four' | 'tie' | 'periods' | 'titlePool' | 'placement' | 'greekTie' | 'mexican' | 'mls' | 'uslc' | 'usl1' | 'nextpro' | 'chinaRegional'; regionalGroups?:string[][]; relegationTie?: number
+  provisional?: boolean; championship?: 'neutralSix' | 'seededFour' | 'four' | 'tie' | 'periods' | 'titlePool' | 'placement' | 'greekTie' | 'mexican' | 'mls' | 'uslc' | 'usl1' | 'nextpro' | 'chinaRegional' | 'indonesiaTriple'; regionalGroups?:string[][]; relegationTie?: number
   interzone?: string; playout?: { bottom:number; gap:number }; excludeAnnulled?: boolean; opens?: string; closes?: string
   winterBreak?: { after: number; last: string; resume: string }; splitOn?: string
   promotion?: Promotion

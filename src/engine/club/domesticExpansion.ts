@@ -45,6 +45,8 @@ export function expansionRules(start:Start,year?:number):Record<string,LeagueRul
     egyptFields(rules,rules['EGY.1'].size!-shrink,rules['EGY.2'].size!+shrink)
   }
   if(year!==undefined&&year>(start==='2026-01-01'?2026:2027)&&rules['KOR.1'])koreaFields(rules,14,15)
+  if(year!==undefined&&year>=2026)for(const code of ['KSA.3.1','KSA.3.2'])if(rules[code]?.promotion)rules[code].promotion!.automatic=0
+  if(year!==undefined&&year>=2026&&rules['VIE.2']?.promotion)rules['VIE.2'].promotion={to:'VIE.1',automatic:2}
   if(year!==undefined&&year>=2027&&rules['USA.1'])rules['USA.1']={...rules['USA.1'],calendar:'winter',opens:'07-17',closes:'04-30'}
   if(year!==undefined&&year>=2027&&rules['CRO.3']?.promotion)rules['CRO.3'].promotion.challenge=true
   if(year!==undefined&&year>=2027&&rules['NZL.1'])Object.assign(rules['NZL.1'],{size:12,legs:2,opens:'03-27',closes:'09-25'})

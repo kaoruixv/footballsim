@@ -64,9 +64,9 @@ export function rollingOrder(cal:Calendar,plan:Access,pool:EligiblePool,link:Dom
   const database=mode==='database-only'
   if(database!==(link.result==='pool')||database&&source.fixtures.length)return
   const members=database?Object.keys(source.clubs):(apertura?source.phaseTables?.opening:source.table)?.map(r=>r.club)
-  // Only the two reviewed asymmetric pyramids may change their field size.
+  // Reviewed regional pathways can change their field size or membership.
   // Reconcile the complete settled movement ledger against the pinned pack.
-  const variable=/^(EGY|KOR)\.[12]$/.test(link.competition)
+  const variable=/^(EGY|GHA|NGA|MAR|TUN|RSA|ALG|TAN|KOR)\.[12]$/.test(link.competition)
   if(variable){
     const expected=new Set(pool.members)
     const previous=cal.editions.filter(e=>e.competition===link.competition&&e.season<link.season).sort((a,b)=>a.season.localeCompare(b.season))

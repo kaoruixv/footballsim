@@ -1,3 +1,4 @@
+import {ghanaCupCode,ghanaCupAmateurs} from '../engine/club/ghanaCup'
 import russianJanuary from '../engine/club/russianCup-2026-01-01.json'
 import russianJuly from '../engine/club/russianCup-2026-07-01.json'
 import {validRoles} from '../engine/roleAssignment'
@@ -57,7 +58,7 @@ function generatedCup(start:Start, code:string):Pack | undefined {
   if (!entry) return;
   const {competition,season,title,tier,status}=entry;
   return {competition,season,title,tier,status,start,releaseReady:false,
-    source:'simulation',rules:{},clubs:{},results:[],estimates:{},details:[]};
+    source:'simulation',rules:{},clubs:code===ghanaCupCode?structuredClone(ghanaCupAmateurs):{},results:[],estimates:{},details:[]};
 }
 
 // Only the selected, same-start packs may supply observations for clubs
@@ -117,7 +118,7 @@ export function validatePack(p:Pack, start:Start, code:string) {
   check(starts.includes(start) && p.start===start && p.competition===code && validCode(code) &&
     p.releaseReady===false && /^\d{4}(-\d\d)?$/.test(p.season) && !!p.title);
   if(p.status==='generated') check(generatedCup(start,code)?.season===p.season && p.source==='simulation' &&
-    !p.results.length && !Object.keys(p.clubs).length && !p.ties?.length && !p.standings);
+    !p.results.length && (code===ghanaCupCode?JSON.stringify(p.clubs)===JSON.stringify(ghanaCupAmateurs):!Object.keys(p.clubs).length) && !p.ties?.length && !p.standings);
   if(isGlobal(code)){
     check(p.global?.version==='global-v1'&&p.global.start===start&&p.source==='simulation'&&!p.results.length&&!p.scheduled?.length&&
       (continental(code)?!!p.continental&&Object.keys(p.global.confederations).every(id=>Object.hasOwn(p.clubs,id)):Object.keys(p.clubs).length===Object.keys(p.global.confederations).length)&&p.global.qualifications.every(q=>validDate(q.known_by)&&q.known_by<=start&&Object.hasOwn(p.clubs,q.club_id)),

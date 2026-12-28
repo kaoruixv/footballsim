@@ -183,6 +183,28 @@ function chinaRegionalLeague(cal:Calendar,e:Edition,ids:string[],rule:LeagueRule
   return e
 }
 
+// Article 7: third-pass venues follow the rank after the first 18 matches.
+function indonesiaTriple(cal:Calendar,e:Edition,ids:string[],rule:LeagueRule,opening:string,closed:string,missing:boolean){
+  const cutoff=day(opening,Math.floor((Date.parse(closed)-Date.parse(opening))/86400000*2/3))
+  schedule(cal,e,ids,2,'league',opening,cutoff,undefined,missing)
+  if(missing){e.deferred=true;warning(e,'Opening results unavailable; rank-dependent third pass and movement withheld.');return e}
+  const key=editionKey(e)
+  e.table=standings(ids,e.fixtures,{},rule,cal.input.seed,key)
+  if(e.fixtures.some(f=>!f.score))return e
+  rememberTable(e,'league',e.table)
+  const rank=e.table.map(r=>r.club)
+  const hosts=[[2,4,6,7,9],[3,5,7,8,10],[1,4,7,9,10],[2,5,6,8,9],[1,3,6,8,10],[2,3,8,10],[4,5,6,9],[1,3,7,9],[2,5,6,10],[1,4,7,8]]
+  const round=roundRobin(rank,1).map(games=>games.map(({home,away})=>hosts[rank.indexOf(home)].includes(rank.indexOf(away)+1)?{home,away}:{home:away,away:home}))
+  const after=day(e.fixtures.reduce((d,f)=>f.date>d?f.date:d,cutoff),4)
+  schedule(cal,e,ids,1,'third-pass',after,closed,undefined,false,round)
+  e.table=standings(ids,e.fixtures,{},rule,cal.input.seed,key)
+  rememberTable(e,'third-pass',e.table)
+  if(e.fixtures.some(f=>!f.score))return e
+  e.champion=e.table[0].club
+  e.complete=true
+  return e
+}
+
 export function league(cal: Calendar, code: string, title: string, ids: string[], year: number, rule: LeagueRule, p?: Pack) {
   const summer = rule.calendar === 'summer', finish = summer ? year : year + 1
   const label = summer ? String(year) : season(year)
@@ -210,6 +232,7 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
     warning(e,'Regional field has unresolved administrative vacancies; fixtures and classification withheld.')
     return e
   }
+  if(rule.championship==='indonesiaTriple'&&!wrongSize)return indonesiaTriple(cal,e,ids,rule,opening,closed,!!missing)
   if(rule.championship==='chinaRegional'&&!wrongSize)return chinaRegionalLeague(cal,e,ids,rule,opening,closed,!!missing)
   const regularStart=missing?opening:opening<cal.input.start?cal.input.start:opening
   const regularEndDate=rule.splitOn?finish+'-'+rule.splitOn:rule.split?
@@ -765,8 +788,55 @@ function emiratesLeagueCup(cal:Calendar,p:Pack,year:number,leagues:Map<string,Ed
   return e
 }
 
+
+// SAFF 2025 amendment: two pots, lower pot hosts R32, open draws thereafter.
+// Seeded published draws are frozen only when known by the chosen anchor.
+function saudiKingCup(cal:Calendar,p:Pack,year:number,previous:Map<string,Edition>,rule:CupRule){
+  const jan=year===2025&&cal.input.start==='2026-01-01'
+  const jul=year===2026&&cal.input.start==='2026-07-01'
+  const opening=jan||jul
+  const published=jan?[
+    ['c768be99c6d82490b50e','e0f984e160ad82a55dae'],
+    ['103d5fc31e74d267e4e7','1832fc1ad9c53356df9c']
+  ]:jul?[
+    ['c932c0e10cc0c7cc62f7','e0f984e160ad82a55dae'],['594012dd1363c6452bb4','7de9979dfbd6b9f5f51e'],
+    ['c3a35e292cbfda90e046','c768be99c6d82490b50e'],['e901e4fe76b820a02b54','1832fc1ad9c53356df9c'],
+    ['ddbea21769659f8c0bf5','abad655774b6d824d812'],['949baeb6a8384c6bda1e','a34fc5923008ef8b9062'],
+    ['a7c94e2bcf4b2cf0f19a','37a05838c5ffa0be6509'],['937f5e8ff99017036962','49b17cdb594da588cd6c'],
+    ['8d0aaca9c9664d65a22f','889bacbd91030c7c191b'],['6fe08034b29f23235642','fb3cf23714ab7f99ccba'],
+    ['a356dbeede8d0cc3b1ac','103d5fc31e74d267e4e7'],['57e2aea3f6eab1dd4065','69f900d432b4e92bc1fa'],
+    ['466ea7dee5aef10f88d6','794c342ca7e25361b8bb'],['4ef26944abb7ece13e71','5cc16f087f2e9b566f92'],
+    ['fa13deeb0e1c92c47b0a','3cd2b03ab3f2eaf8016c'],['d823c735ce90021d12d3','bd7cd699a440407f47bf']
+  ]:[]
+  const prior=['KSA.1','KSA.2'].map(c=>previous.get(c))
+  const [a,b]=prior.map(e=>e?.complete?e.table?.map(r=>r.club)??[]:[])
+  const pots=[a.slice(0,15).concat(b.slice(0,1)),a.slice(15).concat(b.slice(1,14))]
+  const ids=opening?published.flat():pots.flat()
+  const e=cal.open(p.competition,p.title,season(year),ids.filter(id=>!!cal.clubs[id]))
+  if(ids.length!==(jan?4:32)||new Set(ids).size!==ids.length||ids.some(id=>!cal.clubs[id])){
+    e.deferred=true;warning(e,'Complete prior league rankings or published entrants unavailable; cup field held.');return e
+  }
+  warning(e,jan?'Published November 2025 semifinal draw; earlier rounds omitted. Exact future dates projected.':'SAFF two-pot first round; open draws thereafter. Future entrants, dates and draws projected where not published.')
+  let field=ids
+  for(let i=jan?3:0;i<5;i++){
+    const stage=['R32','R16','QF','SF','final'][i],date=(i>=3?year+1:year)+'-'+rule.rounds[i].on
+    const fixed=opening&&i===(jan?3:0)
+    const order=shuffle(field,cal.input.seed,editionKey(e)+'/'+stage)
+    const pairings=fixed?published.map(([home,away])=>({home,away})):i===0?
+      shuffle(pots[1],cal.input.seed,editionKey(e)+'/lower').map((home,j)=>({home,away:shuffle(pots[0],cal.input.seed,editionKey(e)+'/upper')[j]})):
+      Array.from({length:order.length/2},(_,j)=>({home:order[j*2],away:order[j*2+1]}))
+    const winners=fixed?pairings.map((pair,j)=>cal.game(e,{...pair,stage,date,tie:stage+'.'+(j+1),leg:1,deciding:true,publishedPairing:true}).winner):
+      cal.round(e,stage,pairings,date,1,i===4)
+    if(!winners||winners.some(id=>!id))return e
+    field=winners as string[]
+  }
+  e.champion=field[0];e.complete=true
+  return e
+}
+
 export function definedCup(cal: Calendar, p: Pack, year: number, leagues: Map<string, Edition>, rule: CupRule,
   previous = new Map<string, Edition>(), european?:ReadonlySet<string>) {
+  if(p.competition==='KSA.Cup')return saudiKingCup(cal,p,year,previous,rule)
   if(p.competition==='UAE.LeagueCup')return emiratesLeagueCup(cal,p,year,leagues,rule)
   if(p.competition==='KOR.K34Championship')return koreanLowerChampionship(cal,p,year,leagues,rule)
   const first = year === Number(p.season.slice(0, 4))

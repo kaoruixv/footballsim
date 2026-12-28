@@ -15,6 +15,7 @@ import north_america
 import reviews_afc
 import reviews_caf  # additional independently reviewed CAF fields
 
+import reviews_afc_more
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -113,17 +114,24 @@ def main(check):
         if review:
             additions = review.get('membershipAdditions', [])
             supplemental = review.get('supplementalClubs', [])
-            assert row['total'] + len(additions) + len(supplemental) == review['expected'] and row['role'] == review.get('sourceRole',review.get('role','league'))
+            exclusions=review.get('membershipExclusions', [])
+            handoff=review.get('handoffClubs', [])
+            assert row['total'] + len(additions) + len(supplemental) + len(handoff) - len(exclusions) == review['expected'] and row['role'] == review.get('sourceRole',review.get('role','league')), (key,dict(row),review['expected'],review.get('role'),len(handoff),len(exclusions))
             assert row['tier'] == review['code'].split('.')[1]
             # Explicit pre-anchor document review can upgrade a retrospective field,
             # only if every identity matches the complete independently reviewed list.
             view = 'uncontested' if review.get('reviewedNames') else 'dated_membership'
             clubs = [dict(c) for c in db.execute(f'''SELECT club.id, name, association FROM {view} m
                 JOIN club ON club.id=m.club_id WHERE m.start=? AND competition=? AND edition=? AND subgroup=? ORDER BY club.id''', key)]
+            assert set(exclusions)<= {c['id'] for c in clubs}
+            clubs=[c for c in clubs if c['id'] not in exclusions]
             for id in additions:
                 club = db.execute('SELECT id,name,association FROM club WHERE id=?',(id,)).fetchone()
                 assert club is not None and club['association'] == row['host'] and id not in {c['id'] for c in clubs}
                 clubs.append(dict(club))
+            for club in handoff:
+                assert club['association']==row['host'] and club['sourceCommit'] and not db.execute('SELECT 1 FROM club WHERE id=?',(club['id'],)).fetchone()
+                clubs.append({k:club[k] for k in ('id','name','association')})
             for club in supplemental:
                 assert club['association']==row['host'] and club['source'] and club['reason']
                 assert hashlib.sha256(('footballsim-global-v1:'+club['seed']).encode()).hexdigest()[:20]==club['id']
@@ -145,7 +153,7 @@ def main(check):
                     club.update(dict(canonical))
             clubs.sort(key=lambda c:c['id'])
             assert len(clubs) == len({c['id'] for c in clubs}) == review['expected']
-            assert all(c['association'] == row['host'] or (review['code']=='SUI.4.3' and c['association']=='LIE' and c['name']=='FC USV Eschen/Mauren') for c in clubs)
+            assert all(c['association'] == row['host'] or (review['code']=='SUI.4.3' and c['association']=='LIE' and c['name']=='FC USV Eschen/Mauren') or (review['code']=='MAS.1' and c['association']=='BRU' and c['name']=='DPMM') for c in clubs)
             active[row['start']][review['code']] = {**{k:v for k,v in review.items() if k not in ('reviewedNames','aliases','seasonOverride','sourceRole')}, 'sourceCompetition': row['competition'], 'season': review.get('seasonOverride',row['edition'][:4]+'-'+row['edition'][-2:] if '/' in row['edition'] else row['edition']), 'tier': int(row['tier']), 'clubs': clubs}
             if review['code']=='MEX.1' and row['start']=='2026-01-01':
                 byname={c['name']:c['id'] for c in clubs}

@@ -1,5 +1,11 @@
 # Current project status (short handoff)
 
+## 1.5.0 regional handoff refresh · 2026-12-28
+
+- Ported AFC `9a3e0038` (15 reviewed fields, six additional associations, Saudi T3 and King's Cup), CAF `cb51be2e` (Tanzania feeder exchange, both South African second tiers and provincial feeders, three supercup archives, Ghana FA Cup) and UEFA `8e640723` (Czech July third tier and audited feeder handoff). Reconciled CAF I5 movement validation from `ff3bb91c` into the shared rolling resolver; Ditlou already exists in pinned I1, so removed duplicate handoff addition. Other worktrees untouched.
+- Rebuilt catalogue: 135 reviewed partial + 18 combined fields, 2,159 dated membership holds, 149 format holds; 467/371 catalogue entries including feeders, 315/268 artwork mappings. Regional research gaps, I2 opening coverage and actual qualification pathways for newly added AFC associations remain open; no further depths or future official claims.
+- PASS reproducible generator, CAF identity audit against I1 `2365b0e7`, production build, AFC additional leagues, CAF, UEFA July, domestic continental, combined catalogue, domestic expansion, R3 registry and QA receipt. Updated stale catalogue/selection assertions and registered AFC more regression in release plan. Logs `../qa-150-integration/refresh-09/`. Browser and full final release QA deferred; no deployment/push/main merge. If splitting European and global releases, isolate a UEFA candidate from published baseline; do not publish this combined branch as UEFA-only.
+
 ## 1.5.0 shared match, Nations League and coefficients integration · 2026-12-28
 
 - Ported match payload `0673e472` / `c6bf18cb`: optional `club-goals-v6` and `shared-v1` national dynamics (bounded morale, fatigue, tactical matchup, AI selection and in-match effects), existing default v5 and national legacy retained. Source calibration remains experimental: national home wins under-calibrated, national simulation slower in source benchmark. No Elo table or historical replay policy changes.

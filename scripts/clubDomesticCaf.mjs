@@ -61,7 +61,17 @@ try{
     for(const host of start===jan?['ANG','TAN']:['ANG']){
       const e=ed(end,host+'.1','2027-28');assert(e.complete&&e.champion&&e.table.length===16)
       assert(e.table.every(r=>r.played===30));assert(e.fixtures.every(f=>f.source!=='historical'))
-      assert(!e.movements.length);assert.deepEqual(finalStandings(end,host+'.1',2027),e.table)
+      if(host==='TAN'){
+        for(const season of ['2026-27','2027-28','2028-29']){
+          const top=ed(end,'TAN.1',season),pool=ed(end,'TAN.2',season)
+          const down=top.movements.filter(m=>m.kind==='relegation'),up=pool.movements.filter(m=>m.kind==='promotion')
+          assert([2,3].includes(down.length));assert.equal(up.length,down.length)
+          const ties=top.fixtures.filter(f=>f.stage.startsWith('survival'))
+          assert.equal(ties.length,4);assert(ties.filter(f=>f.leg===2).every(f=>f.awayGoalsRule&&f.directKicks))
+          assert(!pool.fixtures.length&&!pool.champion)
+          assert.equal(new Set([...top.table.map(r=>r.club),...Object.keys(pool.clubs)]).size,32)
+        }
+      }else assert(!e.movements.length);assert.deepEqual(finalStandings(end,host+'.1',2027),e.table)
     }
     clubEngine.validate(JSON.parse(JSON.stringify(end)),end.start,end.settings)
     assert.deepEqual(apply(apply(initial,{type:'advance',through:'2028-06-30'}),{type:'advance',through:'2029-06-30'}).editions,end.editions)
@@ -117,6 +127,58 @@ try{
     clubEngine.validate(JSON.parse(JSON.stringify(julEnd)),julEnd.start,julEnd.settings)
     console.log('PASS January Algerian 96-club feeder field, six-way exchange and July Ligue 2 restoration')
   }
+  for(const start of [jan,jul]){
+    const settings=resolveSelection({'RSA.2':'detailed'},start)
+    const codes=Object.keys(settings).filter(c=>c.startsWith('RSA.3.'))
+    assert.equal(codes.length,start===jan?16:0)
+    assert(codes.every(c=>settings[c]==='database-only'))
+    const packs=await db.load(start,settings)
+    const lower=packs.find(p=>p.competition==='RSA.2')
+    assert(lower.clubs['af1dac03cb2eb815d6c3']&&!lower.clubs['fbd89ec7b68486880d01'])
+    const initial=create(packs,73,settings,opts),end=apply(initial,{type:'advance',through:'2029-06-30'})
+    for(const year of [2027,2028]){
+      const season=year+'-'+String(year+1).slice(-2)
+      assert.equal(ed(end,'RSA.2',season).table.length,16)
+      const groups=codes.map(c=>ed(end,c,season)),upper=ed(end,'RSA.2',season)
+      assert(groups.every(g=>!g.fixtures.length&&!g.table&&!g.champion))
+      const up=groups.flatMap(g=>g.movements.filter(m=>m.kind==='promotion')),down=upper.movements.filter(m=>m.kind==='relegation'&&codes.includes(m.target))
+      assert.equal(up.length,down.length);assert([0,2].includes(up.length))
+      if(start===jan){
+        const ids=[...groups.flatMap(g=>Object.keys(g.clubs)),...['RSA.1','RSA.2'].flatMap(c=>ed(end,c,season).table.map(r=>r.club))]
+        assert.equal(ids.length,231);assert.equal(new Set(ids).size,ids.length)
+      }
+    }
+    if(start===jan)assert(end.editions.some(e=>e.competition.startsWith('RSA.3.')&&e.movements.some(m=>m.target==='RSA.2')))
+    clubEngine.validate(JSON.parse(JSON.stringify(end)),end.start,end.settings)
+  }
+  console.log('PASS South Africa both second tiers, all dated provincial feeder pools, two-way national exchange and July hold')
+  for(const [host,champ,count] of [['EGY','70f4030d7eb6ccd441a9',4],['TUN','500532becce9d0aaf3f8',1],['TAN','ea933b75fce100270efd',1]]){
+    const code=host+'.Supercup'
+    assert(generatedEntries(jan,true).some(e=>e.competition===code));assert(!generatedEntries(jul,true).some(e=>e.competition===code))
+    const settings=resolveSelection({[code]:'detailed'},jan)
+    const initial=create(await db.load(jan,settings),73,settings,opts),end=apply(initial,{type:'advance',through:'2027-06-30'})
+    const opening=ed(end,code,'2025-26')
+    assert(opening.complete&&opening.champion===champ&&opening.fixtures.length===count&&opening.fixtures.every(f=>f.source==='historical'))
+    assert(ed(end,code,'2026-27').deferred)
+    clubEngine.validate(JSON.parse(JSON.stringify(end)),end.start,end.settings)
+  }
+  console.log('PASS Egypt, Tunisia and Tanzania verified opening supercup archives and future holds')
+  {
+    const settings=resolveSelection({'GHA.Cup':'detailed'},jan)
+    const initial=create(await db.load(jan,settings),73,settings,opts)
+    const opening=ed(initial,'GHA.Cup','2025-26')
+    assert.equal(opening.fixtures.filter(f=>f.source==='historical').length,10)
+    assert.equal(new Set(opening.fixtures.flatMap(f=>[f.home,f.away])).size,32)
+    const end=apply(initial,{type:'advance',through:'2027-06-30'}),cup=ed(end,'GHA.Cup','2025-26')
+    assert(cup.complete&&cup.champion)
+    assert.deepEqual(['R32','R16','QF','SF','final'].map(s=>cup.fixtures.filter(f=>f.stage===s).length),[16,8,4,2,1])
+    assert.equal(cup.fixtures.filter(f=>f.source==='historical').length,10)
+    assert(cup.fixtures.filter(f=>['R32','R16'].includes(f.stage)).every(f=>f.directKicks))
+    assert(ed(end,'GHA.Cup','2026-27').deferred&&!resolveSelection({'GHA.1':'background'},jul)['GHA.Cup'])
+    clubEngine.validate(JSON.parse(JSON.stringify(end)),end.start,end.settings)
+    assert.deepEqual(apply(apply(initial,{type:'advance',through:'2026-06-30'}),{type:'advance',through:'2027-06-30'}).editions,end.editions)
+  }
+  console.log('PASS Ghana FA Cup dated R32 field, 10 historical results, seeded later draws and save replay')
   const {playMatch}=await server.ssrLoadModule('/src/engine/club/match.ts')
   const clubs={a:{id:'a',name:'A',association:'RSA',elo:1500},b:{id:'b',name:'B',association:'RSA',elo:1500}}
   const first={id:'leg1',home:'b',away:'a',tie:'SF.1',score:{hg:1,ag:1},source:'simulated'}

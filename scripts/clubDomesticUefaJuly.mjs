@@ -81,4 +81,49 @@ try{
   assert.deepEqual(apply(apply(croInitial,{type:'advance',through:'2027-07-01'}),{type:'advance',through:'2029-07-01'}).editions,croEnd.editions)
   console.log('PASS July Croatia, 3 rollovers, promotion, qualification isolation and save replay')
 
+  const {czechGroups,czechRegion}=await server.ssrLoadModule('/src/engine/club/czechJuly.ts')
+  const readCze=c=>JSON.parse(readFileSync('club-data/c0-18/'+jul+'/core/'+c+'.json'))
+  const czePacks=['CZE.1','CZE.2'].map(readCze).concat(czechGroups.map(code=>{
+    const pack=expansionPack(jul,code)
+    assert(validatePack(pack,jul,code));assert(!pack.results.length)
+    assert(!expansionPack(jan,code));assert(existsSync('public/competition-logos/'+logos[code]))
+    return pack
+  }))
+  assert.deepEqual(czePacks.slice(2).map(p=>Object.keys(p.clubs).length),[16,16,18])
+  const selected=resolveSelection({'CZE.3.msfl':'detailed'},jul)
+  assert(czechGroups.every(code=>selected[code]!=='database-only'))
+  const czeSettings=Object.fromEntries(czePacks.map(p=>[p.competition,'background']))
+  assert(czePacks.every(p=>Object.keys(p.clubs).every(id=>czechRegion({packs:czePacks},id))))
+  const czeOptions={...options,eloPolicy:'half-year-v6',eligibilityPolicy:'final-parent-v1'}
+  for(const seed of [21,73]){
+    const initial=create(czePacks,seed,czeSettings,czeOptions)
+    const end=apply(initial,{type:'advance',through:'2029-07-01'})
+    for(const year of [2026,2027,2028]){
+      const get=(c,y)=>end.editions.find(e=>e.competition===c&&e.season===y+'-'+String(y+1).slice(-2))
+      const groups=czechGroups.map(code=>get(code,year))
+      const upper=get('CZE.2',year)
+      assert(groups.every(e=>e.complete));assert(upper.complete)
+      const ids=groups.flatMap(e=>e.table.map(r=>r.club))
+      assert.equal(ids.length,50);assert.equal(new Set([...ids,...upper.table.map(r=>r.club)]).size,66)
+      for(const e of groups){
+        assert(e.table.every(r=>r.played===2*(e.table.length-1)))
+        assert(e.table.every(r=>czechRegion({packs:czePacks},r.club)===(e.competition==='CZE.3.msfl'?'moravia':'bohemia')))
+        assert(!e.movements.some(m=>m.kind==='qualification'))
+        assert(!e.movements.some(m=>m.kind==='promotion'&&e.clubs[m.club].name==='Slavia Praha C'))
+      }
+      assert.equal(groups.flatMap(e=>e.fixtures.filter(f=>f.stage==='regional-final')).length,2)
+      assert.equal(groups.flatMap(e=>e.movements.filter(m=>m.kind==='promotion')).length,2)
+      assert.equal(upper.movements.filter(m=>m.kind==='relegation').length,2)
+      for(const m of upper.movements.filter(m=>m.kind==='relegation')){
+        assert.equal(czechRegion({packs:czePacks},m.club),m.target==='CZE.3.msfl'?'moravia':'bohemia')
+      }
+      if(year<2028)for(const e of groups)for(const m of e.movements.filter(m=>m.kind==='promotion')){
+        assert(get('CZE.2',year+1).table.some(r=>r.club===m.club))
+      }
+    }
+    clubEngine.validate(JSON.parse(JSON.stringify(end)),jul,czeSettings)
+    assert.deepEqual(apply(apply(initial,{type:'advance',through:'2027-07-01'}),{type:'advance',through:'2029-07-01'}).editions,end.editions)
+    console.log('PASS Czechia',seed,'three seasons, regional allocation, shared tie, senior qualification and save replay')
+  }
+
 }finally{await server.close()}

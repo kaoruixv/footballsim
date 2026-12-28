@@ -409,7 +409,7 @@ export function tableMarks(e:Edition,pack:Pack|undefined,packs:Pack[],history:Se
         // routes depend on the actual draw or champion, not a fixed rank cutoff.
         const end={runners:2,regionalTie:1,bestEight:6,cross:5,national:11,
           scotland:1,poland:2,swiss:3,hungary:1,latvia:2,portugal:4,
-          dutch:0,moldova:2,estonia:2,champions:0,bulgaria:0,groupFinal:3}[route.combined]
+          dutch:0,moldova:2,estonia:2,champions:0,bulgaria:0,groupFinal:3,afcGroupRunners:2,afcSaudi:2}[route.combined]
         // Serie C seeds enter later rounds. A bye is still a live place.
         const seeded=route.combined==='national'&&outcomes.size>0&&i<10
         if(seeded||i<end&&!outcomes.size)put(club,{label:'Pl',title:seeded?'Promotion playoff':'Regional playoff comparison',kind:'promotion',provisional:!seeded})
@@ -429,7 +429,8 @@ export function tableMarks(e:Edition,pack:Pack|undefined,packs:Pack[],history:Se
     const shared=routes.filter(r=>r.combined)
     const mode=shared[0]?.combined
     const winners=!shared.length?0:
-      (mode==='regionalTie'||mode==='groupFinal')&&shared.length===2?1:
+      (mode==='regionalTie'||mode==='groupFinal'||mode==='afcGroupRunners')&&shared.length===2?1:
+      mode==='afcSaudi'&&shared.length===2?3-routes.reduce((n,r)=>n+r.automatic,0):
       (mode==='cross'||mode==='bestEight')&&shared.length===2?2:
       mode==='national'&&shared.length===3?1:undefined
     if(winners!==undefined&&shared.every(r=>r.combined===mode)&&

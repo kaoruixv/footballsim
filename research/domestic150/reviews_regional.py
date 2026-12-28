@@ -104,3 +104,23 @@ field(JUL,'CRO.3','CRO.3','SuperSport Druga NL','Croatia',
       'https://hns.family/files/documents/32073/Glasnik_48-2025.pdf'],'08-22','05-29',
       subgroup='',edition=JUL,season='2026-27',promotion=dict(to='CRO.2',automatic=1),
       note='June 15 HNS draw confirms all 16 identities. Retain R3 direct exchange in 2026/27 and later survival challenge. Tier 4 licence and admissions remain held.')
+
+# Czech FA draw (June 18) and MSFL's June 8 promotion declaration + final
+# 2025/26 table establish all three fields, including the professional
+# licensing exception. The exception is not reapplied in simulated seasons.
+CFL_DRAW='https://www.fotbal.cz/rkc/document/download/170408'
+CFL_LICENCES='https://www.lfafotbal.cz/clanek/950-vysledky-licencniho-rizeni-a-vliv-na-slozeni-chance-narodni-ligy-pro-sezonu-26-27'
+CFL_ROUTE='https://www.fotbal.cz/rkc/baraz-se-odehraje-postup-je-jisty-ceska-lipa-a-kladno-miri-do-chance-narodni-ligy/a24216'
+for suffix,names in [
+    ('a','Dukla Praha B|SK Benešov|Viktoria Plzeň B|Admira Praha|Jiskra Domažlice|Bohemians 1905 B|Dynamo České Budějovice|Loko Praha|Sparta Praha B|FK Příbram B|Slavia Praha C|FC Písek|Aritma Praha|Motorlet Praha|FK Králův Dvůr|Povltavská FA'),
+    ('b','MFK Chrudim|FK Čáslav|FK Jablonec B|FK Varnsdorf|Neratovice-Byškovice|FK Teplice B|Sokol Brozany|FK Velké Hamry|Slovan Liberec B|SK Zápy|FK Horní Ředice|SK Benátky nad Jizerou|FK Mladá Boleslav B|FK Pardubice B|FC Hradec Králové B|FK Baník Most - Souš')]:
+    code='CZE.3.'+suffix
+    field(JUL,code,code,'Česká fotbalová liga – '+suffix.upper(),'Czechia',names,'2026-06-18',
+          [CFL_DRAW,CFL_LICENCES,CFL_ROUTE],'08-08','06-06',subgroup='',edition=JUL,season='2026-27',
+          promotion=dict(to='CZE.2',automatic=0,combined='regionalTie'),
+          note='Full dated draw. Shared two-leg Bohemian promotion tie; 2026 licensing exception is reflected in the opening field only. Future Bohemian group allocation projected; Tier 4 replacements held.')
+field(JUL,'CZE.3.msfl','CZE.3.msfl','Moravskoslezská fotbalová liga','Czechia',
+      'SK Uničov|MFK Havířov|RSM Hodonín|FC Zlín B|FC Vsetín|MFK Vítkovice|FK Blansko|FK SK Polanka|TJ Unie Hlubina|SK Hranice|1. FC Slovácko B|Sigma Olomouc B|MFK Karviná B|SFK Vrchovina|Zbrojovka Brno B|ČSK Uherský Brod|FK Frýdek-Místek|Artis Brno B',
+      '2026-06-18',['https://www.msfl.cz/novinky/1','https://noproxy.eurofotbal.cz/souteze/cesko/msfl/2025-2026/tabulky/',CFL_LICENCES],
+      '08-08','06-06',subgroup='',edition=JUL,season='2026-27',promotion=dict(to='CZE.2',automatic=1),
+      note='June 8 promotion declaration plus final 2025/26 table: Třinec up, Hlučín and Start Brno down, Artis B/Uherský Brod/Havířov up. No national-tier relegated entrant. Future regional allocation projected; Tier 4 replacements held.')

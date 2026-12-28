@@ -34,6 +34,7 @@ export const plan = [
   ["continental-access", "node", "scripts/continentalAccess.mjs"],
   ["continental-views", "node", "scripts/continentalViews.mjs"],
   ["club-domestic-regional", "node", "scripts/clubDomesticRegional.mjs"],
+  ["club-domestic-afc-more", "node", "scripts/clubDomesticAfcMore.mjs"],
   ["club-domestic-afc", "node", "scripts/clubDomesticAfc.mjs"],
   ["club-domestic-caf", "node", "scripts/clubDomesticCaf.mjs"],
   ["club-domestic-south", "node", "scripts/clubSouth.mjs", "--i5"],

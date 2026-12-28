@@ -1,6 +1,7 @@
 import {calendarProgress,type ReportProgress} from '../../club/timelineProgress';
 import {regionalPolicy,membershipPolicy,feederPolicy,auditedPolicy,regionalliga,playoffPolicy,revisedFederations,federationPolicy,federationRules} from './federations'
 import {redraw} from './geography'
+import {czechGroups,czechJulyPyramid} from './czechJuly'
 import {recycleOberliga} from './oberliga'
 import {openingRatingSettlement,usesCalibratedElo} from './eloCalibration'
 import {validRoles} from '../roleAssignment'
@@ -35,7 +36,7 @@ import { check, playMatch, strength, validateScore, supportedScoringPolicy } fro
 import type { Command, Edition, Fixture, Inputs, Options, Pack, Settings, Start, State } from './types'
 
 import {conferenceRule,refillWales,settleFeeders} from './feeders'
-import {settleCafPools,settleTunisiaPools,settleAlgeriaPools} from './cafPools'
+import {settleCafPools,settleTunisiaPools,settleAlgeriaPools,settleTanzaniaPool,settleSouthAfricaPools} from './cafPools'
 import {transitionRegions} from './regionalliga'
 import {promotable} from './eligibility'
 import {south,southCups} from './southData'
@@ -365,7 +366,8 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
            code==='GER.3'||code.startsWith('GER.4.')||code==='NED.2'||code==='NED.3'||
            revisedFederations(options.domesticPolicy)&&(code==='GRE.2'||code==='GRE.2.a'&&regionalPolicy(options.domesticPolicy)||code==='KAZ.2'||code.startsWith('KAZ.3.')||code.startsWith('SCO.5.')))&&
           !!rule.size&&ids.length!==rule.size&&ids.length>=2
-        const format=vacant||rule.feederOnly?{...rule,size:ids.length}:rule
+        const czechRegional=!first&&czechJulyPyramid(input)&&czechGroups.some(group=>group===code)&&!options.leagues?.[code]
+        const format=vacant||rule.feederOnly||czechRegional?{...rule,size:ids.length}:rule
         const unified=code==='GRE.2.a'&&regionalPolicy(options.domesticPolicy)&&fields.get('GRE.2.b')?.length===0
         const e=settings[code]==='database-only'
           ? openPool(cal,p,ids,y,format,first,rating)
@@ -401,7 +403,7 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
         else if(ids.length===rules[code]?.size)reserveVacancies.delete(code)
       }
       if(feederPolicy(options.domesticPolicy)&&!summer)settleFeeders(cal,leagues,fields,y,rating)
-      if(options.domesticPolicy==='selective-v9'&&!summer){settleCafPools(cal,leagues,fields,y,rating);settleTunisiaPools(cal,leagues,fields);settleAlgeriaPools(cal,leagues,fields,rating)}
+      if(options.domesticPolicy==='selective-v9'&&!summer){settleCafPools(cal,leagues,fields,y,rating);settleTunisiaPools(cal,leagues,fields);settleAlgeriaPools(cal,leagues,fields,rating);settleTanzaniaPool(cal,leagues,fields,y,rating);settleSouthAfricaPools(cal,leagues,fields,rating)}
       if(auditedPolicy(options.domesticPolicy)&&!summer&&y===2027)transitionRegions(cal,leagues,fields)
       if(!summer)redraw(cal,leagues,fields,y)
       if(!summer)recycleOberliga(cal,leagues)

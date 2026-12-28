@@ -10,11 +10,11 @@ try {
   const {create,apply,leagueRulesFor,defaultDomesticVersion,clubEngine}=await server.ssrLoadModule('/src/engine/club/index.ts')
   const {finalStandings}=await server.ssrLoadModule('/src/engine/club/domesticSeason.ts')
   const jan='2026-01-01',jul='2026-07-01',code='PNG.1'
-  assert.equal(expansionEntries(jan).length,80)
+  assert.equal(expansionEntries(jan).length,108)
   assert.equal(expansionPack(jan,code),undefined)
   assert(!hasFormat(code,jan));assert(hasFormat(code,jul))
   assert.equal(expansionEntries(jul).find(e=>e.competition===code).teams,12)
-  assert.equal(expansionEntries(jul).length,64)
+  assert.equal(expansionEntries(jul).length,72)
   assert.deepEqual(generatedEntries(jul,true).filter(x=>['CHN.1','CHN.2','PNG.1'].includes(x.competition)).map(x=>x.competition).sort(),['CHN.1','CHN.2','PNG.1'])
   assert(!resolveSelection({'UEFA.cl':'background','UEFA.el':'background','UEFA.co':'background'},jul)[code])
   const settings=resolveSelection({[code]:'detailed'},jul)
@@ -75,7 +75,7 @@ try {
   console.log('PASS database-only pool exchanges and save validation')
   for(const start of [jan,jul]){
     const saudi=resolveSelection({'KSA.2':'detailed'},start)
-    assert.deepEqual(saudi,{'KSA.2':'detailed','KSA.1':'background'})
+    assert.deepEqual(saudi,{'KSA.2':'detailed','KSA.1':'background','KSA.3.1':'background','KSA.3.2':'background','KSA.Cup':'background'})
     const packs=await new ClubDatabase().load(start,saudi)
     const initial=create(packs,234,saudi,options)
     const end=apply(initial,{type:'advance',through:'2028-07-01'})
@@ -168,7 +168,7 @@ try {
     console.log('PASS major league pyramid:',host)
   }
   const tun=resolveSelection({'TUN.1':'detailed'},jan)
-  assert.deepEqual(tun,{'TUN.1':'detailed','TUN.2.a':'background','TUN.2.b':'background',...Object.fromEntries([1,2,3,4].map(i=>['TUN.3.'+i,'database-only']))})
+  assert.deepEqual(tun,{'TUN.1':'detailed','TUN.Supercup':'background','TUN.2.a':'background','TUN.2.b':'background',...Object.fromEntries([1,2,3,4].map(i=>['TUN.3.'+i,'database-only']))})
   const tunEnd=apply(create(await new ClubDatabase().load(jan,tun),777,tun,options),{type:'advance',through:'2029-07-01'})
   for(const season of ['2026-27','2027-28']){
     const [top,a,b]=['TUN.1','TUN.2.a','TUN.2.b'].map(code=>tunEnd.editions.find(e=>e.competition===code&&e.season===season))

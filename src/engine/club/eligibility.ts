@@ -51,6 +51,7 @@ export function parent(cal:Calendar,id:string) {
 }
 
 export function promotable(cal:Calendar,e:Edition,id:string,to:string,fields?:Map<string,string[]>) {
+  if(e.competition==='VIE.2'&&to==='VIE.1'&&['Ho Chi Minh City Youth','PVF-CAND B'].includes(e.clubs[id].name))return false
   if ((cal.input.options.domesticVersion??0)<2) return senior(e.clubs[id])
   if(cal.c45) {
     const admin=cal.regulation(e.competition,e.season)

@@ -16,7 +16,7 @@ try {
     const all=[...competitions,...generatedEntries(start,true)];
     assert.equal(new Set(all.map(e=>e.competition)).size,all.length,'Unique catalogue IDs');
     assert.deepEqual(all.filter(e=>isGlobal(e.competition)).map(e=>e.competition).sort(),[...Object.keys(cups),'FIFA.ic','FIFA.cwc'].sort());
-    assert.equal(all.filter(e=>isExpansionLeague(e.competition,start)).length,start==='2026-01-01'?80:64);
+    assert.equal(all.filter(e=>isExpansionLeague(e.competition,start)).length,start==='2026-01-01'?108:72);
     assert.equal(all.filter(combinedCompetition).length,all.length);
     const active=all.filter(e=>hasFormat(e.competition,start));
     assert.equal(active.length,all.length);
@@ -29,8 +29,8 @@ try {
       assert.deepEqual(resolveSelection(loaded,start),loaded,'UEFA selection is idempotent');
       for(const entry of baseline)if(entry.competition!=='RUS.Cup'&&!isGlobal(entry.competition))assert(loaded[entry.competition],entry.competition);
       for(const code of Object.keys(cups))assert(!loaded[code],code+' must be opt-in');
-      if(start==='2026-07-01')for(const code of ['SUI.3','SUI.4.1','SUI.4.2','SUI.4.3','CRO.3','NIR.3'])assert.equal(loaded[code],'database-only',code);
-      for(const entry of active.filter(e=>isExpansionLeague(e.competition,start)&&!e.competition.startsWith('SUI.')&&!['CRO.3','NIR.3'].includes(e.competition)))assert(!loaded[entry.competition],entry.competition+' must be opt-in');
+      if(start==='2026-07-01')for(const code of ['SUI.3','SUI.4.1','SUI.4.2','SUI.4.3','CRO.3','NIR.3','CZE.3.a','CZE.3.b','CZE.3.msfl'])assert.equal(loaded[code],'database-only',code);
+      for(const entry of active.filter(e=>isExpansionLeague(e.competition,start)&&!e.competition.startsWith('SUI.')&&!['CRO.3','NIR.3','CZE.3.a','CZE.3.b','CZE.3.msfl'].includes(e.competition)))assert(!loaded[entry.competition],entry.competition+' must be opt-in');
       assert(!loaded['FIFA.ic']&&!loaded['FIFA.cwc'],'FIFA competitions are opt-in');
       assert(!loaded['RUS.Cup'],'Russian Cup auto-loads only with the opt-in or explicit selection');
       assert.equal(loaded[code],'detailed');

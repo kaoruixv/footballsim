@@ -1,3 +1,4 @@
+import {shuffle} from './match'
 import {warning,type Calendar} from './calendar'
 import {promotable} from './eligibility'
 import {poolOrder,type RatingAt} from './pools'
@@ -187,4 +188,83 @@ export function settleAlgeriaPools(cal:Calendar,leagues:Map<string,Edition>,fiel
     warning(e,'Projected six-place Inter-Régions exchange; five champions and South-West subgroup playoff winner, individual future licences and geographic assignments provisional.')
   })
   groups.forEach((g,i)=>fields.set(g.competition,next[i]))
+}
+
+// TFF Championship article 7: two direct places, upper 13/14 survival
+// tie and lower 3/4 qualifier; the upper loser meets the lower winner.
+// The lower-only contest is a seeded pool outcome, not invented fixtures.
+export function settleTanzaniaPool(cal:Calendar,leagues:Map<string,Edition>,fields:Map<string,string[]>,year:number,rating?:RatingAt){
+  const upper=leagues.get('TAN.1'),lower=leagues.get('TAN.2')
+  if(!upper?.complete||!upper.table||upper.table.length!==16||!lower?.complete||!lower.table||lower.table.length<4||cal.input.settings['TAN.2']!=='database-only')return
+  const ranks=lower.table.map(r=>r.club),table=upper.table.map(r=>r.club)
+  const challenger=poolOrder(cal,lower,ranks.slice(2,4),rating,'TAN.2','TAN.2-playoff')[0]
+  const eligible=(id:string)=>promotable(cal,lower,id,'TAN.1',fields)&&!reserveTeam(lower.clubs[id],cal.input.options)&&!cal.regulation('TAN.1',upper.season)?.excluded?.includes(id)
+  if(![...ranks.slice(0,2),challenger].every(eligible)||cal.regulation('TAN.1',upper.season)?.forceDown?.length){
+    warning(upper,'Championship exchange withheld: administrative decision or eligible sporting qualifier unresolved.');return
+  }
+  const nextYear=year+1
+  const first=cal.tie(upper,'survival',table[13],table[12],nextYear+'-06-01',2,false,'TAN-survival',nextYear+'-06-08',true,undefined,false,true)
+  if(!first){upper.complete=false;return}
+  const final=cal.tie(upper,'survival-final',challenger,first.loser,nextYear+'-06-15',2,false,'TAN-survival-final',nextYear+'-06-22',true,undefined,false,true)
+  if(!final){upper.complete=false;return}
+  const up=ranks.slice(0,2),down=table.slice(14)
+  if(final.winner===challenger){up.push(challenger);down.push(first.loser)}
+  fields.set('TAN.1',fields.get('TAN.1')!.filter(id=>!down.includes(id)).concat(up))
+  fields.set('TAN.2',fields.get('TAN.2')!.filter(id=>!up.includes(id)).concat(down))
+  up.forEach(club=>lower.movements.push({club,kind:'promotion',target:'TAN.1'}))
+  down.forEach(club=>upper.movements.push({club,kind:'relegation',target:'TAN.2'}))
+  warning(upper,'Projected Championship exchange; lower qualifier seeded, two-leg survival matches and future licences provisional.')
+}
+
+// Current home regions are a projected future allocation, not a licence
+// or official stream draw. Returning feeder clubs retain their own origin.
+region('RSA.3.ec-coast','792f52add65700830b8e e9ef57e872644ca4398a')
+region('RSA.3.fs','8c52b90c2fb5f1c82854 f562e818bce528185306')
+region('RSA.3.gp','1303a839f6a970e35235 fe60adc02ccb223ba32f 80a8b1be3aa4d740f1c9 90a9baa43008756c96a2 e6be7245bedc7ae4ef7a')
+region('RSA.3.kzn-a','585ade69b77e011c6b40 80c3e24cdbb059445772 92e3a20df12ec3bc1d43 9edaf38543c16567fe78 f0c64606a1b63058d198')
+region('RSA.3.kzn-b','949e5301f3a5080e27a1')
+region('RSA.3.lp-a','9043b1806de5e8800cfd a08c5eca90ef64a442d9')
+region('RSA.3.lp-b','da556819d46db48fcaa2 96d38d7490e794bf8c7e aa2ded3a051a6d8ec5a3 d50172907ec4d093c20a')
+region('RSA.3.mp-a','98d81591a408b8e4248e af1dac03cb2eb815d6c3')
+region('RSA.3.mp-b','029c57484619693a6c9e 1e03908a0d3958cba2e7 37b5b121b90a7412aa32')
+region('RSA.3.nc-a','4b376b3484f8f6fd9248 8a299ddcd39da6fabab5')
+region('RSA.3.nw-a','dfec75ac01bd712b0fec 2eb43b4a48dfc6760e1c')
+region('RSA.3.wc-a','a238c0101e99ea86d600')
+region('RSA.3.wc-b','2851109080074228b907')
+
+// Nine provincial champions, three national groups of three, then
+// three group winners and best runner-up compete for two finalist berths.
+// Since tier 3 is feeder-only, every stage is a seeded pool projection,
+// never a synthetic match score or separately playable competition.
+export function settleSouthAfricaPools(cal:Calendar,leagues:Map<string,Edition>,fields:Map<string,string[]>,rating?:RatingAt){
+  const regions=[['ec-coast','ec-inland'],['fs'],['gp'],['kzn-a','kzn-b'],['lp-a','lp-b'],['mp-a','mp-b'],['nc-a','nc-b'],['nw-a','nw-b'],['wc-a','wc-b']]
+    .map(groups=>groups.map(g=>'RSA.3.'+g))
+  const codes=regions.flat(),upper=leagues.get('RSA.2')
+  if(!upper?.complete||upper.deferred||!upper.table||!codes.every(c=>leagues.get(c)?.complete&&!leagues.get(c)?.deferred&&cal.input.settings[c]==='database-only'))return
+  const groups=codes.map(c=>leagues.get(c)!)
+  const source=(id:string)=>groups.find(g=>Object.hasOwn(g.clubs,id))
+  const race=(ids:string[],label:string)=>poolOrder(cal,groups[0],ids,rating,'RSA.3','RSA.3/'+label)
+  const eligible=(id:string)=>!!source(id)&&!reserveTeam(source(id)!.clubs[id],cal.input.options)&&
+    promotable(cal,source(id)!,id,'RSA.2',fields)&&!cal.regulation('RSA.2',upper.season)?.excluded?.includes(id)
+  const champions=regions.map(reg=>race(reg.map(c=>leagues.get(c)!.table![0].club),'province/'+reg[0])[0])
+  if(!champions.every(eligible)){warning(upper,'ABC Motsepe exchange withheld: provincial qualifier ineligible or unlicensed.');return}
+  const draw=shuffle(champions,cal.input.seed,'RSA.3/'+upper.season+'/national-draw')
+  const ranked=[0,3,6].map(i=>race(draw.slice(i,i+3),'national-group/'+i))
+  const semifinalists=[...ranked.map(g=>g[0]),race(ranked.map(g=>g[1]),'best-runner-up')[0]]
+  const semifinalDraw=shuffle(semifinalists,cal.input.seed,'RSA.3/'+upper.season+'/semifinal-draw')
+  const up=[race(semifinalDraw.slice(0,2),'semifinal-1')[0],race(semifinalDraw.slice(2),'semifinal-2')[0]]
+  const current=fields.get('RSA.2')!,reg=cal.regulation('RSA.2',upper.season)
+  const forced=reg?.forceDown??[]
+  const down=upper.table.slice().reverse().map(r=>r.club).filter(id=>current.includes(id)).sort((a,b)=>Number(forced.includes(b))-Number(forced.includes(a))).slice(0,2)
+  const destination=(id:string)=>cal.input.options.regions?.[id]??cal.input.packs.find(p=>codes.includes(p.competition)&&Object.hasOwn(p.clubs,id))?.competition??home[id]
+  if(down.length!==2||forced.length>2||down.some(id=>!codes.includes(destination(id)))||!up.every(eligible)){
+    warning(upper,'ABC Motsepe exchange withheld: licence, administrative decision or relegation location unresolved.');return
+  }
+  const next=groups.map(g=>fields.get(g.competition)!.filter(id=>!up.includes(id)).concat(down.filter(id=>destination(id)===g.competition)))
+  if(next.some(ids=>ids.length<4)){warning(upper,'ABC Motsepe exchange withheld: deeper registration unavailable.');return}
+  fields.set('RSA.2',current.filter(id=>!down.includes(id)).concat(up))
+  groups.forEach((g,i)=>fields.set(g.competition,next[i]))
+  up.forEach(club=>source(club)!.movements.push({club,kind:'promotion',target:'RSA.2'}))
+  down.forEach(club=>upper.movements.push({club,kind:'relegation',target:destination(club)}))
+  warning(upper,'Projected ABC Motsepe national playoff: nine provincial champions, three group winners and best runner-up, two semifinal winners promoted. Feeder results seeded; provincial allocations and licences provisional.')
 }

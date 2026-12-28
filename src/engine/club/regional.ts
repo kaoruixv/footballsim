@@ -33,13 +33,39 @@ export function regionalPlayoffs(cal:Calendar, feeders:Edition[], rules:Record<s
       false,rule==='open'?undefined:a.club,rule==='single'||rule==='seed')
     return result && (result.winner===a.club?a:b)
   }
-  if(mode&&!['runners','regionalTie','cross','bestEight','national','groupFinal'].includes(mode))
+  if(mode&&!['runners','regionalTie','cross','bestEight','national','groupFinal','afcGroupRunners','afcSaudi'].includes(mode))
     return federationDraw(cal,mode,groups,upper,bottom,eligible,start)
   if(mode==='regionalTie'&&rows.some(g=>!g.length)){
     warning(e,'Shared tie requires an eligible club in each region.')
     return true
   }
-  if (mode==='groupFinal') {
+  if(mode==='afcGroupRunners'||mode==='afcSaudi'){
+    if(rows.length!==2||rows.some(r=>r.length<2)){warning(e,'Both complete groups and eligible top two required.');return true}
+    const seeded=(a:Row,b:Row)=>[a,b].sort(rank)
+    const hostTie=(stage:string,a:Row,b:Row,offset:number,legs:number)=>{
+      const [high,low]=seeded(a,b)
+      return cal.tie(e,stage,legs===2?low.club:high.club,legs===2?high.club:low.club,date(offset),legs,false,stage,date(offset+6))
+    }
+    if(mode==='afcSaudi'&&Number(e.season.slice(0,4))>=2026){
+      // SAFF's four-team reform: exact future dates and leg counts are projected.
+      const semis=rows.map((r,i)=>cal.tie(e,'afc-regional-SF',r[0].club,rows[1-i][1].club,date(0),1,false,'afc-regional-SF.'+i))
+      if(semis.some(s=>!s))return false
+      const a=semis[0]!,b=semis[1]!
+      const all=rows.flat()
+      const third=hostTie('afc-regional-third',all.find(r=>r.club===a.loser)!,all.find(r=>r.club===b.loser)!,7,2)
+      const final=hostTie('afc-regional-final',all.find(r=>r.club===a.winner)!,all.find(r=>r.club===b.winner)!,7,1)
+      if(!third||!final)return false
+      for(const g of groups)g.promoted=[]
+      for(const id of [a.winner,b.winner,third.winner])promote(id)
+      e.poolWinner=final.winner
+    }else{
+      const third=hostTie('afc-regional-promotion',rows[0][1],rows[1][1],0,mode==='afcSaudi'?2:1)
+      const final=hostTie('afc-regional-final',rows[0][0],rows[1][0],7,1)
+      if(!third||!final)return false
+      promote(third.winner)
+      e.poolWinner=final.winner
+    }
+  } else if (mode==='groupFinal') {
     if(rows.length!==2||rows.some(r=>r.length<3)){warning(e,'Shared final needs two complete groups.');return true}
     // Tunisia: the 2nd-placed side hosts the 3rd from the opposite group.
     const neutral=!!route.neutralGroupFinal

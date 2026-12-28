@@ -1,3 +1,5 @@
+import {ghanaCup,ghanaCupCode} from './ghanaCup'
+import {cafOpeningShield,cafOpeningShieldEntries,cafOpeningShieldCup} from './cafOpeningShields'
 import {egyptCupCode,egyptCup} from './egyptCup'
 import {cafShield,cafShieldEntries,cafShieldCup} from './cafSuperCups'
 import {russianCup,russianCupCode} from './russianCup'
@@ -19,7 +21,7 @@ const scottish='SCO.LeagueCup'
 export const cafSupercup='RSA.MTN8'
 export const cafLeagueCup='RSA.LeagueCup'
 export function cafCupEntries(start:Start) {
-  return [...cafShieldEntries(start),...[[cafLeagueCup,'Carling Knockout'],[cafSupercup,'MTN8'],...(start==='2026-01-01'?[[egyptCupCode,'Egypt Cup']]:[])].map(([competition,title])=>({competition,title,season:season(start==='2026-01-01'?2025:2026),
+  return [...cafShieldEntries(start),...cafOpeningShieldEntries(start),...[[cafLeagueCup,'Carling Knockout'],[cafSupercup,'MTN8'],...(start==='2026-01-01'?[[egyptCupCode,'Egypt Cup'],[ghanaCupCode,'MTN FA Cup']]:[])].map(([competition,title])=>({competition,title,season:season(start==='2026-01-01'?2025:2026),
     status:'generated' as const,tier:null,teams:0,results:0,elo:0,ties:0}))]
 }
 // May 23, 2026 final table: the top eight are the seeds for the
@@ -135,7 +137,9 @@ export function specialEntries(start:Start) {
       status:'generated' as const,tier:null,teams:0,results:0,elo:0,ties:0}))
 }
 export function specialRule(code:string,start?:Start):CupRule|undefined {
+  if(code===ghanaCupCode&&start!=='2026-07-01')return {generated:true,from:['GHA.1','GHA.2.1a','GHA.2.1b','GHA.2.2','GHA.2.3'],calendar:'winter',special:true,rounds:[]}
   if(code===egyptCupCode&&start!=='2026-07-01')return {generated:true,from:['EGY.1','EGY.2','EGY.3.1b','EGY.3.2a','EGY.3.2b','EGY.3.3a'],calendar:'winter',special:true,rounds:[]}
+  if(cafOpeningShield(code,start))return {generated:true,from:[code.split('.')[0]+'.1'],calendar:'winter',special:true,rounds:[]}
   if(cafShield(code))return {generated:true,from:[code.split('.')[0]+'.1'],calendar:'winter',special:true,rounds:[]}
   if(code===cafLeagueCup||code===cafSupercup)return {generated:true,from:['RSA.1'],calendar:'winter',special:true,rounds:[]}
   if(code===russianCupCode)return {generated:true,from:['RUS.1','RUS.2'],calendar:'winter',special:true,rounds:[]}
@@ -160,8 +164,10 @@ export function spanishSeeds(cal:Calendar,year:number,current:Editions,previous:
 
 export function specialCup(cal:Calendar,p:Pack,year:number,current:Editions,previous:Editions,entries:Set<string>) {
   const code=p.competition
+  if(code===ghanaCupCode)return ghanaCup(cal,p,year)
   if(code===egyptCupCode)return egyptCup(cal,p,year)
   if(code===russianCupCode)return russianCup(cal,p,year,current,previous)
+  if(cafOpeningShield(code,cal.input.start))return cafOpeningShieldCup(cal,p,year)
   if(cafShield(code))return cafShieldCup(cal,p,year,previous)
   if(code===cafSupercup)return mtn8(cal,p,year,current,previous)
   if(code===cafLeagueCup)return carlingCup(cal,p,year,current,previous)

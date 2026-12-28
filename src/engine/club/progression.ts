@@ -13,6 +13,7 @@ import {dutchReserveExchange} from './dutchReserves'
 import {reserveMinimumTier,reserveLevel,reserveRulesEnabled,reserveTeam,reserveTierAllowed,tierNumber} from './reserveRules'
 import {limitSecondTeams,reserveExits,holdConflictingAdmissions} from './reserveExchange'
 import {multiExchange} from './multiExchange'
+import {czechJulyRedraw} from './czechJuly'
 import { regionalPlayoffs,englishPyramid } from './regional'
 import {afcExchange} from './afcDomestic'
 
@@ -560,11 +561,22 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
       const preferences=new Map<string,string>()
       for (const p of cal.input.packs) if (slots.includes(p.competition))
         for (const id of Object.keys(p.clubs)) preferences.set(id,p.competition)
-      const preferred=(id:string)=>cal.input.options.regions?.[id]??preferences.get(id)
+      // I.League's projected regional draw: retain known groups and prefer
+      // western/eastern home locations for top-flight relegated entrants.
+      // The organiser may rebalance the two equal fields each year.
+      const indonesiaWest=new Set(['Bhayangkara Presisi','Dewa United FC','Persib Bandung','Persija','Persita','PSIM','Semen Padang','Persis','Garudayaksa','Adhyaksa Banten'])
+      const indonesiaEast=new Set(['Arema','Bali United','Borneo Samarinda','Madura United','Malut United','PSBS','PSM','Persebaya','Persijap','Persik','PSS'])
+      const preferred=(id:string)=>{
+        const own=cal.input.options.regions?.[id]??preferences.get(id)
+        if(own||target!=='IDN.1')return own
+        const name=cal.clubs[id].name
+        return indonesiaWest.has(name)?'IDN.2.1':indonesiaEast.has(name)?'IDN.2.2':undefined
+      }
       const allocated=slots.map(code=>{
         const i=unassigned.findIndex(id=>preferred(id)===code)
         return i<0?undefined:unassigned.splice(i,1)[0]
       })
+      if(target==='IDN.1'&&allocated.some(id=>!id))warning(upper,'Projected regional draw rebalances available Championship group vacancies; future organiser allocation unconfirmed.')
       bottom.splice(0,slots.length,...allocated.map(id=>id??unassigned.shift()!))
     }
     for (const e of feeders) {
@@ -749,6 +761,7 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
     }
   }
   afcExchange(cal,leagues,fields,sizes)
+  czechJulyRedraw(cal,leagues,fields,sizes)
   unique([...fields.values()].flat(), 'domestic pyramid')
   for (const [code, e] of leagues) if (e.table) check(fields.get(code)!.length === sizes.get(code), 'Unbalanced exchange')
   return fields

@@ -59,9 +59,10 @@ const templates: Record<string, Template> = {
 }
 
 // Expanded AFC cups; excluded from legacy catalogues and UEFA-only
-// automatic selection. Neither is the senior national cup or an AFC route.
+// automatic selection. Only the senior national cup is an AFC route.
 export function afcCupEntries(start:Start) {
-  return [{competition:'UAE.LeagueCup',title:'ADIB Cup',season:season(start==='2026-01-01'?2025:2026),
+  return [{competition:'KSA.Cup',title:"King's Cup",season:season(start==='2026-01-01'?2025:2026),
+    status:'generated' as const,tier:null,teams:0,results:0,elo:0,ties:0},{competition:'UAE.LeagueCup',title:'ADIB Cup',season:season(start==='2026-01-01'?2025:2026),
     status:'generated' as const,tier:null,teams:0,results:0,elo:0,ties:0},...(start==='2026-07-01'?[{
     competition:'KOR.K34Championship',title:'K3–K4 Championship',season:'2026',
     status:'generated' as const,tier:null,teams:0,results:0,elo:0,ties:0
@@ -82,6 +83,8 @@ const policies:Record<string,Pick<CupRule,'draw'|'late'|'minHostGap'>>={
   SCO:{late:{round:32,source:'top'}}
 }
 export function cupDefinition(code: string, start?: Start, c4=true): CupRule | undefined {
+  if(c4&&code==='KSA.Cup')return {generated:true,calendar:'winter',from:['KSA.1','KSA.2'],
+    rounds:['08-20','10-20','11-28','02-23','05-08'].map(on=>({on,legs:1 as const}))}
   if(c4&&code==='UAE.LeagueCup')return {generated:true,calendar:'winter',from:['UAE.1'],
     rounds:['02-20','03-20','05-02'].map(on=>({on,legs:1 as const,directKicks:true}))}
   if(c4&&code==='KOR.K34Championship'&&start==='2026-07-01')return {
