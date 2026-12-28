@@ -160,7 +160,10 @@ try{
     const settings=resolveSelection({'MEX.1':'detailed'},start)
     settings['CCAF.cc']='background'
     const packs=await db.load(start,settings),cup=packs.find(p=>p.competition==='CCAF.cc')
-    const end=apply(create(packs,41,settings,opts),{type:'advance',through:'2028-06-30'})
+    const initial=create(packs,41,settings,opts)
+    const early=apply(initial,{type:'advance',through:'2026-12-31'})
+    const ec=new Calendar(early);ec.editions.push(...early.editions)
+    const end=apply(initial,{type:'advance',through:'2028-06-30'})
     const cal=new Calendar(end);cal.editions.push(...end.editions)
     const edition='2026-27',source=end.editions.find(e=>e.competition==='MEX.1'&&e.season===edition)
     assert(source.complete)
@@ -170,7 +173,9 @@ try{
       const expected=result==='apertura'?source.periodChampions.opening:result==='clausura'?source.periodChampions.closing:result==='table'?source.table[0].club:undefined
       const entries=resolveContinentalAccess(cal,cup,plan)
       assert.equal(entries?.[0]?.club,expected)
-      assert.equal(resolveContinentalAccess(cal,cup,{...plan,year:2027}),undefined)
+      const earlyPlan={...plan,year:2027}
+      assert.equal(resolveContinentalAccess(cal,cup,earlyPlan)?.[0]?.club,result==='apertura'?expected:undefined)
+      assert.equal(resolveContinentalAccess(ec,cup,earlyPlan)?.[0]?.club,result==='apertura'?expected:undefined)
     }
     clubEngine.validate(JSON.parse(JSON.stringify(end)),end.start,end.settings)
     console.log('PASS',start,'I5 Mexico explicit short-tournament champions, aggregate and cutoff')
