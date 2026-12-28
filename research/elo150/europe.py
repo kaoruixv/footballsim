@@ -21,7 +21,7 @@ def prior_tables(path):
         if early:
             assert autumn or calendar or '2024' in url or host=='FRA' or (host in ('RUS','NOR') and '2025' in url) or (host=='HUN' and url.endswith('/13.html'))
         table = [(r['id'] or None, int(r['wins']), int(r['draws']), int(r['losses'])) for r in rows]
-        expected = (3 if host=='CRO' and depth=='2' else 2)*(len(table)-1)
+        expected = (4 if host=='BIH' and depth=='1' else 3 if host=='CRO' and depth=='2' else 2)*(len(table)-1)
         for _,w,d,l in table:
             if autumn:
                 assert early and len(table)==16 and w+d+l==13

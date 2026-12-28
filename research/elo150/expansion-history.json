@@ -1,0 +1,286 @@
+{
+  "USA.2": {
+    "pool": "USA.2.announcement",
+    "known": "2025-12-16",
+    "depth": 2,
+    "detail": "December schedule. League One includes only the 17 overlapping IDs. No withdrawal signal or conference adjustment.",
+    "sources": [
+      "https://www.uslchampionship.com/news_article/show/1351833"
+    ],
+    "clubs": [
+      "Birmingham Legion FC",
+      "Brooklyn FC",
+      "Charleston Battery",
+      "Colorado Springs Switchbacks FC",
+      "Detroit City FC",
+      "El Paso Locomotive FC",
+      "FC Tulsa",
+      "Hartford Athletic",
+      "Indy Eleven",
+      "Las Vegas Lights FC",
+      "Lexington SC",
+      "Loudoun United FC",
+      "Louisville City FC",
+      "Miami FC",
+      "Monterey Bay FC",
+      "New Mexico United",
+      "Oakland Roots SC",
+      "Orange County SC",
+      "Phoenix Rising FC",
+      "Pittsburgh Riverhounds SC",
+      "Rhode Island FC",
+      "Sacramento Republic FC",
+      "San Antonio FC",
+      "Sporting Club Jacksonville",
+      "Tampa Bay Rowdies"
+    ]
+  },
+  "USA.3": {
+    "pool": "USA.3.announcement",
+    "known": "2025-12-16",
+    "depth": 3,
+    "detail": "December schedule. League One includes only the 17 overlapping IDs. No withdrawal signal or conference adjustment.",
+    "sources": [
+      "https://www.uslleagueone.com/news_article/show/1351836"
+    ],
+    "clubs": [
+      "AV Alta FC",
+      "Athletic Club Boise",
+      "Charlotte Independence",
+      "Chattanooga Red Wolves SC",
+      "Corpus Christi FC",
+      "FC Naples",
+      "Fort Wayne FC",
+      "Forward Madison FC",
+      "Greenville Triumph SC",
+      "New York Cosmos",
+      "One Knoxville SC",
+      "Portland Hearts of Pine",
+      "Richmond Kickers",
+      "Sarasota Paradise",
+      "Spokane Velocity FC",
+      "Union Omaha",
+      "Westchester SC"
+    ]
+  },
+  "USA.3.nextpro": {
+    "pool": "USA.3.nextpro.prior",
+    "known": "2025-12-31",
+    "depth": 3,
+    "detail": "29 participants from 2025 plus the December 23 CT United announcement. No 2026 schedule or parent strength.",
+    "sources": [
+      "https://www.mlsnextpro.com/news/mls-next-pro-s-fourth-season-to-kick-off-march-7",
+      "https://www.mlsnextpro.com/news/ct-united-fc-appoints-shavar-thomas-as-first-ever-head-coach"
+    ],
+    "clubs": [
+      "Atlanta United 2",
+      "Austin FC II",
+      "CT United FC",
+      "Carolina Core FC",
+      "Chattanooga FC",
+      "Chicago Fire FC II",
+      "Colorado Rapids 2",
+      "Columbus Crew 2",
+      "Crown Legacy FC",
+      "FC Cincinnati 2",
+      "Houston Dynamo 2",
+      "Huntsville City FC",
+      "Inter Miami CF II",
+      "Los Angeles FC 2",
+      "Minnesota United FC 2",
+      "New England Revolution II",
+      "New York City FC II",
+      "New York Red Bulls II",
+      "North Texas SC",
+      "Orlando City B",
+      "Philadelphia Union II",
+      "Portland Timbers 2",
+      "Real Monarchs",
+      "San Jose Earthquakes II",
+      "Sporting Kansas City II",
+      "St. Louis City 2",
+      "Tacoma Defiance",
+      "Toronto FC II",
+      "Ventura County FC",
+      "Whitecaps FC 2"
+    ]
+  },
+  "NZL.2.north": {
+    "pool": "NZL.3.north.2025",
+    "known": "2025-12-31",
+    "depth": 3,
+    "detail": "NRFL Championship participants before promotion.",
+    "sources": [
+      "https://www.rsssf.org/tablesn/nz2025.html",
+      "https://www.friendsoffootballnz.com/2025/09/12/promotion-play-offs-to-decide-wholl-go-up-to-next-seasons-southern-league/"
+    ],
+    "clubs": [
+      "Manukau United",
+      "Melville United"
+    ]
+  },
+  "NZL.2.central": {
+    "pool": "NZL.3.central.2025",
+    "known": "2025-12-31",
+    "depth": 3,
+    "detail": "Central League 2 participants before promotion.",
+    "sources": [
+      "https://www.rsssf.org/tablesn/nz2025.html",
+      "https://www.friendsoffootballnz.com/2025/09/12/promotion-play-offs-to-decide-wholl-go-up-to-next-seasons-southern-league/"
+    ],
+    "clubs": [
+      "FC Western"
+    ]
+  },
+  "NZL.2.south": {
+    "pool": "NZL.3.south.2025",
+    "known": "2025-12-31",
+    "depth": 3,
+    "detail": "Southern Premier League participants before promotion.",
+    "sources": [
+      "https://www.rsssf.org/tablesn/nz2025.html",
+      "https://www.friendsoffootballnz.com/2025/09/12/promotion-play-offs-to-decide-wholl-go-up-to-next-seasons-southern-league/"
+    ],
+    "clubs": [
+      "Northern"
+    ]
+  },
+  "NZL.3.north": {
+    "pool": "NZL.3.north.2025",
+    "known": "2025-12-31",
+    "depth": 3,
+    "detail": "NRFL Championship and confirmed September play-off winner Taupo.",
+    "sources": [
+      "https://www.rsssf.org/tablesn/nz2025.html",
+      "https://www.friendsoffootballnz.com/2025/09/20/taupo-clinch-promotion-to-lotto-nrfl-mens-championship-with-play-off-win/"
+    ],
+    "clubs": [
+      "Cambridge",
+      "Ellerslie",
+      "Hamilton Wanderers",
+      "Hibiscus Coast",
+      "Mount Albert-Ponsonby",
+      "North Shore United",
+      "Northern Rovers",
+      "Onehunga Mangere United",
+      "Takapuna",
+      "Taupo"
+    ]
+  },
+  "NZL.3.central": {
+    "pool": "NZL.3.central.2025",
+    "known": "2025-12-31",
+    "depth": 3,
+    "detail": "Central League 2 and confirmed play-off winner Wainuiomata.",
+    "sources": [
+      "https://www.rsssf.org/tablesn/nz2025.html",
+      "https://www.friendsoffootballnz.com/2025/09/13/wainuiomata-clinch-promotion-to-central-league-2-after-second-leg-comeback/"
+    ],
+    "clubs": [
+      "Douglas Villa",
+      "Lower Hutt City",
+      "Palmerston North Marist",
+      "Palmerston North United",
+      "Seatoun",
+      "Stop Out",
+      "Taradale",
+      "Tawa",
+      "Wainuiomata"
+    ]
+  },
+  "NZL.3.canterbury": {
+    "pool": "NZL.3.canterbury.2025",
+    "known": "2025-12-31",
+    "depth": 3,
+    "detail": "Canterbury Premiership, U20 and reserve entries matched as separate squads. Selwyn U20 separately recorded in the September 6 match against FC Twenty 11.",
+    "sources": [
+      "https://www.rsssf.org/tablesn/nz2025.html",
+      "https://en.wikipedia.org/wiki/2025_Mainland_Football_Leagues",
+      "https://www.friendsoffootballnz.com/2025/09/12/promotion-play-offs-to-decide-wholl-go-up-to-next-seasons-southern-league/"
+    ],
+    "clubs": [
+      "Burwood",
+      "Cashmere Technical Reserves",
+      "Christchurch United U20",
+      "Ferrymead Bays U20",
+      "Halswell United",
+      "Nomads United Reserves",
+      "Selwyn United U20",
+      "Waimakariri United",
+      "Western"
+    ]
+  },
+  "NZL.3.nelson": {
+    "pool": "NZL.3.nelson.2025",
+    "known": "2025-12-31",
+    "depth": 3,
+    "detail": "Nelson Premiership, including Blenheim Rangers and Nelson Suburbs B.",
+    "sources": [
+      "https://www.rsssf.org/tablesn/nz2025.html",
+      "https://www.friendsoffootballnz.com/2025/09/12/promotion-play-offs-to-decide-wholl-go-up-to-next-seasons-southern-league/"
+    ],
+    "clubs": [
+      "FC Nelson",
+      "Nelson Suburbs Reserves",
+      "Rangers AFC",
+      "Richmond",
+      "Tahuna FC"
+    ]
+  },
+  "NZL.3.otago": {
+    "pool": "NZL.3.otago.2025",
+    "known": "2025-12-31",
+    "depth": 3,
+    "detail": "Southern Premier League. Old Boys is Invercargill. No senior Northern record transferred to reserves.",
+    "sources": [
+      "https://www.rsssf.org/tablesn/nz2025.html"
+    ],
+    "clubs": [
+      "Dunedin City Royals Reserves",
+      "Green Island",
+      "Mosgiel",
+      "Northern Hearts",
+      "Old Boys",
+      "Otago University",
+      "Queens Park",
+      "Roslyn-Wakari"
+    ]
+  },
+  "NZL.Cup": {
+    "pool": "NZL.NRF1.2025",
+    "known": "2025-10-31",
+    "depth": 5,
+    "detail": "South Auckland Rangers, 2025 NRF League One. Use league strength at both anchors, never a cup qualification bonus.",
+    "sources": [
+      "https://www.times.co.nz/news/rangers-aspire-to-top-league-table-in-2026/",
+      "https://en.wikipedia.org/wiki/NRF_League_One"
+    ],
+    "clubs": [
+      "South Auckland Rangers"
+    ]
+  },
+  "Golden Bay Mountain Goats": {
+    "pool": "NZL.NelsonD2.2025",
+    "known": "2025-12-31",
+    "depth": 4,
+    "detail": "Nelson Pine senior division two, one level below the Nelson feeder.",
+    "sources": [
+      "https://www.fijifootball.com.fj/competition-list/nelson-pine-senior-men-division-2-2025-2713872937/"
+    ],
+    "clubs": [
+      "Golden Bay Mountain Goats"
+    ]
+  },
+  "Northern Reserves": {
+    "pool": "NZL.Fletcher.2024",
+    "known": "2024-12-31",
+    "depth": 4,
+    "detail": "Earlier Otago Division One (Fletcher Cup) participation, one level below the Southern Premier League.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/2024_Southern_Football_Leagues"
+    ],
+    "clubs": [
+      "Northern Reserves"
+    ]
+  }
+}

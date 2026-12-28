@@ -1,0 +1,911 @@
+[
+  {
+    "id": "west-AUT-76dd03ced8e4aa0ca36a",
+    "host": "AUT",
+    "tier": 4,
+    "known": "2026-06-30",
+    "url": "https://stage.sc-esv-parndorf.at/cms/index.php/spielplaene-topmenu/spielbericht-aktuelle-runde/teaminfo/147-burgenlandliga-2025-26/278",
+    "label": "Mattersburger SV 2020",
+    "detail": "2025/26 Burgenlandliga"
+  },
+  {
+    "id": "west-AUT-104b9b153a157483a45e",
+    "host": "AUT",
+    "tier": 4,
+    "known": "2026-06-30",
+    "url": "https://de.wikipedia.org/wiki/TSV_Hartberg_II",
+    "label": "TSV Hartberg II",
+    "detail": "2025/26 Steiermark Landesliga"
+  },
+  {
+    "id": "d2b43dbc38c9aaf5e35b",
+    "host": "HUN",
+    "tier": 4,
+    "known": "2026-06-30",
+    "url": "https://www.beol.hu/helyi-sport/2026/06/szarvasi-csapat-vereseg-sandorfalva-osztalyozo",
+    "label": "SÁNDORFALVI SKE",
+    "detail": "June promotion playoffs from county championship"
+  },
+  {
+    "id": "d70dbd9a5911c04ef86b",
+    "host": "HUN",
+    "tier": 4,
+    "known": "2026-06-30",
+    "url": "https://www.beol.hu/helyi-sport/2026/06/szarvasi-csapat-vereseg-sandorfalva-osztalyozo",
+    "label": "SÁRBOGÁRD SE",
+    "detail": "June promotion playoffs from county championship"
+  },
+  {
+    "id": "west-ITA-a1b61c81dd9053fd514c",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2026-06-25",
+    "url": "https://abruzzo.lnd.it/wp-content/uploads/simple-file-list/LNDabruzzo2526CU88.pdf#page=12",
+    "label": "Forza e Coraggio Avezzano",
+    "detail": "Promozione promoted"
+  },
+  {
+    "id": "west-ITA-1346c7670c60e3c7ef99",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2026-06-25",
+    "url": "https://abruzzo.lnd.it/wp-content/uploads/simple-file-list/LNDabruzzo2526CU88.pdf#page=12",
+    "label": "San Giovanni Teatino",
+    "detail": "Promozione promoted"
+  },
+  {
+    "id": "west-ITA-180bbafd1389f7fe9783",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2026-06-25",
+    "url": "https://abruzzo.lnd.it/wp-content/uploads/simple-file-list/LNDabruzzo2526CU88.pdf#page=12",
+    "label": "Montesilvano Calcio",
+    "detail": "Promozione promoted"
+  },
+  {
+    "id": "west-ITA-5d61a633fd4aa93ef4cb",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2026-06-30",
+    "url": "https://www.figccrer.it/files/comunicati/2026/7427/cu191.pdf#page=4",
+    "label": "Castellana Fontana",
+    "detail": "Promozione promoted in June decision"
+  },
+  {
+    "id": "west-ITA-75a6acf7a23938c07c3b",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2026-06-30",
+    "url": "https://www.figccrer.it/files/comunicati/2026/7427/cu191.pdf#page=4",
+    "label": "Medolla San Felice",
+    "detail": "Promozione promoted in June decision"
+  },
+  {
+    "id": "west-ITA-1702d1e4aa5bd3657e42",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2026-06-30",
+    "url": "https://www.figccrer.it/files/comunicati/2026/7427/cu191.pdf#page=4",
+    "label": "Savignanese",
+    "detail": "Promozione promoted in June decision"
+  },
+  {
+    "id": "west-ITA-4f4b66aab80d2f209788",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2026-06-30",
+    "url": "https://www.figccrer.it/files/comunicati/2026/7427/cu191.pdf#page=4",
+    "label": "Valsanterno",
+    "detail": "Promozione promoted in June decision"
+  },
+  {
+    "id": "west-ITA-d8968b552b6532bb17d2",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2026-06-16",
+    "url": "https://sardegna.diariosportivo.it/articoli/dalleccellenza-alla-seconda-ecco-le-224-societa-aventi-diritto-partecipare-ai-campionati",
+    "label": "Alghero",
+    "detail": "Promozione promoted or promotion playoff candidates"
+  },
+  {
+    "id": "west-ITA-011f58ea5df4bb00892f",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2026-06-16",
+    "url": "https://sardegna.diariosportivo.it/articoli/dalleccellenza-alla-seconda-ecco-le-224-societa-aventi-diritto-partecipare-ai-campionati",
+    "label": "Bonorva",
+    "detail": "Promozione promoted or promotion playoff candidates"
+  },
+  {
+    "id": "west-ITA-c3059c64b36cf692eca5",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2026-06-16",
+    "url": "https://sardegna.diariosportivo.it/articoli/dalleccellenza-alla-seconda-ecco-le-224-societa-aventi-diritto-partecipare-ai-campionati",
+    "label": "Terralba",
+    "detail": "Promozione promoted or promotion playoff candidates"
+  },
+  {
+    "id": "west-ITA-a1df7b8396f5c286803f",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2026-06-16",
+    "url": "https://sardegna.diariosportivo.it/articoli/dalleccellenza-alla-seconda-ecco-le-224-societa-aventi-diritto-partecipare-ai-campionati",
+    "label": "Villacidrese",
+    "detail": "Promozione promoted or promotion playoff candidates"
+  },
+  {
+    "id": "west-ITA-0a98163c53aebc3c253b",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2026-06-16",
+    "url": "https://sardegna.diariosportivo.it/articoli/dalleccellenza-alla-seconda-ecco-le-224-societa-aventi-diritto-partecipare-ai-campionati",
+    "label": "Usinese",
+    "detail": "Promozione promoted or promotion playoff candidates"
+  },
+  {
+    "id": "west-ITA-1c78ef83d7e17097e1c5",
+    "host": "ITA",
+    "tier": 4,
+    "known": "2026-06-18",
+    "url": "https://paolozerbi.com/rovato-in-serie-d-si-correra-da-soli/",
+    "label": "Rovato",
+    "detail": "new separate senior side, Serie D plan; no predecessor results transferred"
+  },
+  {
+    "id": "west-ITA-02df3dd2ef66974586ef",
+    "host": "ITA",
+    "tier": 4,
+    "known": "2026-06-25",
+    "url": "https://www.ansa.it/umbria/notizie/2026/06/25/calcio-e-nata-la-ssd-nuova-ternana-1925_51131295-61bc-46e5-bc8a-5f75bab75d70.html",
+    "label": "Nuova Ternana",
+    "detail": "new club proposed Serie D admission; no predecessor rating transferred"
+  },
+  {
+    "id": "b3878cbd1b053defff34",
+    "host": "AZE",
+    "tier": 3,
+    "known": "2026-05-08",
+    "url": "https://www.affa.az/index.php/news/lisenziya-komissiyasnn-iclas-keirilib/80732",
+    "label": "Marafon",
+    "detail": "Tier 3 licence only; no admission or eligibility claim"
+  },
+  {
+    "id": "8b431d83f782699922c9",
+    "host": "AZE",
+    "tier": 3,
+    "known": "2026-05-08",
+    "url": "https://www.affa.az/index.php/news/lisenziya-komissiyasnn-iclas-keirilib/80732",
+    "label": "Zəngəzur",
+    "detail": "Tier 3 licence only; no admission or eligibility claim"
+  },
+  {
+    "id": "e7cd2412b8aa9ba6ff32",
+    "host": "BIH",
+    "tier": 4,
+    "known": "2026-06-30",
+    "url": "https://sportdc.net/n/176891/glasinac-se-vraca",
+    "label": "Glasinac Sokolac",
+    "detail": "returning after inactivity, former tier 3; conservative one-tier-lower peer"
+  },
+  {
+    "id": "west-ITA-059863ace1fb5568cdcf",
+    "host": "ITA",
+    "tier": 5,
+    "known": "2026-06-26",
+    "url": "https://www.dp24.it/eccellenza-puglia/dilettanti-puglia-organici-societa-aventi-diritto-campionati-regionali-2026-27/",
+    "label": "Ostuni",
+    "detail": "Eccellenza sporting entitlement, not registration"
+  },
+  {
+    "id": "west-ITA-de10df4a51c61e0c6d05",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2026-06-26",
+    "url": "https://www.dp24.it/eccellenza-puglia/dilettanti-puglia-organici-societa-aventi-diritto-campionati-regionali-2026-27/",
+    "label": "Cosmano Sport",
+    "detail": "Promozione sporting entitlement; keep lower-tier estimate"
+  },
+  {
+    "id": "west-ITA-c654da582a6322112dea",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2026-06-26",
+    "url": "https://www.dp24.it/eccellenza-puglia/dilettanti-puglia-organici-societa-aventi-diritto-campionati-regionali-2026-27/",
+    "label": "Squinzano",
+    "detail": "Promozione sporting entitlement; keep lower-tier estimate"
+  },
+  {
+    "id": "west-AUT-590b8245b2ba5b4df800",
+    "host": "AUT",
+    "tier": 4,
+    "known": "2026-06-30",
+    "url": "https://www.ligaportal.at/tir/regionalliga-tirol/spielberichte/57127-uns-hat-das-zweite-tor-gefehlt-frey-nach-st-johanns-1-1-gegen-fuegen",
+    "label": "SK St. Johann",
+    "detail": "June 2026 Regionalliga Tirol fixture"
+  },
+  {
+    "id": "93a66e248c113ce954bd",
+    "host": "BIH",
+    "tier": 4,
+    "known": "2026-06-07",
+    "url": "https://mail.fsks.ba/index.php/politics/item/596-ofk-olimpik-novi-grad-prvak-je-kantonalne-lige-kantona-sarajevo-za-sezonu-2025-26",
+    "label": "OFK OLIMPIK NOVI GRAD",
+    "detail": "Canton season winner, federal promotion subsequently disputed/denied; do not activate tier 3"
+  },
+  {
+    "id": "4fb54bb2a465187028f4",
+    "host": "BIH",
+    "tier": 4,
+    "known": "2026-05-30",
+    "url": "https://bug.ba/nk-iskra-slavi-titulu-i-plasman-u-drugu-ligu-zapad-fbih.html",
+    "label": "NK ISKRA 1946",
+    "detail": "Canton league title; later eligibility changes must be checked separately"
+  },
+  {
+    "id": "west-ITA-2197fe2c7d214e3d1f18",
+    "host": "ITA",
+    "tier": 4,
+    "known": "2026-06-30",
+    "url": "https://www.forzanocerina.it/2026/06/serie-d-2026-2027-gia-definito-il-girone-dei-molossi-59013/",
+    "label": "Turris",
+    "detail": "Serie D sporting entitlement only"
+  },
+  {
+    "id": "west-ITA-83de20b1e23f3d769e82",
+    "host": "ITA",
+    "tier": 4,
+    "known": "2026-06-30",
+    "url": "https://www.cittanormanna.it/articolo/nasce-la-real-aversa-1925-next-gen-xdmh2",
+    "label": "Real Aversa",
+    "detail": "senior team project Serie D, no assumed identity transfer"
+  },
+  {
+    "id": "west-ITA-e35b15ec77a70bfa75d8",
+    "host": "ITA",
+    "tier": 5,
+    "known": "2026-05-31",
+    "url": "https://friuliveneziagiulia.lnd.it/wp-content/uploads/2026/05/CU-113.pdf#page=7",
+    "label": "LME",
+    "detail": "Eccellenza winner"
+  },
+  {
+    "id": "west-ITA-2b0f934cbf6ac5e94ddb",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2026-05-31",
+    "url": "https://friuliveneziagiulia.lnd.it/wp-content/uploads/2026/05/CU-113.pdf#page=7",
+    "label": "Teor",
+    "detail": "Promozione results"
+  },
+  {
+    "id": "west-ITA-495ae46146ef7f73ef61",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2026-05-31",
+    "url": "https://friuliveneziagiulia.lnd.it/wp-content/uploads/2026/05/CU-113.pdf#page=7",
+    "label": "Casarsa",
+    "detail": "Promozione results"
+  },
+  {
+    "id": "west-ITA-55f06081fb874bf046b8",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2026-05-31",
+    "url": "https://friuliveneziagiulia.lnd.it/wp-content/uploads/2026/05/CU-113.pdf#page=7",
+    "label": "Azzurra Premariacco",
+    "detail": "Promozione results"
+  },
+  {
+    "id": "west-ITA-5a0c039de4f3b06f49ac",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2025-12-31",
+    "url": "https://campania.lnd.it/wp-content/uploads/2025/08/Gironi-Campionato-di-Promozione-2025.2026.pdf#page=1",
+    "label": "Casoria",
+    "detail": "2025/26 Promozione membership"
+  },
+  {
+    "id": "west-ITA-5a2cc86791c431408dec",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2025-12-31",
+    "url": "https://campania.lnd.it/wp-content/uploads/2025/08/Gironi-Campionato-di-Promozione-2025.2026.pdf#page=1",
+    "label": "Gricignano",
+    "detail": "2025/26 Promozione membership"
+  },
+  {
+    "id": "west-ITA-6caa49db0c685abdf818",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2025-12-31",
+    "url": "https://campania.lnd.it/wp-content/uploads/2025/08/Gironi-Campionato-di-Promozione-2025.2026.pdf#page=1",
+    "label": "Il Punto di Svolta",
+    "detail": "2025/26 Promozione membership"
+  },
+  {
+    "id": "west-ITA-bd68fd131054cdc19f0f",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2025-12-31",
+    "url": "https://campania.lnd.it/wp-content/uploads/2025/08/Gironi-Campionato-di-Promozione-2025.2026.pdf#page=1",
+    "label": "Marianella",
+    "detail": "2025/26 Promozione membership"
+  },
+  {
+    "id": "west-ITA-e6ee3e532283cc936d25",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2025-12-31",
+    "url": "https://campania.lnd.it/wp-content/uploads/2025/08/Gironi-Campionato-di-Promozione-2025.2026.pdf#page=1",
+    "label": "Qualiano",
+    "detail": "2025/26 Promozione membership"
+  },
+  {
+    "id": "west-ITA-25372fd62ae1dc3190bb",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2025-12-31",
+    "url": "https://campania.lnd.it/wp-content/uploads/2025/08/Gironi-Campionato-di-Promozione-2025.2026.pdf#page=1",
+    "label": "Campagna",
+    "detail": "2025/26 Promozione membership"
+  },
+  {
+    "id": "west-ITA-25a55daf2b61e65f9b5a",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2025-12-31",
+    "url": "https://campania.lnd.it/wp-content/uploads/2025/08/Gironi-Campionato-di-Promozione-2025.2026.pdf#page=1",
+    "label": "Pontecagnano Faiano",
+    "detail": "2025/26 Promozione membership"
+  },
+  {
+    "id": "west-ITA-a410274e27e56f4e33e0",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2025-12-31",
+    "url": "https://campania.lnd.it/wp-content/uploads/2025/08/Gironi-Campionato-di-Promozione-2025.2026.pdf#page=1",
+    "label": "Alta Hirpinia",
+    "detail": "2025/26 Promozione membership"
+  },
+  {
+    "id": "west-ITA-b481d3cf277ea481e9ea",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2025-12-31",
+    "url": "https://campania.lnd.it/wp-content/uploads/2025/08/Gironi-Campionato-di-Promozione-2025.2026.pdf#page=1",
+    "label": "Sporting Ponte",
+    "detail": "2025/26 Promozione membership"
+  },
+  {
+    "id": "west-ITA-da063ec43594f11bbe03",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2025-07-19",
+    "url": "https://www.aiacnovaravco.it/files/004-del-19.07.2025.pdf#page=3",
+    "label": "Autovip San Mauro",
+    "detail": "2025/26 Promozione confirmed registration"
+  },
+  {
+    "id": "west-ITA-d7911087165c46be4688",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2025-07-19",
+    "url": "https://www.aiacnovaravco.it/files/004-del-19.07.2025.pdf#page=3",
+    "label": "Casale",
+    "detail": "2025/26 Promozione confirmed registration"
+  },
+  {
+    "id": "west-ITA-552a57f9037f7e4a5a53",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2025-07-19",
+    "url": "https://www.aiacnovaravco.it/files/004-del-19.07.2025.pdf#page=3",
+    "label": "Carmagnola",
+    "detail": "2025/26 Promozione confirmed registration"
+  },
+  {
+    "id": "west-ITA-68df759ae5e81cde504b",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2025-07-19",
+    "url": "https://www.aiacnovaravco.it/files/004-del-19.07.2025.pdf#page=3",
+    "label": "Dufour Varallo",
+    "detail": "2025/26 Promozione confirmed registration"
+  },
+  {
+    "id": "west-ITA-776305fc86012f04fcc0",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2025-07-19",
+    "url": "https://www.aiacnovaravco.it/files/004-del-19.07.2025.pdf#page=3",
+    "label": "Moretta",
+    "detail": "2025/26 Promozione confirmed registration"
+  },
+  {
+    "id": "west-ITA-b8ee14170dbec021fe5e",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2025-07-19",
+    "url": "https://www.aiacnovaravco.it/files/004-del-19.07.2025.pdf#page=3",
+    "label": "Gaviese",
+    "detail": "2025/26 Promozione confirmed registration"
+  },
+  {
+    "id": "west-ITA-629f1b5ece0a96622b86",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2025-07-19",
+    "url": "https://www.aiacnovaravco.it/files/004-del-19.07.2025.pdf#page=3",
+    "label": "Quincinetto Tavagnasco",
+    "detail": "2025/26 Promozione confirmed registration"
+  },
+  {
+    "id": "west-ITA-1abafe499a92e0400f04",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2025-07-19",
+    "url": "https://www.aiacnovaravco.it/files/004-del-19.07.2025.pdf#page=3",
+    "label": "Rivarolese",
+    "detail": "2025/26 Promozione confirmed registration"
+  },
+  {
+    "id": "west-ITA-da5ba0ad71dbaf022345",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2025-08-07",
+    "url": "https://lazio.lnd.it/wp-content/uploads/2025/08/026__07_08_orga2_ec_prLND.pdf#page=3",
+    "label": "Atletico Ardea",
+    "detail": "2025/26 Promozione confirmed registration"
+  },
+  {
+    "id": "west-ITA-7aa2341622a5198827bd",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2025-08-07",
+    "url": "https://lazio.lnd.it/wp-content/uploads/2025/08/026__07_08_orga2_ec_prLND.pdf#page=3",
+    "label": "Borgo Palidoro",
+    "detail": "2025/26 Promozione confirmed registration"
+  },
+  {
+    "id": "west-ITA-4103cc7d56e95d3a6a39",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2025-08-07",
+    "url": "https://lazio.lnd.it/wp-content/uploads/2025/08/026__07_08_orga2_ec_prLND.pdf#page=3",
+    "label": "Fregene",
+    "detail": "2025/26 Promozione confirmed registration"
+  },
+  {
+    "id": "west-ITA-05feb719fc6191a7f2eb",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2025-08-07",
+    "url": "https://lazio.lnd.it/wp-content/uploads/2025/08/026__07_08_orga2_ec_prLND.pdf#page=3",
+    "label": "L.V.P.A. Frascati",
+    "detail": "2025/26 Promozione confirmed registration"
+  },
+  {
+    "id": "west-ITA-8201cff705a04e8fa191",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2025-08-07",
+    "url": "https://lazio.lnd.it/wp-content/uploads/2025/08/026__07_08_orga2_ec_prLND.pdf#page=3",
+    "label": "LUISS",
+    "detail": "2025/26 Promozione confirmed registration"
+  },
+  {
+    "id": "west-ITA-0e7fb891518b55e44a0b",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2025-08-07",
+    "url": "https://lazio.lnd.it/wp-content/uploads/2025/08/026__07_08_orga2_ec_prLND.pdf#page=3",
+    "label": "Monte S.G. Campano",
+    "detail": "2025/26 Promozione confirmed registration"
+  },
+  {
+    "id": "west-ITA-1bc0822218b7b6bca48e",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2025-08-07",
+    "url": "https://lazio.lnd.it/wp-content/uploads/2025/08/026__07_08_orga2_ec_prLND.pdf#page=3",
+    "label": "Real San Basilio",
+    "detail": "2025/26 Promozione confirmed registration"
+  },
+  {
+    "id": "west-ITA-2a22f7140f1cfb571a21",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2025-08-07",
+    "url": "https://lazio.lnd.it/wp-content/uploads/2025/08/026__07_08_orga2_ec_prLND.pdf#page=3",
+    "label": "Alatri",
+    "detail": "2025/26 Promozione confirmed registration"
+  },
+  {
+    "id": "west-ITA-3f6f89115b75d8022b73",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2026-04-27",
+    "url": "https://www.toscanagol.it/2026/04/27/terminata-la-regular-season-ecco-i-verdetti-in-promozione-037595/",
+    "label": "Lampo Meridien",
+    "detail": "2025/26 Promozione champion or playoff places"
+  },
+  {
+    "id": "west-ITA-756c457720c25d688784",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2026-04-27",
+    "url": "https://www.toscanagol.it/2026/04/27/terminata-la-regular-season-ecco-i-verdetti-in-promozione-037595/",
+    "label": "Pietrasanta",
+    "detail": "2025/26 Promozione champion or playoff places"
+  },
+  {
+    "id": "west-ITA-7a659d3b06ab53650b0b",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2026-04-27",
+    "url": "https://www.toscanagol.it/2026/04/27/terminata-la-regular-season-ecco-i-verdetti-in-promozione-037595/",
+    "label": "Mobilieri Ponsacco",
+    "detail": "2025/26 Promozione champion or playoff places"
+  },
+  {
+    "id": "west-ITA-6edd0ac338cb20032615",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2026-04-27",
+    "url": "https://www.toscanagol.it/2026/04/27/terminata-la-regular-season-ecco-i-verdetti-in-promozione-037595/",
+    "label": "Audax Rufina",
+    "detail": "2025/26 Promozione champion or playoff places"
+  },
+  {
+    "id": "west-ITA-97ff80c32d707647bb38",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2026-04-27",
+    "url": "https://www.toscanagol.it/2026/04/27/terminata-la-regular-season-ecco-i-verdetti-in-promozione-037595/",
+    "label": "Barberino Tavarnelle",
+    "detail": "2025/26 Promozione champion or playoff places"
+  },
+  {
+    "id": "west-ITA-660930a929a7596db26b",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2026-06-10",
+    "url": "https://www.puntosportstadio.it/?p=15633",
+    "label": "Pietramontecorvino",
+    "detail": "2025/26 Promozione promoted"
+  },
+  {
+    "id": "west-ITA-69680ead9df1c66d6080",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2026-06-10",
+    "url": "https://www.puntosportstadio.it/?p=15633",
+    "label": "Atletico Torremaggiore",
+    "detail": "2025/26 Promozione promoted"
+  },
+  {
+    "id": "west-ITA-e6ff1d178babfb6d8e80",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2026-06-10",
+    "url": "https://www.puntosportstadio.it/?p=15633",
+    "label": "Aesernia Fraterna",
+    "detail": "2025/26 Promozione promoted"
+  },
+  {
+    "id": "west-ITA-836d17377fcd31fe28f3",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2025-12-17",
+    "url": "https://www.marcheingol.it/2025/12/17/promozione-aurora-treia-e-lunano-regine-i-numeri-del-girone-d-andata-053538/",
+    "label": "Lunano",
+    "detail": "2025/26 Promozione half-season standings"
+  },
+  {
+    "id": "west-ITA-bdaf1b263b697582a7fb",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2025-12-17",
+    "url": "https://www.marcheingol.it/2025/12/17/promozione-aurora-treia-e-lunano-regine-i-numeri-del-girone-d-andata-053538/",
+    "label": "Aurora Treia",
+    "detail": "2025/26 Promozione half-season standings"
+  },
+  {
+    "id": "west-ITA-361e87a4785948745071",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2026-06-30",
+    "url": "https://abruzzo.lnd.it/wp-content/uploads/simple-file-list/Classifiche-Coppa-Disciplina-Campionati-C11-S_S_-25-26.pdf#page=3",
+    "label": "Francavilla (Abruzzo)",
+    "detail": "2025/26 Promozione participation"
+  },
+  {
+    "id": "west-ITA-b3cc477c3ea1b7a87071",
+    "host": "ITA",
+    "tier": 5,
+    "known": "2026-06-30",
+    "url": "https://it.wikipedia.org/wiki/Eccellenza_Abruzzo_2025-2026",
+    "label": "Pontevomano",
+    "detail": "2025/26 Eccellenza"
+  },
+  {
+    "id": "west-ITA-ce66ed857716100a74b1",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2026-05-14",
+    "url": "https://abruzzo.lnd.it/wp-content/uploads/simple-file-list/Classifiche-Camp_-di-Prom_-e-2%5E-Cat_-S_S_-25-26.pdf#page=2",
+    "label": "Rosetana",
+    "detail": "2025/26 Promozione final table"
+  },
+  {
+    "id": "2a3226ff124f802c5216",
+    "host": "BIH",
+    "tier": 4,
+    "known": "2026-06-30",
+    "url": "https://sportsport.ba/klub/fk-rudar-breza/669?season_id=2025%2F2026",
+    "label": "FK RUDAR (B)",
+    "detail": "Rudar Breza canton league"
+  },
+  {
+    "id": "314abec3590e3dc4e5c0",
+    "host": "BUL",
+    "tier": 4,
+    "known": "2026-06-12",
+    "url": "https://sportal.bg/news-2026061201021899021",
+    "label": "Национал",
+    "detail": "Fourth-tier winning promotion playoff"
+  },
+  {
+    "id": "1a0938b8272ba836e1c8",
+    "host": "BUL",
+    "tier": 4,
+    "known": "2026-06-14",
+    "url": "https://botevgrad.news/2026/06/14/%D0%B5%D1%82%D1%80%D0%BE%D0%BF%D0%BE%D0%BB%D0%B5-%D0%B8%D0%B7%D0%BF%D1%8A%D0%BB%D0%BD%D0%B8-%D0%B7%D0%B0%D0%B2%D0%B5%D1%82%D0%BD%D0%B0%D1%82%D0%B0-%D1%86%D0%B5%D0%BB-%D0%B2%D0%BB%D0%B5%D0%B7/",
+    "label": "Етрополе",
+    "detail": "Sofia West district title and promotion playoff"
+  },
+  {
+    "id": "west-FRA-1a76d3778550de197e57",
+    "host": "FRA",
+    "tier": 6,
+    "known": "2026-05-31",
+    "url": "https://www.ouest-france.fr/sport/football/saint-brieuc-ginglin-cesson-as/football-regional-1-ils-lont-fait-ginglin-accede-au-national-2-pour-la-premiere-fois-dc098f2e-5d1b-11f1-ade7-1fdeb3d4b4fb",
+    "label": "AS Ginglin-Cesson",
+    "detail": "Regional 1 champion"
+  },
+  {
+    "id": "west-FRA-971faeb3546d9abb757b",
+    "host": "FRA",
+    "tier": 6,
+    "known": "2026-06-30",
+    "url": "https://asrousson.footeo.com/saison-2025-2026/regional-1/equipe-senior-1/classement.html",
+    "label": "AS Atlas Paillade",
+    "detail": "Regional 1 final table"
+  },
+  {
+    "id": "42e9c393b77a95d0e0fe",
+    "host": "CZE",
+    "tier": 5,
+    "known": "2026-06-06",
+    "url": "https://www.fotbal.cz/souteze/zapasy/zapas/9f2f6926-bc89-4ab1-af5a-2f6195d4e057",
+    "label": "1. SK Prostějov B",
+    "detail": "Official tier 5 fixture"
+  },
+  {
+    "id": "west-ITA-49a345c2206365101f35",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2026-05-31",
+    "url": "https://www.crlombardia.it/storage/uploads/files/32924/69fa07ae1057a_Comunicato%20Ufficiale%20n48BG%20-%202526.pdf#page=4",
+    "label": "Torre de' Roveri",
+    "detail": "Promozione champion or playoff participant"
+  },
+  {
+    "id": "west-ITA-c3d2e17499623b7008d7",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2026-05-31",
+    "url": "https://www.crlombardia.it/storage/uploads/files/32924/69fa07ae1057a_Comunicato%20Ufficiale%20n48BG%20-%202526.pdf#page=4",
+    "label": "Luciano Manara",
+    "detail": "Promozione champion or playoff participant"
+  },
+  {
+    "id": "west-ITA-855a5e8534830833a916",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2026-05-31",
+    "url": "https://www.crlombardia.it/storage/uploads/files/32924/69fa07ae1057a_Comunicato%20Ufficiale%20n48BG%20-%202526.pdf#page=4",
+    "label": "Aurora Cantalupo",
+    "detail": "Promozione champion or playoff participant"
+  },
+  {
+    "id": "west-ITA-f53abc58a6dd15892cd7",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2026-05-31",
+    "url": "https://www.crlombardia.it/storage/uploads/files/32924/69fa07ae1057a_Comunicato%20Ufficiale%20n48BG%20-%202526.pdf#page=4",
+    "label": "Franco Scarioni",
+    "detail": "Promozione champion or playoff participant"
+  },
+  {
+    "id": "west-ITA-9c6d84124749472f66ef",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2026-05-31",
+    "url": "https://www.crlombardia.it/storage/uploads/files/32924/69fa07ae1057a_Comunicato%20Ufficiale%20n48BG%20-%202526.pdf#page=4",
+    "label": "San Pancrazio",
+    "detail": "Promozione champion or playoff participant"
+  },
+  {
+    "id": "west-ITA-d20f62659418d29a6c7e",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2026-05-31",
+    "url": "https://www.crlombardia.it/storage/uploads/files/32924/69fa07ae1057a_Comunicato%20Ufficiale%20n48BG%20-%202526.pdf#page=4",
+    "label": "Sported Maris",
+    "detail": "Promozione champion or playoff participant"
+  },
+  {
+    "id": "west-ITA-eb6e0cc66c1885f347f0",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2026-05-31",
+    "url": "https://www.crlombardia.it/storage/uploads/files/32924/69fa07ae1057a_Comunicato%20Ufficiale%20n48BG%20-%202526.pdf#page=4",
+    "label": "Olginatese",
+    "detail": "Promozione champion or playoff participant"
+  },
+  {
+    "id": "west-ITA-0d5b32d696efa2f53a21",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2026-05-31",
+    "url": "https://www.crlombardia.it/storage/uploads/files/32924/69fa07ae1057a_Comunicato%20Ufficiale%20n48BG%20-%202526.pdf#page=4",
+    "label": "Verolese",
+    "detail": "Promozione champion or playoff participant"
+  },
+  {
+    "id": "west-ITA-a17f739b4329ab8ebd58",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2025-12-31",
+    "url": "https://www.ivg.it/wp-content/uploads/2025/08/Promozione_-_Girone_A1.pdf#page=1",
+    "label": "Savona",
+    "detail": "2025/26 Promozione official schedule"
+  },
+  {
+    "id": "west-ITA-c742d15d4df932f3742c",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2025-12-31",
+    "url": "https://www.ivg.it/wp-content/uploads/2025/08/Promozione_-_Girone_A1.pdf#page=1",
+    "label": "Albissole",
+    "detail": "2025/26 Promozione official schedule"
+  },
+  {
+    "id": "west-ITA-0f8d1d8125e43936fa58",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2025-12-31",
+    "url": "https://www.uniongaia.it/component/jdownloads/?catid=16&id=112%3Acomitato-regionale-veneto-comunicato-ufficiale-n-14&task=download.send#page=6",
+    "label": "AQS Borgo Veneto",
+    "detail": "Official 2025/26 Promozione cup field"
+  },
+  {
+    "id": "west-ITA-c63691c95887e518e776",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2025-12-31",
+    "url": "https://www.uniongaia.it/component/jdownloads/?catid=16&id=112%3Acomitato-regionale-veneto-comunicato-ufficiale-n-14&task=download.send#page=6",
+    "label": "Berton Bolzano Vicentino",
+    "detail": "Official 2025/26 Promozione cup field"
+  },
+  {
+    "id": "west-ITA-b35a516478e215bf65a9",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2025-12-31",
+    "url": "https://www.uniongaia.it/component/jdownloads/?catid=16&id=112%3Acomitato-regionale-veneto-comunicato-ufficiale-n-14&task=download.send#page=6",
+    "label": "Thiene 1908",
+    "detail": "Official 2025/26 Promozione cup field"
+  },
+  {
+    "id": "west-ITA-cfad30b49fc74454c50f",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2025-12-31",
+    "url": "https://www.uniongaia.it/component/jdownloads/?catid=16&id=112%3Acomitato-regionale-veneto-comunicato-ufficiale-n-14&task=download.send#page=6",
+    "label": "Galliera",
+    "detail": "Official 2025/26 Promozione cup field"
+  },
+  {
+    "id": "west-ITA-5f698c18ac0bbcc373f6",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2025-12-31",
+    "url": "https://www.uniongaia.it/component/jdownloads/?catid=16&id=112%3Acomitato-regionale-veneto-comunicato-ufficiale-n-14&task=download.send#page=6",
+    "label": "Union Pro 1928",
+    "detail": "Official 2025/26 Promozione cup field"
+  },
+  {
+    "id": "west-ITA-9d177dbbbba7d54b8808",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2025-12-31",
+    "url": "https://www.uniongaia.it/component/jdownloads/?catid=16&id=112%3Acomitato-regionale-veneto-comunicato-ufficiale-n-14&task=download.send#page=6",
+    "label": "Liapiave",
+    "detail": "Official 2025/26 Promozione cup field"
+  },
+  {
+    "id": "west-ITA-01a38299c85f664ca15e",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2026-05-04",
+    "url": "https://lanuovacalabria.it/calcio-campionato-di-promozione-calabria-risultati-con-marcatori-e-classifiche-della-30esima-e-ultima-giornata-verdetti-finali",
+    "label": "Admo Pro Pellaro",
+    "detail": "Promozione final table"
+  },
+  {
+    "id": "west-ITA-201c6da324f256b9002b",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2026-05-04",
+    "url": "https://lanuovacalabria.it/calcio-campionato-di-promozione-calabria-risultati-con-marcatori-e-classifiche-della-30esima-e-ultima-giornata-verdetti-finali",
+    "label": "Gioiosa Jonica",
+    "detail": "Promozione final table"
+  },
+  {
+    "id": "west-ITA-29651f6c8c3f3b377f74",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2026-05-04",
+    "url": "https://lanuovacalabria.it/calcio-campionato-di-promozione-calabria-risultati-con-marcatori-e-classifiche-della-30esima-e-ultima-giornata-verdetti-finali",
+    "label": "Morrone Cosenza",
+    "detail": "Promozione final table"
+  },
+  {
+    "id": "west-ITA-2c45aad88a8937c89c66",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2026-05-04",
+    "url": "https://lanuovacalabria.it/calcio-campionato-di-promozione-calabria-risultati-con-marcatori-e-classifiche-della-30esima-e-ultima-giornata-verdetti-finali",
+    "label": "San Nicola Chiaravalle Soverato",
+    "detail": "Promozione final table"
+  },
+  {
+    "id": "west-ITA-544985bc9247fe9c35f2",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2026-05-04",
+    "url": "https://lanuovacalabria.it/calcio-campionato-di-promozione-calabria-risultati-con-marcatori-e-classifiche-della-30esima-e-ultima-giornata-verdetti-finali",
+    "label": "Sersale",
+    "detail": "Promozione final table"
+  },
+  {
+    "id": "west-ITA-75d6aea41fe51ecdeb09",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2026-05-04",
+    "url": "https://lanuovacalabria.it/calcio-campionato-di-promozione-calabria-risultati-con-marcatori-e-classifiche-della-30esima-e-ultima-giornata-verdetti-finali",
+    "label": "Deliese",
+    "detail": "Promozione final table"
+  },
+  {
+    "id": "west-ITA-13d0a3a3ad59dacc1d66",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2026-05-07",
+    "url": "https://www.lndliguria.it/wp-content/uploads/2026/09/CU-57-SP.pdf#page=5",
+    "label": "Sammargheritese",
+    "detail": "May official circular, file archive path later"
+  },
+  {
+    "id": "west-ITA-4a1f69bdf516bd8a4423",
+    "host": "ITA",
+    "tier": 6,
+    "known": "2026-05-07",
+    "url": "https://www.lndliguria.it/wp-content/uploads/2026/09/CU-57-SP.pdf#page=5",
+    "label": "Vallescrivia",
+    "detail": "May official circular, file archive path later"
+  }
+]

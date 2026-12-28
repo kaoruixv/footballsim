@@ -1172,11 +1172,11 @@
     }
   },
   "sha256": {
-    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/audit.json": "d66c1d0c46bae1d32909b4ad699d7c3542fea0de3097d45c224c986ea86cc466",
+    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/audit.json": "85b9d7869eccac2535c543d2f445933c9c0fccef49542a7faec4612f6fdf3077",
     "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/backtest.py": "73fdfaae472f7517d56689926b161e34ba19ee259214a589d4e003896e9ba39d",
     "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/diagnostics.py": "d82d2622b49f6391906a3040613f88dbd4ec1e9f8d2cfd12568d7bb93de6a05e",
     "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/masks.py": "6e0e83f9d46604ee73bd166362c4794ec1135801624fe8c7140710ed59f4afae",
-    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/openings.csv": "e12fc58d55a919b08722f8d629947e705eb5293b03b4278bfd3cc6fb9757d52d",
+    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/openings.csv": "b22cbda4fc05bf73ed3b410a00bc4c3d294b271a4a066f7a8298d09dcd23d8c3",
     "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/promotion.json": "4445a2ca66b9f0a5d977b37d311a816f7464bc8846e7ae1e149d42187b63aebb",
     "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/promotion.py": "f23032c92202f1e26ab76d685d276a9376c2ef783fb5285c9280114555e899ba",
     "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/results.py": "bdcebe0a3418c89a7479561d1b805ff68064230dcbac79c20ac749bdab70316b",

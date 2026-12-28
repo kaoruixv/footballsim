@@ -3,6 +3,7 @@ import csv
 import hashlib
 import json
 from snapshot import regional, snapshot
+from expansion import payload, prior_fields
 from collections import Counter, defaultdict
 from pathlib import Path
 from statistics import NormalDist
@@ -95,6 +96,16 @@ regional_tables = defaultdict(list)
 with (root/'europe.csv').open() as f:
     for v in csv.DictReader(f):
         regional_tables[v['start'],v['pool']].append((v['id'],*[int(v[k]) for k in ('wins','draws','losses')]))
+individual = {r['id']:r for r in json.loads((root/'uefa-individual.json').read_text())}
+expansion = prior_fields(json.loads((root/'expansion-history.json').read_text()))
+assert locks == payload('eloRatingsV8')
+old = payload('eloGlobalV9','79a5e89eca764674797f60d3528ccb7025042d62')
+for col,start in enumerate(['2026-01-01','2026-07-01']):
+    before = {i:v[col] for i,v in old.items() if v[col] is not None}
+    after = {i:v[col] for i,v in live.items() if v[col] is not None}
+    assert before.items() <= after.items()
+    assert after.keys()-before.keys() == {i for s,i in expansion if s==start}
+    print('PASS',start,len(after)-len(before),'additional openings, all earlier ratings preserved')
 groups = defaultdict(list)
 for col,start in enumerate(['2026-01-01','2026-07-01']):
     seen = set()
@@ -121,11 +132,30 @@ for col,start in enumerate(['2026-01-01','2026-07-01']):
                 day,h,a,*_=cups[code]['rows'][int(n)]
                 assert i in (h,a) and day<start and (day,h)!=('2026-05-07','3cc7ceaa8aa5b4a61ea0')
                 used[ref]+=1
+        if (s,i) in expansion:
+            host,depth,ref,bound = expansion[s,i]
+            assert r['host']==host and method=='evidence' and not r['cupRefs']
+            if int(r['tableGames']):
+                assert col and r['evidence'] in ('I3-form','register-previous')
+                if r['evidence']=='I3-form':
+                    assert r['priorRef'].startswith(host+'.')
+            else:
+                assert r['evidence']=='I3-peer' and (r['priorRef'],r['bound'])==(ref,bound)
+                if r['tier']:
+                    assert int(r['tier'])==depth
         if r['evidence']:
             assert r['bound'] and r['bound']<start
             if r['evidence']=='I3':
                 field=domestic[start][r['priorRef']]
                 assert i in field['ids'] and field['known']==r['bound']
+            elif r['evidence']=='I3-peer':
+                assert (s,i) in expansion and not int(r['tableGames'])
+            elif r['evidence']=='UEFA-individual':
+                item=individual[i]
+                assert col and r['region'].startswith('UEFA') and r['host']==item['host']
+                assert r['priorRef']==i and r['bound']==item['known'] and not int(r['tableGames'])
+                assert item['url'].startswith('https://') and item['detail']
+                assert db.execute('select name from club where id=?',(i,)).fetchone()[0]==item['label']
             elif r['evidence']=='I1-January':
                 assert col and r['bound']=='2026-01-01' and r['region'].startswith('UEFA')
                 assert (r['host'],r['priorRef'])==january[i][::2]

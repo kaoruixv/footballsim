@@ -1968,11 +1968,11 @@ start,pool,url,line,id,label,wins,draws,losses
 2026-07-01,FRA.5.128,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,217,west-FRA-634f5fa79dcc64c20a2f,Nantes (res),15,6,5
 2026-07-01,FRA.5.128,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,218,west-FRA-a2994b165da54611788c,Challans,12,10,4
 2026-07-01,FRA.5.128,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,219,west-FRA-355c9fed3e932cd0b8f5,La Châtaigneraie,10,9,7
-2026-07-01,FRA.5.128,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,220,,,9,5,12
+2026-07-01,FRA.5.128,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,220,west-FRA-29169fe7138a45bcb855,Fontenay,9,5,12
 2026-07-01,FRA.5.128,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,221,west-FRA-3526141c8d9d8857693e,Les Sables-d'Olonne,9,5,12
 2026-07-01,FRA.5.128,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,222,west-FRA-9906d55fec54c623559d,Panazol,11,3,12
 2026-07-01,FRA.5.128,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,223,west-FRA-0b27e42ead23ab398d88,Châteauroux (res),9,4,13
-2026-07-01,FRA.5.128,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,224,,,8,6,12
+2026-07-01,FRA.5.128,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,224,west-FRA-b289bdbf1ca6b0becac2,Saint-Philbert-de-Grand-Lieu,8,6,12
 2026-07-01,FRA.5.128,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,225,west-FRA-7e8458bcc4c66c85099d,Vertou,7,7,12
 2026-07-01,FRA.5.128,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,226,west-FRA-46a7fbc9032eb240be70,Chauvigny,4,12,10
 2026-07-01,FRA.5.128,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,227,,,4,8,14
@@ -1993,7 +1993,7 @@ start,pool,url,line,id,label,wins,draws,losses
 2026-07-01,FRA.5.129,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,306,west-FRA-e5d4f74938e627df36ea,Reims (res),5,9,12
 2026-07-01,FRA.5.130,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,320,west-FRA-e6e78931e04000940ab6,ESTAC Troyes (res),15,6,5
 2026-07-01,FRA.5.130,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,321,west-FRA-0cc205899deee50516c7,Thonon Évian,13,7,6
-2026-07-01,FRA.5.130,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,322,,,12,9,5
+2026-07-01,FRA.5.130,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,322,west-FRA-ccc1bb7ddb506147c78e,Chalon-sur-Saône,12,9,5
 2026-07-01,FRA.5.130,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,323,west-FRA-ce0c1965500c6337eee1,Racing Besançon,11,10,5
 2026-07-01,FRA.5.130,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,324,west-FRA-99dd9d13698514fe73f9,Jura Dolois,12,6,8
 2026-07-01,FRA.5.130,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,325,west-FRA-2d1284de630968764216,Torcy,10,7,9
@@ -3002,3 +3002,411 @@ start,pool,url,line,id,label,wins,draws,losses
 2026-01-01,CZE.4.B,https://www.fcpk.cz/download/fanzone/a_program_usti_08112025.pdf#page=4,131,fd6a73c74c8555e1dc25,FCPK,3,3,7
 2026-01-01,CZE.4.B,https://www.fcpk.cz/download/fanzone/a_program_usti_08112025.pdf#page=4,132,1fb88aa6f8ac44d2c14b,FK Olympie Březová,3,2,8
 2026-01-01,CZE.4.B,https://www.fcpk.cz/download/fanzone/a_program_usti_08112025.pdf#page=4,133,96c83f858ae0828fa53e,SK Rapid Psáry,2,1,10
+2026-07-01,BIH.2.late-rs,https://rsssf.org/tablesb/bih2026.html,137,99b979fc413bbece9e46,FK Laktaši (Laktaši),14,6,4
+2026-07-01,BIH.2.late-rs,https://rsssf.org/tablesb/bih2026.html,138,,FK BSK (Banja Luka),14,5,5
+2026-07-01,BIH.2.late-rs,https://rsssf.org/tablesb/bih2026.html,139,8b24466f0236762550ba,FK Leotar (Trebinje),12,10,2
+2026-07-01,BIH.2.late-rs,https://rsssf.org/tablesb/bih2026.html,140,f41547c55165ba6e2cf1,FK Kozara (Gradiška),10,6,8
+2026-07-01,BIH.2.late-rs,https://rsssf.org/tablesb/bih2026.html,141,5e70dcb21384752cc371,FK Slavija (Istočno Sarajevo),9,8,7
+2026-07-01,BIH.2.late-rs,https://rsssf.org/tablesb/bih2026.html,142,c877a1f679453055e33e,FK Drina (Zvornik),10,4,10
+2026-07-01,BIH.2.late-rs,https://rsssf.org/tablesb/bih2026.html,144,7793a088bf62f54e3e2e,FK Zvijezda 09 (Stanišić),8,6,10
+2026-07-01,BIH.2.late-rs,https://rsssf.org/tablesb/bih2026.html,145,c32c09c0fc0fee8c9021,FK Sutjeska (Foča),8,5,11
+2026-07-01,BIH.2.late-rs,https://rsssf.org/tablesb/bih2026.html,146,fe842d6f19bb51310f61,FK Romanija (Pale),8,4,12
+2026-07-01,BIH.2.late-rs,https://rsssf.org/tablesb/bih2026.html,147,22dc015b39b813b2627a,FK Velež (Nevesinje),8,3,13
+2026-07-01,BIH.2.late-rs,https://rsssf.org/tablesb/bih2026.html,148,7b30ae3c21632658b0bc,FK Famos (Vojkovići),7,6,11
+2026-07-01,BIH.2.late-rs,https://rsssf.org/tablesb/bih2026.html,149,a9c8b9f000b5cc162b63,FK Omarska (Omarska),7,4,13
+2026-07-01,BIH.2.late-rs,https://rsssf.org/tablesb/bih2026.html,150,cae8b0bab1d9cc3e70fa,FK Vlasenica,4,7,13
+2026-07-01,BIH.3.late-fbih-centar,https://rsssf.org/tablesb/bih2026.html,254,,FK Rudar (Kakanj),22,7,1
+2026-07-01,BIH.3.late-fbih-centar,https://rsssf.org/tablesb/bih2026.html,256,a649785a8dcd0d5a2525,NK Bosna (Visoko),18,7,5
+2026-07-01,BIH.3.late-fbih-centar,https://rsssf.org/tablesb/bih2026.html,257,718290d31317a5289691,NK Krivaja (Zavidovići),16,7,7
+2026-07-01,BIH.3.late-fbih-centar,https://rsssf.org/tablesb/bih2026.html,258,d63c737634db065f529c,FK Unis (Vogošća),14,7,9
+2026-07-01,BIH.3.late-fbih-centar,https://rsssf.org/tablesb/bih2026.html,259,abe24638fda22d0bcf3b,FK Famos (Hrasnica),14,7,9
+2026-07-01,BIH.3.late-fbih-centar,https://rsssf.org/tablesb/bih2026.html,260,,FK Goražde,14,5,11
+2026-07-01,BIH.3.late-fbih-centar,https://rsssf.org/tablesb/bih2026.html,261,3350f1950ca6fa9e6ced,NK Borac (Jelah),14,5,11
+2026-07-01,BIH.3.late-fbih-centar,https://rsssf.org/tablesb/bih2026.html,262,63d93ee302e67f9857ee,FK Mladost (Doboj Kakanj),12,5,13
+2026-07-01,BIH.3.late-fbih-centar,https://rsssf.org/tablesb/bih2026.html,263,,NK Žepče 1919,12,5,13
+2026-07-01,BIH.3.late-fbih-centar,https://rsssf.org/tablesb/bih2026.html,264,ffd8440b4ee944c58401,NK Natron (Maglaj),11,7,12
+2026-07-01,BIH.3.late-fbih-centar,https://rsssf.org/tablesb/bih2026.html,265,844d3371d8ba01a4a7b0,NK Vareš (Vareš),11,4,15
+2026-07-01,BIH.3.late-fbih-centar,https://rsssf.org/tablesb/bih2026.html,266,9ec4034b8b2fa0ec6cf0,FK Mošćanica (Sarajevo),10,5,15
+2026-07-01,BIH.3.late-fbih-centar,https://rsssf.org/tablesb/bih2026.html,267,b141d9f8d82e59423548,FK Baton (Sarajevo),8,6,16
+2026-07-01,BIH.3.late-fbih-centar,https://rsssf.org/tablesb/bih2026.html,268,35c847c07c0190518441,NK Nemila (Nemila),8,4,18
+2026-07-01,BIH.3.late-fbih-centar,https://rsssf.org/tablesb/bih2026.html,269,,NK SAŠK Napredak (Sarajevo),6,6,18
+2026-07-01,BIH.3.late-fbih-centar,https://rsssf.org/tablesb/bih2026.html,270,dd68b547667e971c7424,FK Liješeva (Liješeva),4,5,21
+2026-07-01,BIH.3.late-fbih-jug,https://rsssf.org/tablesb/bih2026.html,190,,HNK Čapljina,20,3,5
+2026-07-01,BIH.3.late-fbih-jug,https://rsssf.org/tablesb/bih2026.html,192,cda0b1eb4d4081546c84,HNK Brotnjo (Čitluk),19,4,5
+2026-07-01,BIH.3.late-fbih-jug,https://rsssf.org/tablesb/bih2026.html,193,,HNK Kruševo,18,4,6
+2026-07-01,BIH.3.late-fbih-jug,https://rsssf.org/tablesb/bih2026.html,194,ef73d9943b1142268c0e,NK Troglav 1918 (Livno),17,4,7
+2026-07-01,BIH.3.late-fbih-jug,https://rsssf.org/tablesb/bih2026.html,195,,NK Ljubuški,17,4,7
+2026-07-01,BIH.3.late-fbih-jug,https://rsssf.org/tablesb/bih2026.html,196,e089f1f2265cde62c1d9,HNK Sloga (Gji. Vakuf-Uskoplje),14,6,8
+2026-07-01,BIH.3.late-fbih-jug,https://rsssf.org/tablesb/bih2026.html,197,8c39f02ea62327aea8be,FK Klis (Buturović Polje),12,6,10
+2026-07-01,BIH.3.late-fbih-jug,https://rsssf.org/tablesb/bih2026.html,198,89033470ba15d336138e,HNK Grude (Grude),11,8,9
+2026-07-01,BIH.3.late-fbih-jug,https://rsssf.org/tablesb/bih2026.html,199,786195c40a1ac223b74f,FK Turbina (Jablanica),11,7,10
+2026-07-01,BIH.3.late-fbih-jug,https://rsssf.org/tablesb/bih2026.html,200,,HNK Neum,12,2,14
+2026-07-01,BIH.3.late-fbih-jug,https://rsssf.org/tablesb/bih2026.html,201,9b44928170630785bd1e,NK Kamešnica (Podhum (Livno)),11,4,13
+2026-07-01,BIH.3.late-fbih-jug,https://rsssf.org/tablesb/bih2026.html,202,,HNK Stolac,8,3,17
+2026-07-01,BIH.3.late-fbih-jug,https://rsssf.org/tablesb/bih2026.html,203,,HNK Višići,3,7,18
+2026-07-01,BIH.3.late-fbih-jug,https://rsssf.org/tablesb/bih2026.html,204,,NK Međugorje,2,1,25
+2026-07-01,BIH.3.late-fbih-jug,https://rsssf.org/tablesb/bih2026.html,205,946919455e9bb1347fc8,HNK Rama (Rama),3,1,24
+2026-07-01,BIH.3.late-fbih-sjever,https://rsssf.org/tablesb/bih2026.html,211,,NK Zvijezda (Gradačac),22,1,7
+2026-07-01,BIH.3.late-fbih-sjever,https://rsssf.org/tablesb/bih2026.html,213,1bb74f984a909b3c7404,NK Doboj Istok (Klokotnica),16,4,10
+2026-07-01,BIH.3.late-fbih-sjever,https://rsssf.org/tablesb/bih2026.html,214,9c2760bab3da2b79627d,FK Gornji Rahić (Gornji Rahić),16,2,12
+2026-07-01,BIH.3.late-fbih-sjever,https://rsssf.org/tablesb/bih2026.html,215,056261c32d7a44dca0cc,FK Mladost (Kikači),16,1,13
+2026-07-01,BIH.3.late-fbih-sjever,https://rsssf.org/tablesb/bih2026.html,216,7a50229fc995d6154339,ŠD Napredak (Matići),15,4,11
+2026-07-01,BIH.3.late-fbih-sjever,https://rsssf.org/tablesb/bih2026.html,217,6ccff8ed80931bc782ec,NK Omladinac (Mionica),15,2,13
+2026-07-01,BIH.3.late-fbih-sjever,https://rsssf.org/tablesb/bih2026.html,218,2ce9957cd6cce5adbce2,OFK Gradina (Srebrenik),14,4,12
+2026-07-01,BIH.3.late-fbih-sjever,https://rsssf.org/tablesb/bih2026.html,219,983f37a40a9fcc74da3e,FK Bosna (Mionica),13,4,13
+2026-07-01,BIH.3.late-fbih-sjever,https://rsssf.org/tablesb/bih2026.html,220,9f48d8cda1dbc329e6c4,NK Čelić (Čelić),14,1,15
+2026-07-01,BIH.3.late-fbih-sjever,https://rsssf.org/tablesb/bih2026.html,221,45302a9467b996aa6354,FK Bosna (Kalesija),13,4,13
+2026-07-01,BIH.3.late-fbih-sjever,https://rsssf.org/tablesb/bih2026.html,222,7f9291b04022890b99bf,NK Svatovac (Poljice),13,3,14
+2026-07-01,BIH.3.late-fbih-sjever,https://rsssf.org/tablesb/bih2026.html,223,,NK Orahovica 74,13,2,15
+2026-07-01,BIH.3.late-fbih-sjever,https://rsssf.org/tablesb/bih2026.html,224,63ea34612d9e05d5af50,FK Priluk (Priluk),13,2,15
+2026-07-01,BIH.3.late-fbih-sjever,https://rsssf.org/tablesb/bih2026.html,225,f02c01b93217019427f1,NK Trešnjevka (Maoča),13,1,16
+2026-07-01,BIH.3.late-fbih-sjever,https://rsssf.org/tablesb/bih2026.html,226,,NK Dinamo (Donja Mahala),11,3,16
+2026-07-01,BIH.3.late-fbih-sjever,https://rsssf.org/tablesb/bih2026.html,227,,FK Radnički (Lukavac),3,2,25
+2026-07-01,BIH.3.late-fbih-zapad,https://rsssf.org/tablesb/bih2026.html,233,290e94eefd234511f594,NK Rudar (Kamengrad),16,4,4
+2026-07-01,BIH.3.late-fbih-zapad,https://rsssf.org/tablesb/bih2026.html,235,0d75f1cd181855d86431,NK Romari (Vitez),13,5,6
+2026-07-01,BIH.3.late-fbih-zapad,https://rsssf.org/tablesb/bih2026.html,236,cd9f7449b81907328e97,NK Kiseljak (Kiseljak),13,4,7
+2026-07-01,BIH.3.late-fbih-zapad,https://rsssf.org/tablesb/bih2026.html,237,b043a1e34dab5f5e1de4,FK Krajina (Cazin),12,2,10
+2026-07-01,BIH.3.late-fbih-zapad,https://rsssf.org/tablesb/bih2026.html,238,a7dfadcb8ffdfd0ad860,NK Ključ (Ključ),12,1,11
+2026-07-01,BIH.3.late-fbih-zapad,https://rsssf.org/tablesb/bih2026.html,239,,NK Novi Travnik,10,6,8
+2026-07-01,BIH.3.late-fbih-zapad,https://rsssf.org/tablesb/bih2026.html,240,5d8dc33ba68d1c2fe60e,Bajer 99 (Velagići),8,7,9
+2026-07-01,BIH.3.late-fbih-zapad,https://rsssf.org/tablesb/bih2026.html,241,72d79a1a75ebca905eae,FK Vitez (Vitez),10,1,13
+2026-07-01,BIH.3.late-fbih-zapad,https://rsssf.org/tablesb/bih2026.html,242,de4f4abaa1ceacce2b70,FK Radnik (Donji Vakuf),10,0,14
+2026-07-01,BIH.3.late-fbih-zapad,https://rsssf.org/tablesb/bih2026.html,243,2877c72def931f2fc53b,FK Rudar (Han Bila),9,2,13
+2026-07-01,BIH.3.late-fbih-zapad,https://rsssf.org/tablesb/bih2026.html,244,4ac7445380ae0ef2953b,NK Sloga (Bosanska Otoka),9,1,14
+2026-07-01,BIH.3.late-fbih-zapad,https://rsssf.org/tablesb/bih2026.html,245,d4b4474d156b21c87e66,GNK Bratstvo (Bosanska Krupa),9,0,15
+2026-07-01,BIH.3.late-fbih-zapad,https://rsssf.org/tablesb/bih2026.html,246,3740686c4cf47d285535,NK Podgrmeč (Sanski Most),7,3,14
+2026-07-01,BIH.3.late-rs-istok,https://rsssf.org/tablesb/bih2026.html,299,080e6f5c5400e1442dfa,FK Majevica (Lopare),19,4,3
+2026-07-01,BIH.3.late-rs-istok,https://rsssf.org/tablesb/bih2026.html,301,522fb2f791578fe1bc9c,UFK Ilićka 01 (Brčko),17,7,2
+2026-07-01,BIH.3.late-rs-istok,https://rsssf.org/tablesb/bih2026.html,302,8f00d39c41a113fc481a,FK Proleter (Dvorovi),15,2,9
+2026-07-01,BIH.3.late-rs-istok,https://rsssf.org/tablesb/bih2026.html,303,5101ca77d291f844e0eb,FK Jedinstvo (Roćević),14,3,9
+2026-07-01,BIH.3.late-rs-istok,https://rsssf.org/tablesb/bih2026.html,304,635339c567f2089bd073,FK Rudar 1925 (Ugljevik),11,7,8
+2026-07-01,BIH.3.late-rs-istok,https://rsssf.org/tablesb/bih2026.html,305,4d2cfc1148b61c2418a1,FK Mladost (Rogatica),12,3,11
+2026-07-01,BIH.3.late-rs-istok,https://rsssf.org/tablesb/bih2026.html,306,0236de14d173df38a96f,FK Hercegovac (Bileca),11,3,12
+2026-07-01,BIH.3.late-rs-istok,https://rsssf.org/tablesb/bih2026.html,307,7c59b6f665d4b1cff191,FK Drina HE (Višegrad),10,6,10
+2026-07-01,BIH.3.late-rs-istok,https://rsssf.org/tablesb/bih2026.html,308,b3f7dc27f157ac8ba601,FK Podrinje (Janja),9,7,10
+2026-07-01,BIH.3.late-rs-istok,https://rsssf.org/tablesb/bih2026.html,309,e263526a9b4977f9978f,FK Stakorina (Čajniče),11,1,14
+2026-07-01,BIH.3.late-rs-istok,https://rsssf.org/tablesb/bih2026.html,310,fb091b00b745f3bdbce5,FK Budućnost (Pilica),8,5,13
+2026-07-01,BIH.3.late-rs-istok,https://rsssf.org/tablesb/bih2026.html,311,6ca7ce8bd8cbdbf5d09f,FK Mladost (Gacko),6,5,15
+2026-07-01,BIH.3.late-rs-istok,https://rsssf.org/tablesb/bih2026.html,312,46acbcbf4f4e1ab7a458,FK Jedinstvo (Brodac),6,2,18
+2026-07-01,BIH.3.late-rs-istok,https://rsssf.org/tablesb/bih2026.html,313,87e81e7d6b2703f554b0,FK Guber (Srebrenica),4,3,19
+2026-07-01,BIH.3.late-rs-zapad,https://rsssf.org/tablesb/bih2026.html,280,c20ab5e58e5db1064934,FK Potkozarje,15,6,5
+2026-07-01,BIH.3.late-rs-zapad,https://rsssf.org/tablesb/bih2026.html,282,b4dba06284ecebfd26bd,FK Ljubić (Prnjavor),14,5,7
+2026-07-01,BIH.3.late-rs-zapad,https://rsssf.org/tablesb/bih2026.html,283,60bd49de9e2d35b3673b,FK Tekstilac (Derventa),14,4,8
+2026-07-01,BIH.3.late-rs-zapad,https://rsssf.org/tablesb/bih2026.html,284,1013b32111276bb5c53d,FK Sloga (Trn),12,5,9
+2026-07-01,BIH.3.late-rs-zapad,https://rsssf.org/tablesb/bih2026.html,285,cc069edb779153eb616c,FK Sloboda (Mrkonjić Grad),11,7,8
+2026-07-01,BIH.3.late-rs-zapad,https://rsssf.org/tablesb/bih2026.html,286,4f9ca77caa6c22dd427a,FK Dubrave (Gradiška),11,5,10
+2026-07-01,BIH.3.late-rs-zapad,https://rsssf.org/tablesb/bih2026.html,287,8a630711ab5703ee03f6,FK Proleter (Teslić),9,9,8
+2026-07-01,BIH.3.late-rs-zapad,https://rsssf.org/tablesb/bih2026.html,288,1677672c2af4922b2013,FK Željezničar ST (Banja Luka),9,8,9
+2026-07-01,BIH.3.late-rs-zapad,https://rsssf.org/tablesb/bih2026.html,289,e849a2dbed3ad4064425,FK Alfa Modriča,10,5,11
+2026-07-01,BIH.3.late-rs-zapad,https://rsssf.org/tablesb/bih2026.html,290,991b8eb899a3c1fc9c26,FK Gorica (Šipovo),8,10,8
+2026-07-01,BIH.3.late-rs-zapad,https://rsssf.org/tablesb/bih2026.html,291,f15b815bdd7dcaba8616,OFK Brdo (Hambarine),8,10,8
+2026-07-01,BIH.3.late-rs-zapad,https://rsssf.org/tablesb/bih2026.html,292,db17c8240c5ee81ffe4b,FK Crni Vrh (Jaružani),6,10,10
+2026-07-01,BIH.3.late-rs-zapad,https://rsssf.org/tablesb/bih2026.html,293,a41c4d9ba3a22cd170f8,FK Borac (Šamac),6,7,13
+2026-07-01,BIH.3.late-rs-zapad,https://rsssf.org/tablesb/bih2026.html,294,24abe8bfc8e961da206b,OFK Polet 1926 (Brod),1,5,20
+2026-07-01,BUL.3.late-ne,https://rsssf.org/tablesb/bulg2026.html,161,,Chernomorets (Balchik),27,4,1
+2026-07-01,BUL.3.late-ne,https://rsssf.org/tablesb/bulg2026.html,163,,Ludogorets 1945 III (Razgrad),25,4,3
+2026-07-01,BUL.3.late-ne,https://rsssf.org/tablesb/bulg2026.html,164,,Septemvri 98 (Tervel),25,3,4
+2026-07-01,BUL.3.late-ne,https://rsssf.org/tablesb/bulg2026.html,165,,Volov Shumen 2007 (Shumen),23,3,6
+2026-07-01,BUL.3.late-ne,https://rsssf.org/tablesb/bulg2026.html,166,9146e0c1e5cfac832481,Chernomorets 1919 (Popovo),20,3,9
+2026-07-01,BUL.3.late-ne,https://rsssf.org/tablesb/bulg2026.html,167,261814e8f05a3ec3c741,Benkovski (Isperikh),18,6,8
+2026-07-01,BUL.3.late-ne,https://rsssf.org/tablesb/bulg2026.html,168,,Cherno more II (Varna),16,7,9
+2026-07-01,BUL.3.late-ne,https://rsssf.org/tablesb/bulg2026.html,169,,Ustrem D (Donchevo),17,3,12
+2026-07-01,BUL.3.late-ne,https://rsssf.org/tablesb/bulg2026.html,170,,Olimpik (Varna),10,6,16
+2026-07-01,BUL.3.late-ne,https://rsssf.org/tablesb/bulg2026.html,171,,Aksakovo (Aksakovo),9,4,19
+2026-07-01,BUL.3.late-ne,https://rsssf.org/tablesb/bulg2026.html,172,8148becacf54cec91049,Fratriya II (Benkovski),8,6,18
+2026-07-01,BUL.3.late-ne,https://rsssf.org/tablesb/bulg2026.html,173,,SFK Svetkavitsa 2014 (Targovishte),7,8,17
+2026-07-01,BUL.3.late-ne,https://rsssf.org/tablesb/bulg2026.html,174,,Botev (Novi Pazar),8,5,19
+2026-07-01,BUL.3.late-ne,https://rsssf.org/tablesb/bulg2026.html,175,,Dorostol Silistra (Silistra),8,4,20
+2026-07-01,BUL.3.late-ne,https://rsssf.org/tablesb/bulg2026.html,176,,Spartak 1918 II (Varna),7,5,20
+2026-07-01,BUL.3.late-ne,https://rsssf.org/tablesb/bulg2026.html,177,,"Riltsi (kv. Riltsi, Dobrich)",6,4,22
+2026-07-01,BUL.3.late-ne,https://rsssf.org/tablesb/bulg2026.html,179,,Svetkavitsa Targovishte (T'vishte),0,1,31
+2026-07-01,BUL.3.late-nw,https://rsssf.org/tablesb/bulg2026.html,186,cc7db35be01f3350a65f,OFK Lokomotiv (Mezdra),19,1,2
+2026-07-01,BUL.3.late-nw,https://rsssf.org/tablesb/bulg2026.html,188,2788fded29d20b1a9227,Akademik (Svishtov),17,3,2
+2026-07-01,BUL.3.late-nw,https://rsssf.org/tablesb/bulg2026.html,189,654c5f6e30a5d625d766,Kom (Berkovitsa),13,6,3
+2026-07-01,BUL.3.late-nw,https://rsssf.org/tablesb/bulg2026.html,190,cd7b8f6c308c7aa8037e,Bdin 1923 (Vidin),14,1,7
+2026-07-01,BUL.3.late-nw,https://rsssf.org/tablesb/bulg2026.html,191,74db9840acf6207b21f9,Partizan (Cherven brjag),8,6,8
+2026-07-01,BUL.3.late-nw,https://rsssf.org/tablesb/bulg2026.html,192,26835ac89f24ec0bf15c,Pavlikeni (Pavlikeni),9,3,10
+2026-07-01,BUL.3.late-nw,https://rsssf.org/tablesb/bulg2026.html,193,5c4e75c66c482b0f47db,Etar VT II (Veliko Tarnovo),8,5,9
+2026-07-01,BUL.3.late-nw,https://rsssf.org/tablesb/bulg2026.html,194,edaf8c1a7d9a46f754c6,Yantra (Polski Trambesh),6,6,10
+2026-07-01,BUL.3.late-nw,https://rsssf.org/tablesb/bulg2026.html,195,9b5a45e2bde78355ea5c,Levski 2007 (Levski),6,5,11
+2026-07-01,BUL.3.late-nw,https://rsssf.org/tablesb/bulg2026.html,196,,FC Troyan 2025 (Troyan),5,1,16
+2026-07-01,BUL.3.late-nw,https://rsssf.org/tablesb/bulg2026.html,197,fdc527d802a8bd6cbd31,Juventus 95 (Malchika),2,1,19
+2026-07-01,BUL.3.late-nw,https://rsssf.org/tablesb/bulg2026.html,199,,Lovech (Lovech),6,0,16
+2026-07-01,BUL.3.late-sw,https://rsssf.org/tablesb/bulg2026.html,208,,Rilski sportist 2011 (Samokov),25,5,4
+2026-07-01,BUL.3.late-sw,https://rsssf.org/tablesb/bulg2026.html,210,72bd8d0cce676367032c,Strumska slava 1927 (Radomir),20,5,9
+2026-07-01,BUL.3.late-sw,https://rsssf.org/tablesb/bulg2026.html,211,474d54c6990492f90d19,Slavija 1913 II (Sofija),17,6,11
+2026-07-01,BUL.3.late-sw,https://rsssf.org/tablesb/bulg2026.html,212,641a0c365ecda573d80a,Botev 1937 (Ihtiman),14,9,11
+2026-07-01,BUL.3.late-sw,https://rsssf.org/tablesb/bulg2026.html,213,f54a818d468d7a71ae9e,Kyustendil (Kyustendil),15,5,14
+2026-07-01,BUL.3.late-sw,https://rsssf.org/tablesb/bulg2026.html,214,8385b6ea8867cc6e3085,CSKA-Sofia III (Sofija),15,5,14
+2026-07-01,BUL.3.late-sw,https://rsssf.org/tablesb/bulg2026.html,215,0c85cf381818296907c7,Oborishte (Panagyurishte),14,7,13
+2026-07-01,BUL.3.late-sw,https://rsssf.org/tablesb/bulg2026.html,216,ebd4fc9b8f6ab69c4807,Balkan 1929 (Botevgrad),13,10,11
+2026-07-01,BUL.3.late-sw,https://rsssf.org/tablesb/bulg2026.html,217,,Septemvri II (Sofija),13,9,12
+2026-07-01,BUL.3.late-sw,https://rsssf.org/tablesb/bulg2026.html,218,8287f0ec100e99be24ab,Septemvri (Simitli),13,8,13
+2026-07-01,BUL.3.late-sw,https://rsssf.org/tablesb/bulg2026.html,219,85cad8ba00458539cd99,OFK Kostinbrod 2012 (Kostinbrod),14,5,15
+2026-07-01,BUL.3.late-sw,https://rsssf.org/tablesb/bulg2026.html,220,cdfab2df8eb7906c17dc,Pirin 1941 (Razlog),13,6,15
+2026-07-01,BUL.3.late-sw,https://rsssf.org/tablesb/bulg2026.html,221,850b07e09c5db7953779,Bansko Team (Bansko),11,11,12
+2026-07-01,BUL.3.late-sw,https://rsssf.org/tablesb/bulg2026.html,222,3ef3344464f6043d5bfe,Slivnishki geroy (Slivnitsa),11,9,14
+2026-07-01,BUL.3.late-sw,https://rsssf.org/tablesb/bulg2026.html,223,f9eeafddbc1b5041e1f5,Levski II (Sofija),11,7,16
+2026-07-01,BUL.3.late-sw,https://rsssf.org/tablesb/bulg2026.html,225,,Pirin 1912 (Gotse Delchev),11,4,19
+2026-07-01,BUL.3.late-sw,https://rsssf.org/tablesb/bulg2026.html,226,,Germania (Sapareva Banya),4,6,24
+2026-07-01,BUL.3.late-sw,https://rsssf.org/tablesb/bulg2026.html,227,,Vitosha (Bistritsa),11,5,18
+2026-07-01,BUL.3.late-se,https://rsssf.org/tablesb/bulg2026.html,235,,Nesebar (Nesebar),29,4,3
+2026-07-01,BUL.3.late-se,https://rsssf.org/tablesb/bulg2026.html,237,,Maritsa 1921 (Plovdiv),23,6,7
+2026-07-01,BUL.3.late-se,https://rsssf.org/tablesb/bulg2026.html,238,,Neftohimik 1962 (Burgas),19,9,8
+2026-07-01,BUL.3.late-se,https://rsssf.org/tablesb/bulg2026.html,239,,FK Yambol 1915 (Yambol),20,6,10
+2026-07-01,BUL.3.late-se,https://rsssf.org/tablesb/bulg2026.html,240,,Levski (Karlovo),20,5,11
+2026-07-01,BUL.3.late-se,https://rsssf.org/tablesb/bulg2026.html,241,,Maritsa (Milevo),17,9,10
+2026-07-01,BUL.3.late-se,https://rsssf.org/tablesb/bulg2026.html,242,,Spartak 1947 (Plovdiv),15,9,12
+2026-07-01,BUL.3.late-se,https://rsssf.org/tablesb/bulg2026.html,243,,Sozopol (Sozopol),16,6,14
+2026-07-01,BUL.3.late-se,https://rsssf.org/tablesb/bulg2026.html,244,,OFK Haskovo (Haskovo),15,7,14
+2026-07-01,BUL.3.late-se,https://rsssf.org/tablesb/bulg2026.html,245,,Zagorets (Nova Zagora),13,10,13
+2026-07-01,BUL.3.late-se,https://rsssf.org/tablesb/bulg2026.html,246,,Rozova dolina (Kazanlak),14,6,16
+2026-07-01,BUL.3.late-se,https://rsssf.org/tablesb/bulg2026.html,247,,Gigant (Saedinenie),14,5,17
+2026-07-01,BUL.3.late-se,https://rsssf.org/tablesb/bulg2026.html,248,,Rodopa Smolyan (Smolyan),14,4,18
+2026-07-01,BUL.3.late-se,https://rsssf.org/tablesb/bulg2026.html,249,,Atletik (Kuklen),13,3,20
+2026-07-01,BUL.3.late-se,https://rsssf.org/tablesb/bulg2026.html,250,c1315132d0894d73ee63,Sekirovo (Sekirovo district),9,8,19
+2026-07-01,BUL.3.late-se,https://rsssf.org/tablesb/bulg2026.html,251,,Dimitrovgrad 1947 (Dimitrovgrad),10,5,21
+2026-07-01,BUL.3.late-se,https://rsssf.org/tablesb/bulg2026.html,252,,Lokomotiv 1926 II (Plovdiv),9,6,21
+2026-07-01,BUL.3.late-se,https://rsssf.org/tablesb/bulg2026.html,254,,SFK Rakovski (Rakovski),8,3,25
+2026-07-01,BUL.3.late-se,https://rsssf.org/tablesb/bulg2026.html,255,,Asenovets 2005 (Asenovgrad),6,5,25
+2026-07-01,HUN.3.late-ne,https://www.rsssf.org/tablesh/hong2026.html,157,f8020d0dc59991abc10a,Kisv�rda FC II,20,7,3
+2026-07-01,HUN.3.late-ne,https://www.rsssf.org/tablesh/hong2026.html,159,c415ecdd435423ec1361,Cig�nd SE,18,7,5
+2026-07-01,HUN.3.late-ne,https://www.rsssf.org/tablesh/hong2026.html,160,,Debreceni EAC,18,7,5
+2026-07-01,HUN.3.late-ne,https://www.rsssf.org/tablesh/hong2026.html,161,,Tiszaf�redi VSE,16,8,6
+2026-07-01,HUN.3.late-ne,https://www.rsssf.org/tablesh/hong2026.html,162,1ffffa3d5589236c64d4,Debreceni Vasutas SC II,16,7,7
+2026-07-01,HUN.3.late-ne,https://www.rsssf.org/tablesh/hong2026.html,163,,Tarpa SC,12,11,7
+2026-07-01,HUN.3.late-ne,https://www.rsssf.org/tablesh/hong2026.html,164,,G�d�llői SK,11,7,12
+2026-07-01,HUN.3.late-ne,https://www.rsssf.org/tablesh/hong2026.html,165,23d3a11af3d7e448e996,Di�sgyőri VTK II,11,5,14
+2026-07-01,HUN.3.late-ne,https://www.rsssf.org/tablesh/hong2026.html,166,cb5af688fd441c49e846,Ny�regyh�za Spartacus II,11,4,15
+2026-07-01,HUN.3.late-ne,https://www.rsssf.org/tablesh/hong2026.html,167,,Eger SE,11,4,15
+2026-07-01,HUN.3.late-ne,https://www.rsssf.org/tablesh/hong2026.html,168,680b563a4f2baeab7fa8,Term�lf�rdő Tisza�jv�ros,9,7,14
+2026-07-01,HUN.3.late-ne,https://www.rsssf.org/tablesh/hong2026.html,169,,Putnok FC,9,5,16
+2026-07-01,HUN.3.late-ne,https://www.rsssf.org/tablesh/hong2026.html,170,b6704b70ec4f2fe25a2f,F�zesabony SC,7,9,14
+2026-07-01,HUN.3.late-ne,https://www.rsssf.org/tablesh/hong2026.html,172,4d3ed66443a039b43f50,�zd,7,8,15
+2026-07-01,HUN.3.late-ne,https://www.rsssf.org/tablesh/hong2026.html,173,,S�nyő FC,7,7,16
+2026-07-01,HUN.3.late-ne,https://www.rsssf.org/tablesh/hong2026.html,174,,FC Hatvan,5,1,24
+2026-07-01,HUN.3.late-nw,https://www.rsssf.org/tablesh/hong2026.html,180,,Gyirm�t FC Győr,27,1,2
+2026-07-01,HUN.3.late-nw,https://www.rsssf.org/tablesh/hong2026.html,182,f536ccf2c130d350d0ea,Tatab�nyai SC,20,2,8
+2026-07-01,HUN.3.late-nw,https://www.rsssf.org/tablesh/hong2026.html,183,87df824daac29ef55810,Dorogi FC,18,4,8
+2026-07-01,HUN.3.late-nw,https://www.rsssf.org/tablesh/hong2026.html,184,,Pusk�s Akad�mia FC II,17,3,10
+2026-07-01,HUN.3.late-nw,https://www.rsssf.org/tablesh/hong2026.html,185,,Kom�rom VSE,15,6,9
+2026-07-01,HUN.3.late-nw,https://www.rsssf.org/tablesh/hong2026.html,186,359aef7150e2674a70a3,Szombathelyi Halad�s,15,6,9
+2026-07-01,HUN.3.late-nw,https://www.rsssf.org/tablesh/hong2026.html,187,a0c9d7ddbf7742eeb4b1,Mosonmagyar�v�ri TE,14,5,11
+2026-07-01,HUN.3.late-nw,https://www.rsssf.org/tablesh/hong2026.html,188,ff43734002adaf459ee6,VSC Veszpr�m,12,8,10
+2026-07-01,HUN.3.late-nw,https://www.rsssf.org/tablesh/hong2026.html,189,,Buda�rs,12,5,13
+2026-07-01,HUN.3.late-nw,https://www.rsssf.org/tablesh/hong2026.html,190,,Bicskei TC,10,6,14
+2026-07-01,HUN.3.late-nw,https://www.rsssf.org/tablesh/hong2026.html,191,44e176baf05f1209b1fe,Győri ETO Akad�mia,10,4,16
+2026-07-01,HUN.3.late-nw,https://www.rsssf.org/tablesh/hong2026.html,192,,�jpest FC II,9,7,14
+2026-07-01,HUN.3.late-nw,https://www.rsssf.org/tablesh/hong2026.html,193,,FC Sopron,9,7,14
+2026-07-01,HUN.3.late-nw,https://www.rsssf.org/tablesh/hong2026.html,195,dc10de445cc558ddef41,FC P�pa,6,4,20
+2026-07-01,HUN.3.late-nw,https://www.rsssf.org/tablesh/hong2026.html,196,,Balatonf�redi FC,4,6,20
+2026-07-01,HUN.3.late-nw,https://www.rsssf.org/tablesh/hong2026.html,197,,Zs�mb�k,3,4,23
+2026-07-01,HUN.3.late-se,https://www.rsssf.org/tablesh/hong2026.html,112,,Monor SE,20,7,3
+2026-07-01,HUN.3.late-se,https://www.rsssf.org/tablesh/hong2026.html,114,f560f05275139b4630d0,Erzs�beti Spartacus MTK,21,3,6
+2026-07-01,HUN.3.late-se,https://www.rsssf.org/tablesh/hong2026.html,115,16c9d884464df81e2333,Gyulai FC,20,5,5
+2026-07-01,HUN.3.late-se,https://www.rsssf.org/tablesh/hong2026.html,116,ac4c62a28805768a71bd,III. Ker�leti TVE,18,7,5
+2026-07-01,HUN.3.late-se,https://www.rsssf.org/tablesh/hong2026.html,117,,Vasas FC II,14,11,5
+2026-07-01,HUN.3.late-se,https://www.rsssf.org/tablesh/hong2026.html,118,,Csepel SC,15,4,11
+2026-07-01,HUN.3.late-se,https://www.rsssf.org/tablesh/hong2026.html,119,b5acd2d9d8739176bb63,FC Dabas SE,12,6,12
+2026-07-01,HUN.3.late-se,https://www.rsssf.org/tablesh/hong2026.html,120,7bf1cb77e70e7afdea2f,Budapest Honv�d-MFA II,11,9,10
+2026-07-01,HUN.3.late-se,https://www.rsssf.org/tablesh/hong2026.html,121,,Dunaharaszti MTK,11,7,12
+2026-07-01,HUN.3.late-se,https://www.rsssf.org/tablesh/hong2026.html,122,,H�dmezővasarhelyi FC,10,7,13
+2026-07-01,HUN.3.late-se,https://www.rsssf.org/tablesh/hong2026.html,123,,Szegedi VSE,10,5,15
+2026-07-01,HUN.3.late-se,https://www.rsssf.org/tablesh/hong2026.html,124,,BKV Előre,9,5,16
+2026-07-01,HUN.3.late-se,https://www.rsssf.org/tablesh/hong2026.html,126,0c2c3e149e2d75e8f7d3,Szeged-Cs. Grosics Ak. II,7,8,15
+2026-07-01,HUN.3.late-se,https://www.rsssf.org/tablesh/hong2026.html,127,,B�k�scsabai Előre 1912 II,7,5,18
+2026-07-01,HUN.3.late-se,https://www.rsssf.org/tablesh/hong2026.html,128,,Martfűi LSE,6,2,22
+2026-07-01,HUN.3.late-se,https://www.rsssf.org/tablesh/hong2026.html,129,,Tiszaf�ldv�r SE,3,1,26
+2026-07-01,HUN.3.late-sw,https://www.rsssf.org/tablesh/hong2026.html,135,,FC Nagykanizsa,21,6,3
+2026-07-01,HUN.3.late-sw,https://www.rsssf.org/tablesh/hong2026.html,137,f62c747d03ece1228e75,P�csi Mecsek FC,20,7,3
+2026-07-01,HUN.3.late-sw,https://www.rsssf.org/tablesh/hong2026.html,138,,Kaposv�ri R�k�czi FC,20,3,7
+2026-07-01,HUN.3.late-sw,https://www.rsssf.org/tablesh/hong2026.html,139,,Ferencv�rosi TC II,17,4,9
+2026-07-01,HUN.3.late-sw,https://www.rsssf.org/tablesh/hong2026.html,140,e4204d95f25f7e514051,Majosi SE,17,3,10
+2026-07-01,HUN.3.late-sw,https://www.rsssf.org/tablesh/hong2026.html,141,,MTK Budapest II,16,4,10
+2026-07-01,HUN.3.late-sw,https://www.rsssf.org/tablesh/hong2026.html,142,,�rdi VSE,15,7,8
+2026-07-01,HUN.3.late-sw,https://www.rsssf.org/tablesh/hong2026.html,143,36d33cd9bb4fe39ae5f4,Duna�jv�ros FC,13,10,7
+2026-07-01,HUN.3.late-sw,https://www.rsssf.org/tablesh/hong2026.html,144,,Iv�ncsa KSE,11,6,13
+2026-07-01,HUN.3.late-sw,https://www.rsssf.org/tablesh/hong2026.html,145,,BFC Si�fok,11,5,14
+2026-07-01,HUN.3.late-sw,https://www.rsssf.org/tablesh/hong2026.html,146,,Paksi FC II,10,2,18
+2026-07-01,HUN.3.late-sw,https://www.rsssf.org/tablesh/hong2026.html,147,,Szeksz�rdi UFC,9,4,17
+2026-07-01,HUN.3.late-sw,https://www.rsssf.org/tablesh/hong2026.html,149,,PTE-PEAC,6,10,14
+2026-07-01,HUN.3.late-sw,https://www.rsssf.org/tablesh/hong2026.html,150,,Balatonlelle SE,6,6,18
+2026-07-01,HUN.3.late-sw,https://www.rsssf.org/tablesh/hong2026.html,151,,P�nz�győr SE,4,8,18
+2026-07-01,HUN.3.late-sw,https://www.rsssf.org/tablesh/hong2026.html,152,,Domb�v�ri FC,0,3,27
+2026-07-01,SVK.3.late2-stred,https://www.rsssf.org/tabless/slow2026.html,143,,MFK Bytča,18,5,3
+2026-07-01,SVK.3.late2-stred,https://www.rsssf.org/tabless/slow2026.html,145,,MŠK Námestovo,17,3,6
+2026-07-01,SVK.3.late2-stred,https://www.rsssf.org/tabless/slow2026.html,146,,MFK Dukla Banská Bystrica B,15,7,4
+2026-07-01,SVK.3.late2-stred,https://www.rsssf.org/tabless/slow2026.html,147,ddefd9339db65f29892a,MŠK Lučenec,12,7,7
+2026-07-01,SVK.3.late2-stred,https://www.rsssf.org/tabless/slow2026.html,148,,FTC Fiľakovo,13,4,9
+2026-07-01,SVK.3.late2-stred,https://www.rsssf.org/tabless/slow2026.html,149,c71dadbd158f5018cba5,MŠK Martin,11,7,8
+2026-07-01,SVK.3.late2-stred,https://www.rsssf.org/tabless/slow2026.html,150,,MŠK Rimavská Sobota,10,6,10
+2026-07-01,SVK.3.late2-stred,https://www.rsssf.org/tabless/slow2026.html,151,,MFK Ružomberok B,10,6,10
+2026-07-01,SVK.3.late2-stred,https://www.rsssf.org/tabless/slow2026.html,152,1cacbd03b9c7e44a4025,FK Podkonice,10,4,12
+2026-07-01,SVK.3.late2-stred,https://www.rsssf.org/tabless/slow2026.html,153,,TJ Baník Kalinovo,9,3,14
+2026-07-01,SVK.3.late2-stred,https://www.rsssf.org/tabless/slow2026.html,154,,TJ Tatran Oravské Veselé,7,5,14
+2026-07-01,SVK.3.late2-stred,https://www.rsssf.org/tabless/slow2026.html,155,,MFK Dolný Kubín,5,6,15
+2026-07-01,SVK.3.late2-stred,https://www.rsssf.org/tabless/slow2026.html,156,,MŠK Kysucké Nové Mesto,5,5,16
+2026-07-01,SVK.3.late2-stred,https://www.rsssf.org/tabless/slow2026.html,158,,Jednota Bánová,3,6,17
+2026-07-01,SVK.3.late2-zapad,https://www.rsssf.org/tabless/slow2026.html,164,,FC Slovan Galanta,19,5,6
+2026-07-01,SVK.3.late2-zapad,https://www.rsssf.org/tabless/slow2026.html,166,2540d98814b997082aa7,TJ Spartak Myjava,17,10,3
+2026-07-01,SVK.3.late2-zapad,https://www.rsssf.org/tabless/slow2026.html,167,,FC Baník Prievidza,15,11,4
+2026-07-01,SVK.3.late2-zapad,https://www.rsssf.org/tabless/slow2026.html,168,,FKM Nové Zámky,17,5,8
+2026-07-01,SVK.3.late2-zapad,https://www.rsssf.org/tabless/slow2026.html,169,,AS Trenčín B,16,4,10
+2026-07-01,SVK.3.late2-zapad,https://www.rsssf.org/tabless/slow2026.html,170,,FK Beluša,14,7,9
+2026-07-01,SVK.3.late2-zapad,https://www.rsssf.org/tabless/slow2026.html,171,,ŠK 1923 Gabčíkovo,14,5,11
+2026-07-01,SVK.3.late2-zapad,https://www.rsssf.org/tabless/slow2026.html,172,,MŠK Senec,12,8,10
+2026-07-01,SVK.3.late2-zapad,https://www.rsssf.org/tabless/slow2026.html,173,,OK Častkovce,11,9,10
+2026-07-01,SVK.3.late2-zapad,https://www.rsssf.org/tabless/slow2026.html,174,,TJ Družstevník Veľké Ludince,12,3,15
+2026-07-01,SVK.3.late2-zapad,https://www.rsssf.org/tabless/slow2026.html,175,,FK DAC 1904 Dunajská Streda B,9,9,12
+2026-07-01,SVK.3.late2-zapad,https://www.rsssf.org/tabless/slow2026.html,176,,FK Slovan Duslo Šaľa,8,5,17
+2026-07-01,SVK.3.late2-zapad,https://www.rsssf.org/tabless/slow2026.html,177,,FK Rača Bratislava,5,10,15
+2026-07-01,SVK.3.late2-zapad,https://www.rsssf.org/tabless/slow2026.html,178,ece2e62f42c85c966eb2,KFC Komárno B,6,6,18
+2026-07-01,SVK.3.late2-zapad,https://www.rsssf.org/tabless/slow2026.html,179,,FC Žolík Malacky,5,8,17
+2026-07-01,SVK.3.late2-zapad,https://www.rsssf.org/tabless/slow2026.html,181,,FC Petržalka B,5,5,20
+2026-07-01,SVK.3.late2-vychod,https://www.rsssf.org/tabless/slow2026.html,187,,FK Humenné,21,5,0
+2026-07-01,SVK.3.late2-vychod,https://www.rsssf.org/tabless/slow2026.html,189,971664e61cf0c2f5172e,FK Spišská Nová Ves,20,5,1
+2026-07-01,SVK.3.late2-vychod,https://www.rsssf.org/tabless/slow2026.html,190,,MŠK Tesla Stropkov,13,5,8
+2026-07-01,SVK.3.late2-vychod,https://www.rsssf.org/tabless/slow2026.html,191,,ŠK Odeva Lipany,13,4,9
+2026-07-01,SVK.3.late2-vychod,https://www.rsssf.org/tabless/slow2026.html,192,,FK Poprad,11,4,11
+2026-07-01,SVK.3.late2-vychod,https://www.rsssf.org/tabless/slow2026.html,193,e500204a53a90de4fdd6,OFK Raslavice,10,5,11
+2026-07-01,SVK.3.late2-vychod,https://www.rsssf.org/tabless/slow2026.html,194,,MFK Spartak Medzev,9,6,11
+2026-07-01,SVK.3.late2-vychod,https://www.rsssf.org/tabless/slow2026.html,195,,MFK Snina,8,7,11
+2026-07-01,SVK.3.late2-vychod,https://www.rsssf.org/tabless/slow2026.html,196,,1.MFK Kežmarok,9,4,13
+2026-07-01,SVK.3.late2-vychod,https://www.rsssf.org/tabless/slow2026.html,197,,FC Lokomotíva Košice,7,9,10
+2026-07-01,SVK.3.late2-vychod,https://www.rsssf.org/tabless/slow2026.html,198,,FC Košice B,8,5,13
+2026-07-01,SVK.3.late2-vychod,https://www.rsssf.org/tabless/slow2026.html,199,,MFK Vranov nad Topľou,5,10,11
+2026-07-01,SVK.3.late2-vychod,https://www.rsssf.org/tabless/slow2026.html,200,,MFK Slovan Sabinov,5,9,12
+2026-07-01,SVK.3.late2-vychod,https://www.rsssf.org/tabless/slow2026.html,202,,MŠK Spišské Podhradie,2,4,20
+2026-07-01,SVK.2.late2-prior,https://www.rsssf.org/tabless/slow2026.html,117,,MFK Dukla Banská Bystrica,20,6,4
+2026-07-01,SVK.2.late2-prior,https://www.rsssf.org/tabless/slow2026.html,119,,MFK Zvolen,13,10,7
+2026-07-01,SVK.2.late2-prior,https://www.rsssf.org/tabless/slow2026.html,121,,MFK Tatran Liptovský Mikuláš,13,9,8
+2026-07-01,SVK.2.late2-prior,https://www.rsssf.org/tabless/slow2026.html,122,,FC Petržalka,14,6,10
+2026-07-01,SVK.2.late2-prior,https://www.rsssf.org/tabless/slow2026.html,123,,OFK Dynamo Malženice,13,8,9
+2026-07-01,SVK.2.late2-prior,https://www.rsssf.org/tabless/slow2026.html,124,,FK Pohronie Žiar n.H.Dolná Ždaňa 30,11,11,8
+2026-07-01,SVK.2.late2-prior,https://www.rsssf.org/tabless/slow2026.html,125,,FC ViOn Zlaté Moravce,12,8,10
+2026-07-01,SVK.2.late2-prior,https://www.rsssf.org/tabless/slow2026.html,126,,FK Inter Bratislava,12,6,12
+2026-07-01,SVK.2.late2-prior,https://www.rsssf.org/tabless/slow2026.html,127,,ŠK Slovan Bratislava B,10,10,10
+2026-07-01,SVK.2.late2-prior,https://www.rsssf.org/tabless/slow2026.html,128,,FC ŠTK 1914 Šamorín,10,8,12
+2026-07-01,SVK.2.late2-prior,https://www.rsssf.org/tabless/slow2026.html,129,,OFK Baník Lehota pod Vtáčnikom,9,8,13
+2026-07-01,SVK.2.late2-prior,https://www.rsssf.org/tabless/slow2026.html,130,,MŠK Považská Bystrica,8,9,13
+2026-07-01,SVK.2.late2-prior,https://www.rsssf.org/tabless/slow2026.html,131,,MŠK Žilina B,9,6,15
+2026-07-01,SVK.2.late2-prior,https://www.rsssf.org/tabless/slow2026.html,133,,Slávia TU Košice,8,8,14
+2026-07-01,SVK.2.late2-prior,https://www.rsssf.org/tabless/slow2026.html,134,,MŠK Púchov,6,11,13
+2026-07-01,SVK.2.late2-prior,https://www.rsssf.org/tabless/slow2026.html,135,cfcd2a24787c9c05e095,Stará Ľubovňa RFC,6,8,16
+2026-07-01,BIH.1.late2-prior,https://rsssf.org/tablesb/bih2026.html,14,,FK Borac (Banja Luka),27,5,4
+2026-07-01,BIH.1.late2-prior,https://rsssf.org/tablesb/bih2026.html,15,,HŠK Zrinjski (Mostar),21,8,7
+2026-07-01,BIH.1.late2-prior,https://rsssf.org/tablesb/bih2026.html,16,,FK Sarajevo (Sarajevo),19,8,9
+2026-07-01,BIH.1.late2-prior,https://rsssf.org/tablesb/bih2026.html,17,,FK Velež (Mostar),14,9,13
+2026-07-01,BIH.1.late2-prior,https://rsssf.org/tablesb/bih2026.html,18,,NK Široki Brijeg (Široki Brijeg),11,12,13
+2026-07-01,BIH.1.late2-prior,https://rsssf.org/tablesb/bih2026.html,19,,FK Željezničar (Sarajevo),10,12,14
+2026-07-01,BIH.1.late2-prior,https://rsssf.org/tablesb/bih2026.html,20,,FK Radnik (Bijeljina),8,11,17
+2026-07-01,BIH.1.late2-prior,https://rsssf.org/tablesb/bih2026.html,21,,SDFK Sloga (Doboj),8,10,18
+2026-07-01,BIH.1.late2-prior,https://rsssf.org/tablesb/bih2026.html,23,,HŠK Posušje (Posušje),8,10,18
+2026-07-01,BIH.1.late2-prior,https://rsssf.org/tablesb/bih2026.html,24,3991fa85f0cb86a65df4,FK Rudar (Prijedor),7,9,20
+2026-07-01,BUL.2.late2-prior,https://rsssf.org/tablesb/bulg2026.html,131,,Dunav ot Ruse (Ruse),20,9,3
+2026-07-01,BUL.2.late2-prior,https://rsssf.org/tablesb/bulg2026.html,133,,Jantra 2019 (Gabrovo),18,10,4
+2026-07-01,BUL.2.late2-prior,https://rsssf.org/tablesb/bulg2026.html,135,,Fratriya (Benkovski),18,9,5
+2026-07-01,BUL.2.late2-prior,https://rsssf.org/tablesb/bulg2026.html,136,,Vihren (Sandanski),17,7,8
+2026-07-01,BUL.2.late2-prior,https://rsssf.org/tablesb/bulg2026.html,137,,CSKA-Sofia II (Sofija),16,7,9
+2026-07-01,BUL.2.late2-prior,https://rsssf.org/tablesb/bulg2026.html,138,,Chernomorets 1919 (Burgas),11,13,8
+2026-07-01,BUL.2.late2-prior,https://rsssf.org/tablesb/bulg2026.html,139,,Etar VT (Veliko Tarnovo),11,11,10
+2026-07-01,BUL.2.late2-prior,https://rsssf.org/tablesb/bulg2026.html,140,,Ludogorets 1945 II (Razgrad),11,8,13
+2026-07-01,BUL.2.late2-prior,https://rsssf.org/tablesb/bulg2026.html,141,,Marek 1915 (Dupnitsa),10,11,11
+2026-07-01,BUL.2.late2-prior,https://rsssf.org/tablesb/bulg2026.html,142,,Hebar 1918 (Pazardzhik),11,7,14
+2026-07-01,BUL.2.late2-prior,https://rsssf.org/tablesb/bulg2026.html,143,,Pirin 22 (Blagoevgrad),9,11,12
+2026-07-01,BUL.2.late2-prior,https://rsssf.org/tablesb/bulg2026.html,144,,Spartak (Pleven),9,8,15
+2026-07-01,BUL.2.late2-prior,https://rsssf.org/tablesb/bulg2026.html,145,,Sportist 2009 (Svoge),9,7,16
+2026-07-01,BUL.2.late2-prior,https://rsssf.org/tablesb/bulg2026.html,146,,Lokomotiv (Gorna Orjahovitsa),8,9,15
+2026-07-01,BUL.2.late2-prior,https://rsssf.org/tablesb/bulg2026.html,148,e858a55674ed523070a7,Sevlievo (Sevlievo),9,5,18
+2026-07-01,BUL.2.late2-prior,https://rsssf.org/tablesb/bulg2026.html,149,a10e1ac1e0d413ce1ffb,Minyor (Pernik),7,9,16
+2026-07-01,BUL.2.late2-prior,https://rsssf.org/tablesb/bulg2026.html,150,87fa293206fe8d0a4c2d,Belasitsa (Petrich),4,7,21
+2026-07-01,NED.5.lateA,https://www.rsssf.org/tablesn/ned-amat2026.html,106,,Purmersteĳn,18,5,7
+2026-07-01,NED.5.lateA,https://www.rsssf.org/tablesn/ned-amat2026.html,107,,JOS/Watergraafsmeer,17,6,7
+2026-07-01,NED.5.lateA,https://www.rsssf.org/tablesn/ned-amat2026.html,108,,Hollandia,16,4,10
+2026-07-01,NED.5.lateA,https://www.rsssf.org/tablesn/ned-amat2026.html,109,,HBC,15,5,10
+2026-07-01,NED.5.lateA,https://www.rsssf.org/tablesn/ned-amat2026.html,110,,Kampong,14,5,11
+2026-07-01,NED.5.lateA,https://www.rsssf.org/tablesn/ned-amat2026.html,111,,Hoofddorp,13,5,12
+2026-07-01,NED.5.lateA,https://www.rsssf.org/tablesn/ned-amat2026.html,112,,AFC '34,11,9,10
+2026-07-01,NED.5.lateA,https://www.rsssf.org/tablesn/ned-amat2026.html,113,,FC Aalsmeer,12,5,13
+2026-07-01,NED.5.lateA,https://www.rsssf.org/tablesn/ned-amat2026.html,114,,SJC,12,5,13
+2026-07-01,NED.5.lateA,https://www.rsssf.org/tablesn/ned-amat2026.html,115,,DVVA,11,6,13
+2026-07-01,NED.5.lateA,https://www.rsssf.org/tablesn/ned-amat2026.html,116,west-NED-4556da027c71775d1b2a,DEM,12,3,15
+2026-07-01,NED.5.lateA,https://www.rsssf.org/tablesn/ned-amat2026.html,117,,Victoria,10,7,13
+2026-07-01,NED.5.lateA,https://www.rsssf.org/tablesn/ned-amat2026.html,118,,Ter Leede,9,6,15
+2026-07-01,NED.5.lateA,https://www.rsssf.org/tablesn/ned-amat2026.html,119,,Swift,9,5,16
+2026-07-01,NED.5.lateA,https://www.rsssf.org/tablesn/ned-amat2026.html,120,,Ajax,9,4,17
+2026-07-01,NED.5.lateA,https://www.rsssf.org/tablesn/ned-amat2026.html,121,,ODIN '59,7,10,13
+2026-07-01,NED.5.lateC,https://www.rsssf.org/tablesn/ned-amat2026.html,178,,Achilles Veen,22,6,2
+2026-07-01,NED.5.lateC,https://www.rsssf.org/tablesn/ned-amat2026.html,179,west-NED-88652206877603203ab1,EVV,16,5,9
+2026-07-01,NED.5.lateC,https://www.rsssf.org/tablesn/ned-amat2026.html,180,,MASV,14,10,6
+2026-07-01,NED.5.lateC,https://www.rsssf.org/tablesn/ned-amat2026.html,181,,Dongen,15,7,8
+2026-07-01,NED.5.lateC,https://www.rsssf.org/tablesn/ned-amat2026.html,182,,AWC,15,7,8
+2026-07-01,NED.5.lateC,https://www.rsssf.org/tablesn/ned-amat2026.html,183,,Orion,13,5,12
+2026-07-01,NED.5.lateC,https://www.rsssf.org/tablesn/ned-amat2026.html,184,,Venray,12,5,13
+2026-07-01,NED.5.lateC,https://www.rsssf.org/tablesn/ned-amat2026.html,185,,Wittenhorst,11,6,13
+2026-07-01,NED.5.lateC,https://www.rsssf.org/tablesn/ned-amat2026.html,186,,Laar,10,9,11
+2026-07-01,NED.5.lateC,https://www.rsssf.org/tablesn/ned-amat2026.html,187,,Valkenswaard,10,8,12
+2026-07-01,NED.5.lateC,https://www.rsssf.org/tablesn/ned-amat2026.html,188,,Mierlo-Hout,11,5,14
+2026-07-01,NED.5.lateC,https://www.rsssf.org/tablesn/ned-amat2026.html,189,,Baronie,11,5,14
+2026-07-01,NED.5.lateC,https://www.rsssf.org/tablesn/ned-amat2026.html,190,,LRC,11,4,15
+2026-07-01,NED.5.lateC,https://www.rsssf.org/tablesn/ned-amat2026.html,191,,Unitas '30,7,7,16
+2026-07-01,NED.5.lateC,https://www.rsssf.org/tablesn/ned-amat2026.html,192,,Juliana '31,7,4,19
+2026-07-01,NED.5.lateC,https://www.rsssf.org/tablesn/ned-amat2026.html,193,,OJC Rosmalen,6,5,19
+2026-07-01,HUN.2.lateNBII,https://www.rsssf.org/tablesh/hong2026.html,85,,Vasas FC,20,4,6
+2026-07-01,HUN.2.lateNBII,https://www.rsssf.org/tablesh/hong2026.html,86,,Budapesti Honv�d,18,5,7
+2026-07-01,HUN.2.lateNBII,https://www.rsssf.org/tablesh/hong2026.html,88,,Kecskem�ti TE,16,3,11
+2026-07-01,HUN.2.lateNBII,https://www.rsssf.org/tablesh/hong2026.html,89,,Koz�rmisleny FC,13,9,8
+2026-07-01,HUN.2.lateNBII,https://www.rsssf.org/tablesh/hong2026.html,90,,Mezők�vesd-Zs�ry FC,13,7,10
+2026-07-01,HUN.2.lateNBII,https://www.rsssf.org/tablesh/hong2026.html,91,,FC Cs�kv�r,12,10,8
+2026-07-01,HUN.2.lateNBII,https://www.rsssf.org/tablesh/hong2026.html,92,,BVSC-Zugl�,12,5,13
+2026-07-01,HUN.2.lateNBII,https://www.rsssf.org/tablesh/hong2026.html,93,,Videoton FC Feh�rv�r,10,9,11
+2026-07-01,HUN.2.lateNBII,https://www.rsssf.org/tablesh/hong2026.html,94,,Szeged-Csan�d Grosics Ak.,9,9,12
+2026-07-01,HUN.2.lateNBII,https://www.rsssf.org/tablesh/hong2026.html,95,,Tiszak�cskei LC,10,9,11
+2026-07-01,HUN.2.lateNBII,https://www.rsssf.org/tablesh/hong2026.html,96,,Karcagi SC,9,8,13
+2026-07-01,HUN.2.lateNBII,https://www.rsssf.org/tablesh/hong2026.html,97,,FC Ajka,10,3,17
+2026-07-01,HUN.2.lateNBII,https://www.rsssf.org/tablesh/hong2026.html,98,,Soroks�r Sport Club,8,9,13
+2026-07-01,HUN.2.lateNBII,https://www.rsssf.org/tablesh/hong2026.html,99,,Szentlőrinc SE,7,12,11
+2026-07-01,HUN.2.lateNBII,https://www.rsssf.org/tablesh/hong2026.html,101,,Budafoki MTE,7,8,15
+2026-07-01,HUN.2.lateNBII,https://www.rsssf.org/tablesh/hong2026.html,102,9853377e094b2fe6857a,B�k�scsabai Előre 1912 SE,6,10,14
+2026-07-01,FRA.5.lateC,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,241,,"Pontivy (C, P)",16,8,2
+2026-07-01,FRA.5.lateC,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,242,west-FRA-38de054f13f034a29da7,Vire,15,8,3
+2026-07-01,FRA.5.lateC,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,243,,Vitré,9,12,5
+2026-07-01,FRA.5.lateC,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,244,,Laval (res),12,3,11
+2026-07-01,FRA.5.lateC,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,245,,Guingamp (res),10,5,11
+2026-07-01,FRA.5.lateC,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,246,west-FRA-1fd367da4ef724b0e6af,Cesson-Sévigné,9,7,10
+2026-07-01,FRA.5.lateC,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,247,,Lannion,8,9,9
+2026-07-01,FRA.5.lateC,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,248,,Brest (res),8,8,10
+2026-07-01,FRA.5.lateC,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,249,,Milizac,8,8,10
+2026-07-01,FRA.5.lateC,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,250,,Alençon,7,9,10
+2026-07-01,FRA.5.lateC,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,251,,Rennes (res),6,11,9
+2026-07-01,FRA.5.lateC,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,252,,Vannes,8,7,11
+2026-07-01,FRA.5.lateC,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,253,,Ergué-Gabéric (R),7,8,11
+2026-07-01,FRA.5.lateC,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,254,,Fougères (R),4,7,15
+2026-07-01,FRA.5.lateD,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,267,,"Racing Club (C, P)",16,8,2
+2026-07-01,FRA.5.lateD,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,268,,Aubervilliers,13,8,5
+2026-07-01,FRA.5.lateD,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,269,,SC Bastia (res),12,7,7
+2026-07-01,FRA.5.lateD,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,270,,Linas-Montlhéry,11,8,7
+2026-07-01,FRA.5.lateD,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,271,,Versailles (res),11,5,10
+2026-07-01,FRA.5.lateD,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,272,west-FRA-20b86f0ecffb610dda6f,Chartres,10,8,8
+2026-07-01,FRA.5.lateD,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,273,,Oissel,11,5,10
+2026-07-01,FRA.5.lateD,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,274,,Sainte-Geneviève,10,2,14
+2026-07-01,FRA.5.lateD,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,275,,Trouville-Deauville-Villers,7,8,11
+2026-07-01,FRA.5.lateD,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,276,,Brétigny,7,7,12
+2026-07-01,FRA.5.lateD,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,277,,SM Caen (res),8,5,13
+2026-07-01,FRA.5.lateD,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,278,,Saint-Ouen-l'Aumône,7,7,12
+2026-07-01,FRA.5.lateD,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,279,,Dives-Cabourg (R),6,8,12
+2026-07-01,FRA.5.lateD,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,280,,Havre Caucriauville (R),7,6,13
+2026-07-01,FRA.5.lateH,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,367,,"Lyon La Duchère (C, P)",16,4,6
+2026-07-01,FRA.5.lateH,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,368,west-FRA-6c44457fd6da4aef838b,Fos-sur-Mer,15,6,5
+2026-07-01,FRA.5.lateH,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,369,west-FRA-fa21bdf468c2444ae949,Alès,16,4,6
+2026-07-01,FRA.5.lateH,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,370,,Bourgoin-Jallieu,13,8,5
+2026-07-01,FRA.5.lateH,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,371,,Marseille (res),12,6,8
+2026-07-01,FRA.5.lateH,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,372,,Cannet Rocheville,10,6,10
+2026-07-01,FRA.5.lateH,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,373,,Montpellier (res),11,2,13
+2026-07-01,FRA.5.lateH,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,374,,Riviera FC,9,6,11
+2026-07-01,FRA.5.lateH,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,375,west-FRA-93b6984a2d4d336241cc,Beaucaire,9,6,11
+2026-07-01,FRA.5.lateH,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,376,,Lucciana,8,8,10
+2026-07-01,FRA.5.lateH,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,377,,Olympique Lyonnais (res),7,8,11
+2026-07-01,FRA.5.lateH,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,378,,ASPTT Dijon,5,8,13
+2026-07-01,FRA.5.lateH,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,379,,Seyssinet-Pariset (R),6,3,17
+2026-07-01,FRA.5.lateH,https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3,380,,Carnoux-en-Provence (R),4,7,15

@@ -4,6 +4,7 @@ import hashlib
 import json
 import random
 from snapshot import regional, snapshot
+from expansion import prior_fields
 import sqlite3
 from collections import Counter, defaultdict
 from datetime import date
@@ -37,6 +38,8 @@ def read(path):
     inputs.append(Path(path))
     return json.loads(Path(path).read_text())
 
+inputs.append(out/'expansion.py')
+expansion = prior_fields(read(out/'expansion-history.json'))
 v8 = read(engine/'eloRatingsV8.json')
 edited = {r['id'] for r in read('ELO-V8-EXCEPTIONS.json')}
 r6 = read(engine/'global/database.json')
@@ -83,6 +86,7 @@ january = {row[0]:row[1:] for row in db.execute("""select club_id,host,tier,comp
 form = read(out/'domestic-form.json')
 inputs.extend([out/'europe.py',out/'europe.csv'])
 europe = prior_tables(out/'europe.csv')
+individual = {r['id']:r for r in read(out/'uefa-individual.json')}
 review = {i for row in db.execute('select candidates from review') for i in row[0].split('|')}
 region = global_ids | dict.fromkeys(r6['uefa'].values(),'UEFA')
 # Historical guests outside R6 use existing identifiers. No additional registration.
@@ -180,14 +184,22 @@ def build(start,col):
         if i in v8 and i not in edited and i in families:
             for key in {(r['host'],int(r['tier']),families[i]['kind']) for r in rows if r['baseline'] and r['tier']}:
                 reserve_peers[key].append(v8[i][col])
-    for i in sorted(members.keys() | global_ids.keys() | v8.keys() | previous.keys() | fixtures.keys()):
+    # I3 supplies a few exact regional keys missing at this I1 anchor.
+    # Add only a strength row. Keep the I1 membership and training pools intact.
+    extra = {i:field for (s,i),field in expansion.items() if s==start}
+    for i in sorted(extra.keys() | members.keys() | global_ids.keys() | v8.keys() | previous.keys() | fixtures.keys()):
         rows = members.get(i,[])
         if (start,i) in choices:
             rows = [row for row in rows if row['competition']==choices[start,i]]
             assert rows
         r = min(rows,key=lambda x:(not x['dated'],x['role']!='league',int(x['tier'] or 99)),default=None)
-        host = r['host'] if r else owners[aliases[i]]
-        role = r['role'] if r else 'legacy-key' if aliases[i]!=i else 'archive'
+        if r:
+            host,role = r['host'],r['role']
+        elif i in extra:
+            host,role = extra[i][0],'regional-key'
+        else:
+            host = owners[aliases[i]]
+            role = 'legacy-key' if aliases[i]!=i else 'archive'
         tier = int(r['tier']) if r and r['tier'] else None
         ref = known = basis = ''
         table_games = 0
@@ -231,7 +243,7 @@ def build(start,col):
                     depth = int(depth)
                     method,ref,known,basis = 'domestic',code,field['known'],'I3'
             # Complete prior tables also identify returning feeder clubs outside the playable fields.
-            if i in performances and (i in active or performances[i][2].startswith(('GHA.', 'NGA.'))):
+            if i in performances and (i in active or i in extra or performances[i][2].startswith(('GHA.', 'NGA.'))):
                 if method=='staged':
                     method='evidence'
                 assert not table_games
@@ -262,6 +274,18 @@ def build(start,col):
                 assert country==host
                 depth = int(source_tier)
                 method,basis,known = 'evidence','I1-January','2026-01-01'
+            if col and method=='staged' and i in individual:
+                item=individual[i]
+                assert item['host']==host and regions.get(host,'').startswith('UEFA')
+                assert item['known']<start and item['url'].startswith('https://')
+                depth=item['tier']
+                method,basis,known,ref='evidence','UEFA-individual',item['known'],i
+            # Earlier form keeps the observed source tier, including movers.
+            if i in extra and not table_games:
+                assert method in ('staged','evidence') and not matches,(i,method,ref)
+                country,depth,ref,known = extra[i]
+                assert country==host
+                method,basis = 'evidence','I3-peer'
             # Special pathways have no invented national tier.
             value = prior(host,depth or 1)
             if not depth:
@@ -284,11 +308,12 @@ def build(start,col):
                 lo,hi,missing = quant(xs,.05),quant(xs,.95),sum(i not in x for x in draws)
                 shift = max(abs(combine(signal)-combine(x)) for x in exclusions)
                 value,method,grade = combine(signal),'bridge','low'
-            if method=='staged' and i in families:
-                peers = reserve_peers[host,tier,families[i]['kind']]
+            if (method=='staged' or basis=='I3-peer') and i in families:
+                peers = reserve_peers[host,depth,families[i]['kind']]
                 if len(peers)>=6 and len(set(peers))>len(peers)/2:
                     value = round(median(peers))
-                    ref = 'V8-same-kind'
+                    if method=='staged':
+                        ref = 'V8-same-kind'
             if method!='staged':
                 live.setdefault(i,[None,None])[col] = value
         counts[method] += 1
@@ -316,6 +341,6 @@ with (out/'openings.csv').open('w',newline='') as f:
 (engine/'eloGlobalV9.json').write_text(json.dumps(live,sort_keys=True,separators=(',',':'))+'\n')
 audit['regional'] = sources
 audit['database'] = digest
-audit['sha256'] = {str(p.resolve().relative_to(Path.cwd().resolve())):hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs}
+audit['sha256'] = {str(p.resolve().relative_to(Path.cwd())):hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs}
 (out/'audit.json').write_text(json.dumps(audit,sort_keys=True,indent=2)+'\n')
 print(audit['holdout'],audit[starts[0]],audit[starts[1]])

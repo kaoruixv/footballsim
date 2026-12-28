@@ -4,9 +4,10 @@ import {readFileSync} from 'node:fs'
 import {createServer} from 'vite'
 
 const read = path => JSON.parse(readFileSync(path,'utf8'))
-const integration=process.argv.includes('--integration')
-const uefa=process.argv.includes('--uefa')
+const integration = process.argv.includes('--integration')
+const uefa = process.argv.includes('--uefa')
 const manifest = read(uefa?'research/elo150/uefa-fields.json':'research/elo150/domestic.json')
+const scoped = code=>!uefa || /^(CRO|CZE|MDA|NIR)\./.test(code)
 const v8 = read('src/engine/club/eloRatingsV8.json')
 const expansion = read('src/engine/club/eloGlobalV9.json')
 const server = await createServer({optimizeDeps:{noDiscovery:true},server:{middlewareMode:true,hmr:false,ws:false},appType:'custom'})
@@ -14,24 +15,24 @@ try {
   const {expansionEntries,expansionPack,isFeederOnly} = await server.ssrLoadModule('/src/engine/club/domesticExpansion.ts')
   const {openingRatingSettlement} = await server.ssrLoadModule('/src/engine/club/eloCalibration.ts')
   for (const [col,start] of ['2026-01-01','2026-07-01'].entries()) {
-    const codes = expansionEntries(start).map(e=>e.competition).filter(code=>!uefa||/^(CRO|CZE|MDA|NIR)\./.test(code)).sort()
-    const frozen=Object.keys(manifest[start]).sort()
-    if(integration)assert.deepEqual(codes.filter(c=>frozen.includes(c)),frozen)
+    const codes = expansionEntries(start).map(e=>e.competition).filter(scoped).sort()
+    const frozen = Object.keys(manifest[start]).sort()
+    if (integration) assert.deepEqual(codes.filter(code=>frozen.includes(code)),frozen)
     else assert.deepEqual(codes,frozen)
-    if(uefa&&col===0)continue
+    if (uefa && col===0) continue
     const packs = codes.map(code=>expansionPack(start,code))
-    const inputs = {packs,seed:142,settings:Object.fromEntries(codes.map(c=>[c,isFeederOnly(c)?'database-only':'background'])),start}
+    const inputs = {packs,seed:142,settings:Object.fromEntries(codes.map(c=>[c,(integration || uefa) && isFeederOnly(c)?'database-only':'background'])),start}
     const opening = eloPolicy=>openingRatingSettlement({...inputs,options:{eloPolicy}}).changes
     const current = opening('half-year-v9'), legacy = opening('half-year-v8')
-    const seen = new Map(), missing = []
+    const seen = new Map()
     for (const [j,code] of codes.entries()) {
       const ids = Object.keys(packs[j].clubs).sort()
-      if(manifest[start][code])assert.deepEqual(ids,manifest[start][code].ids)
+      if (manifest[start][code]) assert.deepEqual(ids,manifest[start][code].ids)
       for (const id of ids) {
-        if(seen.has(id)){
-          // NZL championship candidate and cup pools intentionally reference the
-          // same regional clubs; never count those identities twice.
-          assert(integration&&code.startsWith('NZL.')&&seen.get(id).startsWith('NZL.')&&packs[j].clubs[id].association==='NZL',id)
+        // NZ regional clubs also appear in the title and cup candidate lists.
+        if (seen.has(id)) {
+          assert(integration && code.startsWith('NZL.') && seen.get(id).startsWith('NZL.'),id)
+          assert.equal(packs[j].clubs[id].association,'NZL')
           continue
         }
         seen.set(id,code)
@@ -40,18 +41,13 @@ try {
           assert.deepEqual(current[id],legacy[id])
         } else {
           const value = expansion[id]?.[col]
-          if(integration&&!Number.isFinite(value)){
-            assert(!manifest[start][code],id+' missing from verified field')
-            assert(Number.isFinite(current[id]?.before),id+' finite fallback')
-            missing.push({code,id});continue
-          }
           assert(Number.isFinite(value),id)
           assert.deepEqual(current[id],{before:value,after:value,played:0})
         }
       }
     }
-    console.log('PASS',start,codes.length,'fields',seen.size-missing.length,'pinned openings;',missing.length,'unrated (fallback, not activated estimates)')
-    if(missing.length)console.log('Unrated fields',Object.fromEntries([...new Set(missing.map(x=>x.code))].map(code=>[code,missing.filter(x=>x.code===code).length])))
+    if (integration && !uefa) assert.equal(seen.size,[1595,1232][col])
+    console.log('PASS',start,codes.length,'fields',seen.size,'openings')
   }
 } finally {
   await server.close()

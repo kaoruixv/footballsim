@@ -5,6 +5,7 @@ from pathlib import Path
 from subprocess import check_output
 from collections import Counter, defaultdict
 from snapshot import snapshot
+from pack import staged_peers, opening_club
 
 root = Path(__file__).parent
 i3 = '2db4920d019c6e73b68215dbb7a3b230a4fb7ddc'
@@ -18,6 +19,8 @@ for start,code,edition,group,kind,i in db.execute('select start,competition,edit
     by_field[start,code,edition,group,kind].add(i)
 
 totals = defaultdict(Counter)
+conditional = []
+peers = staged_peers()
 with (root/'uefa-coverage.csv').open('w') as f:
     writer = csv.writer(f,lineterminator='\n')
     labels = ['locked','form','prior','staged']
@@ -38,10 +41,29 @@ with (root/'uefa-coverage.csv').open('w') as f:
             assert method!='withheld'
             if method=='staged':
                 missing.append(i)
+                key=(start,i,code,group)
+                assert key in peers and peers[key]==int(r['estimate'])
+                # This audit lists a conditional estimate, not a membership grant.
+                # The importer must still obtain real pre-cutoff evidence.
+                club={'id':i}
+                for known,source in [('', ''),('2026-07-02','test-source')]:
+                    try:
+                        opening_club(peers,club,start=start,competition=code,group=group,known_by=known,source=source)
+                    except ValueError:
+                        pass
+                    else:
+                        raise AssertionError('Missing/late evidence accepted')
+                conditional.append([start,code,group,i,role,peers[key],'prior-only','require-independent-dated-admission'])
             counts[method if method in ('locked','staged') else 'form' if int(r['tableGames']) else 'prior']+=1
         if not decision.startswith('hold'):
             assert not missing and len(ids)==int(row['runtime_clubs']),code
         writer.writerow([start,code,edition,group,row['i1_role'],role,decision,*[counts[k] for k in labels],'|'.join(missing)])
         totals[start,decision].update(counts)
+with (root/'uefa-conditional.csv').open('w') as f:
+    writer=csv.writer(f,lineterminator='\n')
+    writer.writerow(['start','competition','group','id','role','estimate','confidence','activation'])
+    writer.writerows(conditional)
+assert len(conditional)==sum(c['staged'] for c in totals.values())
+print(len(conditional),'conditional estimates, excluded from runtime')
 for key,counts in totals.items():
     print(*key,sum(counts.values()),dict(counts))
