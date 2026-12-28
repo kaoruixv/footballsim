@@ -33,7 +33,7 @@ export function southPlan(cal:Calendar,scenario:SouthScenario,competition:'CONM.
     for(let rank=1;rank<=count;rank++){
       const stage=!lib?(major?'direct':'first'):rank<=(major?5:2)?'group_stage_direct':
         !major&&rank===4&&!['CHI','COL'].includes(association)?'phase_1':'phase_2'
-      plan.slots.push({pool:id,stage,rank,source:'Projected league allocation '+rank,passDown:true})
+      plan.slots.push({pool:id,stage,rank,source:(live?'Domestic allocation ':'Projected league allocation ')+rank,passDown:true})
     }
   }
   return plan

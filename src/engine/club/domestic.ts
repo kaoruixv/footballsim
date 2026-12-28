@@ -1,5 +1,7 @@
 import {northAmericanLeague} from './northAmerican'
 import {mlsLeague} from './mls'
+import {southTop} from './southData'
+import {southLeague} from './southLeague'
 import {expansionNote,mexicoOpening} from './domesticExpansion'
 import {r5RecoveredCup} from './r5CupOpening'
 import maltaOpening from "./qualification-malta-opening.json"
@@ -35,7 +37,7 @@ export function pilotRules(year: number,c4=true): Record<string, LeagueRule> {
   return rules
 }
 
-function schedule(cal: Calendar, e: Edition, ids: string[], legs: number, stage: string, start: string, end: string, pause?: LeagueRule['winterBreak'], futureOnly=false, template?:Pairing[][]) {
+export function schedule(cal: Calendar, e: Edition, ids: string[], legs: number, stage: string, start: string, end: string, pause?: LeagueRule['winterBreak'], futureOnly=false, template?:Pairing[][]) {
   const historical = new Map<string, number>()
   for (const g of e.fixtures.filter(f => f.counts && f.stage === stage)) {
     const k = JSON.stringify([g.home, g.away])
@@ -193,6 +195,7 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
   const wrongSize = rule.size && ids.length !== rule.size && !(rule.excludeAnnulled && !p)
   if(['uslc','usl1','nextpro'].includes(rule.championship??'')&&!wrongSize)return northAmericanLeague(cal,e,ids,year,rule,p)
   if(rule.championship==='mls'&&!wrongSize)return mlsLeague(cal,e,ids,year,rule,p)
+  if(southTop(code)&&!wrongSize)return southLeague(cal,e,ids,year,rule,schedule)
   if(rule.championship==='mexican'&&!wrongSize)return mexicanLeague(cal,e,ids,year,rule)
   const recoverMalta=cal.input.options.qualificationPolicy==='annex-v3'&&cal.input.start===maltaOpening.cutoff&&code==='MLT.1'&&label===maltaOpening.season&&!!p&&!p.results.length
   if(recoverMalta){

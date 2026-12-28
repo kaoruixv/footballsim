@@ -1,9 +1,13 @@
+import {southRules,southEntries,southPack,names} from './southData'
 import data from './domesticExpansion.json'
+import nz from './newZealand.json'
 import type {LeagueRule,Start,Row} from './types'
 import type {Pack, Catalogue} from '../../club/contract'
 
-type Field={fixtures?:{date:string;home:string;away:string}[];conferences?:Record<string,string[]>;divisions?:Record<string,string[]>;code:string;title:string;associationName:string;season:string;tier:number;rule:LeagueRule;clubs:{id:string;name:string;association:string}[];sources:string[];note:string;results?:Pack['results'];openingTable?:Partial<Row>[];openingChampion?:string}
-const fields=data as unknown as Record<Start,Record<string,Field>>
+type Field={fixtures?:{date:string;home:string;away:string}[];conferences?:Record<string,string[]>;divisions?:Record<string,string[]>;code:string;title:string;associationName:string;season:string;tier:number|null;rule?:LeagueRule;clubs:{id:string;name:string;association:string}[];sources:string[];note:string;results?:Pack['results'];openingTable?:Partial<Row>[];openingChampion?:string}
+const baseline=data as unknown as Record<Start,Record<string,Field>>
+const nzFields=nz.fields as unknown as Record<Start,Record<string,Field>>
+const fields=Object.fromEntries(Object.keys(baseline).map(start=>[start,{...baseline[start as Start],...nzFields[start as Start]}])) as Record<Start,Record<string,Field>>
 // Egypt is shrinking from 21 to 20 to 19. A missing opening table or
 // unselected lower division cannot manufacture relegations. Use the actual
 // rollover fields at runtime, and a projected size for standalone rule views.
@@ -35,7 +39,7 @@ export function koreaFields(rules:Record<string,LeagueRule>,top:number,lower:num
   }
 }
 export function expansionRules(start:Start,year?:number):Record<string,LeagueRule>{
-  const rules=Object.fromEntries(Object.entries(fields[start]).map(([code,f])=>[code,structuredClone(f.rule)]))
+  const rules=Object.fromEntries(Object.entries(fields[start]).filter(([,f])=>f.rule).map(([code,f])=>[code,structuredClone(f.rule!)]))
   if(year!==undefined&&rules['EGY.1']&&rules['EGY.2']){
     const shrink=Math.min(rules['EGY.1'].size!-19,Math.max(0,year-2026))
     egyptFields(rules,rules['EGY.1'].size!-shrink,rules['EGY.2'].size!+shrink)
@@ -43,24 +47,25 @@ export function expansionRules(start:Start,year?:number):Record<string,LeagueRul
   if(year!==undefined&&year>(start==='2026-01-01'?2026:2027)&&rules['KOR.1'])koreaFields(rules,14,15)
   if(year!==undefined&&year>=2027&&rules['USA.1'])rules['USA.1']={...rules['USA.1'],calendar:'winter',opens:'07-17',closes:'04-30'}
   if(year!==undefined&&year>=2027&&rules['CRO.3']?.promotion)rules['CRO.3'].promotion.challenge=true
-  return rules
+  if(year!==undefined&&year>=2027&&rules['NZL.1'])Object.assign(rules['NZL.1'],{size:12,legs:2,opens:'03-27',closes:'09-25'})
+  return Object.assign(rules,structuredClone(southRules))
 }
 export function expansionEntries(start:Start):Catalogue['competitions']{
-  return Object.values(fields[start]).map(f=>({competition:f.code,title:f.title,season:f.season,tier:f.tier,
-    status:f.results?.length?'provisional_results':'retrospective_membership_only',teams:f.clubs.length,results:f.results?.length??0,elo:0,ties:0,members:f.clubs.map(({id,name})=>({id,name}))}))
+  return [...southEntries(start),...Object.values(fields[start]).map<Catalogue['competitions'][number]>(f=>({competition:f.code,title:f.title,season:f.season,tier:f.tier,
+    status:f.results?.length?'provisional_results':'retrospective_membership_only',teams:f.clubs.length,results:f.results?.length??0,elo:0,ties:0,members:f.clubs.map(({id,name})=>({id,name}))}))]
 }
 export function expansionAssociations(start:Start){
-  return Object.fromEntries(Object.values(fields[start]).map(f=>[f.code.split('.')[0],f.associationName]))
+  return Object.assign({},names,Object.fromEntries(Object.values(fields[start]).map(f=>[f.code.split('.')[0],f.associationName])))
 }
 export function expansionPack(start:Start,code:string):Pack|undefined{
   const f=fields[start][code]
-  if(!f)return
+  if(!f)return southPack(start,code)
   return {competition:code,title:f.title,season:f.season,tier:f.tier,start,status:f.results?.length?'provisional_results':'retrospective_membership_only',
     releaseReady:false,source:'reviewed research membership',rules:{sources:f.sources,note:f.note},
     clubs:Object.fromEntries(f.clubs.map(c=>[c.id,{...c,elo:null}])),estimates:{},results:structuredClone(f.results??[]),details:[]}
 }
-export function isFeederOnly(code:string){return Object.values(fields).some(anchor=>anchor[code]?.rule.feederOnly)}
-export function isExpansionLeague(code:string,start:Start){return Object.hasOwn(fields[start],code)}
+export function isFeederOnly(code:string){return Object.values(fields).some(anchor=>anchor[code]?.rule?.feederOnly)}
+export function isExpansionLeague(code:string,start:Start){return !!southRules[code]||Object.hasOwn(fields[start],code)}
 export function expansionNote(code:string,start:Start){return fields[start][code]?.note}
 
 // Only stable non-legacy IDs actually present in reviewed fields are admitted.

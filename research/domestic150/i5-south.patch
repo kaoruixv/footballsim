@@ -1,0 +1,27 @@
+--- a/src/engine/club/global/regional.ts
++++ b/src/engine/club/global/regional.ts
+@@ -1 +1,3 @@
++import {southTop} from '../southData'
++import {southOrder} from '../southQualification'
+ import type {Calendar} from '../calendar'
+@@ -30,3 +32,3 @@
+   if(!source?.complete||source.deferred||!pack||!pack.tier||!pack.rules?.sources||!mode||
+-    pool.kind!=='league'||pool.association!==host||regions[host]!==plan.confederation||
++    pool.kind!=='league'||pool.association!==host||(southTop(link.competition)?'CONMEBOL':regions[host])!==plan.confederation||
+     !pool.complete||!pool.source||pool.members.length!==pool.expected||new Set(pool.members).size!==pool.expected||
+@@ -41,2 +43,8 @@
+   for(const id of members)affiliations[id]=plan.confederation
++  if(southTop(link.competition)){
++    const ids=southOrder(source,cal.editions,plan.competition)
++    if(!ids||ids.some(id=>cal.clubs[id]?.association!==host||affiliations[id]&&affiliations[id]!=='CONMEBOL'))return
++    for(const id of ids)affiliations[id]='CONMEBOL'
++    return {...pool,members:ids,expected:ids.length,settledOrder:ids}
++  }
+   const order=link.result==='champion'?(source.champion&&members.includes(source.champion)?[source.champion]:[]):members
+--- a/src/engine/club/global/south.ts
++++ b/src/engine/club/global/south.ts
+@@ -35,3 +35,3 @@
+         !major&&rank===4&&!['CHI','COL'].includes(association)?'phase_1':'phase_2'
+-      plan.slots.push({pool:id,stage,rank,source:'Projected league allocation '+rank,passDown:true})
++      plan.slots.push({pool:id,stage,rank,source:(live?'Domestic allocation ':'Projected league allocation ')+rank,passDown:true})
+     }

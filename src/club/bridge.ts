@@ -1,3 +1,4 @@
+import {southCups,south} from '../engine/club/southData'
 import {isExpansionLeague,expansionRules} from '../engine/club/domesticExpansion'
 import {registryOpening} from '../engine/club/registryRules'
 import {upstream,continental} from '../engine/club/global/catalogue'
@@ -38,11 +39,11 @@ const c4 = {
 export const hasFormat = (code:string,start?:Start,legacy:boolean|'c3b'|'c4'=false)=>isGlobal(code)&&!legacy || definitions.has(code) ||
   (legacy==='c4' && !!start && (!!cupDefinition(code,start,true) || !!c4[start][code])) ||
   (legacy==='c3b' && !!start && (!!cupDefinition(code,start,false) || !!domesticRules(start,2026,false)[code])) || !legacy && (
-  !!cupDefinition(code,start) ||
+  code==='NZL.Cup' || !!cupDefinition(code,start) ||
   (start ? !!current[start][code] : Object.values(current).some(rules=>!!rules[code])));
 
 export function opensLater(start:Start, season:string, results:number, code:string) {
-  if(registryOpening(code,start,season)?.matches?.length)return false
+  if(south[code]||registryOpening(code,start,season)?.matches?.length)return false
   return !results && (!!current[start][code] || !!cupDefinition(code,start)?.special) &&
     (season.length===4 ? start==='2026-07-01' : start==='2026-01-01')
 }
@@ -66,6 +67,10 @@ export function requiredBackground(settings:Settings,start:Start='2026-01-01'):S
       extra[code]='background';
       pending.push(code);
     }
+  }
+  if(pending.some(code=>code.startsWith('NZL.'))) {
+    for(const code of Object.keys(rules))if(code.startsWith('NZL.'))link(code)
+    if(!settings['NZL.Cup'])extra['NZL.Cup']='background'
   }
   for(const code of pending) {
     const cup=cupDefinition(code,start);
@@ -110,6 +115,7 @@ export function fullBackground(settings:Settings,start:Start,federations=false,p
     if(code!==host+'.1')continue
     if(['ANG','ALG','GHA'].includes(host)&&policy==='selective-v9')include(host+'.Supercup')
     if(host==='RSA'&&policy==='selective-v9'){include('RSA.LeagueCup');include('RSA.MTN8')}
+    if(south[code])for(const cup of southCups)if(cup.competition.startsWith(host+'.'))include(cup.competition)
     if(host==='ENG'){
       include('ENG.FA')
       include('ENG.EFL')
@@ -156,7 +162,9 @@ export function resolveSelection(requested:Settings,start:Start,policy:Selection
       (sharedRoute(code) || ['BUL','SRB','MKD'].includes(host) || (policy==='selective-v9' && (host==='WAL'||['ARM.2','GRE.2','NIR.3'].includes(code)||(start==='2026-01-01'&&['CRO','NIR','GRE'].includes(host)))) || (host==='ALB'&&start==='2026-01-01') || (rules[code].promotion?.combined||rules[code].promotion?.survivalPool) || ['KOS.2','KAZ.2','EST.3','NED.2','NED.3','LTU.4','FRO.3'].includes(code) ||
        /^ENG\.[78]\./.test(code)))) active++
     for(const code of divisions) {
-      if(rules[code].feederOnly||Number(code.split('.')[1])>active) settings[code]='database-only'
+      // The 2026 championship requires real regional tables, never pool ranks.
+      if(host==='NZL'&&code.startsWith('NZL.2.')){if(settings[code]!=='detailed')settings[code]='background';continue}
+      if(rules[code].feederOnly||south[code]&&code.endsWith('.2')||Number(code.split('.')[1])>active) settings[code]='database-only'
       else if(settings[code]!=='detailed') settings[code]='background'
     }
   }

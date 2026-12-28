@@ -23,12 +23,22 @@ def main():
             club_tuples = {(c['id'],c['name'],c['association']) for c in field['clubs']}
             groups = db.execute('SELECT DISTINCT subgroup FROM uncontested WHERE start=? AND competition=?',(start, field['sourceCompetition'])).fetchall()
             additions=set(field.get('membershipAdditions',[]))
+            supplemental={c['id'] for c in field.get('supplementalClubs',[])}
+            for c in field.get('supplementalClubs',[]):
+                assert (c['id'],c['name'],c['association']) in club_tuples
+                assert not db.execute('SELECT 1 FROM club WHERE id=? OR (name=? AND association=?)',(c['id'],c['name'],c['association'])).fetchone()
+                assert hashlib.sha256(('footballsim-global-v1:'+c['seed']).encode()).hexdigest()[:20]==c['id']
+            for old,new in field.get('membershipRedirects',{}).items():
+                canonical=db.execute('SELECT id,name,association FROM club WHERE id=?',(new,)).fetchone()
+                assert canonical in club_tuples
+                club_tuples.remove(canonical)
+                club_tuples.add(db.execute('SELECT id,name,association FROM club WHERE id=?',(old,)).fetchone())
             for id in additions:
                 assert db.execute('SELECT id,name,association FROM club WHERE id=?',(id,)).fetchone() in club_tuples
-            assert any({c for c in club_tuples if c[0] not in additions} == set(db.execute('SELECT c.id,c.name,c.association FROM uncontested u JOIN club c ON c.id=u.club_id WHERE start=? AND competition=? AND subgroup=?',(start,field['sourceCompetition'],group))) for group, in groups), (start,code)
+            assert any({c for c in club_tuples if c[0] not in additions|supplemental} == set(db.execute('SELECT c.id,c.name,c.association FROM uncontested u JOIN club c ON c.id=u.club_id WHERE start=? AND competition=? AND subgroup=?',(start,field['sourceCompetition'],group))) for group, in groups), (start,code)
             matches += 1
-            corrected += bool(additions)
-    print(f'PASS {matches-corrected} CAF fields match I1 tuples exactly; {corrected} includes reviewed existing-ID placement correction')
+            corrected += bool(additions or supplemental or field.get('membershipRedirects'))
+    print(f'PASS {matches-corrected} CAF fields match I1 tuples exactly; {corrected} include documented identity or placement corrections')
     for country, record in staged.items():
         if not isinstance(record,dict): continue
         for start in reviewed:

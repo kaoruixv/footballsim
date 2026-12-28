@@ -1,3 +1,5 @@
+import {southTop} from '../southData'
+import {southOrder} from '../southQualification'
 import {mlsContinentalOrder} from '../mls'
 import type {Edition} from '../types'
 import type {Calendar} from '../calendar'
@@ -34,9 +36,25 @@ export function rollingOrder(cal:Calendar,plan:Access,pool:EligiblePool,link:Dom
   const pack=cal.input.packs.find(p=>p.competition===link.competition)
   const source=cal.editions.find(e=>e.competition===link.competition&&e.season===link.season)
   const host=link.competition.split('.')[0],mode=cal.input.settings[link.competition]
+  // NZL.1 is a candidate pack in 2026, followed by a dynamically
+  // qualified national field. A sporting title, not candidate-pool rank,
+  // grants the amateur OFC place. The professional licence is separate.
+  if(host==='NZL'&&plan.competition==='OFC.cl'&&link.competition==='NZL.1'){
+    const champion=source?.champion
+    const registered=new Set(cal.input.packs.filter(p=>/^NZL\.[123](?:\.|$)/.test(p.competition)).flatMap(p=>Object.keys(p.clubs)))
+    const cutoff=plan.year+'-01-01'
+    if(!source?.complete||source.deferred||!pack?.rules?.sources||!mode||mode==='database-only'||
+      link.result!=='champion'||link.season!==String(plan.year-1)||pool.association!=='NZL'||pool.kind!=='league'||
+      !champion||!registered.has(champion)||!source.table?.some(r=>r.club===champion)||!source.clubs[champion]||
+      cal.clubs[champion]?.association!=='NZL'||/reserves|u-?20/i.test(cal.clubs[champion].name)||
+      (affiliations[champion]&&affiliations[champion]!=='OFC')||source.fixtures.some(f=>!f.score||f.date>=cutoff)||
+      !source.movements.some(m=>m.club===champion&&m.kind==='qualification'&&m.target==='OFC.cl'))return
+    affiliations[champion]='OFC'
+    return {...pool,members:[champion],expected:1,settledOrder:[champion]}
+  }
   const apertura=link.result==='apertura'&&source?.competition==='MEX.1',mls=link.competition==='USA.1'
   if(!source||source.deferred||(!source.complete&&!(apertura&&source.periodChampions?.opening))||!pack||!pack.tier||!pack.rules?.sources||!mode||
-    pool.kind!=='league'||(mls?pool.association!==undefined:pool.association!==host)||regions[host]!==plan.confederation||
+    pool.kind!=='league'||(mls?pool.association!==undefined:pool.association!==host)||(southTop(link.competition)?'CONMEBOL':regions[host])!==plan.confederation||
     !pool.complete||!pool.source||pool.members.length!==pool.expected||new Set(pool.members).size!==pool.expected||
     Object.keys(pack.clubs).length!==pool.expected||pool.members.some(id=>!pack.clubs[id]))return
   const cutoff=season(plan.competition,plan.year).length===4?plan.year+'-01-01':(plan.year-1)+'-07-01'
@@ -68,6 +86,13 @@ export function rollingOrder(cal:Calendar,plan:Access,pool:EligiblePool,link:Dom
      members.some(id=>!source.clubs[id]||(mls?!['USA','CAN'].includes(cal.clubs[id]?.association):cal.clubs[id]?.association!==host)||affiliations[id]&&affiliations[id]!==plan.confederation))return
   if(mls&&(!members.every(id=>pool.members.includes(id)&&source.clubs[id].association===pack.clubs[id]?.association&&cal.clubs[id]?.association===pack.clubs[id]?.association)||source.movements.some(m=>m.kind!=='qualification')))return
   for(const id of members)affiliations[id]=plan.confederation
+  if(southTop(link.competition)){
+    if(link.result!=='table')return
+    const ids=southOrder(source,cal.editions,plan.competition)
+    if(!ids||ids.some(id=>cal.clubs[id]?.association!==host||affiliations[id]&&affiliations[id]!=='CONMEBOL'))return
+    for(const id of ids)affiliations[id]='CONMEBOL'
+    return {...pool,members:ids,expected:ids.length,settledOrder:ids}
+  }
   const champion=domesticChampion(source,link.result)
   let order=link.result==='table'||link.result==='pool'?members:champion&&members.includes(champion)?[champion]:undefined
   if(mls){

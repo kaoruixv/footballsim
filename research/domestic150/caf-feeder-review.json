@@ -110,12 +110,16 @@
   "Algeria": {
     "competition": "alg_t3",
     "route": "Five regional winners plus one South-West playoff winner",
-    "gate": "LIRF opening group calendar published Aug 10, but US Souf remains in official Nov 11 fixture and later final table (16th); I1 95 rather than 96, withdrawal date and administrative status still unresolved. July draw cutoff and regional destination licences held.",
+    "gate": "January seven groups/96 clubs restored. US Souf played December 13; LIRF discipline ruling March 12 confirms withdrawal after January cutoff. Supplemental stable ID from CAF research hash scheme, pending I1 import. July Ligue 2 groups announced June 11; JSD Jijel duplicate mapped to January JS Djijel ID. July third-tier group registration still held.",
     "sources": [
       "https://lnfa.dz/fr/article/16693",
       "https://www.lnfa.dz/ar/article/16797",
       "https://www.lirf.dz/en/article/964",
-      "https://www.lirf.dz/en/match/90714"
+      "https://www.lirf.dz/en/match/90714",
+      "https://www.lirf.dz/en/match/90779",
+      "https://www.lirf.dz/files/discipline/12-03-2026-pv-n-22_69b2726cd49ce.pdf",
+      "https://footalgerien.com/ligue-2-saison-2026-2027-la-lnfa-devoile-la-composante-de-deux-groupes/",
+      "https://lnfa.dz/ar/article/16855"
     ]
   },
   "Morocco": {

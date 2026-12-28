@@ -1,0 +1,4267 @@
+{
+  "cupDraw": [
+    [
+      "e8688f814b5fa79dd3e4",
+      "81f1c4805d37ccd59f8d"
+    ],
+    [
+      "7d03336f59291e618be6",
+      "b2e5d44ed08ea708a82e"
+    ],
+    [
+      "24755566c3b82d535635",
+      "ea387f1f3a875bcf7706"
+    ],
+    [
+      "5e16af29c0e0a1e83a2b",
+      "330a93a5b2084ce432c1"
+    ],
+    [
+      "3593435484c72b52d742",
+      "f1a0f05c4515effe311f"
+    ],
+    [
+      "3981c17982a4f437f45c",
+      "954f82acfce1222147e1"
+    ],
+    [
+      "700ddc308b7f0829a32a",
+      "d656919cc005bdd134c7"
+    ],
+    [
+      "36b41ee03b0f118f4870",
+      "8a734c365628bc0658b7"
+    ]
+  ],
+  "fields": {
+    "2026-01-01": {
+      "NZL.1": {
+        "associationName": "New Zealand",
+        "clubs": [
+          {
+            "association": "NZL",
+            "id": "24755566c3b82d535635",
+            "name": "Fencibles United"
+          },
+          {
+            "association": "NZL",
+            "id": "5b3c2b022e9357ddc863",
+            "name": "Eastern Suburbs"
+          },
+          {
+            "association": "NZL",
+            "id": "5e16af29c0e0a1e83a2b",
+            "name": "Melville United"
+          },
+          {
+            "association": "NZL",
+            "id": "648f39a7bf0f5392f4bb",
+            "name": "Birkenhead United"
+          },
+          {
+            "association": "NZL",
+            "id": "7b4bc11f215cbc1da7f8",
+            "name": "Bay Olympic"
+          },
+          {
+            "association": "NZL",
+            "id": "7d03336f59291e618be6",
+            "name": "Auckland City FC"
+          },
+          {
+            "association": "NZL",
+            "id": "b509f7be194366b19370",
+            "name": "Manukau United"
+          },
+          {
+            "association": "NZL",
+            "id": "c1e0b4e79b6fc5ebca14",
+            "name": "Auckland FC Reserves"
+          },
+          {
+            "association": "NZL",
+            "id": "c40099c62b3906758207",
+            "name": "Tauranga City"
+          },
+          {
+            "association": "NZL",
+            "id": "de9b1022d270be466081",
+            "name": "Western Springs"
+          },
+          {
+            "association": "NZL",
+            "id": "e2a38e394374c32d517e",
+            "name": "East Coast Bays"
+          },
+          {
+            "association": "NZL",
+            "id": "e8688f814b5fa79dd3e4",
+            "name": "Auckland United"
+          },
+          {
+            "association": "NZL",
+            "id": "0777027c8ea2a9daf682",
+            "name": "Upper Hutt City"
+          },
+          {
+            "association": "NZL",
+            "id": "1d26ec956306f11a5f7b",
+            "name": "Wellington Phoenix Reserves"
+          },
+          {
+            "association": "NZL",
+            "id": "1f5f735a5132ec961274",
+            "name": "FC Western"
+          },
+          {
+            "association": "NZL",
+            "id": "29fc1cd91c4692a55a7e",
+            "name": "Western Suburbs"
+          },
+          {
+            "association": "NZL",
+            "id": "3593435484c72b52d742",
+            "name": "Island Bay United"
+          },
+          {
+            "association": "NZL",
+            "id": "3981c17982a4f437f45c",
+            "name": "Petone"
+          },
+          {
+            "association": "NZL",
+            "id": "84b14a865dc941a1240d",
+            "name": "Waterside Karori"
+          },
+          {
+            "association": "NZL",
+            "id": "924857cd3327497fe443",
+            "name": "Wellington Olympic"
+          },
+          {
+            "association": "NZL",
+            "id": "954f82acfce1222147e1",
+            "name": "Napier City Rovers"
+          },
+          {
+            "association": "NZL",
+            "id": "f1a0f05c4515effe311f",
+            "name": "Miramar Rangers"
+          },
+          {
+            "association": "NZL",
+            "id": "36b41ee03b0f118f4870",
+            "name": "Nelson Suburbs"
+          },
+          {
+            "association": "NZL",
+            "id": "4f887d729ee04cf329d1",
+            "name": "Coastal Spirit"
+          },
+          {
+            "association": "NZL",
+            "id": "65dbcfb74d0d24de25c1",
+            "name": "Christchurch United"
+          },
+          {
+            "association": "NZL",
+            "id": "700ddc308b7f0829a32a",
+            "name": "Dunedin City Royals"
+          },
+          {
+            "association": "NZL",
+            "id": "8a734c365628bc0658b7",
+            "name": "Northern"
+          },
+          {
+            "association": "NZL",
+            "id": "ad1111a0506c30d08d1c",
+            "name": "Selwyn United"
+          },
+          {
+            "association": "NZL",
+            "id": "b8ecde5eb117cbb8255a",
+            "name": "Ferrymead Bays"
+          },
+          {
+            "association": "NZL",
+            "id": "d4051bc8b7afac47d25d",
+            "name": "Nomads United"
+          },
+          {
+            "association": "NZL",
+            "id": "d656919cc005bdd134c7",
+            "name": "Cashmere Technical"
+          },
+          {
+            "association": "NZL",
+            "id": "e1dbbf7f583994a4aa0e",
+            "name": "Wānaka"
+          }
+        ],
+        "code": "NZL.1",
+        "note": "Candidate field from regional leagues. 2026 qualifiers are decided by simulation. 2027 weighted transition is prospective.",
+        "rule": {
+          "calendar": "summer",
+          "closes": "12-05",
+          "legs": 1,
+          "opens": "09-26",
+          "provisional": true,
+          "size": 11
+        },
+        "season": "2026",
+        "sources": [
+          "https://www.nzfootball.co.nz/newsarticle/162811",
+          "https://www.nzfootball.co.nz/newsarticle/163883",
+          "https://www.nzfootball.co.nz/newsarticle/168426",
+          "https://www.nzfootball.co.nz/newsarticle/168440",
+          "https://en.wikipedia.org/wiki/2027_New_Zealand_National_League",
+          "https://rsssf.org/tablesn/nz2022.html",
+          "https://rsssf.org/tablesn/nz2023.html"
+        ],
+        "tier": 1,
+        "title": "National League Championship"
+      },
+      "NZL.2.central": {
+        "associationName": "New Zealand",
+        "clubs": [
+          {
+            "association": "NZL",
+            "id": "0777027c8ea2a9daf682",
+            "name": "Upper Hutt City"
+          },
+          {
+            "association": "NZL",
+            "id": "1d26ec956306f11a5f7b",
+            "name": "Wellington Phoenix Reserves"
+          },
+          {
+            "association": "NZL",
+            "id": "1f5f735a5132ec961274",
+            "name": "FC Western"
+          },
+          {
+            "association": "NZL",
+            "id": "29fc1cd91c4692a55a7e",
+            "name": "Western Suburbs"
+          },
+          {
+            "association": "NZL",
+            "id": "3593435484c72b52d742",
+            "name": "Island Bay United"
+          },
+          {
+            "association": "NZL",
+            "id": "3981c17982a4f437f45c",
+            "name": "Petone"
+          },
+          {
+            "association": "NZL",
+            "id": "84b14a865dc941a1240d",
+            "name": "Waterside Karori"
+          },
+          {
+            "association": "NZL",
+            "id": "924857cd3327497fe443",
+            "name": "Wellington Olympic"
+          },
+          {
+            "association": "NZL",
+            "id": "954f82acfce1222147e1",
+            "name": "Napier City Rovers"
+          },
+          {
+            "association": "NZL",
+            "id": "f1a0f05c4515effe311f",
+            "name": "Miramar Rangers"
+          }
+        ],
+        "code": "NZL.2.central",
+        "note": "2026 registered field published after January; January selection is a retrospective membership projection. Lower-tier memberships remain research; opening results absent.",
+        "rule": {
+          "calendar": "summer",
+          "closes": "08-29",
+          "legs": 2,
+          "opens": "03-28",
+          "provisional": true,
+          "size": 10
+        },
+        "season": "2026",
+        "sources": [
+          "https://www.nzfootball.co.nz/newsarticle/162811",
+          "https://www.nzfootball.co.nz/newsarticle/163883"
+        ],
+        "tier": 2,
+        "title": "Central League"
+      },
+      "NZL.2.north": {
+        "associationName": "New Zealand",
+        "clubs": [
+          {
+            "association": "NZL",
+            "id": "24755566c3b82d535635",
+            "name": "Fencibles United"
+          },
+          {
+            "association": "NZL",
+            "id": "5b3c2b022e9357ddc863",
+            "name": "Eastern Suburbs"
+          },
+          {
+            "association": "NZL",
+            "id": "5e16af29c0e0a1e83a2b",
+            "name": "Melville United"
+          },
+          {
+            "association": "NZL",
+            "id": "648f39a7bf0f5392f4bb",
+            "name": "Birkenhead United"
+          },
+          {
+            "association": "NZL",
+            "id": "7b4bc11f215cbc1da7f8",
+            "name": "Bay Olympic"
+          },
+          {
+            "association": "NZL",
+            "id": "7d03336f59291e618be6",
+            "name": "Auckland City FC"
+          },
+          {
+            "association": "NZL",
+            "id": "b509f7be194366b19370",
+            "name": "Manukau United"
+          },
+          {
+            "association": "NZL",
+            "id": "c1e0b4e79b6fc5ebca14",
+            "name": "Auckland FC Reserves"
+          },
+          {
+            "association": "NZL",
+            "id": "c40099c62b3906758207",
+            "name": "Tauranga City"
+          },
+          {
+            "association": "NZL",
+            "id": "de9b1022d270be466081",
+            "name": "Western Springs"
+          },
+          {
+            "association": "NZL",
+            "id": "e2a38e394374c32d517e",
+            "name": "East Coast Bays"
+          },
+          {
+            "association": "NZL",
+            "id": "e8688f814b5fa79dd3e4",
+            "name": "Auckland United"
+          }
+        ],
+        "code": "NZL.2.north",
+        "note": "2026 registered field published after January; January selection is a retrospective membership projection. Lower-tier memberships remain research; opening results absent.",
+        "rule": {
+          "calendar": "summer",
+          "closes": "08-29",
+          "legs": 2,
+          "opens": "03-21",
+          "provisional": true,
+          "size": 12
+        },
+        "season": "2026",
+        "sources": [
+          "https://www.nzfootball.co.nz/newsarticle/162811",
+          "https://www.nzfootball.co.nz/newsarticle/163883"
+        ],
+        "tier": 2,
+        "title": "Northern League"
+      },
+      "NZL.2.south": {
+        "associationName": "New Zealand",
+        "clubs": [
+          {
+            "association": "NZL",
+            "id": "36b41ee03b0f118f4870",
+            "name": "Nelson Suburbs"
+          },
+          {
+            "association": "NZL",
+            "id": "4f887d729ee04cf329d1",
+            "name": "Coastal Spirit"
+          },
+          {
+            "association": "NZL",
+            "id": "65dbcfb74d0d24de25c1",
+            "name": "Christchurch United"
+          },
+          {
+            "association": "NZL",
+            "id": "700ddc308b7f0829a32a",
+            "name": "Dunedin City Royals"
+          },
+          {
+            "association": "NZL",
+            "id": "8a734c365628bc0658b7",
+            "name": "Northern"
+          },
+          {
+            "association": "NZL",
+            "id": "ad1111a0506c30d08d1c",
+            "name": "Selwyn United"
+          },
+          {
+            "association": "NZL",
+            "id": "b8ecde5eb117cbb8255a",
+            "name": "Ferrymead Bays"
+          },
+          {
+            "association": "NZL",
+            "id": "d4051bc8b7afac47d25d",
+            "name": "Nomads United"
+          },
+          {
+            "association": "NZL",
+            "id": "d656919cc005bdd134c7",
+            "name": "Cashmere Technical"
+          },
+          {
+            "association": "NZL",
+            "id": "e1dbbf7f583994a4aa0e",
+            "name": "Wānaka"
+          }
+        ],
+        "code": "NZL.2.south",
+        "note": "2026 registered field published after January; January selection is a retrospective membership projection. Lower-tier memberships remain research; opening results absent.",
+        "rule": {
+          "calendar": "summer",
+          "closes": "08-29",
+          "legs": 2,
+          "opens": "03-21",
+          "provisional": true,
+          "size": 10
+        },
+        "season": "2026",
+        "sources": [
+          "https://www.nzfootball.co.nz/newsarticle/162811",
+          "https://www.nzfootball.co.nz/newsarticle/163883"
+        ],
+        "tier": 2,
+        "title": "Southern League"
+      },
+      "NZL.3.canterbury": {
+        "associationName": "New Zealand",
+        "clubs": [
+          {
+            "association": "NZL",
+            "id": "012bcc01f6b2c8187b7f",
+            "name": "Ferrymead Bays U20"
+          },
+          {
+            "association": "NZL",
+            "id": "4d8522a9f9a8ec5c92fe",
+            "name": "University of Canterbury"
+          },
+          {
+            "association": "NZL",
+            "id": "583732e8b3879b13d3fe",
+            "name": "Waimakariri United"
+          },
+          {
+            "association": "NZL",
+            "id": "8ae488dab0c78870376e",
+            "name": "Cashmere Technical Reserves"
+          },
+          {
+            "association": "NZL",
+            "id": "92ad7dbafd3c24effa31",
+            "name": "Selwyn United U20"
+          },
+          {
+            "association": "NZL",
+            "id": "9b7123b671d7e7fa5019",
+            "name": "Christchurch United U20"
+          },
+          {
+            "association": "NZL",
+            "id": "9c173782d1d1c78e579a",
+            "name": "Western"
+          },
+          {
+            "association": "NZL",
+            "id": "a13d846a8d12289e675b",
+            "name": "Halswell United"
+          },
+          {
+            "association": "NZL",
+            "id": "b58ff448f0fb3ddad485",
+            "name": "Nomads United Reserves"
+          },
+          {
+            "association": "NZL",
+            "id": "e619fe61981980ea5dfc",
+            "name": "Burwood"
+          }
+        ],
+        "code": "NZL.3.canterbury",
+        "note": "2026 registered field published after January; January selection is a retrospective membership projection. Lower-tier memberships remain research; opening results absent.",
+        "rule": {
+          "calendar": "summer",
+          "closes": "08-29",
+          "legs": 2,
+          "opens": "03-21",
+          "provisional": true,
+          "size": 10
+        },
+        "season": "2026",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Canterbury_Premiership_League",
+          "https://www.friendsoffootballnz.com/2026/04/02/new-world-premiership-24/",
+          "https://www.friendsoffootballnz.com/2025/09/12/promotion-play-offs-to-decide-wholl-go-up-to-next-seasons-southern-league/"
+        ],
+        "tier": 3,
+        "title": "Canterbury Premiership"
+      },
+      "NZL.3.central": {
+        "associationName": "New Zealand",
+        "clubs": [
+          {
+            "association": "NZL",
+            "id": "4028007ac04cdbe3686b",
+            "name": "Douglas Villa"
+          },
+          {
+            "association": "NZL",
+            "id": "49b53376e66ef2667730",
+            "name": "Seatoun"
+          },
+          {
+            "association": "NZL",
+            "id": "6a5d242ac778db1af433",
+            "name": "Wainuiomata"
+          },
+          {
+            "association": "NZL",
+            "id": "9faa655047f6468f1819",
+            "name": "Tawa"
+          },
+          {
+            "association": "NZL",
+            "id": "b5b159fd9665da929f04",
+            "name": "Lower Hutt City"
+          },
+          {
+            "association": "NZL",
+            "id": "bd0889f1c33b81d491bf",
+            "name": "Taradale"
+          },
+          {
+            "association": "NZL",
+            "id": "c411641e781196a31ea8",
+            "name": "Palmerston North United"
+          },
+          {
+            "association": "NZL",
+            "id": "c8b03948dd7a2348398d",
+            "name": "North Wellington"
+          },
+          {
+            "association": "NZL",
+            "id": "d156642070b838c77322",
+            "name": "Stop Out"
+          },
+          {
+            "association": "NZL",
+            "id": "d3673c24566532cea281",
+            "name": "Palmerston North Marist"
+          }
+        ],
+        "code": "NZL.3.central",
+        "note": "2026 registered field published after January; January selection is a retrospective membership projection. Lower-tier memberships remain research; opening results absent.",
+        "rule": {
+          "calendar": "summer",
+          "closes": "08-29",
+          "legs": 2,
+          "opens": "03-21",
+          "provisional": true,
+          "size": 10
+        },
+        "season": "2026",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Central_League_2_%28New_Zealand%29"
+        ],
+        "tier": 3,
+        "title": "Central League 2"
+      },
+      "NZL.3.nelson": {
+        "associationName": "New Zealand",
+        "clubs": [
+          {
+            "association": "NZL",
+            "id": "1232ba5211b83224c217",
+            "name": "Nelson Suburbs Reserves"
+          },
+          {
+            "association": "NZL",
+            "id": "4993ac44d6beee6a3992",
+            "name": "Golden Bay Mountain Goats"
+          },
+          {
+            "association": "NZL",
+            "id": "606d31f75de0220f1fdd",
+            "name": "Richmond"
+          },
+          {
+            "association": "NZL",
+            "id": "878bb5a8439c194b498e",
+            "name": "Tahuna FC"
+          },
+          {
+            "association": "NZL",
+            "id": "e98d59da2994606a8e13",
+            "name": "Rangers AFC"
+          },
+          {
+            "association": "NZL",
+            "id": "f235aaca72a88e9187f0",
+            "name": "FC Nelson"
+          }
+        ],
+        "code": "NZL.3.nelson",
+        "note": "2026 registered field published after January; January selection is a retrospective membership projection. Lower-tier memberships remain research; opening results absent.",
+        "rule": {
+          "calendar": "summer",
+          "closes": "08-29",
+          "legs": 2,
+          "opens": "03-21",
+          "provisional": true,
+          "size": 6
+        },
+        "season": "2026",
+        "sources": [
+          "https://www.sporty.co.nz/fcnelson/",
+          "https://marlboroughapp.co.nz/news/articles/6a791eb98fa48d4568327cfa"
+        ],
+        "tier": 3,
+        "title": "Nelson League"
+      },
+      "NZL.3.north": {
+        "associationName": "New Zealand",
+        "clubs": [
+          {
+            "association": "NZL",
+            "id": "0cd82e64994b12bcb12f",
+            "name": "Hamilton Wanderers"
+          },
+          {
+            "association": "NZL",
+            "id": "17d50a3551031c7166de",
+            "name": "North Shore United"
+          },
+          {
+            "association": "NZL",
+            "id": "330a93a5b2084ce432c1",
+            "name": "Hibiscus Coast"
+          },
+          {
+            "association": "NZL",
+            "id": "65d671d8cf4e2f05ffd1",
+            "name": "Ellerslie"
+          },
+          {
+            "association": "NZL",
+            "id": "755506a1125d49eba864",
+            "name": "Manurewa"
+          },
+          {
+            "association": "NZL",
+            "id": "81f1c4805d37ccd59f8d",
+            "name": "Cambridge"
+          },
+          {
+            "association": "NZL",
+            "id": "8b6df657699602da4bd1",
+            "name": "Taupo"
+          },
+          {
+            "association": "NZL",
+            "id": "9e927c2f872febefefa0",
+            "name": "Mount Albert-Ponsonby"
+          },
+          {
+            "association": "NZL",
+            "id": "ac7a218e4728ccb4b9a6",
+            "name": "Northern Rovers"
+          },
+          {
+            "association": "NZL",
+            "id": "ac7fbf0f5855ceffd747",
+            "name": "West Coast Rangers"
+          },
+          {
+            "association": "NZL",
+            "id": "ad367f585a6d26be0a51",
+            "name": "Onehunga Mangere United"
+          },
+          {
+            "association": "NZL",
+            "id": "b2e5d44ed08ea708a82e",
+            "name": "Takapuna"
+          }
+        ],
+        "code": "NZL.3.north",
+        "note": "2026 registered field published after January; January selection is a retrospective membership projection. Lower-tier memberships remain research; opening results absent.",
+        "rule": {
+          "calendar": "summer",
+          "closes": "08-29",
+          "legs": 2,
+          "opens": "03-21",
+          "provisional": true,
+          "size": 12
+        },
+        "season": "2026",
+        "sources": [
+          "https://en.wikipedia.org/wiki/NRFL_Championship"
+        ],
+        "tier": 3,
+        "title": "NRFL Championship"
+      },
+      "NZL.3.otago": {
+        "associationName": "New Zealand",
+        "clubs": [
+          {
+            "association": "NZL",
+            "id": "0ed47c6f01c475c0adf3",
+            "name": "Otago University"
+          },
+          {
+            "association": "NZL",
+            "id": "171171e98774873be36a",
+            "name": "Roslyn-Wakari"
+          },
+          {
+            "association": "NZL",
+            "id": "1e5f8938e98c83b4eb0c",
+            "name": "Old Boys"
+          },
+          {
+            "association": "NZL",
+            "id": "2c3ff73c9d362129e1c4",
+            "name": "Northern Reserves"
+          },
+          {
+            "association": "NZL",
+            "id": "5112dae6624a3051cf31",
+            "name": "Dunedin City Royals Reserves"
+          },
+          {
+            "association": "NZL",
+            "id": "6407a91edf1a89977a72",
+            "name": "Mosgiel"
+          },
+          {
+            "association": "NZL",
+            "id": "69b1647d18f98f1c5b2e",
+            "name": "Northern Hearts"
+          },
+          {
+            "association": "NZL",
+            "id": "97dc97fbcfc0278c8238",
+            "name": "Green Island"
+          },
+          {
+            "association": "NZL",
+            "id": "bbe49a07d64813adc214",
+            "name": "Queens Park"
+          }
+        ],
+        "code": "NZL.3.otago",
+        "note": "2026 registered field published after January; January selection is a retrospective membership projection. Lower-tier memberships remain research; opening results absent.",
+        "rule": {
+          "calendar": "summer",
+          "closes": "08-29",
+          "legs": 2,
+          "opens": "03-21",
+          "provisional": true,
+          "size": 9
+        },
+        "season": "2026",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Southern_Premier_League_%28New_Zealand%29",
+          "https://www.southernfootball.co.nz/competitions-1/comps-hide/federation-premierships"
+        ],
+        "tier": 3,
+        "title": "Southern Premier League"
+      },
+      "NZL.Cup": {
+        "associationName": "New Zealand",
+        "clubs": [
+          {
+            "association": "NZL",
+            "id": "0777027c8ea2a9daf682",
+            "name": "Upper Hutt City"
+          },
+          {
+            "association": "NZL",
+            "id": "0cd82e64994b12bcb12f",
+            "name": "Hamilton Wanderers"
+          },
+          {
+            "association": "NZL",
+            "id": "0ed47c6f01c475c0adf3",
+            "name": "Otago University"
+          },
+          {
+            "association": "NZL",
+            "id": "171171e98774873be36a",
+            "name": "Roslyn-Wakari"
+          },
+          {
+            "association": "NZL",
+            "id": "17d50a3551031c7166de",
+            "name": "North Shore United"
+          },
+          {
+            "association": "NZL",
+            "id": "1d26ec956306f11a5f7b",
+            "name": "Wellington Phoenix Reserves"
+          },
+          {
+            "association": "NZL",
+            "id": "1e5f8938e98c83b4eb0c",
+            "name": "Old Boys"
+          },
+          {
+            "association": "NZL",
+            "id": "1f5f735a5132ec961274",
+            "name": "FC Western"
+          },
+          {
+            "association": "NZL",
+            "id": "24755566c3b82d535635",
+            "name": "Fencibles United"
+          },
+          {
+            "association": "NZL",
+            "id": "29fc1cd91c4692a55a7e",
+            "name": "Western Suburbs"
+          },
+          {
+            "association": "NZL",
+            "id": "330a93a5b2084ce432c1",
+            "name": "Hibiscus Coast"
+          },
+          {
+            "association": "NZL",
+            "id": "3593435484c72b52d742",
+            "name": "Island Bay United"
+          },
+          {
+            "association": "NZL",
+            "id": "36b41ee03b0f118f4870",
+            "name": "Nelson Suburbs"
+          },
+          {
+            "association": "NZL",
+            "id": "3981c17982a4f437f45c",
+            "name": "Petone"
+          },
+          {
+            "association": "NZL",
+            "id": "4028007ac04cdbe3686b",
+            "name": "Douglas Villa"
+          },
+          {
+            "association": "NZL",
+            "id": "4993ac44d6beee6a3992",
+            "name": "Golden Bay Mountain Goats"
+          },
+          {
+            "association": "NZL",
+            "id": "49b53376e66ef2667730",
+            "name": "Seatoun"
+          },
+          {
+            "association": "NZL",
+            "id": "4d8522a9f9a8ec5c92fe",
+            "name": "University of Canterbury"
+          },
+          {
+            "association": "NZL",
+            "id": "4f887d729ee04cf329d1",
+            "name": "Coastal Spirit"
+          },
+          {
+            "association": "NZL",
+            "id": "583732e8b3879b13d3fe",
+            "name": "Waimakariri United"
+          },
+          {
+            "association": "NZL",
+            "id": "5b3c2b022e9357ddc863",
+            "name": "Eastern Suburbs"
+          },
+          {
+            "association": "NZL",
+            "id": "5e16af29c0e0a1e83a2b",
+            "name": "Melville United"
+          },
+          {
+            "association": "NZL",
+            "id": "606d31f75de0220f1fdd",
+            "name": "Richmond"
+          },
+          {
+            "association": "NZL",
+            "id": "6407a91edf1a89977a72",
+            "name": "Mosgiel"
+          },
+          {
+            "association": "NZL",
+            "id": "648f39a7bf0f5392f4bb",
+            "name": "Birkenhead United"
+          },
+          {
+            "association": "NZL",
+            "id": "65d671d8cf4e2f05ffd1",
+            "name": "Ellerslie"
+          },
+          {
+            "association": "NZL",
+            "id": "65dbcfb74d0d24de25c1",
+            "name": "Christchurch United"
+          },
+          {
+            "association": "NZL",
+            "id": "69b1647d18f98f1c5b2e",
+            "name": "Northern Hearts"
+          },
+          {
+            "association": "NZL",
+            "id": "6a5d242ac778db1af433",
+            "name": "Wainuiomata"
+          },
+          {
+            "association": "NZL",
+            "id": "700ddc308b7f0829a32a",
+            "name": "Dunedin City Royals"
+          },
+          {
+            "association": "NZL",
+            "id": "755506a1125d49eba864",
+            "name": "Manurewa"
+          },
+          {
+            "association": "NZL",
+            "id": "7b4bc11f215cbc1da7f8",
+            "name": "Bay Olympic"
+          },
+          {
+            "association": "NZL",
+            "id": "7d03336f59291e618be6",
+            "name": "Auckland City FC"
+          },
+          {
+            "association": "NZL",
+            "id": "81f1c4805d37ccd59f8d",
+            "name": "Cambridge"
+          },
+          {
+            "association": "NZL",
+            "id": "84b14a865dc941a1240d",
+            "name": "Waterside Karori"
+          },
+          {
+            "association": "NZL",
+            "id": "878bb5a8439c194b498e",
+            "name": "Tahuna FC"
+          },
+          {
+            "association": "NZL",
+            "id": "8a734c365628bc0658b7",
+            "name": "Northern"
+          },
+          {
+            "association": "NZL",
+            "id": "8b6df657699602da4bd1",
+            "name": "Taupo"
+          },
+          {
+            "association": "NZL",
+            "id": "924857cd3327497fe443",
+            "name": "Wellington Olympic"
+          },
+          {
+            "association": "NZL",
+            "id": "954f82acfce1222147e1",
+            "name": "Napier City Rovers"
+          },
+          {
+            "association": "NZL",
+            "id": "97dc97fbcfc0278c8238",
+            "name": "Green Island"
+          },
+          {
+            "association": "NZL",
+            "id": "9c173782d1d1c78e579a",
+            "name": "Western"
+          },
+          {
+            "association": "NZL",
+            "id": "9e927c2f872febefefa0",
+            "name": "Mount Albert-Ponsonby"
+          },
+          {
+            "association": "NZL",
+            "id": "9faa655047f6468f1819",
+            "name": "Tawa"
+          },
+          {
+            "association": "NZL",
+            "id": "a13d846a8d12289e675b",
+            "name": "Halswell United"
+          },
+          {
+            "association": "NZL",
+            "id": "ac7a218e4728ccb4b9a6",
+            "name": "Northern Rovers"
+          },
+          {
+            "association": "NZL",
+            "id": "ac7fbf0f5855ceffd747",
+            "name": "West Coast Rangers"
+          },
+          {
+            "association": "NZL",
+            "id": "ad1111a0506c30d08d1c",
+            "name": "Selwyn United"
+          },
+          {
+            "association": "NZL",
+            "id": "ad367f585a6d26be0a51",
+            "name": "Onehunga Mangere United"
+          },
+          {
+            "association": "NZL",
+            "id": "b2e5d44ed08ea708a82e",
+            "name": "Takapuna"
+          },
+          {
+            "association": "NZL",
+            "id": "b509f7be194366b19370",
+            "name": "Manukau United"
+          },
+          {
+            "association": "NZL",
+            "id": "b5b159fd9665da929f04",
+            "name": "Lower Hutt City"
+          },
+          {
+            "association": "NZL",
+            "id": "b8ecde5eb117cbb8255a",
+            "name": "Ferrymead Bays"
+          },
+          {
+            "association": "NZL",
+            "id": "bbe49a07d64813adc214",
+            "name": "Queens Park"
+          },
+          {
+            "association": "NZL",
+            "id": "bd0889f1c33b81d491bf",
+            "name": "Taradale"
+          },
+          {
+            "association": "NZL",
+            "id": "c1e0b4e79b6fc5ebca14",
+            "name": "Auckland FC Reserves"
+          },
+          {
+            "association": "NZL",
+            "id": "c40099c62b3906758207",
+            "name": "Tauranga City"
+          },
+          {
+            "association": "NZL",
+            "id": "c411641e781196a31ea8",
+            "name": "Palmerston North United"
+          },
+          {
+            "association": "NZL",
+            "id": "c8b03948dd7a2348398d",
+            "name": "North Wellington"
+          },
+          {
+            "association": "NZL",
+            "id": "d156642070b838c77322",
+            "name": "Stop Out"
+          },
+          {
+            "association": "NZL",
+            "id": "d3673c24566532cea281",
+            "name": "Palmerston North Marist"
+          },
+          {
+            "association": "NZL",
+            "id": "d4051bc8b7afac47d25d",
+            "name": "Nomads United"
+          },
+          {
+            "association": "NZL",
+            "id": "d656919cc005bdd134c7",
+            "name": "Cashmere Technical"
+          },
+          {
+            "association": "NZL",
+            "id": "de9b1022d270be466081",
+            "name": "Western Springs"
+          },
+          {
+            "association": "NZL",
+            "id": "e1dbbf7f583994a4aa0e",
+            "name": "Wānaka"
+          },
+          {
+            "association": "NZL",
+            "id": "e2a38e394374c32d517e",
+            "name": "East Coast Bays"
+          },
+          {
+            "association": "NZL",
+            "id": "e619fe61981980ea5dfc",
+            "name": "Burwood"
+          },
+          {
+            "association": "NZL",
+            "id": "e8688f814b5fa79dd3e4",
+            "name": "Auckland United"
+          },
+          {
+            "association": "NZL",
+            "id": "e98d59da2994606a8e13",
+            "name": "Rangers AFC"
+          },
+          {
+            "association": "NZL",
+            "id": "ea387f1f3a875bcf7706",
+            "name": "South Auckland Rangers"
+          },
+          {
+            "association": "NZL",
+            "id": "f1a0f05c4515effe311f",
+            "name": "Miramar Rangers"
+          },
+          {
+            "association": "NZL",
+            "id": "f235aaca72a88e9187f0",
+            "name": "FC Nelson"
+          }
+        ],
+        "code": "NZL.Cup",
+        "note": "July draw confirmed June 17; earlier rounds omitted. Future cup draws from available senior entrants; preliminary rounds and region restrictions provisional.",
+        "season": "2026",
+        "sources": [
+          "https://www.nzfootball.co.nz/newsarticle/166980",
+          "https://www.nzfootball.co.nz/newsarticle/165169",
+          "https://www.nzfootball.co.nz/newsarticle/166427"
+        ],
+        "tier": null,
+        "title": "Chatham Cup"
+      }
+    },
+    "2026-07-01": {
+      "NZL.1": {
+        "associationName": "New Zealand",
+        "clubs": [
+          {
+            "association": "NZL",
+            "id": "24755566c3b82d535635",
+            "name": "Fencibles United"
+          },
+          {
+            "association": "NZL",
+            "id": "5b3c2b022e9357ddc863",
+            "name": "Eastern Suburbs"
+          },
+          {
+            "association": "NZL",
+            "id": "5e16af29c0e0a1e83a2b",
+            "name": "Melville United"
+          },
+          {
+            "association": "NZL",
+            "id": "648f39a7bf0f5392f4bb",
+            "name": "Birkenhead United"
+          },
+          {
+            "association": "NZL",
+            "id": "7b4bc11f215cbc1da7f8",
+            "name": "Bay Olympic"
+          },
+          {
+            "association": "NZL",
+            "id": "7d03336f59291e618be6",
+            "name": "Auckland City FC"
+          },
+          {
+            "association": "NZL",
+            "id": "b509f7be194366b19370",
+            "name": "Manukau United"
+          },
+          {
+            "association": "NZL",
+            "id": "c1e0b4e79b6fc5ebca14",
+            "name": "Auckland FC Reserves"
+          },
+          {
+            "association": "NZL",
+            "id": "c40099c62b3906758207",
+            "name": "Tauranga City"
+          },
+          {
+            "association": "NZL",
+            "id": "de9b1022d270be466081",
+            "name": "Western Springs"
+          },
+          {
+            "association": "NZL",
+            "id": "e2a38e394374c32d517e",
+            "name": "East Coast Bays"
+          },
+          {
+            "association": "NZL",
+            "id": "e8688f814b5fa79dd3e4",
+            "name": "Auckland United"
+          },
+          {
+            "association": "NZL",
+            "id": "0777027c8ea2a9daf682",
+            "name": "Upper Hutt City"
+          },
+          {
+            "association": "NZL",
+            "id": "1d26ec956306f11a5f7b",
+            "name": "Wellington Phoenix Reserves"
+          },
+          {
+            "association": "NZL",
+            "id": "1f5f735a5132ec961274",
+            "name": "FC Western"
+          },
+          {
+            "association": "NZL",
+            "id": "29fc1cd91c4692a55a7e",
+            "name": "Western Suburbs"
+          },
+          {
+            "association": "NZL",
+            "id": "3593435484c72b52d742",
+            "name": "Island Bay United"
+          },
+          {
+            "association": "NZL",
+            "id": "3981c17982a4f437f45c",
+            "name": "Petone"
+          },
+          {
+            "association": "NZL",
+            "id": "84b14a865dc941a1240d",
+            "name": "Waterside Karori"
+          },
+          {
+            "association": "NZL",
+            "id": "924857cd3327497fe443",
+            "name": "Wellington Olympic"
+          },
+          {
+            "association": "NZL",
+            "id": "954f82acfce1222147e1",
+            "name": "Napier City Rovers"
+          },
+          {
+            "association": "NZL",
+            "id": "f1a0f05c4515effe311f",
+            "name": "Miramar Rangers"
+          },
+          {
+            "association": "NZL",
+            "id": "36b41ee03b0f118f4870",
+            "name": "Nelson Suburbs"
+          },
+          {
+            "association": "NZL",
+            "id": "4f887d729ee04cf329d1",
+            "name": "Coastal Spirit"
+          },
+          {
+            "association": "NZL",
+            "id": "65dbcfb74d0d24de25c1",
+            "name": "Christchurch United"
+          },
+          {
+            "association": "NZL",
+            "id": "700ddc308b7f0829a32a",
+            "name": "Dunedin City Royals"
+          },
+          {
+            "association": "NZL",
+            "id": "8a734c365628bc0658b7",
+            "name": "Northern"
+          },
+          {
+            "association": "NZL",
+            "id": "ad1111a0506c30d08d1c",
+            "name": "Selwyn United"
+          },
+          {
+            "association": "NZL",
+            "id": "b8ecde5eb117cbb8255a",
+            "name": "Ferrymead Bays"
+          },
+          {
+            "association": "NZL",
+            "id": "d4051bc8b7afac47d25d",
+            "name": "Nomads United"
+          },
+          {
+            "association": "NZL",
+            "id": "d656919cc005bdd134c7",
+            "name": "Cashmere Technical"
+          },
+          {
+            "association": "NZL",
+            "id": "e1dbbf7f583994a4aa0e",
+            "name": "Wānaka"
+          }
+        ],
+        "code": "NZL.1",
+        "note": "Candidate field from regional leagues. 2026 qualifiers are decided by simulation. 2027 weighted transition is prospective.",
+        "rule": {
+          "calendar": "summer",
+          "closes": "12-05",
+          "legs": 1,
+          "opens": "09-26",
+          "provisional": true,
+          "size": 11
+        },
+        "season": "2026",
+        "sources": [
+          "https://www.nzfootball.co.nz/newsarticle/162811",
+          "https://www.nzfootball.co.nz/newsarticle/163883",
+          "https://www.nzfootball.co.nz/newsarticle/168426",
+          "https://www.nzfootball.co.nz/newsarticle/168440",
+          "https://en.wikipedia.org/wiki/2027_New_Zealand_National_League",
+          "https://rsssf.org/tablesn/nz2022.html",
+          "https://rsssf.org/tablesn/nz2023.html"
+        ],
+        "tier": 1,
+        "title": "National League Championship"
+      },
+      "NZL.2.central": {
+        "associationName": "New Zealand",
+        "clubs": [
+          {
+            "association": "NZL",
+            "id": "0777027c8ea2a9daf682",
+            "name": "Upper Hutt City"
+          },
+          {
+            "association": "NZL",
+            "id": "1d26ec956306f11a5f7b",
+            "name": "Wellington Phoenix Reserves"
+          },
+          {
+            "association": "NZL",
+            "id": "1f5f735a5132ec961274",
+            "name": "FC Western"
+          },
+          {
+            "association": "NZL",
+            "id": "29fc1cd91c4692a55a7e",
+            "name": "Western Suburbs"
+          },
+          {
+            "association": "NZL",
+            "id": "3593435484c72b52d742",
+            "name": "Island Bay United"
+          },
+          {
+            "association": "NZL",
+            "id": "3981c17982a4f437f45c",
+            "name": "Petone"
+          },
+          {
+            "association": "NZL",
+            "id": "84b14a865dc941a1240d",
+            "name": "Waterside Karori"
+          },
+          {
+            "association": "NZL",
+            "id": "924857cd3327497fe443",
+            "name": "Wellington Olympic"
+          },
+          {
+            "association": "NZL",
+            "id": "954f82acfce1222147e1",
+            "name": "Napier City Rovers"
+          },
+          {
+            "association": "NZL",
+            "id": "f1a0f05c4515effe311f",
+            "name": "Miramar Rangers"
+          }
+        ],
+        "code": "NZL.2.central",
+        "note": "July opening membership; lower-tier results unavailable.",
+        "results": [
+          {
+            "ag": 1,
+            "away": "924857cd3327497fe443",
+            "counts": true,
+            "date": "2026-03-28",
+            "hg": 1,
+            "home": "f1a0f05c4515effe311f",
+            "id": "46e9a6ff9a6bbea0c972"
+          },
+          {
+            "ag": 2,
+            "away": "0777027c8ea2a9daf682",
+            "counts": true,
+            "date": "2026-03-28",
+            "hg": 0,
+            "home": "3981c17982a4f437f45c",
+            "id": "a61b382c337df4377c3c"
+          },
+          {
+            "ag": 0,
+            "away": "84b14a865dc941a1240d",
+            "counts": true,
+            "date": "2026-03-28",
+            "hg": 4,
+            "home": "3593435484c72b52d742",
+            "id": "673cac4dd272db532dd5"
+          },
+          {
+            "ag": 0,
+            "away": "29fc1cd91c4692a55a7e",
+            "counts": true,
+            "date": "2026-03-29",
+            "hg": 0,
+            "home": "954f82acfce1222147e1",
+            "id": "490829a7b083eb12a30c"
+          },
+          {
+            "ag": 0,
+            "away": "1f5f735a5132ec961274",
+            "counts": true,
+            "date": "2026-04-04",
+            "hg": 3,
+            "home": "29fc1cd91c4692a55a7e",
+            "id": "fce7f2d2e12aee266790"
+          },
+          {
+            "ag": 3,
+            "away": "954f82acfce1222147e1",
+            "counts": true,
+            "date": "2026-04-04",
+            "hg": 0,
+            "home": "924857cd3327497fe443",
+            "id": "266d208b8a38414ccd2b"
+          },
+          {
+            "ag": 2,
+            "away": "0777027c8ea2a9daf682",
+            "counts": true,
+            "date": "2026-04-04",
+            "hg": 1,
+            "home": "84b14a865dc941a1240d",
+            "id": "b70de79813d4a47486ca"
+          },
+          {
+            "ag": 1,
+            "away": "3981c17982a4f437f45c",
+            "counts": true,
+            "date": "2026-04-04",
+            "hg": 1,
+            "home": "1d26ec956306f11a5f7b",
+            "id": "6eddbe3a3d6401dd12b5"
+          },
+          {
+            "ag": 2,
+            "away": "f1a0f05c4515effe311f",
+            "counts": true,
+            "date": "2026-04-04",
+            "hg": 0,
+            "home": "3593435484c72b52d742",
+            "id": "770e4fe94a02675688a4"
+          },
+          {
+            "ag": 1,
+            "away": "924857cd3327497fe443",
+            "counts": true,
+            "date": "2026-04-11",
+            "hg": 0,
+            "home": "29fc1cd91c4692a55a7e",
+            "id": "7f240053569062893fdb"
+          },
+          {
+            "ag": 0,
+            "away": "1f5f735a5132ec961274",
+            "counts": true,
+            "date": "2026-04-11",
+            "hg": 5,
+            "home": "3981c17982a4f437f45c",
+            "id": "cbae5365379c85ba2772"
+          },
+          {
+            "ag": 0,
+            "away": "0777027c8ea2a9daf682",
+            "counts": true,
+            "date": "2026-04-11",
+            "hg": 2,
+            "home": "f1a0f05c4515effe311f",
+            "id": "7dea6cfa791f9ace49ff"
+          },
+          {
+            "ag": 3,
+            "away": "1d26ec956306f11a5f7b",
+            "counts": true,
+            "date": "2026-04-11",
+            "hg": 1,
+            "home": "84b14a865dc941a1240d",
+            "id": "1f200bde99f1f96bdab5"
+          },
+          {
+            "ag": 2,
+            "away": "954f82acfce1222147e1",
+            "counts": true,
+            "date": "2026-04-18",
+            "hg": 0,
+            "home": "0777027c8ea2a9daf682",
+            "id": "adc781f20ac1d2a37b4e"
+          },
+          {
+            "ag": 1,
+            "away": "f1a0f05c4515effe311f",
+            "counts": true,
+            "date": "2026-04-18",
+            "hg": 0,
+            "home": "1d26ec956306f11a5f7b",
+            "id": "71a64e4cdacbed75c794"
+          },
+          {
+            "ag": 1,
+            "away": "84b14a865dc941a1240d",
+            "counts": true,
+            "date": "2026-04-18",
+            "hg": 2,
+            "home": "3981c17982a4f437f45c",
+            "id": "7813a69978aa6c8fde72"
+          },
+          {
+            "ag": 6,
+            "away": "29fc1cd91c4692a55a7e",
+            "counts": true,
+            "date": "2026-04-18",
+            "hg": 0,
+            "home": "3593435484c72b52d742",
+            "id": "4d3e738af08622ca873d"
+          },
+          {
+            "ag": 4,
+            "away": "924857cd3327497fe443",
+            "counts": true,
+            "date": "2026-04-19",
+            "hg": 0,
+            "home": "1f5f735a5132ec961274",
+            "id": "ad2d21294fb5df228988"
+          },
+          {
+            "ag": 0,
+            "away": "1f5f735a5132ec961274",
+            "counts": true,
+            "date": "2026-04-25",
+            "hg": 1,
+            "home": "84b14a865dc941a1240d",
+            "id": "5c43f99f770119c157a1"
+          },
+          {
+            "ag": 1,
+            "away": "0777027c8ea2a9daf682",
+            "counts": true,
+            "date": "2026-04-25",
+            "hg": 2,
+            "home": "29fc1cd91c4692a55a7e",
+            "id": "b5ab0e34df892968b1f0"
+          },
+          {
+            "ag": 1,
+            "away": "3981c17982a4f437f45c",
+            "counts": true,
+            "date": "2026-04-25",
+            "hg": 4,
+            "home": "f1a0f05c4515effe311f",
+            "id": "a7d22a8f32f2bb793f20"
+          },
+          {
+            "ag": 1,
+            "away": "3593435484c72b52d742",
+            "counts": true,
+            "date": "2026-04-25",
+            "hg": 5,
+            "home": "924857cd3327497fe443",
+            "id": "fb68f9ae0c69c4a57581"
+          },
+          {
+            "ag": 1,
+            "away": "1d26ec956306f11a5f7b",
+            "counts": true,
+            "date": "2026-04-26",
+            "hg": 2,
+            "home": "954f82acfce1222147e1",
+            "id": "e9f59959e232e7fc9e35"
+          },
+          {
+            "ag": 0,
+            "away": "1d26ec956306f11a5f7b",
+            "counts": true,
+            "date": "2026-05-02",
+            "hg": 1,
+            "home": "29fc1cd91c4692a55a7e",
+            "id": "8e522e61fd970e20d426"
+          },
+          {
+            "ag": 1,
+            "away": "954f82acfce1222147e1",
+            "counts": true,
+            "date": "2026-05-02",
+            "hg": 0,
+            "home": "3981c17982a4f437f45c",
+            "id": "8706479d1d47b1693199"
+          },
+          {
+            "ag": 6,
+            "away": "f1a0f05c4515effe311f",
+            "counts": true,
+            "date": "2026-05-02",
+            "hg": 0,
+            "home": "84b14a865dc941a1240d",
+            "id": "f29abc810eb459311c05"
+          },
+          {
+            "ag": 6,
+            "away": "924857cd3327497fe443",
+            "counts": true,
+            "date": "2026-05-02",
+            "hg": 1,
+            "home": "0777027c8ea2a9daf682",
+            "id": "680da3bec3127fdd654c"
+          },
+          {
+            "ag": 5,
+            "away": "3593435484c72b52d742",
+            "counts": true,
+            "date": "2026-05-03",
+            "hg": 0,
+            "home": "1f5f735a5132ec961274",
+            "id": "0ea8a06da7463c170368"
+          },
+          {
+            "ag": 0,
+            "away": "3981c17982a4f437f45c",
+            "counts": true,
+            "date": "2026-05-09",
+            "hg": 1,
+            "home": "29fc1cd91c4692a55a7e",
+            "id": "44c5d19a713f344e3bd4"
+          },
+          {
+            "ag": 4,
+            "away": "3593435484c72b52d742",
+            "counts": true,
+            "date": "2026-05-09",
+            "hg": 1,
+            "home": "0777027c8ea2a9daf682",
+            "id": "5530751f8bcff6f64a76"
+          },
+          {
+            "ag": 1,
+            "away": "1d26ec956306f11a5f7b",
+            "counts": true,
+            "date": "2026-05-09",
+            "hg": 3,
+            "home": "924857cd3327497fe443",
+            "id": "7f5719f39e8590effd4c"
+          },
+          {
+            "ag": 0,
+            "away": "84b14a865dc941a1240d",
+            "counts": true,
+            "date": "2026-05-10",
+            "hg": 5,
+            "home": "954f82acfce1222147e1",
+            "id": "717b0719e4478f144ce0"
+          },
+          {
+            "ag": 3,
+            "away": "f1a0f05c4515effe311f",
+            "counts": true,
+            "date": "2026-05-10",
+            "hg": 1,
+            "home": "1f5f735a5132ec961274",
+            "id": "730b6c5f4105b41b1abc"
+          },
+          {
+            "ag": 1,
+            "away": "954f82acfce1222147e1",
+            "counts": true,
+            "date": "2026-05-16",
+            "hg": 2,
+            "home": "f1a0f05c4515effe311f",
+            "id": "7ca1e257b645d9fee843"
+          },
+          {
+            "ag": 2,
+            "away": "29fc1cd91c4692a55a7e",
+            "counts": true,
+            "date": "2026-05-16",
+            "hg": 2,
+            "home": "84b14a865dc941a1240d",
+            "id": "55c2339132adc9879793"
+          },
+          {
+            "ag": 1,
+            "away": "3593435484c72b52d742",
+            "counts": true,
+            "date": "2026-05-16",
+            "hg": 3,
+            "home": "1d26ec956306f11a5f7b",
+            "id": "9358e81beae8c02e5eab"
+          },
+          {
+            "ag": 1,
+            "away": "3981c17982a4f437f45c",
+            "counts": true,
+            "date": "2026-05-16",
+            "hg": 5,
+            "home": "924857cd3327497fe443",
+            "id": "484ee50e1c6708a4ecd0"
+          },
+          {
+            "ag": 4,
+            "away": "0777027c8ea2a9daf682",
+            "counts": true,
+            "date": "2026-05-17",
+            "hg": 1,
+            "home": "1f5f735a5132ec961274",
+            "id": "04c70909afeea57a2096"
+          },
+          {
+            "ag": 0,
+            "away": "f1a0f05c4515effe311f",
+            "counts": true,
+            "date": "2026-05-23",
+            "hg": 1,
+            "home": "29fc1cd91c4692a55a7e",
+            "id": "a0b6158b4b28d6161a9c"
+          },
+          {
+            "ag": 3,
+            "away": "924857cd3327497fe443",
+            "counts": true,
+            "date": "2026-05-23",
+            "hg": 0,
+            "home": "84b14a865dc941a1240d",
+            "id": "9e8a5932d36c564206b6"
+          },
+          {
+            "ag": 0,
+            "away": "1d26ec956306f11a5f7b",
+            "counts": true,
+            "date": "2026-05-23",
+            "hg": 1,
+            "home": "0777027c8ea2a9daf682",
+            "id": "718e7f2f7eae1ccb18b9"
+          },
+          {
+            "ag": 1,
+            "away": "1f5f735a5132ec961274",
+            "counts": true,
+            "date": "2026-05-24",
+            "hg": 6,
+            "home": "954f82acfce1222147e1",
+            "id": "d1aaedbb9516b4154410"
+          },
+          {
+            "ag": 0,
+            "away": "3981c17982a4f437f45c",
+            "counts": true,
+            "date": "2026-05-24",
+            "hg": 2,
+            "home": "3593435484c72b52d742",
+            "id": "1094f75967a4de09e328"
+          },
+          {
+            "ag": 0,
+            "away": "3593435484c72b52d742",
+            "counts": true,
+            "date": "2026-05-30",
+            "hg": 3,
+            "home": "954f82acfce1222147e1",
+            "id": "4886301f7260826f3840"
+          },
+          {
+            "ag": 3,
+            "away": "954f82acfce1222147e1",
+            "counts": true,
+            "date": "2026-06-06",
+            "hg": 3,
+            "home": "29fc1cd91c4692a55a7e",
+            "id": "32fb47e4aa09b6140bde"
+          },
+          {
+            "ag": 0,
+            "away": "3593435484c72b52d742",
+            "counts": true,
+            "date": "2026-06-06",
+            "hg": 4,
+            "home": "84b14a865dc941a1240d",
+            "id": "d4532b44b1e84a5d9f2e"
+          },
+          {
+            "ag": 0,
+            "away": "3981c17982a4f437f45c",
+            "counts": true,
+            "date": "2026-06-06",
+            "hg": 2,
+            "home": "0777027c8ea2a9daf682",
+            "id": "de1bd9a23ce29ef79666"
+          },
+          {
+            "ag": 1,
+            "away": "f1a0f05c4515effe311f",
+            "counts": true,
+            "date": "2026-06-06",
+            "hg": 1,
+            "home": "924857cd3327497fe443",
+            "id": "79b7f36c0fcfe2c8a40e"
+          },
+          {
+            "ag": 1,
+            "away": "1d26ec956306f11a5f7b",
+            "counts": true,
+            "date": "2026-06-07",
+            "hg": 2,
+            "home": "1f5f735a5132ec961274",
+            "id": "fee9f166909aa89c0f65"
+          },
+          {
+            "ag": 1,
+            "away": "954f82acfce1222147e1",
+            "counts": true,
+            "date": "2026-06-20",
+            "hg": 0,
+            "home": "3593435484c72b52d742",
+            "id": "26fe45bf4e25601a3ee5"
+          },
+          {
+            "ag": 3,
+            "away": "f1a0f05c4515effe311f",
+            "counts": true,
+            "date": "2026-06-20",
+            "hg": 2,
+            "home": "0777027c8ea2a9daf682",
+            "id": "485d73d55905569cea56"
+          },
+          {
+            "ag": 1,
+            "away": "29fc1cd91c4692a55a7e",
+            "counts": true,
+            "date": "2026-06-20",
+            "hg": 2,
+            "home": "924857cd3327497fe443",
+            "id": "25194bda624e500f8dd7"
+          },
+          {
+            "ag": 0,
+            "away": "84b14a865dc941a1240d",
+            "counts": true,
+            "date": "2026-06-20",
+            "hg": 0,
+            "home": "1d26ec956306f11a5f7b",
+            "id": "4b40be2384dcf7352a92"
+          },
+          {
+            "ag": 2,
+            "away": "3981c17982a4f437f45c",
+            "counts": true,
+            "date": "2026-06-21",
+            "hg": 1,
+            "home": "1f5f735a5132ec961274",
+            "id": "99fa07b040588029bfd4"
+          },
+          {
+            "ag": 2,
+            "away": "3593435484c72b52d742",
+            "counts": true,
+            "date": "2026-06-27",
+            "hg": 4,
+            "home": "f1a0f05c4515effe311f",
+            "id": "f1edfb2f2677f08a7a9f"
+          },
+          {
+            "ag": 1,
+            "away": "1d26ec956306f11a5f7b",
+            "counts": true,
+            "date": "2026-06-27",
+            "hg": 1,
+            "home": "3981c17982a4f437f45c",
+            "id": "9a9300c793a5cee42fe9"
+          },
+          {
+            "ag": 0,
+            "away": "84b14a865dc941a1240d",
+            "counts": true,
+            "date": "2026-06-27",
+            "hg": 6,
+            "home": "0777027c8ea2a9daf682",
+            "id": "4e53e7e69142b5dbde8c"
+          },
+          {
+            "ag": 1,
+            "away": "29fc1cd91c4692a55a7e",
+            "counts": true,
+            "date": "2026-06-28",
+            "hg": 1,
+            "home": "1f5f735a5132ec961274",
+            "id": "7cbedd54db8fed307f0f"
+          },
+          {
+            "ag": 2,
+            "away": "924857cd3327497fe443",
+            "counts": true,
+            "date": "2026-06-28",
+            "hg": 3,
+            "home": "954f82acfce1222147e1",
+            "id": "fad4c5ef7ae6beca80ae"
+          }
+        ],
+        "rule": {
+          "calendar": "summer",
+          "closes": "08-29",
+          "legs": 2,
+          "opens": "03-28",
+          "provisional": true,
+          "size": 10
+        },
+        "season": "2026",
+        "sources": [
+          "https://www.nzfootball.co.nz/newsarticle/162811",
+          "https://www.nzfootball.co.nz/newsarticle/163883",
+          "https://www.friendsoffootballnz.com/2026/03/30/catching-up-after-the-weekend-here-are-the-top-results-and-all-on-one-page-109/",
+          "https://www.friendsoffootballnz.com/2026/04/07/catching-up-after-the-weekend-here-are-the-top-results-and-all-on-one-page-110/",
+          "https://www.friendsoffootballnz.com/2026/04/13/catching-up-after-the-weekend-here-are-the-top-results-and-all-on-one-page-111/",
+          "https://www.friendsoffootballnz.com/2026/04/20/catching-up-after-the-weekend-here-are-the-top-results-and-all-on-one-page-112/",
+          "https://www.friendsoffootballnz.com/2026/04/27/catching-up-after-the-weekend-here-are-the-top-results-and-all-on-one-page-113/",
+          "https://www.friendsoffootballnz.com/2026/05/03/catching-up-after-the-weekend-here-are-the-top-results-and-all-on-one-page-114/",
+          "https://www.friendsoffootballnz.com/2026/05/11/catching-up-after-the-weekend-here-are-the-top-results-and-all-on-one-page-115/",
+          "https://www.friendsoffootballnz.com/2026/05/17/catching-up-after-the-weekend-here-are-the-top-results-and-all-on-one-page-116/",
+          "https://www.friendsoffootballnz.com/2026/05/26/catching-up-after-the-weekend-here-are-the-top-results-and-all-on-one-page-117/",
+          "https://www.friendsoffootballnz.com/2026/06/02/catching-up-after-the-weekend-here-are-the-top-results-and-all-on-one-page-118/",
+          "https://www.friendsoffootballnz.com/2026/06/07/catching-up-after-the-weekend-here-are-the-top-results-and-all-on-one-page-119/",
+          "https://www.friendsoffootballnz.com/2026/06/21/catching-up-after-the-weekend-here-are-the-top-results-and-all-on-one-page-120/",
+          "https://www.friendsoffootballnz.com/2026/06/27/results-saturdays-winners-scorers-and-latest-league-tables-89/",
+          "https://www.friendsoffootballnz.com/2026/06/28/results-sundays-winners-scorers-and-latest-league-tables-94/"
+        ],
+        "tier": 2,
+        "title": "Central League"
+      },
+      "NZL.2.north": {
+        "associationName": "New Zealand",
+        "clubs": [
+          {
+            "association": "NZL",
+            "id": "24755566c3b82d535635",
+            "name": "Fencibles United"
+          },
+          {
+            "association": "NZL",
+            "id": "5b3c2b022e9357ddc863",
+            "name": "Eastern Suburbs"
+          },
+          {
+            "association": "NZL",
+            "id": "5e16af29c0e0a1e83a2b",
+            "name": "Melville United"
+          },
+          {
+            "association": "NZL",
+            "id": "648f39a7bf0f5392f4bb",
+            "name": "Birkenhead United"
+          },
+          {
+            "association": "NZL",
+            "id": "7b4bc11f215cbc1da7f8",
+            "name": "Bay Olympic"
+          },
+          {
+            "association": "NZL",
+            "id": "7d03336f59291e618be6",
+            "name": "Auckland City FC"
+          },
+          {
+            "association": "NZL",
+            "id": "b509f7be194366b19370",
+            "name": "Manukau United"
+          },
+          {
+            "association": "NZL",
+            "id": "c1e0b4e79b6fc5ebca14",
+            "name": "Auckland FC Reserves"
+          },
+          {
+            "association": "NZL",
+            "id": "c40099c62b3906758207",
+            "name": "Tauranga City"
+          },
+          {
+            "association": "NZL",
+            "id": "de9b1022d270be466081",
+            "name": "Western Springs"
+          },
+          {
+            "association": "NZL",
+            "id": "e2a38e394374c32d517e",
+            "name": "East Coast Bays"
+          },
+          {
+            "association": "NZL",
+            "id": "e8688f814b5fa79dd3e4",
+            "name": "Auckland United"
+          }
+        ],
+        "code": "NZL.2.north",
+        "note": "July opening membership; lower-tier results unavailable.",
+        "results": [
+          {
+            "ag": 0,
+            "away": "e2a38e394374c32d517e",
+            "counts": true,
+            "date": "2026-03-21",
+            "hg": 0,
+            "home": "c40099c62b3906758207",
+            "id": "dda1917b3d7fc85313d9"
+          },
+          {
+            "ag": 3,
+            "away": "7d03336f59291e618be6",
+            "counts": true,
+            "date": "2026-03-21",
+            "hg": 0,
+            "home": "de9b1022d270be466081",
+            "id": "a3e8fa9d6972da861eb9"
+          },
+          {
+            "ag": 0,
+            "away": "7b4bc11f215cbc1da7f8",
+            "counts": true,
+            "date": "2026-03-21",
+            "hg": 2,
+            "home": "24755566c3b82d535635",
+            "id": "be53bb3fe2528e7bae24"
+          },
+          {
+            "ag": 4,
+            "away": "e8688f814b5fa79dd3e4",
+            "counts": true,
+            "date": "2026-03-21",
+            "hg": 1,
+            "home": "5e16af29c0e0a1e83a2b",
+            "id": "486bb609eb14bbdb0ad5"
+          },
+          {
+            "ag": 1,
+            "away": "5b3c2b022e9357ddc863",
+            "counts": true,
+            "date": "2026-03-22",
+            "hg": 2,
+            "home": "648f39a7bf0f5392f4bb",
+            "id": "4dd1fa66fbb41576d4b1"
+          },
+          {
+            "ag": 2,
+            "away": "c1e0b4e79b6fc5ebca14",
+            "counts": true,
+            "date": "2026-03-22",
+            "hg": 1,
+            "home": "b509f7be194366b19370",
+            "id": "beba0d4ff0b2410f31c2"
+          },
+          {
+            "ag": 4,
+            "away": "5e16af29c0e0a1e83a2b",
+            "counts": true,
+            "date": "2026-03-28",
+            "hg": 1,
+            "home": "c40099c62b3906758207",
+            "id": "62c147c22c32d230828f"
+          },
+          {
+            "ag": 4,
+            "away": "de9b1022d270be466081",
+            "counts": true,
+            "date": "2026-03-28",
+            "hg": 3,
+            "home": "7b4bc11f215cbc1da7f8",
+            "id": "3d28e8adabe91d321937"
+          },
+          {
+            "ag": 2,
+            "away": "648f39a7bf0f5392f4bb",
+            "counts": true,
+            "date": "2026-03-28",
+            "hg": 2,
+            "home": "e2a38e394374c32d517e",
+            "id": "652db085075bd9c5ce49"
+          },
+          {
+            "ag": 1,
+            "away": "5b3c2b022e9357ddc863",
+            "counts": true,
+            "date": "2026-03-28",
+            "hg": 0,
+            "home": "7d03336f59291e618be6",
+            "id": "562ea8a2dee7792778cb"
+          },
+          {
+            "ag": 3,
+            "away": "c1e0b4e79b6fc5ebca14",
+            "counts": true,
+            "date": "2026-03-28",
+            "hg": 3,
+            "home": "e8688f814b5fa79dd3e4",
+            "id": "a50798ec6d50f243a9bb"
+          },
+          {
+            "ag": 0,
+            "away": "b509f7be194366b19370",
+            "counts": true,
+            "date": "2026-03-28",
+            "hg": 4,
+            "home": "24755566c3b82d535635",
+            "id": "cf07a7e3b6a3cd87dba7"
+          },
+          {
+            "ag": 1,
+            "away": "5e16af29c0e0a1e83a2b",
+            "counts": true,
+            "date": "2026-04-03",
+            "hg": 7,
+            "home": "24755566c3b82d535635",
+            "id": "ed7d75dc6a1d5f1f87b5"
+          },
+          {
+            "ag": 0,
+            "away": "b509f7be194366b19370",
+            "counts": true,
+            "date": "2026-04-03",
+            "hg": 3,
+            "home": "e2a38e394374c32d517e",
+            "id": "4229e3c42bd3659cabd5"
+          },
+          {
+            "ag": 0,
+            "away": "c40099c62b3906758207",
+            "counts": true,
+            "date": "2026-04-03",
+            "hg": 1,
+            "home": "7b4bc11f215cbc1da7f8",
+            "id": "8288b580ad57ebf1e91b"
+          },
+          {
+            "ag": 1,
+            "away": "648f39a7bf0f5392f4bb",
+            "counts": true,
+            "date": "2026-04-03",
+            "hg": 0,
+            "home": "7d03336f59291e618be6",
+            "id": "5ca363de71014a4156d4"
+          },
+          {
+            "ag": 0,
+            "away": "e8688f814b5fa79dd3e4",
+            "counts": true,
+            "date": "2026-04-03",
+            "hg": 0,
+            "home": "5b3c2b022e9357ddc863",
+            "id": "9061928b2b385d249873"
+          },
+          {
+            "ag": 1,
+            "away": "c1e0b4e79b6fc5ebca14",
+            "counts": true,
+            "date": "2026-04-03",
+            "hg": 1,
+            "home": "de9b1022d270be466081",
+            "id": "7c7f9c8680c800a52a76"
+          },
+          {
+            "ag": 2,
+            "away": "24755566c3b82d535635",
+            "counts": true,
+            "date": "2026-04-06",
+            "hg": 5,
+            "home": "c40099c62b3906758207",
+            "id": "bd14447222f8b8cf834d"
+          },
+          {
+            "ag": 0,
+            "away": "7d03336f59291e618be6",
+            "counts": true,
+            "date": "2026-04-06",
+            "hg": 1,
+            "home": "e8688f814b5fa79dd3e4",
+            "id": "4ec2ba06b7d5db3c3d1f"
+          },
+          {
+            "ag": 0,
+            "away": "c1e0b4e79b6fc5ebca14",
+            "counts": true,
+            "date": "2026-04-06",
+            "hg": 2,
+            "home": "648f39a7bf0f5392f4bb",
+            "id": "ab02a9cab38afa3c8709"
+          },
+          {
+            "ag": 1,
+            "away": "7b4bc11f215cbc1da7f8",
+            "counts": true,
+            "date": "2026-04-06",
+            "hg": 1,
+            "home": "b509f7be194366b19370",
+            "id": "00354f05f87b4b5c8805"
+          },
+          {
+            "ag": 1,
+            "away": "5b3c2b022e9357ddc863",
+            "counts": true,
+            "date": "2026-04-06",
+            "hg": 1,
+            "home": "5e16af29c0e0a1e83a2b",
+            "id": "6ad60f2e1959221a48e3"
+          },
+          {
+            "ag": 4,
+            "away": "e2a38e394374c32d517e",
+            "counts": true,
+            "date": "2026-04-06",
+            "hg": 3,
+            "home": "de9b1022d270be466081",
+            "id": "21c94f814ad005010201"
+          },
+          {
+            "ag": 3,
+            "away": "c40099c62b3906758207",
+            "counts": true,
+            "date": "2026-04-11",
+            "hg": 3,
+            "home": "c1e0b4e79b6fc5ebca14",
+            "id": "39a16c565535b742527c"
+          },
+          {
+            "ag": 2,
+            "away": "5e16af29c0e0a1e83a2b",
+            "counts": true,
+            "date": "2026-04-11",
+            "hg": 0,
+            "home": "7b4bc11f215cbc1da7f8",
+            "id": "99725f29aa4c8a211f93"
+          },
+          {
+            "ag": 2,
+            "away": "24755566c3b82d535635",
+            "counts": true,
+            "date": "2026-04-11",
+            "hg": 4,
+            "home": "e2a38e394374c32d517e",
+            "id": "14edbf6d3e8b67239c97"
+          },
+          {
+            "ag": 2,
+            "away": "b509f7be194366b19370",
+            "counts": true,
+            "date": "2026-04-11",
+            "hg": 4,
+            "home": "7d03336f59291e618be6",
+            "id": "e0a2abb7a571c28f277a"
+          },
+          {
+            "ag": 0,
+            "away": "de9b1022d270be466081",
+            "counts": true,
+            "date": "2026-04-11",
+            "hg": 1,
+            "home": "5b3c2b022e9357ddc863",
+            "id": "1b3e6f28dfbecbd9498d"
+          },
+          {
+            "ag": 2,
+            "away": "648f39a7bf0f5392f4bb",
+            "counts": true,
+            "date": "2026-04-11",
+            "hg": 0,
+            "home": "e8688f814b5fa79dd3e4",
+            "id": "ec6be32f0ac81812dd38"
+          },
+          {
+            "ag": 0,
+            "away": "7d03336f59291e618be6",
+            "counts": true,
+            "date": "2026-04-18",
+            "hg": 0,
+            "home": "c40099c62b3906758207",
+            "id": "89ea94733bf7ce8e3904"
+          },
+          {
+            "ag": 1,
+            "away": "e2a38e394374c32d517e",
+            "counts": true,
+            "date": "2026-04-18",
+            "hg": 0,
+            "home": "7b4bc11f215cbc1da7f8",
+            "id": "b0aa7309b2043acafc5a"
+          },
+          {
+            "ag": 2,
+            "away": "648f39a7bf0f5392f4bb",
+            "counts": true,
+            "date": "2026-04-18",
+            "hg": 0,
+            "home": "5e16af29c0e0a1e83a2b",
+            "id": "5dbb260ec56c8f4bba0e"
+          },
+          {
+            "ag": 0,
+            "away": "e8688f814b5fa79dd3e4",
+            "counts": true,
+            "date": "2026-04-18",
+            "hg": 2,
+            "home": "de9b1022d270be466081",
+            "id": "5cb9bca8930330d2369f"
+          },
+          {
+            "ag": 2,
+            "away": "c1e0b4e79b6fc5ebca14",
+            "counts": true,
+            "date": "2026-04-18",
+            "hg": 3,
+            "home": "24755566c3b82d535635",
+            "id": "ebe9c8daf2e32b25850f"
+          },
+          {
+            "ag": 3,
+            "away": "5b3c2b022e9357ddc863",
+            "counts": true,
+            "date": "2026-04-18",
+            "hg": 0,
+            "home": "b509f7be194366b19370",
+            "id": "eb8748e87819d96ff66f"
+          },
+          {
+            "ag": 1,
+            "away": "24755566c3b82d535635",
+            "counts": true,
+            "date": "2026-04-25",
+            "hg": 4,
+            "home": "7d03336f59291e618be6",
+            "id": "c5fe5fa3bcaabf1ae629"
+          },
+          {
+            "ag": 0,
+            "away": "c40099c62b3906758207",
+            "counts": true,
+            "date": "2026-04-25",
+            "hg": 3,
+            "home": "5b3c2b022e9357ddc863",
+            "id": "17dfd2045048ee8d0bbe"
+          },
+          {
+            "ag": 0,
+            "away": "de9b1022d270be466081",
+            "counts": true,
+            "date": "2026-04-25",
+            "hg": 3,
+            "home": "648f39a7bf0f5392f4bb",
+            "id": "c0db4d85d77dc0ae8852"
+          },
+          {
+            "ag": 1,
+            "away": "e2a38e394374c32d517e",
+            "counts": true,
+            "date": "2026-04-25",
+            "hg": 0,
+            "home": "5e16af29c0e0a1e83a2b",
+            "id": "a6ba2b692585aaa4cfb4"
+          },
+          {
+            "ag": 0,
+            "away": "b509f7be194366b19370",
+            "counts": true,
+            "date": "2026-04-25",
+            "hg": 7,
+            "home": "e8688f814b5fa79dd3e4",
+            "id": "1eeee2076252a448d722"
+          },
+          {
+            "ag": 3,
+            "away": "e8688f814b5fa79dd3e4",
+            "counts": true,
+            "date": "2026-05-02",
+            "hg": 0,
+            "home": "c40099c62b3906758207",
+            "id": "30d425fd9b87d9391649"
+          },
+          {
+            "ag": 4,
+            "away": "7d03336f59291e618be6",
+            "counts": true,
+            "date": "2026-05-02",
+            "hg": 1,
+            "home": "7b4bc11f215cbc1da7f8",
+            "id": "4756270201181052da3f"
+          },
+          {
+            "ag": 1,
+            "away": "c1e0b4e79b6fc5ebca14",
+            "counts": true,
+            "date": "2026-05-02",
+            "hg": 2,
+            "home": "e2a38e394374c32d517e",
+            "id": "032e1163914d802f64c8"
+          },
+          {
+            "ag": 1,
+            "away": "5b3c2b022e9357ddc863",
+            "counts": true,
+            "date": "2026-05-02",
+            "hg": 0,
+            "home": "24755566c3b82d535635",
+            "id": "677e83a7e3f31725fc18"
+          },
+          {
+            "ag": 5,
+            "away": "648f39a7bf0f5392f4bb",
+            "counts": true,
+            "date": "2026-05-02",
+            "hg": 1,
+            "home": "b509f7be194366b19370",
+            "id": "db907b368b71700d2d06"
+          },
+          {
+            "ag": 3,
+            "away": "de9b1022d270be466081",
+            "counts": true,
+            "date": "2026-05-02",
+            "hg": 1,
+            "home": "5e16af29c0e0a1e83a2b",
+            "id": "bfd591e2436dea18e050"
+          },
+          {
+            "ag": 2,
+            "away": "5e16af29c0e0a1e83a2b",
+            "counts": true,
+            "date": "2026-05-09",
+            "hg": 3,
+            "home": "c1e0b4e79b6fc5ebca14",
+            "id": "71cd8bfe1d62eb8b3d39"
+          },
+          {
+            "ag": 0,
+            "away": "e2a38e394374c32d517e",
+            "counts": true,
+            "date": "2026-05-09",
+            "hg": 1,
+            "home": "7d03336f59291e618be6",
+            "id": "bc19bc4b85a75f0baa25"
+          },
+          {
+            "ag": 0,
+            "away": "7b4bc11f215cbc1da7f8",
+            "counts": true,
+            "date": "2026-05-09",
+            "hg": 2,
+            "home": "5b3c2b022e9357ddc863",
+            "id": "e2751e0bd17df3980dec"
+          },
+          {
+            "ag": 0,
+            "away": "c40099c62b3906758207",
+            "counts": true,
+            "date": "2026-05-09",
+            "hg": 2,
+            "home": "648f39a7bf0f5392f4bb",
+            "id": "3fb5d751c56c99db686b"
+          },
+          {
+            "ag": 1,
+            "away": "24755566c3b82d535635",
+            "counts": true,
+            "date": "2026-05-09",
+            "hg": 1,
+            "home": "e8688f814b5fa79dd3e4",
+            "id": "67fe54d0737f01c06aa0"
+          },
+          {
+            "ag": 0,
+            "away": "b509f7be194366b19370",
+            "counts": true,
+            "date": "2026-05-09",
+            "hg": 5,
+            "home": "de9b1022d270be466081",
+            "id": "0572b1bee623cd9508ba"
+          },
+          {
+            "ag": 3,
+            "away": "7d03336f59291e618be6",
+            "counts": true,
+            "date": "2026-05-15",
+            "hg": 1,
+            "home": "c1e0b4e79b6fc5ebca14",
+            "id": "ec02486ff3a4dd831a29"
+          },
+          {
+            "ag": 2,
+            "away": "de9b1022d270be466081",
+            "counts": true,
+            "date": "2026-05-16",
+            "hg": 4,
+            "home": "c40099c62b3906758207",
+            "id": "ef1fc9d9642376c37321"
+          },
+          {
+            "ag": 3,
+            "away": "e8688f814b5fa79dd3e4",
+            "counts": true,
+            "date": "2026-05-16",
+            "hg": 0,
+            "home": "7b4bc11f215cbc1da7f8",
+            "id": "fdd7b272d68b980f36cd"
+          },
+          {
+            "ag": 0,
+            "away": "b509f7be194366b19370",
+            "counts": true,
+            "date": "2026-05-16",
+            "hg": 2,
+            "home": "5e16af29c0e0a1e83a2b",
+            "id": "c93355c5ec2ec9105a03"
+          },
+          {
+            "ag": 0,
+            "away": "5b3c2b022e9357ddc863",
+            "counts": true,
+            "date": "2026-05-16",
+            "hg": 1,
+            "home": "e2a38e394374c32d517e",
+            "id": "f2da720b92e4815c2a96"
+          },
+          {
+            "ag": 1,
+            "away": "648f39a7bf0f5392f4bb",
+            "counts": true,
+            "date": "2026-05-16",
+            "hg": 0,
+            "home": "24755566c3b82d535635",
+            "id": "ec523508106583896464"
+          },
+          {
+            "ag": 1,
+            "away": "5b3c2b022e9357ddc863",
+            "counts": true,
+            "date": "2026-05-22",
+            "hg": 0,
+            "home": "c1e0b4e79b6fc5ebca14",
+            "id": "abc48e2a55805e50e278"
+          },
+          {
+            "ag": 2,
+            "away": "c40099c62b3906758207",
+            "counts": true,
+            "date": "2026-05-23",
+            "hg": 3,
+            "home": "b509f7be194366b19370",
+            "id": "218d0cd2929e82284f2d"
+          },
+          {
+            "ag": 0,
+            "away": "5e16af29c0e0a1e83a2b",
+            "counts": true,
+            "date": "2026-05-23",
+            "hg": 4,
+            "home": "7d03336f59291e618be6",
+            "id": "89096c38988a21540f18"
+          },
+          {
+            "ag": 0,
+            "away": "e2a38e394374c32d517e",
+            "counts": true,
+            "date": "2026-05-23",
+            "hg": 3,
+            "home": "e8688f814b5fa79dd3e4",
+            "id": "bfd7154bed0c37f682de"
+          },
+          {
+            "ag": 6,
+            "away": "24755566c3b82d535635",
+            "counts": true,
+            "date": "2026-05-23",
+            "hg": 0,
+            "home": "de9b1022d270be466081",
+            "id": "368ce0b64119434bee33"
+          },
+          {
+            "ag": 0,
+            "away": "7b4bc11f215cbc1da7f8",
+            "counts": true,
+            "date": "2026-05-23",
+            "hg": 6,
+            "home": "648f39a7bf0f5392f4bb",
+            "id": "de47974cb16fd7d5f592"
+          },
+          {
+            "ag": 1,
+            "away": "c40099c62b3906758207",
+            "counts": true,
+            "date": "2026-05-28",
+            "hg": 0,
+            "home": "5e16af29c0e0a1e83a2b",
+            "id": "ee0c8cf379e69e511819"
+          },
+          {
+            "ag": 1,
+            "away": "e2a38e394374c32d517e",
+            "counts": true,
+            "date": "2026-05-28",
+            "hg": 3,
+            "home": "648f39a7bf0f5392f4bb",
+            "id": "946f20fdfff6b4c6bfac"
+          },
+          {
+            "ag": 0,
+            "away": "e8688f814b5fa79dd3e4",
+            "counts": true,
+            "date": "2026-05-28",
+            "hg": 2,
+            "home": "c1e0b4e79b6fc5ebca14",
+            "id": "b58d7a673f83f676f201"
+          },
+          {
+            "ag": 2,
+            "away": "24755566c3b82d535635",
+            "counts": true,
+            "date": "2026-05-29",
+            "hg": 1,
+            "home": "b509f7be194366b19370",
+            "id": "a3d1b2d0d5ed2bf3ea79"
+          },
+          {
+            "ag": 0,
+            "away": "7b4bc11f215cbc1da7f8",
+            "counts": true,
+            "date": "2026-05-29",
+            "hg": 3,
+            "home": "de9b1022d270be466081",
+            "id": "6550f4d7ba1a5e21e765"
+          },
+          {
+            "ag": 0,
+            "away": "7d03336f59291e618be6",
+            "counts": true,
+            "date": "2026-05-30",
+            "hg": 0,
+            "home": "5b3c2b022e9357ddc863",
+            "id": "97327fc153bd0ebb51eb"
+          },
+          {
+            "ag": 1,
+            "away": "c40099c62b3906758207",
+            "counts": true,
+            "date": "2026-06-06",
+            "hg": 7,
+            "home": "24755566c3b82d535635",
+            "id": "26828555110e42887ff5"
+          },
+          {
+            "ag": 1,
+            "away": "e8688f814b5fa79dd3e4",
+            "counts": true,
+            "date": "2026-06-06",
+            "hg": 1,
+            "home": "7d03336f59291e618be6",
+            "id": "f2e7f8f54e0521453509"
+          },
+          {
+            "ag": 0,
+            "away": "c1e0b4e79b6fc5ebca14",
+            "counts": true,
+            "date": "2026-06-06",
+            "hg": 2,
+            "home": "648f39a7bf0f5392f4bb",
+            "id": "da773164841743703c8b"
+          },
+          {
+            "ag": 2,
+            "away": "de9b1022d270be466081",
+            "counts": true,
+            "date": "2026-06-06",
+            "hg": 2,
+            "home": "e2a38e394374c32d517e",
+            "id": "2934cbb070de713be627"
+          },
+          {
+            "ag": 0,
+            "away": "b509f7be194366b19370",
+            "counts": true,
+            "date": "2026-06-06",
+            "hg": 1,
+            "home": "7b4bc11f215cbc1da7f8",
+            "id": "d5fa6845d59a037f958e"
+          },
+          {
+            "ag": 0,
+            "away": "5e16af29c0e0a1e83a2b",
+            "counts": true,
+            "date": "2026-06-06",
+            "hg": 4,
+            "home": "5b3c2b022e9357ddc863",
+            "id": "c8986555526f9d0b4dd8"
+          },
+          {
+            "ag": 1,
+            "away": "de9b1022d270be466081",
+            "counts": true,
+            "date": "2026-06-19",
+            "hg": 0,
+            "home": "c1e0b4e79b6fc5ebca14",
+            "id": "36b3db2d298939b34097"
+          },
+          {
+            "ag": 0,
+            "away": "5b3c2b022e9357ddc863",
+            "counts": true,
+            "date": "2026-06-20",
+            "hg": 1,
+            "home": "e8688f814b5fa79dd3e4",
+            "id": "dfb860e316d39fc94a6e"
+          },
+          {
+            "ag": 1,
+            "away": "7d03336f59291e618be6",
+            "counts": true,
+            "date": "2026-06-20",
+            "hg": 3,
+            "home": "648f39a7bf0f5392f4bb",
+            "id": "9c3ec5168fd92df99e9d"
+          },
+          {
+            "ag": 2,
+            "away": "e2a38e394374c32d517e",
+            "counts": true,
+            "date": "2026-06-20",
+            "hg": 0,
+            "home": "b509f7be194366b19370",
+            "id": "5fe8a06c3a802b944275"
+          },
+          {
+            "ag": 3,
+            "away": "24755566c3b82d535635",
+            "counts": true,
+            "date": "2026-06-20",
+            "hg": 2,
+            "home": "5e16af29c0e0a1e83a2b",
+            "id": "8dc302125a35baf46b2f"
+          },
+          {
+            "ag": 2,
+            "away": "7b4bc11f215cbc1da7f8",
+            "counts": true,
+            "date": "2026-06-20",
+            "hg": 1,
+            "home": "c40099c62b3906758207",
+            "id": "94d629da1042a0f9b50e"
+          },
+          {
+            "ag": 0,
+            "away": "de9b1022d270be466081",
+            "counts": true,
+            "date": "2026-06-27",
+            "hg": 3,
+            "home": "7d03336f59291e618be6",
+            "id": "5e1efc777294df560504"
+          },
+          {
+            "ag": 0,
+            "away": "5e16af29c0e0a1e83a2b",
+            "counts": true,
+            "date": "2026-06-27",
+            "hg": 3,
+            "home": "e8688f814b5fa79dd3e4",
+            "id": "16b9d4e6906ca223f8af"
+          },
+          {
+            "ag": 2,
+            "away": "24755566c3b82d535635",
+            "counts": true,
+            "date": "2026-06-27",
+            "hg": 1,
+            "home": "7b4bc11f215cbc1da7f8",
+            "id": "3f485ad062d0c7ae6384"
+          },
+          {
+            "ag": 1,
+            "away": "c40099c62b3906758207",
+            "counts": true,
+            "date": "2026-06-27",
+            "hg": 2,
+            "home": "e2a38e394374c32d517e",
+            "id": "f57dbd840b65ffd3607d"
+          },
+          {
+            "ag": 1,
+            "away": "648f39a7bf0f5392f4bb",
+            "counts": true,
+            "date": "2026-06-27",
+            "hg": 1,
+            "home": "5b3c2b022e9357ddc863",
+            "id": "50695f3cfcda8c5266ea"
+          },
+          {
+            "ag": 2,
+            "away": "b509f7be194366b19370",
+            "counts": true,
+            "date": "2026-06-27",
+            "hg": 3,
+            "home": "c1e0b4e79b6fc5ebca14",
+            "id": "f1d9689f33769ec89c91"
+          }
+        ],
+        "rule": {
+          "calendar": "summer",
+          "closes": "08-29",
+          "legs": 2,
+          "opens": "03-21",
+          "provisional": true,
+          "size": 12
+        },
+        "season": "2026",
+        "sources": [
+          "https://www.nzfootball.co.nz/newsarticle/162811",
+          "https://www.nzfootball.co.nz/newsarticle/163883",
+          "https://www.friendsoffootballnz.com/2026/03/23/catching-up-after-the-weekend-here-are-the-top-results-and-all-on-one-page-108/",
+          "https://www.friendsoffootballnz.com/2026/03/30/catching-up-after-the-weekend-here-are-the-top-results-and-all-on-one-page-109/",
+          "https://www.friendsoffootballnz.com/2026/04/07/catching-up-after-the-weekend-here-are-the-top-results-and-all-on-one-page-110/",
+          "https://www.friendsoffootballnz.com/2026/04/13/catching-up-after-the-weekend-here-are-the-top-results-and-all-on-one-page-111/",
+          "https://www.friendsoffootballnz.com/2026/04/20/catching-up-after-the-weekend-here-are-the-top-results-and-all-on-one-page-112/",
+          "https://www.friendsoffootballnz.com/2026/04/27/catching-up-after-the-weekend-here-are-the-top-results-and-all-on-one-page-113/",
+          "https://www.friendsoffootballnz.com/2026/05/03/catching-up-after-the-weekend-here-are-the-top-results-and-all-on-one-page-114/",
+          "https://www.friendsoffootballnz.com/2026/05/11/catching-up-after-the-weekend-here-are-the-top-results-and-all-on-one-page-115/",
+          "https://www.friendsoffootballnz.com/2026/05/17/catching-up-after-the-weekend-here-are-the-top-results-and-all-on-one-page-116/",
+          "https://www.friendsoffootballnz.com/2026/05/26/catching-up-after-the-weekend-here-are-the-top-results-and-all-on-one-page-117/",
+          "https://www.friendsoffootballnz.com/2026/06/02/catching-up-after-the-weekend-here-are-the-top-results-and-all-on-one-page-118/",
+          "https://www.friendsoffootballnz.com/2026/06/07/catching-up-after-the-weekend-here-are-the-top-results-and-all-on-one-page-119/",
+          "https://www.friendsoffootballnz.com/2026/06/21/catching-up-after-the-weekend-here-are-the-top-results-and-all-on-one-page-120/",
+          "https://www.friendsoffootballnz.com/2026/06/27/results-saturdays-winners-scorers-and-latest-league-tables-89/"
+        ],
+        "tier": 2,
+        "title": "Northern League"
+      },
+      "NZL.2.south": {
+        "associationName": "New Zealand",
+        "clubs": [
+          {
+            "association": "NZL",
+            "id": "36b41ee03b0f118f4870",
+            "name": "Nelson Suburbs"
+          },
+          {
+            "association": "NZL",
+            "id": "4f887d729ee04cf329d1",
+            "name": "Coastal Spirit"
+          },
+          {
+            "association": "NZL",
+            "id": "65dbcfb74d0d24de25c1",
+            "name": "Christchurch United"
+          },
+          {
+            "association": "NZL",
+            "id": "700ddc308b7f0829a32a",
+            "name": "Dunedin City Royals"
+          },
+          {
+            "association": "NZL",
+            "id": "8a734c365628bc0658b7",
+            "name": "Northern"
+          },
+          {
+            "association": "NZL",
+            "id": "ad1111a0506c30d08d1c",
+            "name": "Selwyn United"
+          },
+          {
+            "association": "NZL",
+            "id": "b8ecde5eb117cbb8255a",
+            "name": "Ferrymead Bays"
+          },
+          {
+            "association": "NZL",
+            "id": "d4051bc8b7afac47d25d",
+            "name": "Nomads United"
+          },
+          {
+            "association": "NZL",
+            "id": "d656919cc005bdd134c7",
+            "name": "Cashmere Technical"
+          },
+          {
+            "association": "NZL",
+            "id": "e1dbbf7f583994a4aa0e",
+            "name": "Wānaka"
+          }
+        ],
+        "code": "NZL.2.south",
+        "note": "July opening membership; lower-tier results unavailable.",
+        "results": [
+          {
+            "ag": 1,
+            "away": "700ddc308b7f0829a32a",
+            "counts": true,
+            "date": "2026-03-21",
+            "hg": 0,
+            "home": "65dbcfb74d0d24de25c1",
+            "id": "42e4d050102b3a2663e7"
+          },
+          {
+            "ag": 0,
+            "away": "d4051bc8b7afac47d25d",
+            "counts": true,
+            "date": "2026-03-21",
+            "hg": 3,
+            "home": "8a734c365628bc0658b7",
+            "id": "4de35615f25b0ce49a79"
+          },
+          {
+            "ag": 4,
+            "away": "b8ecde5eb117cbb8255a",
+            "counts": true,
+            "date": "2026-03-21",
+            "hg": 1,
+            "home": "e1dbbf7f583994a4aa0e",
+            "id": "b419891acc894aa45ad6"
+          },
+          {
+            "ag": 1,
+            "away": "ad1111a0506c30d08d1c",
+            "counts": true,
+            "date": "2026-03-21",
+            "hg": 5,
+            "home": "d656919cc005bdd134c7",
+            "id": "7c77fb2d46e4345e40af"
+          },
+          {
+            "ag": 1,
+            "away": "4f887d729ee04cf329d1",
+            "counts": true,
+            "date": "2026-03-22",
+            "hg": 0,
+            "home": "36b41ee03b0f118f4870",
+            "id": "1192ea30941bbf4b25df"
+          },
+          {
+            "ag": 0,
+            "away": "8a734c365628bc0658b7",
+            "counts": true,
+            "date": "2026-03-28",
+            "hg": 1,
+            "home": "b8ecde5eb117cbb8255a",
+            "id": "7e3ef97a78c594b9b040"
+          },
+          {
+            "ag": 3,
+            "away": "4f887d729ee04cf329d1",
+            "counts": true,
+            "date": "2026-03-28",
+            "hg": 3,
+            "home": "700ddc308b7f0829a32a",
+            "id": "a1a0401a9bee0d9fe73e"
+          },
+          {
+            "ag": 1,
+            "away": "36b41ee03b0f118f4870",
+            "counts": true,
+            "date": "2026-03-28",
+            "hg": 3,
+            "home": "e1dbbf7f583994a4aa0e",
+            "id": "e208d0d27a7dbd40f6ef"
+          },
+          {
+            "ag": 4,
+            "away": "d656919cc005bdd134c7",
+            "counts": true,
+            "date": "2026-03-28",
+            "hg": 1,
+            "home": "d4051bc8b7afac47d25d",
+            "id": "27f1c76bd76384bec41b"
+          },
+          {
+            "ag": 1,
+            "away": "65dbcfb74d0d24de25c1",
+            "counts": true,
+            "date": "2026-03-28",
+            "hg": 1,
+            "home": "ad1111a0506c30d08d1c",
+            "id": "7691efab5c88e8494d33"
+          },
+          {
+            "ag": 1,
+            "away": "ad1111a0506c30d08d1c",
+            "counts": true,
+            "date": "2026-04-03",
+            "hg": 2,
+            "home": "4f887d729ee04cf329d1",
+            "id": "46db894ed74a4ba97c49"
+          },
+          {
+            "ag": 5,
+            "away": "d656919cc005bdd134c7",
+            "counts": true,
+            "date": "2026-04-03",
+            "hg": 0,
+            "home": "b8ecde5eb117cbb8255a",
+            "id": "c217388cb08f0a25111b"
+          },
+          {
+            "ag": 0,
+            "away": "d4051bc8b7afac47d25d",
+            "counts": true,
+            "date": "2026-04-03",
+            "hg": 3,
+            "home": "65dbcfb74d0d24de25c1",
+            "id": "bbe71013ee15c0871dfd"
+          },
+          {
+            "ag": 0,
+            "away": "e1dbbf7f583994a4aa0e",
+            "counts": true,
+            "date": "2026-04-05",
+            "hg": 2,
+            "home": "8a734c365628bc0658b7",
+            "id": "7a1dabdbeb41ef37b204"
+          },
+          {
+            "ag": 1,
+            "away": "700ddc308b7f0829a32a",
+            "counts": true,
+            "date": "2026-04-05",
+            "hg": 4,
+            "home": "36b41ee03b0f118f4870",
+            "id": "b8ef6388d73d50054cf4"
+          },
+          {
+            "ag": 0,
+            "away": "65dbcfb74d0d24de25c1",
+            "counts": true,
+            "date": "2026-04-10",
+            "hg": 1,
+            "home": "b8ecde5eb117cbb8255a",
+            "id": "041320b051955534ed86"
+          },
+          {
+            "ag": 0,
+            "away": "700ddc308b7f0829a32a",
+            "counts": true,
+            "date": "2026-04-11",
+            "hg": 2,
+            "home": "ad1111a0506c30d08d1c",
+            "id": "448d7b794f8bd796d031"
+          },
+          {
+            "ag": 9,
+            "away": "d656919cc005bdd134c7",
+            "counts": true,
+            "date": "2026-04-11",
+            "hg": 0,
+            "home": "e1dbbf7f583994a4aa0e",
+            "id": "1a9a7e6505ba72fca54f"
+          },
+          {
+            "ag": 2,
+            "away": "4f887d729ee04cf329d1",
+            "counts": true,
+            "date": "2026-04-11",
+            "hg": 3,
+            "home": "d4051bc8b7afac47d25d",
+            "id": "4b192268af5e53d9f903"
+          },
+          {
+            "ag": 1,
+            "away": "36b41ee03b0f118f4870",
+            "counts": true,
+            "date": "2026-04-12",
+            "hg": 2,
+            "home": "8a734c365628bc0658b7",
+            "id": "9ec72f05843871353de1"
+          },
+          {
+            "ag": 0,
+            "away": "8a734c365628bc0658b7",
+            "counts": true,
+            "date": "2026-04-18",
+            "hg": 6,
+            "home": "d656919cc005bdd134c7",
+            "id": "a72fc061c4c486b68c3f"
+          },
+          {
+            "ag": 2,
+            "away": "d4051bc8b7afac47d25d",
+            "counts": true,
+            "date": "2026-04-18",
+            "hg": 0,
+            "home": "700ddc308b7f0829a32a",
+            "id": "68d01e03bacfff45ccf4"
+          },
+          {
+            "ag": 2,
+            "away": "e1dbbf7f583994a4aa0e",
+            "counts": true,
+            "date": "2026-04-18",
+            "hg": 4,
+            "home": "65dbcfb74d0d24de25c1",
+            "id": "e324de98dd1cbaabc3d3"
+          },
+          {
+            "ag": 0,
+            "away": "ad1111a0506c30d08d1c",
+            "counts": true,
+            "date": "2026-04-19",
+            "hg": 6,
+            "home": "36b41ee03b0f118f4870",
+            "id": "5bdf244b80e2cf5473ff"
+          },
+          {
+            "ag": 2,
+            "away": "b8ecde5eb117cbb8255a",
+            "counts": true,
+            "date": "2026-04-19",
+            "hg": 1,
+            "home": "4f887d729ee04cf329d1",
+            "id": "16bd362a6586aeacfcaf"
+          },
+          {
+            "ag": 2,
+            "away": "e1dbbf7f583994a4aa0e",
+            "counts": true,
+            "date": "2026-04-27",
+            "hg": 4,
+            "home": "4f887d729ee04cf329d1",
+            "id": "bab2f9e608081c98340d"
+          },
+          {
+            "ag": 1,
+            "away": "8a734c365628bc0658b7",
+            "counts": true,
+            "date": "2026-04-27",
+            "hg": 1,
+            "home": "65dbcfb74d0d24de25c1",
+            "id": "3f56e381fefdfcbd0a54"
+          },
+          {
+            "ag": 3,
+            "away": "b8ecde5eb117cbb8255a",
+            "counts": true,
+            "date": "2026-04-27",
+            "hg": 0,
+            "home": "700ddc308b7f0829a32a",
+            "id": "8c2c2a0772066ab61e27"
+          },
+          {
+            "ag": 0,
+            "away": "36b41ee03b0f118f4870",
+            "counts": true,
+            "date": "2026-04-27",
+            "hg": 6,
+            "home": "d656919cc005bdd134c7",
+            "id": "a3b211ee69575d262815"
+          },
+          {
+            "ag": 5,
+            "away": "d4051bc8b7afac47d25d",
+            "counts": true,
+            "date": "2026-04-27",
+            "hg": 3,
+            "home": "ad1111a0506c30d08d1c",
+            "id": "8b73ed1e69fe213be90c"
+          },
+          {
+            "ag": 1,
+            "away": "700ddc308b7f0829a32a",
+            "counts": true,
+            "date": "2026-05-02",
+            "hg": 2,
+            "home": "e1dbbf7f583994a4aa0e",
+            "id": "da4421303f9cc02e03b5"
+          },
+          {
+            "ag": 0,
+            "away": "ad1111a0506c30d08d1c",
+            "counts": true,
+            "date": "2026-05-02",
+            "hg": 3,
+            "home": "b8ecde5eb117cbb8255a",
+            "id": "e285cf086353bd075bbf"
+          },
+          {
+            "ag": 0,
+            "away": "65dbcfb74d0d24de25c1",
+            "counts": true,
+            "date": "2026-05-03",
+            "hg": 2,
+            "home": "d656919cc005bdd134c7",
+            "id": "94042266d7f08745781c"
+          },
+          {
+            "ag": 4,
+            "away": "d4051bc8b7afac47d25d",
+            "counts": true,
+            "date": "2026-05-03",
+            "hg": 1,
+            "home": "36b41ee03b0f118f4870",
+            "id": "4a5a52be4efe6b0eed34"
+          },
+          {
+            "ag": 3,
+            "away": "36b41ee03b0f118f4870",
+            "counts": true,
+            "date": "2026-05-16",
+            "hg": 1,
+            "home": "65dbcfb74d0d24de25c1",
+            "id": "c7dfd244d2592647a5f6"
+          },
+          {
+            "ag": 0,
+            "away": "8a734c365628bc0658b7",
+            "counts": true,
+            "date": "2026-05-16",
+            "hg": 1,
+            "home": "700ddc308b7f0829a32a",
+            "id": "8c2efc8771154aaff9b6"
+          },
+          {
+            "ag": 1,
+            "away": "b8ecde5eb117cbb8255a",
+            "counts": true,
+            "date": "2026-05-16",
+            "hg": 1,
+            "home": "d4051bc8b7afac47d25d",
+            "id": "a080b61cf688980e9b57"
+          },
+          {
+            "ag": 1,
+            "away": "e1dbbf7f583994a4aa0e",
+            "counts": true,
+            "date": "2026-05-16",
+            "hg": 2,
+            "home": "ad1111a0506c30d08d1c",
+            "id": "5d47ab2dca5f2bbe0336"
+          },
+          {
+            "ag": 5,
+            "away": "d656919cc005bdd134c7",
+            "counts": true,
+            "date": "2026-05-17",
+            "hg": 1,
+            "home": "4f887d729ee04cf329d1",
+            "id": "72cb6f9f752572157ad8"
+          },
+          {
+            "ag": 1,
+            "away": "ad1111a0506c30d08d1c",
+            "counts": true,
+            "date": "2026-05-23",
+            "hg": 3,
+            "home": "8a734c365628bc0658b7",
+            "id": "f22fe49b61be92387bcb"
+          },
+          {
+            "ag": 6,
+            "away": "d656919cc005bdd134c7",
+            "counts": true,
+            "date": "2026-05-23",
+            "hg": 0,
+            "home": "700ddc308b7f0829a32a",
+            "id": "cd35e920031db450144c"
+          },
+          {
+            "ag": 2,
+            "away": "d4051bc8b7afac47d25d",
+            "counts": true,
+            "date": "2026-05-23",
+            "hg": 0,
+            "home": "e1dbbf7f583994a4aa0e",
+            "id": "5259272482c6621ff5dd"
+          },
+          {
+            "ag": 2,
+            "away": "4f887d729ee04cf329d1",
+            "counts": true,
+            "date": "2026-05-23",
+            "hg": 0,
+            "home": "65dbcfb74d0d24de25c1",
+            "id": "bf2167f8ec878570a703"
+          },
+          {
+            "ag": 3,
+            "away": "b8ecde5eb117cbb8255a",
+            "counts": true,
+            "date": "2026-05-24",
+            "hg": 2,
+            "home": "36b41ee03b0f118f4870",
+            "id": "adc877f13321b0155239"
+          },
+          {
+            "ag": 2,
+            "away": "4f887d729ee04cf329d1",
+            "counts": true,
+            "date": "2026-06-01",
+            "hg": 1,
+            "home": "8a734c365628bc0658b7",
+            "id": "4d6a5b16bf0436f5b071"
+          },
+          {
+            "ag": 0,
+            "away": "8a734c365628bc0658b7",
+            "counts": true,
+            "date": "2026-06-06",
+            "hg": 2,
+            "home": "d4051bc8b7afac47d25d",
+            "id": "1b63519c29e73f5a9c1c"
+          },
+          {
+            "ag": 0,
+            "away": "65dbcfb74d0d24de25c1",
+            "counts": true,
+            "date": "2026-06-06",
+            "hg": 2,
+            "home": "700ddc308b7f0829a32a",
+            "id": "685011c91ab4fdd16fbc"
+          },
+          {
+            "ag": 0,
+            "away": "e1dbbf7f583994a4aa0e",
+            "counts": true,
+            "date": "2026-06-06",
+            "hg": 5,
+            "home": "b8ecde5eb117cbb8255a",
+            "id": "85847f0ffadbe3955250"
+          },
+          {
+            "ag": 4,
+            "away": "d656919cc005bdd134c7",
+            "counts": true,
+            "date": "2026-06-06",
+            "hg": 1,
+            "home": "ad1111a0506c30d08d1c",
+            "id": "82bd3ab36f88d773a230"
+          },
+          {
+            "ag": 5,
+            "away": "36b41ee03b0f118f4870",
+            "counts": true,
+            "date": "2026-06-07",
+            "hg": 3,
+            "home": "4f887d729ee04cf329d1",
+            "id": "0f391b595ff7156c18eb"
+          },
+          {
+            "ag": 1,
+            "away": "ad1111a0506c30d08d1c",
+            "counts": true,
+            "date": "2026-06-20",
+            "hg": 4,
+            "home": "65dbcfb74d0d24de25c1",
+            "id": "af071dd3335442eb466b"
+          },
+          {
+            "ag": 0,
+            "away": "e1dbbf7f583994a4aa0e",
+            "counts": true,
+            "date": "2026-06-20",
+            "hg": 6,
+            "home": "36b41ee03b0f118f4870",
+            "id": "77055d3d92da16e7f4c9"
+          },
+          {
+            "ag": 0,
+            "away": "b8ecde5eb117cbb8255a",
+            "counts": true,
+            "date": "2026-06-20",
+            "hg": 2,
+            "home": "8a734c365628bc0658b7",
+            "id": "8c404600d719b1d8b1be"
+          },
+          {
+            "ag": 2,
+            "away": "d4051bc8b7afac47d25d",
+            "counts": true,
+            "date": "2026-06-21",
+            "hg": 2,
+            "home": "d656919cc005bdd134c7",
+            "id": "0f1e43d5edac2029e09d"
+          },
+          {
+            "ag": 0,
+            "away": "700ddc308b7f0829a32a",
+            "counts": true,
+            "date": "2026-06-21",
+            "hg": 2,
+            "home": "4f887d729ee04cf329d1",
+            "id": "4ac38ef4c98f8f34d8e3"
+          },
+          {
+            "ag": 0,
+            "away": "b8ecde5eb117cbb8255a",
+            "counts": true,
+            "date": "2026-06-27",
+            "hg": 4,
+            "home": "d656919cc005bdd134c7",
+            "id": "7c1ef36960c149e52d03"
+          },
+          {
+            "ag": 0,
+            "away": "65dbcfb74d0d24de25c1",
+            "counts": true,
+            "date": "2026-06-27",
+            "hg": 0,
+            "home": "d4051bc8b7afac47d25d",
+            "id": "aeaacc741f28ec4698e2"
+          },
+          {
+            "ag": 5,
+            "away": "4f887d729ee04cf329d1",
+            "counts": true,
+            "date": "2026-06-27",
+            "hg": 0,
+            "home": "ad1111a0506c30d08d1c",
+            "id": "b365c35cd6bbc8f04e6c"
+          },
+          {
+            "ag": 1,
+            "away": "8a734c365628bc0658b7",
+            "counts": true,
+            "date": "2026-06-27",
+            "hg": 1,
+            "home": "e1dbbf7f583994a4aa0e",
+            "id": "dc55828e2ffb308a2f73"
+          },
+          {
+            "ag": 4,
+            "away": "36b41ee03b0f118f4870",
+            "counts": true,
+            "date": "2026-06-28",
+            "hg": 1,
+            "home": "700ddc308b7f0829a32a",
+            "id": "8ddd7193c52d777762b4"
+          }
+        ],
+        "rule": {
+          "calendar": "summer",
+          "closes": "08-29",
+          "legs": 2,
+          "opens": "03-21",
+          "provisional": true,
+          "size": 10
+        },
+        "season": "2026",
+        "sources": [
+          "https://www.nzfootball.co.nz/newsarticle/162811",
+          "https://www.nzfootball.co.nz/newsarticle/163883",
+          "https://www.friendsoffootballnz.com/2026/03/23/catching-up-after-the-weekend-here-are-the-top-results-and-all-on-one-page-108/",
+          "https://www.friendsoffootballnz.com/2026/03/30/catching-up-after-the-weekend-here-are-the-top-results-and-all-on-one-page-109/",
+          "https://www.friendsoffootballnz.com/2026/04/07/catching-up-after-the-weekend-here-are-the-top-results-and-all-on-one-page-110/",
+          "https://www.friendsoffootballnz.com/2026/04/13/catching-up-after-the-weekend-here-are-the-top-results-and-all-on-one-page-111/",
+          "https://www.friendsoffootballnz.com/2026/04/20/catching-up-after-the-weekend-here-are-the-top-results-and-all-on-one-page-112/",
+          "https://www.friendsoffootballnz.com/2026/04/27/catching-up-after-the-weekend-here-are-the-top-results-and-all-on-one-page-113/",
+          "https://www.friendsoffootballnz.com/2026/05/03/catching-up-after-the-weekend-here-are-the-top-results-and-all-on-one-page-114/",
+          "https://www.friendsoffootballnz.com/2026/05/17/catching-up-after-the-weekend-here-are-the-top-results-and-all-on-one-page-116/",
+          "https://www.friendsoffootballnz.com/2026/05/26/catching-up-after-the-weekend-here-are-the-top-results-and-all-on-one-page-117/",
+          "https://www.friendsoffootballnz.com/2026/06/02/catching-up-after-the-weekend-here-are-the-top-results-and-all-on-one-page-118/",
+          "https://www.friendsoffootballnz.com/2026/06/07/catching-up-after-the-weekend-here-are-the-top-results-and-all-on-one-page-119/",
+          "https://www.friendsoffootballnz.com/2026/06/21/catching-up-after-the-weekend-here-are-the-top-results-and-all-on-one-page-120/",
+          "https://www.friendsoffootballnz.com/2026/06/27/results-saturdays-winners-scorers-and-latest-league-tables-89/",
+          "https://www.friendsoffootballnz.com/2026/06/28/results-sundays-winners-scorers-and-latest-league-tables-94/"
+        ],
+        "tier": 2,
+        "title": "Southern League"
+      },
+      "NZL.3.canterbury": {
+        "associationName": "New Zealand",
+        "clubs": [
+          {
+            "association": "NZL",
+            "id": "012bcc01f6b2c8187b7f",
+            "name": "Ferrymead Bays U20"
+          },
+          {
+            "association": "NZL",
+            "id": "4d8522a9f9a8ec5c92fe",
+            "name": "University of Canterbury"
+          },
+          {
+            "association": "NZL",
+            "id": "583732e8b3879b13d3fe",
+            "name": "Waimakariri United"
+          },
+          {
+            "association": "NZL",
+            "id": "8ae488dab0c78870376e",
+            "name": "Cashmere Technical Reserves"
+          },
+          {
+            "association": "NZL",
+            "id": "92ad7dbafd3c24effa31",
+            "name": "Selwyn United U20"
+          },
+          {
+            "association": "NZL",
+            "id": "9b7123b671d7e7fa5019",
+            "name": "Christchurch United U20"
+          },
+          {
+            "association": "NZL",
+            "id": "9c173782d1d1c78e579a",
+            "name": "Western"
+          },
+          {
+            "association": "NZL",
+            "id": "a13d846a8d12289e675b",
+            "name": "Halswell United"
+          },
+          {
+            "association": "NZL",
+            "id": "b58ff448f0fb3ddad485",
+            "name": "Nomads United Reserves"
+          },
+          {
+            "association": "NZL",
+            "id": "e619fe61981980ea5dfc",
+            "name": "Burwood"
+          }
+        ],
+        "code": "NZL.3.canterbury",
+        "note": "July opening membership; lower-tier results unavailable.",
+        "rule": {
+          "calendar": "summer",
+          "closes": "08-29",
+          "legs": 2,
+          "opens": "03-21",
+          "provisional": true,
+          "size": 10
+        },
+        "season": "2026",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Canterbury_Premiership_League",
+          "https://www.friendsoffootballnz.com/2026/04/02/new-world-premiership-24/",
+          "https://www.friendsoffootballnz.com/2025/09/12/promotion-play-offs-to-decide-wholl-go-up-to-next-seasons-southern-league/"
+        ],
+        "tier": 3,
+        "title": "Canterbury Premiership"
+      },
+      "NZL.3.central": {
+        "associationName": "New Zealand",
+        "clubs": [
+          {
+            "association": "NZL",
+            "id": "4028007ac04cdbe3686b",
+            "name": "Douglas Villa"
+          },
+          {
+            "association": "NZL",
+            "id": "49b53376e66ef2667730",
+            "name": "Seatoun"
+          },
+          {
+            "association": "NZL",
+            "id": "6a5d242ac778db1af433",
+            "name": "Wainuiomata"
+          },
+          {
+            "association": "NZL",
+            "id": "9faa655047f6468f1819",
+            "name": "Tawa"
+          },
+          {
+            "association": "NZL",
+            "id": "b5b159fd9665da929f04",
+            "name": "Lower Hutt City"
+          },
+          {
+            "association": "NZL",
+            "id": "bd0889f1c33b81d491bf",
+            "name": "Taradale"
+          },
+          {
+            "association": "NZL",
+            "id": "c411641e781196a31ea8",
+            "name": "Palmerston North United"
+          },
+          {
+            "association": "NZL",
+            "id": "c8b03948dd7a2348398d",
+            "name": "North Wellington"
+          },
+          {
+            "association": "NZL",
+            "id": "d156642070b838c77322",
+            "name": "Stop Out"
+          },
+          {
+            "association": "NZL",
+            "id": "d3673c24566532cea281",
+            "name": "Palmerston North Marist"
+          }
+        ],
+        "code": "NZL.3.central",
+        "note": "July opening membership; lower-tier results unavailable.",
+        "rule": {
+          "calendar": "summer",
+          "closes": "08-29",
+          "legs": 2,
+          "opens": "03-21",
+          "provisional": true,
+          "size": 10
+        },
+        "season": "2026",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Central_League_2_%28New_Zealand%29"
+        ],
+        "tier": 3,
+        "title": "Central League 2"
+      },
+      "NZL.3.nelson": {
+        "associationName": "New Zealand",
+        "clubs": [
+          {
+            "association": "NZL",
+            "id": "1232ba5211b83224c217",
+            "name": "Nelson Suburbs Reserves"
+          },
+          {
+            "association": "NZL",
+            "id": "4993ac44d6beee6a3992",
+            "name": "Golden Bay Mountain Goats"
+          },
+          {
+            "association": "NZL",
+            "id": "606d31f75de0220f1fdd",
+            "name": "Richmond"
+          },
+          {
+            "association": "NZL",
+            "id": "878bb5a8439c194b498e",
+            "name": "Tahuna FC"
+          },
+          {
+            "association": "NZL",
+            "id": "e98d59da2994606a8e13",
+            "name": "Rangers AFC"
+          },
+          {
+            "association": "NZL",
+            "id": "f235aaca72a88e9187f0",
+            "name": "FC Nelson"
+          }
+        ],
+        "code": "NZL.3.nelson",
+        "note": "July opening membership; lower-tier results unavailable.",
+        "rule": {
+          "calendar": "summer",
+          "closes": "08-29",
+          "legs": 2,
+          "opens": "03-21",
+          "provisional": true,
+          "size": 6
+        },
+        "season": "2026",
+        "sources": [
+          "https://www.sporty.co.nz/fcnelson/",
+          "https://marlboroughapp.co.nz/news/articles/6a791eb98fa48d4568327cfa"
+        ],
+        "tier": 3,
+        "title": "Nelson League"
+      },
+      "NZL.3.north": {
+        "associationName": "New Zealand",
+        "clubs": [
+          {
+            "association": "NZL",
+            "id": "0cd82e64994b12bcb12f",
+            "name": "Hamilton Wanderers"
+          },
+          {
+            "association": "NZL",
+            "id": "17d50a3551031c7166de",
+            "name": "North Shore United"
+          },
+          {
+            "association": "NZL",
+            "id": "330a93a5b2084ce432c1",
+            "name": "Hibiscus Coast"
+          },
+          {
+            "association": "NZL",
+            "id": "65d671d8cf4e2f05ffd1",
+            "name": "Ellerslie"
+          },
+          {
+            "association": "NZL",
+            "id": "755506a1125d49eba864",
+            "name": "Manurewa"
+          },
+          {
+            "association": "NZL",
+            "id": "81f1c4805d37ccd59f8d",
+            "name": "Cambridge"
+          },
+          {
+            "association": "NZL",
+            "id": "8b6df657699602da4bd1",
+            "name": "Taupo"
+          },
+          {
+            "association": "NZL",
+            "id": "9e927c2f872febefefa0",
+            "name": "Mount Albert-Ponsonby"
+          },
+          {
+            "association": "NZL",
+            "id": "ac7a218e4728ccb4b9a6",
+            "name": "Northern Rovers"
+          },
+          {
+            "association": "NZL",
+            "id": "ac7fbf0f5855ceffd747",
+            "name": "West Coast Rangers"
+          },
+          {
+            "association": "NZL",
+            "id": "ad367f585a6d26be0a51",
+            "name": "Onehunga Mangere United"
+          },
+          {
+            "association": "NZL",
+            "id": "b2e5d44ed08ea708a82e",
+            "name": "Takapuna"
+          }
+        ],
+        "code": "NZL.3.north",
+        "note": "July opening membership; lower-tier results unavailable.",
+        "rule": {
+          "calendar": "summer",
+          "closes": "08-29",
+          "legs": 2,
+          "opens": "03-21",
+          "provisional": true,
+          "size": 12
+        },
+        "season": "2026",
+        "sources": [
+          "https://en.wikipedia.org/wiki/NRFL_Championship"
+        ],
+        "tier": 3,
+        "title": "NRFL Championship"
+      },
+      "NZL.3.otago": {
+        "associationName": "New Zealand",
+        "clubs": [
+          {
+            "association": "NZL",
+            "id": "0ed47c6f01c475c0adf3",
+            "name": "Otago University"
+          },
+          {
+            "association": "NZL",
+            "id": "171171e98774873be36a",
+            "name": "Roslyn-Wakari"
+          },
+          {
+            "association": "NZL",
+            "id": "1e5f8938e98c83b4eb0c",
+            "name": "Old Boys"
+          },
+          {
+            "association": "NZL",
+            "id": "2c3ff73c9d362129e1c4",
+            "name": "Northern Reserves"
+          },
+          {
+            "association": "NZL",
+            "id": "5112dae6624a3051cf31",
+            "name": "Dunedin City Royals Reserves"
+          },
+          {
+            "association": "NZL",
+            "id": "6407a91edf1a89977a72",
+            "name": "Mosgiel"
+          },
+          {
+            "association": "NZL",
+            "id": "69b1647d18f98f1c5b2e",
+            "name": "Northern Hearts"
+          },
+          {
+            "association": "NZL",
+            "id": "97dc97fbcfc0278c8238",
+            "name": "Green Island"
+          },
+          {
+            "association": "NZL",
+            "id": "bbe49a07d64813adc214",
+            "name": "Queens Park"
+          }
+        ],
+        "code": "NZL.3.otago",
+        "note": "July opening membership; lower-tier results unavailable.",
+        "rule": {
+          "calendar": "summer",
+          "closes": "08-29",
+          "legs": 2,
+          "opens": "03-21",
+          "provisional": true,
+          "size": 9
+        },
+        "season": "2026",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Southern_Premier_League_%28New_Zealand%29",
+          "https://www.southernfootball.co.nz/competitions-1/comps-hide/federation-premierships"
+        ],
+        "tier": 3,
+        "title": "Southern Premier League"
+      },
+      "NZL.Cup": {
+        "associationName": "New Zealand",
+        "clubs": [
+          {
+            "association": "NZL",
+            "id": "0777027c8ea2a9daf682",
+            "name": "Upper Hutt City"
+          },
+          {
+            "association": "NZL",
+            "id": "0cd82e64994b12bcb12f",
+            "name": "Hamilton Wanderers"
+          },
+          {
+            "association": "NZL",
+            "id": "0ed47c6f01c475c0adf3",
+            "name": "Otago University"
+          },
+          {
+            "association": "NZL",
+            "id": "171171e98774873be36a",
+            "name": "Roslyn-Wakari"
+          },
+          {
+            "association": "NZL",
+            "id": "17d50a3551031c7166de",
+            "name": "North Shore United"
+          },
+          {
+            "association": "NZL",
+            "id": "1d26ec956306f11a5f7b",
+            "name": "Wellington Phoenix Reserves"
+          },
+          {
+            "association": "NZL",
+            "id": "1e5f8938e98c83b4eb0c",
+            "name": "Old Boys"
+          },
+          {
+            "association": "NZL",
+            "id": "1f5f735a5132ec961274",
+            "name": "FC Western"
+          },
+          {
+            "association": "NZL",
+            "id": "24755566c3b82d535635",
+            "name": "Fencibles United"
+          },
+          {
+            "association": "NZL",
+            "id": "29fc1cd91c4692a55a7e",
+            "name": "Western Suburbs"
+          },
+          {
+            "association": "NZL",
+            "id": "330a93a5b2084ce432c1",
+            "name": "Hibiscus Coast"
+          },
+          {
+            "association": "NZL",
+            "id": "3593435484c72b52d742",
+            "name": "Island Bay United"
+          },
+          {
+            "association": "NZL",
+            "id": "36b41ee03b0f118f4870",
+            "name": "Nelson Suburbs"
+          },
+          {
+            "association": "NZL",
+            "id": "3981c17982a4f437f45c",
+            "name": "Petone"
+          },
+          {
+            "association": "NZL",
+            "id": "4028007ac04cdbe3686b",
+            "name": "Douglas Villa"
+          },
+          {
+            "association": "NZL",
+            "id": "4993ac44d6beee6a3992",
+            "name": "Golden Bay Mountain Goats"
+          },
+          {
+            "association": "NZL",
+            "id": "49b53376e66ef2667730",
+            "name": "Seatoun"
+          },
+          {
+            "association": "NZL",
+            "id": "4d8522a9f9a8ec5c92fe",
+            "name": "University of Canterbury"
+          },
+          {
+            "association": "NZL",
+            "id": "4f887d729ee04cf329d1",
+            "name": "Coastal Spirit"
+          },
+          {
+            "association": "NZL",
+            "id": "583732e8b3879b13d3fe",
+            "name": "Waimakariri United"
+          },
+          {
+            "association": "NZL",
+            "id": "5b3c2b022e9357ddc863",
+            "name": "Eastern Suburbs"
+          },
+          {
+            "association": "NZL",
+            "id": "5e16af29c0e0a1e83a2b",
+            "name": "Melville United"
+          },
+          {
+            "association": "NZL",
+            "id": "606d31f75de0220f1fdd",
+            "name": "Richmond"
+          },
+          {
+            "association": "NZL",
+            "id": "6407a91edf1a89977a72",
+            "name": "Mosgiel"
+          },
+          {
+            "association": "NZL",
+            "id": "648f39a7bf0f5392f4bb",
+            "name": "Birkenhead United"
+          },
+          {
+            "association": "NZL",
+            "id": "65d671d8cf4e2f05ffd1",
+            "name": "Ellerslie"
+          },
+          {
+            "association": "NZL",
+            "id": "65dbcfb74d0d24de25c1",
+            "name": "Christchurch United"
+          },
+          {
+            "association": "NZL",
+            "id": "69b1647d18f98f1c5b2e",
+            "name": "Northern Hearts"
+          },
+          {
+            "association": "NZL",
+            "id": "6a5d242ac778db1af433",
+            "name": "Wainuiomata"
+          },
+          {
+            "association": "NZL",
+            "id": "700ddc308b7f0829a32a",
+            "name": "Dunedin City Royals"
+          },
+          {
+            "association": "NZL",
+            "id": "755506a1125d49eba864",
+            "name": "Manurewa"
+          },
+          {
+            "association": "NZL",
+            "id": "7b4bc11f215cbc1da7f8",
+            "name": "Bay Olympic"
+          },
+          {
+            "association": "NZL",
+            "id": "7d03336f59291e618be6",
+            "name": "Auckland City FC"
+          },
+          {
+            "association": "NZL",
+            "id": "81f1c4805d37ccd59f8d",
+            "name": "Cambridge"
+          },
+          {
+            "association": "NZL",
+            "id": "84b14a865dc941a1240d",
+            "name": "Waterside Karori"
+          },
+          {
+            "association": "NZL",
+            "id": "878bb5a8439c194b498e",
+            "name": "Tahuna FC"
+          },
+          {
+            "association": "NZL",
+            "id": "8a734c365628bc0658b7",
+            "name": "Northern"
+          },
+          {
+            "association": "NZL",
+            "id": "8b6df657699602da4bd1",
+            "name": "Taupo"
+          },
+          {
+            "association": "NZL",
+            "id": "924857cd3327497fe443",
+            "name": "Wellington Olympic"
+          },
+          {
+            "association": "NZL",
+            "id": "954f82acfce1222147e1",
+            "name": "Napier City Rovers"
+          },
+          {
+            "association": "NZL",
+            "id": "97dc97fbcfc0278c8238",
+            "name": "Green Island"
+          },
+          {
+            "association": "NZL",
+            "id": "9c173782d1d1c78e579a",
+            "name": "Western"
+          },
+          {
+            "association": "NZL",
+            "id": "9e927c2f872febefefa0",
+            "name": "Mount Albert-Ponsonby"
+          },
+          {
+            "association": "NZL",
+            "id": "9faa655047f6468f1819",
+            "name": "Tawa"
+          },
+          {
+            "association": "NZL",
+            "id": "a13d846a8d12289e675b",
+            "name": "Halswell United"
+          },
+          {
+            "association": "NZL",
+            "id": "ac7a218e4728ccb4b9a6",
+            "name": "Northern Rovers"
+          },
+          {
+            "association": "NZL",
+            "id": "ac7fbf0f5855ceffd747",
+            "name": "West Coast Rangers"
+          },
+          {
+            "association": "NZL",
+            "id": "ad1111a0506c30d08d1c",
+            "name": "Selwyn United"
+          },
+          {
+            "association": "NZL",
+            "id": "ad367f585a6d26be0a51",
+            "name": "Onehunga Mangere United"
+          },
+          {
+            "association": "NZL",
+            "id": "b2e5d44ed08ea708a82e",
+            "name": "Takapuna"
+          },
+          {
+            "association": "NZL",
+            "id": "b509f7be194366b19370",
+            "name": "Manukau United"
+          },
+          {
+            "association": "NZL",
+            "id": "b5b159fd9665da929f04",
+            "name": "Lower Hutt City"
+          },
+          {
+            "association": "NZL",
+            "id": "b8ecde5eb117cbb8255a",
+            "name": "Ferrymead Bays"
+          },
+          {
+            "association": "NZL",
+            "id": "bbe49a07d64813adc214",
+            "name": "Queens Park"
+          },
+          {
+            "association": "NZL",
+            "id": "bd0889f1c33b81d491bf",
+            "name": "Taradale"
+          },
+          {
+            "association": "NZL",
+            "id": "c1e0b4e79b6fc5ebca14",
+            "name": "Auckland FC Reserves"
+          },
+          {
+            "association": "NZL",
+            "id": "c40099c62b3906758207",
+            "name": "Tauranga City"
+          },
+          {
+            "association": "NZL",
+            "id": "c411641e781196a31ea8",
+            "name": "Palmerston North United"
+          },
+          {
+            "association": "NZL",
+            "id": "c8b03948dd7a2348398d",
+            "name": "North Wellington"
+          },
+          {
+            "association": "NZL",
+            "id": "d156642070b838c77322",
+            "name": "Stop Out"
+          },
+          {
+            "association": "NZL",
+            "id": "d3673c24566532cea281",
+            "name": "Palmerston North Marist"
+          },
+          {
+            "association": "NZL",
+            "id": "d4051bc8b7afac47d25d",
+            "name": "Nomads United"
+          },
+          {
+            "association": "NZL",
+            "id": "d656919cc005bdd134c7",
+            "name": "Cashmere Technical"
+          },
+          {
+            "association": "NZL",
+            "id": "de9b1022d270be466081",
+            "name": "Western Springs"
+          },
+          {
+            "association": "NZL",
+            "id": "e1dbbf7f583994a4aa0e",
+            "name": "Wānaka"
+          },
+          {
+            "association": "NZL",
+            "id": "e2a38e394374c32d517e",
+            "name": "East Coast Bays"
+          },
+          {
+            "association": "NZL",
+            "id": "e619fe61981980ea5dfc",
+            "name": "Burwood"
+          },
+          {
+            "association": "NZL",
+            "id": "e8688f814b5fa79dd3e4",
+            "name": "Auckland United"
+          },
+          {
+            "association": "NZL",
+            "id": "e98d59da2994606a8e13",
+            "name": "Rangers AFC"
+          },
+          {
+            "association": "NZL",
+            "id": "ea387f1f3a875bcf7706",
+            "name": "South Auckland Rangers"
+          },
+          {
+            "association": "NZL",
+            "id": "f1a0f05c4515effe311f",
+            "name": "Miramar Rangers"
+          },
+          {
+            "association": "NZL",
+            "id": "f235aaca72a88e9187f0",
+            "name": "FC Nelson"
+          }
+        ],
+        "code": "NZL.Cup",
+        "note": "July draw confirmed June 17; earlier rounds omitted. Future cup draws from available senior entrants; preliminary rounds and region restrictions provisional.",
+        "season": "2026",
+        "sources": [
+          "https://www.nzfootball.co.nz/newsarticle/166980",
+          "https://www.nzfootball.co.nz/newsarticle/165169",
+          "https://www.nzfootball.co.nz/newsarticle/166427"
+        ],
+        "tier": null,
+        "title": "Chatham Cup"
+      }
+    }
+  },
+  "history": {
+    "0777027c8ea2a9daf682": 75,
+    "1f5f735a5132ec961274": 0,
+    "24755566c3b82d535635": 75,
+    "29fc1cd91c4692a55a7e": 490,
+    "3593435484c72b52d742": 185,
+    "36b41ee03b0f118f4870": 470,
+    "3981c17982a4f437f45c": 285,
+    "4f887d729ee04cf329d1": 600,
+    "5b3c2b022e9357ddc863": 595,
+    "5e16af29c0e0a1e83a2b": 190,
+    "648f39a7bf0f5392f4bb": 640,
+    "65dbcfb74d0d24de25c1": 635,
+    "700ddc308b7f0829a32a": 355,
+    "7b4bc11f215cbc1da7f8": 360,
+    "7d03336f59291e618be6": 765,
+    "84b14a865dc941a1240d": 335,
+    "8a734c365628bc0658b7": 0,
+    "924857cd3327497fe443": 700,
+    "954f82acfce1222147e1": 500,
+    "ad1111a0506c30d08d1c": 135,
+    "b509f7be194366b19370": 75,
+    "b8ecde5eb117cbb8255a": 395,
+    "c40099c62b3906758207": 270,
+    "d4051bc8b7afac47d25d": 350,
+    "d656919cc005bdd134c7": 625,
+    "de9b1022d270be466081": 710,
+    "e1dbbf7f583994a4aa0e": 75,
+    "e2a38e394374c32d517e": 255,
+    "e8688f814b5fa79dd3e4": 660,
+    "f1a0f05c4515effe311f": 515
+  },
+  "newCupIdentity": {
+    "club_id": "ea387f1f3a875bcf7706",
+    "name": "South Auckland Rangers",
+    "seed_id": "gc_0b9135c5-fdab-5a95-b8f9-1e954f849666"
+  },
+  "reserve": [
+    "c1e0b4e79b6fc5ebca14",
+    "1d26ec956306f11a5f7b"
+  ]
+}

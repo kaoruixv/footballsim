@@ -77,6 +77,7 @@ export type Edition = {
   phaseTables?: Record<string,Row[]>
   supportersShield?: string
   regularSeasonWinner?: string
+  south?: {runner?:string; intermediate?:string; middle?:string; order?:string[]; playoff?:string; alternate?:string; periodRunners?:string[]}
   periodChampions?: Partial<Record<'opening'|'closing',string>>
   table?: Row[]; movements: Movement[]; champion?: string; complete: boolean; warnings: string[]
   finalPool?: Row[]; poolWinner?:string

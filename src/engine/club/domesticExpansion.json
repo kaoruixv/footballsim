@@ -327,6 +327,727 @@
       "tier": 2,
       "title": "Ligue 2 Amateur – CW"
     },
+    "ALG.3.ce": {
+      "associationName": "Algeria",
+      "clubs": [
+        {
+          "association": "ALG",
+          "id": "05158653d5fe2397f1cf",
+          "name": "AS Bordj Ghedir"
+        },
+        {
+          "association": "ALG",
+          "id": "072721a6690967344818",
+          "name": "AB Barika"
+        },
+        {
+          "association": "ALG",
+          "id": "1a73ead5d1f8c51c02a8",
+          "name": "ES Bouakeul"
+        },
+        {
+          "association": "ALG",
+          "id": "1b85a97c928ca9c5dc10",
+          "name": "CRB El Milia"
+        },
+        {
+          "association": "ALG",
+          "id": "2a44487714f18884b29f",
+          "name": "USM Sétif"
+        },
+        {
+          "association": "ALG",
+          "id": "3096f4f50c4c6265a3ac",
+          "name": "A Bou Saïda"
+        },
+        {
+          "association": "ALG",
+          "id": "416421ac3a9bc3d2dbf0",
+          "name": "JS Boumerdès"
+        },
+        {
+          "association": "ALG",
+          "id": "48ed0928dc86ec98014c",
+          "name": "JSM Béjaïa"
+        },
+        {
+          "association": "ALG",
+          "id": "89e2b363a41d8dc646f9",
+          "name": "MB Barika"
+        },
+        {
+          "association": "ALG",
+          "id": "8de5e8c9bf56f1062e74",
+          "name": "A El Eulma"
+        },
+        {
+          "association": "ALG",
+          "id": "942cfe0f746b237e6137",
+          "name": "MC El Eulma"
+        },
+        {
+          "association": "ALG",
+          "id": "9ef66b7f6f3bd6050719",
+          "name": "E Sour El Ghozlane"
+        },
+        {
+          "association": "ALG",
+          "id": "b295a217be8cec53417e",
+          "name": "USB Berhoum"
+        },
+        {
+          "association": "ALG",
+          "id": "cedccc8cc1ae18040a5d",
+          "name": "JS Azazga"
+        },
+        {
+          "association": "ALG",
+          "id": "e72f2d59abedb21bbd2d",
+          "name": "RC Bougaa"
+        },
+        {
+          "association": "ALG",
+          "id": "f9a40a541106c8e3bb1c",
+          "name": "CB Béni Slimane"
+        }
+      ],
+      "code": "ALG.3.ce",
+      "expected": 16,
+      "knownBy": "2025-12-13",
+      "note": "LIRF regional membership, including US Souf in January before its March withdrawal. Feeder-only projection; later licence and allocation decisions not inferred. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "role": "feeder",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-17",
+        "feederOnly": true,
+        "feederTarget": "ALG.2.ce",
+        "legs": 2,
+        "opens": "09-13",
+        "provisional": true,
+        "size": 16
+      },
+      "season": "2025-26",
+      "sourceCompetition": "alg_t3",
+      "sources": [
+        "https://www.lirf.dz/en/article/964",
+        "https://www.lirf.dz/en/match/90779",
+        "https://www.lirf.dz/en/match/89968",
+        "https://www.lirf.dz/en/match/90451",
+        "https://www.lirf.dz/en/match/91176",
+        "https://www.lirf.dz/en/match/90225",
+        "https://lnfa.dz/ar/article/16855"
+      ],
+      "tier": 3,
+      "title": "Inter-Régions – CE"
+    },
+    "ALG.3.cw": {
+      "associationName": "Algeria",
+      "clubs": [
+        {
+          "association": "ALG",
+          "id": "02bbbd3b2f76599bf64e",
+          "name": "USM Blida"
+        },
+        {
+          "association": "ALG",
+          "id": "02cd9063bf8458b9b8bb",
+          "name": "MS Cherchell"
+        },
+        {
+          "association": "ALG",
+          "id": "0a291748d14a2c5d20dc",
+          "name": "CRB Béni Tamou"
+        },
+        {
+          "association": "ALG",
+          "id": "1cc5e1caec59b224fde0",
+          "name": "RA Aïn Defla"
+        },
+        {
+          "association": "ALG",
+          "id": "4e9ae02e01d47df455c5",
+          "name": "CR Zaouia"
+        },
+        {
+          "association": "ALG",
+          "id": "5f6c26096dc931aa9a48",
+          "name": "WAB Tissemssilt"
+        },
+        {
+          "association": "ALG",
+          "id": "7c44c77004b435fccc26",
+          "name": "SKAF Khemis Miliana"
+        },
+        {
+          "association": "ALG",
+          "id": "7faeca79fb61c648d8b5",
+          "name": "WA Boufarik"
+        },
+        {
+          "association": "ALG",
+          "id": "7fc86b1ce4012f7cab3d",
+          "name": "JS Haï Djebel"
+        },
+        {
+          "association": "ALG",
+          "id": "8ece0da05f862d6b2718",
+          "name": "IRB Aïn Ouessara"
+        },
+        {
+          "association": "ALG",
+          "id": "8f9ef30c16fe1e04e182",
+          "name": "WB Aïn Benian"
+        },
+        {
+          "association": "ALG",
+          "id": "9d7b3e283abea322f742",
+          "name": "ORB Oued Fodda"
+        },
+        {
+          "association": "ALG",
+          "id": "deb4bdb554ff8ac09164",
+          "name": "WB Meftah"
+        },
+        {
+          "association": "ALG",
+          "id": "df9d9d8288bdc8d317d4",
+          "name": "Académie Médéa"
+        },
+        {
+          "association": "ALG",
+          "id": "e5d28b629116f608f243",
+          "name": "MC Oued Sly"
+        },
+        {
+          "association": "ALG",
+          "id": "f74b37cdec697a6854fc",
+          "name": "Olympique Médéa"
+        }
+      ],
+      "code": "ALG.3.cw",
+      "expected": 16,
+      "knownBy": "2025-12-13",
+      "note": "LIRF regional membership, including US Souf in January before its March withdrawal. Feeder-only projection; later licence and allocation decisions not inferred. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "role": "feeder",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-17",
+        "feederOnly": true,
+        "feederTarget": "ALG.2.cw",
+        "legs": 2,
+        "opens": "09-13",
+        "provisional": true,
+        "size": 16
+      },
+      "season": "2025-26",
+      "sourceCompetition": "alg_t3",
+      "sources": [
+        "https://www.lirf.dz/en/article/964",
+        "https://www.lirf.dz/en/match/90779",
+        "https://www.lirf.dz/en/match/89968",
+        "https://www.lirf.dz/en/match/90451",
+        "https://www.lirf.dz/en/match/91176",
+        "https://www.lirf.dz/en/match/90225",
+        "https://lnfa.dz/ar/article/16855"
+      ],
+      "tier": 3,
+      "title": "Inter-Régions – CW"
+    },
+    "ALG.3.e": {
+      "associationName": "Algeria",
+      "clubs": [
+        {
+          "association": "ALG",
+          "id": "048bf37a3726e45afc7f",
+          "name": "CRB Aïn Yagout"
+        },
+        {
+          "association": "ALG",
+          "id": "15b6117f85a247644872",
+          "name": "E Bir Bou Houche"
+        },
+        {
+          "association": "ALG",
+          "id": "22d94e1b788b239b79df",
+          "name": "JSM Skikda"
+        },
+        {
+          "association": "ALG",
+          "id": "4fac4c099f816f5aac14",
+          "name": "USF Constantine"
+        },
+        {
+          "association": "ALG",
+          "id": "565b619a5505bda4d242",
+          "name": "IRB Sedrata"
+        },
+        {
+          "association": "ALG",
+          "id": "57e67d20f65341aba0b2",
+          "name": "AS Aïn M'lila"
+        },
+        {
+          "association": "ALG",
+          "id": "5a3d3ed6485a99f054fd",
+          "name": "ES Guelma"
+        },
+        {
+          "association": "ALG",
+          "id": "5be4aed140a27a952813",
+          "name": "NASR El Fedjoudj"
+        },
+        {
+          "association": "ALG",
+          "id": "7eb85c1057ab5b8fbe0c",
+          "name": "US Tébessa"
+        },
+        {
+          "association": "ALG",
+          "id": "c0e54de3bf9ecb0897c0",
+          "name": "NRB Tazouguert"
+        },
+        {
+          "association": "ALG",
+          "id": "c1cc47cb0bb670e5db66",
+          "name": "US Boukhadra"
+        },
+        {
+          "association": "ALG",
+          "id": "e7bd32cb7b0596304eaf",
+          "name": "CB Mila"
+        },
+        {
+          "association": "ALG",
+          "id": "e8402ff9ef5972bf2c3a",
+          "name": "CRB Aïn Fekroun"
+        },
+        {
+          "association": "ALG",
+          "id": "f1a2988b1636ec6c70bc",
+          "name": "CRB Kais"
+        },
+        {
+          "association": "ALG",
+          "id": "fb338944756b241aa667",
+          "name": "NRC Boudjelbana"
+        },
+        {
+          "association": "ALG",
+          "id": "ffffc4cf32fb0a5ae42b",
+          "name": "JB Aïn Kercha"
+        }
+      ],
+      "code": "ALG.3.e",
+      "expected": 16,
+      "knownBy": "2025-12-13",
+      "note": "LIRF regional membership, including US Souf in January before its March withdrawal. Feeder-only projection; later licence and allocation decisions not inferred. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "role": "feeder",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-17",
+        "feederOnly": true,
+        "feederTarget": "ALG.2.ce",
+        "legs": 2,
+        "opens": "09-13",
+        "provisional": true,
+        "size": 16
+      },
+      "season": "2025-26",
+      "sourceCompetition": "alg_t3",
+      "sources": [
+        "https://www.lirf.dz/en/article/964",
+        "https://www.lirf.dz/en/match/90779",
+        "https://www.lirf.dz/en/match/89968",
+        "https://www.lirf.dz/en/match/90451",
+        "https://www.lirf.dz/en/match/91176",
+        "https://www.lirf.dz/en/match/90225",
+        "https://lnfa.dz/ar/article/16855"
+      ],
+      "tier": 3,
+      "title": "Inter-Régions – E"
+    },
+    "ALG.3.se": {
+      "associationName": "Algeria",
+      "clubs": [
+        {
+          "association": "ALG",
+          "id": "0651a6f4b8a47a9ea051",
+          "name": "US Hamaissa"
+        },
+        {
+          "association": "ALG",
+          "id": "08711cc1c5b31ae66387",
+          "name": "IRB Zaouia El Abidia"
+        },
+        {
+          "association": "ALG",
+          "id": "1602b100b882ff04adaf",
+          "name": "NRB Tougourt"
+        },
+        {
+          "association": "ALG",
+          "id": "1e77cfa56a5a04237f55",
+          "name": "IRB Nezla"
+        },
+        {
+          "association": "ALG",
+          "id": "29683f32b08bb8759c98",
+          "name": "IRB Ouargla"
+        },
+        {
+          "association": "ALG",
+          "id": "4a09f2ad0db85493d143",
+          "name": "O. Magrane"
+        },
+        {
+          "association": "ALG",
+          "id": "68a1ff23a4f23c2841da",
+          "name": "ASB Metlili Chaamba"
+        },
+        {
+          "association": "ALG",
+          "id": "6d9a599a83a0199fb44c",
+          "name": "RCG Sidi Saïd"
+        },
+        {
+          "association": "ALG",
+          "id": "732ad95194cc2adaa783",
+          "name": "US Souf"
+        },
+        {
+          "association": "ALG",
+          "id": "7b7267323939a7e473fe",
+          "name": "MB Hassi Messaoud"
+        },
+        {
+          "association": "ALG",
+          "id": "837c23c86327e81f375d",
+          "name": "CRB Djamaa"
+        },
+        {
+          "association": "ALG",
+          "id": "a3f853f02ec08c542033",
+          "name": "IRB Kheneg"
+        },
+        {
+          "association": "ALG",
+          "id": "b813710659d0a98ec54c",
+          "name": "USB Hassi Rmel"
+        },
+        {
+          "association": "ALG",
+          "id": "d31ca3d2f0c982312075",
+          "name": "IRB Aflou"
+        },
+        {
+          "association": "ALG",
+          "id": "d89e4aabf6a5be001e1f",
+          "name": "CSSW Illizi"
+        },
+        {
+          "association": "ALG",
+          "id": "e2767b5bfb0117e616ec",
+          "name": "O.El-Oued"
+        }
+      ],
+      "code": "ALG.3.se",
+      "expected": 16,
+      "knownBy": "2025-12-13",
+      "note": "LIRF regional membership, including US Souf in January before its March withdrawal. Feeder-only projection; later licence and allocation decisions not inferred. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "role": "feeder",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-17",
+        "feederOnly": true,
+        "feederTarget": "ALG.2.ce",
+        "legs": 2,
+        "opens": "09-13",
+        "provisional": true,
+        "size": 16
+      },
+      "season": "2025-26",
+      "sourceCompetition": "alg_t3",
+      "sources": [
+        "https://www.lirf.dz/en/article/964",
+        "https://www.lirf.dz/en/match/90779",
+        "https://www.lirf.dz/en/match/89968",
+        "https://www.lirf.dz/en/match/90451",
+        "https://www.lirf.dz/en/match/91176",
+        "https://www.lirf.dz/en/match/90225",
+        "https://lnfa.dz/ar/article/16855"
+      ],
+      "supplementalClubs": [
+        {
+          "association": "ALG",
+          "id": "732ad95194cc2adaa783",
+          "name": "US Souf",
+          "reason": "Present in December 2025; definitive withdrawal 2026-03-12. Absent from both pinned and latest I1. Same deterministic research identity scheme; I1 handoff required.",
+          "seed": "gc_26d3688e-f034-593e-a6dc-bef7494c9bb3",
+          "source": "https://www.lirf.dz/en/match/90779"
+        }
+      ],
+      "tier": 3,
+      "title": "Inter-Régions – SE"
+    },
+    "ALG.3.sw-a": {
+      "associationName": "Algeria",
+      "clubs": [
+        {
+          "association": "ALG",
+          "id": "54ca9f84b43d6293f084",
+          "name": "MCH Biodh Sidi Cheikh"
+        },
+        {
+          "association": "ALG",
+          "id": "5f815d21af9b49d83390",
+          "name": "CFT Kheiter"
+        },
+        {
+          "association": "ALG",
+          "id": "9103347daaa9fc353656",
+          "name": "A Aïn Sefra"
+        },
+        {
+          "association": "ALG",
+          "id": "937e2ba1a8709c2257e0",
+          "name": "SC Mecheria"
+        },
+        {
+          "association": "ALG",
+          "id": "a88f0eb43eafefd73a74",
+          "name": "IRM Ben Amar"
+        },
+        {
+          "association": "ALG",
+          "id": "c8adf500da02e7c891a9",
+          "name": "MC Ghassoul"
+        },
+        {
+          "association": "ALG",
+          "id": "ecfb02ce16e496b9ee34",
+          "name": "US Naama"
+        },
+        {
+          "association": "ALG",
+          "id": "f4e1073063833705da0a",
+          "name": "IR Mecheria"
+        }
+      ],
+      "code": "ALG.3.sw-a",
+      "expected": 8,
+      "knownBy": "2025-12-13",
+      "note": "LIRF regional membership, including US Souf in January before its March withdrawal. Feeder-only projection; later licence and allocation decisions not inferred. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "role": "feeder",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-17",
+        "feederOnly": true,
+        "feederTarget": "ALG.2.cw",
+        "legs": 2,
+        "opens": "09-27",
+        "provisional": true,
+        "size": 8
+      },
+      "season": "2025-26",
+      "sourceCompetition": "alg_t3",
+      "sources": [
+        "https://www.lirf.dz/en/article/964",
+        "https://www.lirf.dz/en/match/90779",
+        "https://www.lirf.dz/en/match/89968",
+        "https://www.lirf.dz/en/match/90451",
+        "https://www.lirf.dz/en/match/91176",
+        "https://www.lirf.dz/en/match/90225",
+        "https://lnfa.dz/ar/article/16855"
+      ],
+      "tier": 3,
+      "title": "Inter-Régions – SW-A"
+    },
+    "ALG.3.sw-b": {
+      "associationName": "Algeria",
+      "clubs": [
+        {
+          "association": "ALG",
+          "id": "2077e02194adf88b10ae",
+          "name": "NRB Sbaa"
+        },
+        {
+          "association": "ALG",
+          "id": "4f0b3f71bdc52b9eb100",
+          "name": "CRB Tindouf"
+        },
+        {
+          "association": "ALG",
+          "id": "785e0ecab1ee789c6177",
+          "name": "NRC Hattaba Adrar"
+        },
+        {
+          "association": "ALG",
+          "id": "896bf049a97a801fe762",
+          "name": "CR Timimoun"
+        },
+        {
+          "association": "ALG",
+          "id": "8c9924e5337b97cf6ecc",
+          "name": "MC Zaouia Hinoun"
+        },
+        {
+          "association": "ALG",
+          "id": "bc290d1d2bb5cb2c6256",
+          "name": "USM Tindouf"
+        },
+        {
+          "association": "ALG",
+          "id": "c5358cd9a68f376be027",
+          "name": "JRB Taghit"
+        },
+        {
+          "association": "ALG",
+          "id": "f2e3850854b3b3ee5ce4",
+          "name": "NRB Fenoughil"
+        }
+      ],
+      "code": "ALG.3.sw-b",
+      "expected": 8,
+      "knownBy": "2025-12-13",
+      "note": "LIRF regional membership, including US Souf in January before its March withdrawal. Feeder-only projection; later licence and allocation decisions not inferred. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "role": "feeder",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-17",
+        "feederOnly": true,
+        "feederTarget": "ALG.2.cw",
+        "legs": 2,
+        "opens": "09-27",
+        "provisional": true,
+        "size": 8
+      },
+      "season": "2025-26",
+      "sourceCompetition": "alg_t3",
+      "sources": [
+        "https://www.lirf.dz/en/article/964",
+        "https://www.lirf.dz/en/match/90779",
+        "https://www.lirf.dz/en/match/89968",
+        "https://www.lirf.dz/en/match/90451",
+        "https://www.lirf.dz/en/match/91176",
+        "https://www.lirf.dz/en/match/90225",
+        "https://lnfa.dz/ar/article/16855"
+      ],
+      "tier": 3,
+      "title": "Inter-Régions – SW-B"
+    },
+    "ALG.3.w": {
+      "associationName": "Algeria",
+      "clubs": [
+        {
+          "association": "ALG",
+          "id": "0fc8134fb419b51e41a2",
+          "name": "Emir Abdelkader"
+        },
+        {
+          "association": "ALG",
+          "id": "10a00933ef9d70a5a413",
+          "name": "IRB Frenda"
+        },
+        {
+          "association": "ALG",
+          "id": "18b9a39624d663bc876b",
+          "name": "IRB Sougueur"
+        },
+        {
+          "association": "ALG",
+          "id": "25dd1101039e8df72a27",
+          "name": "CS Tlemcen"
+        },
+        {
+          "association": "ALG",
+          "id": "2a1ba707f38dba70719f",
+          "name": "US Bendaoud"
+        },
+        {
+          "association": "ALG",
+          "id": "500425b84befc6fa17f3",
+          "name": "IRB Sidi M'hamed B.A."
+        },
+        {
+          "association": "ALG",
+          "id": "74a01d82fcb756e45e78",
+          "name": "SCM Oran"
+        },
+        {
+          "association": "ALG",
+          "id": "85033ee1797a2c2e71d1",
+          "name": "IS Tighennif"
+        },
+        {
+          "association": "ALG",
+          "id": "94ff981b3c2426df5c28",
+          "name": "CRB El Telagh"
+        },
+        {
+          "association": "ALG",
+          "id": "9b23384529e60f11dc85",
+          "name": "IRB El Kerma"
+        },
+        {
+          "association": "ALG",
+          "id": "a8cbf517a209d3aeb7d5",
+          "name": "FB Bouhenni Tiaret"
+        },
+        {
+          "association": "ALG",
+          "id": "b9561b67bb961b43cfc3",
+          "name": "Sidi Ben Adda"
+        },
+        {
+          "association": "ALG",
+          "id": "bbe2834c1d8ec168954d",
+          "name": "Sidi Abdelmoumen"
+        },
+        {
+          "association": "ALG",
+          "id": "d9ddc0e02d09e824e2c8",
+          "name": "RC Relizane"
+        },
+        {
+          "association": "ALG",
+          "id": "dd62311a72863ef7ce37",
+          "name": "US Remchi"
+        },
+        {
+          "association": "ALG",
+          "id": "ed407160d0881db7f0a9",
+          "name": "USM Bel Abbès"
+        }
+      ],
+      "code": "ALG.3.w",
+      "expected": 16,
+      "knownBy": "2025-12-13",
+      "note": "LIRF regional membership, including US Souf in January before its March withdrawal. Feeder-only projection; later licence and allocation decisions not inferred. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "role": "feeder",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-17",
+        "feederOnly": true,
+        "feederTarget": "ALG.2.cw",
+        "legs": 2,
+        "opens": "09-13",
+        "provisional": true,
+        "size": 16
+      },
+      "season": "2025-26",
+      "sourceCompetition": "alg_t3",
+      "sources": [
+        "https://www.lirf.dz/en/article/964",
+        "https://www.lirf.dz/en/match/90779",
+        "https://www.lirf.dz/en/match/89968",
+        "https://www.lirf.dz/en/match/90451",
+        "https://www.lirf.dz/en/match/91176",
+        "https://www.lirf.dz/en/match/90225",
+        "https://lnfa.dz/ar/article/16855"
+      ],
+      "tier": 3,
+      "title": "Inter-Régions – W"
+    },
     "ANG.1": {
       "associationName": "Angola",
       "clubs": [
@@ -8912,6 +9633,231 @@
       ],
       "tier": 1,
       "title": "Ligue Professionnelle 1"
+    },
+    "ALG.2.ce": {
+      "associationName": "Algeria",
+      "clubs": [
+        {
+          "association": "ALG",
+          "id": "079a793bf452a4e19571",
+          "name": "US Chaouia"
+        },
+        {
+          "association": "ALG",
+          "id": "1e77cfa56a5a04237f55",
+          "name": "IRB Nezla"
+        },
+        {
+          "association": "ALG",
+          "id": "22d94e1b788b239b79df",
+          "name": "JSM Skikda"
+        },
+        {
+          "association": "ALG",
+          "id": "3881d0b6969d545ce1ed",
+          "name": "MSP Batna"
+        },
+        {
+          "association": "ALG",
+          "id": "5c63a94ba8e4bf3e50ce",
+          "name": "MO Béjaïa"
+        },
+        {
+          "association": "ALG",
+          "id": "72735e9216c3ecc80e7f",
+          "name": "JS Djijel"
+        },
+        {
+          "association": "ALG",
+          "id": "7941bb7ddb833227989f",
+          "name": "NRB Béni Oulbane"
+        },
+        {
+          "association": "ALG",
+          "id": "87dcda25749d48e8745c",
+          "name": "Paradou AC"
+        },
+        {
+          "association": "ALG",
+          "id": "8f6af130bf6b7079e5f4",
+          "name": "NC Magra"
+        },
+        {
+          "association": "ALG",
+          "id": "a3d1a8b9f2f48f64a249",
+          "name": "NRB Teleghma"
+        },
+        {
+          "association": "ALG",
+          "id": "b0e5a48f96f1291ac767",
+          "name": "CR Béni Thour"
+        },
+        {
+          "association": "ALG",
+          "id": "beb16bf4310e863be9c8",
+          "name": "AS Khroub"
+        },
+        {
+          "association": "ALG",
+          "id": "cedccc8cc1ae18040a5d",
+          "name": "JS Azazga"
+        },
+        {
+          "association": "ALG",
+          "id": "cf08e213f14edc8ccd16",
+          "name": "MO Constantine"
+        },
+        {
+          "association": "ALG",
+          "id": "d4c72db16553edfa2409",
+          "name": "USM Annaba"
+        },
+        {
+          "association": "ALG",
+          "id": "d65903f391acf85914aa",
+          "name": "CA Batna"
+        }
+      ],
+      "code": "ALG.2.ce",
+      "expected": 16,
+      "knownBy": "2026-06-11",
+      "membershipRedirects": {
+        "a167e45ce1f13eb2bcf2": "72735e9216c3ecc80e7f"
+      },
+      "note": "June 11 LNFA group announcement; future competition format projected. JSD Jijel reconciled to existing January ID. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-09",
+        "legs": 2,
+        "opens": "09-06",
+        "promotion": {
+          "automatic": 1,
+          "combined": "groupFinal",
+          "neutralGroupFinal": true,
+          "to": "ALG.1"
+        },
+        "provisional": true,
+        "size": 16
+      },
+      "season": "2026-27",
+      "sourceCompetition": "alg_t2",
+      "sources": [
+        "https://footalgerien.com/ligue-2-saison-2026-2027-la-lnfa-devoile-la-composante-de-deux-groupes/",
+        "https://lnfa.dz/ar/article/16855"
+      ],
+      "tier": 2,
+      "title": "Ligue 2 Amateur – Centre-Est"
+    },
+    "ALG.2.cw": {
+      "associationName": "Algeria",
+      "clubs": [
+        {
+          "association": "ALG",
+          "id": "02bbbd3b2f76599bf64e",
+          "name": "USM Blida"
+        },
+        {
+          "association": "ALG",
+          "id": "102a77c38d0885b176de",
+          "name": "RC Arbaâ"
+        },
+        {
+          "association": "ALG",
+          "id": "1e5a3193309e8ca257a3",
+          "name": "GC Mascara"
+        },
+        {
+          "association": "ALG",
+          "id": "1ed4f48fa205d23cd904",
+          "name": "ES Mostaganem"
+        },
+        {
+          "association": "ALG",
+          "id": "2424803f80fcfff39a22",
+          "name": "MC El Bayadh"
+        },
+        {
+          "association": "ALG",
+          "id": "2f215737f36b429da5bd",
+          "name": "MC Saïda"
+        },
+        {
+          "association": "ALG",
+          "id": "37c1ffe97e608dda8542",
+          "name": "NA Hussein Dey"
+        },
+        {
+          "association": "ALG",
+          "id": "4831f5d78fe86e87f902",
+          "name": "WA Mostaganem"
+        },
+        {
+          "association": "ALG",
+          "id": "500425b84befc6fa17f3",
+          "name": "IRB Sidi M'hamed B.A."
+        },
+        {
+          "association": "ALG",
+          "id": "75143f6fffc6b013ee2c",
+          "name": "ESM Kolèa"
+        },
+        {
+          "association": "ALG",
+          "id": "75c768742588b167871c",
+          "name": "RC Kouba"
+        },
+        {
+          "association": "ALG",
+          "id": "92ddad07c7d9d040a68c",
+          "name": "WA Tlemcen"
+        },
+        {
+          "association": "ALG",
+          "id": "c5358cd9a68f376be027",
+          "name": "JRB Taghit"
+        },
+        {
+          "association": "ALG",
+          "id": "dace86f0acb8d5a404a4",
+          "name": "JSM Tiaret"
+        },
+        {
+          "association": "ALG",
+          "id": "eb03d22c124a2576a47b",
+          "name": "USM El Harrach"
+        },
+        {
+          "association": "ALG",
+          "id": "f014dc277873bbcb78c9",
+          "name": "ASM Oran"
+        }
+      ],
+      "code": "ALG.2.cw",
+      "expected": 16,
+      "knownBy": "2026-06-11",
+      "note": "June 11 LNFA group announcement; future competition format projected. JSD Jijel reconciled to existing January ID. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-09",
+        "legs": 2,
+        "opens": "09-06",
+        "promotion": {
+          "automatic": 1,
+          "combined": "groupFinal",
+          "neutralGroupFinal": true,
+          "to": "ALG.1"
+        },
+        "provisional": true,
+        "size": 16
+      },
+      "season": "2026-27",
+      "sourceCompetition": "alg_t2",
+      "sources": [
+        "https://footalgerien.com/ligue-2-saison-2026-2027-la-lnfa-devoile-la-composante-de-deux-groupes/",
+        "https://lnfa.dz/ar/article/16855"
+      ],
+      "tier": 2,
+      "title": "Ligue 2 Amateur – Centre-Ouest"
     },
     "ANG.1": {
       "associationName": "Angola",

@@ -89,6 +89,34 @@ try{
   clubEngine.validate(JSON.parse(JSON.stringify(egyptEnd)),egyptEnd.start,egyptEnd.settings)
   assert.deepEqual(apply(apply(egyptInitial,{type:'advance',through:'2026-06-30'}),{type:'advance',through:'2027-06-30'}).editions,egyptEnd.editions)
   console.log('PASS Egypt Cup official opening bracket, historical 18 matches, progression and save replay')
+  {
+    const selection=resolveSelection({'ALG.2.ce':'detailed'},jan)
+    const codes=['ce','e','se','cw','w','sw-a','sw-b'].map(g=>'ALG.3.'+g)
+    assert(codes.every(c=>selection[c]==='database-only'))
+    const packs=await db.load(jan,selection)
+    assert.equal(codes.reduce((n,c)=>n+Object.keys(packs.find(p=>p.competition===c).clubs).length,0),96)
+    assert(packs.find(p=>p.competition==='ALG.3.se').clubs['732ad95194cc2adaa783'])
+    const initial=create(packs,73,selection,opts)
+    const end=apply(initial,{type:'advance',through:'2029-07-01'})
+    for(const year of [2026,2027,2028]){
+      const season=year+'-'+String(year+1).slice(-2),following=(year+1)+'-'+String(year+2).slice(-2)
+      const lower=codes.map(c=>ed(end,c,season)),upper=['ALG.2.ce','ALG.2.cw'].map(c=>ed(end,c,season))
+      const up=lower.flatMap(e=>e.movements.filter(m=>m.kind==='promotion')),down=upper.flatMap(e=>e.movements.filter(m=>m.kind==='relegation'&&codes.includes(m.target)))
+      assert.equal(up.length,6);assert.equal(down.length,6)
+      assert(lower.every(e=>!e.fixtures.length&&!e.table&&!e.champion))
+      for(const m of [...up,...down])assert(ed(end,m.target,following).clubs[m.club])
+      const ids=[...codes.flatMap(c=>Object.keys(ed(end,c,following).clubs)),...['ALG.1','ALG.2.ce','ALG.2.cw'].flatMap(c=>ed(end,c,following).table?.map(r=>r.club)??Object.keys(ed(end,c,following).clubs))]
+      assert.equal(ids.length,144);assert.equal(new Set(ids).size,ids.length)
+    }
+    clubEngine.validate(JSON.parse(JSON.stringify(end)),end.start,end.settings)
+    const julSelection=resolveSelection({'ALG.2.ce':'detailed'},jul)
+    const julPacks=await db.load(jul,julSelection)
+    assert(julPacks.find(p=>p.competition==='ALG.2.ce').clubs['72735e9216c3ecc80e7f'])
+    const julEnd=apply(create(julPacks,73,julSelection,opts),{type:'advance',through:'2028-07-01'})
+    assert(ed(julEnd,'ALG.2.ce','2026-27').complete)
+    clubEngine.validate(JSON.parse(JSON.stringify(julEnd)),julEnd.start,julEnd.settings)
+    console.log('PASS January Algerian 96-club feeder field, six-way exchange and July Ligue 2 restoration')
+  }
   const {playMatch}=await server.ssrLoadModule('/src/engine/club/match.ts')
   const clubs={a:{id:'a',name:'A',association:'RSA',elo:1500},b:{id:'b',name:'B',association:'RSA',elo:1500}}
   const first={id:'leg1',home:'b',away:'a',tie:'SF.1',score:{hg:1,ag:1},source:'simulated'}

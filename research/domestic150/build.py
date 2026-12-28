@@ -112,7 +112,8 @@ def main(check):
         review = REVIEW.get(key)
         if review:
             additions = review.get('membershipAdditions', [])
-            assert row['total'] + len(additions) == review['expected'] and row['role'] == review.get('sourceRole',review.get('role','league'))
+            supplemental = review.get('supplementalClubs', [])
+            assert row['total'] + len(additions) + len(supplemental) == review['expected'] and row['role'] == review.get('sourceRole',review.get('role','league'))
             assert row['tier'] == review['code'].split('.')[1]
             # Explicit pre-anchor document review can upgrade a retrospective field,
             # only if every identity matches the complete independently reviewed list.
@@ -123,6 +124,11 @@ def main(check):
                 club = db.execute('SELECT id,name,association FROM club WHERE id=?',(id,)).fetchone()
                 assert club is not None and club['association'] == row['host'] and id not in {c['id'] for c in clubs}
                 clubs.append(dict(club))
+            for club in supplemental:
+                assert club['association']==row['host'] and club['source'] and club['reason']
+                assert hashlib.sha256(('footballsim-global-v1:'+club['seed']).encode()).hexdigest()[:20]==club['id']
+                assert not db.execute('SELECT 1 FROM club WHERE id=? OR (association=? AND name=?)',(club['id'],club['association'],club['name'])).fetchone()
+                clubs.append({k:club[k] for k in ('id','name','association')})
             clubs.sort(key=lambda c:c['id'])
             if review.get('reviewedNames'):
                 assert review['knownBy'] <= row['start']
@@ -131,6 +137,13 @@ def main(check):
                     club['name'] = review.get('aliases', {}).get(club['name'],club['name'])
             else:
                 assert row['dated'] == row['total']
+            for club in clubs:
+                target=review.get('membershipRedirects',{}).get(club['id'])
+                if target:
+                    canonical=db.execute('SELECT id,name,association FROM club WHERE id=?',(target,)).fetchone()
+                    assert canonical and canonical['association']==club['association']
+                    club.update(dict(canonical))
+            clubs.sort(key=lambda c:c['id'])
             assert len(clubs) == len({c['id'] for c in clubs}) == review['expected']
             assert all(c['association'] == row['host'] or (review['code']=='SUI.4.3' and c['association']=='LIE' and c['name']=='FC USV Eschen/Mauren') for c in clubs)
             active[row['start']][review['code']] = {**{k:v for k,v in review.items() if k not in ('reviewedNames','aliases','seasonOverride','sourceRole')}, 'sourceCompetition': row['competition'], 'season': review.get('seasonOverride',row['edition'][:4]+'-'+row['edition'][-2:] if '/' in row['edition'] else row['edition']), 'tier': int(row['tier']), 'clubs': clubs}

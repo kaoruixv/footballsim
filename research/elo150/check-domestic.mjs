@@ -21,13 +21,18 @@ try {
     const inputs = {packs,seed:142,settings:Object.fromEntries(codes.map(c=>[c,'background'])),start}
     const opening = eloPolicy=>openingRatingSettlement({...inputs,options:{eloPolicy}}).changes
     const current = opening('half-year-v9'), legacy = opening('half-year-v8')
-    const seen = new Set(), missing = []
+    const seen = new Map(), missing = []
     for (const [j,code] of codes.entries()) {
       const ids = Object.keys(packs[j].clubs).sort()
       if(manifest[start][code])assert.deepEqual(ids,manifest[start][code].ids)
       for (const id of ids) {
-        assert(!seen.has(id),id)
-        seen.add(id)
+        if(seen.has(id)){
+          // NZL championship candidate and cup pools intentionally reference the
+          // same regional clubs; never count those identities twice.
+          assert(integration&&code.startsWith('NZL.')&&seen.get(id).startsWith('NZL.')&&packs[j].clubs[id].association==='NZL',id)
+          continue
+        }
+        seen.set(id,code)
         if (v8[id]) {
           assert.equal(current[id].before,v8[id][col])
           assert.deepEqual(current[id],legacy[id])

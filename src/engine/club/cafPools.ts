@@ -146,3 +146,45 @@ export function settleTunisiaPools(cal:Calendar,leagues:Map<string,Edition>,fiel
   })
   groups.forEach((g,i)=>fields.set(g.competition,next[i]))
 }
+
+// Algerian regional catchments, based on the senior club home city. The
+// two national Ligue 2 groups may be rebalanced separately; these are
+// projected tier-three destinations, never reported as a later official draw.
+region('ALG.3.ce','6dae2beb9f37c40c2883 51f52ff4dd627b3cb7fa 67632709a74353dcfa27 791327646f6e2c88e209 104e2f62868799f078e4 72735e9216c3ecc80e7f 5c63a94ba8e4bf3e50ce 8f6af130bf6b7079e5f4 c3ff3259505d7d233609 3881d0b6969d545ce1ed d65903f391acf85914aa 87dcda25749d48e8745c')
+region('ALG.3.e','a71a48c068710bbade8c 9c2a12e12a9e1fbe0e57 beb16bf4310e863be9c8 cf08e213f14edc8ccd16 7941bb7ddb833227989f a3d1a8b9f2f48f64a249 079a793bf452a4e19571 d4c72db16553edfa2409')
+region('ALG.3.se','0e1e22ef939a0d759287 b0e5a48f96f1291ac767 e06d22e02761df8ca954')
+region('ALG.3.cw','2a73cba8c1be8e775aff ddb2bfc6440d2370e411 24a87f63fb8ae270bd83 a425a1ed63510cd21556 704a059f4929db8ec8e7 75143f6fffc6b013ee2c c33bd2d66db7fd427d81 9dd71bd80d8d8452c191 37c1ffe97e608dda8542 102a77c38d0885b176de 75c768742588b167871c eb03d22c124a2576a47b')
+region('ALG.3.w','1ed4f48fa205d23cd904 2d1fff3b59c41dcaf786 f014dc277873bbcb78c9 4f8727528fb5c88dfd51 1e5a3193309e8ca257a3 dace86f0acb8d5a404a4 2f215737f36b429da5bd 4831f5d78fe86e87f902 92ddad07c7d9d040a68c')
+region('ALG.3.sw-a','2424803f80fcfff39a22')
+region('ALG.3.sw-b','a7c01190d37f339470e8 ed03cb7b883cc7edb6e0 cf9d25c0e0b76cd05c14')
+
+export function settleAlgeriaPools(cal:Calendar,leagues:Map<string,Edition>,fields:Map<string,string[]>,rating?:RatingAt){
+  const codes=['ce','e','se','cw','w','sw-a','sw-b'].map(g=>'ALG.3.'+g),upperCodes=['ALG.2.ce','ALG.2.cw']
+  if(![...codes,...upperCodes].every(c=>leagues.get(c)?.complete&&!leagues.get(c)?.deferred))return
+  const groups=codes.map(c=>leagues.get(c)!),uppers=upperCodes.map(c=>leagues.get(c)!)
+  if(groups.some(g=>cal.input.settings[g.competition]!=='database-only'||!g.table?.length)||uppers.some(e=>!e.table||cal.input.settings[e.competition]==='database-only'))return
+  const sw=poolOrder(cal,groups[5],groups.slice(5).map(g=>g.table![0].club),rating,'ALG.3.sw','ALG.3.sw-final')[0]
+  const champions=[...groups.slice(0,5).map(g=>g.table![0].club),sw]
+  const source=(id:string)=>groups.find(g=>Object.hasOwn(g.clubs,id))!
+  const destination=(id:string)=>cal.input.options.regions?.[id]??cal.input.packs.find(p=>codes.includes(p.competition)&&Object.hasOwn(p.clubs,id))?.competition??home[id]
+  const choices=uppers.map((e,i)=>{
+    const current=fields.get(e.competition)!,reg=cal.regulation(e.competition,e.season)
+    const forced=reg?.forceDown??[]
+    const down=e.table!.slice().reverse().map(r=>r.club).filter(id=>current.includes(id)).sort((a,b)=>Number(forced.includes(b))-Number(forced.includes(a))).slice(0,3)
+    return {e,current,reg,down,up:champions.slice(i*3,i*3+3)}
+  })
+  if(choices.some(({e,reg,down,up})=>down.length!==3||(reg?.forceDown?.length??0)>3||down.some(id=>!codes.includes(destination(id)))||up.some(id=>!id||!source(id)||!promotable(cal,source(id),id,e.competition,fields)||reserveTeam(source(id).clubs[id],cal.input.options)||reg?.excluded?.includes(id)))){
+    for(const e of uppers)warning(e,'Inter-Régions exchange withheld: licence, geography or sporting qualifier unresolved.')
+    return
+  }
+  const down=choices.flatMap(c=>c.down)
+  const next=groups.map(g=>fields.get(g.competition)!.filter(id=>!champions.includes(id)).concat(down.filter(id=>destination(id)===g.competition)))
+  if(next.some(ids=>ids.length<4)){for(const e of uppers)warning(e,'Inter-Régions exchange held: deeper replacement pool unavailable.');return}
+  choices.forEach(({e,current,down,up})=>{
+    fields.set(e.competition,current.filter(id=>!down.includes(id)).concat(up))
+    down.forEach(id=>e.movements.push({club:id,kind:'relegation',target:destination(id)}))
+    up.forEach(id=>source(id).movements.push({club:id,kind:'promotion',target:e.competition}))
+    warning(e,'Projected six-place Inter-Régions exchange; five champions and South-West subgroup playoff winner, individual future licences and geographic assignments provisional.')
+  })
+  groups.forEach((g,i)=>fields.set(g.competition,next[i]))
+}

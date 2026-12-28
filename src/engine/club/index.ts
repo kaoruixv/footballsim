@@ -24,6 +24,7 @@ import { domesticRules } from './catalogue'
 import {northAmericanCup} from './northAmericanCups'
 import { egyptFields, koreaFields, expansionRules } from './domesticExpansion'
 import {afcFields} from './afcDomestic'
+import {nzChampionship,nzCup,nzRules} from './newZealand'
 import {reserveOwner,reserveRulesEnabled} from './reserveRules'
 import { allocations, federationPlayoffs, gibraltarPlayoff, splitPlayoffs, continentalPlayoffs, domesticAccess, hasChampionsPlace } from './access'
 import { cupDefinition } from './cups'
@@ -34,9 +35,11 @@ import { check, playMatch, strength, validateScore, supportedScoringPolicy } fro
 import type { Command, Edition, Fixture, Inputs, Options, Pack, Settings, Start, State } from './types'
 
 import {conferenceRule,refillWales,settleFeeders} from './feeders'
-import {settleCafPools,settleTunisiaPools} from './cafPools'
+import {settleCafPools,settleTunisiaPools,settleAlgeriaPools} from './cafPools'
 import {transitionRegions} from './regionalliga'
 import {promotable} from './eligibility'
+import {south,southCups} from './southData'
+import {southCup} from './southCup'
 import {openPool,poolOrder,type RatingAt} from './pools'
 import {leagueUpdate} from './leagueUpdate'
 import {competitionProgress,sameRound} from './season'
@@ -127,6 +130,8 @@ export function leagueRulesFor(start: Start, year: number, options: Options) {
   return rules
 }
 function checkSettings(packs: Pack[], settings: Settings) {
+  for(const p of packs)if(south[p.competition]&&p.tier===2)
+    check(settings[p.competition]==='database-only','South American second tiers are feeder pools')
   check(Object.keys(settings).length === packs.length && packs.every(p =>
     (['background', 'detailed'].includes(settings[p.competition]) || settings[p.competition]==='database-only' && (p.tier??0)>1)), 'Settings must cover exactly the selected competitions')
 }
@@ -245,7 +250,7 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
     const override=cal.regulation(code,label)?.cup
     return rule && override ? {...rule,...override} : rule
   }
-  const domestic = packs.filter(p => cupRule(p.competition) || ['ENG.FA', 'ENG.EFL'].includes(p.competition))
+  const domestic = packs.filter(p => p.competition==='NZL.Cup' || cupRule(p.competition) || ['ENG.FA', 'ENG.EFL'].includes(p.competition))
   const opening = rulesFor(initialWinter)
   for(const p of packs)check(!opening[p.competition]?.feederOnly||settings[p.competition]==='database-only','CAF regional tiers are feeder only')
   const fields = new Map<string, string[]>()
@@ -265,7 +270,7 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
       if(options.domesticPolicy?.startsWith('selective-'))e.deferred=true
       warning(e, 'No competition definition. Historical records only.')
     } else {
-      check(p.season === (rule?.calendar === 'summer' ? '2026' : season(initialWinter)), 'Invalid initial season ' + p.competition)
+      check(p.season === (p.competition==='NZL.Cup'||rule?.calendar === 'summer' ? '2026' : season(initialWinter)), 'Invalid initial season ' + p.competition)
       fields.set(p.competition, Object.keys(p.clubs).sort())
     }
   }
@@ -329,6 +334,7 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
     if(options.domesticPolicy==='selective-v9'&&!options.leagues?.['KOR.1']&&!options.leagues?.['KOR.2'])
       koreaFields(rules,fields.get('KOR.1')?.length??0,fields.get('KOR.2')?.length??0)
     afcFields(rules,fields,options)
+    if(options.domesticPolicy==='selective-v9')nzRules(rules,fields,y)
     for (const calendar of ['summer', 'winter'] as const) {
       const summer = calendar === 'summer'
       if (summer ? y < 2026 : date < y + '-07-01') continue
@@ -353,7 +359,7 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
           warning(retired,'Former Regionalliga group closed under the 2028 DFB reform. See the four continuing groups.')
           continue
         }
-        if (rule?.calendar !== calendar || !ids?.length) continue
+        if (code==='NZL.1'||rule?.calendar !== calendar || !ids?.length) continue
         const vacant=reserveRulesEnabled(options)&&!first&&
           (reserveVacancies.has(code)||options.reservePolicy&&/^(?:(?:AUT|BUL|LVA)\.2|(?:ESP|ITA)\.[234])(?:\.|$)/.test(code)||
            code==='GER.3'||code.startsWith('GER.4.')||code==='NED.2'||code==='NED.3'||
@@ -395,7 +401,7 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
         else if(ids.length===rules[code]?.size)reserveVacancies.delete(code)
       }
       if(feederPolicy(options.domesticPolicy)&&!summer)settleFeeders(cal,leagues,fields,y,rating)
-      if(options.domesticPolicy==='selective-v9'&&!summer){settleCafPools(cal,leagues,fields,y,rating);settleTunisiaPools(cal,leagues,fields)}
+      if(options.domesticPolicy==='selective-v9'&&!summer){settleCafPools(cal,leagues,fields,y,rating);settleTunisiaPools(cal,leagues,fields);settleAlgeriaPools(cal,leagues,fields,rating)}
       if(auditedPolicy(options.domesticPolicy)&&!summer&&y===2027)transitionRegions(cal,leagues,fields)
       if(!summer)redraw(cal,leagues,fields,y)
       if(!summer)recycleOberliga(cal,leagues)
@@ -462,8 +468,18 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
         }
       }
       const priorSummer = summers.get(y - 1)
+      if(summer&&options.domesticPolicy==='selective-v9'){
+        const p=packs.find(p=>p.competition==='NZL.1')
+        if(p)nzChampionship(cal,p,y,leagues,fields)
+        const cup=packs.find(p=>p.competition==='NZL.Cup')
+        if(cup)leagues.set(cup.competition,nzCup(cal,cup,y))
+      }
       if (summer) {
         for (const p of domestic) {
+          if(southCups.some(c=>c.competition===p.competition)){
+            leagues.set(p.competition,southCup(cal,p,y,leagues,priorSummer))
+            continue
+          }
           const rule = cupRule(p.competition,y)
           if (rule?.calendar === 'summer') leagues.set(p.competition,p.rules?.northAmericanCup?northAmericanCup(cal,p,y,priorSummer?.get(p.competition)):registryCompetitions[p.competition]?registryCup(cal,p,y,leagues,priorSummer??new Map(),new Set()):definedCup(cal, p, y, leagues, rule, priorSummer))
         }
@@ -523,7 +539,7 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
       const europeanEntrants=new Set([...Object.values(routes).flat(),...published])
       for (const p of domestic) {
         const rule = cupRule(p.competition,y)
-        if (rule?.calendar === 'summer') continue
+        if (p.competition==='NZL.Cup'||rule?.calendar === 'summer') continue
         const prior = previous.get(p.competition)
         if (!first && !prior?.complete && !prior?.deferred &&
           !(options.domesticPolicy && prior?.fixtures.some(f=>f.historicalUnknown))) continue

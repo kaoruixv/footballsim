@@ -50,3 +50,25 @@ field(JAN,'mar_t3','MAR.3','Championnat National Amateur','Morocco',
       promotion=dict(to='MAR.2',automatic=2,challenges=2,challengeLegs=2),
       note='Two direct and two survival challenge places. Third tier is a database-only pool, not a played table; licensing and deeper replacements remain provisional.')
 REGIONAL[(JAN,'mar_t3','2025/26','-')]['role']='feeder'
+
+# LNFA announced the complete two 16-club 2026/27 groups on 11 June.
+ALG_JUL='https://footalgerien.com/ligue-2-saison-2026-2027-la-lnfa-devoile-la-composante-de-deux-groupes/'
+for subgroup,code,names in [
+    ('Centre-Est','ce','US Chaouia|IRB Nezla|JSM Skikda|MSP Batna|MO Béjaïa|NRB Béni Oulbane|Paradou AC|NC Magra|JSD Jijel|NRB Teleghma|CR Béni Thour|AS Khroub|JS Azazga|MO Constantine|USM Annaba|CA Batna'),
+    ('Centre-Ouest','cw',"USM Blida|RC Arbaâ|GC Mascara|ES Mostaganem|MC El Bayadh|MC Saïda|NA Hussein Dey|WA Mostaganem|IRB Sidi M'hamed B.A.|ESM Kolèa|RC Kouba|WA Tlemcen|JRB Taghit|JSM Tiaret|USM El Harrach|ASM Oran")
+]:
+    field(JUL,'alg_t2','ALG.2.'+code,'Ligue 2 Amateur – '+subgroup,'Algeria',names,'2026-06-11',[ALG_JUL,'https://lnfa.dz/ar/article/16855'],'09-06','05-09',subgroup=subgroup,
+          promotion=dict(to='ALG.1',automatic=1,combined='groupFinal',neutralGroupFinal=True),
+          note='June 11 LNFA group announcement; future competition format projected. JSD Jijel reconciled to existing January ID.')
+    if code=='ce':
+        REGIONAL[(JUL,'alg_t2','2026/27',subgroup)]['membershipRedirects']={'a167e45ce1f13eb2bcf2':'72735e9216c3ecc80e7f'}
+
+algeria=json.loads((HERE/'caf-algeria-feeders.json').read_text())
+for group,clubs in algeria['groups'].items():
+    field(JAN,'alg_t3','ALG.3.'+group.lower(),'Inter-Régions – '+group,'Algeria','|'.join(c['name'] for c in clubs),algeria['knownBy'],
+          ['https://www.lirf.dz/en/article/964','https://www.lirf.dz/en/match/90779','https://www.lirf.dz/en/match/89968','https://www.lirf.dz/en/match/90451','https://www.lirf.dz/en/match/91176','https://www.lirf.dz/en/match/90225','https://lnfa.dz/ar/article/16855'],
+          '09-27' if group.startswith('SW') else '09-13','05-17',subgroup=group,feederOnly=True,feederTarget='ALG.2.ce' if group in ('CE','E','SE') else 'ALG.2.cw',
+          note='LIRF regional membership, including US Souf in January before its March withdrawal. Feeder-only projection; later licence and allocation decisions not inferred.')
+    review=REGIONAL[(JAN,'alg_t3','2025/26',group)]
+    review['role']='feeder'
+    if group=='SE':review['supplementalClubs']=[algeria['supplementalIdentity']]

@@ -1,3 +1,4 @@
+import {settleSouth} from './southLeague'
 import {regionalPolicy,feederPolicy,auditedPolicy,playoffPolicy,revisedFederations,federationPolicy} from './federations'
 import { Calendar, day, warning } from './calendar'
 import { check,randomFor,strength,shuffle } from './match'
@@ -369,6 +370,7 @@ export function promotion(cal: Calendar, e: Edition, rule: LeagueRule, date: str
 // divisions participate. Read the original tables, then update all fields.
 export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Record<string, LeagueRule>, year: number) {
   const fields = new Map([...leagues].map(([code, e]) => [code, e.table?.map(r => r.club) ?? []]))
+  settleSouth(cal,leagues,fields,year)
   const boundaries = new Map<string, Edition[]>()
   for (const [code, e] of leagues) {
     const route = rules[code].promotion
