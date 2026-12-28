@@ -1,5 +1,10 @@
 # Current project status (short handoff)
 
+## All-league Detailed · 2026-12-28
+
+- `codex/all-league-detailed` code `503737f5` on published `5979deb8`. Reuse during automatic advances, skip unaffected player workloads and reduce formation allocation. July combined median 41.04 s, January club-only 48.78 s. Both edition hashes match deployed results. See PERFORMANCE.md for scope and RSS.
+- PASS TypeScript, automatic and grid formations, both match dynamics policies, fixture replay, legacy Elo hashes and cold full July validation. Next verify exact 104-gate release receipt and Pages workflow before confirming deployment.
+
 ## All playable release candidate · 2026-12-28
 
 - `codex/club-finalisation` at `c517ac76` includes the fixture replay change below. New Russian Cup saves pin autumn draws to opening membership. Existing simulations retain their saved draw policy, including the old convergence risk. Generated competitions skip absent squad files. TypeScript, cup replay over both starts and generated roster selection passed.

@@ -362,3 +362,11 @@ Node 26.15.0 Vite SSR, ClubDatabase via built public files. Use the Selection Al
 
 - Both original 888e738d and 0477fa3b exhausted the Elo replay limit. Earlier Russian Cup entrants depended on spring league positions. Using the same opening-field draw on both sides, background took 26.29 s with baseline coaching.ts and 23.24 s with fixture reuse. Identical edition JSON SHA-256 2d2bf5bcf687db88402e405b63f576b22f3b8b8983f7dd20f9c76dc77545aec3, 79,150 scored fixtures including history.
 - All playable set to Detailed with 2,151 real squads took 170.82 s, including 26.52 s to project the first half-year, 20 rebuild passes, 79,148 scored fixtures. Edition hash 4f61b3d9…9e56. January 2026 club-only background through December finished in 12.63 s. Timings are local observations with concurrent QA.
+
+## All-league Detailed · 503737f5 vs 5979deb8
+
+Node 26.15.0, Vite SSR, 8 GiB old space. Use the preceding All playable setup with all selectable competitions Detailed and feeder pools database-only, seed 19 V9. Use built dist/clubs, ClubDatabase.index plus generatedEntries(start,true), hasFormat and resolveSelection, prepareSimulation(...,true). Time changeCombined advance through June 30 2027 from the July 2026 combined start. January 2026 uses saves.change through December 31. Excludes startup, storage, hashing and browser rendering.
+
+- July 386 playable, 2,151 squads. Deployed baseline 169.83 s, repeat with Node CPU profiler (2 ms interval) 158.50 s. Role assignment, fixture resolution and GC led the profile. Reusing verified kickoff inputs within a single advance cut full builds from 20 to 10. Provisional draws defer squad work to chronological replay. Skip loads for clubs with no unresolved fixtures and reuse position costs within each formation search.
+- July three fresh processes 41.44, 39.79, 41.04 s, median 41.04 s. Process peak RSS 2.89–3.02 GiB versus 3.82 GiB deployed and 4.14 GiB profiled. Full 819-edition JSON SHA-256 8f3b81535a15b0a1f56342abfe84fa77e96d0db1c0c16174e0ae1c991302d1ab matched every run. Separate cold clubEngine.validate passed in 56.19 s.
+- January 474 playable, 2,605 squads. Single runs 106.58 → 48.78 s, peak RSS 2.76 → 2.94 GiB. All 979 editions matched 4bf6b9f48e2d0ef2763708607ab04544cc642afaea1662dcdf1f15947a74fe52. Timings vary with concurrent checks.
