@@ -1,0 +1,4853 @@
+{
+  "2026-01-01": {},
+  "2026-07-01": {
+    "RUS.3.gold": {
+      "associationName": "Russia",
+      "clubs": [
+        {
+          "association": "RUS",
+          "id": "f7cea04d39ecc2ec2a9a",
+          "name": "Alania Vladikavkaz"
+        },
+        {
+          "association": "RUS",
+          "id": "792b72a120b60b356604",
+          "name": "Dynamo Bryansk"
+        },
+        {
+          "association": "RUS",
+          "id": "eb3d7c4349253871ab4c",
+          "name": "Dynamo Kirov"
+        },
+        {
+          "association": "RUS",
+          "id": "c23be26010cbc1ceb2e2",
+          "name": "Dynamo Vladivostok"
+        },
+        {
+          "association": "RUS",
+          "id": "8b3e97486a41ca7e7d23",
+          "name": "FC Chayka"
+        },
+        {
+          "association": "RUS",
+          "id": "1df19a678965f18a33cd",
+          "name": "Kaluga"
+        },
+        {
+          "association": "RUS",
+          "id": "0785694c49557198489a",
+          "name": "Mashuk-KMV Pyatigorsk"
+        },
+        {
+          "association": "RUS",
+          "id": "4e8efb6a334b3587ad58",
+          "name": "Sibir Novosibirsk"
+        },
+        {
+          "association": "RUS",
+          "id": "6dcf338b4a10305a3b89",
+          "name": "Sokol Saratov"
+        },
+        {
+          "association": "RUS",
+          "id": "711d222f1c4e1073c8ec",
+          "name": "Volgar Astrakhan"
+        }
+      ],
+      "code": "RUS.3.gold",
+      "note": "June 24 declared provisional field. Includes Chayka as declared before July 1. Projected phases use last confirmed regulations. Prior-only ratings where calibrated ratings unavailable; cross-tier licensing and admission holds remain.",
+      "priors": {
+        "0785694c49557198489a": 1309,
+        "1df19a678965f18a33cd": 1309,
+        "4e8efb6a334b3587ad58": 1309,
+        "6dcf338b4a10305a3b89": 1318,
+        "711d222f1c4e1073c8ec": 1309,
+        "792b72a120b60b356604": 1248,
+        "8b3e97486a41ca7e7d23": 1296,
+        "c23be26010cbc1ceb2e2": 1309,
+        "eb3d7c4349253871ab4c": 1309,
+        "f7cea04d39ecc2ec2a9a": 1309
+      },
+      "rule": {
+        "calendar": "winter",
+        "closes": "06-05",
+        "legs": 2,
+        "opens": "07-18",
+        "order": [
+          "headPoints",
+          "headGd",
+          "headGoals",
+          "won",
+          "gd",
+          "gf"
+        ],
+        "provisional": true,
+        "size": 10
+      },
+      "season": "2026-27",
+      "sources": [
+        "https://fnl.pro/news/3750",
+        "https://www.rfs.ru/news/224560",
+        "https://www.rfs.ru/subject/1/documents/preview?documentId=1520#page=16",
+        "https://www.sport-express.ru/football/rus_d2/news/chayka-ne-primet-uchastiya-v-rozygryshe-vtoroy-ligi-2437551/"
+      ],
+      "tier": 3,
+      "title": "Second League Division A — Gold"
+    },
+    "RUS.3.silver": {
+      "associationName": "Russia",
+      "clubs": [
+        {
+          "association": "RUS",
+          "id": "e690a2480e31e6c34fc3",
+          "name": "Amkar Perm"
+        },
+        {
+          "association": "RUS",
+          "id": "1d3775ced9ba62cd9b7d",
+          "name": "Dynamo Stavropol"
+        },
+        {
+          "association": "RUS",
+          "id": "a61661036785c6a1f7a4",
+          "name": "Dynamo-2 Moscow"
+        },
+        {
+          "association": "RUS",
+          "id": "9560522ace7ef660e72b",
+          "name": "Irtysh Omsk"
+        },
+        {
+          "association": "RUS",
+          "id": "9f6b7f769c3ed36c90aa",
+          "name": "Rodina-2 Moscow"
+        },
+        {
+          "association": "RUS",
+          "id": "84be6b0599beb3036c5e",
+          "name": "Torpedo Miass"
+        },
+        {
+          "association": "RUS",
+          "id": "23c10e9bbb69dbebcdfa",
+          "name": "Tyumen"
+        },
+        {
+          "association": "RUS",
+          "id": "5bc326b8afd0480c4496",
+          "name": "Zenit-2 Saint Petersburg"
+        }
+      ],
+      "code": "RUS.3.silver",
+      "note": "June 24 declared provisional field. Includes Chayka as declared before July 1. Projected phases use last confirmed regulations. Prior-only ratings where calibrated ratings unavailable; cross-tier licensing and admission holds remain.",
+      "priors": {
+        "1d3775ced9ba62cd9b7d": 1247,
+        "23c10e9bbb69dbebcdfa": 1309,
+        "5bc326b8afd0480c4496": 1309,
+        "84be6b0599beb3036c5e": 1309,
+        "9560522ace7ef660e72b": 1309,
+        "9f6b7f769c3ed36c90aa": 1309,
+        "a61661036785c6a1f7a4": 1309,
+        "e690a2480e31e6c34fc3": 1247
+      },
+      "rule": {
+        "calendar": "winter",
+        "closes": "06-05",
+        "legs": 2,
+        "opens": "07-18",
+        "order": [
+          "headPoints",
+          "headGd",
+          "headGoals",
+          "won",
+          "gd",
+          "gf"
+        ],
+        "provisional": true,
+        "size": 8
+      },
+      "season": "2026-27",
+      "sources": [
+        "https://fnl.pro/news/3750",
+        "https://www.rfs.ru/news/224560",
+        "https://www.rfs.ru/subject/1/documents/preview?documentId=1520#page=16"
+      ],
+      "tier": 3,
+      "title": "Second League Division A — Silver"
+    },
+    "RUS.4.1": {
+      "associationName": "Russia",
+      "clubs": [
+        {
+          "association": "RUS",
+          "id": "c0df79885e7f065d97b5",
+          "name": "Angusht Nazran"
+        },
+        {
+          "association": "RUS",
+          "id": "71192c3efae0403a3df7",
+          "name": "Astrakhan"
+        },
+        {
+          "association": "RUS",
+          "id": "bffddfaa7490ecd7ec5a",
+          "name": "Chayka-M Peschanokopskoye"
+        },
+        {
+          "association": "RUS",
+          "id": "e8dedc5d1eb506c8a6cd",
+          "name": "Druzhba Maykop"
+        },
+        {
+          "association": "RUS",
+          "id": "c4d3e493f9cd56fe69df",
+          "name": "Dynamo-2 Makhachkala"
+        },
+        {
+          "association": "RUS",
+          "id": "80e73f42f4b22bea29cf",
+          "name": "Kyzyltash Bakhchisaray"
+        },
+        {
+          "association": "RUS",
+          "id": "b2525b9b177236a1ccbe",
+          "name": "Nart Cherkessk"
+        },
+        {
+          "association": "RUS",
+          "id": "38b67b2259694145b296",
+          "name": "Neftyanik Izberbash"
+        },
+        {
+          "association": "RUS",
+          "id": "165e20ae697ba0fc2447",
+          "name": "Pobeda Khasavyurt"
+        },
+        {
+          "association": "RUS",
+          "id": "816a87e58d90252ad743",
+          "name": "Rostov-2"
+        },
+        {
+          "association": "RUS",
+          "id": "b23cde568c073733aa8b",
+          "name": "Rubin Yalta"
+        },
+        {
+          "association": "RUS",
+          "id": "7f8c0404403de3f3c3cd",
+          "name": "Sevastopol"
+        },
+        {
+          "association": "RUS",
+          "id": "dc350caf81f658e9af74",
+          "name": "Shakhtyor Donetsk"
+        },
+        {
+          "association": "RUS",
+          "id": "e5830f88f9eef80ac2f4",
+          "name": "Spartak Nalchik"
+        },
+        {
+          "association": "RUS",
+          "id": "d565a00bf50ea1b9df43",
+          "name": "Zarya Lugansk"
+        }
+      ],
+      "code": "RUS.4.1",
+      "note": "2026 July active field with dated score observations, including one administrative award (Group 2). PSK observations excluded from the active table. Remaining fixtures and future formats projected. Cross-tier admissions await linked phase and licence evidence.",
+      "priors": {
+        "165e20ae697ba0fc2447": 1227,
+        "38b67b2259694145b296": 1209,
+        "71192c3efae0403a3df7": 1205,
+        "7f8c0404403de3f3c3cd": 1227,
+        "80e73f42f4b22bea29cf": 1209,
+        "816a87e58d90252ad743": 1220,
+        "b23cde568c073733aa8b": 1198,
+        "b2525b9b177236a1ccbe": 1215,
+        "bffddfaa7490ecd7ec5a": 1209,
+        "c0df79885e7f065d97b5": 1188,
+        "c4d3e493f9cd56fe69df": 1171,
+        "d565a00bf50ea1b9df43": 1209,
+        "dc350caf81f658e9af74": 1209,
+        "e5830f88f9eef80ac2f4": 1180,
+        "e8dedc5d1eb506c8a6cd": 1205
+      },
+      "results": [
+        {
+          "ag": 1,
+          "away": "c0df79885e7f065d97b5",
+          "counts": true,
+          "date": "2026-03-28",
+          "hg": 0,
+          "home": "165e20ae697ba0fc2447",
+          "id": "b5749fa63359c43c88dc",
+          "round": 1
+        },
+        {
+          "ag": 1,
+          "away": "80e73f42f4b22bea29cf",
+          "counts": true,
+          "date": "2026-03-28",
+          "hg": 0,
+          "home": "dc350caf81f658e9af74",
+          "id": "2f141f512cb3e4d60aec",
+          "round": 1
+        },
+        {
+          "ag": 4,
+          "away": "7f8c0404403de3f3c3cd",
+          "counts": true,
+          "date": "2026-03-28",
+          "hg": 1,
+          "home": "d565a00bf50ea1b9df43",
+          "id": "7248e170b3f4401694c2",
+          "round": 1
+        },
+        {
+          "ag": 2,
+          "away": "e5830f88f9eef80ac2f4",
+          "counts": true,
+          "date": "2026-03-28",
+          "hg": 0,
+          "home": "71192c3efae0403a3df7",
+          "id": "a5c0b5422ccb13775120",
+          "round": 1
+        },
+        {
+          "ag": 1,
+          "away": "e8dedc5d1eb506c8a6cd",
+          "counts": true,
+          "date": "2026-03-28",
+          "hg": 2,
+          "home": "38b67b2259694145b296",
+          "id": "12d704824f1e064ffbaf",
+          "round": 1
+        },
+        {
+          "ag": 1,
+          "away": "b23cde568c073733aa8b",
+          "counts": true,
+          "date": "2026-03-28",
+          "hg": 0,
+          "home": "bffddfaa7490ecd7ec5a",
+          "id": "55db687872ba4897cad7",
+          "round": 1
+        },
+        {
+          "ag": 0,
+          "away": "b2525b9b177236a1ccbe",
+          "counts": true,
+          "date": "2026-03-29",
+          "hg": 1,
+          "home": "c4d3e493f9cd56fe69df",
+          "id": "225b61114d8905b6ae3d",
+          "round": 1
+        },
+        {
+          "ag": 0,
+          "away": "bffddfaa7490ecd7ec5a",
+          "counts": true,
+          "date": "2026-04-04",
+          "hg": 2,
+          "home": "80e73f42f4b22bea29cf",
+          "id": "40cb623f9d7118d9ae45",
+          "round": 2
+        },
+        {
+          "ag": 0,
+          "away": "38b67b2259694145b296",
+          "counts": true,
+          "date": "2026-04-04",
+          "hg": 5,
+          "home": "b2525b9b177236a1ccbe",
+          "id": "1a7413d4cd867cdc87b8",
+          "round": 2
+        },
+        {
+          "ag": 2,
+          "away": "dc350caf81f658e9af74",
+          "counts": true,
+          "date": "2026-04-04",
+          "hg": 0,
+          "home": "b23cde568c073733aa8b",
+          "id": "60cff46f75c2d39555b1",
+          "round": 2
+        },
+        {
+          "ag": 1,
+          "away": "165e20ae697ba0fc2447",
+          "counts": true,
+          "date": "2026-04-04",
+          "hg": 4,
+          "home": "e5830f88f9eef80ac2f4",
+          "id": "518346365d4a4c404dfb",
+          "round": 2
+        },
+        {
+          "ag": 1,
+          "away": "c0df79885e7f065d97b5",
+          "counts": true,
+          "date": "2026-04-04",
+          "hg": 0,
+          "home": "71192c3efae0403a3df7",
+          "id": "db701058433b84507a1f",
+          "round": 2
+        },
+        {
+          "ag": 1,
+          "away": "816a87e58d90252ad743",
+          "counts": true,
+          "date": "2026-04-04",
+          "hg": 2,
+          "home": "7f8c0404403de3f3c3cd",
+          "id": "ec46267e39a9f4416d21",
+          "round": 2
+        },
+        {
+          "ag": 1,
+          "away": "c4d3e493f9cd56fe69df",
+          "counts": true,
+          "date": "2026-04-04",
+          "hg": 2,
+          "home": "e8dedc5d1eb506c8a6cd",
+          "id": "c9e6580d848713e54bd7",
+          "round": 2
+        },
+        {
+          "ag": 1,
+          "away": "b2525b9b177236a1ccbe",
+          "counts": true,
+          "date": "2026-04-11",
+          "hg": 0,
+          "home": "816a87e58d90252ad743",
+          "id": "5b98cab8f6bdf80d238b",
+          "round": 3
+        },
+        {
+          "ag": 0,
+          "away": "c0df79885e7f065d97b5",
+          "counts": true,
+          "date": "2026-04-11",
+          "hg": 1,
+          "home": "dc350caf81f658e9af74",
+          "id": "2a5553c3f64dad20011a",
+          "round": 3
+        },
+        {
+          "ag": 0,
+          "away": "80e73f42f4b22bea29cf",
+          "counts": true,
+          "date": "2026-04-11",
+          "hg": 0,
+          "home": "165e20ae697ba0fc2447",
+          "id": "67c4eb4548a3df0c6f78",
+          "round": 3
+        },
+        {
+          "ag": 3,
+          "away": "7f8c0404403de3f3c3cd",
+          "counts": true,
+          "date": "2026-04-11",
+          "hg": 0,
+          "home": "38b67b2259694145b296",
+          "id": "804aed1f5dee7609345d",
+          "round": 3
+        },
+        {
+          "ag": 0,
+          "away": "b23cde568c073733aa8b",
+          "counts": true,
+          "date": "2026-04-11",
+          "hg": 0,
+          "home": "71192c3efae0403a3df7",
+          "id": "85c25c998a01c528c70b",
+          "round": 3
+        },
+        {
+          "ag": 1,
+          "away": "e8dedc5d1eb506c8a6cd",
+          "counts": true,
+          "date": "2026-04-11",
+          "hg": 1,
+          "home": "d565a00bf50ea1b9df43",
+          "id": "da2eb0d61d6ec453c768",
+          "round": 3
+        },
+        {
+          "ag": 1,
+          "away": "e5830f88f9eef80ac2f4",
+          "counts": true,
+          "date": "2026-04-11",
+          "hg": 1,
+          "home": "bffddfaa7490ecd7ec5a",
+          "id": "30f0c9c89cac952f40a6",
+          "round": 3
+        },
+        {
+          "ag": 0,
+          "away": "71192c3efae0403a3df7",
+          "counts": true,
+          "date": "2026-04-18",
+          "hg": 3,
+          "home": "80e73f42f4b22bea29cf",
+          "id": "371bf0950b1108eff49a",
+          "round": 4
+        },
+        {
+          "ag": 1,
+          "away": "165e20ae697ba0fc2447",
+          "counts": true,
+          "date": "2026-04-18",
+          "hg": 1,
+          "home": "b23cde568c073733aa8b",
+          "id": "63803a36b61e0af542be",
+          "round": 4
+        },
+        {
+          "ag": 0,
+          "away": "bffddfaa7490ecd7ec5a",
+          "counts": true,
+          "date": "2026-04-18",
+          "hg": 1,
+          "home": "c0df79885e7f065d97b5",
+          "id": "8bd443fe9b696efd9e7a",
+          "round": 4
+        },
+        {
+          "ag": 1,
+          "away": "dc350caf81f658e9af74",
+          "counts": true,
+          "date": "2026-04-18",
+          "hg": 0,
+          "home": "e5830f88f9eef80ac2f4",
+          "id": "6ec17ef30330d5cd3a0d",
+          "round": 4
+        },
+        {
+          "ag": 2,
+          "away": "816a87e58d90252ad743",
+          "counts": true,
+          "date": "2026-04-18",
+          "hg": 0,
+          "home": "e8dedc5d1eb506c8a6cd",
+          "id": "f39a62ede71fe59d937e",
+          "round": 4
+        },
+        {
+          "ag": 0,
+          "away": "d565a00bf50ea1b9df43",
+          "counts": true,
+          "date": "2026-04-18",
+          "hg": 0,
+          "home": "b2525b9b177236a1ccbe",
+          "id": "4a5dda25ef7513f80547",
+          "round": 4
+        },
+        {
+          "ag": 1,
+          "away": "c4d3e493f9cd56fe69df",
+          "counts": true,
+          "date": "2026-04-18",
+          "hg": 2,
+          "home": "7f8c0404403de3f3c3cd",
+          "id": "36f8503be41811a8762a",
+          "round": 4
+        },
+        {
+          "ag": 0,
+          "away": "b23cde568c073733aa8b",
+          "counts": true,
+          "date": "2026-04-25",
+          "hg": 1,
+          "home": "816a87e58d90252ad743",
+          "id": "abd802a16db04ed4f888",
+          "round": 5
+        },
+        {
+          "ag": 0,
+          "away": "7f8c0404403de3f3c3cd",
+          "counts": true,
+          "date": "2026-04-25",
+          "hg": 0,
+          "home": "dc350caf81f658e9af74",
+          "id": "fdbeadf52cfc3a20cfd6",
+          "round": 5
+        },
+        {
+          "ag": 0,
+          "away": "80e73f42f4b22bea29cf",
+          "counts": true,
+          "date": "2026-04-25",
+          "hg": 0,
+          "home": "d565a00bf50ea1b9df43",
+          "id": "208272f02e3c336ed837",
+          "round": 5
+        },
+        {
+          "ag": 0,
+          "away": "c0df79885e7f065d97b5",
+          "counts": true,
+          "date": "2026-04-25",
+          "hg": 1,
+          "home": "38b67b2259694145b296",
+          "id": "5118447f52ba74fc0e8b",
+          "round": 5
+        },
+        {
+          "ag": 1,
+          "away": "b2525b9b177236a1ccbe",
+          "counts": true,
+          "date": "2026-04-25",
+          "hg": 1,
+          "home": "71192c3efae0403a3df7",
+          "id": "8d43e26abd13a26fa081",
+          "round": 5
+        },
+        {
+          "ag": 1,
+          "away": "e8dedc5d1eb506c8a6cd",
+          "counts": true,
+          "date": "2026-04-25",
+          "hg": 0,
+          "home": "165e20ae697ba0fc2447",
+          "id": "b864a69deee1e6f41a7b",
+          "round": 5
+        },
+        {
+          "ag": 1,
+          "away": "e5830f88f9eef80ac2f4",
+          "counts": true,
+          "date": "2026-04-26",
+          "hg": 1,
+          "home": "c4d3e493f9cd56fe69df",
+          "id": "de4e04111a97fd6ef806",
+          "round": 5
+        },
+        {
+          "ag": 0,
+          "away": "38b67b2259694145b296",
+          "counts": true,
+          "date": "2026-05-02",
+          "hg": 4,
+          "home": "e5830f88f9eef80ac2f4",
+          "id": "27720a58528ba949a77f",
+          "round": 6
+        },
+        {
+          "ag": 0,
+          "away": "d565a00bf50ea1b9df43",
+          "counts": true,
+          "date": "2026-05-02",
+          "hg": 3,
+          "home": "b23cde568c073733aa8b",
+          "id": "448f3c015cb5e57c9576",
+          "round": 6
+        },
+        {
+          "ag": 0,
+          "away": "71192c3efae0403a3df7",
+          "counts": true,
+          "date": "2026-05-02",
+          "hg": 0,
+          "home": "e8dedc5d1eb506c8a6cd",
+          "id": "f7b96173935c902ce110",
+          "round": 6
+        },
+        {
+          "ag": 1,
+          "away": "165e20ae697ba0fc2447",
+          "counts": true,
+          "date": "2026-05-02",
+          "hg": 0,
+          "home": "b2525b9b177236a1ccbe",
+          "id": "36f9f5e0f54a7730dcc8",
+          "round": 6
+        },
+        {
+          "ag": 0,
+          "away": "c4d3e493f9cd56fe69df",
+          "counts": true,
+          "date": "2026-05-02",
+          "hg": 2,
+          "home": "c0df79885e7f065d97b5",
+          "id": "b245b8527d6effdee5b7",
+          "round": 6
+        },
+        {
+          "ag": 2,
+          "away": "816a87e58d90252ad743",
+          "counts": true,
+          "date": "2026-05-02",
+          "hg": 1,
+          "home": "80e73f42f4b22bea29cf",
+          "id": "4e239522bfe48db49c44",
+          "round": 6
+        },
+        {
+          "ag": 0,
+          "away": "bffddfaa7490ecd7ec5a",
+          "counts": true,
+          "date": "2026-05-02",
+          "hg": 2,
+          "home": "7f8c0404403de3f3c3cd",
+          "id": "01b43a55275a3d51b8d1",
+          "round": 6
+        },
+        {
+          "ag": 1,
+          "away": "816a87e58d90252ad743",
+          "counts": true,
+          "date": "2026-05-08",
+          "hg": 3,
+          "home": "dc350caf81f658e9af74",
+          "id": "440e48e094e9ff2d038e",
+          "round": 7
+        },
+        {
+          "ag": 0,
+          "away": "c4d3e493f9cd56fe69df",
+          "counts": true,
+          "date": "2026-05-08",
+          "hg": 3,
+          "home": "165e20ae697ba0fc2447",
+          "id": "c4b7ae5bec171a8fcf62",
+          "round": 7
+        },
+        {
+          "ag": 3,
+          "away": "b2525b9b177236a1ccbe",
+          "counts": true,
+          "date": "2026-05-08",
+          "hg": 0,
+          "home": "c0df79885e7f065d97b5",
+          "id": "45d7ef530f53130453f7",
+          "round": 7
+        },
+        {
+          "ag": 0,
+          "away": "e8dedc5d1eb506c8a6cd",
+          "counts": true,
+          "date": "2026-05-08",
+          "hg": 1,
+          "home": "e5830f88f9eef80ac2f4",
+          "id": "614e03f2937253aecf16",
+          "round": 7
+        },
+        {
+          "ag": 2,
+          "away": "bffddfaa7490ecd7ec5a",
+          "counts": true,
+          "date": "2026-05-08",
+          "hg": 3,
+          "home": "d565a00bf50ea1b9df43",
+          "id": "5702031eb6de9eada020",
+          "round": 7
+        },
+        {
+          "ag": 0,
+          "away": "7f8c0404403de3f3c3cd",
+          "counts": true,
+          "date": "2026-05-08",
+          "hg": 1,
+          "home": "b23cde568c073733aa8b",
+          "id": "5d72af92aca2c07da4d8",
+          "round": 7
+        },
+        {
+          "ag": 1,
+          "away": "38b67b2259694145b296",
+          "counts": true,
+          "date": "2026-05-08",
+          "hg": 3,
+          "home": "71192c3efae0403a3df7",
+          "id": "886c4ab5af819a579433",
+          "round": 7
+        },
+        {
+          "ag": 3,
+          "away": "165e20ae697ba0fc2447",
+          "counts": true,
+          "date": "2026-05-16",
+          "hg": 1,
+          "home": "71192c3efae0403a3df7",
+          "id": "3e0e166bd578df573ea4",
+          "round": 8
+        },
+        {
+          "ag": 0,
+          "away": "c0df79885e7f065d97b5",
+          "counts": true,
+          "date": "2026-05-16",
+          "hg": 0,
+          "home": "e5830f88f9eef80ac2f4",
+          "id": "b2322819047b9a7dfff1",
+          "round": 8
+        },
+        {
+          "ag": 2,
+          "away": "816a87e58d90252ad743",
+          "counts": true,
+          "date": "2026-05-16",
+          "hg": 1,
+          "home": "d565a00bf50ea1b9df43",
+          "id": "f889557d3b0f3475c298",
+          "round": 8
+        },
+        {
+          "ag": 4,
+          "away": "dc350caf81f658e9af74",
+          "counts": true,
+          "date": "2026-05-16",
+          "hg": 1,
+          "home": "bffddfaa7490ecd7ec5a",
+          "id": "550356c875c2a38ee24a",
+          "round": 8
+        },
+        {
+          "ag": 2,
+          "away": "b2525b9b177236a1ccbe",
+          "counts": true,
+          "date": "2026-05-16",
+          "hg": 3,
+          "home": "e8dedc5d1eb506c8a6cd",
+          "id": "084051cccba5d815ca37",
+          "round": 8
+        },
+        {
+          "ag": 0,
+          "away": "c4d3e493f9cd56fe69df",
+          "counts": true,
+          "date": "2026-05-16",
+          "hg": 3,
+          "home": "38b67b2259694145b296",
+          "id": "14c80477257e78309019",
+          "round": 8
+        },
+        {
+          "ag": 2,
+          "away": "80e73f42f4b22bea29cf",
+          "counts": true,
+          "date": "2026-05-16",
+          "hg": 5,
+          "home": "b23cde568c073733aa8b",
+          "id": "73723721a7f1331759ae",
+          "round": 8
+        },
+        {
+          "ag": 0,
+          "away": "e5830f88f9eef80ac2f4",
+          "counts": true,
+          "date": "2026-05-23",
+          "hg": 1,
+          "home": "b2525b9b177236a1ccbe",
+          "id": "5f674f6a3a5f25e8e153",
+          "round": 9
+        },
+        {
+          "ag": 2,
+          "away": "7f8c0404403de3f3c3cd",
+          "counts": true,
+          "date": "2026-05-23",
+          "hg": 0,
+          "home": "80e73f42f4b22bea29cf",
+          "id": "695a2f23967c7398030d",
+          "round": 9
+        },
+        {
+          "ag": 0,
+          "away": "38b67b2259694145b296",
+          "counts": true,
+          "date": "2026-05-23",
+          "hg": 7,
+          "home": "165e20ae697ba0fc2447",
+          "id": "efbc475c5dba2ca60757",
+          "round": 9
+        },
+        {
+          "ag": 1,
+          "away": "d565a00bf50ea1b9df43",
+          "counts": true,
+          "date": "2026-05-23",
+          "hg": 2,
+          "home": "dc350caf81f658e9af74",
+          "id": "2534ce3f76495d4c7488",
+          "round": 9
+        },
+        {
+          "ag": 1,
+          "away": "e8dedc5d1eb506c8a6cd",
+          "counts": true,
+          "date": "2026-05-23",
+          "hg": 0,
+          "home": "c0df79885e7f065d97b5",
+          "id": "4046dbd58fd4f02032bf",
+          "round": 9
+        },
+        {
+          "ag": 0,
+          "away": "bffddfaa7490ecd7ec5a",
+          "counts": true,
+          "date": "2026-05-23",
+          "hg": 5,
+          "home": "816a87e58d90252ad743",
+          "id": "38f31c25893657888d4b",
+          "round": 9
+        },
+        {
+          "ag": 2,
+          "away": "71192c3efae0403a3df7",
+          "counts": true,
+          "date": "2026-05-24",
+          "hg": 0,
+          "home": "c4d3e493f9cd56fe69df",
+          "id": "172b019bb604ea568981",
+          "round": 9
+        },
+        {
+          "ag": 1,
+          "away": "165e20ae697ba0fc2447",
+          "counts": true,
+          "date": "2026-05-30",
+          "hg": 3,
+          "home": "dc350caf81f658e9af74",
+          "id": "b80f1b8eddd54df172b9",
+          "round": 10
+        },
+        {
+          "ag": 0,
+          "away": "38b67b2259694145b296",
+          "counts": true,
+          "date": "2026-05-30",
+          "hg": 3,
+          "home": "d565a00bf50ea1b9df43",
+          "id": "e759018b17b1a1635529",
+          "round": 10
+        },
+        {
+          "ag": 1,
+          "away": "c0df79885e7f065d97b5",
+          "counts": true,
+          "date": "2026-05-30",
+          "hg": 5,
+          "home": "80e73f42f4b22bea29cf",
+          "id": "4354d9bd654e354e4c26",
+          "round": 10
+        },
+        {
+          "ag": 1,
+          "away": "e5830f88f9eef80ac2f4",
+          "counts": true,
+          "date": "2026-05-30",
+          "hg": 1,
+          "home": "b23cde568c073733aa8b",
+          "id": "fee367ec2b6d1abf08d7",
+          "round": 10
+        },
+        {
+          "ag": 0,
+          "away": "e8dedc5d1eb506c8a6cd",
+          "counts": true,
+          "date": "2026-05-30",
+          "hg": 0,
+          "home": "7f8c0404403de3f3c3cd",
+          "id": "83c42d5ccba196b4c098",
+          "round": 10
+        },
+        {
+          "ag": 1,
+          "away": "c4d3e493f9cd56fe69df",
+          "counts": true,
+          "date": "2026-05-30",
+          "hg": 3,
+          "home": "816a87e58d90252ad743",
+          "id": "c46a9aaf99604941c0eb",
+          "round": 10
+        },
+        {
+          "ag": 3,
+          "away": "71192c3efae0403a3df7",
+          "counts": true,
+          "date": "2026-05-30",
+          "hg": 0,
+          "home": "bffddfaa7490ecd7ec5a",
+          "id": "260137ee3a97786efcaa",
+          "round": 10
+        },
+        {
+          "ag": 1,
+          "away": "80e73f42f4b22bea29cf",
+          "counts": true,
+          "date": "2026-06-06",
+          "hg": 0,
+          "home": "e5830f88f9eef80ac2f4",
+          "id": "a8bf7df12485cc8a5af9",
+          "round": 11
+        },
+        {
+          "ag": 1,
+          "away": "7f8c0404403de3f3c3cd",
+          "counts": true,
+          "date": "2026-06-06",
+          "hg": 0,
+          "home": "b2525b9b177236a1ccbe",
+          "id": "b7c96afa3721f8dc419a",
+          "round": 11
+        },
+        {
+          "ag": 0,
+          "away": "bffddfaa7490ecd7ec5a",
+          "counts": true,
+          "date": "2026-06-06",
+          "hg": 4,
+          "home": "165e20ae697ba0fc2447",
+          "id": "6ef6a35855abb010d23a",
+          "round": 11
+        },
+        {
+          "ag": 3,
+          "away": "816a87e58d90252ad743",
+          "counts": true,
+          "date": "2026-06-06",
+          "hg": 1,
+          "home": "38b67b2259694145b296",
+          "id": "3d12f15e201ef85cf294",
+          "round": 11
+        },
+        {
+          "ag": 1,
+          "away": "b23cde568c073733aa8b",
+          "counts": true,
+          "date": "2026-06-06",
+          "hg": 0,
+          "home": "c0df79885e7f065d97b5",
+          "id": "0c429726a60128962f23",
+          "round": 11
+        },
+        {
+          "ag": 3,
+          "away": "dc350caf81f658e9af74",
+          "counts": true,
+          "date": "2026-06-06",
+          "hg": 0,
+          "home": "71192c3efae0403a3df7",
+          "id": "3638445fdee6f5ef745c",
+          "round": 11
+        },
+        {
+          "ag": 1,
+          "away": "d565a00bf50ea1b9df43",
+          "counts": true,
+          "date": "2026-06-07",
+          "hg": 2,
+          "home": "c4d3e493f9cd56fe69df",
+          "id": "5b23f579e90b6fd4044c",
+          "round": 11
+        },
+        {
+          "ag": 1,
+          "away": "e8dedc5d1eb506c8a6cd",
+          "counts": true,
+          "date": "2026-06-13",
+          "hg": 0,
+          "home": "dc350caf81f658e9af74",
+          "id": "6004b293f9c1cf8356ce",
+          "round": 12
+        },
+        {
+          "ag": 1,
+          "away": "165e20ae697ba0fc2447",
+          "counts": true,
+          "date": "2026-06-13",
+          "hg": 2,
+          "home": "7f8c0404403de3f3c3cd",
+          "id": "342edd5356716c95a96f",
+          "round": 12
+        },
+        {
+          "ag": 0,
+          "away": "c4d3e493f9cd56fe69df",
+          "counts": true,
+          "date": "2026-06-13",
+          "hg": 0,
+          "home": "b23cde568c073733aa8b",
+          "id": "9e9a5fd0170f413f129e",
+          "round": 12
+        },
+        {
+          "ag": 0,
+          "away": "c0df79885e7f065d97b5",
+          "counts": true,
+          "date": "2026-06-13",
+          "hg": 1,
+          "home": "d565a00bf50ea1b9df43",
+          "id": "3a8225c6be2757d82815",
+          "round": 12
+        },
+        {
+          "ag": 2,
+          "away": "38b67b2259694145b296",
+          "counts": true,
+          "date": "2026-06-13",
+          "hg": 1,
+          "home": "80e73f42f4b22bea29cf",
+          "id": "dd5630f87866a95e22fa",
+          "round": 12
+        },
+        {
+          "ag": 2,
+          "away": "b2525b9b177236a1ccbe",
+          "counts": true,
+          "date": "2026-06-13",
+          "hg": 1,
+          "home": "bffddfaa7490ecd7ec5a",
+          "id": "97bbeae644d755c6f9a1",
+          "round": 12
+        },
+        {
+          "ag": 1,
+          "away": "e5830f88f9eef80ac2f4",
+          "counts": true,
+          "date": "2026-06-13",
+          "hg": 1,
+          "home": "816a87e58d90252ad743",
+          "id": "b96814a09e7c640c65db",
+          "round": 12
+        },
+        {
+          "ag": 1,
+          "away": "b23cde568c073733aa8b",
+          "counts": true,
+          "date": "2026-06-20",
+          "hg": 2,
+          "home": "38b67b2259694145b296",
+          "id": "4ce9e9e33ca58de15cf3",
+          "round": 13
+        },
+        {
+          "ag": 0,
+          "away": "d565a00bf50ea1b9df43",
+          "counts": true,
+          "date": "2026-06-20",
+          "hg": 3,
+          "home": "e5830f88f9eef80ac2f4",
+          "id": "d880940c6a054106e33b",
+          "round": 13
+        },
+        {
+          "ag": 0,
+          "away": "bffddfaa7490ecd7ec5a",
+          "counts": true,
+          "date": "2026-06-20",
+          "hg": 3,
+          "home": "e8dedc5d1eb506c8a6cd",
+          "id": "21165653c3989a475466",
+          "round": 13
+        },
+        {
+          "ag": 1,
+          "away": "dc350caf81f658e9af74",
+          "counts": true,
+          "date": "2026-06-20",
+          "hg": 1,
+          "home": "b2525b9b177236a1ccbe",
+          "id": "3ffc75c5d507b29218f2",
+          "round": 13
+        },
+        {
+          "ag": 2,
+          "away": "816a87e58d90252ad743",
+          "counts": true,
+          "date": "2026-06-20",
+          "hg": 1,
+          "home": "c0df79885e7f065d97b5",
+          "id": "4ef397d92410f2c6d865",
+          "round": 13
+        },
+        {
+          "ag": 2,
+          "away": "7f8c0404403de3f3c3cd",
+          "counts": true,
+          "date": "2026-06-20",
+          "hg": 1,
+          "home": "71192c3efae0403a3df7",
+          "id": "96a502428d6c2923dd81",
+          "round": 13
+        },
+        {
+          "ag": 3,
+          "away": "80e73f42f4b22bea29cf",
+          "counts": true,
+          "date": "2026-06-21",
+          "hg": 2,
+          "home": "c4d3e493f9cd56fe69df",
+          "id": "1a2cc4fc7dd503df81ea",
+          "round": 13
+        },
+        {
+          "ag": 0,
+          "away": "c0df79885e7f065d97b5",
+          "counts": true,
+          "date": "2026-06-27",
+          "hg": 1,
+          "home": "7f8c0404403de3f3c3cd",
+          "id": "731289c8fbadecedc5fb",
+          "round": 14
+        },
+        {
+          "ag": 2,
+          "away": "b2525b9b177236a1ccbe",
+          "counts": true,
+          "date": "2026-06-27",
+          "hg": 1,
+          "home": "b23cde568c073733aa8b",
+          "id": "c266079fa485959ceed3",
+          "round": 14
+        },
+        {
+          "ag": 0,
+          "away": "38b67b2259694145b296",
+          "counts": true,
+          "date": "2026-06-27",
+          "hg": 3,
+          "home": "dc350caf81f658e9af74",
+          "id": "50ae8a86117c7b099036",
+          "round": 14
+        },
+        {
+          "ag": 2,
+          "away": "165e20ae697ba0fc2447",
+          "counts": true,
+          "date": "2026-06-27",
+          "hg": 1,
+          "home": "d565a00bf50ea1b9df43",
+          "id": "6f712363f29d3bb0ffc8",
+          "round": 14
+        },
+        {
+          "ag": 2,
+          "away": "e8dedc5d1eb506c8a6cd",
+          "counts": true,
+          "date": "2026-06-27",
+          "hg": 3,
+          "home": "80e73f42f4b22bea29cf",
+          "id": "3135091c9d3978af0300",
+          "round": 14
+        },
+        {
+          "ag": 0,
+          "away": "71192c3efae0403a3df7",
+          "counts": true,
+          "date": "2026-06-27",
+          "hg": 2,
+          "home": "816a87e58d90252ad743",
+          "id": "ea31fcc40af77ec382d3",
+          "round": 14
+        },
+        {
+          "ag": 0,
+          "away": "c4d3e493f9cd56fe69df",
+          "counts": true,
+          "date": "2026-06-27",
+          "hg": 3,
+          "home": "bffddfaa7490ecd7ec5a",
+          "id": "b376b2d32fe03c507057",
+          "round": 14
+        }
+      ],
+      "rule": {
+        "calendar": "summer",
+        "legs": 2,
+        "order": [
+          "headPoints",
+          "headGd",
+          "headGoals",
+          "won",
+          "gd",
+          "gf"
+        ],
+        "provisional": true,
+        "size": 15
+      },
+      "season": "2026",
+      "sources": [
+        "https://fnl.pro/news/3367",
+        "https://www.championat.com/football/_russia2d/tournament/7000/calendar/",
+        "https://www.championat.com/football/news-6510496-fk-psk-isklyuchyon-iz-sostava-uchastnikov-leon-vtoroj-ligi-b-sezona-2026.html",
+        "https://www.rfs.ru/subject/1/documents/preview?documentId=2034#page=14",
+        "https://www.sportmk.ru/sports/2026/03/03/utverzhden-sostav-uchastnikov-vtoroy-ligi-b-v-sezone2026.html"
+      ],
+      "tier": 4,
+      "title": "Second League Division B — Group 1"
+    },
+    "RUS.4.2": {
+      "associationName": "Russia",
+      "clubs": [
+        {
+          "association": "RUS",
+          "id": "8801b059d522877d21f9",
+          "name": "Baltika-2 Kaliningrad"
+        },
+        {
+          "association": "RUS",
+          "id": "cf1d0db79008b1e7ce0b",
+          "name": "Cherepovets"
+        },
+        {
+          "association": "RUS",
+          "id": "bbf6fcd8497aa96d20bb",
+          "name": "Chertanovo Moscow"
+        },
+        {
+          "association": "RUS",
+          "id": "036802fb8c1055254dbd",
+          "name": "Dynamo St. Petersburg"
+        },
+        {
+          "association": "RUS",
+          "id": "d4bbbc78c2ae9e4fb3d8",
+          "name": "Dynamo Vologda"
+        },
+        {
+          "association": "RUS",
+          "id": "02c12447e33ab42bf1a7",
+          "name": "Irkutsk"
+        },
+        {
+          "association": "RUS",
+          "id": "a1bd93457eb917e5016a",
+          "name": "Iskra Smolensk"
+        },
+        {
+          "association": "RUS",
+          "id": "49e6f18b7f1c9ebc396a",
+          "name": "Kosmos Dolgoprudny"
+        },
+        {
+          "association": "RUS",
+          "id": "979a9c08290458926ecc",
+          "name": "Luki-Energiya Velikiye Luki"
+        },
+        {
+          "association": "RUS",
+          "id": "25232eec28ae2c7284cf",
+          "name": "Murom"
+        },
+        {
+          "association": "RUS",
+          "id": "1dd479f59088dfb3cd9e",
+          "name": "Spartak-2 Moscow"
+        },
+        {
+          "association": "RUS",
+          "id": "01e86379f867d040b908",
+          "name": "Torpedo Vladimir"
+        },
+        {
+          "association": "RUS",
+          "id": "3d18114f24d88ec9d468",
+          "name": "Tver"
+        },
+        {
+          "association": "RUS",
+          "id": "26501a7dccef1761391c",
+          "name": "Yenisey-2 Krasnoyarsk"
+        },
+        {
+          "association": "RUS",
+          "id": "20cadd9254363791a06d",
+          "name": "Zvezda Saint Petersburg"
+        }
+      ],
+      "code": "RUS.4.2",
+      "note": "2026 July active field with dated score observations, including one administrative award (Group 2). PSK observations excluded from the active table. Remaining fixtures and future formats projected. Cross-tier admissions await linked phase and licence evidence.",
+      "priors": {
+        "01e86379f867d040b908": 1215,
+        "02c12447e33ab42bf1a7": 1229,
+        "036802fb8c1055254dbd": 1232,
+        "1dd479f59088dfb3cd9e": 1229,
+        "20cadd9254363791a06d": 1197,
+        "25232eec28ae2c7284cf": 1209,
+        "26501a7dccef1761391c": 1179,
+        "3d18114f24d88ec9d468": 1215,
+        "49e6f18b7f1c9ebc396a": 1186,
+        "8801b059d522877d21f9": 1221,
+        "979a9c08290458926ecc": 1192,
+        "a1bd93457eb917e5016a": 1209,
+        "bbf6fcd8497aa96d20bb": 1201,
+        "cf1d0db79008b1e7ce0b": 1205,
+        "d4bbbc78c2ae9e4fb3d8": 1239
+      },
+      "results": [
+        {
+          "ag": 0,
+          "away": "979a9c08290458926ecc",
+          "counts": true,
+          "date": "2026-03-28",
+          "hg": 0,
+          "home": "036802fb8c1055254dbd",
+          "id": "94702f4d3ec239a039e6",
+          "round": 1
+        },
+        {
+          "ag": 1,
+          "away": "02c12447e33ab42bf1a7",
+          "counts": true,
+          "date": "2026-03-29",
+          "hg": 2,
+          "home": "26501a7dccef1761391c",
+          "id": "ab26a303194ea805ca1a",
+          "round": 1
+        },
+        {
+          "ag": 2,
+          "away": "25232eec28ae2c7284cf",
+          "counts": true,
+          "date": "2026-03-29",
+          "hg": 0,
+          "home": "cf1d0db79008b1e7ce0b",
+          "id": "409c002b167a04de4c09",
+          "round": 1
+        },
+        {
+          "ag": 1,
+          "away": "a1bd93457eb917e5016a",
+          "counts": true,
+          "date": "2026-03-29",
+          "hg": 1,
+          "home": "1dd479f59088dfb3cd9e",
+          "id": "ff17a7fa34f6b59a6338",
+          "round": 1
+        },
+        {
+          "ag": 0,
+          "away": "d4bbbc78c2ae9e4fb3d8",
+          "counts": true,
+          "date": "2026-03-29",
+          "hg": 1,
+          "home": "8801b059d522877d21f9",
+          "id": "5f92ba7e117048159b5a",
+          "round": 1
+        },
+        {
+          "ag": 2,
+          "away": "20cadd9254363791a06d",
+          "counts": true,
+          "date": "2026-03-29",
+          "hg": 2,
+          "home": "49e6f18b7f1c9ebc396a",
+          "id": "5bf5ae95f6584e826096",
+          "round": 1
+        },
+        {
+          "ag": 1,
+          "away": "01e86379f867d040b908",
+          "counts": true,
+          "date": "2026-03-29",
+          "hg": 2,
+          "home": "bbf6fcd8497aa96d20bb",
+          "id": "9e2851a41cbf52a20827",
+          "round": 1
+        },
+        {
+          "ag": 2,
+          "away": "cf1d0db79008b1e7ce0b",
+          "counts": true,
+          "date": "2026-04-04",
+          "hg": 1,
+          "home": "a1bd93457eb917e5016a",
+          "id": "8cdd7385c53f61df804d",
+          "round": 2
+        },
+        {
+          "ag": 0,
+          "away": "bbf6fcd8497aa96d20bb",
+          "counts": true,
+          "date": "2026-04-04",
+          "hg": 0,
+          "home": "20cadd9254363791a06d",
+          "id": "9b74329d8d0bc39c69ec",
+          "round": 2
+        },
+        {
+          "ag": 1,
+          "away": "8801b059d522877d21f9",
+          "counts": true,
+          "date": "2026-04-05",
+          "hg": 0,
+          "home": "02c12447e33ab42bf1a7",
+          "id": "c72fbb1702090d9a22fe",
+          "round": 2
+        },
+        {
+          "ag": 3,
+          "away": "1dd479f59088dfb3cd9e",
+          "counts": true,
+          "date": "2026-04-05",
+          "hg": 4,
+          "home": "3d18114f24d88ec9d468",
+          "id": "e96e8a134fe79813a2c1",
+          "round": 2
+        },
+        {
+          "ag": 1,
+          "away": "26501a7dccef1761391c",
+          "counts": true,
+          "date": "2026-04-05",
+          "hg": 2,
+          "home": "01e86379f867d040b908",
+          "id": "9a5a840a9291b19d0402",
+          "round": 2
+        },
+        {
+          "ag": 3,
+          "away": "036802fb8c1055254dbd",
+          "counts": true,
+          "date": "2026-04-05",
+          "hg": 0,
+          "home": "25232eec28ae2c7284cf",
+          "id": "f3f851e4ba24fc62bf45",
+          "round": 2
+        },
+        {
+          "ag": 1,
+          "away": "49e6f18b7f1c9ebc396a",
+          "counts": true,
+          "date": "2026-04-05",
+          "hg": 1,
+          "home": "979a9c08290458926ecc",
+          "id": "0c8cbcc2db123a5bc041",
+          "round": 2
+        },
+        {
+          "ag": 0,
+          "away": "a1bd93457eb917e5016a",
+          "counts": true,
+          "date": "2026-04-11",
+          "hg": 3,
+          "home": "036802fb8c1055254dbd",
+          "id": "2ada5136145e81586d2e",
+          "round": 3
+        },
+        {
+          "ag": 1,
+          "away": "20cadd9254363791a06d",
+          "counts": true,
+          "date": "2026-04-12",
+          "hg": 2,
+          "home": "26501a7dccef1761391c",
+          "id": "734ea8826c7864cc2196",
+          "round": 3
+        },
+        {
+          "ag": 1,
+          "away": "25232eec28ae2c7284cf",
+          "counts": true,
+          "date": "2026-04-12",
+          "hg": 0,
+          "home": "49e6f18b7f1c9ebc396a",
+          "id": "6c320d7bf23a1aaa6db3",
+          "round": 3
+        },
+        {
+          "ag": 0,
+          "away": "02c12447e33ab42bf1a7",
+          "counts": true,
+          "date": "2026-04-12",
+          "hg": 3,
+          "home": "d4bbbc78c2ae9e4fb3d8",
+          "id": "3338a24ec8966df45017",
+          "round": 3
+        },
+        {
+          "ag": 0,
+          "away": "3d18114f24d88ec9d468",
+          "counts": true,
+          "date": "2026-04-12",
+          "hg": 3,
+          "home": "cf1d0db79008b1e7ce0b",
+          "id": "6442eec98d19a6659baf",
+          "round": 3
+        },
+        {
+          "ag": 0,
+          "away": "01e86379f867d040b908",
+          "counts": true,
+          "date": "2026-04-12",
+          "hg": 2,
+          "home": "8801b059d522877d21f9",
+          "id": "7cd74a63652247451e1b",
+          "round": 3
+        },
+        {
+          "ag": 3,
+          "away": "979a9c08290458926ecc",
+          "counts": true,
+          "date": "2026-04-12",
+          "hg": 1,
+          "home": "bbf6fcd8497aa96d20bb",
+          "id": "bf28f890278ab68ec098",
+          "round": 3
+        },
+        {
+          "ag": 1,
+          "away": "49e6f18b7f1c9ebc396a",
+          "counts": true,
+          "date": "2026-04-18",
+          "hg": 1,
+          "home": "a1bd93457eb917e5016a",
+          "id": "450bd2b654545686e83a",
+          "round": 4
+        },
+        {
+          "ag": 1,
+          "away": "8801b059d522877d21f9",
+          "counts": true,
+          "date": "2026-04-18",
+          "hg": 2,
+          "home": "20cadd9254363791a06d",
+          "id": "d1c7ca35a95397d7ffda",
+          "round": 4
+        },
+        {
+          "ag": 1,
+          "away": "cf1d0db79008b1e7ce0b",
+          "counts": true,
+          "date": "2026-04-19",
+          "hg": 0,
+          "home": "1dd479f59088dfb3cd9e",
+          "id": "861e954dcaa2e1f67cf2",
+          "round": 4
+        },
+        {
+          "ag": 1,
+          "away": "bbf6fcd8497aa96d20bb",
+          "counts": true,
+          "date": "2026-04-19",
+          "hg": 1,
+          "home": "25232eec28ae2c7284cf",
+          "id": "519794afed844edfa714",
+          "round": 4
+        },
+        {
+          "ag": 2,
+          "away": "d4bbbc78c2ae9e4fb3d8",
+          "counts": true,
+          "date": "2026-04-19",
+          "hg": 1,
+          "home": "01e86379f867d040b908",
+          "id": "206d147db8eaa47139be",
+          "round": 4
+        },
+        {
+          "ag": 3,
+          "away": "036802fb8c1055254dbd",
+          "counts": true,
+          "date": "2026-04-19",
+          "hg": 1,
+          "home": "3d18114f24d88ec9d468",
+          "id": "caa7ae88a835db8cbd60",
+          "round": 4
+        },
+        {
+          "ag": 0,
+          "away": "26501a7dccef1761391c",
+          "counts": true,
+          "date": "2026-04-19",
+          "hg": 3,
+          "home": "979a9c08290458926ecc",
+          "id": "091d1c9da5204f946e64",
+          "round": 4
+        },
+        {
+          "ag": 0,
+          "away": "1dd479f59088dfb3cd9e",
+          "counts": true,
+          "date": "2026-04-25",
+          "hg": 1,
+          "home": "036802fb8c1055254dbd",
+          "id": "cda0301c2cc63654aced",
+          "round": 5
+        },
+        {
+          "ag": 1,
+          "away": "01e86379f867d040b908",
+          "counts": true,
+          "date": "2026-04-26",
+          "hg": 2,
+          "home": "02c12447e33ab42bf1a7",
+          "id": "09b1a605d7eeb1dc5efd",
+          "round": 5
+        },
+        {
+          "ag": 2,
+          "away": "3d18114f24d88ec9d468",
+          "counts": true,
+          "date": "2026-04-26",
+          "hg": 0,
+          "home": "49e6f18b7f1c9ebc396a",
+          "id": "c021d8498c20c7d2fd63",
+          "round": 5
+        },
+        {
+          "ag": 1,
+          "away": "25232eec28ae2c7284cf",
+          "counts": true,
+          "date": "2026-04-26",
+          "hg": 0,
+          "home": "26501a7dccef1761391c",
+          "id": "f203fbc969f847ba6860",
+          "round": 5
+        },
+        {
+          "ag": 1,
+          "away": "979a9c08290458926ecc",
+          "counts": true,
+          "date": "2026-04-26",
+          "hg": 1,
+          "home": "8801b059d522877d21f9",
+          "id": "133654f67990b37fec2b",
+          "round": 5
+        },
+        {
+          "ag": 0,
+          "away": "20cadd9254363791a06d",
+          "counts": true,
+          "date": "2026-04-26",
+          "hg": 0,
+          "home": "d4bbbc78c2ae9e4fb3d8",
+          "id": "a9086abffd4f13bc6aa7",
+          "round": 5
+        },
+        {
+          "ag": 0,
+          "away": "a1bd93457eb917e5016a",
+          "counts": true,
+          "date": "2026-04-26",
+          "hg": 3,
+          "home": "bbf6fcd8497aa96d20bb",
+          "id": "694865609a02bf9125de",
+          "round": 5
+        },
+        {
+          "ag": 0,
+          "away": "26501a7dccef1761391c",
+          "counts": true,
+          "date": "2026-05-02",
+          "hg": 2,
+          "home": "a1bd93457eb917e5016a",
+          "id": "97a12dbbf857c36b3b0e",
+          "round": 6
+        },
+        {
+          "ag": 1,
+          "away": "49e6f18b7f1c9ebc396a",
+          "counts": true,
+          "date": "2026-05-03",
+          "hg": 1,
+          "home": "1dd479f59088dfb3cd9e",
+          "id": "5b70d89f134b2e4ab916",
+          "round": 6
+        },
+        {
+          "ag": 2,
+          "away": "bbf6fcd8497aa96d20bb",
+          "counts": true,
+          "date": "2026-05-03",
+          "hg": 0,
+          "home": "3d18114f24d88ec9d468",
+          "id": "a24974ea495b0419cc94",
+          "round": 6
+        },
+        {
+          "ag": 0,
+          "away": "d4bbbc78c2ae9e4fb3d8",
+          "counts": true,
+          "date": "2026-05-03",
+          "hg": 1,
+          "home": "979a9c08290458926ecc",
+          "id": "6444d83e6fe02a37bac2",
+          "round": 6
+        },
+        {
+          "ag": 1,
+          "away": "8801b059d522877d21f9",
+          "counts": true,
+          "date": "2026-05-03",
+          "hg": 2,
+          "home": "25232eec28ae2c7284cf",
+          "id": "d488e98226073a4f041c",
+          "round": 6
+        },
+        {
+          "ag": 0,
+          "away": "036802fb8c1055254dbd",
+          "counts": true,
+          "date": "2026-05-03",
+          "hg": 1,
+          "home": "cf1d0db79008b1e7ce0b",
+          "id": "cc440710ee2f21ccae27",
+          "round": 6
+        },
+        {
+          "ag": 1,
+          "away": "3d18114f24d88ec9d468",
+          "counts": true,
+          "date": "2026-05-10",
+          "hg": 1,
+          "home": "26501a7dccef1761391c",
+          "id": "2bfe8770f07957421e3c",
+          "round": 7
+        },
+        {
+          "ag": 1,
+          "away": "979a9c08290458926ecc",
+          "counts": true,
+          "date": "2026-05-10",
+          "hg": 0,
+          "home": "02c12447e33ab42bf1a7",
+          "id": "3a94d3575ca484f91f9b",
+          "round": 7
+        },
+        {
+          "ag": 1,
+          "away": "20cadd9254363791a06d",
+          "counts": true,
+          "date": "2026-05-10",
+          "hg": 1,
+          "home": "01e86379f867d040b908",
+          "id": "04c5d7056a1e3c75c407",
+          "round": 7
+        },
+        {
+          "ag": 1,
+          "away": "a1bd93457eb917e5016a",
+          "counts": true,
+          "date": "2026-05-10",
+          "hg": 4,
+          "home": "8801b059d522877d21f9",
+          "id": "c2ee6d210c83592c91b7",
+          "round": 7
+        },
+        {
+          "ag": 1,
+          "away": "25232eec28ae2c7284cf",
+          "counts": true,
+          "date": "2026-05-10",
+          "hg": 0,
+          "home": "d4bbbc78c2ae9e4fb3d8",
+          "id": "a88ed05bcd9ff9499280",
+          "round": 7
+        },
+        {
+          "ag": 0,
+          "away": "1dd479f59088dfb3cd9e",
+          "counts": true,
+          "date": "2026-05-10",
+          "hg": 2,
+          "home": "bbf6fcd8497aa96d20bb",
+          "id": "c10f30ebf1e0986ce451",
+          "round": 7
+        },
+        {
+          "ag": 3,
+          "away": "cf1d0db79008b1e7ce0b",
+          "counts": true,
+          "date": "2026-05-11",
+          "hg": 1,
+          "home": "49e6f18b7f1c9ebc396a",
+          "id": "9a9f8efdaf6c9be413e0",
+          "round": 7
+        },
+        {
+          "ag": 1,
+          "away": "1dd479f59088dfb3cd9e",
+          "counts": true,
+          "date": "2026-05-14",
+          "hg": 0,
+          "home": "02c12447e33ab42bf1a7",
+          "id": "a9571731d919af372778",
+          "round": 11
+        },
+        {
+          "ag": 1,
+          "away": "d4bbbc78c2ae9e4fb3d8",
+          "counts": true,
+          "date": "2026-05-16",
+          "hg": 2,
+          "home": "a1bd93457eb917e5016a",
+          "id": "a30f18642d9973a37a2b",
+          "round": 8
+        },
+        {
+          "ag": 0,
+          "away": "49e6f18b7f1c9ebc396a",
+          "counts": true,
+          "date": "2026-05-17",
+          "hg": 2,
+          "home": "036802fb8c1055254dbd",
+          "id": "d620f36d4ab9c352ab4a",
+          "round": 8
+        },
+        {
+          "ag": 1,
+          "away": "26501a7dccef1761391c",
+          "counts": true,
+          "date": "2026-05-17",
+          "hg": 2,
+          "home": "1dd479f59088dfb3cd9e",
+          "id": "8bffe0f791687650f669",
+          "round": 8
+        },
+        {
+          "ag": 1,
+          "away": "01e86379f867d040b908",
+          "counts": true,
+          "date": "2026-05-17",
+          "hg": 1,
+          "home": "979a9c08290458926ecc",
+          "id": "cf3dfc23550b63927e0c",
+          "round": 8
+        },
+        {
+          "ag": 1,
+          "away": "8801b059d522877d21f9",
+          "counts": true,
+          "date": "2026-05-17",
+          "hg": 0,
+          "home": "3d18114f24d88ec9d468",
+          "id": "aa1a119acb5c92ea2c5e",
+          "round": 8
+        },
+        {
+          "ag": 0,
+          "away": "02c12447e33ab42bf1a7",
+          "counts": true,
+          "date": "2026-05-17",
+          "hg": 3,
+          "home": "25232eec28ae2c7284cf",
+          "id": "e35dd7305ea60ca511c7",
+          "round": 8
+        },
+        {
+          "ag": 3,
+          "away": "bbf6fcd8497aa96d20bb",
+          "counts": true,
+          "date": "2026-05-17",
+          "hg": 1,
+          "home": "cf1d0db79008b1e7ce0b",
+          "id": "59c51cff0c082e6dde35",
+          "round": 8
+        },
+        {
+          "ag": 1,
+          "away": "3d18114f24d88ec9d468",
+          "counts": true,
+          "date": "2026-05-21",
+          "hg": 2,
+          "home": "1dd479f59088dfb3cd9e",
+          "id": "582c4cfc49ee4eadf338",
+          "round": 16
+        },
+        {
+          "ag": 0,
+          "away": "25232eec28ae2c7284cf",
+          "counts": true,
+          "date": "2026-05-23",
+          "hg": 1,
+          "home": "01e86379f867d040b908",
+          "id": "bb60455138da46443968",
+          "round": 9
+        },
+        {
+          "ag": 1,
+          "away": "a1bd93457eb917e5016a",
+          "counts": true,
+          "date": "2026-05-24",
+          "hg": 2,
+          "home": "02c12447e33ab42bf1a7",
+          "id": "7121bf4dc62da264ad08",
+          "round": 9
+        },
+        {
+          "ag": 2,
+          "away": "cf1d0db79008b1e7ce0b",
+          "counts": true,
+          "date": "2026-05-24",
+          "hg": 4,
+          "home": "26501a7dccef1761391c",
+          "id": "ea790f78ed6fe6d2ad23",
+          "round": 9
+        },
+        {
+          "ag": 0,
+          "away": "1dd479f59088dfb3cd9e",
+          "counts": true,
+          "date": "2026-05-24",
+          "hg": 3,
+          "home": "8801b059d522877d21f9",
+          "id": "e1fdcf8ccbe7259e81ba",
+          "round": 9
+        },
+        {
+          "ag": 1,
+          "away": "3d18114f24d88ec9d468",
+          "counts": true,
+          "date": "2026-05-24",
+          "hg": 2,
+          "home": "d4bbbc78c2ae9e4fb3d8",
+          "id": "ead624b078d2dc61ceb1",
+          "round": 9
+        },
+        {
+          "ag": 1,
+          "away": "036802fb8c1055254dbd",
+          "counts": true,
+          "date": "2026-05-24",
+          "hg": 0,
+          "home": "bbf6fcd8497aa96d20bb",
+          "id": "c9fb96a155d9621167fa",
+          "round": 9
+        },
+        {
+          "ag": 0,
+          "away": "20cadd9254363791a06d",
+          "counts": true,
+          "date": "2026-05-24",
+          "hg": 3,
+          "home": "979a9c08290458926ecc",
+          "id": "e621820c99085d60707e",
+          "round": 23
+        },
+        {
+          "ag": 1,
+          "away": "01e86379f867d040b908",
+          "counts": true,
+          "date": "2026-05-30",
+          "hg": 0,
+          "home": "a1bd93457eb917e5016a",
+          "id": "b436ad6998e1eb059b8e",
+          "round": 10
+        },
+        {
+          "ag": 0,
+          "away": "26501a7dccef1761391c",
+          "counts": true,
+          "date": "2026-05-30",
+          "hg": 2,
+          "home": "036802fb8c1055254dbd",
+          "id": "d97bab89d45f0c0c1858",
+          "round": 10
+        },
+        {
+          "ag": 3,
+          "away": "bbf6fcd8497aa96d20bb",
+          "counts": true,
+          "date": "2026-05-31",
+          "hg": 0,
+          "home": "49e6f18b7f1c9ebc396a",
+          "id": "0bf4e125c4ba4baecb36",
+          "round": 10
+        },
+        {
+          "ag": 2,
+          "away": "d4bbbc78c2ae9e4fb3d8",
+          "counts": true,
+          "date": "2026-05-31",
+          "hg": 1,
+          "home": "1dd479f59088dfb3cd9e",
+          "id": "852628036c5f93b54307",
+          "round": 10
+        },
+        {
+          "ag": 0,
+          "away": "20cadd9254363791a06d",
+          "counts": true,
+          "date": "2026-05-31",
+          "hg": 3,
+          "home": "25232eec28ae2c7284cf",
+          "id": "e7703f98180b6ca688c4",
+          "round": 10
+        },
+        {
+          "ag": 2,
+          "away": "02c12447e33ab42bf1a7",
+          "counts": true,
+          "date": "2026-05-31",
+          "hg": 3,
+          "home": "3d18114f24d88ec9d468",
+          "id": "3f82602f388bb9743844",
+          "round": 10
+        },
+        {
+          "ag": 0,
+          "away": "8801b059d522877d21f9",
+          "counts": true,
+          "date": "2026-05-31",
+          "hg": 1,
+          "home": "cf1d0db79008b1e7ce0b",
+          "id": "7a7ab45a88692fa009ad",
+          "round": 10
+        },
+        {
+          "ag": 1,
+          "away": "02c12447e33ab42bf1a7",
+          "counts": true,
+          "date": "2026-06-03",
+          "hg": 1,
+          "home": "20cadd9254363791a06d",
+          "id": "6d79d1a5837a32a1975b",
+          "round": 6
+        },
+        {
+          "ag": 1,
+          "away": "a1bd93457eb917e5016a",
+          "counts": true,
+          "date": "2026-06-06",
+          "hg": 1,
+          "home": "20cadd9254363791a06d",
+          "id": "31cd84689497d5d8768a",
+          "round": 11
+        },
+        {
+          "ag": 2,
+          "away": "49e6f18b7f1c9ebc396a",
+          "counts": true,
+          "date": "2026-06-07",
+          "hg": 1,
+          "home": "26501a7dccef1761391c",
+          "id": "27507537e69bb7eb008e",
+          "round": 11
+        },
+        {
+          "ag": 1,
+          "away": "25232eec28ae2c7284cf",
+          "counts": true,
+          "date": "2026-06-07",
+          "hg": 2,
+          "home": "979a9c08290458926ecc",
+          "id": "a0499f7a6f24f532e265",
+          "round": 11
+        },
+        {
+          "ag": 3,
+          "away": "036802fb8c1055254dbd",
+          "counts": true,
+          "date": "2026-06-07",
+          "hg": 1,
+          "home": "8801b059d522877d21f9",
+          "id": "8e8eb50b3efa8e841445",
+          "round": 11
+        },
+        {
+          "ag": 2,
+          "away": "cf1d0db79008b1e7ce0b",
+          "counts": true,
+          "date": "2026-06-07",
+          "hg": 2,
+          "home": "d4bbbc78c2ae9e4fb3d8",
+          "id": "b6900284000c0120f1c4",
+          "round": 11
+        },
+        {
+          "ag": 0,
+          "away": "3d18114f24d88ec9d468",
+          "counts": true,
+          "date": "2026-06-07",
+          "hg": 2,
+          "home": "01e86379f867d040b908",
+          "id": "7fa85dc875300b4d49e6",
+          "round": 11
+        },
+        {
+          "ag": 0,
+          "away": "d4bbbc78c2ae9e4fb3d8",
+          "counts": true,
+          "date": "2026-06-13",
+          "hg": 1,
+          "home": "036802fb8c1055254dbd",
+          "id": "c7f54525b19140d5e383",
+          "round": 12
+        },
+        {
+          "ag": 1,
+          "away": "979a9c08290458926ecc",
+          "counts": true,
+          "date": "2026-06-13",
+          "hg": 1,
+          "home": "a1bd93457eb917e5016a",
+          "id": "ec15886ac3c992728737",
+          "round": 12
+        },
+        {
+          "ag": 2,
+          "away": "8801b059d522877d21f9",
+          "counts": true,
+          "date": "2026-06-14",
+          "hg": 1,
+          "home": "49e6f18b7f1c9ebc396a",
+          "id": "28bc14311eb895483f0e",
+          "round": 12
+        },
+        {
+          "ag": 1,
+          "away": "01e86379f867d040b908",
+          "counts": true,
+          "date": "2026-06-14",
+          "hg": 0,
+          "home": "1dd479f59088dfb3cd9e",
+          "id": "c43aee21c4b3d00f8a44",
+          "round": 12
+        },
+        {
+          "ag": 2,
+          "away": "20cadd9254363791a06d",
+          "counts": true,
+          "date": "2026-06-14",
+          "hg": 1,
+          "home": "3d18114f24d88ec9d468",
+          "id": "43979b20644a4092d42f",
+          "round": 12
+        },
+        {
+          "ag": 2,
+          "away": "02c12447e33ab42bf1a7",
+          "counts": true,
+          "date": "2026-06-14",
+          "hg": 1,
+          "home": "cf1d0db79008b1e7ce0b",
+          "id": "deaed368b7de9501f746",
+          "round": 12
+        },
+        {
+          "ag": 1,
+          "away": "26501a7dccef1761391c",
+          "counts": true,
+          "date": "2026-06-14",
+          "hg": 3,
+          "home": "bbf6fcd8497aa96d20bb",
+          "id": "0f10b189fe8d050e65fa",
+          "round": 12
+        },
+        {
+          "ag": 4,
+          "away": "036802fb8c1055254dbd",
+          "counts": true,
+          "date": "2026-06-21",
+          "hg": 0,
+          "home": "02c12447e33ab42bf1a7",
+          "id": "1074aa8ee4bae7b55ad7",
+          "round": 13
+        },
+        {
+          "ag": 1,
+          "away": "3d18114f24d88ec9d468",
+          "counts": true,
+          "date": "2026-06-21",
+          "hg": 2,
+          "home": "979a9c08290458926ecc",
+          "id": "75a6de40a80c42ed6b2e",
+          "round": 13
+        },
+        {
+          "ag": 3,
+          "away": "bbf6fcd8497aa96d20bb",
+          "counts": true,
+          "date": "2026-06-21",
+          "hg": 1,
+          "home": "8801b059d522877d21f9",
+          "id": "43d5dd2d405bc9a8bcef",
+          "round": 13
+        },
+        {
+          "ag": 4,
+          "away": "49e6f18b7f1c9ebc396a",
+          "counts": true,
+          "date": "2026-06-21",
+          "hg": 2,
+          "home": "d4bbbc78c2ae9e4fb3d8",
+          "id": "f2d9446e4c8bdfc14c94",
+          "round": 13
+        },
+        {
+          "ag": 0,
+          "away": "cf1d0db79008b1e7ce0b",
+          "counts": true,
+          "date": "2026-06-21",
+          "hg": 1,
+          "home": "01e86379f867d040b908",
+          "id": "53bd5e1ed437e81f0e21",
+          "round": 13
+        },
+        {
+          "ag": 0,
+          "away": "a1bd93457eb917e5016a",
+          "counts": true,
+          "date": "2026-06-21",
+          "hg": 6,
+          "home": "25232eec28ae2c7284cf",
+          "id": "189c4c68e1f4a9642ab5",
+          "round": 13
+        },
+        {
+          "ag": 3,
+          "away": "1dd479f59088dfb3cd9e",
+          "counts": true,
+          "date": "2026-06-23",
+          "hg": 2,
+          "home": "20cadd9254363791a06d",
+          "id": "4b6df7230b3196521bb9",
+          "round": 13
+        },
+        {
+          "ag": 6,
+          "away": "8801b059d522877d21f9",
+          "counts": true,
+          "date": "2026-06-28",
+          "hg": 1,
+          "home": "26501a7dccef1761391c",
+          "id": "b98836840865cf92cf69",
+          "round": 14
+        },
+        {
+          "ag": 0,
+          "away": "02c12447e33ab42bf1a7",
+          "counts": true,
+          "date": "2026-06-28",
+          "hg": 2,
+          "home": "49e6f18b7f1c9ebc396a",
+          "id": "ceb3ad125fa51ba20011",
+          "round": 14
+        },
+        {
+          "ag": 1,
+          "away": "01e86379f867d040b908",
+          "counts": true,
+          "date": "2026-06-28",
+          "hg": 1,
+          "home": "036802fb8c1055254dbd",
+          "id": "b3bfdc0622af75ae79d8",
+          "round": 14
+        },
+        {
+          "ag": 2,
+          "away": "979a9c08290458926ecc",
+          "counts": true,
+          "date": "2026-06-28",
+          "hg": 0,
+          "home": "1dd479f59088dfb3cd9e",
+          "id": "ee0578ad4d2152e75202",
+          "round": 14
+        },
+        {
+          "ag": 0,
+          "away": "25232eec28ae2c7284cf",
+          "counts": true,
+          "date": "2026-06-28",
+          "hg": 1,
+          "home": "3d18114f24d88ec9d468",
+          "id": "8ce1206993eab1f6ed79",
+          "round": 14
+        },
+        {
+          "ag": 2,
+          "away": "20cadd9254363791a06d",
+          "counts": true,
+          "date": "2026-06-28",
+          "hg": 0,
+          "home": "cf1d0db79008b1e7ce0b",
+          "id": "330640d0944c52851c22",
+          "round": 14
+        },
+        {
+          "ag": 1,
+          "away": "d4bbbc78c2ae9e4fb3d8",
+          "counts": true,
+          "date": "2026-06-28",
+          "hg": 1,
+          "home": "bbf6fcd8497aa96d20bb",
+          "id": "a367e4bedc7d7605b71e",
+          "round": 14
+        }
+      ],
+      "rule": {
+        "calendar": "summer",
+        "legs": 2,
+        "order": [
+          "headPoints",
+          "headGd",
+          "headGoals",
+          "won",
+          "gd",
+          "gf"
+        ],
+        "provisional": true,
+        "size": 15
+      },
+      "season": "2026",
+      "sources": [
+        "https://fnl.pro/news/3367",
+        "https://footballfakts.ru/match/3838057-murommuromirkutskirkutsk | https://www.championat.com/football/news-6479708-irkutsk-poluchil-tehnicheskoe-porazhenie-za-neyavku-na-match-vtoroj-ligi-s-muromom.html",
+        "https://www.championat.com/football/_russia2d/tournament/7000/calendar/",
+        "https://www.rfs.ru/subject/1/documents/preview?documentId=2034#page=14",
+        "https://www.sportmk.ru/sports/2026/03/03/utverzhden-sostav-uchastnikov-vtoroy-ligi-b-v-sezone2026.html"
+      ],
+      "tier": 4,
+      "title": "Second League Division B — Group 2"
+    },
+    "RUS.4.3": {
+      "associationName": "Russia",
+      "clubs": [
+        {
+          "association": "RUS",
+          "id": "77b8f48fa573537fdcda",
+          "name": "Arsenal-2 Tula"
+        },
+        {
+          "association": "RUS",
+          "id": "9e2d6eb56352bc443988",
+          "name": "Avangard Kursk"
+        },
+        {
+          "association": "RUS",
+          "id": "6144636cc0cfec5fc04a",
+          "name": "Kvant Obninsk"
+        },
+        {
+          "association": "RUS",
+          "id": "427b63198e5ea9efe70f",
+          "name": "Metallurg Lipetsk"
+        },
+        {
+          "association": "RUS",
+          "id": "3ebb743b782dae47487e",
+          "name": "Oryol"
+        },
+        {
+          "association": "RUS",
+          "id": "d93ad2bfe9a095b1e20d",
+          "name": "Rodina-3 Moscow"
+        },
+        {
+          "association": "RUS",
+          "id": "3ac0019083fa39fd43ac",
+          "name": "Rotor-2 Volgograd"
+        },
+        {
+          "association": "RUS",
+          "id": "03771034d04f8156d964",
+          "name": "Ryazan"
+        },
+        {
+          "association": "RUS",
+          "id": "ce31c4774b43d27c7b13",
+          "name": "SKA-Khabarovsk-2"
+        },
+        {
+          "association": "RUS",
+          "id": "fb25d2ebc5243e49365e",
+          "name": "Salyut Belgorod"
+        },
+        {
+          "association": "RUS",
+          "id": "b0a98ae5370d8d5bf330",
+          "name": "Saturn Ramenskoye"
+        },
+        {
+          "association": "RUS",
+          "id": "08b63d50535f25aa9af4",
+          "name": "Shumbrat Saransk"
+        },
+        {
+          "association": "RUS",
+          "id": "ce74cd139514ff6df07c",
+          "name": "Spartak Tambov"
+        },
+        {
+          "association": "RUS",
+          "id": "8cee48b668973df928e5",
+          "name": "Strogino Moscow"
+        },
+        {
+          "association": "RUS",
+          "id": "761a6a083a7388d1db08",
+          "name": "Volna Nizhny Novgorod Oblast"
+        },
+        {
+          "association": "RUS",
+          "id": "13adcf182a253c551a86",
+          "name": "Zenit Penza"
+        }
+      ],
+      "code": "RUS.4.3",
+      "note": "2026 July active field with dated score observations, including one administrative award (Group 2). PSK observations excluded from the active table. Remaining fixtures and future formats projected. Cross-tier admissions await linked phase and licence evidence.",
+      "priors": {
+        "03771034d04f8156d964": 1217,
+        "08b63d50535f25aa9af4": 1209,
+        "13adcf182a253c551a86": 1197,
+        "3ac0019083fa39fd43ac": 1186,
+        "3ebb743b782dae47487e": 1209,
+        "427b63198e5ea9efe70f": 1213,
+        "6144636cc0cfec5fc04a": 1170,
+        "761a6a083a7388d1db08": 1211,
+        "77b8f48fa573537fdcda": 1205,
+        "8cee48b668973df928e5": 1179,
+        "9e2d6eb56352bc443988": 1209,
+        "b0a98ae5370d8d5bf330": 1209,
+        "ce31c4774b43d27c7b13": 1192,
+        "ce74cd139514ff6df07c": 1226,
+        "d93ad2bfe9a095b1e20d": 1209,
+        "fb25d2ebc5243e49365e": 1239
+      },
+      "results": [
+        {
+          "ag": 3,
+          "away": "761a6a083a7388d1db08",
+          "counts": true,
+          "date": "2026-03-28",
+          "hg": 0,
+          "home": "ce31c4774b43d27c7b13",
+          "id": "05cf883253bf98bb2db2",
+          "round": 1
+        },
+        {
+          "ag": 4,
+          "away": "03771034d04f8156d964",
+          "counts": true,
+          "date": "2026-03-28",
+          "hg": 1,
+          "home": "8cee48b668973df928e5",
+          "id": "4ae6fdf78fd7904b2a61",
+          "round": 1
+        },
+        {
+          "ag": 0,
+          "away": "b0a98ae5370d8d5bf330",
+          "counts": true,
+          "date": "2026-03-28",
+          "hg": 1,
+          "home": "ce74cd139514ff6df07c",
+          "id": "b42af9e7ac8f3ae2af52",
+          "round": 1
+        },
+        {
+          "ag": 1,
+          "away": "3ac0019083fa39fd43ac",
+          "counts": true,
+          "date": "2026-03-28",
+          "hg": 0,
+          "home": "77b8f48fa573537fdcda",
+          "id": "b5f934ef6e7ee4f69447",
+          "round": 1
+        },
+        {
+          "ag": 2,
+          "away": "6144636cc0cfec5fc04a",
+          "counts": true,
+          "date": "2026-03-28",
+          "hg": 2,
+          "home": "13adcf182a253c551a86",
+          "id": "581e49e00bfa427c3731",
+          "round": 1
+        },
+        {
+          "ag": 1,
+          "away": "3ebb743b782dae47487e",
+          "counts": true,
+          "date": "2026-03-28",
+          "hg": 0,
+          "home": "d93ad2bfe9a095b1e20d",
+          "id": "d8e956b1d8d54a225256",
+          "round": 1
+        },
+        {
+          "ag": 1,
+          "away": "fb25d2ebc5243e49365e",
+          "counts": true,
+          "date": "2026-03-28",
+          "hg": 1,
+          "home": "427b63198e5ea9efe70f",
+          "id": "fe8ba3377e350f902404",
+          "round": 1
+        },
+        {
+          "ag": 0,
+          "away": "9e2d6eb56352bc443988",
+          "counts": true,
+          "date": "2026-03-29",
+          "hg": 0,
+          "home": "08b63d50535f25aa9af4",
+          "id": "8e5dfb75e3e97b3f5dac",
+          "round": 1
+        },
+        {
+          "ag": 0,
+          "away": "77b8f48fa573537fdcda",
+          "counts": true,
+          "date": "2026-04-03",
+          "hg": 0,
+          "home": "03771034d04f8156d964",
+          "id": "66d0b21df95a795d3fd8",
+          "round": 2
+        },
+        {
+          "ag": 0,
+          "away": "9e2d6eb56352bc443988",
+          "counts": true,
+          "date": "2026-04-04",
+          "hg": 3,
+          "home": "ce31c4774b43d27c7b13",
+          "id": "a7800676d4f7307e3315",
+          "round": 2
+        },
+        {
+          "ag": 3,
+          "away": "3ebb743b782dae47487e",
+          "counts": true,
+          "date": "2026-04-04",
+          "hg": 4,
+          "home": "b0a98ae5370d8d5bf330",
+          "id": "b1a76f6e2e4a9e965dd0",
+          "round": 2
+        },
+        {
+          "ag": 0,
+          "away": "3ac0019083fa39fd43ac",
+          "counts": true,
+          "date": "2026-04-04",
+          "hg": 2,
+          "home": "13adcf182a253c551a86",
+          "id": "5ecdb8abed4ef265b5d6",
+          "round": 2
+        },
+        {
+          "ag": 0,
+          "away": "8cee48b668973df928e5",
+          "counts": true,
+          "date": "2026-04-04",
+          "hg": 3,
+          "home": "761a6a083a7388d1db08",
+          "id": "34b3db2b6b46bbd3958d",
+          "round": 2
+        },
+        {
+          "ag": 0,
+          "away": "d93ad2bfe9a095b1e20d",
+          "counts": true,
+          "date": "2026-04-04",
+          "hg": 6,
+          "home": "fb25d2ebc5243e49365e",
+          "id": "5f8233d16643447a731a",
+          "round": 2
+        },
+        {
+          "ag": 1,
+          "away": "08b63d50535f25aa9af4",
+          "counts": true,
+          "date": "2026-04-04",
+          "hg": 2,
+          "home": "ce74cd139514ff6df07c",
+          "id": "80a42a6bbf6f33e80ba5",
+          "round": 2
+        },
+        {
+          "ag": 0,
+          "away": "6144636cc0cfec5fc04a",
+          "counts": true,
+          "date": "2026-04-05",
+          "hg": 2,
+          "home": "427b63198e5ea9efe70f",
+          "id": "87eaba951eaf95d5a56b",
+          "round": 2
+        },
+        {
+          "ag": 2,
+          "away": "ce74cd139514ff6df07c",
+          "counts": true,
+          "date": "2026-04-11",
+          "hg": 0,
+          "home": "ce31c4774b43d27c7b13",
+          "id": "dbdc609e391ff0a9eaf1",
+          "round": 3
+        },
+        {
+          "ag": 1,
+          "away": "b0a98ae5370d8d5bf330",
+          "counts": true,
+          "date": "2026-04-11",
+          "hg": 3,
+          "home": "08b63d50535f25aa9af4",
+          "id": "7d022264dfbe8bab18d8",
+          "round": 3
+        },
+        {
+          "ag": 2,
+          "away": "03771034d04f8156d964",
+          "counts": true,
+          "date": "2026-04-11",
+          "hg": 1,
+          "home": "13adcf182a253c551a86",
+          "id": "c6c6c9f94e071832f237",
+          "round": 3
+        },
+        {
+          "ag": 1,
+          "away": "3ac0019083fa39fd43ac",
+          "counts": true,
+          "date": "2026-04-11",
+          "hg": 2,
+          "home": "427b63198e5ea9efe70f",
+          "id": "06a57b588322425cd477",
+          "round": 3
+        },
+        {
+          "ag": 1,
+          "away": "6144636cc0cfec5fc04a",
+          "counts": true,
+          "date": "2026-04-11",
+          "hg": 3,
+          "home": "d93ad2bfe9a095b1e20d",
+          "id": "de45f36300cbf05011d1",
+          "round": 3
+        },
+        {
+          "ag": 1,
+          "away": "fb25d2ebc5243e49365e",
+          "counts": true,
+          "date": "2026-04-11",
+          "hg": 1,
+          "home": "3ebb743b782dae47487e",
+          "id": "5f8937ceefce5c02b207",
+          "round": 3
+        },
+        {
+          "ag": 0,
+          "away": "9e2d6eb56352bc443988",
+          "counts": true,
+          "date": "2026-04-12",
+          "hg": 0,
+          "home": "8cee48b668973df928e5",
+          "id": "4c74c7049192e2fde86b",
+          "round": 3
+        },
+        {
+          "ag": 3,
+          "away": "761a6a083a7388d1db08",
+          "counts": true,
+          "date": "2026-04-12",
+          "hg": 0,
+          "home": "77b8f48fa573537fdcda",
+          "id": "407bca13ba143788563a",
+          "round": 3
+        },
+        {
+          "ag": 0,
+          "away": "77b8f48fa573537fdcda",
+          "counts": true,
+          "date": "2026-04-18",
+          "hg": 1,
+          "home": "9e2d6eb56352bc443988",
+          "id": "9b3b1bbdcf3e49695f83",
+          "round": 4
+        },
+        {
+          "ag": 2,
+          "away": "ce31c4774b43d27c7b13",
+          "counts": true,
+          "date": "2026-04-18",
+          "hg": 3,
+          "home": "08b63d50535f25aa9af4",
+          "id": "695520f41af69e1da327",
+          "round": 4
+        },
+        {
+          "ag": 1,
+          "away": "fb25d2ebc5243e49365e",
+          "counts": true,
+          "date": "2026-04-18",
+          "hg": 2,
+          "home": "b0a98ae5370d8d5bf330",
+          "id": "97062424bda3876f95c9",
+          "round": 4
+        },
+        {
+          "ag": 5,
+          "away": "3ebb743b782dae47487e",
+          "counts": true,
+          "date": "2026-04-18",
+          "hg": 1,
+          "home": "6144636cc0cfec5fc04a",
+          "id": "542c314d4a0f9d5e29bc",
+          "round": 4
+        },
+        {
+          "ag": 2,
+          "away": "13adcf182a253c551a86",
+          "counts": true,
+          "date": "2026-04-18",
+          "hg": 3,
+          "home": "761a6a083a7388d1db08",
+          "id": "33f52845bee09c20e366",
+          "round": 4
+        },
+        {
+          "ag": 3,
+          "away": "d93ad2bfe9a095b1e20d",
+          "counts": true,
+          "date": "2026-04-18",
+          "hg": 1,
+          "home": "3ac0019083fa39fd43ac",
+          "id": "a599e1c6a1e6a11bd911",
+          "round": 4
+        },
+        {
+          "ag": 1,
+          "away": "427b63198e5ea9efe70f",
+          "counts": true,
+          "date": "2026-04-18",
+          "hg": 2,
+          "home": "03771034d04f8156d964",
+          "id": "1c742d0ed49c94189ef3",
+          "round": 4
+        },
+        {
+          "ag": 4,
+          "away": "ce74cd139514ff6df07c",
+          "counts": true,
+          "date": "2026-04-19",
+          "hg": 0,
+          "home": "8cee48b668973df928e5",
+          "id": "54707dc2b1350f1a269c",
+          "round": 4
+        },
+        {
+          "ag": 0,
+          "away": "b0a98ae5370d8d5bf330",
+          "counts": true,
+          "date": "2026-04-25",
+          "hg": 0,
+          "home": "ce31c4774b43d27c7b13",
+          "id": "9bf5a0d978f88d4b1bce",
+          "round": 5
+        },
+        {
+          "ag": 1,
+          "away": "761a6a083a7388d1db08",
+          "counts": true,
+          "date": "2026-04-25",
+          "hg": 2,
+          "home": "427b63198e5ea9efe70f",
+          "id": "5e03d29bc3b2b7eace40",
+          "round": 5
+        },
+        {
+          "ag": 1,
+          "away": "9e2d6eb56352bc443988",
+          "counts": true,
+          "date": "2026-04-25",
+          "hg": 0,
+          "home": "13adcf182a253c551a86",
+          "id": "e4580f1a1f84f9e7a735",
+          "round": 5
+        },
+        {
+          "ag": 1,
+          "away": "6144636cc0cfec5fc04a",
+          "counts": true,
+          "date": "2026-04-25",
+          "hg": 3,
+          "home": "fb25d2ebc5243e49365e",
+          "id": "54b20e7809814f87a536",
+          "round": 5
+        },
+        {
+          "ag": 0,
+          "away": "3ac0019083fa39fd43ac",
+          "counts": true,
+          "date": "2026-04-25",
+          "hg": 0,
+          "home": "3ebb743b782dae47487e",
+          "id": "a9d12f20745f39620d50",
+          "round": 5
+        },
+        {
+          "ag": 2,
+          "away": "03771034d04f8156d964",
+          "counts": true,
+          "date": "2026-04-25",
+          "hg": 2,
+          "home": "d93ad2bfe9a095b1e20d",
+          "id": "77386648d4795c2f0a62",
+          "round": 5
+        },
+        {
+          "ag": 2,
+          "away": "08b63d50535f25aa9af4",
+          "counts": true,
+          "date": "2026-04-26",
+          "hg": 1,
+          "home": "8cee48b668973df928e5",
+          "id": "124a2cc4644ae9fa2e5b",
+          "round": 5
+        },
+        {
+          "ag": 1,
+          "away": "ce74cd139514ff6df07c",
+          "counts": true,
+          "date": "2026-04-26",
+          "hg": 1,
+          "home": "77b8f48fa573537fdcda",
+          "id": "13b841ae2730c35dd659",
+          "round": 5
+        },
+        {
+          "ag": 1,
+          "away": "3ebb743b782dae47487e",
+          "counts": true,
+          "date": "2026-05-01",
+          "hg": 1,
+          "home": "03771034d04f8156d964",
+          "id": "59837d0cf28b1311ab35",
+          "round": 6
+        },
+        {
+          "ag": 2,
+          "away": "8cee48b668973df928e5",
+          "counts": true,
+          "date": "2026-05-02",
+          "hg": 4,
+          "home": "ce31c4774b43d27c7b13",
+          "id": "f408910239c364b03ce7",
+          "round": 6
+        },
+        {
+          "ag": 3,
+          "away": "77b8f48fa573537fdcda",
+          "counts": true,
+          "date": "2026-05-02",
+          "hg": 2,
+          "home": "08b63d50535f25aa9af4",
+          "id": "73a841393d453d54b62c",
+          "round": 6
+        },
+        {
+          "ag": 1,
+          "away": "6144636cc0cfec5fc04a",
+          "counts": true,
+          "date": "2026-05-02",
+          "hg": 3,
+          "home": "b0a98ae5370d8d5bf330",
+          "id": "285505e1dfd59a530fde",
+          "round": 6
+        },
+        {
+          "ag": 0,
+          "away": "d93ad2bfe9a095b1e20d",
+          "counts": true,
+          "date": "2026-05-02",
+          "hg": 2,
+          "home": "761a6a083a7388d1db08",
+          "id": "ceff8cdea417e38d60a0",
+          "round": 6
+        },
+        {
+          "ag": 1,
+          "away": "fb25d2ebc5243e49365e",
+          "counts": true,
+          "date": "2026-05-02",
+          "hg": 0,
+          "home": "3ac0019083fa39fd43ac",
+          "id": "ddb97568c90d05e53b5b",
+          "round": 6
+        },
+        {
+          "ag": 0,
+          "away": "13adcf182a253c551a86",
+          "counts": true,
+          "date": "2026-05-02",
+          "hg": 2,
+          "home": "ce74cd139514ff6df07c",
+          "id": "0de98ce259cbe691348c",
+          "round": 6
+        },
+        {
+          "ag": 3,
+          "away": "9e2d6eb56352bc443988",
+          "counts": true,
+          "date": "2026-05-08",
+          "hg": 2,
+          "home": "d93ad2bfe9a095b1e20d",
+          "id": "4ad5300d4bbe0f6f6ed8",
+          "round": 7
+        },
+        {
+          "ag": 2,
+          "away": "03771034d04f8156d964",
+          "counts": true,
+          "date": "2026-05-08",
+          "hg": 0,
+          "home": "fb25d2ebc5243e49365e",
+          "id": "cfdfd7debf90d28b9a23",
+          "round": 7
+        },
+        {
+          "ag": 3,
+          "away": "08b63d50535f25aa9af4",
+          "counts": true,
+          "date": "2026-05-08",
+          "hg": 1,
+          "home": "13adcf182a253c551a86",
+          "id": "49a3f62791055d3eda44",
+          "round": 7
+        },
+        {
+          "ag": 3,
+          "away": "3ac0019083fa39fd43ac",
+          "counts": true,
+          "date": "2026-05-08",
+          "hg": 1,
+          "home": "6144636cc0cfec5fc04a",
+          "id": "6d686ee4b71838c36876",
+          "round": 7
+        },
+        {
+          "ag": 2,
+          "away": "761a6a083a7388d1db08",
+          "counts": true,
+          "date": "2026-05-08",
+          "hg": 0,
+          "home": "3ebb743b782dae47487e",
+          "id": "763faac2ba82eba893a1",
+          "round": 7
+        },
+        {
+          "ag": 1,
+          "away": "ce74cd139514ff6df07c",
+          "counts": true,
+          "date": "2026-05-08",
+          "hg": 0,
+          "home": "427b63198e5ea9efe70f",
+          "id": "4d2a3eb2c1fe9fef4cfc",
+          "round": 7
+        },
+        {
+          "ag": 1,
+          "away": "8cee48b668973df928e5",
+          "counts": true,
+          "date": "2026-05-08",
+          "hg": 1,
+          "home": "b0a98ae5370d8d5bf330",
+          "id": "cd9695cc73695101aaff",
+          "round": 21
+        },
+        {
+          "ag": 4,
+          "away": "ce31c4774b43d27c7b13",
+          "counts": true,
+          "date": "2026-05-10",
+          "hg": 5,
+          "home": "77b8f48fa573537fdcda",
+          "id": "048035b4720fffcf2f03",
+          "round": 7
+        },
+        {
+          "ag": 0,
+          "away": "13adcf182a253c551a86",
+          "counts": true,
+          "date": "2026-05-15",
+          "hg": 5,
+          "home": "ce31c4774b43d27c7b13",
+          "id": "f4ce2885e5eb86903478",
+          "round": 8
+        },
+        {
+          "ag": 0,
+          "away": "77b8f48fa573537fdcda",
+          "counts": true,
+          "date": "2026-05-16",
+          "hg": 2,
+          "home": "8cee48b668973df928e5",
+          "id": "a2532522634654a408f7",
+          "round": 8
+        },
+        {
+          "ag": 5,
+          "away": "427b63198e5ea9efe70f",
+          "counts": true,
+          "date": "2026-05-16",
+          "hg": 2,
+          "home": "08b63d50535f25aa9af4",
+          "id": "afabb540135221c5a571",
+          "round": 8
+        },
+        {
+          "ag": 1,
+          "away": "3ac0019083fa39fd43ac",
+          "counts": true,
+          "date": "2026-05-16",
+          "hg": 0,
+          "home": "b0a98ae5370d8d5bf330",
+          "id": "6f57fd680a8714d963e9",
+          "round": 8
+        },
+        {
+          "ag": 1,
+          "away": "fb25d2ebc5243e49365e",
+          "counts": true,
+          "date": "2026-05-16",
+          "hg": 2,
+          "home": "761a6a083a7388d1db08",
+          "id": "3a0108c9a5e9ba2a88d6",
+          "round": 8
+        },
+        {
+          "ag": 0,
+          "away": "9e2d6eb56352bc443988",
+          "counts": true,
+          "date": "2026-05-16",
+          "hg": 1,
+          "home": "3ebb743b782dae47487e",
+          "id": "32b1fcca30178fd6acf2",
+          "round": 8
+        },
+        {
+          "ag": 0,
+          "away": "d93ad2bfe9a095b1e20d",
+          "counts": true,
+          "date": "2026-05-16",
+          "hg": 1,
+          "home": "ce74cd139514ff6df07c",
+          "id": "6fad94900c069b46561e",
+          "round": 8
+        },
+        {
+          "ag": 1,
+          "away": "6144636cc0cfec5fc04a",
+          "counts": true,
+          "date": "2026-05-16",
+          "hg": 1,
+          "home": "03771034d04f8156d964",
+          "id": "23d2464c54cddf4812d7",
+          "round": 8
+        },
+        {
+          "ag": 1,
+          "away": "427b63198e5ea9efe70f",
+          "counts": true,
+          "date": "2026-05-20",
+          "hg": 1,
+          "home": "9e2d6eb56352bc443988",
+          "id": "1f9b9b18e51a96989495",
+          "round": 6
+        },
+        {
+          "ag": 0,
+          "away": "8cee48b668973df928e5",
+          "counts": true,
+          "date": "2026-05-23",
+          "hg": 1,
+          "home": "13adcf182a253c551a86",
+          "id": "bbb24e505b0bbcbcd26e",
+          "round": 9
+        },
+        {
+          "ag": 2,
+          "away": "761a6a083a7388d1db08",
+          "counts": true,
+          "date": "2026-05-23",
+          "hg": 0,
+          "home": "6144636cc0cfec5fc04a",
+          "id": "3cdc16232f8ba0e30bba",
+          "round": 9
+        },
+        {
+          "ag": 2,
+          "away": "9e2d6eb56352bc443988",
+          "counts": true,
+          "date": "2026-05-23",
+          "hg": 2,
+          "home": "fb25d2ebc5243e49365e",
+          "id": "b9a74156bce2a262c883",
+          "round": 9
+        },
+        {
+          "ag": 1,
+          "away": "08b63d50535f25aa9af4",
+          "counts": true,
+          "date": "2026-05-23",
+          "hg": 0,
+          "home": "d93ad2bfe9a095b1e20d",
+          "id": "d451cd907734b62747d3",
+          "round": 9
+        },
+        {
+          "ag": 0,
+          "away": "ce31c4774b43d27c7b13",
+          "counts": true,
+          "date": "2026-05-23",
+          "hg": 4,
+          "home": "427b63198e5ea9efe70f",
+          "id": "694f938305c421f196ac",
+          "round": 9
+        },
+        {
+          "ag": 3,
+          "away": "03771034d04f8156d964",
+          "counts": true,
+          "date": "2026-05-23",
+          "hg": 0,
+          "home": "3ac0019083fa39fd43ac",
+          "id": "4f6fe86c4d463fa7f48f",
+          "round": 9
+        },
+        {
+          "ag": 5,
+          "away": "ce74cd139514ff6df07c",
+          "counts": true,
+          "date": "2026-05-23",
+          "hg": 1,
+          "home": "3ebb743b782dae47487e",
+          "id": "bcb5405d3d159bad92f6",
+          "round": 9
+        },
+        {
+          "ag": 1,
+          "away": "77b8f48fa573537fdcda",
+          "counts": true,
+          "date": "2026-05-24",
+          "hg": 2,
+          "home": "b0a98ae5370d8d5bf330",
+          "id": "145d2b26fe9b01ee8c88",
+          "round": 9
+        },
+        {
+          "ag": 0,
+          "away": "3ac0019083fa39fd43ac",
+          "counts": true,
+          "date": "2026-05-27",
+          "hg": 4,
+          "home": "761a6a083a7388d1db08",
+          "id": "296dadd6f687aa68cb9a",
+          "round": 10
+        },
+        {
+          "ag": 2,
+          "away": "d93ad2bfe9a095b1e20d",
+          "counts": true,
+          "date": "2026-05-30",
+          "hg": 0,
+          "home": "ce31c4774b43d27c7b13",
+          "id": "b4d4435397fb75a3ffa0",
+          "round": 10
+        },
+        {
+          "ag": 0,
+          "away": "6144636cc0cfec5fc04a",
+          "counts": true,
+          "date": "2026-05-30",
+          "hg": 4,
+          "home": "9e2d6eb56352bc443988",
+          "id": "fe7d7f59d933e119c468",
+          "round": 10
+        },
+        {
+          "ag": 2,
+          "away": "427b63198e5ea9efe70f",
+          "counts": true,
+          "date": "2026-05-30",
+          "hg": 2,
+          "home": "8cee48b668973df928e5",
+          "id": "aa7c78c458a357738b06",
+          "round": 10
+        },
+        {
+          "ag": 0,
+          "away": "03771034d04f8156d964",
+          "counts": true,
+          "date": "2026-05-30",
+          "hg": 0,
+          "home": "b0a98ae5370d8d5bf330",
+          "id": "12384442774f4a48b316",
+          "round": 10
+        },
+        {
+          "ag": 0,
+          "away": "fb25d2ebc5243e49365e",
+          "counts": true,
+          "date": "2026-05-30",
+          "hg": 1,
+          "home": "ce74cd139514ff6df07c",
+          "id": "55d3c7a813a5520d7d87",
+          "round": 10
+        },
+        {
+          "ag": 1,
+          "away": "13adcf182a253c551a86",
+          "counts": true,
+          "date": "2026-05-31",
+          "hg": 1,
+          "home": "77b8f48fa573537fdcda",
+          "id": "d292c38572ebbe7858c0",
+          "round": 10
+        },
+        {
+          "ag": 0,
+          "away": "3ebb743b782dae47487e",
+          "counts": true,
+          "date": "2026-05-31",
+          "hg": 2,
+          "home": "08b63d50535f25aa9af4",
+          "id": "cfaa9bb021dfe8924e90",
+          "round": 10
+        },
+        {
+          "ag": 0,
+          "away": "13adcf182a253c551a86",
+          "counts": true,
+          "date": "2026-06-06",
+          "hg": 1,
+          "home": "b0a98ae5370d8d5bf330",
+          "id": "f030bbdd64633d747a7f",
+          "round": 11
+        },
+        {
+          "ag": 1,
+          "away": "761a6a083a7388d1db08",
+          "counts": true,
+          "date": "2026-06-06",
+          "hg": 0,
+          "home": "03771034d04f8156d964",
+          "id": "a98b4087ff122d959398",
+          "round": 11
+        },
+        {
+          "ag": 0,
+          "away": "8cee48b668973df928e5",
+          "counts": true,
+          "date": "2026-06-06",
+          "hg": 2,
+          "home": "d93ad2bfe9a095b1e20d",
+          "id": "5581e28eec46ec4cd21a",
+          "round": 11
+        },
+        {
+          "ag": 1,
+          "away": "77b8f48fa573537fdcda",
+          "counts": true,
+          "date": "2026-06-06",
+          "hg": 3,
+          "home": "427b63198e5ea9efe70f",
+          "id": "ae0967802a40adda9414",
+          "round": 11
+        },
+        {
+          "ag": 2,
+          "away": "08b63d50535f25aa9af4",
+          "counts": true,
+          "date": "2026-06-06",
+          "hg": 0,
+          "home": "fb25d2ebc5243e49365e",
+          "id": "c3b85d26b5dfcc924096",
+          "round": 11
+        },
+        {
+          "ag": 3,
+          "away": "ce74cd139514ff6df07c",
+          "counts": true,
+          "date": "2026-06-06",
+          "hg": 1,
+          "home": "6144636cc0cfec5fc04a",
+          "id": "311a6651c840c003092b",
+          "round": 11
+        },
+        {
+          "ag": 2,
+          "away": "9e2d6eb56352bc443988",
+          "counts": true,
+          "date": "2026-06-06",
+          "hg": 1,
+          "home": "3ac0019083fa39fd43ac",
+          "id": "ec2a1cc3cf452a766fa4",
+          "round": 11
+        },
+        {
+          "ag": 1,
+          "away": "ce31c4774b43d27c7b13",
+          "counts": true,
+          "date": "2026-06-06",
+          "hg": 1,
+          "home": "3ebb743b782dae47487e",
+          "id": "86cad81282702ccc288e",
+          "round": 11
+        },
+        {
+          "ag": 1,
+          "away": "fb25d2ebc5243e49365e",
+          "counts": true,
+          "date": "2026-06-13",
+          "hg": 0,
+          "home": "ce31c4774b43d27c7b13",
+          "id": "3d104a8c74664a559f11",
+          "round": 12
+        },
+        {
+          "ag": 0,
+          "away": "03771034d04f8156d964",
+          "counts": true,
+          "date": "2026-06-13",
+          "hg": 0,
+          "home": "9e2d6eb56352bc443988",
+          "id": "7eb1f7f4c4d72d310a16",
+          "round": 12
+        },
+        {
+          "ag": 3,
+          "away": "427b63198e5ea9efe70f",
+          "counts": true,
+          "date": "2026-06-13",
+          "hg": 2,
+          "home": "13adcf182a253c551a86",
+          "id": "1f9b7cecc44ad54cfe0f",
+          "round": 12
+        },
+        {
+          "ag": 3,
+          "away": "761a6a083a7388d1db08",
+          "counts": true,
+          "date": "2026-06-13",
+          "hg": 0,
+          "home": "b0a98ae5370d8d5bf330",
+          "id": "319551d20f58ac3d57cb",
+          "round": 12
+        },
+        {
+          "ag": 0,
+          "away": "6144636cc0cfec5fc04a",
+          "counts": true,
+          "date": "2026-06-13",
+          "hg": 4,
+          "home": "08b63d50535f25aa9af4",
+          "id": "1c7656885dc2600e7580",
+          "round": 12
+        },
+        {
+          "ag": 0,
+          "away": "3ac0019083fa39fd43ac",
+          "counts": true,
+          "date": "2026-06-13",
+          "hg": 1,
+          "home": "ce74cd139514ff6df07c",
+          "id": "46cc9f5f605c456669d4",
+          "round": 12
+        },
+        {
+          "ag": 3,
+          "away": "3ebb743b782dae47487e",
+          "counts": true,
+          "date": "2026-06-13",
+          "hg": 2,
+          "home": "8cee48b668973df928e5",
+          "id": "4e9bda3c8ae6033ed1c4",
+          "round": 12
+        },
+        {
+          "ag": 1,
+          "away": "d93ad2bfe9a095b1e20d",
+          "counts": true,
+          "date": "2026-06-14",
+          "hg": 1,
+          "home": "77b8f48fa573537fdcda",
+          "id": "47902b92dd04bdc25b8e",
+          "round": 12
+        },
+        {
+          "ag": 0,
+          "away": "9e2d6eb56352bc443988",
+          "counts": true,
+          "date": "2026-06-20",
+          "hg": 2,
+          "home": "761a6a083a7388d1db08",
+          "id": "55b3cda1fc466c08d099",
+          "round": 13
+        },
+        {
+          "ag": 2,
+          "away": "ce74cd139514ff6df07c",
+          "counts": true,
+          "date": "2026-06-20",
+          "hg": 1,
+          "home": "03771034d04f8156d964",
+          "id": "c582e775b7320ca3a712",
+          "round": 13
+        },
+        {
+          "ag": 0,
+          "away": "427b63198e5ea9efe70f",
+          "counts": true,
+          "date": "2026-06-20",
+          "hg": 1,
+          "home": "b0a98ae5370d8d5bf330",
+          "id": "71e5e191bc73949b415c",
+          "round": 13
+        },
+        {
+          "ag": 3,
+          "away": "ce31c4774b43d27c7b13",
+          "counts": true,
+          "date": "2026-06-20",
+          "hg": 1,
+          "home": "6144636cc0cfec5fc04a",
+          "id": "344f74f17f7dca14641b",
+          "round": 13
+        },
+        {
+          "ag": 0,
+          "away": "8cee48b668973df928e5",
+          "counts": true,
+          "date": "2026-06-20",
+          "hg": 1,
+          "home": "fb25d2ebc5243e49365e",
+          "id": "b5f500b66dcc53765418",
+          "round": 13
+        },
+        {
+          "ag": 1,
+          "away": "13adcf182a253c551a86",
+          "counts": true,
+          "date": "2026-06-20",
+          "hg": 9,
+          "home": "d93ad2bfe9a095b1e20d",
+          "id": "550cdbdf58723824e352",
+          "round": 13
+        },
+        {
+          "ag": 1,
+          "away": "77b8f48fa573537fdcda",
+          "counts": true,
+          "date": "2026-06-20",
+          "hg": 4,
+          "home": "3ebb743b782dae47487e",
+          "id": "607d6fe21aca15d19293",
+          "round": 13
+        },
+        {
+          "ag": 1,
+          "away": "08b63d50535f25aa9af4",
+          "counts": true,
+          "date": "2026-06-20",
+          "hg": 0,
+          "home": "3ac0019083fa39fd43ac",
+          "id": "28d255ca8ca841cecb18",
+          "round": 13
+        },
+        {
+          "ag": 2,
+          "away": "3ac0019083fa39fd43ac",
+          "counts": true,
+          "date": "2026-06-27",
+          "hg": 3,
+          "home": "ce31c4774b43d27c7b13",
+          "id": "47ba6af5a78d97131e70",
+          "round": 14
+        },
+        {
+          "ag": 3,
+          "away": "b0a98ae5370d8d5bf330",
+          "counts": true,
+          "date": "2026-06-27",
+          "hg": 6,
+          "home": "9e2d6eb56352bc443988",
+          "id": "13f483a9ddf0bec405c1",
+          "round": 14
+        },
+        {
+          "ag": 2,
+          "away": "d93ad2bfe9a095b1e20d",
+          "counts": true,
+          "date": "2026-06-27",
+          "hg": 3,
+          "home": "427b63198e5ea9efe70f",
+          "id": "d77001d3dcf0c03e9ddb",
+          "round": 14
+        },
+        {
+          "ag": 1,
+          "away": "3ebb743b782dae47487e",
+          "counts": true,
+          "date": "2026-06-27",
+          "hg": 3,
+          "home": "13adcf182a253c551a86",
+          "id": "e65ff896ce13c1d7bdb2",
+          "round": 14
+        },
+        {
+          "ag": 0,
+          "away": "03771034d04f8156d964",
+          "counts": true,
+          "date": "2026-06-27",
+          "hg": 2,
+          "home": "08b63d50535f25aa9af4",
+          "id": "5b508185beafb253002a",
+          "round": 14
+        },
+        {
+          "ag": 2,
+          "away": "761a6a083a7388d1db08",
+          "counts": true,
+          "date": "2026-06-27",
+          "hg": 0,
+          "home": "ce74cd139514ff6df07c",
+          "id": "717c8290d7ebdba966b7",
+          "round": 14
+        },
+        {
+          "ag": 1,
+          "away": "6144636cc0cfec5fc04a",
+          "counts": true,
+          "date": "2026-06-27",
+          "hg": 3,
+          "home": "8cee48b668973df928e5",
+          "id": "0aebaa71af2b8647b77f",
+          "round": 14
+        },
+        {
+          "ag": 4,
+          "away": "fb25d2ebc5243e49365e",
+          "counts": true,
+          "date": "2026-06-28",
+          "hg": 0,
+          "home": "77b8f48fa573537fdcda",
+          "id": "97a39f663427063c52d4",
+          "round": 14
+        }
+      ],
+      "rule": {
+        "calendar": "summer",
+        "legs": 2,
+        "order": [
+          "headPoints",
+          "headGd",
+          "headGoals",
+          "won",
+          "gd",
+          "gf"
+        ],
+        "provisional": true,
+        "size": 16
+      },
+      "season": "2026",
+      "sources": [
+        "https://fc-orel.ru/press-center/news/opublikovan-sostav-uchastnikov-i-kalendar-sezona-2026/",
+        "https://fnl.pro/news/3367",
+        "https://www.championat.com/football/_russia2d/tournament/7000/calendar/",
+        "https://www.rfs.ru/subject/1/documents/preview?documentId=2034#page=14",
+        "https://www.sportmk.ru/sports/2026/03/03/utverzhden-sostav-uchastnikov-vtoroy-ligi-b-v-sezone2026.html"
+      ],
+      "tier": 4,
+      "title": "Second League Division B — Group 3"
+    },
+    "RUS.4.4": {
+      "associationName": "Russia",
+      "clubs": [
+        {
+          "association": "RUS",
+          "id": "818e86ce9d16c4d664aa",
+          "name": "Akron-2 Tolyatti"
+        },
+        {
+          "association": "RUS",
+          "id": "c97da8fae5487b4cce94",
+          "name": "Chelyabinsk-2"
+        },
+        {
+          "association": "RUS",
+          "id": "8130ead7c70262a9cee0",
+          "name": "Dynamo Barnaul"
+        },
+        {
+          "association": "RUS",
+          "id": "8a73d5d9b399c03dd45b",
+          "name": "Izhevsk"
+        },
+        {
+          "association": "RUS",
+          "id": "69f37a6b7af3e31db79d",
+          "name": "KDV Tomsk"
+        },
+        {
+          "association": "RUS",
+          "id": "d15267fd0d777481d25a",
+          "name": "Khimik Dzerzhinsk"
+        },
+        {
+          "association": "RUS",
+          "id": "dda103851f426d80a0e9",
+          "name": "Krylia Sovetov-2 Samara"
+        },
+        {
+          "association": "RUS",
+          "id": "6dc3eddd0fd63a5e88b3",
+          "name": "Nosta Novotroitsk"
+        },
+        {
+          "association": "RUS",
+          "id": "9f0f99ad84c33c8aa704",
+          "name": "Orenburg-2"
+        },
+        {
+          "association": "RUS",
+          "id": "e4a9f238a48336cedc82",
+          "name": "Pobeda Nizhny Novgorod"
+        },
+        {
+          "association": "RUS",
+          "id": "abe39d3e988726552bac",
+          "name": "Rubin-2 Kazan"
+        },
+        {
+          "association": "RUS",
+          "id": "f57567b2d729ccecefb0",
+          "name": "Ural-2 Yekaterinburg"
+        }
+      ],
+      "code": "RUS.4.4",
+      "note": "2026 July active field with dated score observations, including one administrative award (Group 2). PSK observations excluded from the active table. Remaining fixtures and future formats projected. Cross-tier admissions await linked phase and licence evidence.",
+      "priors": {
+        "69f37a6b7af3e31db79d": 1227,
+        "6dc3eddd0fd63a5e88b3": 1180,
+        "8130ead7c70262a9cee0": 1215,
+        "818e86ce9d16c4d664aa": 1196,
+        "8a73d5d9b399c03dd45b": 1209,
+        "9f0f99ad84c33c8aa704": 1227,
+        "abe39d3e988726552bac": 1207,
+        "c97da8fae5487b4cce94": 1196,
+        "d15267fd0d777481d25a": 1238,
+        "dda103851f426d80a0e9": 1203,
+        "e4a9f238a48336cedc82": 1209,
+        "f57567b2d729ccecefb0": 1188
+      },
+      "results": [
+        {
+          "ag": 0,
+          "away": "8a73d5d9b399c03dd45b",
+          "counts": true,
+          "date": "2026-04-05",
+          "hg": 2,
+          "home": "dda103851f426d80a0e9",
+          "id": "5c626d825eeef7496e45",
+          "round": 1
+        },
+        {
+          "ag": 1,
+          "away": "6dc3eddd0fd63a5e88b3",
+          "counts": true,
+          "date": "2026-04-05",
+          "hg": 4,
+          "home": "e4a9f238a48336cedc82",
+          "id": "d546baa3262a9fa89370",
+          "round": 1
+        },
+        {
+          "ag": 1,
+          "away": "9f0f99ad84c33c8aa704",
+          "counts": true,
+          "date": "2026-04-05",
+          "hg": 0,
+          "home": "c97da8fae5487b4cce94",
+          "id": "4dc02a63e9e4b49ba05e",
+          "round": 1
+        },
+        {
+          "ag": 3,
+          "away": "69f37a6b7af3e31db79d",
+          "counts": true,
+          "date": "2026-04-05",
+          "hg": 2,
+          "home": "d15267fd0d777481d25a",
+          "id": "0b61d604d9c89d6b2bd5",
+          "round": 1
+        },
+        {
+          "ag": 0,
+          "away": "8130ead7c70262a9cee0",
+          "counts": true,
+          "date": "2026-04-06",
+          "hg": 5,
+          "home": "818e86ce9d16c4d664aa",
+          "id": "43f19bfbcd381fa71770",
+          "round": 1
+        },
+        {
+          "ag": 1,
+          "away": "abe39d3e988726552bac",
+          "counts": true,
+          "date": "2026-04-07",
+          "hg": 1,
+          "home": "f57567b2d729ccecefb0",
+          "id": "77927cddf801da1d2913",
+          "round": 1
+        },
+        {
+          "ag": 1,
+          "away": "8130ead7c70262a9cee0",
+          "counts": true,
+          "date": "2026-04-09",
+          "hg": 4,
+          "home": "dda103851f426d80a0e9",
+          "id": "92423bb2ce022399f62d",
+          "round": 2
+        },
+        {
+          "ag": 0,
+          "away": "c97da8fae5487b4cce94",
+          "counts": true,
+          "date": "2026-04-12",
+          "hg": 3,
+          "home": "69f37a6b7af3e31db79d",
+          "id": "3b35b9cad0a79cee643d",
+          "round": 2
+        },
+        {
+          "ag": 2,
+          "away": "818e86ce9d16c4d664aa",
+          "counts": true,
+          "date": "2026-04-12",
+          "hg": 2,
+          "home": "6dc3eddd0fd63a5e88b3",
+          "id": "84cd2e6a337bff59afa5",
+          "round": 2
+        },
+        {
+          "ag": 2,
+          "away": "d15267fd0d777481d25a",
+          "counts": true,
+          "date": "2026-04-12",
+          "hg": 1,
+          "home": "8a73d5d9b399c03dd45b",
+          "id": "a8b1126ee287e1ee901b",
+          "round": 2
+        },
+        {
+          "ag": 2,
+          "away": "e4a9f238a48336cedc82",
+          "counts": true,
+          "date": "2026-04-12",
+          "hg": 0,
+          "home": "abe39d3e988726552bac",
+          "id": "b4243e82465eb420db3e",
+          "round": 2
+        },
+        {
+          "ag": 2,
+          "away": "f57567b2d729ccecefb0",
+          "counts": true,
+          "date": "2026-04-13",
+          "hg": 2,
+          "home": "9f0f99ad84c33c8aa704",
+          "id": "ffbc4e499246eb84d97a",
+          "round": 2
+        },
+        {
+          "ag": 2,
+          "away": "69f37a6b7af3e31db79d",
+          "counts": true,
+          "date": "2026-04-19",
+          "hg": 0,
+          "home": "f57567b2d729ccecefb0",
+          "id": "e1562d1ccd1429d2c2a2",
+          "round": 3
+        },
+        {
+          "ag": 0,
+          "away": "abe39d3e988726552bac",
+          "counts": true,
+          "date": "2026-04-19",
+          "hg": 1,
+          "home": "818e86ce9d16c4d664aa",
+          "id": "e16b15f99b44f08c7578",
+          "round": 3
+        },
+        {
+          "ag": 2,
+          "away": "8a73d5d9b399c03dd45b",
+          "counts": true,
+          "date": "2026-04-19",
+          "hg": 0,
+          "home": "c97da8fae5487b4cce94",
+          "id": "ba4a697c9e048fa963d8",
+          "round": 3
+        },
+        {
+          "ag": 2,
+          "away": "9f0f99ad84c33c8aa704",
+          "counts": true,
+          "date": "2026-04-19",
+          "hg": 2,
+          "home": "e4a9f238a48336cedc82",
+          "id": "6edb8ff7278b463a9d3a",
+          "round": 3
+        },
+        {
+          "ag": 3,
+          "away": "6dc3eddd0fd63a5e88b3",
+          "counts": true,
+          "date": "2026-04-19",
+          "hg": 2,
+          "home": "8130ead7c70262a9cee0",
+          "id": "69571b30b28d91b11821",
+          "round": 3
+        },
+        {
+          "ag": 1,
+          "away": "dda103851f426d80a0e9",
+          "counts": true,
+          "date": "2026-04-19",
+          "hg": 2,
+          "home": "d15267fd0d777481d25a",
+          "id": "e7dacb6abe53fabeea11",
+          "round": 3
+        },
+        {
+          "ag": 2,
+          "away": "6dc3eddd0fd63a5e88b3",
+          "counts": true,
+          "date": "2026-04-26",
+          "hg": 4,
+          "home": "dda103851f426d80a0e9",
+          "id": "716845fe24893c02e751",
+          "round": 4
+        },
+        {
+          "ag": 2,
+          "away": "e4a9f238a48336cedc82",
+          "counts": true,
+          "date": "2026-04-26",
+          "hg": 4,
+          "home": "69f37a6b7af3e31db79d",
+          "id": "bd985609cdc042ee3a81",
+          "round": 4
+        },
+        {
+          "ag": 2,
+          "away": "f57567b2d729ccecefb0",
+          "counts": true,
+          "date": "2026-04-26",
+          "hg": 0,
+          "home": "8a73d5d9b399c03dd45b",
+          "id": "4dd021ef2873a1bc3e9d",
+          "round": 4
+        },
+        {
+          "ag": 1,
+          "away": "818e86ce9d16c4d664aa",
+          "counts": true,
+          "date": "2026-04-26",
+          "hg": 3,
+          "home": "9f0f99ad84c33c8aa704",
+          "id": "348143574c10c8cbd942",
+          "round": 4
+        },
+        {
+          "ag": 1,
+          "away": "8130ead7c70262a9cee0",
+          "counts": true,
+          "date": "2026-04-26",
+          "hg": 1,
+          "home": "abe39d3e988726552bac",
+          "id": "4860820d039454b013ff",
+          "round": 4
+        },
+        {
+          "ag": 0,
+          "away": "c97da8fae5487b4cce94",
+          "counts": true,
+          "date": "2026-04-26",
+          "hg": 4,
+          "home": "d15267fd0d777481d25a",
+          "id": "6d364e3953b3455f49ac",
+          "round": 4
+        },
+        {
+          "ag": 3,
+          "away": "d15267fd0d777481d25a",
+          "counts": true,
+          "date": "2026-04-29",
+          "hg": 1,
+          "home": "f57567b2d729ccecefb0",
+          "id": "cb4ec3be898a37703d9d",
+          "round": 5
+        },
+        {
+          "ag": 2,
+          "away": "69f37a6b7af3e31db79d",
+          "counts": true,
+          "date": "2026-04-29",
+          "hg": 1,
+          "home": "818e86ce9d16c4d664aa",
+          "id": "3840eb6bb116fae000b6",
+          "round": 5
+        },
+        {
+          "ag": 2,
+          "away": "abe39d3e988726552bac",
+          "counts": true,
+          "date": "2026-04-29",
+          "hg": 2,
+          "home": "6dc3eddd0fd63a5e88b3",
+          "id": "1b2abdf2023e0206ab71",
+          "round": 5
+        },
+        {
+          "ag": 2,
+          "away": "8a73d5d9b399c03dd45b",
+          "counts": true,
+          "date": "2026-04-29",
+          "hg": 3,
+          "home": "e4a9f238a48336cedc82",
+          "id": "58f6ec24d79bebf31b1b",
+          "round": 5
+        },
+        {
+          "ag": 0,
+          "away": "dda103851f426d80a0e9",
+          "counts": true,
+          "date": "2026-04-29",
+          "hg": 1,
+          "home": "c97da8fae5487b4cce94",
+          "id": "c68f1db298c670908465",
+          "round": 5
+        },
+        {
+          "ag": 1,
+          "away": "8130ead7c70262a9cee0",
+          "counts": true,
+          "date": "2026-04-29",
+          "hg": 1,
+          "home": "9f0f99ad84c33c8aa704",
+          "id": "84d8655af8706b852162",
+          "round": 15
+        },
+        {
+          "ag": 1,
+          "away": "abe39d3e988726552bac",
+          "counts": true,
+          "date": "2026-05-03",
+          "hg": 0,
+          "home": "dda103851f426d80a0e9",
+          "id": "d4274910836c4638b07d",
+          "round": 6
+        },
+        {
+          "ag": 1,
+          "away": "818e86ce9d16c4d664aa",
+          "counts": true,
+          "date": "2026-05-03",
+          "hg": 2,
+          "home": "8a73d5d9b399c03dd45b",
+          "id": "eb1d0e77224dfd649990",
+          "round": 6
+        },
+        {
+          "ag": 1,
+          "away": "8130ead7c70262a9cee0",
+          "counts": true,
+          "date": "2026-05-03",
+          "hg": 3,
+          "home": "69f37a6b7af3e31db79d",
+          "id": "e00e3ac190590f0d8d60",
+          "round": 6
+        },
+        {
+          "ag": 1,
+          "away": "f57567b2d729ccecefb0",
+          "counts": true,
+          "date": "2026-05-03",
+          "hg": 1,
+          "home": "c97da8fae5487b4cce94",
+          "id": "cd909498dc37f9c52e5b",
+          "round": 6
+        },
+        {
+          "ag": 0,
+          "away": "6dc3eddd0fd63a5e88b3",
+          "counts": true,
+          "date": "2026-05-03",
+          "hg": 3,
+          "home": "9f0f99ad84c33c8aa704",
+          "id": "32ac26c61012995ed977",
+          "round": 6
+        },
+        {
+          "ag": 0,
+          "away": "e4a9f238a48336cedc82",
+          "counts": true,
+          "date": "2026-05-03",
+          "hg": 2,
+          "home": "d15267fd0d777481d25a",
+          "id": "e36a1b886bbd471f0be4",
+          "round": 6
+        },
+        {
+          "ag": 1,
+          "away": "8a73d5d9b399c03dd45b",
+          "counts": true,
+          "date": "2026-05-10",
+          "hg": 1,
+          "home": "8130ead7c70262a9cee0",
+          "id": "b9ada8f5efdd4f7b6cdf",
+          "round": 7
+        },
+        {
+          "ag": 1,
+          "away": "dda103851f426d80a0e9",
+          "counts": true,
+          "date": "2026-05-10",
+          "hg": 1,
+          "home": "f57567b2d729ccecefb0",
+          "id": "853f10fdf39cdd2826b5",
+          "round": 7
+        },
+        {
+          "ag": 5,
+          "away": "d15267fd0d777481d25a",
+          "counts": true,
+          "date": "2026-05-10",
+          "hg": 1,
+          "home": "818e86ce9d16c4d664aa",
+          "id": "a1b20850abbdae6f8fef",
+          "round": 7
+        },
+        {
+          "ag": 2,
+          "away": "c97da8fae5487b4cce94",
+          "counts": true,
+          "date": "2026-05-10",
+          "hg": 3,
+          "home": "e4a9f238a48336cedc82",
+          "id": "a8b188f3d2bb894217d6",
+          "round": 7
+        },
+        {
+          "ag": 2,
+          "away": "69f37a6b7af3e31db79d",
+          "counts": true,
+          "date": "2026-05-10",
+          "hg": 0,
+          "home": "6dc3eddd0fd63a5e88b3",
+          "id": "995090c5082adab26262",
+          "round": 7
+        },
+        {
+          "ag": 0,
+          "away": "9f0f99ad84c33c8aa704",
+          "counts": true,
+          "date": "2026-05-10",
+          "hg": 3,
+          "home": "abe39d3e988726552bac",
+          "id": "0140ddc22af2cbb62edd",
+          "round": 7
+        },
+        {
+          "ag": 3,
+          "away": "e4a9f238a48336cedc82",
+          "counts": true,
+          "date": "2026-05-17",
+          "hg": 0,
+          "home": "f57567b2d729ccecefb0",
+          "id": "59e14bf5be8961a6ab47",
+          "round": 8
+        },
+        {
+          "ag": 0,
+          "away": "abe39d3e988726552bac",
+          "counts": true,
+          "date": "2026-05-17",
+          "hg": 1,
+          "home": "69f37a6b7af3e31db79d",
+          "id": "72368994fc52bfc83563",
+          "round": 8
+        },
+        {
+          "ag": 0,
+          "away": "6dc3eddd0fd63a5e88b3",
+          "counts": true,
+          "date": "2026-05-17",
+          "hg": 2,
+          "home": "8a73d5d9b399c03dd45b",
+          "id": "b843199d32017d1d47a3",
+          "round": 8
+        },
+        {
+          "ag": 1,
+          "away": "818e86ce9d16c4d664aa",
+          "counts": true,
+          "date": "2026-05-17",
+          "hg": 3,
+          "home": "c97da8fae5487b4cce94",
+          "id": "a1b161933ac445ba9bc3",
+          "round": 8
+        },
+        {
+          "ag": 1,
+          "away": "8130ead7c70262a9cee0",
+          "counts": true,
+          "date": "2026-05-17",
+          "hg": 4,
+          "home": "d15267fd0d777481d25a",
+          "id": "d86a995b1f589fca3223",
+          "round": 8
+        },
+        {
+          "ag": 0,
+          "away": "9f0f99ad84c33c8aa704",
+          "counts": true,
+          "date": "2026-05-18",
+          "hg": 0,
+          "home": "dda103851f426d80a0e9",
+          "id": "acce0ae4a9b236001e93",
+          "round": 8
+        },
+        {
+          "ag": 1,
+          "away": "f57567b2d729ccecefb0",
+          "counts": true,
+          "date": "2026-05-24",
+          "hg": 3,
+          "home": "818e86ce9d16c4d664aa",
+          "id": "8508ef3b9797613de7b5",
+          "round": 9
+        },
+        {
+          "ag": 0,
+          "away": "c97da8fae5487b4cce94",
+          "counts": true,
+          "date": "2026-05-24",
+          "hg": 0,
+          "home": "8130ead7c70262a9cee0",
+          "id": "8cb5018440c767232124",
+          "round": 9
+        },
+        {
+          "ag": 0,
+          "away": "dda103851f426d80a0e9",
+          "counts": true,
+          "date": "2026-05-24",
+          "hg": 1,
+          "home": "e4a9f238a48336cedc82",
+          "id": "6dbc33be48926c1cf9f9",
+          "round": 9
+        },
+        {
+          "ag": 1,
+          "away": "d15267fd0d777481d25a",
+          "counts": true,
+          "date": "2026-05-24",
+          "hg": 0,
+          "home": "6dc3eddd0fd63a5e88b3",
+          "id": "298c91e9717c5b264cb1",
+          "round": 9
+        },
+        {
+          "ag": 0,
+          "away": "69f37a6b7af3e31db79d",
+          "counts": true,
+          "date": "2026-05-24",
+          "hg": 3,
+          "home": "9f0f99ad84c33c8aa704",
+          "id": "82d708eaae9a1afab251",
+          "round": 9
+        },
+        {
+          "ag": 2,
+          "away": "8a73d5d9b399c03dd45b",
+          "counts": true,
+          "date": "2026-05-24",
+          "hg": 2,
+          "home": "abe39d3e988726552bac",
+          "id": "5f2395dfa5b827e385b3",
+          "round": 9
+        },
+        {
+          "ag": 3,
+          "away": "8130ead7c70262a9cee0",
+          "counts": true,
+          "date": "2026-05-30",
+          "hg": 6,
+          "home": "f57567b2d729ccecefb0",
+          "id": "6e58d86cd8d1a91a3618",
+          "round": 10
+        },
+        {
+          "ag": 1,
+          "away": "abe39d3e988726552bac",
+          "counts": true,
+          "date": "2026-05-30",
+          "hg": 1,
+          "home": "d15267fd0d777481d25a",
+          "id": "0f03edea45a68cc7513a",
+          "round": 10
+        },
+        {
+          "ag": 1,
+          "away": "69f37a6b7af3e31db79d",
+          "counts": true,
+          "date": "2026-05-31",
+          "hg": 2,
+          "home": "dda103851f426d80a0e9",
+          "id": "e645655417388e3c192e",
+          "round": 10
+        },
+        {
+          "ag": 3,
+          "away": "818e86ce9d16c4d664aa",
+          "counts": true,
+          "date": "2026-05-31",
+          "hg": 1,
+          "home": "e4a9f238a48336cedc82",
+          "id": "b7e9cf3ca4fb0b143188",
+          "round": 10
+        },
+        {
+          "ag": 1,
+          "away": "6dc3eddd0fd63a5e88b3",
+          "counts": true,
+          "date": "2026-05-31",
+          "hg": 1,
+          "home": "c97da8fae5487b4cce94",
+          "id": "7a2b5023847e71c2c5e4",
+          "round": 10
+        },
+        {
+          "ag": 2,
+          "away": "9f0f99ad84c33c8aa704",
+          "counts": true,
+          "date": "2026-05-31",
+          "hg": 2,
+          "home": "8a73d5d9b399c03dd45b",
+          "id": "4901e9659410a845cd30",
+          "round": 10
+        },
+        {
+          "ag": 1,
+          "away": "818e86ce9d16c4d664aa",
+          "counts": true,
+          "date": "2026-06-07",
+          "hg": 2,
+          "home": "dda103851f426d80a0e9",
+          "id": "985b12c004261ee7155d",
+          "round": 11
+        },
+        {
+          "ag": 2,
+          "away": "e4a9f238a48336cedc82",
+          "counts": true,
+          "date": "2026-06-07",
+          "hg": 0,
+          "home": "8130ead7c70262a9cee0",
+          "id": "55208f0a503e525b944a",
+          "round": 11
+        },
+        {
+          "ag": 1,
+          "away": "8a73d5d9b399c03dd45b",
+          "counts": true,
+          "date": "2026-06-07",
+          "hg": 1,
+          "home": "69f37a6b7af3e31db79d",
+          "id": "eb148e1974ff91681583",
+          "round": 11
+        },
+        {
+          "ag": 2,
+          "away": "f57567b2d729ccecefb0",
+          "counts": true,
+          "date": "2026-06-07",
+          "hg": 0,
+          "home": "6dc3eddd0fd63a5e88b3",
+          "id": "b456e04d2335094f5fcf",
+          "round": 11
+        },
+        {
+          "ag": 2,
+          "away": "c97da8fae5487b4cce94",
+          "counts": true,
+          "date": "2026-06-07",
+          "hg": 1,
+          "home": "abe39d3e988726552bac",
+          "id": "ca38436048cd9e649077",
+          "round": 11
+        },
+        {
+          "ag": 2,
+          "away": "d15267fd0d777481d25a",
+          "counts": true,
+          "date": "2026-06-07",
+          "hg": 1,
+          "home": "9f0f99ad84c33c8aa704",
+          "id": "092d3df5b4c16aff3328",
+          "round": 11
+        },
+        {
+          "ag": 0,
+          "away": "9f0f99ad84c33c8aa704",
+          "counts": true,
+          "date": "2026-06-14",
+          "hg": 5,
+          "home": "f57567b2d729ccecefb0",
+          "id": "d8bae8547e71eca652dc",
+          "round": 12
+        },
+        {
+          "ag": 1,
+          "away": "dda103851f426d80a0e9",
+          "counts": true,
+          "date": "2026-06-14",
+          "hg": 1,
+          "home": "8130ead7c70262a9cee0",
+          "id": "06823ee08ae9059d393c",
+          "round": 12
+        },
+        {
+          "ag": 0,
+          "away": "6dc3eddd0fd63a5e88b3",
+          "counts": true,
+          "date": "2026-06-14",
+          "hg": 5,
+          "home": "818e86ce9d16c4d664aa",
+          "id": "38a6ee76fc52e192fd19",
+          "round": 12
+        },
+        {
+          "ag": 0,
+          "away": "abe39d3e988726552bac",
+          "counts": true,
+          "date": "2026-06-14",
+          "hg": 6,
+          "home": "e4a9f238a48336cedc82",
+          "id": "e67dc920ef192fc599de",
+          "round": 12
+        },
+        {
+          "ag": 0,
+          "away": "69f37a6b7af3e31db79d",
+          "counts": true,
+          "date": "2026-06-14",
+          "hg": 0,
+          "home": "c97da8fae5487b4cce94",
+          "id": "7be12e9827870cc4967e",
+          "round": 12
+        },
+        {
+          "ag": 1,
+          "away": "8a73d5d9b399c03dd45b",
+          "counts": true,
+          "date": "2026-06-14",
+          "hg": 3,
+          "home": "d15267fd0d777481d25a",
+          "id": "66e92f9e887977bd0e9f",
+          "round": 12
+        },
+        {
+          "ag": 2,
+          "away": "d15267fd0d777481d25a",
+          "counts": true,
+          "date": "2026-06-21",
+          "hg": 0,
+          "home": "dda103851f426d80a0e9",
+          "id": "237837ceefadedc8d043",
+          "round": 13
+        },
+        {
+          "ag": 1,
+          "away": "8130ead7c70262a9cee0",
+          "counts": true,
+          "date": "2026-06-21",
+          "hg": 0,
+          "home": "6dc3eddd0fd63a5e88b3",
+          "id": "16de03cc66f03d30af29",
+          "round": 13
+        },
+        {
+          "ag": 1,
+          "away": "f57567b2d729ccecefb0",
+          "counts": true,
+          "date": "2026-06-21",
+          "hg": 4,
+          "home": "69f37a6b7af3e31db79d",
+          "id": "f98978249f11f1116d66",
+          "round": 13
+        },
+        {
+          "ag": 0,
+          "away": "818e86ce9d16c4d664aa",
+          "counts": true,
+          "date": "2026-06-21",
+          "hg": 1,
+          "home": "abe39d3e988726552bac",
+          "id": "777b574978037c710637",
+          "round": 13
+        },
+        {
+          "ag": 4,
+          "away": "e4a9f238a48336cedc82",
+          "counts": true,
+          "date": "2026-06-21",
+          "hg": 2,
+          "home": "9f0f99ad84c33c8aa704",
+          "id": "476bda4664132fe10bf8",
+          "round": 13
+        },
+        {
+          "ag": 0,
+          "away": "c97da8fae5487b4cce94",
+          "counts": true,
+          "date": "2026-06-21",
+          "hg": 1,
+          "home": "8a73d5d9b399c03dd45b",
+          "id": "7e9db2100592707387af",
+          "round": 13
+        },
+        {
+          "ag": 0,
+          "away": "8a73d5d9b399c03dd45b",
+          "counts": true,
+          "date": "2026-06-28",
+          "hg": 0,
+          "home": "f57567b2d729ccecefb0",
+          "id": "f7be7e9b27119e850a0f",
+          "round": 14
+        },
+        {
+          "ag": 0,
+          "away": "abe39d3e988726552bac",
+          "counts": true,
+          "date": "2026-06-28",
+          "hg": 2,
+          "home": "8130ead7c70262a9cee0",
+          "id": "145290c03096d681d340",
+          "round": 14
+        },
+        {
+          "ag": 3,
+          "away": "d15267fd0d777481d25a",
+          "counts": true,
+          "date": "2026-06-28",
+          "hg": 0,
+          "home": "c97da8fae5487b4cce94",
+          "id": "7192fc8ca3bcb5572f5f",
+          "round": 14
+        },
+        {
+          "ag": 1,
+          "away": "9f0f99ad84c33c8aa704",
+          "counts": true,
+          "date": "2026-06-28",
+          "hg": 1,
+          "home": "818e86ce9d16c4d664aa",
+          "id": "ba3bf8ddf2cd55c3bd70",
+          "round": 14
+        },
+        {
+          "ag": 1,
+          "away": "dda103851f426d80a0e9",
+          "counts": true,
+          "date": "2026-06-28",
+          "hg": 1,
+          "home": "6dc3eddd0fd63a5e88b3",
+          "id": "09046857b2766e8f524b",
+          "round": 14
+        },
+        {
+          "ag": 0,
+          "away": "69f37a6b7af3e31db79d",
+          "counts": true,
+          "date": "2026-06-28",
+          "hg": 4,
+          "home": "e4a9f238a48336cedc82",
+          "id": "c54df98b89187153e523",
+          "round": 14
+        }
+      ],
+      "rule": {
+        "calendar": "summer",
+        "legs": 2,
+        "order": [
+          "headPoints",
+          "headGd",
+          "headGoals",
+          "won",
+          "gd",
+          "gf"
+        ],
+        "provisional": true,
+        "size": 12,
+        "split": {
+          "carry": "full",
+          "legs": 2,
+          "sizes": [
+            6,
+            6
+          ]
+        }
+      },
+      "season": "2026",
+      "sources": [
+        "https://fcdb.ru/obzor-domashnego-matcha-s-pobedoj-iz-nizhnego-novgoroda-ot-valeriya-lyamkina/",
+        "https://fnl.pro/news/3367",
+        "https://footballufo.ru/pfl-yug/fk-legion-pokinul-dagestan-stal-pobedoj-nizhnem.html",
+        "https://www.championat.com/football/_russia2d/tournament/7000/calendar/",
+        "https://www.rfs.ru/subject/1/documents/preview?documentId=2034#page=14",
+        "https://www.sportmk.ru/sports/2026/03/03/utverzhden-sostav-uchastnikov-vtoroy-ligi-b-v-sezone2026.html"
+      ],
+      "tier": 4,
+      "title": "Second League Division B — Group 4"
+    },
+    "RUS.5.golden-ring": {
+      "associationName": "Russia",
+      "clubs": [
+        {
+          "association": "RUS",
+          "id": "bd6d4b38f1391ff04e61",
+          "name": "Динамо-М (Киров)"
+        },
+        {
+          "association": "RUS",
+          "id": "e4bb175db145c0fa939b",
+          "name": "Родник (Родники)"
+        },
+        {
+          "association": "RUS",
+          "id": "0cf913057785f257c543",
+          "name": "СШ №13 (Ярославль)"
+        },
+        {
+          "association": "RUS",
+          "id": "d1a0bd51a8c8bb1d25e6",
+          "name": "СШОР (Тверь)"
+        },
+        {
+          "association": "RUS",
+          "id": "e4454d9e075767208044",
+          "name": "Сборная Ивановской области"
+        },
+        {
+          "association": "RUS",
+          "id": "0ce2987f63e5aaa3da54",
+          "name": "Факел (Киров)"
+        },
+        {
+          "association": "RUS",
+          "id": "2e0d6df88531989d73d5",
+          "name": "Фанком (Киров)"
+        },
+        {
+          "association": "RUS",
+          "id": "75dd80b251a183903994",
+          "name": "Череповец"
+        }
+      ],
+      "code": "RUS.5.golden-ring",
+      "note": "Dated amateur feeder pool. Regional sporting qualification offers a right to apply for professional status, not automatic promotion. Attestation and parent-team identity review remain required.",
+      "priors": {
+        "0ce2987f63e5aaa3da54": 1080,
+        "0cf913057785f257c543": 1080,
+        "2e0d6df88531989d73d5": 1080,
+        "75dd80b251a183903994": 1080,
+        "bd6d4b38f1391ff04e61": 1080,
+        "d1a0bd51a8c8bb1d25e6": 1080,
+        "e4454d9e075767208044": 1080,
+        "e4bb175db145c0fa939b": 1080
+      },
+      "rule": {
+        "calendar": "summer",
+        "feederOnly": true,
+        "provisional": true,
+        "size": 8
+      },
+      "season": "2026",
+      "sources": [
+        "https://goldfootball.nagradion.ru/tournament45307/calendar",
+        "https://vologdaregion.ru/public/news/2026/4/19/futbolisty-cherepovca-sygrayut-v-zolotom-kol-ce-vologzhane-tol-ko-v-kubke"
+      ],
+      "tier": 5,
+      "title": "Third League — Golden Ring"
+    },
+    "RUS.5.siberia": {
+      "associationName": "Russia",
+      "clubs": [
+        {
+          "association": "RUS",
+          "id": "431761651ccfcd431c7a",
+          "name": "Байкал (Иркутск)"
+        },
+        {
+          "association": "RUS",
+          "id": "7c572a22671b6b8cc1d5",
+          "name": "Бурятия (Улан-Удэ)"
+        },
+        {
+          "association": "RUS",
+          "id": "8b81a324d1039740eddb",
+          "name": "Динамо-Барнаул-2"
+        },
+        {
+          "association": "RUS",
+          "id": "3ba2d4009e7eef3d03b3",
+          "name": "Енисей-М (Красноярск)"
+        },
+        {
+          "association": "RUS",
+          "id": "a2e35dd46d54f1d48b1e",
+          "name": "КДВ-2 (Томск)"
+        },
+        {
+          "association": "RUS",
+          "id": "5239f5f389e47cb9775f",
+          "name": "Полимер (Барнаул)"
+        },
+        {
+          "association": "RUS",
+          "id": "b27f9c2d1fe811a6160b",
+          "name": "Распадская (Междуреченск)"
+        },
+        {
+          "association": "RUS",
+          "id": "56811f18203a0d0dd529",
+          "name": "Рассвет (Красноярск)"
+        },
+        {
+          "association": "RUS",
+          "id": "943a411330b2190b709a",
+          "name": "Сибирь-М (Новосибирск)"
+        },
+        {
+          "association": "RUS",
+          "id": "67d616ace9ab45e0f82f",
+          "name": "Темп (Барнаул)"
+        },
+        {
+          "association": "RUS",
+          "id": "5e147747e510e0994fe4",
+          "name": "Чита"
+        }
+      ],
+      "code": "RUS.5.siberia",
+      "note": "Dated amateur feeder pool. Regional sporting qualification offers a right to apply for professional status, not automatic promotion. Attestation and parent-team identity review remain required.",
+      "priors": {
+        "3ba2d4009e7eef3d03b3": 1080,
+        "431761651ccfcd431c7a": 1080,
+        "5239f5f389e47cb9775f": 1080,
+        "56811f18203a0d0dd529": 1080,
+        "5e147747e510e0994fe4": 1080,
+        "67d616ace9ab45e0f82f": 1080,
+        "7c572a22671b6b8cc1d5": 1080,
+        "8b81a324d1039740eddb": 1080,
+        "943a411330b2190b709a": 1080,
+        "a2e35dd46d54f1d48b1e": 1080,
+        "b27f9c2d1fe811a6160b": 1080
+      },
+      "rule": {
+        "calendar": "summer",
+        "feederOnly": true,
+        "provisional": true,
+        "size": 11
+      },
+      "season": "2026",
+      "sources": [
+        "https://sff-siberia.ru/2026/02/15/uchastniki-tretej-ligi-sibir-zoloto-2026-goda/",
+        "https://sff-siberia.ru/2026/03/25/utverzhden-kalendar-pervogo-kruga-tretej-ligi-sibir-zoloto/"
+      ],
+      "tier": 5,
+      "title": "Third League — Siberia — Gold"
+    },
+    "RUS.5.ural-west-siberia": {
+      "associationName": "Russia",
+      "clubs": [
+        {
+          "association": "RUS",
+          "id": "f20f3794bb96c2162863",
+          "name": "Амкар-Пермь-2 (Пермский край)"
+        },
+        {
+          "association": "RUS",
+          "id": "85fc1488005bdfb9ce11",
+          "name": "Ильпар (Пермский край)"
+        },
+        {
+          "association": "RUS",
+          "id": "3a6892e361102993304d",
+          "name": "Курган (Курганская область)"
+        },
+        {
+          "association": "RUS",
+          "id": "1aaa3c92d13e6a527369",
+          "name": "Металлург (Аша)"
+        },
+        {
+          "association": "RUS",
+          "id": "6b8665164bcae024b4bd",
+          "name": "Металлург-Метизник (Магнитогорск)"
+        },
+        {
+          "association": "RUS",
+          "id": "d53f97a6548bc59c2c64",
+          "name": "ОСШ-Челябинск-М"
+        },
+        {
+          "association": "RUS",
+          "id": "29ebfe81554d6f6d290f",
+          "name": "СШОР Звезда (Пермь)"
+        },
+        {
+          "association": "RUS",
+          "id": "821f75f1100f1744d0b1",
+          "name": "СШОР Торпедо (Миасс)"
+        },
+        {
+          "association": "RUS",
+          "id": "1f79ff6866a98f82706e",
+          "name": "СибГУФК-Иртыш-2 (Омск)"
+        },
+        {
+          "association": "RUS",
+          "id": "394d0073749a292fce9a",
+          "name": "Тюмень-2"
+        },
+        {
+          "association": "RUS",
+          "id": "8356a2c2d48342129ca8",
+          "name": "Уфа-М"
+        }
+      ],
+      "code": "RUS.5.ural-west-siberia",
+      "note": "Dated amateur feeder pool. Regional sporting qualification offers a right to apply for professional status, not automatic promotion. Attestation and parent-team identity review remain required.",
+      "priors": {
+        "1aaa3c92d13e6a527369": 1080,
+        "1f79ff6866a98f82706e": 1080,
+        "29ebfe81554d6f6d290f": 1080,
+        "394d0073749a292fce9a": 1080,
+        "3a6892e361102993304d": 1080,
+        "6b8665164bcae024b4bd": 1080,
+        "821f75f1100f1744d0b1": 1080,
+        "8356a2c2d48342129ca8": 1080,
+        "85fc1488005bdfb9ce11": 1080,
+        "d53f97a6548bc59c2c64": 1080,
+        "f20f3794bb96c2162863": 1080
+      },
+      "rule": {
+        "calendar": "summer",
+        "feederOnly": true,
+        "provisional": true,
+        "size": 11
+      },
+      "season": "2026",
+      "sources": [
+        "https://sffu.nagradion.ru/tournament44850/calendar",
+        "https://sffu.nagradion.ru/tournament44850/team/425891/matches"
+      ],
+      "tier": 5,
+      "title": "Third League — Ural and West Siberia"
+    }
+  }
+}

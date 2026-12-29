@@ -26,6 +26,8 @@ export function leaguePhases(e:Edition){
   const tables=e.phaseTables??{}
   if(southTop(e.competition)){
     for(const [key,rows] of Object.entries(tables))push(key,[group(key,rows,s=>s===key)])
+  }else if(e.competition==='RUS.3.gold'||e.competition==='RUS.3.silver'){
+    for(const phase of ['autumn','spring'])if(tables[phase])push(phase==='autumn'?'Autumn phase':'Spring phase',[group(phase,tables[phase],s=>s===phase)])
   }else if(e.competition==='CHN.3'){
     push('Regional phase',['north','south'].map(stage=>group(stage==='north'?'North':'South',tables[stage]??[],s=>s===stage)))
     if(tables.championship)push('Final phase',['championship','retention-a','retention-b'].map((stage,i)=>

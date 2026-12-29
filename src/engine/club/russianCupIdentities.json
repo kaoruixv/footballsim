@@ -1,0 +1,246 @@
+{
+  "03485d73921396f0746b": {
+    "id": "13adcf182a253c551a86",
+    "name": "Zenit Penza"
+  },
+  "0519b2deeb5859c7522b": {
+    "id": "d76a9e5b43b4367a1467",
+    "name": "Тосно"
+  },
+  "067ab5ebe57bb6a249e5": {
+    "id": "c23be26010cbc1ceb2e2",
+    "name": "Dynamo Vladivostok"
+  },
+  "078dc241c9b95691aea2": {
+    "id": "01e86379f867d040b908",
+    "name": "Torpedo Vladimir"
+  },
+  "089fd1f1b49cda694cc6": {
+    "id": "0785694c49557198489a",
+    "name": "Mashuk-KMV Pyatigorsk"
+  },
+  "145c74e5f68493feb81a": {
+    "id": "d4bbbc78c2ae9e4fb3d8",
+    "name": "Dynamo Vologda"
+  },
+  "19a0d52b5206eb6d7f58": {
+    "id": "e4a9f238a48336cedc82",
+    "name": "Pobeda Nizhny Novgorod"
+  },
+  "24a212f819e33a1742e4": {
+    "id": "f96bf46e0a9da922aaa0",
+    "name": "Анжи (Махачкала)"
+  },
+  "2a171480a09420bb593c": {
+    "id": "fb25d2ebc5243e49365e",
+    "name": "Salyut Belgorod"
+  },
+  "2f4fe0b9c03e106ce5bf": {
+    "id": "1d3775ced9ba62cd9b7d",
+    "name": "Dynamo Stavropol"
+  },
+  "32d1f8ec44deaef1a208": {
+    "id": "427b63198e5ea9efe70f",
+    "name": "Metallurg Lipetsk"
+  },
+  "36a171d7a607b9b5d3cd": {
+    "id": "9e2d6eb56352bc443988",
+    "name": "Avangard Kursk"
+  },
+  "36a9f7f21fc8bc7de44c": {
+    "id": "bbf6fcd8497aa96d20bb",
+    "name": "Chertanovo Moscow"
+  },
+  "376ad3c10835ec8f751a": {
+    "id": "c0df79885e7f065d97b5",
+    "name": "Angusht Nazran"
+  },
+  "37e0db22e16dc6bccd5c": {
+    "id": "85fc1488005bdfb9ce11",
+    "name": "Ильпар (Пермский край)"
+  },
+  "3eda7ddee834016bff8a": {
+    "id": "d15267fd0d777481d25a",
+    "name": "Khimik Dzerzhinsk"
+  },
+  "3f2acd2adb8a36b21a90": {
+    "id": "4e8efb6a334b3587ad58",
+    "name": "Sibir Novosibirsk"
+  },
+  "4515f333197e87a0cf39": {
+    "id": "02c12447e33ab42bf1a7",
+    "name": "Irkutsk"
+  },
+  "45f4dc288e151cd525df": {
+    "id": "1df19a678965f18a33cd",
+    "name": "Kaluga"
+  },
+  "4b810f6796d0a0cb9b40": {
+    "id": "979a9c08290458926ecc",
+    "name": "Luki-Energiya Velikiye Luki"
+  },
+  "51f4ab49efd0d2f6e42d": {
+    "id": "67d616ace9ab45e0f82f",
+    "name": "Темп (Барнаул)"
+  },
+  "5e8df358057b41472082": {
+    "id": "375e73ffeb4ec87c8b6d",
+    "name": "Кристалл-МЭЗТ (Борисоглебск)"
+  },
+  "63abef7c153ec34bd591": {
+    "id": "8130ead7c70262a9cee0",
+    "name": "Dynamo Barnaul"
+  },
+  "642736361a88613725c2": {
+    "id": "6144636cc0cfec5fc04a",
+    "name": "Kvant Obninsk"
+  },
+  "644a977921e3643412c8": {
+    "id": "3d18114f24d88ec9d468",
+    "name": "Tver"
+  },
+  "646a8c93c11ea7908814": {
+    "id": "6dc3eddd0fd63a5e88b3",
+    "name": "Nosta Novotroitsk"
+  },
+  "6bea7a7f562db8e2697f": {
+    "id": "20cadd9254363791a06d",
+    "name": "Zvezda Saint Petersburg"
+  },
+  "7029d9d3981aff080672": {
+    "id": "71192c3efae0403a3df7",
+    "name": "Astrakhan"
+  },
+  "763c4babf5258d746a05": {
+    "id": "23c10e9bbb69dbebcdfa",
+    "name": "Tyumen"
+  },
+  "774d251f00e3fb7a75b6": {
+    "id": "b2525b9b177236a1ccbe",
+    "name": "Nart Cherkessk"
+  },
+  "776bf0c5b421ad464583": {
+    "id": "43a841c6741409c66522",
+    "name": "Красное Знамя (Ногинск)"
+  },
+  "7afb3d9de5dc7a2e0730": {
+    "id": "ce74cd139514ff6df07c",
+    "name": "Spartak Tambov"
+  },
+  "7f634ec711f8b7cdad30": {
+    "id": "9560522ace7ef660e72b",
+    "name": "Irtysh Omsk"
+  },
+  "85dbe86475d26e35ab85": {
+    "id": "15e984954e36d8342fb3",
+    "name": "Московская застава — Кристалл"
+  },
+  "863740d64c15f9251abd": {
+    "id": "e5830f88f9eef80ac2f4",
+    "name": "Spartak Nalchik"
+  },
+  "879e78747c6981bcbebe": {
+    "id": "84be6b0599beb3036c5e",
+    "name": "Torpedo Miass"
+  },
+  "8833f9ab6e8ff307e0dd": {
+    "id": "e690a2480e31e6c34fc3",
+    "name": "Amkar Perm"
+  },
+  "9711c02e97651e383f01": {
+    "id": "792b72a120b60b356604",
+    "name": "Dynamo Bryansk"
+  },
+  "9bf42f1cd5ddafcae15f": {
+    "id": "1aaa3c92d13e6a527369",
+    "name": "Металлург (Аша)"
+  },
+  "9db7b08c1754d2fff4fe": {
+    "id": "8cee48b668973df928e5",
+    "name": "Strogino Moscow"
+  },
+  "a1629171c0ab646fabc1": {
+    "id": "036802fb8c1055254dbd",
+    "name": "Dynamo St. Petersburg"
+  },
+  "aae13724f41be671b238": {
+    "id": "761a6a083a7388d1db08",
+    "name": "Volna Nizhny Novgorod Oblast"
+  },
+  "ac443c15923a6c56cfd0": {
+    "id": "08b63d50535f25aa9af4",
+    "name": "Shumbrat Saransk"
+  },
+  "b3678caaf7929c250003": {
+    "id": "69f37a6b7af3e31db79d",
+    "name": "KDV Tomsk"
+  },
+  "b5529f6d83965cad53c7": {
+    "id": "b0a98ae5370d8d5bf330",
+    "name": "Saturn Ramenskoye"
+  },
+  "c1a784257e0760d1c0eb": {
+    "id": "25232eec28ae2c7284cf",
+    "name": "Murom"
+  },
+  "c6d096415f323389aa7a": {
+    "id": "8a73d5d9b399c03dd45b",
+    "name": "Izhevsk"
+  },
+  "d4145ac6b16c0ff42986": {
+    "id": "e8dedc5d1eb506c8a6cd",
+    "name": "Druzhba Maykop"
+  },
+  "da2ab911ee1f61ecf11b": {
+    "id": "eb3d7c4349253871ab4c",
+    "name": "Dynamo Kirov"
+  },
+  "db9a4196070d79950ac2": {
+    "id": "f7cea04d39ecc2ec2a9a",
+    "name": "Alania Vladikavkaz"
+  },
+  "de12b8049257c2cc9c38": {
+    "id": "165e20ae697ba0fc2447",
+    "name": "Pobeda Khasavyurt"
+  },
+  "de3b34b77ee1b25865d6": {
+    "id": "a1bd93457eb917e5016a",
+    "name": "Iskra Smolensk"
+  },
+  "df0ca74a6605c6ce0466": {
+    "id": "03771034d04f8156d964",
+    "name": "Ryazan"
+  },
+  "df2c31aed5506857fc2a": {
+    "id": "38b67b2259694145b296",
+    "name": "Neftyanik Izberbash"
+  },
+  "e91566c58ef439ec3650": {
+    "id": "49e6f18b7f1c9ebc396a",
+    "name": "Kosmos Dolgoprudny"
+  },
+  "ec127db8f3af44aab24a": {
+    "id": "9ed1c6e163396e89354e",
+    "name": "СШ Кировец-Восхождение"
+  },
+  "f4e4a48143c9b3625bcf": {
+    "id": "cf1d0db79008b1e7ce0b",
+    "name": "Cherepovets"
+  },
+  "fc12e3ef3810ea95a93c": {
+    "id": "b2a513d08cd4cdb37d0f",
+    "name": "БоМиК (Цивильск)"
+  },
+  "fcb29b9ae7e07c95a408": {
+    "id": "711d222f1c4e1073c8ec",
+    "name": "Volgar Astrakhan"
+  },
+  "fe6510b77ec1f100fb88": {
+    "id": "3ebb743b782dae47487e",
+    "name": "Oryol"
+  },
+  "ffb2ea7ef4d6d74ee943": {
+    "id": "2e0d6df88531989d73d5",
+    "name": "Фанком (Киров)"
+  }
+}

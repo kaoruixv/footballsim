@@ -1,10 +1,43 @@
 import {editionKey,season,warning,type Calendar} from './calendar'
 import {roundRobin,standings,unique} from './formats'
 import {shuffle,check} from './match'
-import type {Edition,Pack,Pairing} from './types'
+import type {Club,Edition,Options,Pack,Pairing} from './types'
+import {seniorEntrant} from './reserveRules'
 
 export const russianCupCode='RUS.Cup'
-type Opening={pool:string[];groups?:string[][];r1?:string[][];r2?:string[][];alternative?:string;historicalGroups?:string[][];historicalStages:{id:string;stage:string;leg?:number;tie?:string}[]}
+export const russianProfessionalRegions=['RUS.3.gold','RUS.3.silver','RUS.4.1','RUS.4.2','RUS.4.3','RUS.4.4'] as const
+// Only a versioned, reviewed cup pack enables the expanded field. Old
+// saves and the two published opening draws do not use this policy.
+export type RussianPyramidCup={version:'regional-membership-v1';invited:string[]}
+export function russianPyramidSenior(club:Club|undefined,options:Options){
+  return !!club&&!club.placeholder&&seniorEntrant(club,options)&&!/(?:-[234M]| [234])(?: |$)/i.test(club.name)
+}
+export function russianPyramidEntrants(current:Map<string,Edition>,clubs:Record<string,Club>,options:Options,plan:RussianPyramidCup,top:string[],first:string[],seed:number,key:string):string[]|undefined {
+  const occupied=new Set([...top,...first])
+  // The present R4 bracket expects 18 eligible First League entrants.
+  // Do not admit reserves or silently alter the bracket if that changes.
+  if(first.some(id=>!russianPyramidSenior(clubs[id],options)))return
+  const pro:string[]=[]
+  for(const code of russianProfessionalRegions){
+    const e=current.get(code)
+    if(!e||!Object.keys(e.clubs).length)return
+    // Edition membership is stable while standings and scores change.
+    for(const id of (e.field??Object.keys(e.clubs)).slice().sort()){
+      if(occupied.has(id))return
+      occupied.add(id)
+      if(russianPyramidSenior(clubs[id],options))pro.push(id)
+    }
+  }
+  // Article 4.3: professional main teams and selected amateur invitees.
+  // Being in a database-only feeder does not, by itself, qualify a club.
+  const invited=[...new Set(plan.invited)].filter(id=>!occupied.has(id)&&russianPyramidSenior(clubs[id],options)).sort()
+  // Project the known R2 field size of 56 and 16 amateur invitations.
+  // Include all eligible professionals, without manufacturing extra teams.
+  const entrants=[...pro,...shuffle(invited,seed,key+'/regions-invitations').slice(0,16)]
+  if(entrants.length<56||entrants.length>112)return
+  return entrants.sort()
+}
+type Opening={pyramid?:RussianPyramidCup;pool:string[];groups?:string[][];r1?:string[][];r2?:string[][];alternative?:string;historicalGroups?:string[][];historicalStages:{id:string;stage:string;leg?:number;tie?:string}[]}
 type Outcome={winner:string;loser:string}
 const table=(e?:Edition)=>e?.table?.map(r=>r.club)??[]
 const pair=(home:string,away:string)=>({home,away})
@@ -89,7 +122,7 @@ export function russianCup(cal:Calendar,p:Pack,year:number,current:Map<string,Ed
     })
     e.table=tables.flat()
     if(fixed)warning(e,'RPL group draw and matchday windows published before 1 July 2026. Individual kickoff dates may be provisional.')
-    else warning(e,'Projected group pots, qualifying draws and cup-only invitations. Unrated clubs use simulation priors.')
+    else warning(e,rules.pyramid?'Projected group pots and regional qualification using current professional memberships; amateur invitations and future regulations provisional.':'Projected group pots, qualifying draws and cup-only invitations. Unrated clubs use simulation priors.')
     // Regions qualification: all non-league clubs in the invitation pool
     // reduce to 56 for R2, then 28, 14; 18 second-tier clubs enter R4.
     const eligible=rules.pool.filter(id=>!top.includes(id)&&!first.includes(id))
@@ -101,7 +134,9 @@ export function russianCup(cal:Calendar,p:Pack,year:number,current:Map<string,Ed
       if(opens){const winners=win(opens);r2field=rules.r2!.map(p=>pair(...p.map(id=>id.startsWith('@')?winners[Number(id.slice(1))]:id) as [string,string]))}
       warning(e,'The July Regions draw includes one unresolved invitation (Amkal/SKA); its representative is chosen by the timeline seed. Unverified later draw details are projected.')
     }else{
-      const field=draw(eligible,'regions-pool').slice(0,68)
+      const projected=rules.pyramid?.version==='regional-membership-v1'?russianPyramidEntrants(current,cal.clubs,cal.input.options,rules.pyramid,top,first,seed,key):undefined
+      if(rules.pyramid&&!projected){e.deferred=true;warning(e,'Russian pyramid cup field unresolved: verify all professional divisions, identities and eligible invitations.');return e}
+      const field=projected?draw(projected,'regions-pool'):draw(eligible,'regions-pool').slice(0,68)
       const n=field.length-56
       if(n<0){e.deferred=true;warning(e,'Insufficient known Regions entrants.');return e}
       const opens=n?tie('regions-qual-1',pairs(field.slice(0,2*n)),'07-29'):[]

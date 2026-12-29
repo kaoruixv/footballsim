@@ -1,0 +1,39 @@
+competition,phase,completed,rank,id,name,played,won,drawn,lost,gf,ga,points,source,status
+RUS.3.gold,autumn,2025-11-16,1,47842253ac1e9079d345,Veles Moscow,18,9,6,3,26,12,33,https://wildstat.ru/p/2007/ch/RUS_3_2025_2026_1G,historical-observation
+RUS.3.gold,autumn,2025-11-16,2,711d222f1c4e1073c8ec,Volgar Astrakhan,18,9,5,4,18,11,32,https://wildstat.ru/p/2007/ch/RUS_3_2025_2026_1G,historical-observation
+RUS.3.gold,autumn,2025-11-16,3,e28ddb808206f48a0051,FC Tekstilshchik Ivanovo,18,8,6,4,24,16,30,https://wildstat.ru/p/2007/ch/RUS_3_2025_2026_1G,historical-observation
+RUS.3.gold,autumn,2025-11-16,4,0785694c49557198489a,Mashuk-KMV Pyatigorsk,18,8,6,4,20,17,30,https://wildstat.ru/p/2007/ch/RUS_3_2025_2026_1G,historical-observation
+RUS.3.gold,autumn,2025-11-16,5,4e8efb6a334b3587ad58,Sibir Novosibirsk,18,7,3,8,26,18,24,https://wildstat.ru/p/2007/ch/RUS_3_2025_2026_1G,historical-observation
+RUS.3.gold,autumn,2025-11-16,6,05c3c049a1d5bd671d5e,Leningradets Leningrad Oblast,18,7,3,8,22,25,24,https://wildstat.ru/p/2007/ch/RUS_3_2025_2026_1G,historical-observation
+RUS.3.gold,autumn,2025-11-16,7,23c10e9bbb69dbebcdfa,Tyumen,18,6,5,7,31,26,23,https://wildstat.ru/p/2007/ch/RUS_3_2025_2026_1G,historical-observation
+RUS.3.gold,autumn,2025-11-16,8,eb3d7c4349253871ab4c,Dynamo Kirov,18,5,5,8,20,24,20,https://wildstat.ru/p/2007/ch/RUS_3_2025_2026_1G,historical-observation
+RUS.3.gold,autumn,2025-11-16,9,f7cea04d39ecc2ec2a9a,Alania Vladikavkaz,18,5,2,11,19,30,17,https://wildstat.ru/p/2007/ch/RUS_3_2025_2026_1G,historical-observation
+RUS.3.gold,autumn,2025-11-16,10,a61661036785c6a1f7a4,Dynamo-2 Moscow,18,1,9,8,9,36,12,https://wildstat.ru/p/2007/ch/RUS_3_2025_2026_1G,historical-observation
+RUS.3.silver,autumn,2025-10-18,1,9f6b7f769c3ed36c90aa,Rodina-2 Moscow,14,7,4,3,18,12,25,https://wildstat.ru/p/2007/ch/RUS_3_2025_2026_1S,historical-observation
+RUS.3.silver,autumn,2025-10-18,2,1df19a678965f18a33cd,Kaluga,14,7,3,4,20,14,24,https://wildstat.ru/p/2007/ch/RUS_3_2025_2026_1S,historical-observation
+RUS.3.silver,autumn,2025-10-18,3,84be6b0599beb3036c5e,Torpedo Miass,14,4,8,2,14,12,20,https://wildstat.ru/p/2007/ch/RUS_3_2025_2026_1S,historical-observation
+RUS.3.silver,autumn,2025-10-18,4,9560522ace7ef660e72b,Irtysh Omsk,14,4,7,3,15,13,19,https://wildstat.ru/p/2007/ch/RUS_3_2025_2026_1S,historical-observation
+RUS.3.silver,autumn,2025-10-18,5,df07ec843b8e315c98a9,Kuban Krasnodar,14,4,6,4,14,14,18,https://wildstat.ru/p/2007/ch/RUS_3_2025_2026_1S,historical-observation
+RUS.3.silver,autumn,2025-10-18,6,c23be26010cbc1ceb2e2,Dynamo Vladivostok,14,5,2,7,13,16,17,https://wildstat.ru/p/2007/ch/RUS_3_2025_2026_1S,historical-observation
+RUS.3.silver,autumn,2025-10-18,7,9e2d6eb56352bc443988,Avangard Kursk,14,3,4,7,14,23,13,https://wildstat.ru/p/2007/ch/RUS_3_2025_2026_1S,historical-observation
+RUS.3.silver,autumn,2025-10-18,8,25232eec28ae2c7284cf,Murom,14,2,6,6,13,17,12,https://wildstat.ru/p/2007/ch/RUS_3_2025_2026_1S,historical-observation
+RUS.3.gold,spring,2026-06-13,1,05c3c049a1d5bd671d5e,Leningradets Leningrad Oblast,18,10,4,4,23,23,34,https://wildstat.ru/p/2007/ch/RUS_3_2025_2026_2G,historical-observation
+RUS.3.gold,spring,2026-06-13,2,e28ddb808206f48a0051,FC Tekstilshchik Ivanovo,18,10,2,6,29,18,32,https://wildstat.ru/p/2007/ch/RUS_3_2025_2026_2G,historical-observation
+RUS.3.gold,spring,2026-06-13,3,4e8efb6a334b3587ad58,Sibir Novosibirsk,18,9,5,4,28,20,32,https://wildstat.ru/p/2007/ch/RUS_3_2025_2026_2G,historical-observation
+RUS.3.gold,spring,2026-06-13,4,47842253ac1e9079d345,Veles Moscow,18,8,4,6,20,12,28,https://wildstat.ru/p/2007/ch/RUS_3_2025_2026_2G,historical-observation
+RUS.3.gold,spring,2026-06-13,5,0785694c49557198489a,Mashuk-KMV Pyatigorsk,18,5,11,2,20,13,26,https://wildstat.ru/p/2007/ch/RUS_3_2025_2026_2G,historical-observation
+RUS.3.gold,spring,2026-06-13,6,711d222f1c4e1073c8ec,Volgar Astrakhan,18,6,6,6,21,19,24,https://wildstat.ru/p/2007/ch/RUS_3_2025_2026_2G,historical-observation
+RUS.3.gold,spring,2026-06-13,7,1df19a678965f18a33cd,Kaluga,18,5,5,8,17,20,20,https://wildstat.ru/p/2007/ch/RUS_3_2025_2026_2G,historical-observation
+RUS.3.gold,spring,2026-06-13,8,9f6b7f769c3ed36c90aa,Rodina-2 Moscow,18,4,7,7,20,23,19,https://wildstat.ru/p/2007/ch/RUS_3_2025_2026_2G,historical-observation
+RUS.3.gold,spring,2026-06-13,9,84be6b0599beb3036c5e,Torpedo Miass,18,3,7,8,13,23,16,https://wildstat.ru/p/2007/ch/RUS_3_2025_2026_2G,historical-observation
+RUS.3.gold,spring,2026-06-13,10,9560522ace7ef660e72b,Irtysh Omsk,18,1,7,10,11,31,10,https://wildstat.ru/p/2007/ch/RUS_3_2025_2026_2G,historical-observation
+RUS.3.silver,spring,2026-06-14,1,792b72a120b60b356604,Dynamo Bryansk,18,11,3,4,23,19,36,https://wildstat.ru/p/2007/ch/RUS_3_2025_2026_2S,historical-observation
+RUS.3.silver,spring,2026-06-14,2,eb3d7c4349253871ab4c,Dynamo Kirov,18,8,9,1,31,16,33,https://wildstat.ru/p/2007/ch/RUS_3_2025_2026_2S,historical-observation
+RUS.3.silver,spring,2026-06-14,3,f7cea04d39ecc2ec2a9a,Alania Vladikavkaz,18,7,5,6,23,22,26,https://wildstat.ru/p/2007/ch/RUS_3_2025_2026_2S,historical-observation
+RUS.3.silver,spring,2026-06-14,4,e690a2480e31e6c34fc3,Amkar Perm,18,6,6,6,30,26,24,https://wildstat.ru/p/2007/ch/RUS_3_2025_2026_2S,historical-observation
+RUS.3.silver,spring,2026-06-14,5,c23be26010cbc1ceb2e2,Dynamo Vladivostok,18,6,6,6,21,20,24,https://wildstat.ru/p/2007/ch/RUS_3_2025_2026_2S,historical-observation
+RUS.3.silver,spring,2026-06-14,6,5bc326b8afd0480c4496,Zenit-2 St. Petersburg,18,6,4,8,33,37,22,https://wildstat.ru/p/2007/ch/RUS_3_2025_2026_2S,historical-observation
+RUS.3.silver,spring,2026-06-14,7,a61661036785c6a1f7a4,Dynamo-2 Moscow,18,5,7,6,29,36,22,https://wildstat.ru/p/2007/ch/RUS_3_2025_2026_2S,historical-observation
+RUS.3.silver,spring,2026-06-14,8,23c10e9bbb69dbebcdfa,Tyumen,18,5,5,8,25,25,20,https://wildstat.ru/p/2007/ch/RUS_3_2025_2026_2S,historical-observation
+RUS.3.silver,spring,2026-06-14,9,1d3775ced9ba62cd9b7d,Dynamo Stavropol,18,5,3,10,20,26,18,https://wildstat.ru/p/2007/ch/RUS_3_2025_2026_2S,historical-observation
+RUS.3.silver,spring,2026-06-14,10,df07ec843b8e315c98a9,Kuban Krasnodar,18,4,6,8,17,25,18,https://wildstat.ru/p/2007/ch/RUS_3_2025_2026_2S,historical-observation

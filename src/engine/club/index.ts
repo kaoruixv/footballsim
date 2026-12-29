@@ -19,6 +19,7 @@ import { januaryOpening, startingHistory } from './uefaHistory'
 import { clubRanks,seasonScores, type SeasonScores } from './coefficients'
 import type { Seeding } from './europe'
 import { Calendar, day, editionKey, matchKey, season, validDate, warning } from './calendar'
+import {russianA,russianDivisionA,nextRussianAutumn} from './russianDivisionA'
 import { cup, definedCup, exchange, league, pilotRules } from './domestic'
 import { europe, qualify } from './europe'
 import { domesticRules } from './catalogue'
@@ -346,6 +347,7 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
       }
       const first = summer ? y === 2026 : y === initialWinter
       const leagues = new Map<string, Edition>()
+      const russianPhases=!summer&&russianA.every(code=>rules[code]&&fields.get(code)?.length&&settings[code]&&settings[code]!=='database-only')
       for (const p of packs) {
         const code = p.competition, rule = rules[code], ids = fields.get(code)
         if(code==='USA.1'&&rule?.championship==='mls'&&(summer?y>=2028:y<2027))continue
@@ -361,6 +363,7 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
           warning(retired,'Former Regionalliga group closed under the 2028 DFB reform. See the four continuing groups.')
           continue
         }
+        if(russianPhases&&russianA.some(c=>c===code))continue
         if (code==='NZL.1'||rule?.calendar !== calendar || !ids?.length) continue
         const vacant=reserveRulesEnabled(options)&&!first&&
           (reserveVacancies.has(code)||options.reservePolicy&&/^(?:(?:AUT|BUL|LVA)\.2|(?:ESP|ITA)\.[234])(?:\.|$)/.test(code)||
@@ -394,6 +397,7 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
         rules['NIR.3']=conferenceRule()
         leagues.set('NIR.3',league(cal,'NIR.3','National Conference Premier',ids,y,rules['NIR.3']))
       }
+      if(russianPhases)for(const e of russianDivisionA(cal,packs,fields,rules,y))leagues.set(e.competition,e)
       const active=new Map([...leagues].filter(([code])=>settings[code]!=='database-only'))
       if (cal.c45 && summer) latvianFinals(cal,active)
       if (c4) interzone(cal,active,rules)
@@ -403,6 +407,7 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
         if(source?.pendingReserveAdmissions?.length)reserveVacancies.add(code)
         else if(ids.length===rules[code]?.size)reserveVacancies.delete(code)
       }
+      if(russianPhases)nextRussianAutumn(cal,leagues,fields,y)
       if(feederPolicy(options.domesticPolicy)&&!summer)settleFeeders(cal,leagues,fields,y,rating)
       if(options.domesticPolicy==='selective-v9'&&!summer){settleCafPools(cal,leagues,fields,y,rating);settleTunisiaPools(cal,leagues,fields);settleAlgeriaPools(cal,leagues,fields,rating);settleTanzaniaPool(cal,leagues,fields,y,rating);settleSouthAfricaPools(cal,leagues,fields,rating)}
       if(auditedPolicy(options.domesticPolicy)&&!summer&&y===2027)transitionRegions(cal,leagues,fields)

@@ -1,0 +1,21 @@
+cup_id,cup_name,I1_candidate_id,I1_candidate_name,disposition
+a1629171c0ab646fabc1,Dynamo Saint Petersburg,036802fb8c1055254dbd,Dynamo St. Petersburg,manual source/name/geography lead only; verify legal continuity and admission before any alias
+7029d9d3981aff080672,FC Astrakhan,71192c3efae0403a3df7,Astrakhan,manual source/name/geography lead only; verify legal continuity and admission before any alias
+4515f333197e87a0cf39,FC Irkutsk,02c12447e33ab42bf1a7,Irkutsk,manual source/name/geography lead only; verify legal continuity and admission before any alias
+c6d096415f323389aa7a,FC Izhevsk,8a73d5d9b399c03dd45b,Izhevsk,manual source/name/geography lead only; verify legal continuity and admission before any alias
+45f4dc288e151cd525df,FC Kaluga,1df19a678965f18a33cd,Kaluga,manual source/name/geography lead only; verify legal continuity and admission before any alias
+c1a784257e0760d1c0eb,FC Murom,25232eec28ae2c7284cf,Murom,manual source/name/geography lead only; verify legal continuity and admission before any alias
+df0ca74a6605c6ce0466,FC Ryazan,03771034d04f8156d964,Ryazan,manual source/name/geography lead only; verify legal continuity and admission before any alias
+644a977921e3643412c8,FC Tver,3d18114f24d88ec9d468,Tver,manual source/name/geography lead only; verify legal continuity and admission before any alias
+763c4babf5258d746a05,FC Tyumen,23c10e9bbb69dbebcdfa,Tyumen,manual source/name/geography lead only; verify legal continuity and admission before any alias
+ffb2ea7ef4d6d74ee943,Fankom Kirov,2e0d6df88531989d73d5,Фанком (Киров),manual source/name/geography lead only; verify legal continuity and admission before any alias
+f82a152fe7c7b075ab2b,Football School Chita,5e147747e510e0994fe4,Чита,manual source/name/geography lead only; verify legal continuity and admission before any alias
+37e0db22e16dc6bccd5c,Ilpar Perm,85fc1488005bdfb9ce11,Ильпар (Пермский край),manual source/name/geography lead only; verify legal continuity and admission before any alias
+776bf0c5b421ad464583,Krasnoe Znamya Noginsk,43a841c6741409c66522,Красное Знамя (Ногинск),manual source/name/geography lead only; verify legal continuity and admission before any alias
+5e8df358057b41472082,Kristall MEZT Borisoglebsk,375e73ffeb4ec87c8b6d,Кристалл-МЭЗТ (Борисоглебск),manual source/name/geography lead only; verify legal continuity and admission before any alias
+4b810f6796d0a0cb9b40,Luki Energia Velikiye Luki,979a9c08290458926ecc,Luki-Energiya Velikiye Luki,manual source/name/geography lead only; verify legal continuity and admission before any alias
+9bf42f1cd5ddafcae15f,Metallurg Asha,1aaa3c92d13e6a527369,Металлург (Аша),manual source/name/geography lead only; verify legal continuity and admission before any alias
+85dbe86475d26e35ab85,Moskovskaya Zastava Kristall,15e984954e36d8342fb3,Московская застава — Кристалл,manual source/name/geography lead only; verify legal continuity and admission before any alias
+51f4ab49efd0d2f6e42d,Temp Barnaul,67d616ace9ab45e0f82f,Темп (Барнаул),manual source/name/geography lead only; verify legal continuity and admission before any alias
+0519b2deeb5859c7522b,Tosno,d76a9e5b43b4367a1467,Тосно,manual source/name/geography lead only; verify legal continuity and admission before any alias
+ec127db8f3af44aab24a,Voskhozhdenie Kirovets,9ed1c6e163396e89354e,СШ Кировец-Восхождение,manual source/name/geography lead only; verify legal continuity and admission before any alias

@@ -4,7 +4,7 @@ import {ghanaCup,ghanaCupCode} from './ghanaCup'
 import {cafOpeningShield,cafOpeningShieldEntries,cafOpeningShieldCup} from './cafOpeningShields'
 import {egyptCupCode,egyptCup} from './egyptCup'
 import {cafShield,cafShieldEntries,cafShieldCup} from './cafSuperCups'
-import {russianCup,russianCupCode} from './russianCup'
+import {russianCup,russianCupCode,russianProfessionalRegions} from './russianCup'
 import {seniorEntrant} from './reserveRules'
 import {federationPolicy} from './federations'
 import { type Calendar, season, editionKey, warning } from './calendar'
@@ -146,7 +146,7 @@ export function specialRule(code:string,start?:Start):CupRule|undefined {
   if(cafOpeningShield(code,start))return {generated:true,from:[code.split('.')[0]+'.1'],calendar:'winter',special:true,rounds:[]}
   if(cafShield(code))return {generated:true,from:[code.split('.')[0]+'.1'],calendar:'winter',special:true,rounds:[]}
   if(code===cafLeagueCup||code===cafSupercup)return {generated:true,from:['RSA.1'],calendar:'winter',special:true,rounds:[]}
-  if(code===russianCupCode)return {generated:true,from:['RUS.1','RUS.2'],calendar:'winter',special:true,rounds:[]}
+  if(code===russianCupCode)return {generated:true,from:['RUS.1','RUS.2',...russianProfessionalRegions],calendar:'winter',special:true,rounds:[]}
   const from=shields[code]?.sources ?? (code===scottish?['SCO.1','SCO.2','SCO.3','SCO.4','SCO.5.highland',
     ...(start==='2026-01-01'?['SCO.5.lowland']:['SCO.5.lowland-east','SCO.5.lowland-west'])]:undefined)
   if (from) return {generated:true,from,calendar:'winter',special:true,rounds:[]}

@@ -1,0 +1,144 @@
+{
+  "I1_feeder_pool_amateur": {
+    "2026-01-01": {
+      "bundled_existing": 862,
+      "identity_review": 0,
+      "publication_held": 20,
+      "total": 9787,
+      "unmapped": 8905
+    },
+    "2026-07-01": {
+      "bundled_existing": 893,
+      "identity_review": 0,
+      "publication_held": 25,
+      "total": 9476,
+      "unmapped": 8558
+    }
+  },
+  "bundled_reuse_candidate_club_anchors": 0,
+  "bundled_reuse_candidate_distinct_ids": 0,
+  "compact_priority_queue_rows": 1766,
+  "cup_pool_identity_leads": {
+    "exact existing ID": 2,
+    "no exact-name lead": 27,
+    "unique same-association normalized name, identity review required": 40
+  },
+  "runtime_feeder": {
+    "2026-01-01": {
+      "bundled_existing": 0,
+      "identity_review": 0,
+      "publication_held": 0,
+      "total": 551,
+      "unmapped": 551
+    },
+    "2026-07-01": {
+      "bundled_existing": 9,
+      "identity_review": 0,
+      "publication_held": 0,
+      "total": 128,
+      "unmapped": 119
+    }
+  },
+  "russia_I1_tier3": {
+    "2026-01-01": {
+      "bundled_existing": 5,
+      "identity_review": 0,
+      "publication_held": 0,
+      "total": 20,
+      "unmapped": 15
+    },
+    "2026-07-01": {
+      "bundled_existing": 3,
+      "identity_review": 0,
+      "publication_held": 0,
+      "total": 17,
+      "unmapped": 14
+    }
+  },
+  "russia_I1_tier3to5": {
+    "2026-01-01": {
+      "bundled_existing": 8,
+      "identity_review": 0,
+      "publication_held": 0,
+      "total": 189,
+      "unmapped": 181
+    },
+    "2026-07-01": {
+      "bundled_existing": 6,
+      "identity_review": 0,
+      "publication_held": 0,
+      "total": 186,
+      "unmapped": 180
+    }
+  },
+  "russia_I1_tier4": {
+    "2026-01-01": {
+      "bundled_existing": 3,
+      "identity_review": 0,
+      "publication_held": 0,
+      "total": 58,
+      "unmapped": 55
+    },
+    "2026-07-01": {
+      "bundled_existing": 3,
+      "identity_review": 0,
+      "publication_held": 0,
+      "total": 58,
+      "unmapped": 55
+    }
+  },
+  "russia_I1_tier5": {
+    "2026-01-01": {
+      "bundled_existing": 0,
+      "identity_review": 0,
+      "publication_held": 0,
+      "total": 111,
+      "unmapped": 111
+    },
+    "2026-07-01": {
+      "bundled_existing": 0,
+      "identity_review": 0,
+      "publication_held": 0,
+      "total": 111,
+      "unmapped": 111
+    }
+  },
+  "russia_cup_all": {
+    "2026-01-01": {
+      "bundled_existing": 34,
+      "identity_review": 0,
+      "publication_held": 0,
+      "total": 101,
+      "unmapped": 67
+    },
+    "2026-07-01": {
+      "bundled_existing": 36,
+      "identity_review": 0,
+      "publication_held": 0,
+      "total": 103,
+      "unmapped": 67
+    }
+  },
+  "russia_cup_pool": {
+    "2026-01-01": {
+      "bundled_existing": 2,
+      "identity_review": 0,
+      "publication_held": 0,
+      "total": 69,
+      "unmapped": 67
+    },
+    "2026-07-01": {
+      "bundled_existing": 2,
+      "identity_review": 0,
+      "publication_held": 0,
+      "total": 69,
+      "unmapped": 67
+    }
+  },
+  "unmapped_source_status_club_anchors": {
+    "identity/source review hold": 4,
+    "local licence lead; edition and rights review required": 57,
+    "no exact artwork source": 17161,
+    "private source / unverified publication rights": 533
+  }
+}

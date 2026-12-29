@@ -3,6 +3,7 @@ import {algeriaCupCode,algeriaCupClubs} from '../engine/club/algeriaCup'
 import {ghanaCupCode,ghanaCupAmateurs} from '../engine/club/ghanaCup'
 import russianJanuary from '../engine/club/russianCup-2026-01-01.json'
 import russianJuly from '../engine/club/russianCup-2026-07-01.json'
+import {reconcileRussianCup,russianRegions} from './russianPyramidCup'
 import {validRoles} from '../engine/roleAssignment'
 import {starts, type Squad, type Catalogue, type Club, type Evidence, type Pack, type Settings, type Start, type Score} from './contract';
 
@@ -360,6 +361,10 @@ export class ClubDatabase {
     check(codes.length && codes.every(validCode), 'Select at least one competition.');
     const packs=await loadSelected(codes,async code=>
       validatePack(isGlobal(code)?await globalPack(start,code):generatedCup(start,code)??(version===databaseVersion?(northAmericanCupPack(start,code)??expansionPack(start,code)):undefined)??await this.json<Pack>(start,'core/'+code,version),start,code));
+    if(version===databaseVersion&&codes.some(code=>russianRegions.some(region=>region===code))){
+      const i=packs.findIndex(p=>p.competition==='RUS.Cup');
+      if(i!==-1)packs[i]=validatePack(reconcileRussianCup(packs[i],packs.filter(p=>p.competition!=='RUS.Cup'&&p.competition.startsWith('RUS.'))),start,'RUS.Cup');
+    }
     if(!opening||version!==databaseVersion)return packs;
     const revision=opening===true?'r2-v2':opening;
     const loaded=await openingPacks(packs,revision);

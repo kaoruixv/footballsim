@@ -1,14 +1,16 @@
 import {southRules,southEntries,southPack,names} from './southData'
 import data from './domesticExpansion.json'
 import nz from './newZealand.json'
+import russianB from './russianDivisionB.json'
 import uefaPriors from './uefaOpeningPriors.json'
 import type {LeagueRule,Start,Row} from './types'
 import type {Pack, Catalogue} from '../../club/contract'
 
-type Field={fixtures?:{date:string;home:string;away:string}[];conferences?:Record<string,string[]>;divisions?:Record<string,string[]>;code:string;title:string;associationName:string;season:string;tier:number|null;rule?:LeagueRule;clubs:{id:string;name:string;association:string}[];sources:string[];note:string;results?:Pack['results'];openingTable?:Partial<Row>[];openingChampion?:string}
+type Field={fixtures?:{date:string;home:string;away:string}[];conferences?:Record<string,string[]>;divisions?:Record<string,string[]>;code:string;title:string;associationName:string;season:string;tier:number|null;rule?:LeagueRule;clubs:{id:string;name:string;association:string}[];sources:string[];note:string;results?:Pack['results'];openingTable?:Partial<Row>[];openingChampion?:string;priors?:Record<string,number>}
 const baseline=data as unknown as Record<Start,Record<string,Field>>
 const nzFields=nz.fields as unknown as Record<Start,Record<string,Field>>
-const fields=Object.fromEntries(Object.keys(baseline).map(start=>[start,{...baseline[start as Start],...nzFields[start as Start]}])) as Record<Start,Record<string,Field>>
+const russianFields=russianB as unknown as Record<Start,Record<string,Field>>
+const fields=Object.fromEntries(Object.keys(baseline).map(start=>[start,{...baseline[start as Start],...nzFields[start as Start],...russianFields[start as Start]}])) as Record<Start,Record<string,Field>>
 // Egypt is shrinking from 21 to 20 to 19. A missing opening table or
 // unselected lower division cannot manufacture relegations. Use the actual
 // rollover fields at runtime, and a projected size for standalone rule views.
@@ -63,7 +65,7 @@ export function expansionAssociations(start:Start){
 export function expansionPack(start:Start,code:string):Pack|undefined{
   const f=fields[start][code]
   if(!f)return southPack(start,code)
-  const priors:Record<string,number>=start==='2026-07-01'?(uefaPriors as Record<string,Record<string,number>>)[code]??{}:{}
+  const priors:Record<string,number>=f.priors??(start==='2026-07-01'?(uefaPriors as Record<string,Record<string,number>>)[code]??{}:{})
   return {competition:code,title:f.title,season:f.season,tier:f.tier,start,status:f.results?.length?'provisional_results':'retrospective_membership_only',
     releaseReady:false,source:'reviewed research membership',rules:{sources:f.sources,note:f.note},
     clubs:Object.fromEntries(f.clubs.map(c=>[c.id,{...c,elo:null,...(priors[c.id]!==undefined?{estimate:priors[c.id],expansionPrior:'peer-v1' as const}:{})}])),estimates:{...priors},results:structuredClone(f.results??[]),details:[]}

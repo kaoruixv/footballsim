@@ -51,6 +51,7 @@ export const plan = [
   ["club-federations", "node", "scripts/clubFederations.mjs"],
   ["club-european-playoffs", "node", "scripts/clubEuropeanPlayoffs.mjs"],
   ["club-russian-cup", "node", "scripts/clubRussianCup.mjs"],
+  ["club-russian-pyramid", "node", "scripts/clubRussianPyramid.mjs"],
   ["club-phase-catalogue", "node", "scripts/clubPhaseCatalogue.mjs"],
   ["club-federation-followup", "node", "scripts/clubFederationFollowup.mjs"],
   ["club-association-rules", "node", "scripts/clubAssociationRules.mjs"],
