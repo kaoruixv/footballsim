@@ -2,17 +2,19 @@ import {mkdtempSync,mkdirSync,readFileSync,appendFileSync,openSync,closeSync,exi
 import {join,basename} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {plan} from './qaPlan.mjs';
-import {identity,treeHash,save,load,reuse,result,classify,verify} from './qaReceipt.mjs';
+import {releaseGates} from './qaImpact.mjs';
+import {identity,treeHash,save,load,reuse,result,classify,verify,outsideFailures} from './qaReceipt.mjs';
 
 const [root,key,...args]=process.argv.slice(2);
 const pointer=join(root,key+'.json');
 const index=load(pointer)??{sources:{}};
 const artifact=()=>existsSync('dist/index.html')?treeHash('dist'):null;
 const only=new Set();
-let fresh=false,verifyOnly=false;
+let fresh=false,verifyOnly=false,full=false;
 for(const arg of args){
   if(arg==='--fresh')fresh=true;
   else if(arg==='--verify')verifyOnly=true;
+  else if(arg==='--full')full=true;
   else if(arg.startsWith('--only=')){
     for(const name of arg.slice(7).split(',')){
       if(!plan.some(([id])=>id===name))throw Error('Unknown check: '+name);
@@ -20,14 +22,14 @@ for(const arg of args){
     }
   }else if(!['--resume','--retry-failed'].includes(arg))throw Error('Unknown option: '+arg);
 }
+if(only.size&&(full||verifyOnly))throw Error('--only cannot be combined with --full or --verify');
 if(verifyOnly){
   if(!index.latest)throw Error('No QA receipt');
-  verify(join(root,index.latest),index,identity(),artifact());
-  console.log('Verified all '+plan.length+' gates at '+index.latest);
+  const count=verify(join(root,index.latest),index,identity(),artifact(),full);
+  console.log('Verified all '+count+' required gates at '+index.latest);
 }else run();
 
 function run(){
-  const gates=plan.filter(([name])=>!only.size||only.has(name)||name==='build');
   const dir=mkdtempSync(join(root,'browser-'));
   const id=basename(dir);
   console.log('QA logs '+dir);
@@ -36,12 +38,23 @@ function run(){
   const file=join(dir,'receipt.json');
   const receipt={state:'running',started:new Date().toISOString(),checks:{}};
   index.latest=id;
-  if(fresh&&!only.size)index.sources={};
   save(pointer,index);
   let passed=0,reused=0;
   const failures=[];
   try{
     receipt.identity=identity();
+    receipt.mode=only.size?'partial':full||receipt.identity.releaseScope?.mode!=='impact'?'full':'impact';
+    let gates=only.size?plan.filter(([name])=>only.has(name)||name==='build'):releaseGates(receipt.identity,receipt.mode);
+    if(receipt.mode==='impact'){
+      const unresolved=outsideFailures(dir,index,receipt.identity,gates);
+      if(unresolved.length){
+        console.log('Known out-of-scope failure requires full QA: '+unresolved.join(', '));
+        receipt.mode='full';
+        gates=plan;
+      }
+    }
+    console.log('QA scope: '+receipt.mode+' ('+gates.length+'/'+plan.length+' gates)'+
+      (receipt.mode==='full'&&receipt.identity.releaseScope?.reason?' · '+receipt.identity.releaseScope.reason:''));
     receipt.artifact=artifact();
     console.log('Candidate '+receipt.identity.candidate);
     save(file,receipt);
@@ -94,7 +107,7 @@ function run(){
     receipt.state=failures.length?'failed':only.size?'partial':'passed';
     receipt.finished=new Date().toISOString();
     save(file,receipt);
-    if(receipt.state==='passed')verify(dir,load(pointer),current,output);
+    if(receipt.state==='passed')verify(dir,load(pointer),current,output,full);
     const unchecked=gates.length-Object.keys(receipt.checks).length;
     console.log([receipt.state,passed+'/'+gates.length+' passed',reused+' reused',...(unchecked?[unchecked+' unchecked']:[]),...failures].join(' · '));
     if(failures.length)process.exitCode=1;

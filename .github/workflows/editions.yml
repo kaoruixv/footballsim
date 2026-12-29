@@ -47,6 +47,35 @@ jobs:
       - run: npm ci
       - run: node scripts/qaNightly.mjs ${{ matrix.check }}
 
+  full-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        timeout-minutes: 10
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Check QA scope and receipts
+        if: matrix.shard == 0
+        run: |
+          node scripts/qaImpactTest.mjs
+          node scripts/qaReceiptTest.mjs
+          node scripts/qaRunnerTest.mjs
+      - name: Run full regression shard
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browser" --ignore-scripts --no-audit --no-fund playwright-core@1.66.1
+          export PLAYWRIGHT_MODULE="$RUNNER_TEMP/browser/node_modules/playwright-core/index.mjs"
+          export CHROME_BIN="$(command -v google-chrome)"
+          node scripts/qaNightly.mjs --shard=${{ matrix.shard }}/8
+
   national-history:
     runs-on: ubuntu-latest
     timeout-minutes: 330

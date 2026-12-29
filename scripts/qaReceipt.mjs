@@ -6,6 +6,7 @@ import {join,resolve,dirname,basename} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {hostname} from 'node:os';
 import {plan} from './qaPlan.mjs';
+import {checkoutImpact,releaseGates} from './qaImpact.mjs';
 
 const sha=value=>createHash('sha256').update(value).digest('hex');
 const fileHash=path=>existsSync(path)?sha(readFileSync(path)):null;
@@ -45,7 +46,7 @@ export function identity(){
     playwright:executable(playwright),playwrightPackage:existsSync(join(packageRoot,'package.json'))?treeHash(packageRoot,true):null,
     chrome:executable(chrome),chromeBundle:fileHash(join(dirname(chrome),'../Info.plist')),
     baseline:process.env.BASELINE_DIST?treeHash(resolve(process.env.BASELINE_DIST)):null,env,
-    settings:['.env','.env.local','.env.production','.env.production.local','.npmrc'].map(fileHash),plan};
+    settings:['.env','.env.local','.env.production','.env.production.local','.npmrc'].map(fileHash),plan,releaseScope:checkoutImpact()};
 }
 export function save(path,value){
   writeFileSync(path+'.tmp',JSON.stringify(value,null,2)+'\n');
@@ -123,13 +124,33 @@ export function reuse(dir,receipt,name,source){
   copyFileSync(join(prior,check.log),join(dir,check.log));
   return {...check,reusedFrom:source};
 }
-export function verify(dir,index,current,artifact){
+// A smaller scope must not hide a known failure/interruption on this exact
+// candidate. The last pointer is authoritative even when a fresh run is requested.
+export function outsideFailures(dir,index,current,required){
+  const selected=new Set(required.map(([id])=>id));
+  return plan.filter(([name])=>{
+    if(selected.has(name))return false;
+    const source=index?.sources?.[name];
+    if(!/^browser-[a-zA-Z0-9]+$/.test(source??''))return false;
+    const priorDir=join(dirname(dir),source),prior=load(join(priorDir,'receipt.json'));
+    return prior?.identity?.candidate===current.candidate&&prior?.identity?.tree===current.tree&&
+      (prior.state==='invalid'||!valid(priorDir,name,prior.checks?.[name]));
+  }).map(([id])=>id);
+}
+export function verify(dir,index,current,artifact,requireFull=false){
   const receipt=load(join(dir,'receipt.json'));
+  // An explicitly restricted --only run can never authorize a release.
+  const mode=receipt?.mode??'full';
+  if(!['full','impact'].includes(mode)||requireFull&&mode!=='full')
+    throw Error('Incomplete or non-full QA scope');
+  const required=releaseGates(current,mode);
   if(!artifact||!same(receipt?.identity,current)||receipt.artifact!==artifact||
-    receipt.state!=='passed'||index?.latest!==basename(dir)||Object.keys(receipt.checks).length!==plan.length)
+    receipt.state!=='passed'||index?.latest!==basename(dir)||Object.keys(receipt.checks).length!==required.length)
     throw Error('Incomplete, failing or stale QA evidence');
-  for(const [name] of plan){
+  if(mode==='impact'&&outsideFailures(dir,index,current,required).length)throw Error('Known out-of-scope failure requires full QA');
+  for(const [name] of required){
     if(index.sources[name]!==basename(dir)||!valid(dir,name,receipt.checks[name]))
       throw Error('Missing or invalid evidence for '+name);
   }
+  return required.length;
 }

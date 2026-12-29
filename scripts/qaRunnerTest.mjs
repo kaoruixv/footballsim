@@ -23,9 +23,10 @@ try{
   mkdirSync(join(cwd,'scripts'),{recursive:true});
   mkdirSync(join(root,'pw'));
   writeFileSync(env.PLAYWRIGHT_MODULE,'');
-  for(const name of [script,'scripts/qaRun.mjs','scripts/qaReceipt.mjs'])
+  for(const name of [script,'scripts/qaRun.mjs','scripts/qaReceipt.mjs','scripts/qaImpact.mjs'])
     cpSync(name,join(cwd,name));
   write('scripts/qaReceiptTest.mjs','// fixture only');
+  write('scripts/qaImpactTest.mjs','// fixture only');
   write('scripts/qaPlan.mjs',`export const plan=[['build','node','build.mjs'],['probe','node','probe.mjs']];`);
   write('build.mjs',`import fs from 'node:fs';fs.mkdirSync('dist',{recursive:true});fs.writeFileSync('dist/index.html','built');`);
   write('probe.mjs',`import fs from 'node:fs';
@@ -152,6 +153,29 @@ try{
   assert.match(blocked,/1\/3 passed.*1 unchecked/);
   assert.doesNotMatch(blocked,/\[3\/3\] later/);
   run(['--verify'],1);
+  // Exercise the real scoped runner with the actual registry IDs but cheap
+  // commands. The published baseline is a local ref in this disposable repo.
+  const real=await import('./qaPlan.mjs');
+  const cheap=real.plan.map(([id])=>[id,'node',id==='build'?'build.mjs':id==='club-domestic-caf'?'blocked.mjs':'probe.mjs']);
+  write('scripts/qaPlan.mjs','export const plan='+JSON.stringify(cheap)+';');
+  write('blocked.mjs',`import fs from 'node:fs';if(fs.existsSync('fail'))throw Error('AssertionError');`);
+  write('package.json',JSON.stringify({version:'1.5.2'}));
+  git('add','.');git('commit','-qm','scoped baseline');
+  git('update-ref','refs/remotes/origin/main','HEAD');
+  write('STATUS.md','documentation patch');git('add','.');git('commit','-qm','scoped patch');
+  assert.match(run(),/impact \(25\/108 gates\)/);
+  run(['--verify']);
+  run(['--full','--verify'],1);
+  write('fail','');
+  assert.match(run(['--only=club-domestic-caf'],1),/club-domestic-caf \(assertion\)/);
+  rmSync(join(cwd,'fail'));
+  const expanded=run();
+  assert.match(expanded,/Known out-of-scope failure requires full QA: club-domestic-caf/);
+  assert.match(expanded,/108\/108 passed/);
+  run(['--full','--verify']);
+  git('update-ref','refs/remotes/origin/main','HEAD');
+  run(['--verify'],1); // old baseline identity cannot authorize a different one
+  console.log('PASS actual scoped runner, known failure escalation, full verification and baseline invalidation');
   console.log('PASS worktree locking, interruption, retry, rebuild, policy-only reuse, invalidation, permission stop and deployment guards');
 }finally{
   if(active?.exitCode===null)process.kill(-active.pid,'SIGKILL');

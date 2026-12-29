@@ -1,5 +1,19 @@
 # Testing: choose the smallest sufficient gate
 
+## Impact-based release QA (new default)
+
+Every patch release runs **25 mandatory core gates**, plus checks for the exact net changes versus local `origin/main`. The classifier in `scripts/qaImpact.mjs` understands reviewed UI, worker, artwork and specific regional implementation paths. Every gate remains registered in `qaPlan.mjs`; there is no change to the existing national CI season matrix or Pages jobs.
+
+- `node scripts/qaImpact.mjs` — report scope, baseline and required gates without running them.
+- `bash scripts/clubIntegratedBrowserQa.sh` — resumable core + automatically selected impact gates; full fallback for a major/minor version change, missing baseline, unclassified/shared paths, changed dependencies/build configuration or new/changed registry.
+- `bash scripts/clubIntegratedBrowserQa.sh --full` — all 108 registered checks; use for 1.6.0 and explicit full regressions.
+- `bash scripts/clubIntegratedBrowserQa.sh --verify` — verify the exact release-scope receipt; add `--full` to require a full receipt.
+- `--only=...` and `--club-update` remain partial development runs and cannot deploy. A failed/interrupted out-of-scope check on the same candidate escalates to full; `--fresh` never hides it.
+- `--deploy` only with explicit approval: the wrapper verifies current remote ancestry, checks the latest successful published main baseline via GitHub CLI (otherwise requires full), and rechecks the baseline and exact candidate receipt before pushing. Its existing GitHub Pages safety checks stay intact. A divergent preview may calculate a scope but cannot deploy.
+
+The full plan runs nightly in eight independent shards, each with a fresh build. Every non-build gate is assigned exactly once, in addition to the prior legacy nightly and 16 national-history shards. Nightly runs are not local release receipts. Scope receipt identity now includes the baseline and required impact plan; changed baseline, candidate, environment, commands or dist invalidates evidence. No omitted test is represented as passing. For new regional/feature work, expand the classifier deliberately and retain conservative full fallback until its dependencies are reviewed.
+
+
 Check scripts against the checked-out branch's `package.json`. Commands below are observed on public main 1.3.0, not asserted for every worktree.
 
 | Change | Development checks |
@@ -11,7 +25,7 @@ Check scripts against the checked-out branch's `package.json`. Commands below ar
 | Save/archive/worker changes | Relevant save, worker, resume and upgrade tests; legacy saves if affected |
 | Club / combined changes | Branch-local club/browser/integration scripts; inspect QA runner for exact command names |
 | Performance | Build once; `npm run test:performance` or relevant child benchmark plus correctness checks |
-| Candidate integration/release | Full applicable desktop/mobile, engine, editions, upgrade and timeline suites; public package checks |
+| Candidate integration/release | Core + impact for classified patches; full for major/minor, shared or unknown changes; public package checks |
 
 ## Known commands
 - Build: `npm run build`

@@ -1,5 +1,10 @@
 # Current project status (short handoff)
 
+## Impact-based release QA · 2026-12-29
+
+- `codex/qa-impact-scope` based on 1.5.3 `4d0b023c`, policy-only changes. The default release runner selects 25 core gates plus reviewed impact groups against exact `origin/main` tree; the current local 1.5.3 candidate selects 44/108 against `7b46ce6b`. Major/minor, unknown/shared, package/registry changes, absent baseline and known out-of-scope failures trigger full QA. Deployment additionally checks a confirmed successful published baseline or forces full, remote ancestry, exact candidate and receipt. No arbitrary partial-run deployment.
+- All 108 original commands remain; eight new nightly regression shards distribute all non-build gates exactly once, with build per shard. Existing national season CI and nightly 16 shards remain unchanged. PASS classifier, receipt and actual disposable runner tests including scope/full/partial, exact baseline invalidation, failure escalation, locks and retries; national season scope regression and workflow YAML/shell validation. Hosted nightly and actual desktop/mobile QA not yet run. Commands: `node scripts/qaImpact.mjs`, `bash scripts/clubIntegratedBrowserQa.sh` (impact), `bash scripts/clubIntegratedBrowserQa.sh --full` (full). No deployment/merge.
+
 ## 1.5.3 timeline and competition pins · 2026-12-28
 
 - `codex/153-maintenance` payload `68677ca8`, based on `cb7956da` (1.5.2 maintenance). App/package/changelog 1.5.3. Existing per-timeline local pins retained; defaults prioritize Premier League, Champions League and major top flights, with observed Elo fallback for other available leagues. Combined pins support recurring national competition types; the calendar filters pins and advances to the next currently scheduled pinned date, stopping before kickoff (plays today if already there). Future undrawn fixtures cannot be targeted. Ordinary simulation and save formats unchanged.

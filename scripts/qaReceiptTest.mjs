@@ -3,7 +3,9 @@ import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {plan,clubUpdatePlan,clubUpdateDeferred,optionalLegacyPlan,nightlyLegacyPlan} from './qaPlan.mjs';
-import {treeHash,reuse,save,result,verify,classify} from './qaReceipt.mjs';
+import {treeHash,reuse,save,result,verify,classify,outsideFailures} from './qaReceipt.mjs';
+
+import {classifyImpact,releaseGates} from './qaImpact.mjs';
 
 const root=mkdtempSync(join(tmpdir(),'footballsim-qa-receipts-'));
 try{
@@ -66,6 +68,40 @@ try{
   save(file,receipt);
   verify(dir,index,identity,artifact);
   assert.throws(()=>reuse(next,receipt,'../bad',index.latest));
+  // Scope is derived from the exact identity, never from a caller-selected
+  // subset of IDs in the receipt. Partial, stale and incomplete scopes fail.
+  const scoped=join(root,'browser-scoped'),bad=join(root,'browser-bad');
+  mkdirSync(scoped);mkdirSync(bad);
+  const scopeIdentity={...identity,tree:'tree-A',releaseScope:classifyImpact({base:'a'.repeat(40),paths:['src/club/CalendarControls.tsx'],beforeVersion:'1.5.2',afterVersion:'1.5.3'})};
+  const scopedGates=releaseGates(scopeIdentity);
+  const scopedReceipt={identity:scopeIdentity,artifact,state:'passed',mode:'impact',checks:{}};
+  const scopedIndex={latest:'browser-scoped',sources:{}};
+  for(const [name] of scopedGates){
+    writeFileSync(join(scoped,name+'.log'),name);
+    scopedReceipt.checks[name]=result(scoped,name,'pass',{exit:0});
+    scopedIndex.sources[name]='browser-scoped';
+  }
+  const scopedFile=join(scoped,'receipt.json');
+  save(scopedFile,scopedReceipt);
+  assert.equal(verify(scoped,scopedIndex,scopeIdentity,artifact),scopedGates.length);
+  assert.throws(()=>verify(scoped,scopedIndex,scopeIdentity,artifact,true));
+  assert.throws(()=>verify(scoped,scopedIndex,{...scopeIdentity,releaseScope:{mode:'full'}},artifact));
+  const omitted='club-domestic-caf';
+  assert(!scopedReceipt.checks[omitted]);
+  writeFileSync(join(bad,omitted+'.log'),'AssertionError');
+  save(join(bad,'receipt.json'),{identity:scopeIdentity,artifact,state:'failed',checks:{[omitted]:result(bad,omitted,'assertion',{exit:1})}});
+  scopedIndex.sources[omitted]='browser-bad';
+  assert.deepEqual(outsideFailures(scoped,scopedIndex,scopeIdentity,scopedGates),[omitted]);
+  assert.throws(()=>verify(scoped,scopedIndex,scopeIdentity,artifact),/out-of-scope/);
+  delete scopedIndex.sources[omitted];
+  const scopedBuild=scopedReceipt.checks.build;
+  delete scopedReceipt.checks.build;
+  save(scopedFile,scopedReceipt);
+  assert.throws(()=>verify(scoped,scopedIndex,scopeIdentity,artifact));
+  scopedReceipt.checks.build=scopedBuild;
+  scopedReceipt.mode='partial';
+  save(scopedFile,scopedReceipt);
+  assert.throws(()=>verify(scoped,scopedIndex,scopeIdentity,artifact));
   assert.equal(reuse(next,receipt,'build',index.latest).reusedFrom,index.latest);
   assert.equal(readFileSync(join(next,'build.log'),'utf8'),'build');
   for(const change of [{candidate:'B'},{modules:'other'},{env:{}},{plan:plan.slice(1)}]){
