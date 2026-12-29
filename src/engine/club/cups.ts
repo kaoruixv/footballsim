@@ -72,8 +72,8 @@ export function afcCupEntries(start:Start) {
   }]:[])]
 }
 
-export function cupEntries(start: Start) {
-  return [...specialEntries(start),...Object.entries(templates).filter(([, t]) => !t.start || t.start === start).map(([host, { title, summer }]) => ({
+export function cupEntries(start: Start,expanded=false) {
+  return [...specialEntries(start,expanded),...Object.entries(templates).filter(([, t]) => !t.start || t.start === start).map(([host, { title, summer }]) => ({
     competition: host + '.Cup', title, season: summer ? '2026' : season(start === '2026-01-01' ? 2025 : 2026),
     status: 'generated' as const, tier: null, teams: 0, results: 0, elo: 0, ties: 0
   }))]

@@ -1,3 +1,4 @@
+import {regionalApplications} from './russianRegions'
 import {calendarProgress,type ReportProgress} from '../../club/timelineProgress';
 import {regionalPolicy,membershipPolicy,feederPolicy,auditedPolicy,regionalliga,playoffPolicy,revisedFederations,federationPolicy,federationRules} from './federations'
 import {redraw} from './geography'
@@ -371,12 +372,19 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
            revisedFederations(options.domesticPolicy)&&(code==='GRE.2'||code==='GRE.2.a'&&regionalPolicy(options.domesticPolicy)||code==='KAZ.2'||code.startsWith('KAZ.3.')||code.startsWith('SCO.5.')))&&
           !!rule.size&&ids.length!==rule.size&&ids.length>=2
         const czechRegional=!first&&czechJulyPyramid(input)&&czechGroups.some(group=>group===code)&&!options.leagues?.[code]
+        // Winter Silver admissions may fill vacancies in a summer group.
+        if(code.startsWith('RUS.4.')&&rule.size!==ids.length){
+          rule.size=ids.length
+          if(rule.split)rule.split.sizes=[6,ids.length-6]
+        }
         const format=vacant||rule.feederOnly||czechRegional?{...rule,size:ids.length}:rule
         const unified=code==='GRE.2.a'&&regionalPolicy(options.domesticPolicy)&&fields.get('GRE.2.b')?.length===0
         const e=settings[code]==='database-only'
           ? openPool(cal,p,ids,y,format,first,rating)
           : league(cal,code,code==='NIR.3'&&y>=2026&&membershipPolicy(options.domesticPolicy)&&ids.length===12?
             'National Conference Premier':unified?'Super League 2':p.title,ids,y,format,first?p:undefined)
+        if(first&&p.rules?.candidatesOnly)warning(e,'Unconfirmed amateur candidate directory. No fixtures or professional applications.')
+        if(first&&start==='2026-01-01'&&code.startsWith('RUS.4.'))warning(e,'Projected prior-year participants. Registrations and professional licences pending.')
         if(regionalPolicy(options.domesticPolicy)&&code==='ARM.2')
           warning(e,y===2025?'Projected expansion by two eligible clubs.':'Projected promotion and neutral playoff. BKMA protected. Licences provisional.')
         else if(regionalPolicy(options.domesticPolicy)&&rule.championship==='greekTie')
@@ -407,6 +415,7 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
         if(source?.pendingReserveAdmissions?.length)reserveVacancies.add(code)
         else if(ids.length===rules[code]?.size)reserveVacancies.delete(code)
       }
+      if(summer&&leagues.has('RUS.4.4'))regionalApplications(cal,leagues,fields)
       if(russianPhases)nextRussianAutumn(cal,leagues,fields,y)
       if(feederPolicy(options.domesticPolicy)&&!summer)settleFeeders(cal,leagues,fields,y,rating)
       if(options.domesticPolicy==='selective-v9'&&!summer){settleCafPools(cal,leagues,fields,y,rating);settleTunisiaPools(cal,leagues,fields);settleAlgeriaPools(cal,leagues,fields,rating);settleTanzaniaPool(cal,leagues,fields,y,rating);settleSouthAfricaPools(cal,leagues,fields,rating)}

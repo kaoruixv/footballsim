@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Dated July Division A and B fields; January admissions and Tier 5 are held."""
+"""Build separate Russian openings from sporting projections and dated observations."""
 import csv,json,sys,hashlib
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
@@ -61,7 +61,10 @@ for region,(slug,title,count) in names.items():
  'sources':sorted({u for r in members for u in r['source_urls'].split(' | ')}),
  'note':'Dated amateur feeder pool. Regional sporting qualification offers a right to apply for professional status, not automatic promotion. Attestation and parent-team identity review remain required.'}
 assert len({c['id'] for f in fields.values() for c in f['clubs']})==106
-content=json.dumps({'2026-01-01':{},start:fields},ensure_ascii=False,indent=2,sort_keys=True)+'\n'
+from opening import assemble, JAN
+january=assemble(rows,fields)
+content=json.dumps({JAN:january,start:fields},ensure_ascii=False,indent=2,sort_keys=True)+'\n'
 if '--check' in sys.argv:assert OUT.read_text()==content
 else:OUT.write_text(content)
-print('PASS: 9 July fields / 106 unique rated identities; January and remaining feeder holds retained')
+for anchor,groups in [(JAN,january),(start,fields)]:
+ print(anchor, {tier:sum(len(f['clubs']) for f in groups.values() if f['tier']==tier) for tier in [3,4,5]})

@@ -152,7 +152,9 @@ export function resolveSelection(requested:Settings,start:Start,policy:Selection
   for(const [code,depth] of [['ENG.EFLTrophy',4],['NIR.LeagueCup',2],['POR.LeagueCup',2],['KOR.K34Championship',4],['KOR.Cup',4],['JPN.LeagueCup',3],['KSA.Cup',2],['KSA.Supercup',2]] as const)if(requested[code]){
     const host=code.split('.')[0];depths.set(host,Math.max(depths.get(host)??0,depth))
   }
-  if(requested['RUS.Cup']&&['RUS.3.gold','RUS.3.silver','RUS.4.1','RUS.4.2','RUS.4.3','RUS.4.4'].every(code=>rules[code]))depths.set('RUS',Math.max(depths.get('RUS')??0,4));
+  // Division A phases exchange clubs with four parallel summer fields.
+  // Keep the entire linked sporting boundary active on explicit selection.
+  if((requested['RUS.Cup']||(depths.get('RUS')??0)>=3)&&['RUS.3.gold','RUS.3.silver','RUS.4.1','RUS.4.2','RUS.4.3','RUS.4.4'].every(code=>rules[code]))depths.set('RUS',Math.max(depths.get('RUS')??0,4));
   for(const host of new Set(Object.keys(settings).map(c=>c.split('.')[0]))){
     if(host==='USA')continue // no shared sporting pyramid or automatic pool conversion
     const depth=depths.get(host)??0

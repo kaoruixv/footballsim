@@ -13,7 +13,12 @@ import { shuffle } from './match'
 import type { CupRule, Edition, Pack, Row, Start } from './types'
 
 type Template = { title:string; sources:string[]; names:string[]; date:string }
+export const russianShield='RUS.Supercup'
 const shields:Record<string,Template>={
+  [russianShield]:{
+    title:'Russian Super Cup',sources:['RUS.1','RUS.Cup'],
+    names:['Zenit St. Petersburg','FC Spartak Moskva'],date:'07-18'
+  },
   'ENG.Shield':{ title:'FA Community Shield',sources:['ENG.1','ENG.FA'],names:['Arsenal','Manchester City'],date:'08-16' },
   'GER.Supercup':{ title:'Franz Beckenbauer Supercup',sources:['GER.1','GER.Cup'],names:['Bayern München','Borussia Dortmund'],date:'08-22' },
   'ESP.Supercup':{ title:'Supercopa de España',sources:['ESP.1','ESP.Cup'],names:['FC Barcelona','Real Madrid','Real Sociedad','Atlético Madrid'],date:'01-06' }
@@ -133,8 +138,8 @@ function mtn8(cal:Calendar,p:Pack,year:number,current:Editions,previous:Editions
   return e
 }
 
-export function specialEntries(start:Start) {
-  return [...Object.entries(shields).map(([competition,t])=>({competition,title:t.title})),
+export function specialEntries(start:Start,expanded=false) {
+  return [...Object.entries(shields).filter(([id])=>expanded||id!==russianShield).map(([competition,t])=>({competition,title:t.title})),
     {competition:scottish,title:'Premier Sports Cup'}, {competition:russianCupCode,title:'Russian Cup'}].map(t=>({...t,season:season(start==='2026-01-01'?2025:2026),
       status:'generated' as const,tier:null,teams:0,results:0,elo:0,ties:0}))
 }
@@ -186,6 +191,11 @@ export function specialCup(cal:Calendar,p:Pack,year:number,current:Editions,prev
     e.complete=!!e.champion
     return e
   }
+  if(year===2025&&code===russianShield){
+    warning(e,'The 2025 Super Cup was decided before this start. Use the simulated league and Russian Cup for the next field.')
+    e.deferred=true
+    return e
+  }
   if (year===2025) {
     e.deferred=true
     warning(e,'Opening cup not reconstructed. Simulation begins next season.')
@@ -198,6 +208,11 @@ export function specialCup(cal:Calendar,p:Pack,year:number,current:Editions,prev
   const prior=table(previous.get(league)), winner=previous.get(cup)?.champion
   const ids=spain ? spanishSeeds(cal,year,current,previous) :
     july?named(cal,table(current.get(league)),t.names):[prior[0],winner && winner!==prior[0]?winner:prior[1]]
+  if(code===russianShield&&!july&&(!winner||!previous.get(league)?.complete)){
+    e.deferred=true
+    warning(e,'Awaiting the league champion and cup winner for the Russian Super Cup.')
+    return e
+  }
   if (!july && !winner) warning(e,'Missing previous cup result. League places used provisionally.')
   if (ids.length!==t.names.length || ids.some(id=>!id)) {
     e.deferred=true

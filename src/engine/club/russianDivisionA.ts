@@ -1,3 +1,5 @@
+import {exchangeWithRegions} from './russianRegions'
+import {russianOpeningOrder} from './domesticExpansion'
 import {editionKey,season,warning,type Calendar} from './calendar'
 import {schedule} from './domestic'
 import {standings,unique} from './formats'
@@ -14,30 +16,34 @@ export function russianPhaseExchange(gold:string[],silver:string[]){
   return {gold:[...gold.slice(0,6),...silver.slice(0,4)],silver:[...silver.slice(4),...gold.slice(6)]}
 }
 export function russianDivisionA(cal:Calendar,packs:Pack[],fields:Map<string,string[]>,rules:Record<string,LeagueRule>,year:number){
+  const restart=year===2025&&cal.input.start==='2026-01-01'
   const editions=russianA.map(code=>{
     const p=packs.find(p=>p.competition===code)!
     const ids=fields.get(code)!
     const e=cal.open(code,p.title,season(year),ids)
     e.field=ids.slice()
-    warning(e,'Projected Division A phases. Division B admissions and autumn survival ties remain held; First League exchange uses projected licences.')
+    warning(e,restart?'Spring sporting projection subject to January licences. The 2025 autumn ranking is fixed and only spring games are simulated.':
+      'Projected Division A. Sporting exchanges assume licences. Silver admissions depend on completed linked regional groups.')
     return e
   })
   const phase=(e:Edition,ids:string[],name:'autumn'|'spring',from:string,to:string)=>{
     const rule=rules[e.competition]
+    for(const id of ids)if(!e.clubs[id])cal.add(e,id)
     schedule(cal,e,ids,2,name,from,to)
     const fixtures=e.fixtures.filter(f=>f.stage===name)
     e.table=standings(ids,fixtures,{},rule,cal.input.seed,editionKey(e)+'/'+name)
     rememberTable(e,name,e.table)
     return fixtures.every(f=>!!f.score)
   }
-  const autumnDone=editions.map((e,i)=>phase(e,e.field!,'autumn',year+(i?'-07-18':'-07-19'),year+'-11-22'))
+  const autumnDone=restart?[]:editions.map((e,i)=>phase(e,e.field!,'autumn',year+(i?'-07-18':'-07-19'),year+'-11-22'))
   if(!autumnDone.every(Boolean))return editions
-  const swap=russianPhaseExchange(...editions.map(e=>e.table!.map(r=>r.club)) as [string[],string[]])
+  const swap=restart?{gold:editions[0].field!,silver:editions[1].field!}:russianPhaseExchange(...editions.map(e=>e.table!.map(r=>r.club)) as [string[],string[]])
   if(!swap)return editions
   const groups=[swap.gold,swap.silver]
+  if(!restart&&exchangeWithRegions(cal,editions[1],groups[1],fields,year)===false)return editions
   for(const [i,e] of editions.entries()){
     const target=editions[1-i].competition
-    for(const id of e.field!.filter(id=>!groups[i].includes(id)))e.movements.push({club:id,kind:i?'promotion':'relegation',target})
+    for(const id of e.field!.filter(id=>!groups[i].includes(id)&&!e.movements.some(m=>m.club===id)))e.movements.push({club:id,kind:i?'promotion':'relegation',target})
   }
   const springDone=editions.map((e,i)=>phase(e,groups[i],'spring',(year+1)+'-02-28',(year+1)+'-06-05'))
   if(springDone.every(Boolean)){
@@ -48,7 +54,7 @@ export function russianDivisionA(cal:Calendar,packs:Pack[],fields:Map<string,str
 }
 
 // The next autumn restarts with a further four-for-four exchange. Keep
-// summer Division B vacancies closed until the linked sporting/licence path exists.
+// the seasonal exchange separate from the November regional handoff.
 // RFU 2025/26 arts. 3.12–3.18: top two and a conditional third
 // place from the two phase rankings. A license failure can remove places;
 // future main-team licenses are assumed unless explicitly excluded.
@@ -82,9 +88,10 @@ export function nextRussianAutumn(cal:Calendar,leagues:Map<string,Edition>,field
       const owner=owners[id]
       return !!owner&&!!fields.get('RUS.1')?.includes(owner)
     }
-    const route=russianFirstLeagueCandidates(gold.phaseTables.autumn.map(r=>r.club),gold.table!.map(r=>r.club),eligible)
+    const route=russianFirstLeagueCandidates((gold.phaseTables.autumn?.map(r=>r.club)??russianOpeningOrder(gold.competition)),gold.table!.map(r=>r.club),eligible)
     const up=route.direct
     if(route.tie.length===2){
+      for(const id of route.tie)if(!gold.clubs[id])cal.add(gold,id)
       const game=cal.tie(gold,'first-league-promotion',route.tie[0],route.tie[1],(year+1)+'-06-19',2,false,undefined,(year+1)+'-06-23')
       if(!game){gold.complete=false;return}
       up.push(game.winner)

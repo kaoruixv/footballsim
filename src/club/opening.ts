@@ -131,6 +131,9 @@ export function cupRelease(start:Pack['start'],code:string,revision:Pack['fixtur
       games:[['2026-01-07','FC Barcelona','Athletic Club Bilbao'],['2026-01-08','Atlético Madrid','Real Madrid']]}
   }
   const july:Record<string,CupRelease>={
+    'RUS.Supercup':{knownBy:'2026-06-17',leagues:['RUS.1'],
+      source:'https://www.rfs.ru/news/224543',
+      games:[['2026-07-18','Zenit St. Petersburg','FC Spartak Moskva']]},
     'GER.Supercup':{knownBy:'2026-05-27',leagues:['GER.1'],
       source:'https://www.bundesliga.com/en/bundesliga/news/dfl-confirm-details-2026-franz-beckenbauer-supercup-bayern-munich-borussia-dortmund-37584',
       games:[['2026-08-22','Borussia Dortmund','Bayern München']]},

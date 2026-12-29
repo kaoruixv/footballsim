@@ -6,7 +6,7 @@ import uefaPriors from './uefaOpeningPriors.json'
 import type {LeagueRule,Start,Row} from './types'
 import type {Pack, Catalogue} from '../../club/contract'
 
-type Field={fixtures?:{date:string;home:string;away:string}[];conferences?:Record<string,string[]>;divisions?:Record<string,string[]>;code:string;title:string;associationName:string;season:string;tier:number|null;rule?:LeagueRule;clubs:{id:string;name:string;association:string}[];sources:string[];note:string;results?:Pack['results'];openingTable?:Partial<Row>[];openingChampion?:string;priors?:Record<string,number>}
+type Field={candidatesOnly?:boolean;autumn?:Partial<Row>[];fixtures?:{date:string;home:string;away:string}[];conferences?:Record<string,string[]>;divisions?:Record<string,string[]>;code:string;title:string;associationName:string;season:string;tier:number|null;rule?:LeagueRule;clubs:{id:string;name:string;association:string}[];sources:string[];note:string;results?:Pack['results'];openingTable?:Partial<Row>[];openingChampion?:string;priors?:Record<string,number>}
 const baseline=data as unknown as Record<Start,Record<string,Field>>
 const nzFields=nz.fields as unknown as Record<Start,Record<string,Field>>
 const russianFields=russianB as unknown as Record<Start,Record<string,Field>>
@@ -67,7 +67,8 @@ export function expansionPack(start:Start,code:string):Pack|undefined{
   if(!f)return southPack(start,code)
   const priors:Record<string,number>=f.priors??(start==='2026-07-01'?(uefaPriors as Record<string,Record<string,number>>)[code]??{}:{})
   return {competition:code,title:f.title,season:f.season,tier:f.tier,start,status:f.results?.length?'provisional_results':'retrospective_membership_only',
-    releaseReady:false,source:'reviewed research membership',rules:{sources:f.sources,note:f.note},
+    releaseReady:false,source:f.candidatesOnly?'regional candidates':start==='2026-01-01'&&code.startsWith('RUS.')?'sporting projection':'reviewed research membership',
+    rules:{sources:f.sources,note:f.note,...(f.candidatesOnly?{candidatesOnly:true}:{})},
     clubs:Object.fromEntries(f.clubs.map(c=>[c.id,{...c,elo:null,...(priors[c.id]!==undefined?{estimate:priors[c.id],expansionPrior:'peer-v1' as const}:{})}])),estimates:{...priors},results:structuredClone(f.results??[]),details:[]}
 }
 export function isFeederOnly(code:string){return Object.values(fields).some(anchor=>anchor[code]?.rule?.feederOnly)}
@@ -90,3 +91,9 @@ export function mlsGroups(start:Start,winter:boolean){
 export function mlsOpeningFixtures(start:Start){return fields[start]['USA.1'].fixtures??[]}
 
 export function northAmericanGroups(start:Start,code:string){return fields[start][code].conferences!}
+
+// The previous phase is a completed ranking, never a set of simulated scores.
+// Its outgoing clubs may not be present in the new pack.
+export function russianOpeningOrder(code:string){
+  return russianFields['2026-01-01'][code]?.autumn?.map(row=>row.club!)??[]
+}

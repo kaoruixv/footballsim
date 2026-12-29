@@ -53,7 +53,7 @@ async function globalPack(start:Start,code:string):Promise<Pack>{
   return {competition,season,title,tier,status,start,releaseReady:false,source:'simulation',rules:{},clubs,results:[],details:[],estimates:Object.fromEntries(Object.values(clubs).map(c=>[c.id,c.estimate!])),global:globalSnapshot(start),...(anchor?{continental:anchor}:{})};
 }
 function cupTemplates(start:Start,expanded=false) {
-  return [...cupEntries(start), ...(expanded?[...registryEntries(start),...afcCupEntries(start),...cafCupEntries(start),...southCups]:[]), ...(start==='2026-07-01'?[julyCup]:[])];
+  return [...cupEntries(start,expanded), ...(expanded?[...registryEntries(start),...afcCupEntries(start),...cafCupEntries(start),...southCups]:[]), ...(start==='2026-07-01'?[julyCup]:[])];
 }
 function generatedCup(start:Start, code:string):Pack | undefined {
   if(code==='RUS.Cup')return structuredClone(russianPack(start));

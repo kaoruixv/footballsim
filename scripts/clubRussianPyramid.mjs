@@ -5,6 +5,26 @@ const server=await createServer({optimizeDeps:{noDiscovery:true},server:{middlew
 try{
  const {reconcileRussianCup}=await server.ssrLoadModule('/src/club/russianPyramidCup.ts')
  const {validatePack}=await server.ssrLoadModule('/src/club/database.ts')
+ const anchors=JSON.parse(await readFile(new URL('../src/engine/club/russianDivisionB.json',import.meta.url)))
+ for(const [date,fields] of Object.entries(anchors)){
+   const all=Object.values(fields)
+   assert.equal(all.length,17)
+   const roster=all.flatMap(f=>f.clubs.map(c=>c.id))
+   assert.equal(new Set(roster).size,roster.length)
+   const jan=date==='2026-01-01'
+   assert.equal(roster.length,jan?181:187)
+   for(const f of all){
+     assert(f.clubs.every(c=>Number.isFinite(f.priors[c.id])))
+     assert((f.results??[]).every(game=>game.date<date))
+     assert.equal(Boolean(f.rule.feederOnly),f.tier===5)
+     if(f.candidatesOnly)assert(f.tier===5&&!f.results)
+     if(f.autumn){
+       assert(jan&&f.tier===3)
+       assert(f.autumn.every(r=>r.played===r.won+r.drawn+r.lost&&r.points===3*r.won+r.drawn))
+       assert.equal(f.autumn.reduce((v,r)=>v+r.gf-r.ga,0),0)
+     }
+   }
+ }
  const aliases=JSON.parse(await readFile(new URL('../src/engine/club/russianCupIdentities.json',import.meta.url)))
  assert.equal(Object.keys(aliases).length,61)
  assert.equal(new Set(Object.values(aliases).map(v=>v.id)).size,61)
@@ -35,7 +55,7 @@ try{
  const packs=await new ClubDatabase().load(jul,settings,undefined,false)
  assert.equal(new Set(packs.flatMap(p=>Object.keys(p.clubs))).size,58)
  for(const [i,code] of codes.entries()){
-  assert.equal(expansionPack('2026-01-01',code),undefined)
+  assert(expansionPack('2026-01-01',code).source==='sporting projection')
   assert.equal(expansionRules(jul)[code].size,sizes[i]);assert(!expansionRules(jul)[code].promotion)
   assert.equal(Object.keys(packs[i].estimates).length,sizes[i]);assert.equal(packs[i].results.length,[98,99,112,84][i])
  }
@@ -90,6 +110,87 @@ try{
  const originalFetch=globalThis.fetch
  globalThis.fetch=async url=>new Response(await readFile(new URL('../club-data/'+String(url).split('/clubs/')[1],import.meta.url)),{headers:{'Content-Type':'application/json'}})
  try{
+   for(const anchor of ['2026-01-01',jul]){
+     const sc='RUS.Supercup'
+     const {generatedEntries}=await server.ssrLoadModule('/src/club/database.ts')
+     assert(!generatedEntries(anchor).some(e=>e.competition===sc))
+     assert.equal(generatedEntries(anchor,true).filter(e=>e.competition===sc).length,1)
+     const shieldSettings=resolveSelection({[sc]:'detailed'},anchor)
+     assert(shieldSettings['RUS.Cup']&&shieldSettings['RUS.1'])
+     const shieldPacks=await new ClubDatabase().load(anchor,shieldSettings)
+     const draw=shieldPacks.find(p=>p.competition===sc)
+     if(anchor===jul){
+       assert.equal(draw.status,'published_draw')
+       assert.deepEqual(draw.scheduled.map(({date,home,away})=>[date,draw.clubs[home].name,draw.clubs[away].name]),
+         [['2026-07-18','Zenit St. Petersburg','FC Spartak Moskva']])
+       assert(!draw.results.length)
+     }else assert(!draw.scheduled)
+     const scState=create(shieldPacks,19,shieldSettings,{...options,russianCupDraw:'opening-field-v1'})
+     const scRun=apply(scState,{type:'advance',through:'2027-08-31'})
+     const shield=scRun.editions.find(e=>e.competition===sc&&e.season==='2026-27')
+     assert.equal(shield.fixtures.length,1)
+     const match=shield.fixtures[0]
+     assert(match.neutral&&match.date==='2026-07-18'&&shield.champion)
+     if(anchor===jul){
+       assert.equal(match.away,draw.scheduled[0].away)
+       assert.equal(match.home,draw.scheduled[0].home)
+     }else{
+       const prior=code=>scRun.editions.find(e=>e.competition===code&&e.season==='2025-26')
+       const top=prior('RUS.1').table.map(r=>r.club)
+       const winner=prior('RUS.Cup').champion
+       assert(winner&&match.home===top[0]&&match.away===(winner===top[0]?top[1]:winner))
+     }
+     console.log('PASS Super Cup fixed or derived entrants',anchor)
+     const viaA=resolveSelection({[aCodes[0]]:'detailed'},anchor)
+     assert([...aCodes,...codes].every(code=>['detailed','background'].includes(viaA[code])))
+     const config=resolveSelection(allSettings,anchor)
+     const linkedPacks=await new ClubDatabase().load(anchor,config,undefined,false)
+     const russian=linkedPacks.filter(p=>p.competition.startsWith('RUS.'))
+     const amateurs=russian.filter(p=>p.tier===5)
+     assert.equal(amateurs.length,11)
+     assert(amateurs.every(p=>config[p.competition]==='database-only'))
+     assert.equal(amateurs.filter(p=>!p.rules.candidatesOnly).length,anchor===jul?3:0)
+     const opening=create(linkedPacks,19,config,{...options,russianCupDraw:'opening-field-v1'})
+     const finish=apply(opening,{type:'advance',through:'2028-07-31'})
+     const earlier=apply(opening,{type:'advance',through:'2026-11-24'})
+     const replay=apply(earlier,{type:'advance',through:'2028-07-31'})
+     const linked=e=>[...aCodes,...codes].includes(e.competition)
+     assert.deepEqual(replay.editions.filter(linked),finish.editions.filter(linked))
+     for(const layer of ['RUS.3.gold','RUS.3.silver',...codes]){
+       const game=finish.editions.find(e=>e.competition===layer&&e.season.startsWith('2027'))
+       assert(game&&!game.deferred&&game.fixtures.length,layer)
+     }
+     if(anchor!==jul){
+       const g=finish.editions.find(e=>e.competition===aCodes[0]&&e.season==='2025-26')
+       assert.equal(g.fixtures.filter(f=>f.stage==='spring').length,90)
+       assert(g.fixtures.every(f=>f.date>=anchor))
+       assert.equal(g.phaseTables.autumn,undefined)
+       assert(russian.filter(p=>codes.includes(p.competition)).every(p=>!p.results.length))
+     }
+     for(const year of ['2026','2027']){
+       const b=finish.editions.filter(e=>codes.includes(e.competition)&&e.season===year)
+       assert.equal(b.length,4)
+       const promoted=finish.editions.filter(e=>e.competition.startsWith('RUS.5.')&&e.season===year)
+         .flatMap(e=>e.movements.filter(m=>codes.includes(m.target)))
+       if(anchor!==jul)assert.equal(promoted.length,0)
+       if(year==='2027'&&anchor===jul)assert(promoted.length>0&&promoted.length<=3)
+       const relegated=b.flatMap(e=>e.movements.filter(m=>m.target.startsWith('RUS.5.')))
+       assert.equal(promoted.length,relegated.length)
+       assert(!promoted.some(m=>relegated.some(r=>r.club===m.club)))
+       assert(b.every(e=>e.complete&&!e.deferred))
+       const up=b.flatMap(e=>e.movements.filter(m=>m.target===aCodes[1]))
+       assert.equal(up.length,4)
+       const a=finish.editions.find(e=>e.competition===aCodes[1]&&e.season.startsWith(year+'-'))
+       assert.equal(a.phaseTables.spring.length,10)
+       assert(up.every(m=>a.phaseTables.spring.some(r=>r.club===m.club)))
+       assert.equal(a.movements.filter(m=>codes.includes(m.target)).length,year==='2026'&&anchor===jul?2:4)
+       const next=finish.editions.filter(e=>codes.includes(e.competition)&&e.season===String(+year+1))
+       const ids=next.flatMap(e=>Object.keys(e.clubs))
+       assert.equal(ids.length,new Set(ids).size)
+       assert(!up.some(m=>ids.includes(m.club)))
+     }
+     console.log('PASS linked spring, regional and feeder replay',anchor)
+   }
    const allPacks=await new ClubDatabase().load(jul,resolved,undefined,false)
    assert(allPacks.find(p=>p.competition==='RUS.Cup').rules.pyramid)
    assert.equal(allPacks.filter(p=>feederCodes.includes(p.competition)).reduce((n,p)=>n+Object.keys(p.clubs).length,0),30)
@@ -107,7 +208,7 @@ try{
    assert(cup?.fixtures.some(f=>f.stage==='regions-qual-1')&&!cup.deferred,'projected Cup Regions field')
  }finally{globalThis.fetch=originalFetch}
  const {russianPyramidEntrants,russianProfessionalRegions,russianPyramidSenior}=await server.ssrLoadModule('/src/engine/club/russianCup.ts')
- // A controlled test uses the provisional Division A evidence without exposing it in the runtime catalogue.
+ // A controlled test uses the provisional Division A evidence independently of the runtime catalogue.
  const evidence=(await readFile(new URL('../research/russia160/membership-fields.csv',import.meta.url),'utf8')).split(/\r?\n/).slice(1).map(l=>l.split(',').slice(0,5))
  const prospective=russianProfessionalRegions.map(code=>({competition:code,clubs:Object.fromEntries(evidence.filter(([date,c,,,status])=>date===jul&&c===code&&['dated-field','declared-provisional'].includes(status)).map(([,,id,name])=>[id,{id,name,association:'RUS',elo:null}])),estimates:{}}))
  const old=JSON.parse(await readFile(new URL('../src/engine/club/russianCup-'+jul+'.json',import.meta.url)))
@@ -123,5 +224,5 @@ try{
  const missing=new Map(current);missing.delete('RUS.3.gold');assert.equal(russianPyramidEntrants(missing,clubs,{},plan,[],[],19,'2027-28'),undefined)
  assert.equal(russianPyramidEntrants(current,clubs,{},plan,[pro[0]],[],19,'2027-28'),undefined,'duplicate tier membership must defer')
  console.log('PASS future cup field: all eligible professional main teams, <=16 specific invitations, deterministic; missing or duplicate fields rejected')
- console.log('PASS July Division B: 58 rated clubs, all four groups, projected next season incl. Group 4 split; no unverified exchanges')
+ console.log('PASS July Division B: 58 rated clubs, all four groups, projected next season incl. Group 4 split; isolated groups retain membership')
 }finally{await server.close()}

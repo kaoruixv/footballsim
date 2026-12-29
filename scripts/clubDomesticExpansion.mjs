@@ -10,11 +10,11 @@ try {
   const {create,apply,leagueRulesFor,defaultDomesticVersion,clubEngine}=await server.ssrLoadModule('/src/engine/club/index.ts')
   const {finalStandings}=await server.ssrLoadModule('/src/engine/club/domesticSeason.ts')
   const jan='2026-01-01',jul='2026-07-01',code='PNG.1'
-  assert.equal(expansionEntries(jan).length,112)
+  assert.equal(expansionEntries(jan).length,129)
   assert.equal(expansionPack(jan,code),undefined)
   assert(!hasFormat(code,jan));assert(hasFormat(code,jul))
   assert.equal(expansionEntries(jul).find(e=>e.competition===code).teams,12)
-  assert.equal(expansionEntries(jul).length,93)
+  assert.equal(expansionEntries(jul).length,101)
   assert.deepEqual(generatedEntries(jul,true).filter(x=>['CHN.1','CHN.2','PNG.1'].includes(x.competition)).map(x=>x.competition).sort(),['CHN.1','CHN.2','PNG.1'])
   assert(!resolveSelection({'UEFA.cl':'background','UEFA.el':'background','UEFA.co':'background'},jul)[code])
   const settings=resolveSelection({[code]:'detailed'},jul)
