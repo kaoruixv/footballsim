@@ -794,6 +794,7 @@ export interface SimulationStream {
 }
 
 export interface TimelineState {
+  nationalCalendar?: {date:string; cutoff:string; calendarYear:number};
   nationalPolicy?:1|2;
   simulation?: SimulationStream;
   rankingHistory?: RankingSnapshot[];

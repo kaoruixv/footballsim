@@ -103,6 +103,8 @@ export const plan = [
   ["uefa-linked", "node", "scripts/clubUefa.mjs"],
   ["club-season-opening", "node", "scripts/clubSeasonOpening.mjs"],
   ["national-season-starts", "node", "scripts/nationalSeasonStarts.mjs"],
+  ["standalone-national-dates", "node", "scripts/standaloneNationalDates.mjs"],
+  ["standaloneNationalDatesBrowser", "node", "scripts/standaloneNationalDatesBrowser.mjs"],
   ["club-start-dates", "node", "scripts/clubStartDates.mjs"],
   ["historical-club", "node", "scripts/allHistoricalClubFixtures.mjs"],
   ["historical-national", "node", "scripts/strictHistoricalFixtures.mjs"],

@@ -7,12 +7,14 @@ import {processEventsUpToYear, simulateBackgroundYears, simulateCalendarYear} fr
 import {changeResult} from './matchChanges';
 import type {FixedResult} from './resultRules';
 import {runCommand} from './simulationContext';
+import {advanceDatedNational} from './standaloneNational';
 import {getAllTournamentMatches, runFullTournamentInstant, type FixtureCommand} from './simulator';
 import {activateNationalResults,applyFixture, recordEdition} from './timelineCommands';
 
 export type Simulation =
   | {kind:'fixtures'; command: Omit<FixtureCommand,'history'|'calendar'|'onProgress'|'firstUnplayed'>;sharedCalendar?:{cutoff?:string;date?:string}}
   | {kind:'edit'; id:string; result?:FixedResult; regenerate:boolean;sharedCalendar?:{cutoff?:string;date?:string}}
+  | {kind:'advance-date'; date:string}
   | {kind:'advance'; year:number}
   | {kind:'skip'; year:number}
   | {kind:'instant'; type:CompetitionType; hosts?:string|string[]; size?:TournamentSize|'AUTO';
@@ -26,8 +28,11 @@ export function simulateTimeline(input:TimelineState, job:Simulation):Outcome {
   let playedCount=0;
   let notice:string|undefined;
   let state:TimelineState;
-  if(job.kind==='fixtures'){
-    const shared=job.sharedCalendar;
+  if(job.kind==='advance-date'||input.nationalCalendar&&(job.kind==='advance'||job.kind==='skip')){
+    state=advanceDatedNational(input,job.kind==='advance-date'?job.date:job.year+'-01-01');
+  }else if(job.kind==='fixtures'){
+    const shared=job.sharedCalendar??input.nationalCalendar;
+    if(shared&&input.activeTournament?.historicalIncomplete)throw new Error('Incomplete historical fixtures are read-only.');
     const calendar:FixtureCommand['calendar']=shared?{
       through:'9998-12-31',
       dateFor:(t,m)=>{
@@ -41,11 +46,12 @@ export function simulateTimeline(input:TimelineState, job:Simulation):Outcome {
     state=runCommand(input,prev=>{
       if(job.kind==='edit'){
         const t=prev.activeTournament;
-        if(job.sharedCalendar&&t){
+        const shared=job.sharedCalendar??prev.nationalCalendar;
+        if(shared&&t){
           const fixture=getAllTournamentMatches(t).find(m=>m.id===job.id);
-          if(t.historicalIncomplete||fixture&&job.sharedCalendar.cutoff&&nationalFixtureDate(t,fixture)<job.sharedCalendar.cutoff)
+          if(t.historicalIncomplete||fixture&&shared.cutoff&&nationalFixtureDate(t,fixture)<shared.cutoff)
             throw new Error('Recorded pre-start and incomplete historical fixtures are read-only.');
-          const firstUnplayed=job.sharedCalendar.date??job.sharedCalendar.cutoff;
+          const firstUnplayed=shared.date??shared.cutoff;
           if(fixture&&firstUnplayed)return changeResult(prev,job.id,job.result,job.regenerate,
             {firstUnplayed,date:nationalFixtureDate(t,fixture)});
         }
@@ -60,6 +66,7 @@ export function simulateTimeline(input:TimelineState, job:Simulation):Outcome {
         const skipped=simulateBackgroundYears(prev,prev.currentYear,job.year-1);
         return activateNationalResults(processEventsUpToYear({...skipped,currentYear:job.year},job.year),(job.year+1)+'-01-01');
       }
+      if(prev.nationalCalendar)throw new Error('Open an existing competition on the national calendar.');
       const world=processEventsUpToYear(prev,prev.currentYear);
       const recent=world.tournaments.slice(-4).map(t=>t.hostId);
       const result=runFullTournamentInstant(world.currentYear,job.type,world.nations,world.settings,

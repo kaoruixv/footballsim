@@ -3,6 +3,7 @@ import { MAX_TIMELINE_YEAR } from '../data/timelineYears';
 import type {CustomTournamentTemplate as Template, TimelineState, Tournament, Match, TournamentGroup} from '../types';
 import {COMPETITION_META,getEffectiveConfederation} from '../engine/simulator';
 import {day} from '../engine/dateMath';
+import {isCalendarDate,isNationalStartDate,lastNationalDate} from '../engine/nationalCalendarDate';
 
 const confs=['UEFA','AFC','CONCACAF','CONMEBOL','CAF','OFC'];
 const fields=[4,8,12,16,24,32,48,64,96,128];
@@ -54,6 +55,11 @@ function drawMode(mode:string){
 export function validateTimeline(s:TimelineState,known:(t:Tournament)=>boolean=()=>false){
   check(object(s)&&text(s.scenarioId)&&text(s.scenarioName)&&year(s.currentYear),'scenario or year');
   check((s.startYear==null||year(s.startYear))&&(s.lastDriftYear==null||year(s.lastDriftYear)),'start or drift year');
+  if(s.nationalCalendar!==undefined){
+    const c=s.nationalCalendar;
+    check(object(c)&&isNationalStartDate(c.cutoff)&&isCalendarDate(c.date)&&c.date>=c.cutoff&&c.date<=lastNationalDate&&
+      c.calendarYear===s.currentYear&&Number(c.date.slice(0,4))===s.currentYear,'national calendar cursor');
+  }
   check(object(s.nations)&&Object.keys(s.nations).length,'nation list');
   const team=(id:string)=>text(id)&&Object.hasOwn(s.nations,id);
   const teams=(ids:string[])=>Array.isArray(ids)&&ids.every(team);

@@ -1,4 +1,5 @@
 import { MAX_TIMELINE_YEAR } from '../data/timelineYears';
+import {isCalendarDate,lastNationalDate} from '../engine/nationalCalendarDate';
 import {ThemeToggle} from './ThemeToggle';
 import React, { useState } from 'react';
 import {
@@ -32,6 +33,7 @@ interface TopBarProps {
   homeLabel?:string;
   onOpenScenarios?: () => void;
   onChangeYear: (newYear: number) => void;
+  onChangeDate?: (date:string) => void;
   onJumpToNextEvent?: () => void;
   onSimDecade: () => void;
   onContinueAction?: () => void;
@@ -44,19 +46,24 @@ export const TopBar: React.FC<TopBarProps> = ({
   activeScreen,
   onOpenStartPage, homeLabel="Return to Starting Page",
   onOpenScenarios,
-  onChangeYear,
+  onChangeYear, onChangeDate,
   onJumpToNextEvent,
   onSimDecade,
   onContinueAction,
   continueLabel,
   saveButton, timelineName,
 }) => {
+  const date=onChangeDate&&state.nationalCalendar?.date;
   const [editingYear, setEditingYear] = useState(false);
   const [yearInput, setYearInput] = useState(String(state.currentYear));
   const bulk=continueLabel?.startsWith('Sim all');
   const activeNationsCount = Object.values(state.nations).filter((n) => n.active).length;
 
   const commitYear = () => {
+    if(date){
+      if(isCalendarDate(yearInput)&&yearInput>=date&&yearInput<=lastNationalDate)onChangeDate?.(yearInput);
+      setEditingYear(false);return;
+    }
     const parsed = Number(yearInput);
     if (Number.isInteger(parsed) && parsed >= 1904 && parsed <= MAX_TIMELINE_YEAR) {
       onChangeYear(parsed);
@@ -81,11 +88,11 @@ export const TopBar: React.FC<TopBarProps> = ({
     </div>
     <div className="time-actions">
       {editingYear?<form onSubmit={e=>{e.preventDefault();commitYear()}}>
-        <input aria-label="Timeline year" type="number" min={1904} max={MAX_TIMELINE_YEAR} autoFocus value={yearInput}
+        <input aria-label={date?"Timeline date":"Timeline year"} type={date?"date":"number"} min={date||1904} max={date?lastNationalDate:MAX_TIMELINE_YEAR} autoFocus value={yearInput}
           onKeyDown={e=>{if(e.key==='Escape'){setEditingYear(false);requestAnimationFrame(()=>document.querySelector<HTMLElement>('.year-btn')?.focus())}}} onChange={e=>setYearInput(e.target.value)}/>
-        <button className="fm-btn" aria-label="Apply year" title="Apply year"><Check size={16}/></button>
-      </form>:<button className="fm-btn year-btn" aria-label={'Jump to year · '+state.currentYear} title="Jump to year" onClick={()=>{setYearInput(String(state.currentYear));setEditingYear(true)}}>
-        {state.currentYear} <Edit3 size={13}/>
+        <button className="fm-btn" aria-label={date?"Apply date":"Apply year"} title={date?"Apply date":"Apply year"}><Check size={16}/></button>
+      </form>:<button className="fm-btn year-btn" aria-label={date?'Jump to date · '+date:'Jump to year · '+state.currentYear} title={date?'Advance to date':'Jump to year'} onClick={()=>{setYearInput(date||String(state.currentYear));setEditingYear(true)}}>
+        {date||state.currentYear} <Edit3 size={13}/>
       </button>}
       {onJumpToNextEvent&&<button className="fm-btn" title="Advance to the next scheduled event" onClick={onJumpToNextEvent}>Next event</button>}
       <button className="fm-btn" title="Simulate next 12 years automatically" aria-label="Fast-forward 12 years" disabled={state.currentYear>=MAX_TIMELINE_YEAR} onClick={onSimDecade}>

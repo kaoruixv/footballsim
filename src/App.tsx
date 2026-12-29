@@ -1,4 +1,8 @@
 import {nationalFixtureDate} from './engine/nationalFixtureDates';
+import {startDatedNational,nextDatedNationalEvent} from './engine/standaloneNational';
+import {day} from './engine/dateMath';
+import {isCalendarDate,lastNationalDate} from './engine/nationalCalendarDate';
+import {prepareSelections} from './data/selectionSource';
 import {Workshop} from './workshop/Entry'
 import {runSimulation,warmSimulation} from './engine/timelineClient';
 import type {Simulation} from './engine/timelineTasks';
@@ -244,6 +248,22 @@ export default function App({useSession=useTimeline,shared}:AppProps={}) {
     showToast(`Started custom timeline in ${clamped}`);
   };
 
+  const handleLaunchDated = async (date:string,settings:SimSettings) => {
+    try{
+      await prepareSelections();
+      const base=startDatedNational(date,settings);
+      base.customTemplates=state.customTemplates??loadGlobalCustomTemplates();
+      if(!await timeline.launch(base))return;
+      setShowStartPage(false);setLatestHostVote(null);setActiveScreen('TOURNAMENT');
+      showToast(`Started national calendar on ${date}`);
+    }catch(error){showToast(error instanceof Error?error.message:String(error));}
+  };
+  const handleChangeDate = async (date:string) => {
+    const current=state.nationalCalendar?.date;
+    if(!current||!isCalendarDate(date)||date<=current||date>lastNationalDate)return;
+    await perform({kind:'advance-date',date});
+  };
+
   const handleChangeYear = async (year:number) => {
     if(!Number.isInteger(year)||year<1904||year>MAX_TIMELINE_YEAR||year===state.currentYear) return;
     if(shared){
@@ -251,6 +271,7 @@ export default function App({useSession=useTimeline,shared}:AppProps={}) {
       else showToast('Branch your shared save before changing its starting date.');
       return;
     }
+    if(state.nationalCalendar&&year>state.currentYear){await handleChangeDate(year+'-01-01');return;}
     if(year>state.currentYear){
       if(!window.confirm(`Advance to ${year}? Keep the current world and tournaments. Apply calendar events and annual rating changes. Enabled competitions will be skipped.`)) return;
       await perform({kind:'skip',year});
@@ -299,10 +320,10 @@ export default function App({useSession=useTimeline,shared}:AppProps={}) {
     drawMode: DrawMode = 'SEEDED_POTS',
     guestIds?: string[]
   ) => {
-    if(shared){
+    if(shared||state.nationalCalendar){
       const existing=state.ongoingTournaments?.find(o=>o.type===type&&o.status!=='FINISHED'&&!o.historicalIncomplete);
       if(existing)handleResumeOngoingTournament(existing.id);
-      else showToast('Use an open competition from the shared national calendar. Recorded editions cannot be restarted.');
+      else showToast('Use an open competition from the national calendar. Recorded editions cannot be restarted.');
       return;
     }
     setState((prev) => {
@@ -331,7 +352,7 @@ export default function App({useSession=useTimeline,shared}:AppProps={}) {
     drawMode: DrawMode = 'SEEDED_POTS',
     guestIds?: string[]
   ) => {
-    if(shared){showToast('Open the existing competition and simulate its remaining fixtures.');return;}
+    if(shared||state.nationalCalendar){showToast('Open the existing competition and simulate its remaining fixtures.');return;}
     void perform({kind:'instant',type,hosts:hostIdOrIds,size,qualifying:withQualifications,
       vote:hostVote,draw:drawMode,guests:guestIds});
   };
@@ -343,6 +364,11 @@ export default function App({useSession=useTimeline,shared}:AppProps={}) {
   };
 
   const handleJumpToNextEvent = async () => {
+    if(state.nationalCalendar){
+      const next=nextDatedNationalEvent(state);
+      if(next)await handleChangeDate(next);else showToast('No future scheduled national event.');
+      return;
+    }
     const maxSearch = Math.min(MAX_TIMELINE_YEAR, state.currentYear + 20);
     let targetY: number | null = null;
     for (let y = state.currentYear + 1; y <= maxSearch; y++) {
@@ -460,6 +486,7 @@ export default function App({useSession=useTimeline,shared}:AppProps={}) {
     setState((prev) => {
       const target = (prev.ongoingTournaments ?? []).find((o) => o.id === tournamentId);
       if (!target) return prev;
+      if(prev.nationalCalendar&&target.historicalIncomplete){showToast('This historical competition has unresolved results and is read-only.');return prev;}
       showToast('Resumed '+target.name);
       const remaining = (prev.ongoingTournaments ?? []).filter((o) => o.id !== tournamentId);
       const parkedActive = prev.activeTournament
@@ -483,6 +510,7 @@ export default function App({useSession=useTimeline,shared}:AppProps={}) {
           (!activity.customTemplateId || o.customTemplateId === activity.customTemplateId)
       );
       if (existing) {
+        if(prev.nationalCalendar&&existing.historicalIncomplete){showToast('This historical competition has unresolved results and is read-only.');return prev;}
         const remaining = (prev.ongoingTournaments ?? []).filter((o) => o.id !== existing.id);
         return {
           ...prev,
@@ -494,6 +522,7 @@ export default function App({useSession=useTimeline,shared}:AppProps={}) {
         showToast('Advance the shared calendar to open this competition.');
         return prev;
       }
+      if(prev.nationalCalendar){showToast('Only open competitions can be resumed on the national calendar.');return prev;}
       const withEvents = processEventsUpToYear(prev, prev.currentYear);
 
       if (activity.type === 'CUSTOM' && activity.customTemplateId) {
@@ -582,8 +611,8 @@ export default function App({useSession=useTimeline,shared}:AppProps={}) {
   const handleOverrideMatch=async(id:string,result?:FixedResult,regenerate=false)=>{
     const edition=state.activeTournament;
     const fixture=edition&&getAllTournamentMatches(edition).find(m=>m.id===id);
-    if(shared&&edition&&fixture){
-      const cutoff=shared.club?.national?.historicalCutoff;
+    if((shared||state.nationalCalendar)&&edition&&fixture){
+      const cutoff=shared?.club?.national?.historicalCutoff??state.nationalCalendar?.cutoff;
       if(cutoff&&nationalFixtureDate(edition,fixture)<cutoff){
         showToast('Recorded pre-start fixtures are read-only.');return false;
       }
@@ -832,6 +861,7 @@ export default function App({useSession=useTimeline,shared}:AppProps={}) {
   ) => {
     if(['ACTIVE','DONE'].includes(state.activeTournament?.playoffPhase??'')) return showToast('Qualifying is locked after the playoff draw.');
     const fixtures=state.activeTournament?.qualificationZones?.[zoneIndex]?.groups.filter((_,i)=>[slotA,slotB].some(slot=>slot.kind==='GROUP'&&slot.groupIndex===i))?.flatMap(g=>g.matches)??[];
+    if(state.nationalCalendar&&state.activeTournament&&fixtures.some(m=>nationalFixtureDate(state.activeTournament!,m)<state.nationalCalendar!.cutoff)) return showToast('Recorded pre-start fixtures are read-only.');
     if(fixtures.some(m=>m.played)&&!window.confirm(resetPreview(fixtures))) return;
     let swappedMsg: string | null = null;
     setState((prev) => {
@@ -857,6 +887,7 @@ export default function App({useSession=useTimeline,shared}:AppProps={}) {
   const handleRedrawQualZone = (zoneIndex: number) => {
     if(['ACTIVE','DONE'].includes(state.activeTournament?.playoffPhase??'')) return showToast('Qualifying is locked after the playoff draw.');
     const fixtures=state.activeTournament?.qualificationZones?.[zoneIndex]?.groups?.flatMap(g=>g.matches)??[];
+    if(state.nationalCalendar&&state.activeTournament&&fixtures.some(m=>nationalFixtureDate(state.activeTournament!,m)<state.nationalCalendar!.cutoff)) return showToast('Recorded pre-start fixtures are read-only.');
     if(fixtures.some(m=>m.played)&&!window.confirm(resetPreview(fixtures))) return;
     let redrawMsg: string | null = null;
     setState((prev) => {
@@ -892,6 +923,7 @@ export default function App({useSession=useTimeline,shared}:AppProps={}) {
     nationIdB: string
   ) => {
     const fixtures=state.activeTournament?.groups.filter((_,i)=>[groupIdxA,groupIdxB].includes(i))?.flatMap(g=>g.matches)??[];
+    if(state.nationalCalendar&&state.activeTournament&&fixtures.some(m=>nationalFixtureDate(state.activeTournament!,m)<state.nationalCalendar!.cutoff)) return showToast('Recorded pre-start fixtures are read-only.');
     if(fixtures.some(m=>m.played)&&!window.confirm(resetPreview(fixtures))) return;
     let swappedMsg: string | null = null;
     setState((prev) => {
@@ -912,6 +944,7 @@ export default function App({useSession=useTimeline,shared}:AppProps={}) {
 
   const handleRedrawFinalsGroups = () => {
     const fixtures=state.activeTournament?.groups?.flatMap(g=>g.matches)??[];
+    if(state.nationalCalendar&&state.activeTournament&&fixtures.some(m=>nationalFixtureDate(state.activeTournament!,m)<state.nationalCalendar!.cutoff)) return showToast('Recorded pre-start fixtures are read-only.');
     if(fixtures.some(m=>m.played)&&!window.confirm(resetPreview(fixtures))) return;
     let redrawMsg: string | null = null;
     setState((prev) => {
@@ -977,6 +1010,9 @@ export default function App({useSession=useTimeline,shared}:AppProps={}) {
       continueAction = handleFinishTournament;
       continueLabel = 'Record tournament';
     }
+  } else if(state.nationalCalendar&&state.nationalCalendar.date<lastNationalDate){
+    continueAction=()=>void handleChangeDate(day(state.nationalCalendar!.date,1));
+    continueLabel='Play 1 day';
   } else if(state.currentYear<MAX_TIMELINE_YEAR){
     continueAction = () => handleAdvanceYear(1);
     continueLabel = 'Play 1 year';
@@ -995,6 +1031,7 @@ export default function App({useSession=useTimeline,shared}:AppProps={}) {
           onContinueExisting={() => setShowStartPage(false)}
           onLaunchScenario={handleSelectScenario}
           onLaunchCustomYear={handleStartCustomYear}
+          onLaunchDated={handleLaunchDated}
           onImportJson={handleImportJson}
           onOpenUpdateLogs={() => setShowUpdateLog(true)}
           hasUnreadUpdates={hasUnreadUpdates}
@@ -1050,14 +1087,14 @@ export default function App({useSession=useTimeline,shared}:AppProps={}) {
           <div className="sheet">
             <div className="sheet-title"><h2>Leave {state.activeTournament.name}?</h2></div>
             <div className="sheet-body text-sm">
-              <p>Park to resume later. Abandon to keep played matches and rating changes in Archive Games without awarding a trophy.</p>
+              <p>{state.nationalCalendar?'Park to resume later. Dated competitions retain their calendar results.':'Park to resume later. Abandon to keep played matches and rating changes in Archive Games without awarding a trophy.'}</p>
               <div className="flex flex-wrap gap-2">
                 <button className="fm-btn" onClick={()=>{setReviewExit(false);handleParkTournament()}}>Park to Calendar</button>
-                <button className="fm-btn" onClick={()=>{setReviewExit(false);setState(abandonWithRecord(state))}}>Abandon and keep record</button>
+                {!state.nationalCalendar&&<button className="fm-btn" onClick={()=>{setReviewExit(false);setState(abandonWithRecord(state))}}>Abandon and keep record</button>}
               </div>
-              <p>{resetPreview(getAllTournamentMatches(state.activeTournament))}</p>
+              {!state.nationalCalendar&&<p>{resetPreview(getAllTournamentMatches(state.activeTournament))}</p>}
               <div className="flex flex-wrap gap-2">
-                <button className="fm-btn text-rose-ink" onClick={()=>{setReviewExit(false);setState(rollbackTournament(state));showToast('Tournament rolled back.')}}>Roll back tournament</button>
+                {!state.nationalCalendar&&<button className="fm-btn text-rose-ink" onClick={()=>{setReviewExit(false);setState(rollbackTournament(state));showToast('Tournament rolled back.')}}>Roll back tournament</button>}
                 <button data-initial-focus className="fm-btn fm-btn-primary" onClick={()=>setReviewExit(false)}>Keep playing</button>
               </div>
             </div>
@@ -1072,8 +1109,9 @@ export default function App({useSession=useTimeline,shared}:AppProps={}) {
           homeLabel={shared?"Return to clubs":undefined}
           onOpenScenarios={shared?undefined:()=>setScenarioModalOpen(true)}
           onChangeYear={handleChangeYear}
+          onChangeDate={state.nationalCalendar?handleChangeDate:undefined}
           onJumpToNextEvent={handleJumpToNextEvent}
-          onSimDecade={()=>shared?shared.advance(Math.min(MAX_TIMELINE_YEAR,state.currentYear+12)):setPreview(true)}
+          onSimDecade={()=>shared?shared.advance(Math.min(MAX_TIMELINE_YEAR,state.currentYear+12)):state.nationalCalendar?void handleAdvanceYear(12):setPreview(true)}
           onContinueAction={continueAction}
           continueLabel={continueLabel}
           saveButton={timeline.trigger}
@@ -1089,7 +1127,7 @@ export default function App({useSession=useTimeline,shared}:AppProps={}) {
           {activeScreen === 'TOURNAMENT' && (
             <TournamentView
               state={state}
-              sharedCutoff={shared?.club?.national?.historicalCutoff}
+              sharedCutoff={shared?.club?.national?.historicalCutoff??state.nationalCalendar?.cutoff}
               onStartTournament={handleStartTournament}
               onInstantTournament={handleInstantTournament}
               onAdvanceYear={handleAdvanceYear}

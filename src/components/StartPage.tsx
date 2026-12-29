@@ -4,6 +4,7 @@ import {Workshop} from '../workshop/Entry'
 import {deferredView} from './deferredView';
 import {MatchModel} from './MatchModel';
 import { MAX_TIMELINE_YEAR } from '../data/timelineYears';
+import {firstStartDate,lastStartDate,isNationalStartDate} from '../engine/nationalCalendarDate';
 import {HelpText} from './FeatureHelp';
 import {Brand,PitchArt} from './Brand';
 import {ThemeToggle} from './ThemeToggle';
@@ -46,6 +47,7 @@ interface StartPageProps {
   hasSavedSession: boolean;
   onContinueExisting: () => void;
   onLaunchScenario: (preset: ScenarioPreset, settings: SimSettings) => void;
+  onLaunchDated: (date:string,settings:SimSettings)=>void;
   onLaunchCustomYear: (
     year: number,
     all211Immediate: boolean,
@@ -108,7 +110,7 @@ export const StartPage: React.FC<StartPageProps> = ({
   hasSavedSession,
   onContinueExisting,
   onLaunchScenario,
-  onLaunchCustomYear,
+  onLaunchCustomYear, onLaunchDated,
   onImportJson,
   onOpenUpdateLogs,
   hasUnreadUpdates, showSummary, onLater, onMarkRead,
@@ -119,7 +121,8 @@ export const StartPage: React.FC<StartPageProps> = ({
   const [clubs,setClubs]=useState(initialMode==='clubs'||initialMode==='combined');
   const [combined,setCombined]=useState(initialMode==='combined');
   function rememberMode(mode:string){try{sessionStorage.setItem('chronicle_pitch_launcher_mode',mode)}catch{/* storage can be disabled */}}
-  const [launchMode, setLaunchMode] = useState<'CUSTOM' | 'PRESET'>('CUSTOM');
+  const [launchMode, setLaunchMode] = useState<'CUSTOM' | 'PRESET' | 'DATE'>('CUSTOM');
+  const [startDate,setStartDate]=useState('2026-07-01');
   const [customYear, setCustomYear] = useState<number>(2026);
   const [all211Immediate, setAll211Immediate] = useState<boolean>(false);
   const [selectedPresetId, setSelectedPresetId] = useState<string>(
@@ -129,6 +132,8 @@ export const StartPage: React.FC<StartPageProps> = ({
 
   const clampedYear = Math.max(1904, Math.min(2027, Math.trunc(customYear) || 2026));
   const effectiveAll211 = clampedYear >= 1993 && all211Immediate;
+  const dateValid=isNationalStartDate(startDate);
+  const dateYear=dateValid?Number(startDate.slice(0,4)):2026;
 
   const selectedPreset = useMemo(
     () =>
@@ -137,12 +142,14 @@ export const StartPage: React.FC<StartPageProps> = ({
     [selectedPresetId]
   );
 
+  const launchLabel=launchMode==='DATE'?startDate:launchMode==='PRESET'?selectedPreset.startYear:clampedYear;
+
   const previewData = useMemo(() => {
     const previewState = createCustomYearState(
-      launchMode === 'CUSTOM' ? clampedYear : selectedPreset.startYear,
+      launchMode === 'DATE' ? dateYear : launchMode === 'CUSTOM' ? clampedYear : selectedPreset.startYear,
       {
         all211Immediate:
-          launchMode === 'CUSTOM'
+          launchMode === 'DATE' ? false : launchMode === 'CUSTOM'
             ? effectiveAll211
             : Boolean(selectedPreset.useAllFifaNations),
       }
@@ -160,7 +167,7 @@ export const StartPage: React.FC<StartPageProps> = ({
       byConf[n.confederation] = (byConf[n.confederation] ?? 0) + 1;
     }
     return { count: active.length, byConf };
-  }, [launchMode, clampedYear, all211Immediate, selectedPreset]);
+  }, [launchMode, clampedYear, all211Immediate, selectedPreset,dateYear]);
 
   const updateSetting = <K extends keyof SimSettings>(
     key: K,
@@ -180,6 +187,7 @@ export const StartPage: React.FC<StartPageProps> = ({
   };
 
   const handleLaunch = () => {
+    if(launchMode==='DATE'){if(dateValid)onLaunchDated(startDate,settings);return;}
     if (launchMode === 'PRESET') {
       onLaunchScenario(selectedPreset, settings);
     } else {
@@ -250,9 +258,9 @@ export const StartPage: React.FC<StartPageProps> = ({
           <div>
             <small>National teams</small>
             <h1 tabIndex={-1}>{launchMode==='PRESET'?selectedPreset.name:'Start an international timeline'}</h1>
-            <p>{previewData.count} active nations · {launchMode==='PRESET'?selectedPreset.startYear:clampedYear}</p>
+            <p>{previewData.count} active nations · {launchLabel}</p>
             <p className="mt-2">Choose a tournament, play individual fixtures or simulate whole seasons.</p>
-            <button onClick={handleLaunch}><Play size={16} fill="currentColor"/>Launch {launchMode==='PRESET'?selectedPreset.startYear:clampedYear} Simulation</button>
+            <button onClick={handleLaunch} disabled={launchMode==='DATE'&&!dateValid}><Play size={16} fill="currentColor"/>Launch {launchLabel} Simulation</button>
           </div>
         </section>
 
@@ -267,7 +275,7 @@ export const StartPage: React.FC<StartPageProps> = ({
                     Your timeline
                   </span>
                   <span className="rounded bg-inset px-2 py-0.5 font-mono-num text-[11px] font-bold text-amber-ink">
-                    Year {existingState.currentYear}
+                    {existingState.nationalCalendar?.date??`Year ${existingState.currentYear}`}
                   </span>
                   {existingState.activeTournament && (
                     <span className="rounded bg-accent/25 px-2 py-0.5 text-[10px] font-bold text-accent-ink">
@@ -306,6 +314,10 @@ export const StartPage: React.FC<StartPageProps> = ({
                   Starting era
                 </div>
                 <div className="flex gap-1 rounded bg-canvas p-0.5">
+                  <button type="button" aria-pressed={launchMode==='DATE'} onClick={()=>setLaunchMode('DATE')}
+                    className={`rounded px-2.5 py-1 text-[11px] font-bold transition ${launchMode==='DATE'?'bg-accent text-white':'text-muted hover:text-heading'}`}>
+                    Start Date
+                  </button>
                   <button
                     type="button"
                     aria-pressed={launchMode==='CUSTOM'} onClick={() => setLaunchMode('CUSTOM')}
@@ -331,7 +343,17 @@ export const StartPage: React.FC<StartPageProps> = ({
                 </div>
               </div>
 
-              {launchMode === 'CUSTOM' ? (
+              {launchMode === 'DATE' ? (
+                <div className="space-y-3">
+                  <h3 className="text-sm font-bold text-heading">Choose an exact starting date</h3>
+                  <div className="flex flex-wrap items-center gap-3 rounded-md border border-line bg-inset p-3">
+                    <label className="text-xs font-bold" htmlFor="national-start-date">Start date</label>
+                    <input className="fm-control" id="national-start-date" type="date" min={firstStartDate} max={lastStartDate} required value={startDate} onChange={e=>setStartDate(e.target.value)}/>
+                  </div>
+                  <p className="text-xs text-muted">Known results before this date are replayed. Missing results remain unresolved and simulation settings apply from the chosen date onward.</p>
+                  {!dateValid&&<p role="alert" className="text-sm text-rose-ink">Choose a date from {firstStartDate} to {lastStartDate}.</p>}
+                </div>
+              ) : launchMode === 'CUSTOM' ? (
                 <div className="space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
@@ -963,7 +985,7 @@ export const StartPage: React.FC<StartPageProps> = ({
               <div className="text-xs font-bold text-heading">
                 {launchMode === 'PRESET'
                   ? `${selectedPreset.name} (${selectedPreset.startYear})`
-                  : `Custom ${clampedYear} Timeline${effectiveAll211 ? ' · All 211 Nations' : ''}`}
+                  : launchMode==='DATE'?`National calendar · ${startDate}`:`Custom ${clampedYear} Timeline${effectiveAll211 ? ' · All 211 Nations' : ''}`}
               </div>
               <div className="text-[11px] text-muted">
                 {previewData.count} active nations · {(settings.disabledCompetitions??[]).length} competitions hidden
@@ -974,12 +996,13 @@ export const StartPage: React.FC<StartPageProps> = ({
           <button
             type="button"
             onClick={handleLaunch}
+            disabled={launchMode==='DATE'&&!dateValid}
             className="inline-flex items-center gap-2 rounded-md bg-accent px-6 py-2.5 text-sm font-extrabold text-white shadow-sm transition hover:bg-accent-hover"
           >
             <Play className="h-4 w-4 fill-current" />
             <span>
               Launch{' '}
-              {launchMode === 'PRESET' ? selectedPreset.startYear : clampedYear}{' '}
+              {launchLabel}{' '}
               Simulation
             </span>
           </button>
