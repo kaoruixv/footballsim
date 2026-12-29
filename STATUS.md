@@ -1,5 +1,11 @@
 # Current project status (short handoff)
 
+## 1.5.3 standings integration · 2026-12-29
+
+- Integrated `64284608` as `05e62096` on the actual 1.5.3 release candidate `c6e25fe5` (`codex/qa-impact-scope`): fixed projected relegation shading and legend, wider linked competition modal, non-wrapping numeric cells, and a clear deferred standings message. Original isolated source passed both-anchor Spain table checks, build and crest SSR; browser was blocked by localhost EPERM. January Primera RFEF remains dependent on verified opening results.
+- The earlier 44/44 receipt `../qa-club-elo-table/browser-dsd6Sf` is for `c6e25fe5`, not this changed application tree. No further QA run at user request; existing release receipt/verification guards unchanged. No deployment or push. Separate start-date feature not merged.
+
+
 ## Impact-based release QA · 2026-12-29
 
 - Host receipt `../qa-club-elo-table/browser-POxDiK` for `f61ead6c` finished 43/44; all gates after `clubBrowser` passed. `clubBrowser` timed out at the German Cup heading because the reputation-based default now opens a linked league. The test explicitly selects `GER.Cup` after initialization and retains all original rollover/history checks. Only the corrected gate must rerun; receipt regression verifies reuse across this isolated direct-parent test correction, with unchanged application/build/plan and other existing guards. Host retry remains pending; no deployment.
