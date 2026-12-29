@@ -28,6 +28,9 @@ function openYear(world:TimelineState,year:number,strictHistory=false) {
   for(const activity of calendarPlan(next,year,true)){
     if(activity.reason&&!activity.reason.startsWith('included in '))continue;
     if(activity.type==='CUSTOM')continue;
+    // The recorded 2026 World Cup begins with the finals draw. An unresolved
+    // 2025 qualifying edition would block that draw when January opens.
+    if(strictHistory&&activity.type==='WORLD_CUP'&&activity.finalsYear===2026&&activity.phase==='QUALIFYING')continue;
     if(activity.type==='GOLD_CUP'&&activity.finalsYear>=2027&&next.settings.enableConcacafNationsLeague)continue;
     const edition=withWorld(next,()=>createEdition({
       year:activity.finalsYear,type:activity.type,nations:next.nations,settings:next.settings,
@@ -171,7 +174,7 @@ export function advanceCombinedNational(state:CombinedNational,from:string,to:st
 }
 
 export function startCombinedNational(anchor:string,start:string,seed:number,enableCnl=false):CombinedNational {
-  const year=Number(anchor.slice(0,4));
+  const year=Number((start<anchor?start:anchor).slice(0,4));
   const world=startTimeline(()=>{const state=createCustomYearState(year);return enableCnl?{...state,settings:{...state.settings,enableConcacafNationsLeague:true}}:state},seed);
   const state=advanceCombinedNational({world,qualificationDrawPolicy:'seeded-v1',historicalCutoff:start},year+'-01-01',start,true,start);
   // A missing historical result leaves the qualification/bracket unresolved.

@@ -1,4 +1,4 @@
-import { cpSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+import { appendFileSync, cpSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineConfig, type Plugin } from 'vite'
@@ -44,10 +44,17 @@ function deferNationalSelections(worker=false):Plugin {
   }
 }
 
-export default defineConfig(({ command }) => {
-  const outDir = 'dist'
+export default defineConfig(({ command,mode }) => {
+  const personal = mode === 'private'
+  const outDir = personal ? 'dist-personal' : 'dist'
+  // Apply to the UI and both workers. Private files must be excluded before
+  // bundling, even when a user has played a private save on this computer.
+  const exclusions=command==='build'&&!personal
+    ?[{find:/^\.\/(?:startResults|extraLeagueScores|extraLeagueScoresV3|splitLeagueScoresV3)\.json$/,replacement:fileURLToPath(new URL('scripts/noPrivateScores.json', import.meta.url))}]
+    :[]
   return {
     base: './',
+    resolve:{alias:exclusions},
     publicDir: command === 'build' ? false : 'public',
     plugins: [
       deferNationalSelections(),
@@ -69,6 +76,10 @@ export default defineConfig(({ command }) => {
           for (const asset of publicAssets) {
             const source = fileURLToPath(new URL('public/' + asset, import.meta.url))
             cpSync(source, resolve(dir ?? outDir, asset), { recursive: true })
+          }
+          if (personal) {
+            appendFileSync(resolve(dir ?? outDir, 'THIRD-PARTY-NOTICES.txt'),
+              '\nPrivate league results from Football-Data (https://football-data.co.uk/) and open-matchday (https://github.com/L1nu-X/open-matchday), with feeds from Soccerway, OpenLigaDB and ESPN. For private use.\n')
           }
         },
       },

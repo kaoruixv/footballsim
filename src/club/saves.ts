@@ -1,9 +1,10 @@
+import {newResultPolicy} from '../engine/club/leagueResults'
 import type {ReportProgress} from './timelineProgress';
 import {currentScoringPolicy,supportedScoringPolicy,usesMatchDynamics,experimentalScoringPolicy} from '../engine/club/match';
 import {isGlobal} from '../engine/club/global/qualification'
 import {day} from '../engine/club/calendar';
 import {prepareSelections} from '../data/selectionSource'
-import {starts, catalogueForDate, lastCombinedDate, matchId, seasonId, type Club, type Command, type Level, type Pack, type Settings, type Start} from './contract';
+import {starts, catalogueForDate, firstStartDate, lastStartDate, lastCombinedDate, matchId, seasonId, type Club, type Command, type Level, type Pack, type Settings, type Start} from './contract';
 import {begin, editPreview, engine, requiredBackground, resolveSelection, fullBackground, type Snapshot} from './bridge';
 import {type ClubDatabase, check, databaseVersion, rosterDatabase, supportsDatabase, validDate, validScore, validatePack} from './database';
 import type {RealRosters} from '../engine/club/realRosters';
@@ -52,7 +53,7 @@ export function validate(t:Timeline) {
   check(t.kind==='club' && t.schema===1 && supportsDatabase(t.database) && starts.includes(t.start),
     'Unsupported club save or database version.');
   check(t.id && t.name.trim() && t.name.length<=64 && Number.isInteger(t.seed) && t.seed>=0 && t.seed<=0xffffffff
-    && Number.isSafeInteger(t.revision) && t.revision>=0 && validDate(t.date) && t.date>=t.start);
+    && Number.isSafeInteger(t.revision) && t.revision>=0 && validDate(t.date) && t.date>=firstStartDate);
   check(t.eloPolicy===undefined||['half-year-v1','half-year-v2','half-year-v3','half-year-v4','half-year-v5','half-year-v6','half-year-v7','half-year-v8','half-year-v9'].includes(t.eloPolicy),'Unsupported club Elo policy.');
   check(t.compactReports===undefined||t.compactReports===true&&usesMatchDynamics(t.scoringPolicy),'Invalid lightweight policy');
   check(t.scoringPolicy===undefined||supportedScoringPolicy(t.scoringPolicy),'Unsupported club scoring policy.');
@@ -64,7 +65,7 @@ export function validate(t:Timeline) {
   check(t.qualificationPolicy===undefined||(t.qualificationPolicy==='annex-v1'||t.qualificationPolicy==='annex-v2'||t.qualificationPolicy==='annex-v3')&&['UEFA.cl','UEFA.el','UEFA.co'].every(c=>t.settings[c]),'Invalid qualification save policy');
   const {packs,edits,simulation} = t.snapshot;
   if(t.combinedStart!==undefined){
-    check(validDate(t.combinedStart) && t.combinedStart>=t.start && t.combinedStart<=t.date &&
+    check(validDate(t.combinedStart) && t.combinedStart>=firstStartDate && t.combinedStart<=t.date &&
       catalogueForDate(t.combinedStart)===t.start && t.date<=lastCombinedDate && simulation && t.national,
       'Invalid shared timeline date.');
     check(t.national.historicalCutoff===undefined||t.national.historicalCutoff===t.combinedStart,'Invalid historical cutoff');
@@ -96,6 +97,12 @@ export function validate(t:Timeline) {
     check(!t.domesticPolicy||input.options.domesticPolicy===t.domesticPolicy,'Mismatched domestic save policy.');
     check(input.options.eloPolicy===t.eloPolicy,'Mismatched club Elo policy.');
     check(input.seed===t.seed && (input.packs===packs || JSON.stringify(input.packs)===JSON.stringify(packs)),'Mismatched simulation origin.');
+    check(t.date>=t.start||input.options.resultPolicy,'Invalid calendar origin.');
+    if(input.options.resultPolicy){
+      const cutoff=input.options.historicalCutoff
+      check(cutoff&&validDate(cutoff)&&catalogueForDate(cutoff)===t.start&&cutoff>=firstStartDate&&cutoff<=lastStartDate&&cutoff<=t.date,
+        'Invalid recorded league start date.')
+    }
     check(t.date===engine.date(simulation.state));
   } else check(t.date===t.start);
 }
@@ -182,7 +189,7 @@ export async function prepareLevel(t:Timeline,action:LevelChange,db:Pick<ClubDat
   return {...action,rosters:Object.fromEntries(Object.entries(source).filter(([id])=>Object.hasOwn(clubs,id)))};
 }
 
-export function change(t:Timeline, action:Command | {type:'begin';reserve?:Club[];realRosters?:RealRosters;historicalCutoff?:string} | LevelChange,report?:ReportProgress):Timeline {
+export function change(t:Timeline, action:Command | {type:'begin';reserve?:Club[];realRosters?:RealRosters;historicalCutoff?:string;startDate?:string} | LevelChange,report?:ReportProgress):Timeline {
   let {snapshot,settings,date}=t;
   if ('competition' in action) check(Object.hasOwn(settings,action.competition));
   if (action.type==='level') {
@@ -223,11 +230,16 @@ export function change(t:Timeline, action:Command | {type:'begin';reserve?:Club[
       t={...t,compactReports:true};
     }
   } else if (action.type==='begin') {
+    const cutoff=action.startDate;
+    if(cutoff!==undefined)check(validDate(cutoff)&&cutoff>=firstStartDate&&cutoff<=lastStartDate&&catalogueForDate(cutoff)===t.start,
+      'Choose a date supported by the club catalogue.');
     const adaptive=t.database==='c0-17'||t.database===databaseVersion;
     snapshot=begin(snapshot,t.seed,settings,action.reserve,t.eloPolicy,action.realRosters,
       adaptive&&action.realRosters!==undefined?'starter-first-v1':undefined,
-      adaptive?'final-parent-v1':undefined,t.database===databaseVersion?'played-fixture-v1':undefined,action.historicalCutoff,
-      previewDomesticPolicy(t),t.scoringPolicy,t.russiaAccess,t.qualificationPolicy,t.reservePolicy,t.geographyPolicy,t.compactReports);
+      adaptive?'final-parent-v1':undefined,t.database===databaseVersion?'played-fixture-v1':undefined,cutoff??action.historicalCutoff,
+      previewDomesticPolicy(t),t.scoringPolicy,t.russiaAccess,t.qualificationPolicy,t.reservePolicy,t.geographyPolicy,t.compactReports,cutoff?newResultPolicy:undefined);
+    if(cutoff&&cutoff<t.start)date=engine.date(snapshot.simulation!.state);
+    if(cutoff&&cutoff>t.start)return change({...t,snapshot},{type:'advance',through:day(cutoff,-1)},report);
   } else if (snapshot.simulation) {
     check(snapshot.simulation.state.version===snapshot.simulation.version);
     let source=snapshot.simulation.state;

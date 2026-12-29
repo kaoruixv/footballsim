@@ -1,4 +1,6 @@
 import {regionalApplications} from './russianRegions'
+import {privateCoverage} from './leagueResults'
+import {calendarOrigin,firstStartDate} from './calendarOrigin'
 import {calendarProgress,type ReportProgress} from '../../club/timelineProgress';
 import {regionalPolicy,membershipPolicy,feederPolicy,auditedPolicy,regionalliga,playoffPolicy,revisedFederations,federationPolicy,federationRules} from './federations'
 import {redraw} from './geography'
@@ -215,11 +217,15 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
   // The committed inputs are the replay log. Projecting it again also
   // corrects downstream brackets after edits without trusting cached tables.
   const { start, seed, date, options, settings } = input
-  if(options.historicalCutoff){validDate(options.historicalCutoff);check(options.historicalCutoff>=start,'Invalid historical cutoff')}
+  check(options.resultPolicy===undefined||['results-2026-v1','europe-v2','europe-open-v2','europe-v3','europe-open-v3'].includes(options.resultPolicy)&&!!options.historicalCutoff,'Invalid recorded results policy')
+  if(options.resultPolicy && !options.resultPolicy.startsWith('europe-open-') && options.historicalCutoff!==start){
+    check(privateCoverage,'Open this save in the private edition to replay its recorded scores.')
+  }
+  if(options.historicalCutoff){validDate(options.historicalCutoff);check(options.historicalCutoff>=start||options.resultPolicy&&start==='2026-01-01'&&options.historicalCutoff>=firstStartDate,'Invalid historical cutoff')}
   const packs = input.packs.slice().sort((a, b) => a.competition < b.competition ? -1 : 1)
   check(start === '2026-01-01' || start === '2026-07-01', 'Unsupported historical start')
   validDate(date)
-  check(date >= start && date < '9999-01-01', 'Invalid calendar range')
+  check(date >= calendarOrigin(start,options) && date < '9999-01-01', 'Invalid calendar range')
   check(Number.isInteger(seed) && seed >= 0 && seed <= 0xffffffff, 'Expected uint32 seed')
   checkSettings(packs, settings)
   check(packs.some(p=>isGlobal(p.competition))===(options.globalPolicy==='global-v1'),'Global pack/policy mismatch')
@@ -669,7 +675,7 @@ export function create(packs: Pack[], seed: number, settings: Settings, options:
     options={uefaPolicy:'linked-v1',coefficientHistory:startingHistory(packs[0].start),...options}
   // Only new real-roster timelines opt in. Project old snapshots verbatim.
   if(options.realRosters!==undefined)options={...options,naturalPositions:true}
-  const input = structuredClone({ packs, seed, settings, options: { domesticVersion: defaultDomesticVersion, restrictReserve: true, ...options }, start: packs[0].start, date: packs[0].start, played: [], edits: {} })
+  const input = structuredClone({ packs, seed, settings, options: { domesticVersion: defaultDomesticVersion, restrictReserve: true, ...options }, start: packs[0].start, date: calendarOrigin(packs[0].start,options), played: [], edits: {} })
 
   return project(input)
 }
@@ -940,12 +946,12 @@ function validate(value: unknown, start: Start, settings: Settings): asserts val
   if(options.eloPolicy)check(Array.isArray(state.ratingHistory),'Invalid seasonal club Elo history')
   for(const asOf of Object.values(state.ratingAsOf??{})){
     validDate(asOf)
-    check(asOf>=start&&asOf<=date,'Invalid play window')
+    check(asOf>=calendarOrigin(start,options)&&asOf<=date,'Invalid play window')
   }
   if(state.kickoffWindows!==undefined){
     check(usesMatchDynamics(options.scoringPolicy)&&Array.isArray(state.kickoffWindows),'Invalid kickoff history')
     const logged=new Set<string>()
-    let last:string=start
+    let last:string=calendarOrigin(start,options)
     for(const window of state.kickoffWindows){
       validDate(window.date)
       check(window.date>=last&&window.date<=date&&Array.isArray(window.matches)&&window.matches.length,'Invalid kickoff window')

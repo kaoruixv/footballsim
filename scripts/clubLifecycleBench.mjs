@@ -92,7 +92,7 @@ try{
       await page.getByText(/303 of 303/).waitFor()
     })
     assert.equal(cores.length,0)
-    await page.getByLabel('Start date').selectOption(date)
+    await page.getByLabel('Start date').fill(date)
     await page.getByLabel('Search competitions').fill('ENG.1')
     await click(/^Add ENG\.1 /)
     await page.getByLabel('Timeline name').fill('Lifecycle')

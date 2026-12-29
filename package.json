@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:private": "tsc -b && vite build --mode private",
+    "preview:private": "vite preview --mode private",
     "preview": "vite preview",
     "test:5b": "node scripts/stage5b.mjs",
     "test:timelines": "node scripts/nationalTimelines.mjs",

@@ -1,3 +1,4 @@
+import {calendarOrigin} from './calendarOrigin'
 import {compactFixture,shouldCompact} from './lightweight'
 import type {ReportProgress} from '../../club/timelineProgress'
 import {congestionContribution} from '../matchDynamics'
@@ -36,7 +37,7 @@ type Build=(input:Inputs,play:typeof playMatch)=>State
 // Only recorded, countable fixtures played in this save serve suspensions.
 // No-report results have an empty workload: existing one-match bans expire,
 // but there are no invented appearances, card totals or changes to fitness.
-function serviceable(f:Fixture,start:Inputs['start']){
+function serviceable(f:Fixture,start:string){
   return f.counts&&f.date>=start&&f.source!=='historical'
 }
 function loadFixture(form:Form,key:string,day:number,id:string,f:Fixture,banService:boolean){
@@ -67,7 +68,8 @@ export function managedProjection(input:Inputs,previous:State|undefined,build:Bu
     validateTeam(team)
     if(input.options.realRosters!==undefined)check(JSON.stringify(team.roster)===JSON.stringify(input.options.realRosters[id]),'Invalid pinned real roster')
   }
-  const opening=modern?openingGames(input.packs,input.start):undefined
+  const origin=calendarOrigin(input.start,input.options)
+  const opening=modern?openingGames(input.packs,origin):undefined
   const recorded=new Map<string,number>()
   const windows=input.kickoffWindows??[]
   if(modern)windows.forEach((batch,i)=>{
@@ -82,9 +84,9 @@ export function managedProjection(input:Inputs,previous:State|undefined,build:Bu
     const pending=new Map<string,Entry>()
     const next=build(input,(...args)=>{
       const [f,, ,key,,detailed]=args
-      if((modern||banService)&&!serviceable(f,input.start))return playMatch(...args)
+      if((modern||banService)&&!serviceable(f,origin))return playMatch(...args)
       let plans=old[key]
-      if(!plans&&previous&&(modern||detailed)&&coach.enabled&&!alreadyPlayed.has(key)&&f.date>=input.start){
+      if(!plans&&previous&&(modern||detailed)&&coach.enabled&&!alreadyPlayed.has(key)&&f.date>=origin){
         plans={}
         for(const id of [f.home,f.away]){
           const team=coach.teams[id]
@@ -181,6 +183,7 @@ function byDate(pending:Map<string,Entry>){
 // Include each participating club's earlier games across competitions, using
 // the same date order, ratings, morale and suspension rules as a full replay.
 export function playLeagueFixtures(state:State,edition:Edition,fixtures:Fixture[]){
+  const origin=calendarOrigin(state.start,state.options)
   const pending=new Map<string,Entry>()
   const clubs=new Set(fixtures.flatMap(f=>[f.home,f.away]))
   const history=state.ratingHistory!
@@ -194,12 +197,12 @@ export function playLeagueFixtures(state:State,edition:Edition,fixtures:Fixture[
   }
   for(const e of state.editions){
     if(!Object.keys(e.clubs).some(id=>clubs.has(id)))continue
-    for(const f of e.fixtures)if(f.score&&serviceable(f,state.start)&&(clubs.has(f.home)||clubs.has(f.away)))add(e,f)
+    for(const f of e.fixtures)if(f.score&&serviceable(f,origin)&&(clubs.has(f.home)||clubs.has(f.away)))add(e,f)
   }
   for(const f of fixtures)add(edition,f)
   const results=new Map<string,Fixture>()
   resolveGames(state,pending,[...pending.keys()].sort(byDate(pending)),results,
-    {teams:{},log:{},enabled:false},openingGames(state.packs,state.start))
+    {teams:{},log:{},enabled:false},openingGames(state.packs,origin))
   return results
 }
 
@@ -302,16 +305,17 @@ function resolveGames(input:Inputs,pending:Map<string,Entry>,keys:string[],cache
 }
 
 export function clubHistory(state:State,id:string){
+  const origin=calendarOrigin(state.start,state.options)
   const form:Form=Object.create(null)
   const fixtures=new Map<string,Fixture>()
   const modern=usesMatchDynamics(state.options.scoringPolicy)
   const banService=modern||state.options.suspensionPolicy==='played-fixture-v1'
   for(const e of state.editions)for(const f of e.fixtures)
-    if((f.players||banService&&f.score&&serviceable(f,state.start))&&(f.home===id||f.away===id))fixtures.set(e.competition+'/'+e.season+'/'+f.id,f)
+    if((f.players||banService&&f.score&&serviceable(f,origin))&&(f.home===id||f.away===id))fixtures.set(e.competition+'/'+e.season+'/'+f.id,f)
   const reports:NonNullable<Fixture["players"]>[]=[]
   if(modern){
-    const book=new Availability(openingGames(state.packs,state.start))
-    const ordered=[...fixtures].filter(([,f])=>f.score&&serviceable(f,state.start))
+    const book=new Availability(openingGames(state.packs,origin))
+    const ordered=[...fixtures].filter(([,f])=>f.score&&serviceable(f,origin))
       .sort(([a,x],[b,y])=>x.date<y.date?-1:x.date>y.date?1:a<b?-1:1)
     for(const [key,f] of ordered){
       book.record(key,dateDay(f.date),id,f)
@@ -327,7 +331,7 @@ export function clubHistory(state:State,id:string){
   let day=0
   for(const key of Object.keys(state.options.coaching?.log??{})){
     const f=fixtures.get(key)
-    if(f&&(banService?f.score&&serviceable(f,state.start):f.players)){
+    if(f&&(banService?f.score&&serviceable(f,origin):f.players)){
       day=Math.max(day,dateDay(f.date))
       loadFixture(form,key,day,id,f,banService)
       if(f.players)reports.push(f.players)

@@ -1,5 +1,94 @@
 Third-party notices for Chronicle Pitch
 
+European football results and standings
+----------------------------------------
+English Wikipedia contributors, credited individually in each page history.
+The factual fixture extracts and reference tables in uefaResults.json, uefaQualifying2025.json, uefaAccess2025.json,
+uefaStandings.json, europeanCupResults.json and europeanCupSupplement.json were adapted by mapping clubs
+to local IDs, normalising dates, assigning stages and separating extra time
+and penalty shoot-outs. These adapted data files are made available under
+CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
+No endorsement by UEFA or by the original contributors is implied.
+
+2025/26 Croatian Football Cup — https://en.wikipedia.org/w/index.php?oldid=1393112332
+2025/26 Czech Cup — https://en.wikipedia.org/w/index.php?oldid=1393114048
+2025/26 Danish Cup — https://en.wikipedia.org/w/index.php?oldid=1393112266
+2025/26 Greek Football Cup — https://en.wikipedia.org/w/index.php?oldid=1393112336
+2025/26 Serbian Cup — https://en.wikipedia.org/w/index.php?oldid=1393114039
+2025/26 Turkish Cup — https://en.wikipedia.org/w/index.php?oldid=1393112869
+2026/27 Croatian Football Cup — https://en.wikipedia.org/w/index.php?oldid=1393114999
+2026/27 Czech Cup — https://en.wikipedia.org/w/index.php?oldid=1393115020
+2026/27 Turkish Cup — https://en.wikipedia.org/w/index.php?oldid=1393436918
+2025/26 Austrian Cup — https://en.wikipedia.org/w/index.php?oldid=1393112255
+2025/26 Belgian Cup — https://en.wikipedia.org/w/index.php?oldid=1393112237
+2025/26 Copa del Rey — https://en.wikipedia.org/w/index.php?oldid=1393113147
+2025/26 Coppa Italia — https://en.wikipedia.org/w/index.php?oldid=1393110925
+2025/26 Coupe de France — https://en.wikipedia.org/w/index.php?oldid=1393112231
+2025/26 DFB-Pokal — https://en.wikipedia.org/w/index.php?oldid=1393112404
+2025/26 EFL Cup — https://en.wikipedia.org/w/index.php?oldid=1393110930
+2025/26 FA Cup — https://en.wikipedia.org/w/index.php?oldid=1393714618
+2025/26 KNVB Cup — https://en.wikipedia.org/w/index.php?oldid=1393113997
+2025/26 Polish Cup — https://en.wikipedia.org/w/index.php?oldid=1393112861
+2025/26 Scottish Cup — https://en.wikipedia.org/w/index.php?oldid=1393113668
+2025/26 Swiss Cup — https://en.wikipedia.org/w/index.php?oldid=1393112249
+2025/26 Taça de Portugal — https://en.wikipedia.org/w/index.php?oldid=1393114125
+2025/26 UEFA Champions League, qualifying — https://en.wikipedia.org/w/index.php?oldid=1368376156
+2025/26 UEFA Conference League, qualifying, round 3 and play-offs — https://en.wikipedia.org/w/index.php?oldid=1391683950
+2025/26 UEFA Conference League, qualifying, rounds 1 and 2 — https://en.wikipedia.org/w/index.php?oldid=1376711297
+2025/26 UEFA Europa League, qualifying — https://en.wikipedia.org/w/index.php?oldid=1390411933
+2025/26 UEFA Champions League, knockout phase — https://en.wikipedia.org/w/index.php?oldid=1382293433
+2025/26 UEFA Champions League, league phase — https://en.wikipedia.org/w/index.php?oldid=1390420923
+2025/26 UEFA Conference League, knockout phase — https://en.wikipedia.org/w/index.php?oldid=1390416017
+2025/26 UEFA Conference League, league phase — https://en.wikipedia.org/w/index.php?oldid=1391684955
+2025/26 UEFA Europa League, knockout phase — https://en.wikipedia.org/w/index.php?oldid=1390411828
+2025/26 UEFA Europa League, league phase — https://en.wikipedia.org/w/index.php?oldid=1379822606
+2026 FA Community Shield — https://en.wikipedia.org/w/index.php?oldid=1378940825
+2026 Franz Beckenbauer Supercup — https://en.wikipedia.org/w/index.php?oldid=1376402801
+2026 Johan Cruyff Shield — https://en.wikipedia.org/w/index.php?oldid=1393241734
+2026 Supercopa de España — https://en.wikipedia.org/w/index.php?oldid=1388631181
+2026 Trophée des Champions — https://en.wikipedia.org/w/index.php?oldid=1389377326
+2026/27 Austrian Cup — https://en.wikipedia.org/w/index.php?oldid=1393114789
+2026/27 Belgian Cup — https://en.wikipedia.org/w/index.php?oldid=1393114762
+2026/27 Copa del Rey — https://en.wikipedia.org/w/index.php?oldid=1393724776
+2026/27 Coppa Italia — https://en.wikipedia.org/w/index.php?oldid=1393114764
+2026/27 Coupe de France — https://en.wikipedia.org/w/index.php?oldid=1393016691
+2026/27 DFB-Pokal — https://en.wikipedia.org/w/index.php?oldid=1393114327
+2026/27 EFL Cup — https://en.wikipedia.org/w/index.php?oldid=1393110935
+2026/27 FA Cup — https://en.wikipedia.org/w/index.php?oldid=1393717731
+2026/27 KNVB Cup — https://en.wikipedia.org/w/index.php?oldid=1393115102
+2026/27 Polish Cup — https://en.wikipedia.org/w/index.php?oldid=1393114840
+2026/27 Scottish Cup — https://en.wikipedia.org/w/index.php?oldid=1393114724
+2026/27 Swiss Cup — https://en.wikipedia.org/w/index.php?oldid=1393115143
+2026/27 Taça de Portugal — https://en.wikipedia.org/w/index.php?oldid=1393114917
+2026/27 UEFA Champions League, league phase — https://en.wikipedia.org/w/index.php?oldid=1393238330
+2026/27 UEFA Champions League, qualifying — https://en.wikipedia.org/w/index.php?oldid=1388429186
+2026/27 UEFA Conference League, league phase — https://en.wikipedia.org/w/index.php?oldid=1392936559
+2026/27 UEFA Conference League, qualifying, round 3 and play-offs — https://en.wikipedia.org/w/index.php?oldid=1392936574
+2026/27 UEFA Conference League, qualifying, rounds 1 and 2 — https://en.wikipedia.org/w/index.php?oldid=1391684495
+2026/27 UEFA Europa League, league phase — https://en.wikipedia.org/w/index.php?oldid=1393179149
+2026/27 UEFA Europa League, qualifying — https://en.wikipedia.org/w/index.php?oldid=1373426965
+
+Extra-time score checks from the individual match reports
+https://www.bdfutbol.com/p/p.php?id=505490
+https://www.uesantandreu.cat/noticies/una-obra-epica-2-1
+https://ominho.pt/gil-vicente-salva-se-no-prolongamento-e-elimina-equipa-do-terceiro-escalao-na-taca-de-portugal/
+https://www.rtp.pt/noticias/futebol-nacional/taca-de-portugal-arouca-elimina-belenenses-no-prolongamento_d1772558
+https://www.rtp.pt/noticias/futebol-nacional/alverca-afastado-pelo-tondela-com-golos-no-prolongamento_d1772510
+https://www.rtp.pt/noticias/taca-de-portugal/santa-clara-eliminado-pelo-mafra-no-prolongamento_d1772511
+https://lecafutebolclube.com/prolongamento-travou-leca-em-leiria/
+https://www.fotbal.cz/facr/mol-cup-2025-2026-hradec-kralove-zdolal-trinec-a-stal-se-poslednim-ucastnikem-osmifinale/a22999
+https://www.molcup.cz/clanek/669-ctvrtfinale-mol-cupu-si-zahraji-banik-ostrava-a-mlada-boleslav
+https://sigmafotbal.cz/cz/zapas/3566
+https://sport.hrt.hr/hrvatski-nogomet/segesta-nakon-osijeka-izbacila-i-rudes--13010096
+https://superstats.dk/pokal/program?runde=3&season=2025%2F2026
+https://fcn.dk/nyheder/2025/oktober/highlights-fcn-bif
+
+Public-domain results supplements: OpenFootball contributors
+https://github.com/openfootball/football.json
+https://github.com/openfootball/england
+Mapped to existing club IDs. Only completed regular-season games are included.
+Calendar-year scores also use the existing July 2026 archive and its pack sources.
+
 ----------------------------------------
 
 commander 2.20.3

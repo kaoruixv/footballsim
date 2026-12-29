@@ -55,7 +55,7 @@ try {
       const expanded=['NIR.LeagueCup','POR.LeagueCup','FIN.LeagueCup','NED.Supercup','IRL.PresidentsCup','FRA.Supercup','ITA.Supercup','ENG.EFLTrophy','FIFA.ic','FIFA.cwc','AFC.elite','AFC.two','AFC.challenge','CAF.cl','CAF.cc','CCAF.cc','CCAF.central','CCAF.caribbean','CONM.lib','CONM.sud','CONM.rec','OFC.pro','OFC.cl'];
       const collapsed=p.locator('.country-heading[aria-expanded=false]');
       for(const [start,count] of [['2026-07-01',386],['2026-01-01',474]]){
-        await p.locator('.setup-date select').selectOption(start);
+        await p.getByLabel('Start date').fill(start);
         await p.getByText(new RegExp('^'+count+' of '+count+' competitions')).waitFor();
         await collapsed.evaluateAll(rows=>rows.forEach(row=>row.click()));
         await p.locator('[data-competition]').nth(count-1).waitFor({state:'attached'});
@@ -244,7 +244,7 @@ try {
     assert.deepEqual(rosterRequests(),openingRosters,'Linked ENG.3 and season rollover must not request more rosters');
     await p.getByText('Saved · Revision 6').waitFor();
     await click('Club timelines');
-    await p.getByLabel('Start date').selectOption('2026-07-01');
+    await p.getByLabel('Start date').fill('2026-07-01');
     await p.getByText(/386 of 386/).waitFor();
     await p.getByLabel('Search competitions').fill('SWE.1');
     await click(/^Add SWE\.1 /);
@@ -252,7 +252,7 @@ try {
     await p.getByRole('heading',{name:/Allsvenskan/}).waitFor();
     await fits();
     await click('Club timelines');
-    await p.getByLabel('Start date').selectOption('2026-07-01');
+    await p.getByLabel('Start date').fill('2026-07-01');
     await p.getByText(/386 of 386/).waitFor();
     await click('Filters');
     await p.getByLabel('Association',{exact:true}).selectOption('GER');

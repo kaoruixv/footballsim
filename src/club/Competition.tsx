@@ -68,6 +68,7 @@ function CompetitionWorkspace({editResume,modes,national,timelineId,timeline:t,o
   const [recovering,setRecovering]=useState(!!recovery);
   const [navigation,setNavigation]=useState(0);
   const combined=!!t.combinedStart||!!t.calendar;
+  const kickoff=t.combinedStart??simulation?.state.options.historicalCutoff
   function navigate(to:Tab,competition=code,fixture?:ScheduledGame,club='') {
     clearEditResume(combined);setRecovering(false);setNavigation(n=>n+1);
     if(nationalContent&&to!=='FullNational')closeNational();
@@ -130,8 +131,8 @@ function CompetitionWorkspace({editResume,modes,national,timelineId,timeline:t,o
     <div className="club-session-context">
       <div className="min-w-0">
         <span aria-live="polite" className="text-xs font-bold text-accent-ink">{t.date} · {combined?'Club + National':'Club football'}</span>
-        <p className="text-xs text-muted">Started {t.combinedStart??label(t.start)}{t.parent?' · Branched at save '+t.parent.revision:''}</p>
-        {combined&&<p className="text-xs text-muted">Club data snapshot · {label(t.start)}{t.combinedStart!==t.start?(simulation?.state.options.historicalCutoff?' · Verified history only':' · Simulated lead-in'):''}</p>}
+        <p className="text-xs text-muted">Started {kickoff??label(t.start)}{t.parent?' · Branched at save '+t.parent.revision:''}</p>
+        {(combined||kickoff)&&<p className="text-xs text-muted">Club data snapshot · {label(t.start)}{kickoff!==t.start?(simulation?.state.options.historicalCutoff?' · Verified history only':' · Simulated lead-in'):''}</p>}
       </div>
       {!simulation&&(packs.some(p=>hasFormat(p.competition,p.start,legacy))?<button className="fm-btn fm-btn-primary" onClick={()=>act({type:'begin'})}>Start simulation</button>:
         <p className="max-w-xs text-xs text-muted">Historical preview · Edit results and explore clubs. No season rules are available for this selection.</p>)}

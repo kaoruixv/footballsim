@@ -260,9 +260,13 @@ export function ClubApp({modes,national,timelineId,combined=false}:{modes:React.
           const packs=await db.load(start,settings);
           const seed=crypto.getRandomValues(new Uint32Array(1))[0];
           const initial=create(name,start,packs,settings,seed,currentEloPolicy,russiaAccess,undefined,experimental,true);
-          if(date===undefined)return commit(initial);
+          if(!combined&&date===start)return commit(initial);
           setProgress({label:'Loading linked competitions and rosters'});
           const {timeline,reserve,realRosters}=await prepareSimulation(initial,db,true);
+          if(!combined){
+            const ready=await project(timeline,{type:'begin',reserve,realRosters,startDate:date});
+            return commit(ready);
+          }
           return shared({kind:'create',timeline,action:{type:'beginCombined',date,reserve,realRosters,enableCnl}});
         })}/>}
   </main></>;

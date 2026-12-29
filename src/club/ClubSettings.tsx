@@ -51,7 +51,7 @@ export function ClubSettings({timeline:t,fork,change}:{timeline:ClubView;fork:(n
       <div className="grid gap-3 p-3">
         <dl className="grid gap-2 text-sm">
           <div className="flex flex-wrap justify-between gap-2"><dt className="text-muted">Mode</dt><dd>{t.calendar?'Club + National':'Clubs'}</dd></div>
-          <div className="flex flex-wrap justify-between gap-2"><dt className="text-muted">Start date</dt><dd>{t.combinedStart??label(t.start)}</dd></div>
+          <div className="flex flex-wrap justify-between gap-2"><dt className="text-muted">Start date</dt><dd>{t.combinedStart??simulation?.state.options.historicalCutoff??label(t.start)}</dd></div>
           <div className="flex flex-wrap justify-between gap-2"><dt className="text-muted">Current date</dt><dd>{t.date}</dd></div>
           <div className="flex flex-wrap justify-between gap-2"><dt className="text-muted">Save revision</dt><dd>{t.revision}</dd></div>
         </dl>

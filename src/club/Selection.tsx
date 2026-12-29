@@ -1,8 +1,9 @@
+import {resultCount,privateCoverage} from '../engine/club/leagueResults'
 import {isFeederOnly} from '../engine/club/domesticExpansion'
 import {LeaguePresets} from './LeaguePresets'
 import {useEffect, useMemo, useState} from 'react';
 import {Plus, X, Check, Globe2, Search, SlidersHorizontal, ArrowRight, ChevronDown, Layers} from 'lucide-react';
-import {catalogueForDate, lastCombinedDate, starts, type Catalogue, type Entry, type Level, type Settings, type Start} from './contract';
+import {catalogueForDate, firstStartDate, lastStartDate, starts, type Catalogue, type Entry, type Level, type Settings, type Start} from './contract';
 import {generatedEntries, validDate, type ClubDatabase} from './database';
 import {hasFormat, opensLater, uefaBundle, resolveSelection} from './bridge';
 import {ClubLink,ClubProfileProvider} from './profiles/context';
@@ -95,11 +96,11 @@ function divisionTitle(items:Entry[]) {
 }
 
 export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:ClubDatabase;saves:Summary[];
-  open:(id:string)=>void; backup:(id:string)=>void; launch:(name:string,start:Start,settings:Settings,date?:string,russiaAccess?:'from-2027-v1',experimental?:boolean,enableCnl?:boolean)=>void; busy:boolean; combined?:boolean}) {
-  const [start,setStart]=useState<Start>(starts[0]);
-  const [date,setDate]=useState<string>(starts[1]);
-  const anchor=combined?catalogueForDate(date):start;
-  const dateValid=!combined||validDate(date)&&date>=starts[0]&&date<=lastCombinedDate;
+  open:(id:string)=>void; backup:(id:string)=>void; launch:(name:string,start:Start,settings:Settings,date:string,russiaAccess?:'from-2027-v1',experimental?:boolean,enableCnl?:boolean)=>void; busy:boolean; combined?:boolean}) {
+  const [date,setDate]=useState<string>(combined?starts[1]:starts[0]);
+  const anchor=catalogueForDate(date);
+  const dateValid=validDate(date)&&date>=firstStartDate&&date<=lastStartDate;
+  const early=dateValid&&date<starts[0]
   const [name,setName]=useState('');
   const [enableCnl,setEnableCnl]=useState(false);
   const [russiaAccess,setRussiaAccess]=useState(false);
@@ -113,13 +114,14 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
   const [filtersOpen,setFiltersOpen]=useState(false);
   const [expanded,setExpanded]=useState<Record<string,boolean>>({});
   const [filter,setFilter]=useState('all');
-  const [selections,setSelections]=useState<Partial<Record<Start,Settings>>>({});
-  const settings=useMemo(()=>selections[anchor]??{},[selections,anchor]);
+  const [selections,setSelections]=useState<Partial<Record<Start|typeof firstStartDate,Settings>>>({});
+  const selectionKey=early?firstStartDate:anchor
+  const settings=useMemo(()=>selections[selectionKey]??{},[selections,selectionKey]);
   function setSettings(next:Settings) {
     if(uefaBundle.some(code=>next[code])){
       for(const code of uefaBundle)next[code]??='background';
     }
-    setSelections(previous=>({...previous,[anchor]:next}));
+    setSelections(previous=>({...previous,[selectionKey]:next}));
   }
   useEffect(()=>{
     let live=true;
@@ -133,12 +135,13 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
   const entries=useMemo(()=>{
     if(data?.start!==anchor) return [];
     const catalogue:Catalogue["competitions"]=[...data.competitions,...generatedEntries(anchor,true)];
-    return catalogue.map(entry=>({
+    const available=early?catalogue.filter(entry=>entry.season==='2025-26'&&entry.results>0&&(entry.tier!==null||isEuropean(entry.competition))):catalogue
+    return available.map(entry=>({
       ...entry,
       playable:hasFormat(entry.competition,anchor),
       partial:!entry.ties&&opensLater(anchor,entry.season,entry.results,entry.competition),
     }));
-  },[data,anchor]);
+  },[data,anchor,early]);
   const selected=useMemo(()=>entries.filter(e=>settings[e.competition]),[entries,settings]);
   // Keep the open list available for picking a replacement after removing
   // its last selected competition.
@@ -182,7 +185,7 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
     }
     return choices
   },[selected,settings,anchor])
-  const defaultName=combined?'Club + National · '+date:'Clubs · '+label(anchor);
+  const defaultName=combined?'Club + National · '+date:'Clubs · '+(date===anchor?label(anchor):date);
   function inGroup(prefix:string,code:string,tier:number|null) {
     if(prefix==='playable')return true;
     if(prefix==='pyramids')return tier!==null&&tier>0&&major.has(code.split('.')[0]+'.1');
@@ -249,7 +252,9 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
     });
   },[visible,associations,settings]);
   const additions=visible.filter(e=>e.playable&&!settings[e.competition]);
-  const canStart=dateValid&&selected.length>0&&(!combined||selected.some(e=>e.playable));
+  const needsSimulation=combined||date!==anchor
+  const hasPlayable=selected.some(e=>e.playable)
+  const canStart=dateValid&&selected.length>0&&(!needsSimulation||hasPlayable);
   const groups=[['major','Big five leagues'],['first','All top flights'],['UEFA','UEFA bundle'],['pyramids','Big five pyramids'],['playable','All playable']];
   groups.push(['FIFA','Global club cups']);
   if(host&&!groups.some(([code])=>code===host))groups.push([host,associations[host]]);
@@ -277,11 +282,11 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
         className="competition-pick" onClick={()=>select(id,active?undefined:major.has(id)?'detailed':'background')}>
         <span className="competition-lines">
           {details.map(({entry,code,status,state})=><span className="competition-line" data-competition={code} key={code}
-            title={entry.status==='generated'?coverage(entry):entry.results+' results · '+coverage(entry)}>
+            title={isEuropean(entry.competition)&&anchor===starts[0]?'Qualifying rounds, league phase and knockouts':early?entry.results+' dated fixtures':entry.status==='generated'?coverage(entry):entry.results+' results · '+coverage(entry)}>
             <CompetitionLogo code={code} size={42}/>
             <span className="competition-label">
               <strong>{entry.title}</strong>
-              <span>{entry.season} · {entry.status==='generated'?'Generated draw':entry.teams+' clubs'} · {coverage(entry)}</span>
+              <span>{entry.season} · {isEuropean(entry.competition)&&anchor===starts[0]?'Qualifying through final':<>{entry.status==='generated'?'Generated draw':entry.teams+' clubs'} · {coverage(entry)}</>}</span>
               {entry.club&&<span className="text-accent-ink">{entry.club.name}</span>}
               {status&&<span className="text-amber-ink">{status}</span>}
               {state&&<b className={active?'text-accent-ink':''}>{state}</b>}
@@ -361,16 +366,10 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
       <section className="fm-panel competition-picker">
         <div className="picker-controls">
           <div className="setup-dates">
-            {combined?<label className="setup-date">Start date <input className="fm-control" type="date"
-              value={date} min={starts[0]} max={lastCombinedDate} required
-              onChange={e=>{
-                const next=e.target.value;
-                setDate(next);
-              }}/></label>:<label className="setup-date">Start date <select className="fm-control" value={start}
-              onChange={e=>setStart(e.target.value as Start)}>
-              {starts.map(d=><option key={d} value={d}>{label(d)}</option>)}
-            </select></label>}
-            <span>{combined?'Club data from '+label(anchor):'January starts mid-season in most leagues.'}</span>
+            <label className="setup-date">Start date <input className="fm-control" type="date"
+              value={date} min={firstStartDate} max={lastStartDate} required
+              onChange={e=>setDate(e.target.value)}/></label>
+            <span>{early?'2025/26 · January 2026 squads and ratings':'Club data from '+label(anchor)}</span>
           </div>
           <div className="competition-regions" role="group" aria-label="Confederation">
             {['',...Object.keys(regions)].map(name=><button type="button" key={name}
@@ -456,7 +455,7 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
       </section>
       <form className="fm-panel setup-summary" onSubmit={e=>{
         e.preventDefault();
-        if(canStart&&!busy)launch(name.trim()||defaultName,anchor,preview,combined?date:undefined,russiaAccess&&uefaBundle.every(code=>preview[code])?'from-2027-v1':undefined,experimental,enableCnl);
+        if(canStart&&!busy)launch(name.trim()||defaultName,anchor,preview,date,russiaAccess&&uefaBundle.every(code=>preview[code])?'from-2027-v1':undefined,experimental,enableCnl);
       }}>
         <div className="flex items-center justify-between gap-2">
           <h2 id="selection-review" aria-live="polite" tabIndex={-1} className="font-bold">Selected competitions · {selected.length}</h2>
@@ -466,13 +465,21 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
         {!selected.length&&<p className="text-sm text-muted">Tap a competition or add a group of leagues to get started.</p>}
         {!!selected.length&&<>
           <div className="selection-list">
-            {selected.map(e=><div className="selection-row" key={e.competition}>
-              <span className="club-side"><CompetitionLogo code={e.competition} size={28}/><span>{e.title}<small className="block text-muted">{e.competition} · {coverage(e)}</small></span></span>
-              <DetailLevel entry={e} pool={poolChoices.has(e.competition)} value={resolved[e.competition]} change={level=>select(e.competition,level)}/>
-              {(!isEuropean(e.competition)||e.competition===uefaBundle[0])&&
-                <button type="button" className="fm-btn" onClick={()=>select(e.competition)}
-                  aria-label={isEuropean(e.competition)?'Deselect UEFA bundle':'Deselect '+e.competition}><X size={15}/></button>}
-            </div>)}
+            {selected.map(e=>{
+              const summerQualifiers=isEuropean(e.competition)&&anchor===starts[0]
+              const countFrom=summerQualifiers?firstStartDate:anchor
+              const count=dateValid&&date>countFrom?resultCount(e.competition,e.season,countFrom,date):undefined
+              return <div className="selection-row" key={e.competition}>
+                <span className="club-side"><CompetitionLogo code={e.competition} size={28}/><span>{e.title}
+                  <small className="block text-muted">{e.competition} · {summerQualifiers?'From qualifying':coverage(e)}</small>
+                  {count!==undefined&&<small className="block text-muted">{count===0?'No new scores':count+' new result'+(count===1?'':'s')} since {summerQualifiers?'1 July 2025':label(anchor)}</small>}
+                </span></span>
+                <DetailLevel entry={e} pool={poolChoices.has(e.competition)} value={resolved[e.competition]} change={level=>select(e.competition,level)}/>
+                {(!isEuropean(e.competition)||e.competition===uefaBundle[0])&&
+                  <button type="button" className="fm-btn" onClick={()=>select(e.competition)}
+                    aria-label={isEuropean(e.competition)?'Deselect UEFA bundle':'Deselect '+e.competition}><X size={15}/></button>}
+              </div>
+            })}
           </div>
           {selected.length>1&&<div className="flex flex-wrap gap-2">
             {(['background','detailed'] as const).map(level=><button type="button" className="fm-btn" key={level}
@@ -497,7 +504,7 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
         <label className="setup-opt-in text-xs"><input type="checkbox" checked={experimental} onChange={e=>setExperimental(e.target.checked)}/><span>Experimental match dynamics (rebalanced tactics; new saves only).</span></label>
         {combined&&<label className="setup-opt-in text-xs"><input type="checkbox" checked={enableCnl} onChange={e=>setEnableCnl(e.target.checked)}/><span>Enable CONCACAF Nations League (2026/27 onward) and Gold Cup qualification (2027 confirmed; later editions provisional).</span></label>}
         {uefaBundle.every(code=>settings[code])&&<label className="setup-opt-in text-xs"><input type="checkbox" checked={russiaAccess} onChange={e=>setRussiaAccess(e.target.checked)}/><span>Alternate history: reinstate Russian clubs in UEFA from 2027/28. Existing published draws stay unchanged; the Russian Cup is included in the background for qualification.</span></label>}
-        {!dateValid&&<p role="alert">Choose a date from {starts[0]} to {lastCombinedDate}.</p>}
+        {!dateValid&&<p role="alert">Choose a date from {firstStartDate} to {lastStartDate}.</p>}
         <div className="setup-launch">
           <button className="fm-btn fm-btn-primary" type="submit" disabled={!canStart||busy}>
             {busy?'Loading…':combined?'Create Club + National timeline':'Create club timeline'}<ArrowRight size={16}/>
@@ -505,11 +512,14 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
         </div>
         <div className="setup-notes">
           {selected.some(e=>e.partial&&e.tier) && <p className="text-xs text-amber-ink">Leagues with unknown opening standings can simulate future matches. Season awards require a complete table.</p>}
-          {!!selected.length&&!selected.some(e=>e.playable)&&<p role="status" className="text-xs text-amber-ink">{combined?'Add a playable competition to continue.':'Records only · You can explore clubs and edit past results. Add a playable competition to simulate.'}</p>}
+          {!!selected.length&&!hasPlayable&&<p role="status" className="text-xs text-amber-ink">{needsSimulation?'Add a playable competition to continue.':'Records only · You can explore clubs and edit past results. Add a playable competition to simulate.'}</p>}
           {selected.some(e=>e.status==='generated' && e.competition!=='ENG.FA') && <p className="text-xs text-amber-ink">Generated cups use available divisions. Entry lists, byes and dates are approximate.</p>}
           {!!linked.length&&linked.length<=20&&<p>Starting simulation adds {linked.join(', ')} for cups and promotion.</p>}
-          {anchor==='2026-07-01' && settings['ENG.FA'] && <p className="text-xs text-amber-ink">The July FA Cup uses a simulated draw from the available English divisions.</p>}
-          <p>{combined?'Pre-start fixtures and results are recorded only where sourced. Missing history remains unknown; dependent rounds may be paused.':'Some league memberships were confirmed after the start date. Missing results stay unknown.'}</p>
+          {anchor==='2026-07-01' && settings['ENG.FA'] && <p className="text-xs text-amber-ink">FA Cup rounds without a complete recorded draw depend on the available English divisions.</p>}
+          {early&&<p>For 2025 starts, choose a 2025/26 league or the UEFA bundle including qualifiers. The game uses January 2026 squads and ratings. You can play matches on your start date.</p>}
+          <p>{privateCoverage?'Private results · ':'Public results · '}Only recorded results count before your start date. Missing scores can leave standings incomplete and later rounds on hold.
+            {privateCoverage&&<> Scores from <a href="https://football-data.co.uk/data.php">Football-Data</a> and <a href="https://github.com/L1nu-X/open-matchday">open-matchday</a>.</>}
+          </p>
         </div>
       </form>
       </div>

@@ -1,6 +1,8 @@
 import {type Calendar,season,warning,editionKey,day} from './calendar'
 import {roundRobin,standings} from './formats'
 import {shuffle} from './match'
+import {startCupHistory} from './europeanCupHistory'
+import {cupDefinition} from './cups'
 import {registryCompetitions,registryOpening,type RegistryField} from './registryRules'
 import type {Edition,Pack,Pairing,Ranking} from './types'
 
@@ -237,6 +239,11 @@ export function registryNorwayOpening(cal:Calendar,p:Pack,year:number):Edition|u
 export function registryNationalCup(cal:Calendar,p:Pack,year:number):Edition|undefined{
   if(cal.input.options.registryPolicy!=='registry-v1'||!['GER.Cup','CRO.Cup'].includes(p.competition))return
   if(p.season===season(year)&&(p.results.length||p.opening||p.ties?.length))return
+  if(p.competition==='GER.Cup'){
+    const rule=cupDefinition(p.competition,cal.input.start)
+    const historical=rule&&startCupHistory(cal,p,year,rule)
+    if(historical)return historical
+  }
   const raw=cal.regulation(p.competition,season(year))?.registryField
   if(!raw)return
   const e=cal.open(p.competition,p.title,season(year),[])

@@ -1,3 +1,4 @@
+import {splitResults} from './leagueResults'
 import {japanLeagueCup} from './japanLeagueCup'
 import {koreaCup} from './koreaCup'
 import {northAmericanLeague} from './northAmerican'
@@ -6,6 +7,7 @@ import {southTop} from './southData'
 import {southLeague} from './southLeague'
 import {expansionNote,mexicoOpening} from './domesticExpansion'
 import {r5RecoveredCup} from './r5CupOpening'
+import {startCupHistory,cupEntrants,englishOpening} from './europeanCupHistory'
 import maltaOpening from "./qualification-malta-opening.json"
 import {playoffPolicy,revisedFederations} from './federations'
 import { regionalPairs,italianRound } from './cupDraw'
@@ -88,9 +90,14 @@ export function schedule(cal: Calendar, e: Edition, ids: string[], legs: number,
   // selecting the part of the template that falls after the anchor.
   const slots=intact?remaining:packed.map(slot=>slot.games)
   function window(from: string, to: string, offset: number, count: number) {
-    const span = (Date.parse(to) - Date.parse(from)) / 86400000
-    check(!count || span >= count - 1, 'Insufficient matchdays')
     if(!count)return
+    // A verified regular season can run past the template's split date.
+    // Preserve late games and fit only the residual unplayed pairings.
+    if(cal.input.options.resultPolicy==='europe-v3'&&stage==='league'&&cal.recordedLeagues.has(editionKey(e))&&to<day(from,count-1)){
+      to=day(from,3*count)
+    }
+    const span = (Date.parse(to) - Date.parse(from)) / 86400000
+    check(span >= count - 1, 'Insufficient matchdays '+editionKey(e)+' '+stage)
     const internationalPause=cal.modern&&/^[A-Z]{3}\.1$/.test(e.competition)
     let available=internationalPause||cal.input.options.fixturePolicy?
       Array.from({length:span+1},(_,i)=>day(from,i)).filter(d=>!internationalPause||!international(d,cal.c45)):undefined
@@ -265,6 +272,8 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
   }
   // Known unplayed fixtures consume the same directed pairing quota as
   // recorded results. Only the residual schedule is generated.
+  const recorded=p&&cal.recordedLeagues.get(editionKey(e))
+  const pending=new Map(recorded)
   if(cal.c45 && p?.scheduled?.length) {
     const dates=new Set<string>()
     for(const g of p.scheduled) {
@@ -272,10 +281,17 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
         check(!dates.has(g.date+'/'+id),'Duplicate scheduled league booking')
         dates.add(g.date+'/'+id)
       }
-      cal.game(e,{...g,stage:'league'},undefined,true)
+      const key=g.home+'/'+g.away
+      const slot=pending.has(key+'/'+g.round)?key+'/'+g.round:key
+      const result=pending.get(slot)
+      pending.delete(slot)
+      cal.game(e,{...g,...result,stage:'league'},undefined,true)
     }
   }
-  if(p?.opening?.postponed){
+  for(const result of pending.values()){
+    cal.game(e,{...result,stage:'league',counts:true},undefined,true)
+  }
+  if(p?.opening?.postponed&&!pending.has(p.opening.postponed.home+'/'+p.opening.postponed.away)){
     // Only the pairing was known. Use the existing simulation scheduler
     // for the new slot. Never import the later rearrangement or result.
     cal.game(e,{...p.opening.postponed,stage:'league',date:day(cal.input.start,14),publishedPairing:true})
@@ -285,12 +301,18 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
   for (const d of p?.deductions ?? []) {
     validDate(d.knownBy)
     check(d.knownBy <= cal.input.start && Number.isInteger(d.delta) && !!e.clubs[d.club], 'Invalid deduction')
+    if(d.knownBy>cal.input.date)continue
     adjustments[d.club] = (adjustments[d.club] ?? 0) + d.delta
   }
-  if (!p?.deductions?.length) for (const [id, r] of Object.entries(p?.standings ?? {})) if (ids.includes(id)) adjustments[id] = r.adjustment
+  if (cal.input.date>=cal.input.start&&!p?.deductions?.length) for (const [id, r] of Object.entries(p?.standings ?? {})) if (ids.includes(id)) adjustments[id] = r.adjustment
   if(p?.opening)warning(e,'Published league fixtures. Round dates are provisional until individual dates are confirmed.')
   else warning(e, 'Generated league dates. Ties still level after the configured criteria use seeded lots.')
-  const start = opening < cal.input.start ? cal.input.start : opening
+  // With no published template, schedule the remaining pairings after the
+  // imported standings. Never project a second game over a recorded score.
+  const floor=recorded&&!p?.scheduled?.length
+    ?cal.input.options.historicalCutoff??cal.input.start
+    :cal.input.start
+  const start = opening < floor ? floor : opening
   if (rule.championship === 'periods') {
     return periodLeague(cal, e, ids, rule, opening, closed, adjustments)
   }
@@ -308,6 +330,8 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
       new Set(split.positions.flat()).size===ids.length,'Invalid split positions')
     if(cal.input.options.domesticPolicy?.startsWith('selective-'))rememberTable(e,'league',e.table)
     const splitAfter=p?.opening||cal.input.options.fixturePolicy?e.fixtures.reduce((last,f)=>f.date>last?f.date:last,cutoff):cutoff
+    const splitArchive=splitResults(code,label,cal.input.options.resultPolicy)
+    const publishedSplit=cal.cutoff&&splitArchive.length&&e.fixtures.every(f=>f.source==='historical')?splitArchive:[]
     let offset = 0
     e.splits = []
     e.table = split.sizes.flatMap((size, i) => {
@@ -332,7 +356,18 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
           .map((id, j) => ({ ...group.find(r => r.club === id)!, rank: offset - size + j + 1 }))
       }
       const rankingHere = { ...ranking }
-      if(split.chanceLiga) {
+      // A split repeats regular-season pairings. Only restore a complete
+      // schedule matching the actual group after the first phase is final.
+      const cutoffDate=cal.cutoff
+      const phase=publishedSplit.filter(([,a,b])=>members.includes(String(a))&&members.includes(String(b)))
+      if(cutoffDate&&legs&&phase.length===legs*size*(size-1)/2){
+        for(const [date,home,away,hg,ag] of phase){
+          check(typeof date==='string'&&typeof home==='string'&&typeof away==='string'&&typeof hg==='number'&&typeof ag==='number','Invalid split score')
+          const past=date<cutoffDate
+          cal.game(e,{stage,date,home,away,publishedDate:true,publishedPairing:true,
+            ...(past?{source:'historical' as const,score:{hg,ag}}:{})},undefined,true)
+        }
+      } else if(split.chanceLiga) {
         check(size===6 && legs===1,'Invalid Czech split')
         // Both groups use the same relative seeding. First three host
         // three matches. Head-to-heads use the regular season alone.
@@ -596,14 +631,32 @@ export function cup(cal: Calendar, code: string, title: string, year: number, le
     .flatMap(([,g])=>g.table?.map(r=>r.club)??[]).sort()
   const qualifying=modern && fa && !p?.ties?.length && division(5).length===24 && nonLeague(6).length===48
   if (qualifying) eligible.push(...nonLeague(6),...nonLeague(7),...nonLeague(8))
-  const e = cal.open(code, title, season(year), p?.ties?.length ? Object.keys(p.clubs) : eligible, p)
+  const known=englishOpening(cal,code,season(year))
+  const e = cal.open(code, title, season(year), known ? [...known.lower,...known.upper] : p?.ties?.length ? Object.keys(p.clubs) : eligible, p)
   const draw = (ids: string[], stage: string) => shuffle(unique(ids).slice().sort(), cal.input.seed, editionKey(e) + stage)
   const section=(ids:string[])=>cal.c45 && (!fa || cal.input.options.cupRegions || cal.input.options.regions)
     ?regionalPairs(cal,ids,!fa):pairs(ids)
   if(cal.c45 && !fa && !Array.isArray(p?.ties?.[0]))
     warning(e,'Generated early League Cup sections use approximate north and south assignments.')
+  const cutoff=cal.cutoff
   let pool: string[] = []
-  if (p?.ties?.length && Array.isArray(p.ties[0])) {
+  if(known?.fa){
+    const first=cal.round(e,'R1',pairs(known.lower),known.first)
+    if(!first)return e
+    const second=cal.round(e,'R2',pairs(draw(first,'R2')),known.second??year+'-12-05')
+    if(!second)return e
+    pool=[...known.upper,...second]
+  } else if(known&&cutoff){
+    let entrants=known.lower
+    if(known.first==='PRE'){
+      const winners=cal.round(e,'PRE',pairs(entrants),year+'-07-29',1,false,true)
+      if(!winners)return e
+      entrants=[...known.others,...winners]
+    }
+    const first=cal.round(e,'R1',section(entrants),year+'-08-12',1,false,true)
+    if(!first)return e
+    pool=[...first,...known.upper]
+  } else if (p?.ties?.length && Array.isArray(p.ties[0])) {
     check(p.ties.length === (fa ? 32 : 2), 'Incomplete opening cup draw')
     const stage = p.round ?? (fa ? 'R3' : 'SF')
     const games = (p.ties as string[][]).map(([home, away]) => ({ home, away }))
@@ -717,6 +770,8 @@ export function cup(cal: Calendar, code: string, title: string, year: number, le
     }
     // EFL 2026/27 semifinal return week follows both January UEFA
     // matchdays. A seven-day interval would consume the first of them.
+    const actual=cutoff&&cupEntrants(code,e.season,stage,cutoff,pool,cal.input.options.resultPolicy)
+    if(actual)entrants.splice(0,entrants.length,...actual)
     const returnDate=cal.c452 && !fa && depth===2 && year>=2026
       ? winter+'-02-03' : undefined
     const winners = cal.round(e, stage, (!fa && depth===6 ? section : pairs)(entrants.slice(0, n)), (fa || depth <= 2 ? winter : year) + '-' + d,
@@ -888,6 +943,8 @@ export function definedCup(cal: Calendar, p: Pack, year: number, leagues: Map<st
         cal.input.options.reservePolicy?!reserveTeam(cal.clubs[id],cal.input.options):senior(cal.clubs[id],cal.modern,cal.c453)) &&
       !(cal.modern && cal.input.options.reserveParents?.[id]) &&
       cal.clubs[id].association === host) ?? []
+  const history=rule.generated?startCupHistory(cal,p,year,rule):undefined
+  if(history)return history
   const recovered=rule.generated&&!published?r5RecoveredCup(cal,p,year,eligible(host+'.1',leagues),eligible(host+'.2',leagues),european??new Set()):undefined
   if(recovered)return recovered
   const from = rule.generated && !rule.from ? [...new Set([...leagues.keys(),...membership.keys()])].filter(c => c.startsWith(host + '.') && /^\d/.test(c.split('.')[1])) : rule.from

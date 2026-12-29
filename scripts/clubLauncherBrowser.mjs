@@ -14,7 +14,7 @@ async function readSave(page,name){
       const timeline=saves.find(save=>save.name===name);
       if(!timeline)throw new Error('Missing save '+name)
       return {
-        start:timeline.start, settings:timeline.settings, combined:timeline.combinedStart,
+        date:timeline.date, start:timeline.start, settings:timeline.settings, combined:timeline.combinedStart,
         packs:timeline.snapshot.packs.map(pack=>pack.competition),
         europe:timeline.snapshot.simulation?.state.editions.filter(e=>e.competition.startsWith('UEFA.'))
           .map(e=>({code:e.competition,season:e.season,qualifying:e.fixtures.some(f=>f.stage.startsWith('Q'))}))
@@ -26,7 +26,12 @@ let browser
 try {
   browser=await chromium.launch({executablePath:process.env.CHROME_BIN,headless:true})
   const bundle=['UEFA.cl','UEFA.el','UEFA.co'].sort()
-  for(const [width,shared,date] of [[320,false,'2026-01-01'],[390,true,'2026-07-01'],[1280,false,'2026-01-01'],[1280,true,'2026-07-01']]){
+  for(const [width,shared,date,kickoff=date] of [
+    [320,false,'2026-01-01'],[390,true,'2026-07-01'],
+    [390,false,'2026-01-01','2025-07-01'],[1280,true,'2026-01-01','2025-08-15'],
+    [1280,false,'2026-01-01'],[1280,true,'2026-07-01'],
+    [1280,false,'2026-01-01','2026-06-11'],[1280,true,'2026-07-01','2026-12-25'],
+  ]){
     const context=await browser.newContext({viewport:{width,height:860},isMobile:width<600,hasTouch:width<600})
     try{
       const p=await context.newPage()
@@ -73,7 +78,11 @@ try {
       await p.keyboard.press('Escape')
       await guide.waitFor({state:'hidden'})
       const start=p.getByLabel('Start date')
-      const pickDate=value=>shared?start.fill(value):start.selectOption(value)
+      const pickDate=value=>start.fill(value)
+      assert.equal(await start.getAttribute('min'),'2025-07-01')
+      assert.equal(await start.getAttribute('max'),'2027-01-01')
+      await pickDate('2027-01-02')
+      await p.getByRole('alert').filter({hasText:'2027-01-01'}).waitFor()
       await pickDate(date)
       const search=p.getByLabel('Search competitions')
       const count=n=>p.getByText('Selected competitions · '+n,{exact:true}).waitFor()
@@ -197,7 +206,7 @@ try {
       else await click('Save preset')
       await p.getByText('League presets (1)',{exact:true}).waitFor()
       await p.reload()
-      await pickDate(shared?'2026-01-01':'2026-07-01')
+      await pickDate(date==='2026-07-01'?'2026-01-01':'2026-07-01')
       await p.getByText('League presets (0)',{exact:true}).waitFor()
       await pickDate(date)
       await count(0)
@@ -254,9 +263,17 @@ try {
         const option=button.form.querySelector('.setup-opt-in');
         return option && option.getBoundingClientRect().bottom<=button.getBoundingClientRect().top;
       }),'Long Russia opt-in label must not overlap the launch button')
+      await pickDate(kickoff)
+      if(kickoff<'2026-01-01'){
+        await p.locator('.setup-dates').getByText(/2025.26 .* January 2026 squads and ratings/).waitFor()
+        await count(0)
+        await search.fill('UECL')
+        await click(/^Add UEFA bundle /)
+        await count(3)
+      }
       await createButton.click()
       await p.getByText('Saved · Revision 1',{exact:true}).waitFor({timeout:90000})
-      if(!shared){
+      if(!shared&&kickoff===date){
         const preview=await readSave(p,name)
         assert.deepEqual(preview.packs.sort(),bundle)
         await click('Start simulation')
@@ -264,22 +281,24 @@ try {
       }
       const save=await readSave(p,name)
       assert.equal(save.start,date)
-      assert.equal(save.combined,shared?date:undefined)
+      assert.equal(save.date,kickoff)
+      assert.equal(save.combined,shared?kickoff:undefined)
       assert.deepEqual([...new Set(save.europe.map(e=>e.code))].sort(),bundle)
       assert.equal(save.settings['ENG.1'],'background')
       assert(Object.values(save.settings).includes('database-only'))
       assert(!Object.values(save.settings).includes('detailed'))
-      if(shared)assert(save.europe.some(e=>e.qualifying),JSON.stringify(save.europe))
+      if(shared&&date==='2026-07-01')assert(save.europe.some(e=>e.qualifying),JSON.stringify(save.europe))
+      if(kickoff<'2026-01-01')assert(save.europe.every(e=>e.season==='2025-26'&&e.qualifying),JSON.stringify(save.europe))
       await p.reload()
       await p.getByLabel('Search competitions').waitFor()
       await fits() // The launcher is visible before opening the saved timeline.
       await hit(p.getByText(/^Continue a timeline/))
       await click(new RegExp('^UEFA only '+date))
-      await p.getByText('Saved · Revision '+(shared?1:2),{exact:true}).waitFor({timeout:90000})
+      await p.getByText('Saved · Revision '+(shared||kickoff!==date?1:2),{exact:true}).waitFor({timeout:90000})
       assert.equal((await readSave(p,name)).start,date)
       assert(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1&&document.body.scrollWidth<=document.documentElement.clientWidth+1),'Reopened timeline exceeds the viewport')
       assert.deepEqual(errors,[])
-      console.log(width+'px '+date+' · country order, filters, dependencies, cup, UEFA-only save and domestic levels passed')
+      console.log(width+'px '+kickoff+' · country order, filters, dependencies, cup, UEFA-only save and domestic levels passed')
     }finally{await context.close()}
   }
 }finally{await browser?.close();server.httpServer.close()}

@@ -1,3 +1,6 @@
+import {day} from '../dateMath'
+import openingAccess from './uefaAccess2025.json'
+import {europeanLeague,europeanPairs,expandedHistory} from './europeResults'
 import {playoffPolicy} from './federations'
 import { recoverScheduled } from './reconstruction'
 import { discipline } from './discipline'
@@ -110,11 +113,31 @@ function qualifying(cal: Calendar, year: number, editions: Edition[], packs: Pac
       for (const id of Object.values(e.entries).flat()) cal.add(e,id)
       if (e.competition==='UEFA.cl') e.performanceSpots=seed.eps
       if(cal.input.options.uefaPolicy) {
-        warning(e,drawn?'Published opening ties. Later entries reflect the July cutoff.':
+        if(year===2025&&drawn)warning(e,'Published 2025 first and second qualifying draws. Later draws depend on the qualifying results.')
+        else warning(e,drawn?'Published opening ties. Later entries reflect the July cutoff.':
           cal.input.options.qualificationPolicy?'Projected Annex access; domestic regulation review remains incomplete. No unknown nominees are filled from strength.':
           'Projected access. Missing leagues use same-association reserves.')
       } else warning(e,drawn?'Published opening ties. Later entrants and relative seeds reflect the July cutoff.':
         'Projected access. Missing leagues use same-association reserves. Coefficients cover simulated seasons only.')
+    }
+  }
+  const [cl, el, co] = editions
+  // Karviná's July 2 exclusion moved Plzeň to the EL play-off,
+  // Hradec to EL Q2 and Jablonec to Conference Q2.
+  const substitutions=new Map<string,string>()
+  if(drawn&&year===2026&&cal.cutoff&&cal.cutoff>'2026-07-02'){
+    const [plzen,hradec,jablonec]=['Plzeň','Hradec Králové','Jablonec'].map(name=>
+      Object.values(cal.clubs).find(c=>c.association==='CZE'&&c.name.includes(name))?.id)
+    const entrants=a['el.P']
+    const index=entrants.findIndex(id=>cal.clubs[id].name.includes('Karvin'))
+    if(plzen&&hradec&&jablonec&&index!==-1){
+      substitutions.set(plzen,hradec)
+      substitutions.set(hradec,jablonec)
+      delete el.clubs[entrants[index]]
+      entrants[index]=plzen
+      cal.add(el,hradec)
+      cal.add(co,jablonec)
+      delete co.clubs[hradec]
     }
   }
   // Q2, Q3 and PO draws precede the resolution of the previous ties.
@@ -134,7 +157,7 @@ function qualifying(cal: Calendar, year: number, editions: Edition[], packs: Pac
       const route=p.competition.slice(5)+'.Q'+tie.round+suffix
       for (const slot of [tie.first, tie.second]) if ('club' in slot) {
         direct.push(slot.club)
-        if (entries) (entries[route]??=[]).push(slot.club)
+        if (entries) (entries[route]??=[]).push(substitutions.get(slot.club)??slot.club)
       }
     }
     check(unique(direct, p.competition).length === Object.keys(p.clubs).length, 'Incomplete direct entries')
@@ -143,8 +166,9 @@ function qualifying(cal: Calendar, year: number, editions: Edition[], packs: Pac
     for (const club of ids) (from.transfers ??= []).push({ club, target: to.competition, stage })
   }
   const consumed = new Set<string>()
-  const [cl, el, co] = editions
-  const expected: Record<string, number[]> = { Q1: [14, 6, 26], Q2C: [12, 0, 6], Q2L: [2, 0, 0], Q2: [0, 9, 0], Q2M: [0, 0, 43] }
+  const expected: Record<string, number[]> = year===2025 ? {
+    Q1:[14,8,24],Q2C:[12,0,6],Q2L:[3,0,0],Q2:[0,8,0],Q2M:[0,0,44]
+  } : { Q1: [14, 6, 26], Q2C: [12, 0, 6], Q2L: [2, 0, 0], Q2: [0, 9, 0], Q2M: [0, 0, 43] }
   let pending = false
   // Round barriers ensure that loser slots never draw from a partially
   // completed tie, even when the caller plays matches out of date order.
@@ -153,19 +177,29 @@ function qualifying(cal: Calendar, year: number, editions: Edition[], packs: Pac
     const p = packs.find(p => p.competition === code)
     const published = p && r <= 2
     const selected = published ? (p.ties as Draw[]).filter(t => t.round === r && t.path === name).sort((a, b) => a.id < b.id ? -1 : 1) : []
-    const draw = published ? selected.map(t => {
+    let draw = published ? selected.map(t => {
       function club(slot: Draw['first']) {
         if ('tie' in slot) {
           const k = slot.tie + '/' + slot.take
           check(!consumed.has(k), 'Repeated dependency ' + k)
           consumed.add(k)
         } else check(p!.clubs[slot.club], 'Unlisted draw club')
-        return resolveSlot(slot, outcomes)
+        const id=resolveSlot(slot, outcomes)
+        return 'club' in slot?substitutions.get(id)??id:id
       }
       return { id: t.id, home: club(t.first), away: club(t.second) }
     }) : (seed ? protectedDraw(ids,cal.clubs,proxies,cal.input.seed,editionKey(e)+stage,restrictions(cal,e))
       : pairs(shuffle(unique(ids, stage).slice().sort(), cal.input.seed, editionKey(e) + stage)))
       .map((pair, i) => ({ ...pair, id: code.slice(5) + '.' + stage + '.' + (i + 1) }))
+    const actual=europeanPairs(cal.input.start,cal.input.options,e,stage,draw.flatMap(t=>[t.home,t.away]))
+    if(actual){
+      // A venue reversal must preserve the published tie ID consumed by Q2.
+      const tieIds=new Map(draw.map(t=>[[t.home,t.away].sort().join('/'),t.id]))
+      const ordered=actual.map((g,i)=>({
+        home:g.home,away:g.away,id:published?tieIds.get([g.home,g.away].sort().join('/')):draw[i].id
+      }))
+      if(ordered.every(g=>g.id))draw=ordered.map(g=>({...g,id:g.id!}))
+    }
     if (seed && !published && draw.some(g=>cal.clubs[g.home].association===cal.clubs[g.away].association))
       warning(e,'Country protection relaxed in '+stage+' due to the available draw.')
     if ((drawn || !seed) && expected[stage]) check(draw.length === expected[stage][editions.indexOf(e)], 'Incomplete draw ' + code + ' ' + stage)
@@ -177,7 +211,9 @@ function qualifying(cal: Calendar, year: number, editions: Edition[], packs: Pac
     }
     const dates = code === 'UEFA.cl' ? ['07-07', '07-14', '07-21', '07-28', '08-04', '08-11', '08-18', '08-25'] :
       ['07-09', '07-16', '07-23', '07-30', '08-06', '08-13', '08-20', '08-27']
-    const when = (i: number) => (published && p.legWindows?.[i]?.[0]) || year + '-' + dates[i]
+    const opening=year+'-07-'+(code==='UEFA.cl'?'08':'10')
+    const when = (i: number) => (published && p.legWindows?.[i]?.[0]) ||
+      (year===2025&&drawn?day(opening,7*i):year+'-'+dates[i])
     const win: string[] = [], lose: string[] = []
     for (const t of draw) {
       check(!outcomes.has(t.id), 'Duplicate tie ' + t.id)
@@ -257,7 +293,10 @@ function finals(cal: Calendar, e: Edition, year: number, field: string[], p?: Pa
   const n = year + 1
   check(unique(field).length === 36, 'Invalid league phase field '+key+' '+field.length)
   e.field = field.slice().sort()
-  if (p) {
+  const recorded=europeanLeague(cal.input.start,cal.input.options,e,field)
+  if(recorded){
+    for(const {date,home,away,round} of recorded)cal.game(e,{date,home,away,round,stage:'league'},undefined,true)
+  }else if (p) {
     const recovered=!cal.input.options.uefaPolicy && cal.c45 && recoverScheduled(cal,e,p,field,games)
     const schedule=recovered ? [...p.scheduled??[],recovered].sort((a,b)=>a.round-b.round) : p.scheduled??[]
     for (const g of schedule) cal.game(e, { ...g, stage: 'league' }, undefined, g!==recovered)
@@ -324,6 +363,21 @@ function finals(cal: Calendar, e: Edition, year: number, field: string[], p?: Pa
 }
 
 export function europe(cal: Calendar, year: number, active: string[], packs: Pack[], routes: Access, covered = new Set<string>(), seed?:Seeding) {
+  // The January packs already contain the eventual league entrants and
+  // autumn results. Start from June's draw instead, including eliminated
+  // teams. The normal transfer rules then determine all three fields.
+  if(year===2025&&packs.length===3&&expandedHistory(cal.input.options)){
+    routes=openingAccess.entries
+    seed={...seed,scores:{...seed?.scores},eps:['ENG','ESP']}
+    packs=packs.map(p=>{
+      const ties=openingAccess.ties[p.competition.slice(5) as keyof typeof openingAccess.ties]
+      const clubs:Pack['clubs']={}
+      for(const tie of ties)for(const slot of [tie.first,tie.second]){
+        if('club' in slot&&slot.club)clubs[slot.club]=cal.clubs[slot.club]
+      }
+      return {...p,status:'qualifying_draw',clubs,ties,results:[],scheduled:[]}
+    })
+  }
   const editions: Edition[] = []
   for (const [i, code] of codes.entries()) {
     if (!active.includes(code)) continue

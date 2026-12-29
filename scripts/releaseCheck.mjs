@@ -91,9 +91,23 @@ for(const start of ['2026-01-01','2026-07-01']){
 // Profile-only assets are intentionally independent of versioned simulation packs.
 checkProfileAssets(dir);
 const assets=readdirSync(join(dir,'assets'));
+const privateLeagueRows=['startResults','extraLeagueScores','extraLeagueScoresV3','splitLeagueScoresV3'].flatMap(name=>
+  Object.values(JSON.parse(readFileSync('src/engine/club/'+name+'.json','utf8'))).flat())
+const leagueMarker=([day,home,away,hg,ag])=>[day,home,away,hg,ag].join(',')
+const openLeagueRows=new Set(['publicLeagueScores','calendarResults'].flatMap(name=>
+  Object.values(JSON.parse(readFileSync('src/engine/club/'+name+'.json','utf8'))).flat().map(leagueMarker)))
+// Look for private-only results in main and worker chunks. Rollup can quote
+// JSON keys differently or use single-quoted strings.
+// Match the complete score row, not just the pairing: a private correction
+// may share a date and clubs with a different public result.
+const privateMarkers=new Set(privateLeagueRows.map(leagueMarker).filter(key=>!openLeagueRows.has(key)))
 const chunks=assets.filter(f=>f.endsWith('.js')).map(f=>{
   const contents=readFileSync(join(dir,'assets',f));
   assert(!contents.includes('Developer mode: Club Elo inspector')&&!contents.includes('Search developer club Elo'),'Developer UI leaked in '+f);
+  const bundle=contents.toString().replace(/['"\s]/g,'')
+  for(const [key] of bundle.matchAll(/\d{4}-\d{2}-\d{2},[^,\[\]]+,[^,\[\]]+,\d+,\d+(?=[,\]])/g)){
+    assert(!privateMarkers.has(key),'Private result in '+f)
+  }
   return {file:f,bytes:contents.length,gzip:gzipSync(contents).length};
 }).sort((a,b)=>b.bytes-a.bytes);
 assert(chunks.some(x=>x.file.startsWith('national-reference-')));

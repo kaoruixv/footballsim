@@ -1,0 +1,57 @@
+import additional from './extraLeagueScoresV3.json'
+import splitScores from './splitLeagueScoresV3.json'
+import {europeanCupResultCount} from './europeanCupHistory'
+import otherScores from './extraLeagueScores.json'
+import {europeanResultCount} from './europeResults'
+import openScores from './publicLeagueScores.json'
+import seasonScores from './startResults.json'
+import summerScores from './calendarResults.json'
+
+// Each version is immutable. New imports need a new policy for saved replays.
+// The normal production build is shareable. Development and explicit local
+// builds use the wider private ledger. The save pins its choice at creation.
+export const privateCoverage=!import.meta.env.PROD||import.meta.env.MODE==='private'
+export const newResultPolicy=privateCoverage?'europe-v3':'europe-open-v3'
+type ScoreRow = (string|number)[]
+const results:Record<string,ScoreRow[]>={...seasonScores,...summerScores}
+
+const open:Record<string,ScoreRow[]>={...openScores,...summerScores}
+const extended:Record<string,ScoreRow[]>={...open,...results}
+for(const [key,rows] of Object.entries(otherScores)){
+  // Calendar-year archives and the later season feed can share a season.
+  const prior=extended[key]??[]
+  const seen=new Set(prior.map(row=>row[1]+'/'+row[2]))
+  extended[key]=[...prior,...rows.filter(row=>!seen.has(row[1]+'/'+row[2]))].sort(([a],[b])=>a<b?-1:a>b?1:0)
+}
+const current:Record<string,ScoreRow[]>={...extended}
+for(const [key,rows] of Object.entries(additional)){
+  // The audited Spanish and Russian feeds correct prior pairings.
+  // Keep the older editions immutable for replays.
+  // A match abandoned in November was listed with the interim score.
+  // The replacement Ukrainian season includes completed games only.
+  let previous=key==='UKR.1/2026-27'?[]:current[key]??[]
+  if(key==='RUS.1/2026-27'||key==='ESP.1/2026-27'){
+    const replacements=new Set(rows.map(row=>row[1]+'/'+row[2]))
+    previous=previous.filter(row=>!replacements.has(row[1]+'/'+row[2]))
+  }
+  const all=[...previous,...rows]
+  current[key]=all.sort(([a],[b])=>a<b?-1:a>b?1:0)
+}
+
+export function splitResults(code:string,season:string,policy?:string){
+  const archive:Record<string,ScoreRow[]>=splitScores
+  return policy==='europe-v3'?archive[code+'/'+season]??[]:[]
+}
+
+export function leagueResults(code:string,season:string,policy:string=newResultPolicy){
+  const key=code+'/'+season
+  const archive=policy==='results-2026-v1'?results:policy.startsWith('europe-open-')?open:policy==='europe-v3'?current:extended
+  return archive[key]??[]
+}
+
+export function resultCount(code:string,season:string,start:string,date:string){
+  if(code.startsWith('UEFA.'))return europeanResultCount(code,season,start,date)
+  const games=[...leagueResults(code,season),...splitResults(code,season,newResultPolicy)]
+  if(!games.length)return europeanCupResultCount(code,season,start,date)
+  return games.filter(([day])=>typeof day==='string'&&day>=start&&day<date).length
+}
