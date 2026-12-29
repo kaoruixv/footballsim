@@ -914,3 +914,325 @@ https://commons.wikimedia.org/wiki/File:WAF_Logo.jpg
 
 cb2a9b987d892b2f9352.png — Wydad AC — Commons PD-textlogo (simple geometry or lettering). Club trademarks retained. Identification only.
 https://commons.wikimedia.org/wiki/File:Wydad_Athletic_Club_logo.svg
+
+1.6.0 continental and associated league crest identification — review pending
+
+51f52ff4dd627b3cb7fa — JS Kabylie club mark, via upload.wikimedia.org; original artist not independently established — no documented redistribution grant; local identification preview; publication permission not established.
+https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Logo_JS_Kabylie.svg/3840px-Logo_JS_Kabylie.svg.png
+Exact stable club ID 51f52ff4dd627b3cb7fa; exact I1 direct owner and same registry label. Source page: File:Logo JS Kabylie.svg - Wikimedia Commons (https://commons.wikimedia.org/wiki/File%3ALogo_JS_Kabylie.svg). Visually confirmed club identity and legible, correctly framed mark.
+
+dc2cd8b602288dc0e404 — Petro de Luanda club mark, via petroatletico.co.ao; original artist not independently established — no documented redistribution grant; local identification preview; publication permission not established.
+https://petroatletico.co.ao/wp-content/uploads/2021/08/PA_bordaAzul-1024x1024.png
+Exact stable club ID dc2cd8b602288dc0e404; exact I1 direct owner and same registry label. Source page: Basquetebol - Petro de Luanda (https://petroatletico.co.ao/basquetebol). Visually confirmed club identity and legible, correctly framed mark.
+
+0ffb0702749700e8c737 — Palmeiras club mark, via upload.wikimedia.org; original artist not independently established — Commons PD-textlogo assessment. Identification only. Trademark and territory review by integration owner before distribution.; local identification preview; publication permission not established.
+https://upload.wikimedia.org/wikipedia/commons/1/10/Palmeiras_logo.svg
+Exact stable club ID 0ffb0702749700e8c737; Green P roundel, PALMEIRAS; independent review2 output matched. Source page: https://commons.wikimedia.org/wiki/File:Palmeiras_logo.svg. Visually confirmed club identity and legible, correctly framed mark.
+
+99b26fb8f90171b35f3b — Herediano club mark, via cdn.resfu.com; original artist not independently established — unverified; local identification preview; publication permission not established.
+https://cdn.resfu.com/img_data/equipos/4395.png?lossy=1&size=120x
+Exact stable club ID 99b26fb8f90171b35f3b; private preview concacaf/review-artwork.json#assets/154. Source page: https://es.besoccer.com/equipo/herediano. Visually confirmed club identity and legible, correctly framed mark.
+
+8c717460c28f5817a3cb — Cibao FC club mark, via cdn.resfu.com; original artist not independently established — unverified; local identification preview; publication permission not established.
+https://cdn.resfu.com/img_data/equipos/62952.png?lossy=1&size=120x
+Exact stable club ID 8c717460c28f5817a3cb; private preview concacaf/review-artwork.json#assets/146. Source page: https://es.besoccer.com/equipo/cibao-fc. Visually confirmed club identity and legible, correctly framed mark.
+
+d4c4e60d70fb4c8a7336 — Delfines del Este FC club mark, via cdn.resfu.com; original artist not independently established — unverified; local identification preview; publication permission not established.
+https://cdn.resfu.com/img_data/equipos/62957.png?lossy=1&size=120x
+Exact stable club ID d4c4e60d70fb4c8a7336; private preview concacaf/review-artwork.json#assets/147. Source page: https://es.besoccer.com/equipo/romana-fc. Visually confirmed club identity and legible, correctly framed mark.
+
+3a67b7df939e662bec6d — O&M FC club mark, via media-sdp.concacaf.com; original artist not independently established — unverified; local identification preview; publication permission not established.
+https://media-sdp.concacaf.com/clubLogos/3470742876e1442fadd1149f67051062.webp
+Exact stable club ID 3a67b7df939e662bec6d; private preview concacaf/review-artwork.json#assets/201. Source page: https://www.concacaf.com/competitions/champions-cup/teams/o%26m-fc/roster. Visually confirmed club identity and legible, correctly framed mark.
+
+6ded579c960560a447b6 — Salcedo FC club mark, via upload.wikimedia.org; original artist not independently established — unverified; local identification preview; publication permission not established.
+https://upload.wikimedia.org/wikipedia/commons/a/a7/Salcedo_FC_2025.jpg
+Exact stable club ID 6ded579c960560a447b6; private preview concacaf/review-artwork.json#assets/203. Source page: https://en.wikipedia.org/wiki/Salcedo_FC. Visually confirmed club identity and legible, correctly framed mark.
+
+70f4030d7eb6ccd441a9 — Al Ahly SC club mark, via www.urawa-reds.co.jp; original artist not independently established — no documented redistribution grant; local identification preview; publication permission not established.
+https://www.urawa-reds.co.jp/game/special/club_worldcup_2025/assets/images/emblem/emb_al_ahly_sc.png
+Exact stable club ID 70f4030d7eb6ccd441a9; exact I1 direct owner and same registry label. Source page: About the Tournament | FIFA Club World Cup 2025 | URAWA RED DIAMONDS OFFICIAL WEBSITE (https://www.urawa-reds.co.jp/en/game/special/club_worldcup_2025/about.php). Visually confirmed club identity and legible, correctly framed mark.
+
+a5e7ae3f2cd22eec95d9 — Al Masry club mark, via iconlogovector.com; original artist not independently established — no documented redistribution grant; local identification preview; publication permission not established.
+https://iconlogovector.com/uploads/images/2025/02/lg-679ead929386d-Al-Masry-SC.webp
+Exact stable club ID a5e7ae3f2cd22eec95d9; exact I1 direct owner and same registry label. Source page: Al Masry SC Logo PNG,  Vector (AI, EPS, CDR, PDF, SVG) - iconLogoVector (https://iconlogovector.com/logo/al-masry-sc). Visually confirmed club identity and legible, correctly framed mark.
+
+e0a3991feaa07032b618 — Pyramids FC club mark, via assets.football-logos.cc; original artist not independently established — no documented redistribution grant; local identification preview; publication permission not established.
+https://assets.football-logos.cc/logos/egypt/3000x3000/pyramids.09fff0c6.png
+Exact stable club ID e0a3991feaa07032b618; exact I1 direct owner and same registry label. Source page: Pyramids FC (بيراميدز) Logo - SVG/PNG - Free Download (https://football-logos.cc/egypt/pyramids/). Visually confirmed club identity and legible, correctly framed mark.
+
+e8857211be2426d921c8 — Zamalek club mark, via www.futbox.com; original artist not independently established — no documented redistribution grant; local identification preview; publication permission not established.
+https://www.futbox.com/img/v1/bf8/a5e/c9a/90c/a654dd56ecdf36f28745_zoom.png
+Exact stable club ID e8857211be2426d921c8; exact I1 direct owner and same registry label. Source page: ZAMALEK (https://www.futbox.com/pt/zamalek). Visually confirmed club identity and legible, correctly framed mark.
+
+86e446f3abcc1b891cda — Antigua club mark, via futbolchapin.net; original artist not independently established — unverified; local identification preview; publication permission not established.
+https://futbolchapin.net/edit/logos/5154.webp
+Exact stable club ID 86e446f3abcc1b891cda; private preview concacaf/review-artwork.json#assets/200. Source page: https://futbolchapinenvivo.com/partido/antigua-gfc-vs-marquense-812988/. Visually confirmed club identity and legible, correctly framed mark.
+
+b04e9c5f3a0cc0de6ed9 — Municipal club mark, via a.espncdn.com; original artist not independently established — unverified; local identification preview; publication permission not established.
+https://a.espncdn.com/i/teamlogos/soccer/500/7258.png
+Exact stable club ID b04e9c5f3a0cc0de6ed9; private preview concacaf/review-artwork.json#assets/218. Source page: https://www.espn.com/soccer/team/squad/_/id/7258/municipal. Visually confirmed club identity and legible, correctly framed mark.
+
+747b84da32d803ae7a57 — Violette AC club mark, via r2.thesportsdb.com; original artist not independently established — unverified; local identification preview; publication permission not established.
+https://r2.thesportsdb.com/images/media/team/badge/a3kugu1678266579.png
+Exact stable club ID 747b84da32d803ae7a57; private preview concacaf/review-artwork.json#assets/447. Source page: https://www.thesportsdb.com/team/147277-Violette. Visually confirmed club identity and legible, correctly framed mark.
+
+431b73da43f32137093e — CD Marathón club mark, via cdn.resfu.com; original artist not independently established — unverified; local identification preview; publication permission not established.
+https://cdn.resfu.com/img_data/equipos/687.png?lossy=1&size=120x
+Exact stable club ID 431b73da43f32137093e; private preview concacaf/review-artwork.json#assets/143. Source page: https://es.besoccer.com/equipo/cd-marathon. Visually confirmed club identity and legible, correctly framed mark.
+
+f157dbd0c7647ce23d5e — CD Olimpia club mark, via cdn.resfu.com; original artist not independently established — unverified; local identification preview; publication permission not established.
+https://cdn.resfu.com/img_data/equipos/692.png?lossy=1&size=120x
+Exact stable club ID f157dbd0c7647ce23d5e; private preview concacaf/review-artwork.json#assets/144. Source page: https://es.besoccer.com/equipo/cd-olimpia. Visually confirmed club identity and legible, correctly framed mark.
+
+f1ad23f114ecf4ae62af — FC Motagua club mark, via cdn.resfu.com; original artist not independently established — unverified; local identification preview; publication permission not established.
+https://cdn.resfu.com/img_data/equipos/690.png?lossy=1&size=120x
+Exact stable club ID f1ad23f114ecf4ae62af; private preview concacaf/review-artwork.json#assets/161. Source page: https://es.besoccer.com/equipo/cd-motagua. Visually confirmed club identity and legible, correctly framed mark.
+
+97c83d408cc305037c42 — Real España club mark, via b.fssta.com; original artist not independently established — unverified; local identification preview; publication permission not established.
+https://b.fssta.com/uploads/application/soccer/team-logos/real-espana.png
+Exact stable club ID 97c83d408cc305037c42; private preview concacaf/review-artwork.json#assets/213. Source page: https://www.foxsports.com/soccer/real-espana-team. Visually confirmed club identity and legible, correctly framed mark.
+
+5b0751874c30e9908af9 — Cavalier club mark, via 1.bp.blogspot.com; original artist not independently established — unverified; local identification preview; publication permission not established.
+https://1.bp.blogspot.com/-_77WhudYy1M/YPO-he9wQfI/AAAAAAABktw/-gcw5x7Vr3oKGVR-jYrCtXV9muhNHdHngCLcBGAsYHQ/s16000/Cavalier%2BFootball%2BFC.png
+Exact stable club ID 5b0751874c30e9908af9; private preview concacaf/review-artwork.json#assets/240. Source page: https://peslogos.blogspot.com/2021/07/cavalier-football-fc.html. Visually confirmed club identity and legible, correctly framed mark.
+
+9431171c118b373d3f7a — Mount Pleasant FA club mark, via media-sdp.concacaf.com; original artist not independently established — unverified; local identification preview; publication permission not established.
+https://media-sdp.concacaf.com/clubLogos/9ba5d54a5f76428e80f4b97e46c9e15f.webp
+Exact stable club ID 9431171c118b373d3f7a; private preview concacaf/review-artwork.json#assets/236. Source page: https://www.concacaf.com/competitions/champions-cup/teams/mt.-pleasant/highlights. Visually confirmed club identity and legible, correctly framed mark.
+
+acf817111d34498f713d — Portmore United FC club mark, via images.seeklogo.com; original artist not independently established — unverified; local identification preview; publication permission not established.
+https://images.seeklogo.com/logo-png/51/1/portmore-united-f-c-logo-png_seeklogo-518098.png
+Exact stable club ID acf817111d34498f713d; private preview concacaf/review-artwork.json#assets/232. Source page: https://seeklogo.com/vector-logo/518098/portmore-united-f-c. Visually confirmed club identity and legible, correctly framed mark.
+
+e0f984e160ad82a55dae — Al Hilal SFC club mark, via www.saff.com.sa; original artist not independently established — no documented redistribution grant; local identification preview; publication permission not established.
+https://www.saff.com.sa/uploadcenter/saffteamsmall1661266882.png
+Exact stable club ID e0f984e160ad82a55dae; exact I1 direct owner and same registry label. Source page: الاتحاد السعودي لكرة القدم (https://www.saff.com.sa/championship.php?id=342). Visually confirmed club identity and legible, correctly framed mark.
+
+7de9979dfbd6b9f5f51e — Al Nassr FC club mark, via media.zid.store; original artist not independently established — no documented redistribution grant; local identification preview; publication permission not established.
+https://media.zid.store/502314bf-8ec9-4016-b379-96b335ef94c9/238abaed-ff15-4721-ae24-75f60ee2d6db.png
+Exact stable club ID 7de9979dfbd6b9f5f51e; exact I1 direct owner and same registry label. Source page: متجر النصر السعودي (https://store.alnassr.sa/). Visually confirmed club identity and legible, correctly framed mark.
+
+051f5fedc2fb41dde8df — AS FAR club mark, via as-far.ma; original artist not independently established — no documented redistribution grant; local identification preview; publication permission not established.
+https://as-far.ma/storage/uploads/images_equipe/yJpdiI6ImppUmljS0l5ZTlUOHNTNnJEakpYWGc9PSIsInZhbHV.png
+Exact stable club ID 051f5fedc2fb41dde8df; exact I1 direct owner and same registry label. Source page: Accueil (https://as-far.ma/fr). Visually confirmed club identity and legible, correctly framed mark.
+
+2f85a466be6b1de0b607 — RS Berkane club mark, via upload.wikimedia.org; original artist not independently established — no documented redistribution grant; local identification preview; publication permission not established.
+https://upload.wikimedia.org/wikipedia/commons/5/5f/RS_Berkane.png
+Exact stable club ID 2f85a466be6b1de0b607; exact I1 direct owner and same registry label. Source page:  (https://en.wikipedia.org/wiki/RS_Berkane). Visually confirmed club identity and legible, correctly framed mark.
+
+66179ed94aca82e0d327 — Club América club mark, via images.mlssoccer.com; original artist not independently established — unverified; local identification preview; publication permission not established.
+https://images.mlssoccer.com/image/upload/t_q-best/v1771948464/assets/lc/logos/clubs/liga-mx/Logo_ClubAmerica_Amarillo_4x_1_lyappg.png
+Exact stable club ID 66179ed94aca82e0d327; private preview concacaf/review-artwork.json#assets/251. Source page: https://www.mlssoccer.com/clubs/club-america/. Visually confirmed club identity and legible, correctly framed mark.
+
+5d8ad0c3ffd1191e2a94 — Pumas UNAM club mark, via veopartidos.com; original artist not independently established — unverified; local identification preview; publication permission not established.
+https://veopartidos.com/_next/image?q=75&url=%2Fresources%2Fimages%2Fequipos%2Fpumas-unam.png&w=2048
+Exact stable club ID 5d8ad0c3ffd1191e2a94; private preview concacaf/review-artwork.json#assets/255. Source page: https://veopartidos.com/partido/club-tijuana-mx-vs-pumas-unam-mx-liga-mx-mx-apertura-jornada-6-2931. Visually confirmed club identity and legible, correctly framed mark.
+
+8c1c5159189d87330604 — Diriangén club mark, via files.tips.gg; original artist not independently established — unverified; local identification preview; publication permission not established.
+https://files.tips.gg/static/image/teams/diriangen-football.png
+Exact stable club ID 8c1c5159189d87330604; private preview concacaf/review-artwork.json#assets/559. Source page: https://tips.gg/pt/matches/football/23-11-2025/diriangen-vs-managua-fc/12-00/. Visually confirmed club identity and legible, correctly framed mark.
+
+338b640a4cfafcb7099b — Real Estelí club mark, via www.logotypes101.com; original artist not independently established — unverified; local identification preview; publication permission not established.
+https://www.logotypes101.com/logos/211/970FCD8F8497009BC809D3E53F7FE804/Real_Esteli.png
+Exact stable club ID 338b640a4cfafcb7099b; private preview concacaf/review-artwork.json#assets/490. Source page: https://www.logotypes101.com/logo/real-esteli. Visually confirmed club identity and legible, correctly framed mark.
+
+6973db7226764c4b5a76 — Alianza F. C. club mark, via thumb.wikimedia.org; original artist not independently established — PD-textlogo; local identification preview; publication permission not established.
+https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Alianza_FC.jpg/250px-Alianza_FC.jpg
+Exact stable club ID 6973db7226764c4b5a76; private review concacaf/logo-manifest.json#assets/36. Source page: https://commons.wikimedia.org/wiki/File%3AAlianza_FC.jpg. Visually confirmed club identity and legible, correctly framed mark.
+
+aa4fe5f9ad8212107d70 — Umecit F. C. club mark, via images.seeklogo.com; original artist not independently established — unverified; local identification preview; publication permission not established.
+https://images.seeklogo.com/logo-png/55/1/umecit-f-c-logo-png_seeklogo-554571.png
+Exact stable club ID aa4fe5f9ad8212107d70; private preview concacaf/review-artwork.json#assets/308. Source page: https://seeklogo.com/search?q=umecit. Visually confirmed club identity and legible, correctly framed mark.
+
+90a9baa43008756c96a2 — Kaizer Chiefs club mark, via a.espncdn.com; original artist not independently established — no documented redistribution grant; local identification preview; publication permission not established.
+https://a.espncdn.com/i/teamlogos/soccer/500/7081.png
+Exact stable club ID 90a9baa43008756c96a2; exact I1 direct owner and same registry label. Source page: 2025-26 South African Premiership Standings - ESPN (https://www.espn.com/soccer/standings/_/league/rsa.1). Visually confirmed club identity and legible, correctly framed mark.
+
+80a8b1be3aa4d740f1c9 — Mamelodi Sundowns club mark, via www.cafonline.com; original artist not independently established — no documented redistribution grant; local identification preview; publication permission not established.
+https://www.cafonline.com/media/fp3cratn/mamelodi-sundowns.png
+Exact stable club ID 80a8b1be3aa4d740f1c9; exact I1 direct owner and same registry label. Source page: FIXTURES (https://www.cafonline.com/caf-champions-league/fixtures/). Visually confirmed club identity and legible, correctly framed mark.
+
+1c1fe64663abcd35e40c — Al Hilal SC club mark, via i.ibb.co; original artist not independently established — no documented redistribution grant; local identification preview; publication permission not established.
+https://i.ibb.co/mFdJRdKX/Al-Hilal-Sudan.png
+Exact stable club ID 1c1fe64663abcd35e40c; exact I1 direct owner and same registry label. Source page: Al-Hilal-Sudan hosted at ImgBB — ImgBB (https://ibb.co/BKvLfvJr). Visually confirmed club identity and legible, correctly framed mark.
+
+530ed2eb541276dff4fa — Alianza club mark, via upload.wikimedia.org; original artist not independently established — PD-textlogo; local identification preview; publication permission not established.
+https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Alianza_FC.svg/960px-Alianza_FC.svg.png
+Exact stable club ID 530ed2eb541276dff4fa; private review concacaf/logo-manifest.json#assets/12. Source page: https://commons.wikimedia.org/wiki/File%3AAlianza_FC.svg. Visually confirmed club identity and legible, correctly framed mark.
+
+7eea26385025a33bfc03 — FAS club mark, via cdn.resfu.com; original artist not independently established — unverified; local identification preview; publication permission not established.
+https://cdn.resfu.com/img_data/equipos/5340.png?lossy=1&size=120x
+Exact stable club ID 7eea26385025a33bfc03; private preview concacaf/review-artwork.json#assets/139. Source page: https://es.besoccer.com/equipo/fas. Visually confirmed club identity and legible, correctly framed mark.
+
+5d84a5791ac628334bd0 — Luis Ángel Firpo club mark, via cdn.resfu.com; original artist not independently established — unverified; local identification preview; publication permission not established.
+https://cdn.resfu.com/img_data/equipos/5325.png?lossy=1&size=120x
+Exact stable club ID 5d84a5791ac628334bd0; private preview concacaf/review-artwork.json#assets/162. Source page: https://es.besoccer.com/equipo/firpo. Visually confirmed club identity and legible, correctly framed mark.
+
+1ed8d9db7a32c65e5a9e — Simba SC club mark, via pub-3bd35431294c47068cbf31a95d572166.r2.dev; original artist not independently established — no documented redistribution grant; local identification preview; publication permission not established.
+https://pub-3bd35431294c47068cbf31a95d572166.r2.dev/logos/simba-sc-logo-footylogos.png
+Exact stable club ID 1ed8d9db7a32c65e5a9e; exact I1 direct owner and same registry label. Source page: Simba SC logo PNG & SVG download | FootyLogos (https://www.footylogos.com/logos/simba-sc). Visually confirmed club identity and legible, correctly framed mark.
+
+ea933b75fce100270efd — Young Africans club mark, via prod-cdn.sportpesa.com; original artist not independently established — no documented redistribution grant; local identification preview; publication permission not established.
+https://prod-cdn.sportpesa.com/images/8/7/2/5/15278-1-eng-GB/YANGA.png
+Exact stable club ID ea933b75fce100270efd; exact I1 direct owner and same registry label. Source page: Sports betting homepage :: Sportpesa.com (https://www.sportpesa.com/). Visually confirmed club identity and legible, correctly framed mark.
+
+131393d54644bb907831 — Club Sando club mark, via static.wixstatic.com; original artist not independently established — unverified; local identification preview; publication permission not established.
+https://static.wixstatic.com/media/2bd767_82540ba5cd1e4fb0905df2dbaa8bf25e.png/v1/fill/w_600%2Ch_460%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_auto/2bd767_82540ba5cd1e4fb0905df2dbaa8bf25e.png
+Exact stable club ID 131393d54644bb907831; private preview concacaf/review-artwork.json#assets/327. Source page: https://clubsando.wixsite.com/csfc. Visually confirmed club identity and legible, correctly framed mark.
+
+ed76c9f48fe73cc5dcb1 — Defence Force FC club mark, via r2.thesportsdb.com; original artist not independently established — unverified; local identification preview; publication permission not established.
+https://r2.thesportsdb.com/images/media/team/badge/wnmt401758817028.png
+Exact stable club ID ed76c9f48fe73cc5dcb1; private preview concacaf/review-artwork.json#assets/323. Source page: https://www.thesportsdb.com/team/153340-defence-force. Visually confirmed club identity and legible, correctly framed mark.
+
+7da3e17e4d8f33101ebc — Prison Service FC club mark, via s3.cafescore.com; original artist not independently established — unverified; local identification preview; publication permission not established.
+https://s3.cafescore.com/football/team/l7oqdehl2yvr510.webp
+Exact stable club ID 7da3e17e4d8f33101ebc; private preview concacaf/review-artwork.json#assets/317. Source page: https://cafescore.com/team/prison-service-fc-63877. Visually confirmed club identity and legible, correctly framed mark.
+
+500532becce9d0aaf3f8 — Espérance de Tunis club mark, via assets.fclogo.top; original artist not independently established — no documented redistribution grant; local identification preview; publication permission not established.
+https://assets.fclogo.top/png/Esperance-Sportive-de-Tunis-v2012.png
+Exact stable club ID 500532becce9d0aaf3f8; exact I1 direct owner and same registry label. Source page: Espérance Sportive de Tunis Vector Logo - FCLOGO (https://fclogo.top/tff/club/Esperance-Sportive-de-Tunis-v2012). Visually confirmed club identity and legible, correctly framed mark.
+
+3e00b610dc1347022bef — Inter Miami CF club mark, via a.espncdn.com; original artist not independently established — no documented redistribution grant; local identification preview; publication permission not established.
+https://a.espncdn.com/combiner/i?img=%2Fi%2Fteamlogos%2Fsoccer%2F500%2F20232.png
+Exact stable club ID 3e00b610dc1347022bef; exact I1 direct owner and same registry label. Source page: Inter Miami CF 2026 Squad - ESPN (UK) (https://www.espn.co.uk/football/team/squad/_/id/20232/usa.inter_miami). Visually confirmed club identity and legible, correctly framed mark.
+
+954344840727f0dffa26 — 1º de Agosto club mark, via cdn.freebiesupply.com; original artist not independently established — no documented redistribution grant; local identification preview; publication permission not established.
+https://cdn.freebiesupply.com/logos/large/2x/clube-desportivo-primeiro-de-agosto-logo-png-transparent.png
+Exact stable club ID 954344840727f0dffa26; exact I1 direct owner and same registry label. Source page: Clube Desportivo Primeiro de Agosto Logo PNG Transparent & SVG Vector - Freebie Supply (https://freebiesupply.com/logos/clube-desportivo-primeiro-de-agosto-logo/). Visually confirmed club identity and legible, correctly framed mark.
+
+44001f070de20ba97fe1 — ENPPI club mark, via assets.football-logos.cc; original artist not independently established — no documented redistribution grant; local identification preview; publication permission not established.
+https://assets.football-logos.cc/logos/egypt/700x700/enppi.9ca30df0.png
+Exact stable club ID 44001f070de20ba97fe1; exact I1 direct owner and same registry label. Source page: ENPPI SC Logo PNG, SVG (https://football-logos.cc/egypt/enppi/). Visually confirmed club identity and legible, correctly framed mark.
+
+869b0d122ad3fa7d2582 — Arnett Gardens club mark, via qa-backoffice.concacaf.com; original artist not independently established — unverified; local identification preview; publication permission not established.
+https://qa-backoffice.concacaf.com/media/fr4n43zj/arnett-gardens-fc-logo-lbg.png
+Exact stable club ID 869b0d122ad3fa7d2582; private preview concacaf/review-artwork.json#assets/233. Source page: https://qa-backoffice.concacaf.com/es/copa-caribena-concacaf/clubes/arnett-gardens-fc/. Visually confirmed club identity and legible, correctly framed mark.
+
+32c13bbf7f16fe7ac807 — Chapelton Maroons club mark, via sportcdns.live; original artist not independently established — unverified; local identification preview; publication permission not established.
+https://sportcdns.live/team/c951114c77c182b8a5a676c87749b88d290275c26c0e22895ddc13859f2f5cb3.webp
+Exact stable club ID 32c13bbf7f16fe7ac807; private preview concacaf/review-artwork.json#assets/242. Source page: https://azscore.com/football/team/chapelton-maroons-fc. Visually confirmed club identity and legible, correctly framed mark.
+
+33bb9ec2aa0839d08f8d — Dunbeholden club mark, via escudosfc.com.br; original artist not independently established — unverified; local identification preview; publication permission not established.
+https://escudosfc.com.br/images/dunbel_jam.jpg
+Exact stable club ID 33bb9ec2aa0839d08f8d; private preview concacaf/review-artwork.json#assets/239. Source page: https://escudosfc.com.br/jam.htm. Visually confirmed club identity and legible, correctly framed mark.
+
+7f12a56b2b5a490e3c39 — Harbour View club mark, via pbs.twimg.com; original artist not independently established — unverified; local identification preview; publication permission not established.
+https://pbs.twimg.com/profile_images/469864847664889857/xtsfpy8J.jpeg
+Exact stable club ID 7f12a56b2b5a490e3c39; private preview concacaf/review-artwork.json#assets/241. Source page: https://twitter.com/harbourviewfc. Visually confirmed club identity and legible, correctly framed mark.
+
+c172e65aef41e04afe2d — Molynes United club mark, via r2.thesportsdb.com; original artist not independently established — unverified; local identification preview; publication permission not established.
+https://r2.thesportsdb.com/images/media/team/badge/bf6jsb1624889079.png
+Exact stable club ID c172e65aef41e04afe2d; private preview concacaf/review-artwork.json#assets/235. Source page: https://www.thesportsdb.com/season/5075-jamaican-premier-league/2024-2025%26t%3D141867-molynes-united. Visually confirmed club identity and legible, correctly framed mark.
+
+2ddc4c576e926bd3f80e — Montego Bay United club mark, via r2.thesportsdb.com; original artist not independently established — unverified; local identification preview; publication permission not established.
+https://r2.thesportsdb.com/images/media/team/badge/xmp5y51726276300.png
+Exact stable club ID 2ddc4c576e926bd3f80e; private preview concacaf/review-artwork.json#assets/243. Source page: https://www.thesportsdb.com/season/5075-jamaican-premier-league/2025-2026%26t%3D144757-montego-bay-united. Visually confirmed club identity and legible, correctly framed mark.
+
+455c3403eb0ff288c6d4 — Tivoli Gardens club mark, via images.seeklogo.com; original artist not independently established — unverified; local identification preview; publication permission not established.
+https://images.seeklogo.com/logo-png/26/1/tivoli-gardens-f-c-logo-png_seeklogo-261900.png
+Exact stable club ID 455c3403eb0ff288c6d4; private preview concacaf/review-artwork.json#assets/238. Source page: https://seeklogo.com/vector-logo/261900/tivoli-gardens-f-c. Visually confirmed club identity and legible, correctly framed mark.
+
+ffaaed9a6f969f3e6d9e — Treasure Beach F.C. club mark, via cdn2.casinobonuscenter.com; original artist not independently established — unverified; local identification preview; publication permission not established.
+https://cdn2.casinobonuscenter.com/assets/images/uploaded/teams/team-badge-153076.webp
+Exact stable club ID ffaaed9a6f969f3e6d9e; private preview concacaf/review-artwork.json#assets/234. Source page: https://casinobonuscenter.com/sports/event-2605938-jamaican-premier-league-2026-09-20-treasure-beach-vs-tivoli-gardens.html. Visually confirmed club identity and legible, correctly framed mark.
+
+61b1b55d6d9cbd724ed7 — Waterhouse club mark, via cdn2.casinobonuscenter.com; original artist not independently established — unverified; local identification preview; publication permission not established.
+https://cdn2.casinobonuscenter.com/assets/images/uploaded/teams/team-badge-139116.webp
+Exact stable club ID 61b1b55d6d9cbd724ed7; private preview concacaf/review-artwork.json#assets/237. Source page: https://casinobonuscenter.com/sports/event-2610390-jamaican-premier-league-2026-09-28-waterhouse-vs-treasure-beach.html. Visually confirmed club identity and legible, correctly framed mark.
+
+eedf2ba4e885f04b2448 — Urawa Red Diamonds club mark, via www.urawa-reds.co.jp; original artist not independently established — no documented redistribution grant; local identification preview; publication permission not established.
+https://www.urawa-reds.co.jp/game/special/acl2023_24/assets/images/emblem.png
+Exact stable club ID eedf2ba4e885f04b2448; exact I1 direct owner and same registry label. Source page: AFCチャンピオンズリーグ2023/24 | URAWA RED DIAMONDS OFFICIAL WEBSITE (https://www.urawa-reds.co.jp/game/special/acl2023_24/). Visually confirmed club identity and legible, correctly framed mark.
+
+a484b589acaedb75b58a — Yokohama F. Marinos club mark, via www.f-marinos.com; original artist not independently established — no documented redistribution grant; local identification preview; publication permission not established.
+https://www.f-marinos.com/img/logo_marinos.png
+Exact stable club ID a484b589acaedb75b58a; exact I1 direct owner and same registry label. Source page: 2026 PLAYER / STAFF | TEAM | YOKOHAMA F.MARINOS ENGLISH SITE | 横浜F・マリノス 公式サイト (https://www.f-marinos.com/en/team/). Visually confirmed club identity and legible, correctly framed mark.
+
+c2bb2bb1a1358c9798db — Hassania Agadir club mark, via upload.wikimedia.org; original artist not independently established — CC-BY-SA-4.0; local identification preview; publication permission not established.
+https://upload.wikimedia.org/wikipedia/commons/8/8a/Husa_logo_2013.png
+Exact stable club ID c2bb2bb1a1358c9798db; private review caf/logo-manifest.json#assets/c2bb2bb1a1358c9798db. Source page: https://commons.wikimedia.org/wiki/File:Husa_logo_2013.png. Visually confirmed club identity and legible, correctly framed mark.
+
+1d52f19f40bb753ca26d — Maghreb Fès club mark, via upload.wikimedia.org; original artist not independently established — CC-BY-SA-4.0; local identification preview; publication permission not established.
+https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/MAS-Logo_official_by_brahim.png/1200px-MAS-Logo_official_by_brahim.png
+Exact stable club ID 1d52f19f40bb753ca26d; private review caf/logo-manifest.json#assets/1d52f19f40bb753ca26d. Source page: https://commons.wikimedia.org/wiki/File:MAS-Logo_official_by_brahim.png. Visually confirmed club identity and legible, correctly framed mark.
+
+681b127fd67e6bcd5b3d — Olympique Dcheira club mark, via upload.wikimedia.org; original artist not independently established — CC-BY-SA-4.0; local identification preview; publication permission not established.
+https://upload.wikimedia.org/wikipedia/commons/2/2e/Olympique_dcheira_logo.jpg
+Exact stable club ID 681b127fd67e6bcd5b3d; private review caf/logo-manifest.json#assets/681b127fd67e6bcd5b3d. Source page: https://commons.wikimedia.org/wiki/File:Olympique_dcheira_logo.jpg. Visually confirmed club identity and legible, correctly framed mark.
+
+0b99cb09d40460c7efc5 — Raja Casablanca club mark, via seekvectors.com; original artist not independently established — no documented redistribution grant; local identification preview; publication permission not established.
+https://seekvectors.com/storage/images/logo-raja-01.jpg
+Exact stable club ID 0b99cb09d40460c7efc5; exact I1 direct owner and same registry label. Source page: Free High-Quality logo raja for Creative Design (https://seekvectors.com/post/logo-raja). Visually confirmed club identity and legible, correctly framed mark.
+
+6a757e6dfd9dd848369d — Atlético San Luis club mark, via escudosfc.com.br; original artist not independently established — unverified; local identification preview; publication permission not established.
+https://escudosfc.com.br/images/san_luis_mex.png
+Exact stable club ID 6a757e6dfd9dd848369d; private preview concacaf/review-artwork.json#assets/252. Source page: https://escudosfc.com.br/mex.htm. Visually confirmed club identity and legible, correctly framed mark.
+
+361ff55cbaea09ae6ba7 — CD Guadalajara club mark, via www.konami.com; original artist not independently established — unverified; local identification preview; publication permission not established.
+https://www.konami.com/efootball/s/img/emblem/emblem_001700_r_ll.png
+Exact stable club ID 361ff55cbaea09ae6ba7; private preview concacaf/review-artwork.json#assets/253. Source page: https://www.konami.com/efootball/en/page/license_efootball. Visually confirmed club identity and legible, correctly framed mark.
+
+0dc5c66fed8ee24c6d9a — CF Pachuca club mark, via www.futbox.com; original artist not independently established — unverified; local identification preview; publication permission not established.
+https://www.futbox.com/img/v1/b3e/cd1/c58/a11/78bbc84df998b3b48d2d_zoom.png
+Exact stable club ID 0dc5c66fed8ee24c6d9a; private preview concacaf/review-artwork.json#assets/250. Source page: https://www.futbox.com/es/pachuca. Visually confirmed club identity and legible, correctly framed mark.
+
+92590e7711884f0668d1 — Club Tijuana club mark, via images.mlssoccer.com; original artist not independently established — unverified; local identification preview; publication permission not established.
+https://images.mlssoccer.com/image/upload/t_q-best/v1678298485/assets/competitions/liga-mx/Liga_MX_Logo-TIJ-480x480_bzdds9.png
+Exact stable club ID 92590e7711884f0668d1; private preview concacaf/review-artwork.json#assets/256. Source page: https://www.mlssoccer.com/clubs/club-tijuana/. Visually confirmed club identity and legible, correctly framed mark.
+
+db81498102655c7e5bb4 — Mazatlán FC club mark, via cdn.prod.website-files.com; original artist not independently established — unverified; local identification preview; publication permission not established.
+https://cdn.prod.website-files.com/68f550992570ca0322737dc2/68f6af577709d5486d68a904_mazatlan-fc-footballlogos-org.webp
+Exact stable club ID db81498102655c7e5bb4; private preview concacaf/review-artwork.json#assets/258. Source page: https://www.footylogos.com/competition/liga-mx. Visually confirmed club identity and legible, correctly framed mark.
+
+65edd5c3f497bbe7f8e2 — Puebla FC club mark, via a.espncdn.com; original artist not independently established — unverified; local identification preview; publication permission not established.
+https://a.espncdn.com/combiner/i?img=%2Fi%2Fteamlogos%2Fsoccer%2F500%2F231.png
+Exact stable club ID 65edd5c3f497bbe7f8e2; private preview concacaf/review-artwork.json#assets/254. Source page: https://espndeportes.espn.com/futbol/equipo/_/id/231/puebla. Visually confirmed club identity and legible, correctly framed mark.
+
+9d79a3b65ea7c5fa63d0 — Querétaro FC club mark, via www.futbox.com; original artist not independently established — unverified; local identification preview; publication permission not established.
+https://www.futbox.com/img/v1/a77/8f8/1e7/c06/3bbcdc0343ff14eaaf8d_zoom.png
+Exact stable club ID 9d79a3b65ea7c5fa63d0; private preview concacaf/review-artwork.json#assets/260. Source page: https://www.futbox.com/es/queretaro. Visually confirmed club identity and legible, correctly framed mark.
+
+9820cb6a7c1432668ae4 — Santos Laguna club mark, via images.mlssoccer.com; original artist not independently established — unverified; local identification preview; publication permission not established.
+https://images.mlssoccer.com/image/upload/t_q-best/v1723050168/assets/competitions/liga-mx/santos-laguna-480x480_v2024.png
+Exact stable club ID 9820cb6a7c1432668ae4; private preview concacaf/review-artwork.json#assets/261. Source page: https://www.mlssoccer.com/clubs/santos-laguna/. Visually confirmed club identity and legible, correctly framed mark.
+
+12237ccf4d05a874e7f5 — Rangers International FC (Enugu) club mark, via r2.thesportsdb.com; original artist not independently established — no documented redistribution grant; local identification preview; publication permission not established.
+https://r2.thesportsdb.com/images/media/team/badge/j6uqt31720154917.png
+Exact stable club ID 12237ccf4d05a874e7f5; exact I1 direct owner and same registry label. Source page: Nigerian NPFL 2024-2025 season Rangers International schedual - TheSportsDB.com (https://www.thesportsdb.com/season/4827-Nigerian-NPFL/2024-2025%26t%3D139911-Rangers-International). Visually confirmed club identity and legible, correctly framed mark.
+
+0abfb95829aa58a865c7 — Warri Wolves FC club mark, via www.footylogos.com; original artist not independently established — no documented redistribution grant; local identification preview; publication permission not established.
+https://www.footylogos.com/downloads/logo/warri-wolves-fc-logo-footylogos.png
+Exact stable club ID 0abfb95829aa58a865c7; exact I1 direct owner and same registry label. Source page: Warri Wolves FC Logo PNG & SVG Download | FootyLogos (https://www.footylogos.com/logos/warri-wolves-fc). Visually confirmed club identity and legible, correctly framed mark.
+
+d656919cc005bdd134c7 — Cashmere Technical club mark, via prodcdn.sporty.co.nz; original artist not independently established — no documented redistribution grant; local identification preview; publication permission not established.
+https://prodcdn.sporty.co.nz/cms/8789/61436/61437/1973c0d6-2890-49cd-920c-c807c08b7bfc_wo.png?t=637582308457770000
+Exact stable club ID d656919cc005bdd134c7; exact I1 direct owner and same registry label. Source page: Mainland Football - Our Clubs (https://www.mainlandfootball.co.nz/community-1/our-clubs-1). Visually confirmed club identity and legible, correctly framed mark.
+
+65dbcfb74d0d24de25c1 — Christchurch United club mark, via static.tildacdn.one; original artist not independently established — no documented redistribution grant; local identification preview; publication permission not established.
+https://static.tildacdn.one/tild3633-6263-4435-b730-383239336232/CUFC_LOGO_FN_BYRpdf.png
+Exact stable club ID 65dbcfb74d0d24de25c1; exact I1 direct owner and same registry label. Source page: Christchurch United FC — One Club. Every Generation. (https://cufc.co.nz/). Visually confirmed club identity and legible, correctly framed mark.
+
+700ddc308b7f0829a32a — Dunedin City Royals club mark, via prodcdn.sporty.co.nz; original artist not independently established — no documented redistribution grant; local identification preview; publication permission not established.
+https://prodcdn.sporty.co.nz/cms/27552/208773/menulogo_wo.png?v=639064497915130000
+Exact stable club ID 700ddc308b7f0829a32a; exact I1 direct owner and same registry label. Source page: Dunedin City Royals FC - HOME (https://www.sporty.co.nz/dunedincityroyalsfc). Visually confirmed club identity and legible, correctly framed mark.
+
+b8ecde5eb117cbb8255a — Ferrymead Bays club mark, via sportsgroundproduction.blob.core.windows.net; original artist not independently established — no documented redistribution grant; local identification preview; publication permission not established.
+https://sportsgroundproduction.blob.core.windows.net/cms/9637/logo.png?ts=637721972819470000
+Exact stable club ID b8ecde5eb117cbb8255a; exact I1 direct owner and same registry label. Source page: Ferrymead Bays Football Club - Home (https://www.ferrymeadbaysfootball.co.nz/). Visually confirmed club identity and legible, correctly framed mark.
+
+e6be7245bedc7ae4ef7a — Orlando Pirates club mark, via s3-eu-west-1.amazonaws.com; original artist not independently established — no documented redistribution grant; local identification preview; publication permission not established.
+https://s3-eu-west-1.amazonaws.com/inqaku-master/liveclublogos/4256_logo.png
+Exact stable club ID e6be7245bedc7ae4ef7a; exact I1 direct owner and same registry label. Source page: Team - Orlando Pirates FC | Inqaku (https://inqaku.com/team/view?logteam_id=147771&season_id=15254). Visually confirmed club identity and legible, correctly framed mark.
+
+0b1a16a2f3f38e41bc7d — Club Africain club mark, via www.futbox.com; original artist not independently established — no documented redistribution grant; local identification preview; publication permission not established.
+https://www.futbox.com/img/v1/190/b4f/92a/2a1/3881570292bde0dbe7b3_zoom.png
+Exact stable club ID 0b1a16a2f3f38e41bc7d; exact I1 direct owner and same registry label. Source page: CLUB AFRICAIN (https://www.futbox.com/en/club-africain-tunis). Visually confirmed club identity and legible, correctly framed mark.
+
+35254edda0bb216e91dc — San Jose Earthquakes club mark, via a.espncdn.com; original artist not independently established — unverified; local identification preview; publication permission not established.
+https://a.espncdn.com/guid/87299c06-238c-1547-80f9-50a863934184/logos/primary_logo_on_black_color.png
+Exact stable club ID 35254edda0bb216e91dc; private preview concacaf/review-artwork.json#assets/321. Source page: https://www.espn.com/soccer/team/_/id/191. Visually confirmed club identity and legible, correctly framed mark.
+
+9f3264b34bbd88e6c964 — Flamengo club mark, via static.dicionariodesimbolos.com.br; original artist not independently established — no documented redistribution grant; local identification preview; publication permission not established.
+https://static.dicionariodesimbolos.com.br/upload/8f/ec/simbolo-do-flamengo-13_xl.jpeg
+Exact stable club ID 9f3264b34bbd88e6c964; exact I1 direct owner and same registry label. Source page: Símbolo do Flamengo: significado e simbologia do emblema - Dicionário de Símbolos (https://www.dicionariodesimbolos.com.br/simbolo-flamengo/). Manual framing exception: verified Flamengo CRF mark on red/black horizontal stripes, clean white-mounted tapered shield; tight full-width crest at top edge.
