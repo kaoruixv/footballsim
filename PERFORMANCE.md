@@ -395,3 +395,18 @@ The worker now reuses exact-reference origin packs, engine options or their immu
 January calendar unchanged, July national results changed. Both scenarios independently reconstructed the exact persisted club snapshot and current national calendar; full stored SHA-256 matched each baseline/candidate sample. `node scripts/combinedWorkerProtocol.mjs` additionally checked full cold-read equality, exact revision and invalid-count rejection, strict commit receipts and stale-tab rejection. Logs `../qa-153-timeline/perf-*.log`. The process high-water mark includes SSR, test storage, and benchmark validation; it does not establish a browser memory improvement. Worker-model latency excludes disk I/O, browser scheduling and rendering; cold startup and full simulation CPU are not optimized by this transport change. Actual Chrome/Safari end-to-end timing is not claimed.
 
 Single larger probe: repeat July with `--all` and `--all --reuse` (386 selected competitions, 395 packs and 413 editions after first-day advancement; all eligible leagues Lightweight, feeder-only pools retained). Same complete stored/view hash `f5d498a5…e29f`. Full worker-model elapsed 902.7 → 801.1 ms, transfer 105.0 → 53.6 ms, structured-clone work 102.7 → 51.2 ms, reply JSON size 38.30 → 17.95 MB. Process RSS 1,556 → 1,615 MiB. One observation per mode, not a median or measured simulation CPU improvement; logs `perf-all-{baseline,candidate}.log`.
+
+## 1.6.0 · Wide-selection save startup (bulk release transport)
+
+Baseline `2d8b3873` (match-performance integration on `2bbd4a16`), payload `da6f05bf`, macOS arm64, Node 26.15.0. `BENCH_RTT=120 node --expose-gc scripts/clubStartupBench.mjs 2026-07-01 --all` instruments the actual loader, preparation and combined worker, with the existing cloned IndexedDB storage double and a fixed artificial wait per requested file. July seed 19 V9, 445 selected competitions, 482 editions. Earlier baseline used the original per-file loader; `--individual` on candidate exercises missing-bulk fallback as a control (includes two failed bulk requests). One observation per build/latency; startup stage sum includes save, transfer, verification/serialization overhead, not browser rendering or real user network.
+
+| Model | Before | After |
+|---|---:|---:|
+| 120 ms artificial per-request latency, load + prepare | 5.95 s | 0.56 s |
+| 120 ms startup model (including combined worker) | 7.36 s | 1.95 s |
+| 500 ms artificial latency, load + prepare | 25.15 s | 1.82 s |
+| 500 ms startup model | 27.34 s | 3.97 s |
+| Successful startup data requests (120 ms) | 373 | 3 |
+| Uncompressed requested data (120 ms) | 8.503 MB | 8.510 MB |
+
+Exact full saved snapshot hash matched all July runs (`fabe8134814f…`); January 538 selections/555 editions also matched the canonical per-file preparation and persisted view. Above threshold (48 requested codes/slices), use optional build-generated core and deduplicated roster aggregates; existing per-member validators, selected order, source checks, original individual files and prior database versions remain intact. Missing aggregate falls back to original transport; malformed content fails. The two dates add 19.66 MB uncompressed derived static files to the public distribution, validated against source files during release packaging. Peak process RSS for the 120 ms probe was 1,472 → 1,578 MiB (single observations), not browser heap; no memory improvement claimed. Real network conditions, compression, UI rendering and Safari have not been measured. Logs `../qa-160-start-performance/`.

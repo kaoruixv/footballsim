@@ -1,5 +1,10 @@
 # Current project status (short handoff)
 
+## 1.6.0 match and startup performance integration · 2026-12-29
+
+- Candidate `codex/160-start-performance` on integration baseline `2bbd4a16`: match worker payload `2d8b3873` (from `adee24f3`) and startup payload `da6f05bf`. Retains strict match revisions, worker-side standalone commits and warm correction replies. Broad selections fetch optional exact core/roster aggregates; small selections unchanged, missing aggregates fall back safely. Global July startup 373→3 successful requests, 120 ms modeled 7.36→1.95 s, 500 ms modeled 27.34→3.97 s; exact save hash match. No simulation or save schema changes. [Benchmark](PERFORMANCE.md).
+- PASS final build/package, January/July startup and match worker protocols, fixture replay, combined worker protocol, club UI, flexible start dates, Elo begin, lightweight, scoring saves, impact/receipt checks. Browser QA for match, launcher and combined calendar was attempted but sandbox Chrome launch blocked (SIGABRT/EPERM before assertions). Host must run remaining browser gates and full release QA; actual Safari latency unverified. Logs `../qa-160-start-performance/`. Keep parallel movement audit edits and later calendar integration intact. No deployment.
+
 ## Dependency-aware QA receipts · 2026-12-29
 
 - Audited source-only dependency manifest in `scripts/qaReceipt.mjs`: 15 gates can transfer across a new artifact when exact checked-in simulation/fixture/save dependencies, complete commands, toolchain/env/worktree and published baseline match. Unknown paths or non-crest release manifest differences block transfer; build, UI/browser, artwork/package checks remain artifact-bound. A successful current build and validated original source receipt/log are required. Latest per-gate pointer stays authoritative; exact new release receipt is mandatory. A direct receipt-policy-only change may also transfer identical-artifact evidence unchanged.
