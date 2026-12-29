@@ -10,15 +10,17 @@ import pending from '../src/data/competitionArtworkPending.json' with {type:'jso
 import organizers from '../src/data/competitionOrganizerAliases.json' with {type:'json'};
 import aliases from '../research/artwork151/competition-aliases.json' with {type:'json'};
 import preview from '../research/artwork152/local-preview-manifest.json' with {type:'json'};
+const quarantinedHashes=new Set(preview.filter(row=>row.publicationCleared!==true&&row.reviewAdvisory!==true).map(row=>row.sha256));
 for(const row of preview){
  const file=row.target.split('/').at(-1);
  const map=row.kind==='club'?crests:logos;
- if(row.publicationCleared!==true){
+ if(row.publicationCleared!==true&&row.reviewAdvisory!==true){
   assert(!Object.hasOwn(map,row.id),'Held artwork must not be mapped: '+row.id);
   assert(!existsSync(row.target),'Held artwork must not be present: '+row.id);
   if(row.kind==='competition')assert.equal(pending[row.id],'cup','Held cup requires explicit fallback: '+row.id);
   continue;
  }
+ assert(!quarantinedHashes.has(row.sha256),'Artwork must not reuse quarantined hash: '+row.id);
  assert.equal(map[row.id],file);assert.equal(createHash('sha256').update(readFileSync(row.target)).digest('hex'),row.sha256);
  assert(row.source&&row.rights&&row.author);
 }
@@ -41,7 +43,7 @@ try{
  }
  assert(html(CompetitionLogo,{code:'ARG.1'}).includes('arg_lpf.png'));
  assert(html(CompetitionLogo,{code:'UAE.LeagueCup'}).includes('Organizer artwork'));
- for(const row of preview.filter(r=>r.kind==='competition'&&r.publicationCleared!==true)){
+ for(const row of preview.filter(r=>r.kind==='competition'&&r.publicationCleared!==true&&r.reviewAdvisory!==true)){
   const markup=html(CompetitionLogo,{code:row.id});
   assert(markup.includes('Competition artwork unavailable'),row.id);
   assert(!markup.includes('<img'),row.id);

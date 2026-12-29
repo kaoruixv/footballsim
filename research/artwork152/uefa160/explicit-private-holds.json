@@ -1,0 +1,50 @@
+[
+  {
+    "id": "10348628ac19d679c545",
+    "kind": "club",
+    "name": "Sporting Khalsa",
+    "path": "research/db150/logos/new/10348628ac19d679c545.png",
+    "target": "club-data/c0-18/crests/10348628ac19d679c545.png",
+    "sha256": "81c27b94a36dfeb7e0d2e53d2c06e9f8a5b7f3e85bf4a482990454ae98cec867",
+    "source": "https://ktckts-cdn.com/77cf2f85-678a-4cc5-9e22-ad5f436e9e98/0f08c9e0-f9b0-45a0-bb17-264d5ce0f19a.jpg",
+    "sourcePage": "Ticket Home | Sporting Khalsa FC Tickets (https://sportingkhalsafc.ktckts.com/)",
+    "author": "web",
+    "rights": "no documented grant. Private identification only pending rights and trademark review.",
+    "publicationCleared": false,
+    "identityEvidence": "web",
+    "runtimeScopes": "2026-01-01:ENG.8.northern-west:core",
+    "disposition": "explicit private-only or previously quarantined hash — not integrated"
+  },
+  {
+    "id": "3b89dde6aef5c717a29b",
+    "kind": "club",
+    "name": "Darlaston Town",
+    "path": "research/db150/logos/new/3b89dde6aef5c717a29b.png",
+    "target": "club-data/c0-18/crests/3b89dde6aef5c717a29b.png",
+    "sha256": "9fc5937a304df66a0e04261d79ed31d589811e595ee9426ec277a10a071f0329",
+    "source": "https://images.pitchero.com/club_logos/35806/mvF4HR6bTKGJQqoTrr6j_Darlaston_2023_Blue_Version.png",
+    "sourcePage": "Darlaston Town (https://www.darlastontown1874fc.com/)",
+    "author": "web",
+    "rights": "no documented grant. Private identification only pending rights and trademark review.",
+    "publicationCleared": false,
+    "identityEvidence": "web",
+    "runtimeScopes": "2026-01-01:ENG.8.northern-west:core",
+    "disposition": "explicit private-only or previously quarantined hash — not integrated"
+  },
+  {
+    "id": "4e8a8dae361ec6c0caef",
+    "kind": "club",
+    "name": "Tavistock",
+    "path": "research/db150/logos/new/4e8a8dae361ec6c0caef.png",
+    "target": "club-data/c0-18/crests/4e8a8dae361ec6c0caef.png",
+    "sha256": "f9c025711de2b23567a7f29a8ab5d2bce9697e6931ea9eeb86aa71eddf868260",
+    "source": "https://images.seeklogo.com/logo-png/51/1/tavistock-afc-logo-png_seeklogo-518449.png",
+    "sourcePage": "Tavistock Logo PNG Vectors Free Download (https://seeklogo.com/free-vector-logos/tavistock)",
+    "author": "web",
+    "rights": "no documented grant. Private identification only pending rights and trademark review.",
+    "publicationCleared": false,
+    "identityEvidence": "web",
+    "runtimeScopes": "2026-01-01:ENG.8.southern-south:core",
+    "disposition": "explicit private-only or previously quarantined hash — not integrated"
+  }
+]
