@@ -88,6 +88,11 @@ function policyOnlyReduction(previous,current,name){
     // Explicit isolated test corrections only. Every invocation of the changed
     // standalone script must rerun; all other commands and app output stay exact.
     if(unchangedPlan){
+      // A receipt-policy implementation update cannot change any gate's
+      // command or application bytes. Preserve exact-artifact evidence while
+      // the wrapper reruns the policy regressions on every invocation.
+      const receiptPolicy=new Set(['scripts/qaReceipt.mjs','scripts/qaReceiptTest.mjs','scripts/qaRunnerTest.mjs','TESTING.md','STATUS.md']);
+      if(changed.includes('scripts/qaReceipt.mjs')&&changed.every(path=>receiptPolicy.has(path)))return true;
       const isolated=[
         ['scripts/combinedCalendarBrowser.mjs',[
           ['combinedCalendarBrowser','node','scripts/combinedCalendarBrowser.mjs'],
@@ -111,12 +116,100 @@ function policyOnlyReduction(previous,current,name){
   }catch{return false;}
 }
 
+// Audited source-only gates. These load checked-in simulation/fixture/save
+// inputs through Vite SSR (or isolated Vite port fixtures), never the built UI
+// or artwork. A change to ANY tracked path outside the narrow exclusions below
+// invalidates these gates, including their scripts, imports, config and data.
+// This is intentionally a conservative complement manifest, not a guess based
+// on filenames of changed engine modules or on the release impact groups.
+const sourceOnlyGates=new Map([
+  ['qa-ports',['node','scripts/qaPortTest.mjs']],
+  ['fixture-replay',['node','scripts/clubFixtureReplay.mjs']],
+  ['club-150-integration',['node','scripts/club150Integration.mjs']],
+  ['club-scoring-saves',['node','scripts/clubScoringSaves.mjs']],
+  ['club-lightweight',['node','scripts/clubLightweight.mjs']],
+  ['combined-feature-policies',['node','scripts/combinedFeaturePolicies.mjs']],
+  ['season-recovery',['node','scripts/seasonRecovery.mjs']],
+  ['combined-catalogue',['node','scripts/combinedFullCatalogue.mjs']],
+  ['national-shared-session',['node','scripts/combinedNationalSession.mjs']],
+  ['combined-worker-protocol',['node','scripts/combinedWorkerProtocol.mjs']],
+  ['historical-club',['node','scripts/allHistoricalClubFixtures.mjs']],
+  ['historical-national',['node','scripts/strictHistoricalFixtures.mjs']],
+  ['elo-v8-replay-hash',['node','scripts/clubEloLegacyHash.mjs']],
+  ['elo-v8-legacy-compat',['node','scripts/clubAdvance.mjs','half-year-v8','2028-07-01','selective','19','selective-v4']],
+  ['elo-v9-selective-v9',['node','scripts/clubAdvance.mjs','half-year-v9','2030-07-01','selective','19']],
+]);
+// Only reviewed non-inputs of the above gates. In particular do not exclude
+// all UI, all JSON, a whole scripts directory, or the database manifest itself.
+const sourceOnlyExcluded=new Set([
+  'STATUS.md','TESTING.md','PERFORMANCE.md',
+  'scripts/qaReceipt.mjs','scripts/qaReceiptTest.mjs','scripts/qaRunnerTest.mjs',
+  'scripts/clubArtwork.mjs','scripts/clubCrestRendering.mjs','scripts/releaseCheck.mjs',
+  'scripts/clubTableInsights.mjs','scripts/clubUiBrowser.mjs',
+  'src/club/Competition.tsx','src/club/clubShell.css','src/club/selection.css',
+  'src/club/profiles/EntityDetails.tsx','src/club/profiles/context.tsx','src/club/tableInsights.ts',
+  'src/data/clubCrestAliases.json','src/data/competitionArtworkPending.json','src/data/competitionLogos.json',
+  'public/THIRD-PARTY-NOTICES.txt',
+]);
+const artworkOnlyPath=path=>/^(?:club-data\/[^/]+\/crests\/|public\/competition-logos\/|research\/artwork152\/)/.test(path);
+const dependencyDiffCache=new Map();
+function unchangedSourceInputs(before,after){
+  const key=before+':'+after;
+  if(dependencyDiffCache.has(key))return dependencyDiffCache.get(key);
+  const changed=git('diff','--no-renames','--name-only','-z',before,after).split('\0').filter(Boolean);
+  const manifest='src/club/release.json';
+  let valid=changed.every(path=>sourceOnlyExcluded.has(path)||artworkOnlyPath(path)||path===manifest);
+  if(valid&&changed.includes(manifest)){
+    const normalized=commit=>{
+      const value=JSON.parse(git('show',commit+':'+manifest));
+      // ClubDatabase consumes the version and snapshot/legacy data, not the
+      // crest aggregate. Only that one field may differ in a source-only gate.
+      if(!value.sha256||typeof value.sha256.crests!=='string')throw Error('Missing crest digest');
+      delete value.sha256.crests;
+      return value;
+    };
+    valid=same(normalized(before),normalized(after));
+  }
+  dependencyDiffCache.set(key,valid);
+  return valid;
+}
+export function sourceDependencyMatch(previous,current,name){
+  const command=sourceOnlyGates.get(name);
+  if(!command||!previous||!current)return false;
+  const {candidate:before,tree:oldTree,releaseScope:oldScope,...oldConfig}=previous;
+  const {candidate:after,tree:newTree,releaseScope:newScope,...newConfig}=current;
+  // The toolchain, environment, cwd, module tree, package lock and complete
+  // command registry must still be identical. Scope changes may add gates;
+  // no new gate has evidence unless its own authoritative source passed.
+  if(before===after||!same(oldConfig,newConfig)||previous.schema!==2||
+     !Array.isArray(previous.plan)||!previous.plan.some(row=>same(row,[name,...command]))||
+     !/^[0-9a-f]{40,64}$/.test(before??'')||!/^([0-9a-f]{40}|[0-9a-f]{64})$/.test(after??''))return false;
+  // This optimization is for a patch iteration against the same published
+  // baseline. Never transfer through a different baseline or a full fallback.
+  if(oldScope?.mode!=='impact'||newScope?.mode!=='impact'||!oldScope.base||oldScope.base!==newScope.base||
+     !Array.isArray(oldScope.checks)||!oldScope.checks.includes(name)||!Array.isArray(newScope.checks)||!newScope.checks.includes(name))return false;
+  try{
+    return git('rev-parse',before+'^{tree}')===oldTree&&git('rev-parse',after+'^{tree}')===newTree&&
+      git('rev-parse','HEAD')===after&&unchangedSourceInputs(before,after);
+  }catch{return false;}
+}
+
 export function result(dir,name,status,extra={}){
   return {status,log:name+'.log',sha256:fileHash(join(dir,name+'.log')),...extra};
 }
 function valid(dir,name,check){
   return check?.status==='pass'&&check.exit===0&&check.log===name+'.log'&&
     !!check.sha256&&check.sha256===fileHash(join(dir,check.log));
+}
+function validDependencyEvidence(dir,current,name,check){
+  const proof=check?.dependencyReuse;
+  if(!proof)return true;
+  if(!/^browser-[a-zA-Z0-9]+$/.test(proof.source??''))return false;
+  const origin=join(dirname(dir),proof.source),prior=load(join(origin,'receipt.json'));
+  const original=prior?.checks?.[name];
+  return prior?.state==='passed'&&prior.mode==='impact'&&prior.artifact===proof.artifact&&
+    prior.identity?.candidate===proof.candidate&&valid(origin,name,original)&&original.sha256===check.sha256&&
+    sourceDependencyMatch(prior.identity,current,name);
 }
 // One authoritative pointer per check. Never scan past a failure or interruption.
 export function reuse(dir,receipt,name,source){
@@ -125,10 +218,19 @@ export function reuse(dir,receipt,name,source){
   const prior=join(dirname(dir),source);
   const previous=load(join(prior,'receipt.json'));
   const check=previous?.checks?.[name];
-  if((!same(previous?.identity,receipt.identity)&&!policyOnlyReduction(previous?.identity,receipt.identity,name))||previous.artifact!==receipt.artifact||
-     previous.state==='invalid'||!valid(prior,name,check))return null;
+  if(!previous?.artifact||previous.state==='invalid'||!valid(prior,name,check))return null;
+  const exact=previous.artifact===receipt.artifact&&
+    (same(previous.identity,receipt.identity)||policyOnlyReduction(previous.identity,receipt.identity,name));
+  // Cross-artifact reuse is only possible after a successful new build and
+  // only from a completed release-scope receipt. Build/package/UI/browser
+  // evidence never enters this branch. The current receipt remains exact.
+  const dependencies=!exact&&receipt.mode==='impact'&&previous.state==='passed'&&previous.mode==='impact'&&
+    valid(dir,'build',receipt.checks?.build)&&sourceDependencyMatch(previous.identity,receipt.identity,name);
+  if(!exact&&!dependencies)return null;
+  const transferred={...check,reusedFrom:source,...(dependencies?{dependencyReuse:{source,candidate:previous.identity.candidate,artifact:previous.artifact}}:{})};
+  if(!validDependencyEvidence(dir,receipt.identity,name,transferred))return null;
   copyFileSync(join(prior,check.log),join(dir,check.log));
-  return {...check,reusedFrom:source};
+  return transferred;
 }
 // A smaller scope must not hide a known failure/interruption on this exact
 // candidate. The last pointer is authoritative even when a fresh run is requested.
@@ -155,7 +257,8 @@ export function verify(dir,index,current,artifact,requireFull=false){
     throw Error('Incomplete, failing or stale QA evidence');
   if(mode==='impact'&&outsideFailures(dir,index,current,required).length)throw Error('Known out-of-scope failure requires full QA');
   for(const [name] of required){
-    if(index.sources[name]!==basename(dir)||!valid(dir,name,receipt.checks[name]))
+    if(index.sources[name]!==basename(dir)||!valid(dir,name,receipt.checks[name])||
+       !validDependencyEvidence(dir,current,name,receipt.checks[name]))
       throw Error('Missing or invalid evidence for '+name);
   }
   return required.length;

@@ -192,6 +192,64 @@ try{
   run(['--full','--verify']);
   git('update-ref','refs/remotes/origin/main','HEAD');
   run(['--verify'],1); // old baseline identity cannot authorize a different one
+  // Cross-candidate reuse: the same audited source-only commands and all
+  // simulation inputs survive a UI/artwork patch, but the build and every
+  // non-audited gate must run on the new artifact. No previous release receipt
+  // can directly authorize deployment, even when its source evidence transfers.
+  const depPlan=cheap.map(row=>['fixture-replay','qa-ports'].includes(row[0])?real.plan.find(r=>r[0]===row[0]):row);
+  write('scripts/qaPlan.mjs','export const plan='+JSON.stringify(depPlan)+';');
+  mkdirSync(join(cwd,'src/club'),{recursive:true});
+  mkdirSync(join(cwd,'src/engine'),{recursive:true});
+  mkdirSync(join(cwd,'club-data/c0-18/crests'),{recursive:true});
+  write('src/club/Competition.tsx','old UI');
+  write('src/club/release.json',JSON.stringify({version:'c0-18',sha256:{crests:'old','2026-01-01':'same'}}));
+  write('src/engine/model.ts','unchanged engine');
+  write('club-data/c0-18/crests/logo.png','old crest');
+  write('scripts/clubFixtureReplay.mjs','// source fixture');
+  write('scripts/qaPortTest.mjs','// isolated port fixture');
+  write('build.mjs',`import fs from 'node:fs';fs.mkdirSync('dist',{recursive:true});fs.writeFileSync('dist/index.html',fs.readFileSync('src/club/Competition.tsx'));`);
+  git('add','.');git('commit','-qm','dependency reuse baseline');
+  git('update-ref','refs/remotes/origin/main','HEAD');
+  write('STATUS.md','previous patch');git('commit','-qam','previous verified source patch');
+  assert.match(run(),/25\/25 passed · 0 reused/);
+  write('src/club/Competition.tsx','new UI');
+  write('src/club/release.json',JSON.stringify({version:'c0-18',sha256:{crests:'new','2026-01-01':'same'}}));
+  write('club-data/c0-18/crests/logo.png','new crest');
+  git('commit','-qam','presentation and crest-only patch');
+  run(['--verify'],1);
+  const reusedSource=run();
+  assert.match(reusedSource,/passed · \d+\/\d+ passed · 2 reused/);
+  assert.match(reusedSource,/\[1\/\d+\] build/);
+  assert.match(reusedSource,/\] public-package/);
+  assert.match(reusedSource,/\] clubUiBrowser/);
+  assert.doesNotMatch(reusedSource,/\] (?:fixture-replay|qa-ports)\n/);
+  run(['--verify']);
+  // A receipt implementation-only commit with identical artifact/plan can
+  // preserve a full exact pass; unrelated test/application edits cannot.
+  const policyFile=readFileSync(join(cwd,'scripts/qaReceipt.mjs'),'utf8');
+  write('scripts/qaReceipt.mjs',policyFile+'\n// receipt policy-only comment\n');
+  git('commit','-qam','receipt policy only');
+  const policyRun=run();
+  const counts=policyRun.match(/passed · (\d+)\/\d+ passed · (\d+) reused/);
+  assert.ok(counts);assert.equal(counts[1],counts[2],policyRun);
+  run(['--verify']);
+  // The exact current receipt can resume normally. Changing an engine input,
+  // a roster manifest digest, or a test itself invalidates cross-tree reuse.
+  write('src/engine/model.ts','changed engine');git('commit','-qam','engine change');
+  assert.match(run(),/108\/108 passed · 0 reused/);
+  // A new baseline returns scope to impact for the following checks.
+  git('update-ref','refs/remotes/origin/main','HEAD');
+  write('STATUS.md','new published baseline');git('commit','-qam','next patch');
+  assert.match(run(),/25\/25 passed · 0 reused/);
+  write('src/club/release.json',JSON.stringify({version:'c0-18',sha256:{crests:'new','2026-01-01':'changed'}}));
+  git('commit','-qam','non-artwork manifest change');
+  assert.match(run(),/108\/108 passed · 0 reused/);
+  git('update-ref','refs/remotes/origin/main','HEAD');
+  write('STATUS.md','fresh baseline');git('commit','-qam','new verified patch');
+  assert.match(run(),/25\/25 passed · 0 reused/);
+  write('scripts/clubFixtureReplay.mjs','// changed fixture');git('commit','-qam','changed source assertion');
+  assert.match(run(),/25\/25 passed · 0 reused/);
+  console.log('PASS dependency reuse across rebuilt artifacts, and rejection of changed engine, manifest, and test inputs');
   console.log('PASS actual scoped runner, known failure escalation, full verification and baseline invalidation');
   console.log('PASS worktree locking, interruption, retry, rebuild, policy-only reuse, invalidation, permission stop and deployment guards');
 }finally{

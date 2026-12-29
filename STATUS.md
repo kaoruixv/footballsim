@@ -1,5 +1,10 @@
 # Current project status (short handoff)
 
+## Dependency-aware QA receipts · 2026-12-29
+
+- Audited source-only dependency manifest in `scripts/qaReceipt.mjs`: 15 gates can transfer across a new artifact when exact checked-in simulation/fixture/save dependencies, complete commands, toolchain/env/worktree and published baseline match. Unknown paths or non-crest release manifest differences block transfer; build, UI/browser, artwork/package checks remain artifact-bound. A successful current build and validated original source receipt/log are required. Latest per-gate pointer stays authoritative; exact new release receipt is mandatory. A direct receipt-policy-only change may also transfer identical-artifact evidence unchanged.
+- Dry comparison of original `browser-dsd6Sf` (44/44 at `c6e25fe5`) to reconciled 1.5.3 identified 15 eligible gates, 539 seconds of recorded runtime, assuming the same host/config and authoritative pointers. Newer host run `browser-0tZRmn` on `de3e27eb` is already in progress, so preserve that run and integrate only after its worktree lock is free. PASS receipt, impact and disposable real runner regression, including cross-artifact reuse, exact policy transfer, and invalidation on engine, release manifest and test changes. Logs `/tmp/qa-dependency-runner-final2.log`. No application QA launched or deployment performed for this policy-only branch.
+
 ## 1.5.3 public baseline reconciliation · 2026-12-29
 
 - `codex/qa-impact-scope` rebased the seven release commits from pre-reconciliation `b268be48` onto published 1.5.2 `7b46ce6b`. The original exact tree is retained at `codex/153-pre-public-reconcile`. All 37 non-handoff changed files match the original candidate byte-for-byte; the two handoff documents retain public baseline context. No public asset, data-pack, artwork alias or package-guard changes from published main. Standings fixes retained; no unfinished season-start or 1.6.0 work imported.
