@@ -1,5 +1,10 @@
 # Current project status (short handoff)
 
+## 1.5.3 public baseline reconciliation · 2026-12-29
+
+- `codex/qa-impact-scope` rebased the seven release commits from pre-reconciliation `b268be48` onto published 1.5.2 `7b46ce6b`. The original exact tree is retained at `codex/153-pre-public-reconcile`. All 37 non-handoff changed files match the original candidate byte-for-byte; the two handoff documents retain public baseline context. No public asset, data-pack, artwork alias or package-guard changes from published main. Standings fixes retained; no unfinished season-start or 1.6.0 work imported.
+- The impact classifier reports 47/108 gates against the published baseline; this is scope inspection only, not QA. Previous 44/44 receipt `browser-dsd6Sf` covers the earlier divergent `c6e25fe5`, not the reconciled tree. No further QA run at user request. Deployment wrapper still requires a valid exact-candidate receipt and confirms remote ancestry before any push; no deployment performed.
+
 ## 1.5.3 standings integration · 2026-12-29
 
 - Integrated `64284608` as `05e62096` on the actual 1.5.3 release candidate `c6e25fe5` (`codex/qa-impact-scope`): fixed projected relegation shading and legend, wider linked competition modal, non-wrapping numeric cells, and a clear deferred standings message. Original isolated source passed both-anchor Spain table checks, build and crest SSR; browser was blocked by localhost EPERM. January Primera RFEF remains dependent on verified opening results.
