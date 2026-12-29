@@ -12,7 +12,7 @@ export interface UpdateLogEntry {
   highlights: UpdateLogItem[];
 }
 
-export const CURRENT_APP_VERSION = '1.5.3';
+export const CURRENT_APP_VERSION = '1.6.0';
 export const UPDATE_LOG_STORAGE_KEY = 'chronicle_pitch_last_seen_version';
 
 export function formatVersionBadge(version: string): string {
@@ -20,7 +20,12 @@ export function formatVersionBadge(version: string): string {
 }
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
-  {version:CURRENT_APP_VERSION,date:'Dec 2026',title:'Pinned matchdays and timeline updates',highlights:[
+  {version:CURRENT_APP_VERSION,date:'Dec 2026',title:'Flexible starts and expanded club competitions',highlights:[
+    {tag:'ENGINE',text:'Choose a daily starting date between July 2025 and January 2027 for club or club + national timelines. Known scores before the starting day replay; unresolved scores remain unknown.'},
+    {tag:'ENGINE',text:'Expanded Russian third and fourth tiers, database-only regional feeders, and linked domestic promotion and cup paths.'},
+    {tag:'DATA',text:'Additional source-backed club crest and stadium records.'},
+  ]},
+  {version:'1.5.3',date:'Dec 2026',title:'Pinned matchdays and timeline updates',highlights:[
     {tag:'ENGINE',text:'Warm shared-calendar updates transfer only changed data and reuse unchanged national calendar views. Preparation labels now identify the actual loading or worker stage.'},
     {tag:'UI',text:'Pin favourite club and national competitions, filter the calendar, and advance to the next scheduled pinned matchday.'},
     {tag:'UI',text:'Major competitions are now pinned and selected by default; existing custom pins remain unchanged.'},
