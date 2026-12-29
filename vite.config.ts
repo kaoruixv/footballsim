@@ -3,6 +3,7 @@ import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineConfig, type Plugin } from 'vite'
 import release from './src/club/release.json'
+import {clubBulkData} from './scripts/clubBulkData.mjs'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
@@ -72,6 +73,9 @@ export default defineConfig(({ command,mode }) => {
           mkdirSync(target, { recursive:true })
           for (const start of snapshots) {
             writeFileSync(resolve(target, start + '.json'), catalogue(start))
+            const bulkTarget=resolve(dir ?? outDir,clubs,'bulk',start)
+            mkdirSync(bulkTarget,{recursive:true})
+            for(const kind of ['core','slices'])writeFileSync(resolve(bulkTarget,kind+'.json'),clubBulkData(data,start,kind))
           }
           for (const asset of publicAssets) {
             const source = fileURLToPath(new URL('public/' + asset, import.meta.url))
@@ -91,6 +95,8 @@ export default defineConfig(({ command,mode }) => {
             if(url?.startsWith('/club-profiles/')) { req.url='/club-data/profiles/'+url.slice('/club-profiles/'.length); return next() }
             if (!url?.startsWith('/' + clubs + '/')) return next()
             const part=url.slice(clubs.length + 2)
+            const bulk=/^bulk\/(2026-01-01|2026-07-01)\/(core|slices)\.json$/.exec(part)
+            if(bulk){res.setHeader('Content-Type','application/json');res.end(clubBulkData(data,bulk[1],bulk[2]));return}
             const snapshot=snapshots.find(date=>part==='catalogue/'+date+'.json')
             if (snapshot) {
               res.setHeader('Content-Type','application/json')

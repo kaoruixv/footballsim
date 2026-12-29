@@ -1,3 +1,4 @@
+import {clubBulkData} from './clubBulkData.mjs';
 import {checkProfileAssets} from './checkProfileAssets.mjs'
 // Run after the public build, including on a checkout with private data present.
 import assert from 'node:assert/strict';
@@ -59,7 +60,7 @@ for(const name of logoFiles){
 }
 assert.deepEqual(readdirSync(join(dir,'clubs')),[release.version]);
 const root=join(dir,'clubs',release.version);
-assert.deepEqual(readdirSync(root).sort(),['2026-01-01','2026-07-01','catalogue','crests','real-rosters','slices']);
+assert.deepEqual(readdirSync(root).sort(),['2026-01-01','2026-07-01','bulk','catalogue','crests','real-rosters','slices']);
 const sha256=data=>createHash('sha256').update(data).digest();
 for(const [folder,expected] of Object.entries(release.sha256)){
   const path=join(root,folder);
@@ -70,7 +71,10 @@ for(const [folder,expected] of Object.entries(release.sha256)){
   }
   assert.equal(digest.digest('hex'),expected,folder+' release checksum');
 }
+assert.deepEqual(readdirSync(join(root,'bulk')).sort(),['2026-01-01','2026-07-01']);
 for(const start of ['2026-01-01','2026-07-01']){
+  assert.deepEqual(readdirSync(join(root,'bulk',start)).sort(),['core.json','slices.json']);
+  for(const kind of ['core','slices'])assert.equal(readFileSync(join(root,'bulk',start,kind+'.json'),'utf8'),clubBulkData(join('club-data',release.version),start,kind),'Bulk data differs from canonical source');
   const roster=readFileSync(join(root,'real-rosters',start+'.json'));
   assert.equal(sha256(roster).toString('hex'),release.rosters[release.version][start]);
   const index=JSON.parse(readFileSync(join(root,'catalogue',start+'.json')));

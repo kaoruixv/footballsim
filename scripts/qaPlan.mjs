@@ -100,6 +100,8 @@ export const plan = [
   ["combined-worker-protocol", "node", "scripts/combinedWorkerProtocol.mjs"],
   ["match-worker-protocol", "node", "scripts/matchActionTransferBench.mjs", "--verify", "2026-07-01"],
   ["match-worker-protocol-jan", "node", "scripts/matchActionTransferBench.mjs", "--verify", "2026-01-01"],
+  ["startup-bulk-jul", "node", "scripts/clubStartupBench.mjs", "2026-07-01", "--all", "--verify"],
+  ["startup-bulk-jan", "node", "scripts/clubStartupBench.mjs", "2026-01-01", "--all", "--verify"],
   ["european-cup-results", "node", "scripts/validateEuropeanCups.mjs"],
   ["uefa-cutoffs", "node", "scripts/uefaCutoffs.mjs"],
   ["uefa-linked", "node", "scripts/clubUefa.mjs"],

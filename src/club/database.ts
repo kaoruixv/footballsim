@@ -322,6 +322,29 @@ export class ClubDatabase {
       'Club data unavailable. Reload the page and try again.');
     return res.json();
   }
+  // Large selections otherwise require dozens of serial eight-request waves.
+  // Fetch the immutable release aggregate once, still validating every selected
+  // member using its original per-file validator. A missing aggregate (old
+  // cached deployment/offline test transport) safely falls back to slices.
+  private async bulk<T>(start:Start,kind:'core'|'slices',count:number,version:string):Promise<Record<string,T>|undefined> {
+    if(version!==databaseVersion||count<48)return
+    check(starts.includes(start),'Unsupported club start date')
+    let response:Response
+    try{response=await fetch(import.meta.env.BASE_URL+'clubs/'+version+'/bulk/'+start+'/'+kind+'.json',{signal:this.abort.signal})}
+    catch{this.abort.signal.throwIfAborted();return}
+    if(!response.ok||!response.headers.get('content-type')?.includes('json'))return
+    const data=await response.json()
+    check(data?.start===start&&data.kind===kind&&data.entries&&typeof data.entries==='object'&&!Array.isArray(data.entries),'Invalid bulk club data')
+    if(data.format==='rosters-v1'){
+      check(kind==='slices'&&data.rosters&&typeof data.rosters==='object'&&!Array.isArray(data.rosters),'Invalid bulk roster data')
+      return Object.fromEntries(Object.entries(data.entries).map(([key,ids])=>{
+        check(Array.isArray(ids)&&new Set(ids).size===ids.length&&ids.every(id=>typeof id==='string'&&Object.hasOwn(data.rosters,id)),'Invalid bulk roster membership')
+        return [key,{start,key,rosters:Object.fromEntries(ids.map(id=>[id,data.rosters[id]]))}]
+      })) as Record<string,T>
+    }
+    check(data.format===undefined,'Unknown bulk club data format')
+    return data.entries
+  }
   async realRosters(start:Start,version=databaseVersion,keys?:string[]):Promise<import('../engine/club/realRosters').RealRosters> {
     check(starts.includes(start)&&rosterDatabase(version),'Real roster index requires C0.16 or later.');
     if(keys?.length&&version===databaseVersion){
@@ -329,10 +352,15 @@ export class ClubDatabase {
       // Generated fields have no published squad slice. Clubs shared with
       // selected league packs still receive their dated rosters from those packs.
       const published=keys.filter(key=>!isExpansionLeague(key,start)&&!northAmericanCupRule(key))
+      const bulk=await this.bulk<{start:Start;key:string;rosters:import('../engine/club/realRosters').RealRosters}>(start,'slices',published.length,version);
       const slices=await loadSelected(published,key=>this.cached(version+'/'+start+'/slices/'+key,async()=>{
-        const res=await fetch(import.meta.env.BASE_URL+'clubs/'+version+'/slices/'+start+'/'+key+'.json',{signal:this.abort.signal});
-        check(res.ok&&res.headers.get('content-type')?.includes('json'),'Selected roster unavailable. Reload the page and try again.');
-        const data=await res.json();
+        let data=bulk&&Object.hasOwn(bulk,key)?bulk[key]:undefined;
+        if(data===undefined){
+          const res=await fetch(import.meta.env.BASE_URL+'clubs/'+version+'/slices/'+start+'/'+key+'.json',{signal:this.abort.signal});
+          check(res.ok&&res.headers.get('content-type')?.includes('json'),'Selected roster unavailable. Reload the page and try again.');
+          data=await res.json();
+        }
+        check(data,'Selected roster unavailable');
         check(data.start===start&&data.key===key,'Incorrect roster selection');
         return this.checkedRosters(data.rosters);
       },false));
@@ -367,8 +395,10 @@ export class ClubDatabase {
   async load(start:Start, settings:Settings, version=databaseVersion, opening:boolean|NonNullable<Pack['fixtureRevision']>=true) {
     const codes = Object.keys(settings).sort();
     check(codes.length && codes.every(validCode), 'Select at least one competition.');
+    const bulk=await this.bulk<Pack>(start,'core',codes.length,version);
+    const loadCore=(code:string)=>bulk&&Object.hasOwn(bulk,code)?Promise.resolve(bulk[code]):this.json<Pack>(start,'core/'+code,version);
     const packs=await loadSelected(codes,async code=>
-      validatePack(isGlobal(code)?await globalPack(start,code):generatedCup(start,code)??(version===databaseVersion?(northAmericanCupPack(start,code)??expansionPack(start,code)):undefined)??await this.json<Pack>(start,'core/'+code,version),start,code));
+      validatePack(isGlobal(code)?await globalPack(start,code):generatedCup(start,code)??(version===databaseVersion?(northAmericanCupPack(start,code)??expansionPack(start,code)):undefined)??await loadCore(code),start,code));
     if(version===databaseVersion&&codes.some(code=>russianRegions.some(region=>region===code))){
       const i=packs.findIndex(p=>p.competition==='RUS.Cup');
       if(i!==-1)packs[i]=validatePack(reconcileRussianCup(packs[i],packs.filter(p=>p.competition!=='RUS.Cup'&&p.competition.startsWith('RUS.'))),start,'RUS.Cup');
@@ -381,7 +411,7 @@ export class ClubDatabase {
       const release=cupRelease(start,p.competition,revision);
       if(release){
         for(const c of release.leagues)if(!index.has(c))
-          index.set(c,validatePack(await this.json<Pack>(start,'core/'+c,version),start,c));
+          index.set(c,validatePack(await loadCore(c),start,c));
         loaded[i]=publishedCup(p,release,release.leagues.map(c=>index.get(c)!));
       }
       if(loaded[i].opening)validatePack(loaded[i],start,p.competition);
