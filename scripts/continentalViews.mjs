@@ -20,9 +20,19 @@ try{
    for(const t of [initial,after]){
      saves.validate(t)
      for(const [code,[title]] of Object.entries(cups)){
-       const ordered=t.snapshot.packs.slice().sort((a,b)=>Number(b.competition===code)-Number(a.competition===code))
-       const timeline={...t,snapshot:{...t.snapshot,packs:ordered}}
-       const html=renderToStaticMarkup(createElement(Competition,{timeline,db,busy:false}))
+       // Select the intended competition via the real persisted pin preference.
+       // Catalogue ordering is deliberately no longer the default selection.
+       const descriptor=Object.getOwnPropertyDescriptor(globalThis,'localStorage')
+       let html
+       try{
+         Object.defineProperty(globalThis,'localStorage',{configurable:true,value:{
+           getItem:key=>key==='footballsim.club-pins.v1:'+t.id?JSON.stringify([code]):null
+         }})
+         html=renderToStaticMarkup(createElement(Competition,{timeline:t,db,busy:false}))
+       }finally{
+         if(descriptor)Object.defineProperty(globalThis,'localStorage',descriptor)
+         else delete globalThis.localStorage
+       }
        assert(html.includes('aria-label="Linked continental competitions"'))
        assert(html.includes(title.replaceAll("'","&#x27;")+' · '),code)
        const edition=api.current(t.snapshot.simulation.state,code)
