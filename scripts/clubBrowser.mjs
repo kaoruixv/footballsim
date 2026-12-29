@@ -260,6 +260,10 @@ try {
     await p.getByText(/Starting simulation adds GER\.1/).waitFor();
     await click('Create club timeline');
     await click('Start simulation');
+    await p.getByText('Saved · Revision 2',{exact:true}).waitFor();
+    // Linked major leagues can now be the default. Exercise the explicitly
+    // requested cup and keep the original rollover/history assertions.
+    await p.getByLabel('Competition',{exact:true}).selectOption('GER.Cup');
     await click('Table');
     await p.getByRole('heading',{name:/DFB-Pokal/}).waitFor();
     await click('+1 Season');

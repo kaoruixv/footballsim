@@ -85,14 +85,20 @@ function policyOnlyReduction(previous,current,name){
     if(git('rev-list','--parents','-n','1',after)!==after+' '+before||git('rev-parse',before+'^{tree}')!==oldTree||
        git('rev-parse',after+'^{tree}')!==newTree||git('rev-parse','HEAD')!==after)return false;
     const changed=git('diff','--no-renames','--name-only','-z',before,after).split('\0').filter(Boolean);
-    // The two combined modes invoke the same standalone browser script. A
-    // direct test-only correction must rerun both but not unrelated suites.
+    // Explicit isolated test corrections only. Every invocation of the changed
+    // standalone script must rerun; all other commands and app output stay exact.
     if(unchangedPlan){
-      const test='scripts/combinedCalendarBrowser.mjs';
-      const allowed=new Set([test,'scripts/qaReceipt.mjs','scripts/qaRunnerTest.mjs','STATUS.md']);
-      const affected=[['combinedCalendarBrowser','node',test],['combined-full','node',test,'--full-scope']];
-      return changed.includes(test)&&changed.every(path=>allowed.has(path))&&
-        affected.every(gate=>newPlan.some(row=>same(row,gate)))&&!affected.some(([id])=>id===name);
+      const isolated=[
+        ['scripts/combinedCalendarBrowser.mjs',[
+          ['combinedCalendarBrowser','node','scripts/combinedCalendarBrowser.mjs'],
+          ['combined-full','node','scripts/combinedCalendarBrowser.mjs','--full-scope']]],
+        ['scripts/clubBrowser.mjs',[['clubBrowser','node','scripts/clubBrowser.mjs']]]
+      ];
+      return isolated.some(([test,affected])=>{
+        const allowed=new Set([test,'scripts/qaReceipt.mjs','scripts/qaRunnerTest.mjs','STATUS.md']);
+        return changed.includes(test)&&changed.every(path=>allowed.has(path))&&
+          affected.every(gate=>newPlan.some(row=>same(row,gate)))&&!affected.some(([id])=>id===name);
+      });
     }
     if(!changed.includes('scripts/qaPlan.mjs')||!changed.every(path=>policyPaths.has(path)))return false;
     // This standalone test is referenced only by its own gate. Its correction

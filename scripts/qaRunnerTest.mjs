@@ -115,6 +115,23 @@ try{
   assert.match(launcherFixed,/3\/3 passed · 2 reused/);
   assert.match(launcherFixed,/\[3\/3\] clubLauncherBrowser/);
   run(['--verify']);
+  // The host can resume an isolated clubBrowser assertion correction without
+  // replaying unaffected successful checks or ever reusing the corrected test.
+  const clubPlan=`export const plan=[['build','node','build.mjs'],['probe','node','probe.mjs'],['clubBrowser','node','scripts/clubBrowser.mjs']];`;
+  write('scripts/clubBrowser.mjs',"throw Error('AssertionError');");
+  write('scripts/qaPlan.mjs',clubPlan);
+  git('add','.');git('commit','-qm','fixture club browser failure');
+  assert.match(run([],1),/clubBrowser \(assertion\)/);
+  write('scripts/clubBrowser.mjs','// explicitly select requested cup');
+  git('commit','-qam','correct failing club browser selection');
+  const clubFixed=run();
+  assert.match(clubFixed,/3\/3 passed · 2 reused/);
+  assert.match(clubFixed,/\[3\/3\] clubBrowser/);
+  run(['--verify']);
+  write('scripts/clubBrowser.mjs','// corrected a second time');
+  git('commit','-qam','correct previously passing club browser test');
+  assert.match(run(),/3\/3 passed · 2 reused/);
+  run(['--verify']);
   // A shared standalone test correction reruns both modes; unchanged scope and
   // matching artefact still permit unrelated checks to transfer.
   const sharedPlan=`export const plan=[['build','node','build.mjs'],['probe','node','probe.mjs'],['combinedCalendarBrowser','node','scripts/combinedCalendarBrowser.mjs'],['combined-full','node','scripts/combinedCalendarBrowser.mjs','--full-scope']];`;
