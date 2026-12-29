@@ -221,4 +221,5 @@
 
 .club-profile-link:focus-visible{outline:2px solid var(--color-accent-ink);outline-offset:2px;border-radius:4px}
 .club-profile{max-width:min(42rem,100%);overflow-wrap:anywhere}
+.club-profile[data-entity-panel=competition]{max-width:min(76rem,100%)}
 .club-profile .fm-btn{min-height:36px}

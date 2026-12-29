@@ -68,6 +68,14 @@ try{
    await association.getByRole('button',{name:'Premier League',exact:true}).click();
    const linked=p.getByRole('dialog',{name:'Competition: Premier League'});
    await linked.getByLabel('Linked competition season').waitFor();
+   const panel=linked.locator('[data-entity-panel=competition]');
+   const standings=linked.getByRole('region',{name:'Competition standings'});
+   await standings.waitFor();
+   assert(await panel.evaluate(el=>el.clientWidth<=innerWidth),'linked competition modal overflows viewport');
+   if(width>=1280)assert(await panel.evaluate(el=>el.clientWidth>=1000),'linked competition modal remains cramped');
+   assert(await standings.locator('tbody tr:first-child td:nth-child(4)').evaluate(el=>getComputedStyle(el).whiteSpace==='nowrap'),'numeric cells must not wrap');
+   assert(await standings.locator('thead th:nth-child(2)').evaluate(el=>getComputedStyle(el).whiteSpace==='nowrap'),'INF heading must not wrap');
+   await fits();
    await linked.getByRole('button',{name:'Back to previous profile'}).click();
    await linked.waitFor({state:'hidden'});
    await p.keyboard.press('Escape');

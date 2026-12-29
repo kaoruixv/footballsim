@@ -423,8 +423,12 @@ export function tableMarks(e:Edition,pack:Pack|undefined,packs:Pack[],history:Se
   // Project fixed exchanges from the entire pyramid, even in a standings preview.
   // A shared draw contributes its winners once, not once per regional group.
   const regionalFeeders=Object.keys(rules).filter(code=>rules[code].promotion?.to===e.competition)
+  const feederDeferred=divisions.some(g=>regionalFeeders.includes(g.competition)&&g.deferred)
+  const downTitle=feederDeferred?'Projected relegation zone (lower-tier standings unavailable)':'Direct relegation'
   let down=0,playouts=0
-  if(regionalFeeders.length>1&&!divisions.some(g=>regionalFeeders.includes(g.competition)&&g.deferred)){
+  // The sporting zone is still defined when historical lower-tier scores are
+  // unavailable. Do not treat that provisional zone as a settled exchange.
+  if(regionalFeeders.length>1){
     const routes=regionalFeeders.map(code=>rules[code].promotion!)
     const shared=routes.filter(r=>r.combined)
     const mode=shared[0]?.combined
@@ -458,7 +462,7 @@ export function tableMarks(e:Edition,pack:Pack|undefined,packs:Pack[],history:Se
       if(outcomes.has(club)||marks.get(club)?.some(m=>m.kind==='up'))return
       if(!ties.length&&i>=cut-playouts&&i<cut)
         put(club,{label:'Pl',title:'Relegation playoff',kind:'survival',provisional:!ties.length})
-      else if(i>=cut)put(club,{label:'R',title:'Direct relegation',kind:'down',provisional:true})
+      else if(i>=cut)put(club,{label:'R',title:downTitle,kind:'down',provisional:true})
     })
   }
   if(regionalFeeders.length===1&&feeders.length===1){
@@ -470,7 +474,7 @@ export function tableMarks(e:Edition,pack:Pack|undefined,packs:Pack[],history:Se
         put(military,{label:'R',title:'Mandatory relegation after the residency agreement',kind:'down'})
         if(bottom&&bottom!==military)put(bottom,{label:'RP',title:'Conditional relegation playoff',kind:'survival',provisional:true})
       }
-    }else if(!r.combined&&!divisions.some(g=>g.competition===feeder&&g.deferred)){
+    }else if(!r.combined){
       const count=promotionPlaces(r)-(r.expansion??0)
       const challenges=r.challenges??Number(!!(r.challenge||r.includeIncumbent))
       const lower=divisions.find(g=>g.competition===feeder)
@@ -480,7 +484,7 @@ export function tableMarks(e:Edition,pack:Pack|undefined,packs:Pack[],history:Se
         if(outcomes.has(club)||marks.get(club)?.some(m=>m.kind==='down'))return
         const rank=clinched.get(club)
         if(!settled('relegation')&&i>=cut)
-          put(club,{label:'R',title:'Direct relegation',kind:'down',provisional:!(safe&&rank&&rank.best>cut)})
+          put(club,{label:'R',title:downTitle,kind:'down',provisional:!(safe&&rank&&rank.best>cut)})
         else if(!settled('relegation')&&i>=cut-challenges&&i<cut)
           put(club,{label:'Pl',title:'Relegation playoff',kind:'survival',provisional:!(safe&&rank&&rank.best>cut-challenges&&rank.worst<=cut)})
       })

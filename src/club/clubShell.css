@@ -105,7 +105,8 @@
 .club-standings .club-table-name button{min-height:unset}
 .club-standings td:last-child,.club-standings th:last-child{padding-right:12px}
 .club-bracket .bracket-round{overflow-wrap:anywhere}
-.club-standings td:first-child{white-space:nowrap}
+.club-standings :is(td,th):not(:nth-child(3)){white-space:nowrap;overflow-wrap:normal}
+.club-standings th:nth-child(3){white-space:nowrap}
 .club-position{display:inline-block;width:1.2em;text-align:center;font-weight:700}
 
 /* Keep the national controls inside the club workspace rather than nesting

@@ -350,5 +350,36 @@ try{
  assert.equal(readMatch({...leg,score:undefined}).status,'Upcoming')
  assert.equal(readMatch({...leg,score:undefined,originalDate:'2031-07-20'}).status,'Postponed')
  assert.equal(readMatch({...leg,historicalUnknown:true}).score,undefined)
+ {
+const original=globalThis.fetch
+globalThis.fetch=async url=>{
+ const path=String(url).split('/clubs/')[1]?.replace(/^(c0-18)\/catalogue\/(2026-\d\d-01)\.json$/, '$1/$2/index.json')
+ assert(path&&!path.includes('..'),String(url))
+ return new Response(await readFile(new URL('../club-data/'+path,import.meta.url)),{headers:{'Content-Type':'application/json'}})
+}
+try{
+ const {ClubDatabase}=await server.ssrLoadModule('/src/club/database.ts')
+ const {resolveSelection}=await server.ssrLoadModule('/src/club/bridge.ts')
+ const {create,defaultDomesticVersion}=await server.ssrLoadModule('/src/engine/club/index.ts')
+ const db=new ClubDatabase(),opts={domesticVersion:defaultDomesticVersion,domesticPolicy:'selective-v9',fixturePolicy:'future-template-v1'}
+ for(const start of ['2026-01-01','2026-07-01']){
+ const settings=resolveSelection({'ESP.2':'background'},start)
+ const packs=await db.load(start,settings)
+ const s=create(packs,73,settings,opts)
+ const pack=packs.find(p=>p.competition==='ESP.2')
+ const e=s.editions.find(e=>e.competition==='ESP.2')
+ const feeders=s.editions.filter(e=>e.competition.startsWith('ESP.3.'))
+ assert.equal(feeders.length,2)
+ assert.equal(feeders.every(e=>!!e.deferred),start==='2026-01-01')
+ const marks=tableMarks(e,pack,packs,[],s)
+ assert.deepEqual(e.table.filter(r=>rowOutcome(marks.get(r.club)).kind==='RELEGATED').map(r=>r.rank),[19,20,21,22])
+ for(const row of e.table.slice(-4)){
+   const zone=marks.get(row.club).find(m=>m.kind==='down')
+   assert(zone?.provisional&&!confirmedMarks(marks.get(row.club)).some(m=>m.kind==='down'))
+   if(start==='2026-01-01')assert.match(zone.title,/lower-tier standings unavailable/)
+ }
+ }
+ }finally{globalThis.fetch=original}
+ }
  console.log('Club table insights: cutoff, dynamic rank 10 allocation, position snapshots, arrows, provisional and confirmed status passed')
 }finally{await server.close()}

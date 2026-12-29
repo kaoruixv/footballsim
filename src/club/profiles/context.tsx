@@ -37,7 +37,7 @@ function EntityDialog({target,scope,nested,close}:{target:EntityTarget;scope:Pro
   const label=target.kind==='club'?target.club.name:target.kind==='ground'?target.ground.name:target.label;
   const title=target.kind==='club'?'Club profile: '+label:target.kind==='competition'?'Competition: '+label:target.kind==='association'?'Association: '+label:target.kind==='player'?'Player: '+label:'Stadium: '+label;
   return <Modal title={title} onClose={close}>
-    <div className="club-profile max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-lg border border-line bg-surface p-5">
+    <div data-entity-panel={target.kind} className="club-profile min-w-0 max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-lg border border-line bg-surface p-5">
       <header className="flex items-start justify-between gap-3 border-b border-line pb-3">
         <div className="flex min-w-0 items-center gap-3">{club&&<CrestVersion.Provider value={crestVersion}><Crest club={verifiedCrest?{id:club.id,name:club.name,crest:verifiedCrest}:identity} size={48}/></CrestVersion.Provider>}<h2 className="min-w-0 break-words text-xl font-extrabold text-heading">{label}</h2></div>
         <div className="flex shrink-0 items-center gap-2">{nested&&<button type="button" aria-label="Back to previous profile" onClick={close}><ArrowLeft size={20}/></button>}<button data-initial-focus type="button" aria-label={club?'Close club profile':'Close '+target.kind+' details'} onClick={close}><X size={20}/></button></div>

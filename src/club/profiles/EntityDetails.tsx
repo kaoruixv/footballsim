@@ -55,7 +55,7 @@ function CompetitionDetails({target,scope}:{target:Extract<EntityTarget,{kind:'c
   const edition=editions.find(e=>e.season===(selected??editions.at(-1)?.season))
   const code=target.code.split('.')[0]
   const association=modernAssociation(code)
-  return <div className="grid gap-3 pt-3">
+  return <div className="grid min-w-0 gap-3 pt-3">
     <div className="flex items-center gap-2"><CompetitionLogo code={target.code} size={32}/><span className="text-muted text-xs">{target.code}</span>{association&&<AssociationLink code={code} label={association.name}/>}</div>
     {editions.length>0&&<label className="flex flex-wrap items-center gap-2">Edition <select className="fm-control" aria-label="Linked competition season" value={selected??editions.at(-1)?.season} onChange={e=>setSelected(e.target.value)}>
       {selected&&!editions.some(e=>e.season===selected)&&<option value={selected}>{seasonLabel(selected)} (unavailable)</option>}
