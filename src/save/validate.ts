@@ -2,6 +2,7 @@ import {validPlan,shapes,gridRole} from '../engine/management'
 import { MAX_TIMELINE_YEAR } from '../data/timelineYears';
 import type {CustomTournamentTemplate as Template, TimelineState, Tournament, Match, TournamentGroup} from '../types';
 import {COMPETITION_META,getEffectiveConfederation} from '../engine/simulator';
+import {day} from '../engine/dateMath';
 
 const confs=['UEFA','AFC','CONCACAF','CONMEBOL','CAF','OFC'];
 const fields=[4,8,12,16,24,32,48,64,96,128];
@@ -135,6 +136,22 @@ export function validateTimeline(s:TimelineState,known:(t:Tournament)=>boolean=(
   function fixture(m:Match){
     check(object(m)&&text(m.id)&&typeof m.played==='boolean'&&['QUAL','PLAYOFF','GROUP','R128','R64','R32','R16','QF','SF','THIRD','FINAL'].includes(m.stage),'fixture');
     check([m.homeId,m.awayId,m.winnerId].every(id=>id==null||team(id)),'fixture team '+m.id);
+    // Older played fixtures are already committed, even without an effects journal.
+    // A queued report is separate from the live fixture and owns no applied effects.
+    const queued=m.predetermined;
+    if(m.predictionRevision!==undefined)check(queued&&count(m.predictionRevision)&&m.predictionRevision>0,'prediction revision '+m.id);
+    if(queued!==undefined){
+      const date=m.fixtureDate;
+      check(!m.played&&m.homeId&&m.awayId&&m.homeScore===null&&m.awayScore===null&&m.winnerId==null&&
+        m.homePen==null&&m.awayPen==null&&m.tieWinnerId==null&&!m.stats&&!m.effects&&!m.workloadKey&&!m.replay&&!m.replayOf&&
+        !m.goals?.length&&!m.cards?.length&&!m.eloDeltaHome&&!m.eloDeltaAway&&!m.ratingContext&&!m.kickoffDynamics&&
+        object(queued)&&queued.played&&queued.predetermined===undefined&&queued.id===m.id&&queued.stage===m.stage&&
+        queued.homeId===m.homeId&&queued.awayId===m.awayId&&queued.fixtureDate===date&&
+        (date===undefined||/^\d{4}-\d\d-\d\d$/.test(date)&&Number.isFinite(Date.parse(date))&&day(date)===date)&&
+        !queued.effects&&!queued.workloadKey&&!queued.replayOf&&!queued.replay?.effects&&!queued.replay?.workloadKey,
+        'predetermined fixture '+m.id);
+      fixture(queued);
+    }
     if(m.centralVenueNationId!==undefined)check(team(m.centralVenueNationId)&&m.centralVenue===true,'central venue association');
     if(m.played && m.homeId && m.awayId) check(count(m.homeScore!)&&count(m.awayScore!),'score '+m.id);
     const participants=[m.homeId,m.awayId].filter((id):id is string=>!!id)

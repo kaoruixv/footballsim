@@ -1,4 +1,5 @@
 import {calendarOrigin} from './calendarOrigin'
+import {activateResults,compareResults,isRealised} from '../temporal'
 import {compactFixture,shouldCompact} from './lightweight'
 import type {ReportProgress} from '../../club/timelineProgress'
 import {congestionContribution} from '../matchDynamics'
@@ -27,7 +28,7 @@ export function configure(state:State,cmd:Extract<Command,{type:'manage'}>):Stat
     const roster=teams[cmd.club]?.roster??cmd.selection.roster
     teams[cmd.club]=structuredClone({roster,plan:cmd.selection.plan})
   }else if(teams[cmd.club])teams[cmd.club]={...teams[cmd.club],inactive:true}
-  return {...state,options:{...state.options,coaching:{enabled:cmd.enabled,teams,log:old?.log??{},...(old?.formationLog?{formationLog:old.formationLog}:{})}}}
+  return {...state,options:{...state.options,coaching:{...old,enabled:cmd.enabled,teams,log:old?.log??{}}}}
 }
 
 type Args=Parameters<typeof playMatch>
@@ -54,6 +55,9 @@ export function managedProjection(input:Inputs,previous:State|undefined,build:Bu
   const coach:Coaching=input.options.coaching??{teams:{},log:{},enabled:false}
   check(typeof coach.enabled==='boolean'&&coach.log&&coach.teams&&!Array.isArray(coach.log)&&!Array.isArray(coach.teams),'Invalid management settings')
   const old=coach.log
+  const boundary=coach.chronologicalFrom
+  check(boundary===undefined||!modern&&Number.isInteger(boundary)&&boundary>=0&&boundary<=Object.keys(old).length,'Invalid squad replay boundary')
+  const legacyKeys=modern?undefined:new Set(Object.keys(old).slice(0,boundary))
   const banService=input.options.suspensionPolicy==='played-fixture-v1'
   const oldFormation=coach.formationLog??{}
   // Historic competition engine versions keep their pinned lineup policy.
@@ -111,7 +115,7 @@ export function managedProjection(input:Inputs,previous:State|undefined,build:Bu
     // Sort the entries, avoiding a Map lookup for each sort comparison.
     const order=(a:Entry,b:Entry)=>{
       const x=a.args[0].date,y=b.args[0].date
-      return x<y?-1:x>y?1:a.args[3]<b.args[3]?-1:a.args[3]>b.args[3]?1:0
+      return compareResults(x,a.args[3],y,b.args[3])
     }
     const ordered=modern?[...pending.values()].sort(order):
       [...Object.keys(old).filter(k=>pending.has(k)).map(k=>pending.get(k)!),
@@ -161,13 +165,15 @@ export function managedProjection(input:Inputs,previous:State|undefined,build:Bu
       const formationLog:NonNullable<Coaching['formationLog']>=Object.fromEntries(Object.keys(log)
         .filter(key=>oldFormation[key]===1||modernFormation&&!Object.hasOwn(old,key)).map(key=>[key,1]))
       // Do not add a field to pre-upgrade snapshots on validation alone.
-      const {formationLog:_,...rest}=coach
-      return {...next,options:{...input.options,coaching:{...rest,log,...Object.keys(formationLog).length?{formationLog}:{}}}}
+      const {formationLog:_,chronologicalFrom:__,...rest}=coach
+      const chronologicalFrom=legacyKeys?keys.filter(key=>legacyKeys.has(key)).length:keys.length
+      return {...next,options:{...input.options,coaching:{...rest,log,...Object.keys(formationLog).length?{formationLog}:{},
+        ...chronologicalFrom<keys.length?{chronologicalFrom}:{}}}}
     }
     prior=replay
     // Rebuild availability, suspensions and morale even for reused reports.
     cached.clear()
-    resolveGames(input,pending,keys,cached,coach,opening,recorded,report)
+    resolveGames(input,pending,keys,cached,coach,opening,recorded,report,legacyKeys)
   }
   throw new Error('Club player replay did not converge')
 }
@@ -175,7 +181,7 @@ export function managedProjection(input:Inputs,previous:State|undefined,build:Bu
 function byDate(pending:Map<string,Entry>){
   return (a:string,b:string)=>{
       const x=pending.get(a)!.args[0].date,y=pending.get(b)!.args[0].date
-      return x<y?-1:x>y?1:a<b?-1:a>b?1:0
+      return compareResults(x,a,y,b)
     }
 }
 
@@ -207,7 +213,7 @@ export function playLeagueFixtures(state:State,edition:Edition,fixtures:Fixture[
 }
 
 function resolveGames(input:Inputs,pending:Map<string,Entry>,keys:string[],cached:Map<string,Fixture>,
-  coach:Coaching,opening:ReturnType<typeof openingGames>|undefined,recorded?:Map<string,number>,report?:ReportProgress){
+  coach:Coaching,opening:ReturnType<typeof openingGames>|undefined,recorded?:Map<string,number>,report?:ReportProgress,legacyKeys?:Set<string>){
     const modern=usesMatchDynamics(input.options.scoringPolicy)
     const refined=input.options.scoringPolicy===experimentalScoringPolicy
     const recent=new Map<string,{day:number;duration:number}[]>()
@@ -240,6 +246,8 @@ function resolveGames(input:Inputs,pending:Map<string,Entry>,keys:string[],cache
     }
     const forms:Record<string,Form>=Object.create(null)
     const days:Record<string,number>=Object.create(null)
+    const latest=new Map<string,number>()
+    const disordered=new Set<string>()
     const progress=(completed:number)=>report?.({label:'Replaying club fixtures',completed,total:keys.length,unit:'fixtures'})
     for(const [index,key] of keys.entries()){
       if(report&&index%32===0)progress(index)
@@ -259,6 +267,22 @@ function resolveGames(input:Inputs,pending:Map<string,Entry>,keys:string[],cache
         morale[side]=context.morale
         fatigue[side]=context.fatigue
         if(context.book)forms[id]=context.book.prepare(competition,season)
+      }
+      // Legacy plans retain click order to reproduce each explicitly played
+      // fixture. When a later one came first, rebuild only this team's known
+      // prior loads at kickoff. Never retroactively alter old saved reports.
+      if(!modern)for(const id of ids){
+        const high=latest.get(id)??-Infinity
+        if(day<=high)disordered.add(id)
+        latest.set(id,Math.max(high,day))
+        if(legacyKeys?.has(key)||!disordered.has(id))continue
+        const prior:Form=Object.create(null)
+        activateResults(cached,f.date,([,g])=>g.date,([k])=>k,([k,g])=>{
+          if(g.home===id||g.away===id)loadFixture(prior,k,dateDay(g.date),id,g,banService)
+        })
+        forms[id]=prior
+        days[id]=day
+        if(day>high)disordered.delete(id)
       }
       // A team without squad data still uses its tactical sheet at team level.
       const named=options.realRosters!==undefined||Object.values(teams).some(t=>t.roster.length>0)
@@ -304,42 +328,37 @@ function resolveGames(input:Inputs,pending:Map<string,Entry>,keys:string[],cache
     if(keys.length)progress(keys.length)
 }
 
+// Projected fixtures remain editable and can seed later rounds. Reconstruct the
+// live squad independently, so reloading or correcting a score replaces its
+// effects and a future report cannot serve a ban or advance the recovery clock.
 export function clubHistory(state:State,id:string){
   const origin=calendarOrigin(state.start,state.options)
-  const form:Form=Object.create(null)
-  const fixtures=new Map<string,Fixture>()
   const modern=usesMatchDynamics(state.options.scoringPolicy)
-  const banService=modern||state.options.suspensionPolicy==='played-fixture-v1'
-  for(const e of state.editions)for(const f of e.fixtures)
-    if((f.players||banService&&f.score&&serviceable(f,origin))&&(f.home===id||f.away===id))fixtures.set(e.competition+'/'+e.season+'/'+f.id,f)
+  const book=modern?new Availability(openingGames(state.packs,origin)):undefined
+  const banService=state.options.suspensionPolicy==='played-fixture-v1'
+  const form:Form=Object.create(null)
   const reports:NonNullable<Fixture["players"]>[]=[]
-  if(modern){
-    const book=new Availability(openingGames(state.packs,origin))
-    const ordered=[...fixtures].filter(([,f])=>f.score&&serviceable(f,origin))
-      .sort(([a,x],[b,y])=>x.date<y.date?-1:x.date>y.date?1:a<b?-1:1)
-    for(const [key,f] of ordered){
-      book.record(key,dateDay(f.date),id,f)
-      if(f.players)reports.push(f.players)
-    }
-    const next=state.editions.flatMap(e=>e.fixtures.filter(f=>!f.score&&f.counts&&!f.historicalUnknown&&
-      (f.home===id||f.away===id)).map(f=>({date:f.date,competition:e.competition,season:e.season,stage:f.stage})))
-      .sort((a,b)=>a.date.localeCompare(b.date)||a.competition.localeCompare(b.competition))[0]
-    return {reports,form:book.prepare(next?.competition??'',next?.season),day:dateDay(next&&next.date>state.date?next.date:state.date),
-      suspensions:book.pending(),nextCompetition:next?.competition,
-      warnings:next?book.warnings(next.competition,next.season,next.stage):[]}
-  }
-  let day=0
-  for(const key of Object.keys(state.options.coaching?.log??{})){
-    const f=fixtures.get(key)
-    if(f&&(banService?f.score&&serviceable(f,origin):f.players)){
-      day=Math.max(day,dateDay(f.date))
-      loadFixture(form,key,day,id,f,banService)
-      if(f.players)reports.push(f.players)
+  const fixtures:{key:string;fixture:Fixture}[]=[]
+  let next: {date:string;competition:string;season:string;stage:string}|undefined
+  for(const e of state.editions)for(const f of e.fixtures){
+    if((f.home!==id&&f.away!==id)||!f.counts||f.historicalUnknown)continue
+    if(!isRealised(f.date,state.date)){
+      if(!next||f.date<next.date||f.date===next.date&&e.competition<next.competition)
+        next={date:f.date,competition:e.competition,season:e.season,stage:f.stage}
+    }else if(f.score&&serviceable(f,origin)){
+      fixtures.push({key:matchKey(e,f.id),fixture:f})
     }
   }
-  if(state.options.realRosters!==undefined){
-    const all=[...fixtures.values()].filter(f=>f.players).sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id))
-    return {reports:all.map(f=>f.players!),form,day:Math.max(day,dateDay(state.date))}
-  }
-  return {reports,form,day:Math.max(day,dateDay(state.date))}
+  activateResults(fixtures,state.date,r=>r.fixture.date,r=>r.key,({key,fixture:f})=>{
+    if(book)book.record(key,dateDay(f.date),id,f)
+    else if(state.options.coaching?.log[key])loadFixture(form,key,dateDay(f.date),id,f,banService)
+    else if(state.options.realRosters===undefined)return
+    if(f.players)reports.push(f.players)
+  })
+  const day=dateDay(state.date)
+  if(!book)return {reports,form,day}
+  const suspensions=book.pending()
+  return {reports,form:book.prepare(next?.competition??'',next?.season),day,
+    suspensions,nextCompetition:next?.competition,
+    warnings:next?book.warnings(next.competition,next.season,next.stage):[]}
 }

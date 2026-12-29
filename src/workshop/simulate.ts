@@ -1,3 +1,4 @@
+import {activateResult} from '../engine/temporal'
 import {fixtureDate,scheduledRounds} from './calendar'
 import {standings} from '../engine/club/formats'
 import {check,playMatch,randomFor} from '../engine/club/match'
@@ -96,6 +97,7 @@ function crossGroup(tables:Row[][],t:Template,s:Stage){
 
 function matchRunner(t:Template,step:Step,context:Context,games:Game[]){
   const {teams,plans,forms}=context,s=step.stage
+  const applied=new Set<string>()
   const usage=new Map<number,number>()
   return (a:string,b:string,round:number,label:string,tie?:string,deciding=false,first?:Game):Game=>{
     const slot=usage.get(round)??0
@@ -138,15 +140,18 @@ function matchRunner(t:Template,step:Step,context:Context,games:Game[]){
     const score=game.score!
     const diff=score.hg-score.ag
     if(deciding&&f.drawWinner&&diff+(first?first.score!.ag-first.score!.hg:0)===0)game.decision=decision??'Higher Elo'
-    if(game.players)for(const team of [home,away]){
-      applyLoad(forms[team]??={},workload(id,now,team,game.players,true),team.startsWith('n:'))
-    }
-    if(t.rated){
-      const expected=1/(1+10**((teams[b].elo-teams[a].elo-60*advantage)/400))
-      const delta=Math.round(24*((1+Math.sign(diff))/2-expected))
-      teams[a].elo+=delta
-      teams[b].elo-=delta
-    }
+    // Only the final report commits. Regulation probes share the fixture ID.
+    activateResult(id,applied,()=>{
+      if(game.players)for(const team of [home,away]){
+        applyLoad(forms[team]??={},workload(id,now,team,game.players,true),team.startsWith('n:'))
+      }
+      if(t.rated){
+        const expected=1/(1+10**((teams[b].elo-teams[a].elo-60*advantage)/400))
+        const delta=Math.round(24*((1+Math.sign(diff))/2-expected))
+        teams[a].elo+=delta
+        teams[b].elo-=delta
+      }
+    })
     games.push(game)
     return game
   }

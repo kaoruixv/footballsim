@@ -342,6 +342,10 @@ export type MatchDeciderType =
 export type TiebreakerMode = 'GOAL_AVERAGE' | 'GOAL_DIFFERENCE';
 
 export interface Match {
+  // A reserved report is editable, but has no journal entries or live score.
+  // Existing played fixtures already own their effects, including legacy saves.
+  predetermined?: Match;
+  predictionRevision?: number;
   legacyDetailsUnavailable?:true;
   workloadKey?:string;
   kickoffDynamics?:import('./engine/matchDynamics').KickoffDynamics;

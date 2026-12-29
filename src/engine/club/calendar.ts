@@ -3,6 +3,7 @@ import {expandedHistory,recordedCutoff,europeanStage,europeanPairs,europeanReser
 import {cupRecord,cupPairings} from './europeanCupHistory'
 import {calendarOrigin} from './calendarOrigin'
 import {leagueResults} from './leagueResults'
+import {isRealised} from '../temporal'
 import {confirmedPro2027,pro2027} from './global/professional'
 import maltaOpening from './qualification-malta-opening.json'
 import {openingSeed} from './july'
@@ -511,7 +512,7 @@ export class Calendar {
       e.competition.startsWith('UEFA.') && /^(Q[123]|PO)/.test(stage))
     if(selected&&ready&&f.counts&&!unknown&&!f.score&&!edit&&date>=this.input.date)
       this.played.add(key)
-    const due = date < this.input.date || this.played.has(key) || edit
+    const due = isRealised(date,this.input.date) || this.played.has(key) || edit
     const result = ready && !unknown && (edit || (!f.score && due)) ?
       this.play(f, this.clubs, this.input.seed, key, this.rates?.get(e.competition)??this.input.options, this.input.settings[e.competition] === 'detailed' && (this.input.options.realRosters===undefined||date>=this.origin), first, edit) : f
     e.fixtures.push(result)

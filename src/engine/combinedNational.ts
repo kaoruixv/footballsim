@@ -1,3 +1,4 @@
+import {isRealised} from './temporal';
 import {calendarProgress,type ReportProgress} from '../club/timelineProgress';
 import type {CompetitionType,Match,TimelineState,Tournament} from '../types';
 import {calendarPlan,processEventsUpToYear} from './calendarAdvance';
@@ -107,7 +108,7 @@ function playBefore(world:TimelineState,from:string,to:string,expired:WeakSet<To
       const candidate=date<floor?floor:date;
       if(candidate<earliest)earliest=candidate;
     }
-    if(earliest>=to)return next;
+    if(!isRealised(earliest,to))return next;
     const onDate=earliest;
     const dateFor=(t:Tournament,m:Match)=>{
       const target=dateAfterRest(t,m);

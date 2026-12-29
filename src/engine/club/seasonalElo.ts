@@ -1,3 +1,4 @@
+import {clubResultPhase} from '../temporal'
 import {expansionClub,openingRatingSettlement,ratingSwing,usesCalibratedElo} from './eloCalibration'
 import type {Club, Inputs, State, RatingSettlement} from './types'
 import {strength,playMatch,check,homeEdge} from './match'
@@ -42,8 +43,10 @@ export function settleRatings(state:State):RatingSettlement[] {
   const byDay=new Map<string,State['editions'][number]['fixtures']>()
   for(const e of state.editions){
     for(const c of Object.values(e.clubs)) if(!bases.has(c.id))bases.set(c.id,strength(c))
+    const settled=new Set<string>()
     for(const f of e.fixtures){
-      if(!f.score||!f.counts||f.date<state.start||f.date>=state.date)continue
+      if(!f.counts||f.historicalUnknown||f.date<state.start||clubResultPhase(f,state.date)!=='realised'||settled.has(f.id))continue
+      settled.add(f.id)
       let list=byDay.get(f.date)
       if(!list){
         const boundary=nextRatingBoundary(f.date)

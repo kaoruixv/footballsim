@@ -21,7 +21,9 @@ export function calendarView({world,historicalCutoff}:CombinedNational) {
       publishedDate:!!publishedFixtureDate(t,m)&&(!m.fixtureDate||m.fixtureDate===publishedFixtureDate(t,m)),
       match:{id:m.id,homeId:m.homeId,awayId:m.awayId,played:m.played,homeScore:m.homeScore,
         awayScore:m.awayScore,homePen:m.homePen,awayPen:m.awayPen,originalFixtureDate:m.originalFixtureDate,fixtureDate:m.fixtureDate,
-        projectedFixtureDate:m.projectedFixtureDate},
+        projectedFixtureDate:m.projectedFixtureDate,
+        ...(m.predetermined?{predetermined:{homeScore:m.predetermined.homeScore,awayScore:m.predetermined.awayScore,
+          homePen:m.predetermined.homePen,awayPen:m.predetermined.awayPen}}:{})},
     }));
     // Source-only records remain visible even when the simulator's format cannot
     // replay them. These are archival rows, never eligible for automatic play.

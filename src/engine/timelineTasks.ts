@@ -8,11 +8,11 @@ import {changeResult} from './matchChanges';
 import type {FixedResult} from './resultRules';
 import {runCommand} from './simulationContext';
 import {getAllTournamentMatches, runFullTournamentInstant, type FixtureCommand} from './simulator';
-import {applyFixture, recordEdition} from './timelineCommands';
+import {activateNationalResults,applyFixture, recordEdition} from './timelineCommands';
 
 export type Simulation =
-  | {kind:'fixtures'; command: Omit<FixtureCommand,'history'|'calendar'|'onProgress'>;sharedCalendar?:{cutoff?:string}}
-  | {kind:'edit'; id:string; result?:FixedResult; regenerate:boolean;sharedCalendar?:{cutoff?:string}}
+  | {kind:'fixtures'; command: Omit<FixtureCommand,'history'|'calendar'|'onProgress'|'firstUnplayed'>;sharedCalendar?:{cutoff?:string;date?:string}}
+  | {kind:'edit'; id:string; result?:FixedResult; regenerate:boolean;sharedCalendar?:{cutoff?:string;date?:string}}
   | {kind:'advance'; year:number}
   | {kind:'skip'; year:number}
   | {kind:'instant'; type:CompetitionType; hosts?:string|string[]; size?:TournamentSize|'AUTO';
@@ -36,7 +36,7 @@ export function simulateTimeline(input:TimelineState, job:Simulation):Outcome {
       },
       publishedDate:publishedFixtureDate,onPlayed:()=>{}
     }:undefined;
-    ({state,playedCount}=applyFixture(input,{...job.command,calendar}));
+    ({state,playedCount}=applyFixture(input,{...job.command,calendar,firstUnplayed:shared?.date??shared?.cutoff}));
   }else{
     state=runCommand(input,prev=>{
       if(job.kind==='edit'){
@@ -45,6 +45,9 @@ export function simulateTimeline(input:TimelineState, job:Simulation):Outcome {
           const fixture=getAllTournamentMatches(t).find(m=>m.id===job.id);
           if(t.historicalIncomplete||fixture&&job.sharedCalendar.cutoff&&nationalFixtureDate(t,fixture)<job.sharedCalendar.cutoff)
             throw new Error('Recorded pre-start and incomplete historical fixtures are read-only.');
+          const firstUnplayed=job.sharedCalendar.date??job.sharedCalendar.cutoff;
+          if(fixture&&firstUnplayed)return changeResult(prev,job.id,job.result,job.regenerate,
+            {firstUnplayed,date:nationalFixtureDate(t,fixture)});
         }
         return changeResult(prev,job.id,job.result,job.regenerate);
       }
@@ -55,7 +58,7 @@ export function simulateTimeline(input:TimelineState, job:Simulation):Outcome {
       }
       if(job.kind==='skip'){
         const skipped=simulateBackgroundYears(prev,prev.currentYear,job.year-1);
-        return processEventsUpToYear({...skipped,currentYear:job.year},job.year);
+        return activateNationalResults(processEventsUpToYear({...skipped,currentYear:job.year},job.year),(job.year+1)+'-01-01');
       }
       const world=processEventsUpToYear(prev,prev.currentYear);
       const recent=world.tournaments.slice(-4).map(t=>t.hostId);

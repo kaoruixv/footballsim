@@ -732,7 +732,8 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
     const matches=t?getAllTournamentMatches(t,true):[];
     return {matches,byId:new Map(matches.map(m=>[m.id,m]))};
   },[t]);
-  const liveEditingMatch=editingMatchId?fixtures.byId.get(editingMatchId)??null:null;
+  const editingSlot=editingMatchId?fixtures.byId.get(editingMatchId)??null:null;
+  const liveEditingMatch=editingSlot?.predetermined??editingSlot;
   const historicalLocked=!!(sharedCutoff&&t&&liveEditingMatch&&nationalFixtureDate(t,liveEditingMatch)<sharedCutoff);
 
   const fixtureZone=t?.qualificationZones?.findIndex(z=>z.groups.some(g=>g.matches.some(m=>m.id===editingMatchId))) ?? -1;
@@ -752,7 +753,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
   const [regHome,setRegHome]=useState('');
   const [regAway,setRegAway]=useState('');
   const [lots,setLots]=useState('');
-  const plan=t&&liveEditingMatch?planChange(t,liveEditingMatch):undefined;
+  const plan=t&&editingSlot?planChange(t,editingSlot):undefined;
   const groupDecider=plan?.finalGroup?.rankingShootout;
   const rankingKicks=groupDecider&&groupDecider.matchId===editingMatchId?groupDecider:undefined;
   const shootout=rankingKicks?.kicks??liveEditingMatch?.shootout;
@@ -5065,6 +5066,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               </button>
             </div>
 
+            {editingSlot?.predetermined&&<p className="text-xs text-accent-ink">Predetermined result · Ratings, discipline and player records update when this fixture is due.</p>}
             {plan?.rules.directKicks&&<p className="text-xs">Tied after 90 minutes · straight to penalties</p>}
             {liveEditingMatch.fixtureDate&&<p className="text-xs">{liveEditingMatch.fixtureDate} · {liveEditingMatch.groupName??liveEditingMatch.stage}</p>}
             <div className="sticky top-0 z-10 flex flex-wrap gap-2 bg-surface py-2">

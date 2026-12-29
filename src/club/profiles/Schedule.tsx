@@ -1,3 +1,4 @@
+import {realisedScore} from '../realised'
 import {useEffect,useMemo,useRef,useState} from 'react'
 import {ChevronDown} from 'lucide-react'
 import {CompetitionLogo} from '../../components/CompetitionLogo'
@@ -10,19 +11,20 @@ import type {clubProfileRecord} from './model'
 type Entry={edition:Edition;fixture:Fixture}
 const months=new Intl.DateTimeFormat('en',{month:'long',year:'numeric',timeZone:'UTC'})
 const key=({edition:e,fixture:f}:Entry)=>[e.competition,e.season,f.id].join('/')
-export function matchSummary(id:string,{edition,fixture:f}:Entry,pack?:Pack){
+export function matchSummary(id:string,{edition,fixture:f}:Entry,pack?:Pack,firstUnplayed?:string){
   const home=f.home===id,opponent=edition.clubs[home?f.away:f.home]
   const date=f.historicalUnknown&&!f.publishedDate?undefined:f.date
   const original=pack?.season===edition.season?pack.opening?.postponed:undefined
   const delayed=original?.home===f.home&&original.away===f.away&&original.round===f.round||
     f.originalDate&&(!date||date>f.originalDate)
   const s=f.counts&&!f.historicalUnknown?f.score:undefined
-  const status=!f.counts?f.score?'Annulled':'Cancelled':f.historicalUnknown?'Result unknown':s?'Completed':delayed?'Postponed':'Upcoming'
+  const pending=s&&!realisedScore(f,firstUnplayed)
+  const status=!f.counts?f.score?'Annulled':'Cancelled':f.historicalUnknown?'Result unknown':pending?'Predetermined':s?'Completed':delayed?'Postponed':'Upcoming'
   const pair=(a:number,b:number)=>home?a+'–'+b:b+'–'+a
   const first=f.firstLeg?edition.fixtures.find(g=>g.id===f.firstLeg&&!g.historicalUnknown&&g.counts)?.score:undefined
   const extras=s?[s.regulation&&'AET',s.kicks&&'Pens '+pair(...s.kicks),first&&'Agg '+pair(first.ag+s.hg,first.hg+s.ag)].filter(Boolean).join(' · '):''
   return {date,status,opponent,extras,venue:f.neutral?'N':home?'H':'A',
-    result:s?s.hg===s.ag?'D':(s.hg>s.ag)===home?'W':'L':undefined,score:s&&pair(s.hg,s.ag)}
+    result:s&&!pending?s.hg===s.ag?'D':(s.hg>s.ag)===home?'W':'L':undefined,score:s&&pair(s.hg,s.ag)}
 }
 
 export function Schedule({id,record,data,open,today}:{id:string;record:ReturnType<typeof clubProfileRecord>;data?:ProfileData;open:(m:Entry)=>void;today?:string}){
@@ -36,7 +38,7 @@ export function Schedule({id,record,data,open,today}:{id:string;record:ReturnTyp
     return record.editions.flatMap(edition=>edition.fixtures.flatMap(fixture=>{
       if(fixture.home!==id&&fixture.away!==id||fixture.historicalUnknown&&!fixture.publishedPairing&&!fixture.publishedDate)return []
       const entry={edition,fixture}
-      const info=matchSummary(id,entry,packs.get(edition.competition))
+      const info=matchSummary(id,entry,packs.get(edition.competition),record.state?.date)
       // A calendar-year continental cup may span two domestic seasons.
       let season=edition.season
       if(record.current.length&&info.date&&annual!==(season.length===4)){
@@ -53,7 +55,7 @@ export function Schedule({id,record,data,open,today}:{id:string;record:ReturnTyp
   const codes=[...new Set(matches.map(m=>m.edition.competition))]
   const code=codes.includes(competition)?competition:''
   const shown=matches.filter(m=>!code||code===m.edition.competition)
-  const next=season===current&&shown.find(m=>m.date&&(!today||m.date>=today)&&(m.status==='Upcoming'||m.status==='Postponed'))
+  const next=season===current&&shown.find(m=>m.date&&(!today||m.date>=today)&&(m.status==='Upcoming'||m.status==='Predetermined'||m.status==='Postponed'))
   const groups=new Map<string,typeof shown>()
   for(const m of shown){
     const month=m.date?.slice(0,7)??''

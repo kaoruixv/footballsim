@@ -1,3 +1,4 @@
+import {realisedScore} from './realised'
 import {fixtureScorers} from '../engine/club/lightweight'
 import {styleName} from '../engine/club/styles'
 import {isRivalry} from '../engine/club/confidence'
@@ -76,7 +77,7 @@ export function ClubMatchCentre({fixture:f,edition,state,close,edit,regenerate,p
   const events=useMemo(()=>match?playbackEvents(match,incidents):[],[match,incidents]);
   const year=Number(f.date?.slice(0,4)??edition.season.slice(0,4));
   const first=edition.fixtures.find(x=>x.id===f.firstLeg)?.score;
-  const status=f.historicalUnknown?'Historical result unknown':f.score?.regulation?'After extra time':f.score?'Full time':blocked?'Play the first leg first':f.date?'Scheduled':'Date unknown';
+  const status=f.historicalUnknown?'Historical result unknown':f.score&&!realisedScore(f,state?.date)?'Predetermined':f.score?.regulation?'After extra time':f.score?'Full time':blocked?'Play the first leg first':f.date?'Scheduled':'Date unknown';
   if(watch&&match)return <MatchPlayback match={match} nations={teams} competition={edition.competition} year={year}
     close={()=>setWatch(false)} renderBadge={badge} incidents={incidents} playerReport={playerReport}
     firstLeg={first?[first.hg,first.ag]:undefined}/>;

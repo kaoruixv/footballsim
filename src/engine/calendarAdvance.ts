@@ -2,7 +2,7 @@ import {withConcacafAssociations} from './concacafNationsLeague';
 import {packHistory} from './archiveStats';
 import {simulationId,runSeason,withWorld,continueTimeline} from './simulationContext';
 import {reconcilePlayerRatings} from './matchChanges';
-import {recordEdition} from './timelineCommands';
+import {activateNationalResults,recordEdition} from './timelineCommands';
 import {recordRankingYear} from './rankingHistory';
 import type {TimelineState,CompetitionType} from '../types';
 import {competitionMode} from './competitionFormats';
@@ -135,7 +135,8 @@ export function simulateCalendarYear(input:TimelineState, allEnabled=false,progr
   return continueTimeline(input,prev=>{
     const y=prev.currentYear;
     const cur=processEventsUpToYear(prev,y);
-    return withWorld(cur,()=>runCalendar(cur,y,allEnabled,false,progress));
+    const next=withWorld(cur,()=>runCalendar(cur,y,allEnabled,false,progress));
+    return activateNationalResults(next,(next.currentYear+1)+'-01-01');
   });
 }
 
@@ -143,6 +144,7 @@ export function simulateBackgroundYears(draft:TimelineState,fromYear:number,toYe
   let cur=draft;
   for(let y=fromYear;y<=toYearInclusive;y++){
     cur=processEventsUpToYear({...cur,currentYear:y},y);
+    cur=activateNationalResults(cur,(y+1)+'-01-01');
     if(cur.settings.autoSimDisabledToArchive!==false)
       cur=withWorld(cur,()=>runCalendar(cur,y,false,true));
   }

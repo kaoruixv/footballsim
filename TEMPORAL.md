@@ -1,0 +1,30 @@
+# FootballSim 1.6.0 · T1 interfaces for T2 and T3
+
+Use [the shared engine](src/engine/temporal.ts) for calendar boundaries and effect journals. A saved score can be available for preview or editing before it contributes to live history.
+
+## Reading results
+
+| Interface | Contract |
+| --- | --- |
+| `ResultPhase` | `scheduled` has no result, `predetermined` has a reserved result, `realised` contributes to live state. |
+| `isRealised(date, firstUnplayed)` | Checks the time boundary only. Calendar dates are ISO YYYY-MM-DD. A fixture on the cursor day is still pending. |
+| `resultPhase(hasResult, date, firstUnplayed)` | Checks result presence and date together. |
+| `clubResultPhase(fixture, state.date)` | Club scores and reports stay in their existing save fields. Also check `counts` and `historicalUnknown` for competition eligibility. |
+| `nationalResultPhase(match)` | The outer fixture owns `played`. A pending slot has null scores and an editable report at `match.predetermined`. Read only the outer fixture for standings, stats, workloads and qualification. |
+
+For a club UI with optional dates, use [realisedScore](src/club/realised.ts) and always pass the simulation date for live views. Detached historical catalogue previews have no simulation cursor. Club tables and knockout draws retain projected scores so existing progression and edits work. Use [clubHistory](src/engine/club/coaching.ts) for live squad condition, bans and reports. The current condition day is the cursor day. Club Elo retains its January and July settlements.
+
+## Applying effects
+
+- `activateResults(rows, firstUnplayed, dateOf, keyOf, apply, applied?)` consumes **scored, eligible** rows strictly before the cursor, sorted by date then stable key. It returns a set of applied keys. Reuse that set for subsequent intervals of the same projection. An input may span multiple competitions. Use `matchKey(edition, fixture.id)` for clubs and tournament-qualified match IDs for national games. Replays have distinct IDs.
+- `compareResults(dateA, keyA, dateB, keyB)` supplies the same ordering for dependency-driven replay. `activateResult(key, applied, apply)` is the single-fixture guard for a runner that already owns chronological order. Workshop commits the final report after its regulation probe. The combined calendar retains published-date priority, rest constraints and draw dependencies.
+- Keep sets local to a transaction or derived projection. Work on detached state and discard it if an effect throws. For corrections, reverse the affected journal or rebuild from the unaffected baseline with a fresh set. Never blindly append changes to the current totals.
+- For shared national commands use [simulateTimeline](src/engine/timelineTasks.ts) with `sharedCalendar: { date: timeline.date, cutoff: timeline.national?.historicalCutoff }`. The cutoff protects sourced results. The date advances. [playSharedNationalFixture](src/club/combinedSaves.ts) follows the same rules. A successful manual command can reserve a result, so `playedCount` measures work performed. Inspect the phase for live status.
+- [advanceCombinedNational](src/engine/combinedNational.ts) owns the daily window. Standalone national commands use the playable year and defer explicit later group fixtures until earlier games for both participants are resolved. [activateNationalResults](src/engine/timelineCommands.ts) releases eligible reservations on matchday and year changes. Instant completion runs its selected competition to completion.
+- National reservations use a deterministic fixture stream keyed by world seed, edition, fixture and revision. They leave the live cursor untouched. At activation the existing correction rules recalculate live Elo, recheck eligibility and preserve the score unless a changed pairing or tie requires a new outcome. A report for different opponents is discarded.
+
+## Saves and verification
+
+All new fields are optional. Older national fixtures already marked played remain committed even if their effects journal is missing. Import does not reverse or reapply them. A pending report cannot contain applied effects or a workload key. Old managed club logs retain their original replay prefix. New commands use chronological prior loads.
+
+Run `npm run test:temporal` for engine, save, club, reader and shared-session coverage. The integration release still requires full QA.

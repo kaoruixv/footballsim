@@ -49,17 +49,29 @@ export function reviewNationalHistory(state:TimelineState):TimelineState {
         delete shot.kicks;delete shot.pools;changed=true
       }
     }
+    // Queued reports need the same player identity review on import, but
+    // cannot provide evidence for an award or a discipline record.
+    const liveCount=matches.length
+    for(let i=0;i<liveCount;i++){
+      const report=matches[i].predetermined
+      if(report){
+        matches.push(report)
+        if(report.replay)matches.push(report.replay)
+      }
+    }
     const protectedYears=new Set<number>()
-    for(const m of matches){
+    for(const [index,m] of matches.entries()){
+      const queued=index>=liveCount
       const year=fixtureYear(m,t.year)
       if(year>=FIRST_GENERATED_YEAR){
+        if(queued)continue
         // An edition may include protected qualifiers and future finals.
         for(const [id,list] of Object.entries(m.stats?.lineups??{}))
           for(const a of list)futurePlayers.add(id+'::'+a.name)
         for(const g of m.goals??[])if(!g.teamOnly&&!g.isOwnGoal)futureScorers.add(g.teamId+'::'+g.scorerName)
         continue
       }
-      protectedYears.add(year)
+      if(!queued)protectedYears.add(year)
       const sides=[m.homeId!,m.awayId!]
       const other=(id:string)=>id===m.homeId?m.awayId!:m.homeId!
       const lineups=m.stats?.lineups
@@ -117,7 +129,7 @@ export function reviewNationalHistory(state:TimelineState):TimelineState {
           delete m.stats.lineups;delete m.stats.manOfTheMatch;delete m.stats.incidents;delete m.stats.savedShots
         }
         changed=true
-      }else{
+      }else if(!queued){
         for(const [id,list] of Object.entries(m.stats?.lineups??{}))
           for(const a of list)participants.add(id+'::'+a.name)
         for(const g of m.goals??[])if(!g.teamOnly&&!g.isOwnGoal)scorers.add(g.teamId+'::'+g.scorerName)

@@ -183,7 +183,7 @@ export default function App({useSession=useTimeline,shared}:AppProps={}) {
     inFlight.current=true;
     setSimulating(true);
     try{
-      const outcome=await runSimulation(state,shared&&(job.kind==='fixtures'||job.kind==='edit')?{...job,sharedCalendar:{cutoff:shared.club?.national?.historicalCutoff}}:job);
+      const outcome=await runSimulation(state,shared&&(job.kind==='fixtures'||job.kind==='edit')?{...job,sharedCalendar:{date:shared.club?.date,cutoff:shared.club?.national?.historicalCutoff}}:job);
       // Never publish over a newer state or a timeline switch.
       let applied=false;
       timeline.setState(current=>{

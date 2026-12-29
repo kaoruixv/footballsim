@@ -10752,6 +10752,16 @@ function buildEraQualificationPlan(
     formatDesc: year===2030 && type==='WORLD_CUP' && teamCount===48 && !official2030 ? 'Projected allocations adapted to the available associations or custom format.' : formatDesc };
 }
 
+// Only use a reservation for its original participants. Propagation works
+// on detached slots, so a corrected semifinal cannot mutate the old save.
+function discardChangedPairing(slot:Match){
+  const report=slot.predetermined;
+  if(report&&(slot.homeId!==report.homeId||slot.awayId!==report.awayId)){
+    delete slot.predetermined;
+    delete slot.predictionRevision;
+  }
+}
+
 export function propagateQualificationPlayoffs(matches: Match[]): Match[] {
   const copy = matches.map((m) => ({ ...m }));
   const finals = copy.filter((m) => m.id.startsWith('PF_'));
@@ -10771,6 +10781,7 @@ export function propagateQualificationPlayoffs(matches: Match[]): Match[] {
       pf.awayId=entrant;
     }
   }
+  for(const slot of finals)discardChangedPairing(slot);
   return copy;
 }
 
@@ -12188,6 +12199,7 @@ export function propagateKnockoutWinners(matches: Match[]): Match[] {
   }
 
   for(const [i,m] of copy.entries()){
+    discardChangedPairing(m);
     if(m.played&&(m.homeId!==matches[i].homeId||m.awayId!==matches[i].awayId))
       throw new Error('Reset dependent knockout results before changing entrants.');
   }
@@ -14004,7 +14016,8 @@ export function createCustomTournamentFromTemplate(
 
 // Bind the original public entry points once. The fixture engine only depends
 // on these operations and never needs to import this module at runtime.
-export const {playFixture,recordFixture,runFixtures}=createFixtureEngine({
+export const {playFixture,recordFixture,runFixtures,predetermineFixture,recalculateFixture}=createFixtureEngine({
+  computeMatchEloAndNarrative,
   computeGroupStandings, simulateMatch, tournamentFixture, getTournamentHostIds, applyMatchPrestigeBoost,
   getAllTournamentMatches, applyDisciplinaryCardUpdates, resolveFinalsGroupPlayoffs,
   isZoneQualifyingDone, pendingReview, advanceReviewedZone, drawQualificationPlayoffs,

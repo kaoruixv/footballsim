@@ -1,3 +1,4 @@
+import {realisedScore} from '../realised'
 import {CompetitionLink} from './context'
 import {useColumnSort} from '../../components/ColumnSort'
 import {useMemo,useState} from 'react';
@@ -15,7 +16,7 @@ export function ClubRecord({id,state,current,packs,profileRows}:{profileRows?:Ed
   const rows=useMemo(()=>profileRows??(state?.editions??[current]).filter(e=>e.clubs[id]).map(e=>{
     const record={key:seasonId(e.competition,e.season),name:e.season+' · '+e.competition,played:0,won:0,drawn:0,lost:0,gf:0,ga:0};
     for(const f of e.fixtures){
-      if(!f.counts||!f.score||f.historicalUnknown||(f.home!==id&&f.away!==id))continue;
+      if(!f.counts||!realisedScore(f,state?.date)||f.historicalUnknown||(f.home!==id&&f.away!==id))continue;
       const {hg,ag}=f.score;
       const [gf,ga]=f.home===id?[hg,ag]:[ag,hg];
       record.played++;

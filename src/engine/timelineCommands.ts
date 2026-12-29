@@ -1,7 +1,9 @@
 export {prepareVenues} from './simulator';
 import type {CompetitionType,TimelineState,Tournament} from '../types';
-import {runFixtures,creditTitle,getTournamentHostIds,COMPETITION_META,type FixtureCommand} from './simulator';
-import {runCommand,simulationId,streamFor} from './simulationContext';
+import {activateResults} from './temporal';
+import {fixtureDateKey} from './fixtures';
+import {getAllTournamentMatches,runFixtures,creditTitle,getTournamentHostIds,COMPETITION_META,type FixtureCommand} from './simulator';
+import {continueTimeline,withWorld,runCommand,simulationId,streamFor} from './simulationContext';
 import {runHostVote} from './hostVoting';
 
 // One transaction per user action, regardless of how many fixtures become due.
@@ -9,12 +11,42 @@ export function applyFixture(input:TimelineState,cmd:FixtureCommand){
   let playedCount=0;
   const state=runCommand(input,prev=>{
     if(!prev.activeTournament) throw new Error('No active tournament.');
-    const result=runFixtures(prev.activeTournament,prev.nations,prev.settings,{...cmd,history:prev.tournaments});
+    const firstUnplayed=cmd.firstUnplayed??(prev.currentYear+1)+'-01-01';
+    const result=runFixtures(prev.activeTournament,prev.nations,prev.settings,{...cmd,firstUnplayed,history:prev.tournaments});
     playedCount=result.playedCount;
     if(result.updatedTournament===prev.activeTournament) return prev;
-    return {...prev,nations:result.updatedNations,activeTournament:result.updatedTournament};
+    const next={...prev,nations:result.updatedNations,activeTournament:result.updatedTournament};
+    return cmd.calendar?next:activateNationalResults(next,firstUnplayed);
   });
   return {state,playedCount};
+}
+
+// The standalone national clock has year precision. At the start of a new
+// playable year consume only reserved results, leaving other fixtures open.
+// Combined mode owns its finer daily cursor and never calls this adapter.
+export function activateNationalResults(input:TimelineState,firstUnplayed:string):TimelineState{
+  const editions=[...input.ongoingTournaments??[],...input.activeTournament?[input.activeTournament]:[]];
+  const pending=editions.flatMap(t=>t.historicalIncomplete?[]:getAllTournamentMatches(t)
+    .filter(m=>m.predetermined&&!m.played).map(m=>({t,m})));
+  if(!pending.length)return input;
+  return continueTimeline(input,state=>withWorld(state,()=>{
+    const updated=new Map<string,Tournament>();
+    let nations=state.nations;
+    activateResults(pending,firstUnplayed,({t,m})=>fixtureDateKey(m,t.year),
+      ({t,m})=>t.id+'/'+String(m.matchday??0).padStart(4,'0')+'/'+m.id,({t,m})=>{
+        const current=updated.get(t.id)??t;
+        const result=runFixtures(current,nations,state.settings,{
+          mode:m.stage==='QUAL'||m.stage==='GROUP'?'day':'round',id:m.id,firstUnplayed,history:state.tournaments
+        });
+        if(!result.playedCount)return;
+        updated.set(t.id,result.updatedTournament);
+        nations=result.updatedNations;
+      });
+    if(!updated.size)return state;
+    const replace=(t:Tournament)=>updated.get(t.id)??t;
+    return {...state,nations,activeTournament:state.activeTournament&&replace(state.activeTournament),
+      ongoingTournaments:state.ongoingTournaments?.map(replace)};
+  }));
 }
 
 export function recordEdition(state:TimelineState,t:Tournament,nations:TimelineState['nations'],visible=true):TimelineState{

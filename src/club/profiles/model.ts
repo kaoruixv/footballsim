@@ -1,3 +1,4 @@
+import {realisedScore} from '../realised'
 import type {ClubView} from '../calendarView';
 import type {Edition,Fixture} from '../contract';
 import {view} from '../bridge';
@@ -16,7 +17,7 @@ export function clubProfileRecord(timeline:ClubView|undefined,id:string){
     const row={key:e.competition+'/'+e.season,name:e.season+' · '+title(e.competition),played:0,won:0,drawn:0,lost:0,gf:0,ga:0};
     for(const f of e.fixtures){
       if(!f.counts||f.historicalUnknown||(f.home!==id&&f.away!==id))continue;
-      if(!f.score){if(latest.get(e.competition)===e.season)upcoming.push({edition:e,fixture:f});continue}
+      if(!realisedScore(f,state?.date)){if(latest.get(e.competition)===e.season)upcoming.push({edition:e,fixture:f});continue}
       played.push({edition:e,fixture:f});
       const [gf,ga]=f.home===id?[f.score.hg,f.score.ag]:[f.score.ag,f.score.hg];
       row.played++;row.gf+=gf;row.ga+=ga;row[gf>ga?'won':gf<ga?'lost':'drawn']++;

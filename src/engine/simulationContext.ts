@@ -11,7 +11,7 @@ function rules(world?:World,naturalOnly=true,legacyQualificationDraws=false,star
     ratings:world?.playerRatingOffsets ?? {},
   });
 }
-type Context = Readonly<{rules:ReturnType<typeof rules>; random:()=>number; identifier:()=>number}>;
+type Context = Readonly<{seed?:number; rules:ReturnType<typeof rules>; random:()=>number; identifier:()=>number}>;
 
 // A synchronous bridge for the original positional engine APIs. Scope belongs to
 // one command, including nested calls. Workers never patch the platform RNG.
@@ -32,18 +32,31 @@ function scoped<T>(context:Context, operation:()=>T):T {
 
 // Refresh rule inputs after a calendar change while continuing the same stream.
 export function withWorld<T>(world:World,operation:()=>T,naturalOnly=current?.rules.naturalOnly??true):T {
-  return scoped({random:current?.random??Math.random,identifier:current?.identifier??Date.now,
+  return scoped({seed:current?.seed,random:current?.random??Math.random,identifier:current?.identifier??Date.now,
     rules:rules(world,naturalOnly,current?.rules.legacyQualificationDraws??false,world.startYear??current?.rules.startYear)},operation);
 }
 
 // Pin the previously recorded shared qualification behavior per command.
 export function withLegacyQualificationDraws<T>(legacy:boolean,operation:()=>T):T {
-  return scoped({random:current?.random??Math.random,identifier:current?.identifier??Date.now,
+  return scoped({seed:current?.seed,random:current?.random??Math.random,identifier:current?.identifier??Date.now,
     rules:Object.freeze({...(current?.rules??rules()),legacyQualificationDraws:legacy})},operation);
 }
 
 export function stream(seed:number):SimulationStream {
   return {version:1,seed:seed>>>0,cursor:seed>>>0,sequence:0};
+}
+
+// Reservations must not consume the next chronological fixture's random
+// numbers or identifiers. Regeneration advances only this fixture's revision.
+export function withPrediction<T>(key:string, revision:number, operation:()=>T):T {
+  let cursor=current?.seed??0;
+  for(const char of key+'#'+revision)cursor=Math.imul(cursor^char.charCodeAt(0),16777619);
+  let sequence=0;
+  return scoped({rules:current?.rules??rules(),seed:cursor>>>0,identifier:()=>++sequence,
+    random:()=>{
+      cursor=(Math.imul(cursor,1664525)+1013904223)>>>0;
+      return cursor/4294967296;
+    }},operation);
 }
 
 // Legacy timelines need no migration or change to a completed result. Derive
@@ -59,7 +72,7 @@ export function streamFor(state:TimelineState):SimulationStream {
 function execute(world:World|undefined,initial:SimulationStream,operation:()=>TimelineState){
   let {cursor,sequence}=initial;
   const next=scoped(Object.freeze({
-    rules:rules(world),
+    seed:initial.seed,rules:rules(world),
     random:()=>{
       cursor=(Math.imul(cursor,1664525)+1013904223)>>>0;
       return cursor/4294967296;

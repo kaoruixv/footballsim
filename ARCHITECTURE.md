@@ -5,6 +5,7 @@ Quick navigation map, observed on public main `3bb4dd7` (1.3.0). Check actual br
 | Area | Start here |
 |---|---|
 | International UI, orchestration | `src/App.tsx`, `src/components/`, `src/types.ts` |
+| Temporal activation and T2/T3 interfaces | [TEMPORAL.md](TEMPORAL.md), `src/engine/temporal.ts` |
 | Match/competition engine | `src/engine/simulator.ts`, `src/engine/worldBuilder.ts`, `src/engine/simulationContext.ts`, `src/engine/resultRules.ts`, `src/engine/matchChanges.ts` |
 | Timeline commands, calendar, workers | `src/engine/timelineCommands.ts`, `src/engine/calendarAdvance.ts`, `src/engine/timelineClient.ts`, `src/engine/timelineTasks.ts` |
 | Club entry and engine contract | `src/club/ClubApp.tsx`, `src/club/contract.ts`, `src/engine/club` (import path) |

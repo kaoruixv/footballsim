@@ -1,3 +1,4 @@
+import {isRealised,nationalResultPhase} from '../engine/temporal';
 import type {ReportProgress} from './timelineProgress';
 import {advanceCombinedNational, startCombinedNational, nationalFixtureDate,activeNationalFixtures} from '../engine/combinedNational';
 import {validateTimeline} from '../save/validate';
@@ -45,9 +46,16 @@ export function changeNational(t:Timeline,world:TimelineState):Timeline {
     if(old?.historicalIncomplete){
       check(JSON.stringify(e)===JSON.stringify(old),'This historical edition is incomplete; its unknown fixtures cannot be generated.');
     }
-    if(cutoff&&e.type!=='CUSTOM')for(const m of getAllTournamentMatches(e)){
-      if(nationalFixtureDate(e,m)>=cutoff||!m.homeId||!m.awayId)continue;
+    for(const m of getAllTournamentMatches(e)){
+      if(!m.homeId||!m.awayId)continue;
       const prior=previous.get(m.id);
+      const date=nationalFixtureDate(e,m);
+      // Older saves can already contain committed reports beyond the cursor.
+      // Do not admit a new one through a stale or standalone worker command.
+      if(m.played&&!prior?.played&&!m.awardedScore&&!m.resolution&&!m.sharedFrom&&!m.replayOf)
+        check(isRealised(date,t.date),'Future national reports must remain predetermined until the shared calendar advances.');
+      if(!cutoff||e.type==='CUSTOM'||date>=cutoff)continue;
+      check(!m.predetermined,'A pre-start fixture cannot be predetermined.');
       check(!m.played||prior?.played,'An unsourced pre-start national fixture cannot be simulated.');
       check(prior?.homeId===m.homeId&&prior?.awayId===m.awayId||publishedPairing(e,m),
         'An unsourced pre-start national fixture cannot be created.');
@@ -68,10 +76,10 @@ export function playSharedNationalFixture(t:Timeline,competition:string,match:st
     const edition=active?initial.activeTournament:initial.ongoingTournaments?.find(e=>e.id===competition);
     check(edition&&!edition.historicalIncomplete,'This national edition is not playable.');
     const fixture=activeNationalFixtures(edition).find(m=>m.id===match);
-    check(fixture&&!fixture.played&&fixture.homeId&&fixture.awayId&&canPlayLeg(edition,fixture),'Only remaining ready national fixtures can be played.');
+    check(fixture&&nationalResultPhase(fixture)==='scheduled'&&fixture.homeId&&fixture.awayId&&canPlayLeg(edition,fixture),'Only remaining ready national fixtures can be played.');
     const date=nationalFixtureDate(edition,fixture);
     check(!national.historicalCutoff||date>=national.historicalCutoff,'Pre-start national fixtures cannot be replayed.');
-    const result=runFixtures(edition,initial.nations,initial.settings,{mode:'instant',id:match,history:initial.tournaments,
+    const result=runFixtures(edition,initial.nations,initial.settings,{mode:'instant',id:match,firstUnplayed:t.date,history:initial.tournaments,
       calendar:{through:date,dateFor:nationalFixtureDate,onPlayed:()=>{},publishedDate:publishedFixtureDate}});
     check(result.playedCount>0,'The national fixture could not be played.');
     const updated=result.updatedTournament;
