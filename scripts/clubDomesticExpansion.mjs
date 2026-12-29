@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import {createServer} from 'vite'
 import {execFileSync} from 'node:child_process'
 execFileSync('python3',['research/domestic150/build.py','--check'],{stdio:'inherit'})
+execFileSync(process.execPath,['scripts/clubBrazilMovement.mjs'],{stdio:'inherit'})
 const server=await createServer({optimizeDeps:{noDiscovery:true},server:{middlewareMode:true,hmr:false,ws:false},appType:'custom'})
 try {
   const {expansionEntries,expansionPack}=await server.ssrLoadModule('/src/engine/club/domesticExpansion.ts')
@@ -10,11 +11,11 @@ try {
   const {create,apply,leagueRulesFor,defaultDomesticVersion,clubEngine}=await server.ssrLoadModule('/src/engine/club/index.ts')
   const {finalStandings}=await server.ssrLoadModule('/src/engine/club/domesticSeason.ts')
   const jan='2026-01-01',jul='2026-07-01',code='PNG.1'
-  assert.equal(expansionEntries(jan).length,129)
+  assert.equal(expansionEntries(jan).length,130)
   assert.equal(expansionPack(jan,code),undefined)
   assert(!hasFormat(code,jan));assert(hasFormat(code,jul))
   assert.equal(expansionEntries(jul).find(e=>e.competition===code).teams,12)
-  assert.equal(expansionEntries(jul).length,101)
+  assert.equal(expansionEntries(jul).length,102)
   assert.deepEqual(generatedEntries(jul,true).filter(x=>['CHN.1','CHN.2','PNG.1'].includes(x.competition)).map(x=>x.competition).sort(),['CHN.1','CHN.2','PNG.1'])
   assert(!resolveSelection({'UEFA.cl':'background','UEFA.el':'background','UEFA.co':'background'},jul)[code])
   const settings=resolveSelection({[code]:'detailed'},jul)
@@ -96,7 +97,7 @@ try {
   }
   for(const start of [jan,jul]){
     const settings=resolveSelection({'BRA.2':'detailed'},start)
-    assert.deepEqual(settings,{...(start===jul?{'BRA.Cup':'background'}:{}),'BRA.2':'detailed','BRA.1':'background'})
+    assert.deepEqual(settings,{...(start===jul?{'BRA.Cup':'background'}:{}),'BRA.2':'detailed','BRA.1':'background','BRA.3':'database-only'})
     const initial=create(await new ClubDatabase().load(start,settings),625,settings,options)
     const end=apply(initial,{type:'advance',through:'2028-12-31'})
     const year=start===jan?'2026':'2027'

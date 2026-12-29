@@ -16,7 +16,7 @@ try {
     const all=[...competitions,...generatedEntries(start,true)];
     assert.equal(new Set(all.map(e=>e.competition)).size,all.length,'Unique catalogue IDs');
     assert.deepEqual(all.filter(e=>isGlobal(e.competition)).map(e=>e.competition).sort(),[...Object.keys(cups),'FIFA.ic','FIFA.cwc'].sort());
-    assert.equal(all.filter(e=>isExpansionLeague(e.competition,start)).length,start==='2026-01-01'?129:101);
+    assert.equal(all.filter(e=>isExpansionLeague(e.competition,start)).length,start==='2026-01-01'?130:102);
     assert.equal(all.filter(combinedCompetition).length,all.length);
     const active=all.filter(e=>hasFormat(e.competition,start));
     assert.equal(active.length,all.length);

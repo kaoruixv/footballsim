@@ -2,6 +2,7 @@ import {southRules,southEntries,southPack,names} from './southData'
 import data from './domesticExpansion.json'
 import nz from './newZealand.json'
 import russianB from './russianDivisionB.json'
+import brazil from './brazilFeeder.json'
 import uefaPriors from './uefaOpeningPriors.json'
 import type {LeagueRule,Start,Row} from './types'
 import type {Pack, Catalogue} from '../../club/contract'
@@ -10,7 +11,7 @@ type Field={candidatesOnly?:boolean;autumn?:Partial<Row>[];fixtures?:{date:strin
 const baseline=data as unknown as Record<Start,Record<string,Field>>
 const nzFields=nz.fields as unknown as Record<Start,Record<string,Field>>
 const russianFields=russianB as unknown as Record<Start,Record<string,Field>>
-const fields=Object.fromEntries(Object.keys(baseline).map(start=>[start,{...baseline[start as Start],...nzFields[start as Start],...russianFields[start as Start]}])) as Record<Start,Record<string,Field>>
+const fields=Object.fromEntries(Object.keys(baseline).map(start=>[start,{...baseline[start as Start],...nzFields[start as Start],...russianFields[start as Start],[brazil.code]:brazil as Field}])) as Record<Start,Record<string,Field>>
 // Egypt is shrinking from 21 to 20 to 19. A missing opening table or
 // unselected lower division cannot manufacture relegations. Use the actual
 // rollover fields at runtime, and a projected size for standalone rule views.

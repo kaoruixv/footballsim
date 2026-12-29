@@ -1,0 +1,126 @@
+{
+  "code": "BRA.3",
+  "title": "Série C",
+  "associationName": "Brazil",
+  "season": "2026",
+  "tier": 3,
+  "rule": {
+    "calendar": "summer",
+    "size": 20,
+    "feederOnly": true,
+    "opens": "04-05",
+    "closes": "10-25",
+    "promotion": {
+      "to": "BRA.2",
+      "automatic": 4
+    },
+    "provisional": true
+  },
+  "clubs": [
+    {
+      "id": "13a900fcce4940745e54",
+      "name": "Amazonas",
+      "association": "BRA"
+    },
+    {
+      "id": "8c515c41373c3e9e1dc5",
+      "name": "Anápolis",
+      "association": "BRA"
+    },
+    {
+      "id": "2f0c4ae1713a16c4f17f",
+      "name": "Barra",
+      "association": "BRA"
+    },
+    {
+      "id": "98609dde3b398fda6026",
+      "name": "Botafogo-PB",
+      "association": "BRA"
+    },
+    {
+      "id": "91ab9ba0cc7fd374e421",
+      "name": "Brusque",
+      "association": "BRA"
+    },
+    {
+      "id": "4656d04875878aa999eb",
+      "name": "Caxias",
+      "association": "BRA"
+    },
+    {
+      "id": "5db5db666a4eab4ce077",
+      "name": "Confiança",
+      "association": "BRA"
+    },
+    {
+      "id": "40fb212a4db9bf200ec5",
+      "name": "Ferroviária",
+      "association": "BRA"
+    },
+    {
+      "id": "33811c0b916d9056becd",
+      "name": "Figueirense",
+      "association": "BRA"
+    },
+    {
+      "id": "c10acb50da1fa78f3cd7",
+      "name": "Floresta",
+      "association": "BRA"
+    },
+    {
+      "id": "883f1c79465296dd368f",
+      "name": "Guarani",
+      "association": "BRA"
+    },
+    {
+      "id": "2906dad719431ca1742e",
+      "name": "Inter de Limeira",
+      "association": "BRA"
+    },
+    {
+      "id": "c9a5fd1bc7bc3cc7c290",
+      "name": "Itabaiana",
+      "association": "BRA"
+    },
+    {
+      "id": "12fad0999647738dcd10",
+      "name": "Ituano",
+      "association": "BRA"
+    },
+    {
+      "id": "30fe3fa9b2444e3adde6",
+      "name": "Maranhão",
+      "association": "BRA"
+    },
+    {
+      "id": "2a60cf09c9690cc5e606",
+      "name": "Maringá",
+      "association": "BRA"
+    },
+    {
+      "id": "6931762db6f4aa10a89c",
+      "name": "Paysandu",
+      "association": "BRA"
+    },
+    {
+      "id": "902730fcecc9c2c69714",
+      "name": "Santa Cruz",
+      "association": "BRA"
+    },
+    {
+      "id": "a4e46fc8cf51b5a0ee36",
+      "name": "Volta Redonda",
+      "association": "BRA"
+    },
+    {
+      "id": "26be09fcbe172d282818",
+      "name": "Ypiranga",
+      "association": "BRA"
+    }
+  ],
+  "sources": [
+    "https://ge.globo.com/pi/futebol/noticia/2025/12/29/brasileirao-veja-os-156-clubes-das-series-a-b-c-e-d-em-2026.ghtml",
+    "https://www.cbf.com.br/futebol-brasileiro/noticias/jogosdehoje-campeonato-brasileiro-serie-b/a/cbf-realiza-conselho-tecnico-da-serie-c-de-2026"
+  ],
+  "note": "Reviewed 2026 national field. Database-only projection of four promotion places; official second-phase groups, C–D exchanges and 2027/28 expansion are not simulated. No historical results or champion inferred."
+}

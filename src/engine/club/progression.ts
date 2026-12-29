@@ -376,7 +376,12 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
   const boundaries = new Map<string, Edition[]>()
   for (const [code, e] of leagues) {
     const route = rules[code].promotion
-    if (!route || !e.complete || cal.input.settings[route.to]==='database-only') continue
+    if (!route || !e.complete) continue
+    // Brazil's two lower pools form a linked sporting boundary even when
+    // Série B is not played. Wait for the active top flight to settle;
+    // a pool's transient seeded order is available from the opening day.
+    const brazilPool=code==='BRA.3'&&route.to==='BRA.2'&&leagues.get('BRA.1')?.complete
+    if(cal.input.settings[route.to]==='database-only'&&!brazilPool)continue
     check(route.to !== code, 'Cannot promote into the same division')
     const upper = leagues.get(route.to)
     if (!upper) { warning(e, 'Destination division unavailable. No exchange.'); continue }
