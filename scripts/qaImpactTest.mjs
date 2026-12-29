@@ -12,7 +12,7 @@ assert.equal(new Set(coreChecks).size,25);
 assert.deepEqual(scope(['STATUS.md']).checks,plan.filter(([id])=>coreChecks.includes(id)).map(([id])=>id));
 const timeline=scope(['src/club/CalendarControls.tsx','src/club/combined.worker.ts','scripts/combinedCalendarBrowser.mjs']);
 assert.equal(timeline.mode,'impact');
-for(const id of ['combinedCalendarBrowser','combined-full','combined-worker-protocol','season-recovery','elo-save-archive','club-table-insights','national-browser'])assert(timeline.checks.includes(id),id);
+for(const id of ['combinedCalendarBrowser','combined-full','combined-worker-protocol','match-worker-protocol','match-worker-protocol-jan','season-recovery','elo-save-archive','club-table-insights','national-browser'])assert(timeline.checks.includes(id),id);
 assert(!timeline.checks.includes('club-domestic-caf'));
 const caf=scope(['src/engine/club/cafSuperCups.ts']);
 for(const id of ['club-domestic-caf','caf-national-160','caf-july-archives-160','caf-angola-cup-160','caf-morocco-cup-160','caf-nigeria-prior-160','caf-rsa-opening-160','caf-tanzania-cup-160','caf-tunisia-cup-160','club-continental','continental-access','r5-real-rollover','league-engine'])assert(caf.checks.includes(id),id);

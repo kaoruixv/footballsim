@@ -42,8 +42,9 @@ export class FixtureSession {
   }
 }
 
-export const sessionAction=({type}:{type:string})=>
-  type==='simulate'||type==='simulateRound'||type==='advance'||type==='advanceSeason'
+export const matchAction=({type}:{type:string})=>type==='simulate'||type==='edit'||type==='regenerate'
+export const sessionAction=(action:{type:string})=>
+  matchAction(action)||action.type==='simulateRound'||action.type==='advance'||action.type==='advanceSeason'
 
 type Change={
   index:number; competition:string; season:string
@@ -58,6 +59,7 @@ export function fixtureUpdate(base:Timeline,next:Timeline):Update|undefined {
   const state=next.snapshot.simulation!.state
   if(base.national!==next.national||base.combinedStart&&base.date!==next.date||
     before.ratingHistory!==state.ratingHistory||before.options!==state.options||
+    before.edits!==state.edits||before.regenerations!==state.regenerations||
     before.editions.length!==state.editions.length||before.settings!==state.settings)return
   const changes:Change[]=[]
   for(const [index,e] of state.editions.entries()){
@@ -74,11 +76,11 @@ export function fixtureUpdate(base:Timeline,next:Timeline):Update|undefined {
   return {id,revision,saved,date,played,kickoffWindows,ratingAsOf,changes}
 }
 
-export function applyFixtureUpdate(base:ClubView,update:Update):ClubView {
+export function applyFixtureUpdate(base:ClubView,update:Update,committed=false):ClubView {
   const {id,revision,saved,date,changes}=update
   const simulation=base.snapshot.simulation!
   const editions=simulation.state.editions.slice()
-  if(id!==base.id||revision!==base.revision+Number(!!base.combinedStart)||
+  if(id!==base.id||revision!==base.revision+Number(committed||!!base.combinedStart)||
     base.combinedStart&&date!==base.date||date<base.date||!changes.length)
     throw new Error('Unexpected club fixture reply.')
   for(const change of changes){

@@ -1,7 +1,9 @@
 import {progressReporter} from './timelineProgress';
-import {change,resume,type Timeline} from './saves';
+import {change,commit,resume,type Timeline} from './saves';
 import {projectionReply} from './projectionJob';
-import {fixtureUpdate} from './fixtureSession';
+import {fixtureUpdate,matchAction} from './fixtureSession';
+
+import {combinedTransfer,shareMatchEditions} from './combinedTransfer';
 
 type Projection={forget:true}|{id:string}|{timeline:Timeline;action:Parameters<typeof change>[1]}|
   {base:Pick<Timeline,'id'|'saved'|'revision'>;action:Parameters<typeof change>[1]};
@@ -24,17 +26,36 @@ self.onmessage=async({data}:MessageEvent<Projection>)=>{
       return;
     }
     report({label:"Simulating club fixtures"});
-    // Only the caller knows the saved timestamp and revision after its commit.
+    // Match mutations are committed in the worker, so IndexedDB copying
+    // and strict persistence no longer block the UI thread. Other commands
+    // retain their existing caller-side commit protocol.
+    const mutation=matchAction(data.action)&&('base' in data||!!data.timeline.snapshot.simulation);
+    let source:Timeline;
     if('base' in data){
       if(!previous||previous.id!==data.base.id)throw new Error('Missing club projection.');
-      const source={...previous,...data.base};
-      previous=change(source,data.action,report);
-      const update=fixtureUpdate(source,previous);
+      source={...previous,...data.base};
+    }else source=data.timeline;
+    let next=change(source,data.action,report);
+    if(mutation){
+      if('base' in data)next=shareMatchEditions(source,next);
+      self.postMessage({saving:true});
+      next=await commit(next);
+      self.postMessage({committed:true});
+    }
+    previous=next;
+    if('base' in data){
+      const update=fixtureUpdate(source,next);
       if(update){self.postMessage({update});return;}
-    }else previous=change(data.timeline,data.action,report);
+      if(mutation){
+        const {view,editions,reuse}=combinedTransfer(next,source);
+        self.postMessage({transfer:view,editions,reuse,editionCount:next.snapshot.simulation!.state.editions.length});
+        return;
+      }
+    }
     report({label:"Transferring results"});
-    self.postMessage({timeline:projectionReply(previous,data.action)});
+    self.postMessage({timeline:projectionReply(next,data.action)});
   } catch (error) {
+    previous=undefined;
     self.postMessage({error:error instanceof Error?error.message:'Club simulation failed.'});
   }
 };

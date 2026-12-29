@@ -99,6 +99,7 @@ export function ClubMatchCentre({fixture:f,edition,state,close,edit,regenerate,p
           {play&&state&&!lightweight&&<button className="fm-btn fm-btn-primary" disabled={busy||blocked} onClick={()=>{setWatch(true);play()}}><Play size={14}/>Watch Match</button>}
           {match&&<button className="fm-btn fm-btn-primary" onClick={()=>setWatch(true)}><Play size={14}/>Watch replay</button>}
           <button className="fm-btn" onClick={close}>Close</button>
+          {busy&&<span role="status" className="text-xs text-muted" aria-live="polite">Updating match…</span>}
         </div>
         <div ref={body} className="p-3">
           {editing&&edit&&<div className="px-3"><ScoreEditor key={f.id+'/'+(f.regeneration??0)} fixture={f} first={first} save={score=>{edit(score);setEditing(false)}} cancel={()=>setEditing(false)} regenerate={regenerate} busy={busy}/></div>}

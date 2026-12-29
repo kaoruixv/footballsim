@@ -1,8 +1,9 @@
 import type {TimelineProgress} from './timelineProgress';
-import {applyFixtureUpdate,sessionAction,FixtureSession} from './fixtureSession';
+import {applyFixtureUpdate,sessionAction,matchAction,FixtureSession} from './fixtureSession';
 import {combinedRequest} from './combinedClient';
 import {calendarView,type ClubView} from './calendarView';
 import type {CombinedJob} from './combined.worker';
+import {restoreCombinedTransfer} from './combinedTransfer';
 import {projectionJob} from './projectionJob';
 import {useEffect, useLayoutEffect, useRef, useState} from 'react';
 import {clearEditResume,readEditResume} from './editResume';
@@ -122,6 +123,8 @@ export function ClubApp({modes,national,timelineId,combined=false}:{modes:React.
     return new Promise<Timeline>((resolve,reject)=>{
       let worker:Worker;
       let timer:number;
+      const matchCommit='action' in job&&matchAction(job.action)&&!!job.timeline.snapshot.simulation;
+      let committed=false;
       const warm='id' in job?session.forRead():session.take(reuse);
       try{worker=warm??new Worker(new URL('./projection.worker.ts',import.meta.url),{type:'module'});}
       catch(error){
@@ -137,15 +140,36 @@ export function ClubApp({modes,national,timelineId,combined=false}:{modes:React.
       }
       function failure(message:string) {
         close();
-        reject(new Error(message));
+        // If a committed result's reply was lost, read it back; never replay
+        // a mutation. Before the receipt, the previous revision is uncertain.
+        if(matchCommit&&committed&&'action' in job){
+          setProgress({label:'Recovering saved match'});
+          void resume(job.timeline.id).then(result=>{
+            if(result.revision!==job.timeline.revision+1)throw new Error('Save changed. Reopen the timeline to check the result.');
+            resolve(result);
+          }).catch(reject);
+        }else reject(new Error(message));
       }
-      cancelProjection.current=()=>failure('Club simulation was closed.');
+      function watchMatch(ms:number){
+        if(!matchCommit)return;
+        clearTimeout(timer);
+        timer=window.setTimeout(()=>failure('Match update stopped responding. Reopen the timeline to check the last saved revision.'),ms);
+      }
+      cancelProjection.current=()=>{close();reject(new Error('Club simulation was closed.'));};
       worker.onmessage=({data})=>{
-        if(data.progress){setProgress(data.progress);return;}
+        if(data.progress){setProgress(data.progress);watchMatch(committed?8000:180000);return;}
+        if(data.saving){setProgress({label:"Saving timeline"});watchMatch(30000);return;}
+        if(data.committed){committed=true;setProgress({label:"Transferring results"});watchMatch(8000);return;}
         if ('error' in data) failure(data.error);
         else {
           try{
-            const result=data.update?applyFixtureUpdate(reuse!,data.update):data.timeline;
+            if(matchCommit&&!committed)throw new Error('Missing match save receipt');
+            const result=data.update?applyFixtureUpdate(reuse!,data.update,matchCommit):data.transfer??data.timeline;
+            if(data.transfer){
+              if(!warm||!reuse||!matchCommit||!committed)throw new Error('Unexpected shared match reply');
+              restoreCombinedTransfer(result,data.editions,data.editionCount,data.reuse,reuse);
+            }
+            if(matchCommit&&'action' in job&&(result.id!==job.timeline.id||result.revision!==job.timeline.revision+1))throw new Error('Unexpected match revision');
             close(result);
             resolve(result);
           }catch{failure('Invalid club simulation reply.');}
@@ -160,6 +184,7 @@ export function ClubApp({modes,national,timelineId,combined=false}:{modes:React.
       worker.onerror=failedWorker;
       worker.onmessageerror=failedWorker;
       if('id' in job)timer=window.setTimeout(()=>{close();void resume(job.id).then(resolve,reject)},30000);
+      else watchMatch(180000);
       try {
         if(warm&&reuse&&'action' in job){
           const {id,saved,revision}=reuse;
@@ -245,6 +270,7 @@ export function ClubApp({modes,national,timelineId,combined=false}:{modes:React.
         }
         const next=timeline.snapshot.simulation && action.type!=='level' && action.type!=='manage'?await project(timeline,action):
           change(timeline,action);
+        if(timeline.snapshot.simulation&&matchAction(action))return next; // already committed in projection worker
         setProgress({label:"Saving timeline"});
         return commit(next);
       })}/>:

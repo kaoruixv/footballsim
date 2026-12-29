@@ -98,6 +98,8 @@ export const plan = [
   ["temporal-club", "node", "scripts/temporalClubCheck.ts"],
   ["temporal-readers", "node", "scripts/temporalReaders.mjs"],
   ["combined-worker-protocol", "node", "scripts/combinedWorkerProtocol.mjs"],
+  ["match-worker-protocol", "node", "scripts/matchActionTransferBench.mjs", "--verify", "2026-07-01"],
+  ["match-worker-protocol-jan", "node", "scripts/matchActionTransferBench.mjs", "--verify", "2026-01-01"],
   ["european-cup-results", "node", "scripts/validateEuropeanCups.mjs"],
   ["uefa-cutoffs", "node", "scripts/uefaCutoffs.mjs"],
   ["uefa-linked", "node", "scripts/clubUefa.mjs"],

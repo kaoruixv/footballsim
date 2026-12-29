@@ -5,6 +5,40 @@ import type {State} from '../engine/club'
 // The warm combined worker and its caller both retain the same committed
 // revision. Omit only origin fields and editions that retained their exact
 // reference in the worker. A cold read still sends a complete view.
+// A full deterministic replay can recreate an identical edition. Compare its
+// complete own-property contents before retaining it; never infer equality from a score,
+// competition ID or unchanged fixture count. This is a transport optimization,
+// not an alternative to replay/qualification/rating settlement.
+// Strict structural equality is stronger than JSON equality (including own
+// undefined fields). Avoid allocating two huge strings for each detailed league.
+function identical(a:unknown,b:unknown):boolean {
+  if(Object.is(a,b))return true
+  if(!a||!b||typeof a!=='object'||typeof b!=='object'||Array.isArray(a)!==Array.isArray(b))return false
+  if(Array.isArray(a)&&Array.isArray(b)){if(a.length!==b.length)return false}
+  else if(![Object.prototype,null].includes(Object.getPrototypeOf(a))||![Object.prototype,null].includes(Object.getPrototypeOf(b)))return false
+  const left=a as Record<string,unknown>,right=b as Record<string,unknown>
+  const keys=Object.keys(left),other=Object.keys(right)
+  return keys.length===other.length&&keys.every((key,i)=>key===other[i]&&identical(left[key],right[key]))
+}
+export function shareMatchEditions(base:Timeline,next:Timeline):Timeline {
+  const prior=base.snapshot.simulation?.state,simulation=next.snapshot.simulation
+  if(!prior||!simulation)return next
+  const state=simulation.state
+  // The regular-fixture path already shares every untouched edition.
+  if(prior.ratingHistory===state.ratingHistory&&prior.options===state.options&&
+    prior.edits===state.edits&&prior.regenerations===state.regenerations&&prior.settings===state.settings)return next
+  let shared=false
+  const editions=state.editions.map((e,i)=>{
+    const old=prior.editions[i]
+    if(old===e||!old||old.competition!==e.competition||old.season!==e.season||
+      old.fixtures.length!==e.fixtures.length)return e
+    if(!identical(old,e))return e
+    shared=true
+    return old
+  })
+  return shared?{...next,snapshot:{...next.snapshot,simulation:{...simulation,state:{...state,editions}}}}:next
+}
+
 export type ReusedClubView={id:string;revision:number;packs?:true;enginePacks?:true;options?:true;rosters?:true;reserve?:true;editions?:number[]}
 export function combinedTransfer(next:Timeline,base?:Timeline) {
   const {national:_,snapshot,...summary}=next

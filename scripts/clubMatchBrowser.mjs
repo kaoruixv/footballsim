@@ -14,6 +14,7 @@ try{
     const button=(name,root=p)=>root.getByRole('button',{name,exact:typeof name==='string'}).first()
     const click=(name,root)=>button(name,root).click()
     const saved=n=>p.getByText('Saved · Revision '+n,{exact:true}).waitFor({timeout:45000})
+    const timed=async(label,action)=>{const start=performance.now();await action();console.log(width,label,Math.round(performance.now()-start)+' ms (click to visible saved revision)')}
     const checkPolicy=async started=>{
       const policies=await p.evaluate(async()=>{
         const request=req=>new Promise((ok,fail)=>{req.onsuccess=()=>ok(req.result);req.onerror=()=>fail(req.error)})
@@ -62,7 +63,7 @@ try{
       await click('Tactics',centre)
       await fits(centre)
       await centre.getByText('Squad & tactics',{exact:true}).click()
-      await click('Watch Match',centre);await watch.waitFor();await saved(4)
+      await timed('Watch Match',async()=>{await click('Watch Match',centre);await watch.waitFor();await saved(4)})
       await click('Pause',watch)
       await click('1×',watch);await button('2×',watch).waitFor()
       if(await button('Stats',watch).isVisible())await click('Stats',watch)
@@ -88,7 +89,7 @@ try{
       const editedHome=await homeGoals.inputValue()==='5'&&await awayGoals.inputValue()==='1'?'6':'5'
       await homeGoals.fill(editedHome)
       await awayGoals.fill('1')
-      await click('Save score');await saved(5)
+      await timed('Edit result',async()=>{await click('Save score');await saved(5)})
       assert.equal(await centre.locator('.scores strong').innerText(),`${editedHome} – 1`)
       await centre.getByRole('button',{name:'Regen Full Result'}).waitFor()
       await centre.getByText('Predetermined',{exact:true}).waitFor()
@@ -146,10 +147,10 @@ try{
       await click('Match report',watch)
       await click('Overview',centre)
       await centre.getByText('Goals & Assists',{exact:true}).waitFor()
-      await click('Regen Stats for Score',centre);await saved(8)
+      await timed('Regen Stats for Score',async()=>{await click('Regen Stats for Score',centre);await saved(8)})
       await centre.getByText('Pen. 4–3').waitFor()
       assert.equal(await centre.locator('.scores strong').innerText(),'2 – 2')
-      await click('Regen Full Result',centre);await saved(9)
+      await timed('Regen Full Result',async()=>{await click('Regen Full Result',centre);await saved(9)})
       const regenerated=await centre.locator('.scores strong').innerText()
       await stats(centre);await click('Close',centre)
       await p.reload();await click('Clubs',p.getByRole('navigation',{name:'Game mode'}))

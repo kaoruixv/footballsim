@@ -14,7 +14,7 @@ export const coreChecks=[
 ];
 const impact={
   timeline:['temporal-readers','club-ui','clubLeagueBrowser','club-table-insights','entity-navigation','entity-navigation-browser','continental-views','playback-browser'],
-  worker:['temporal-engine','temporal-save','temporal-club','temporal-readers','season-recovery','combined-feature-policies','national-replay','national-browser','timelines-browser','elo-save-archive','elo-v8-legacy-compat'],
+  worker:['match-worker-protocol','match-worker-protocol-jan','temporal-engine','temporal-save','temporal-club','temporal-readers','season-recovery','combined-feature-policies','national-replay','national-browser','timelines-browser','elo-save-archive','elo-v8-legacy-compat'],
   selection:['club-ui','club-profiles','club-artwork','opening-fixtures','league-audit','club-geography','global-clubs'],
   profile:['club-ui','club-profiles','profile-travel-browser','entity-navigation','entity-navigation-browser','venue-replay','club-table-insights'],
   match:['temporal-engine','temporal-save','temporal-club','temporal-readers','club-ui','club-scoring','club-scoring-refined','club-match-dynamics','club-match-dynamics-experimental','shared-match-dynamics','playback-browser'],
@@ -32,6 +32,7 @@ const known=(ids)=>ids.every(id=>allIds.has(id));
 const docs=new Set(['README.md','STATUS.md','TESTING.md','PERFORMANCE.md','ARCHITECTURE.md','AGENTS.md','src/data/changelog.ts']);
 const policy=new Set(['scripts/qaImpact.mjs','scripts/qaImpactTest.mjs','scripts/qaReceipt.mjs','scripts/qaReceiptTest.mjs','scripts/qaRun.mjs','scripts/qaRunnerTest.mjs','scripts/qaNightly.mjs','scripts/clubIntegratedBrowserQa.sh','.github/workflows/editions.yml']);
 const groupsFor=(path)=>{
+  if(path==='scripts/matchActionTransferBench.mjs')return ['worker'];
   if(docs.has(path)||policy.has(path)||['package.json','package-lock.json','scripts/combinedTimelineTransferBench.mjs'].includes(path))return [];
   if(/^src\/club\/(CalendarControls|Competition|CompetitionPins|SeasonTimeline|SeasonActions|StandingsPresentation|ClubBracket|Coefficients|GlobalCoefficients|tableInsights|recentForm|clubShell)\.(tsx?|css)$/.test(path))return ['timeline'];
   if(/^src\/club\/(ClubApp|calendarView|combined\.worker|combinedClient|combinedTransfer|projection\.worker|projectionJob|fixtureSession|nationalUpdate|timelineProgress|editResume|CombinedNationalView)\.(tsx?)$/.test(path))return ['timeline','worker'];

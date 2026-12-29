@@ -1,10 +1,10 @@
 import {getAllTournamentMatches} from '../engine/simulator';
 import {restoreNationalArchive} from './nationalUpdate';
 import {progressReporter,type ReportProgress} from './timelineProgress';
-import {sessionAction,fixtureUpdate} from './fixtureSession';
+import {sessionAction,fixtureUpdate,matchAction} from './fixtureSession';
 import {extractReports} from '../engine/archiveStats';
 import {calendarView,sameCalendarSource} from './calendarView';
-import {combinedTransfer} from './combinedTransfer';
+import {combinedTransfer,shareMatchEditions} from './combinedTransfer';
 import {validateTimeline} from '../save/validate';
 import {changeCombined, changeNational, type CombinedAction} from './combinedSaves';
 import {branchFromRead,commit,resume,type Timeline} from './saves';
@@ -76,7 +76,8 @@ self.onmessage=async({data}:MessageEvent<CombinedJob>)=>{
       timeline=await save(changeCombined(base,{type:'advance',through:data.through},report));
     }else if(base&&data.kind==='change'&&(sessionAction(data.action)||data.action.type==='nationalFixture')&&base.id===data.id&&base.revision===data.revision){
       report({label:"Simulating fixtures"});
-      timeline=await save(changeCombined(base,data.action,report));
+      const next=changeCombined(base,data.action,report);
+      timeline=await save(matchAction(data.action)?shareMatchEditions(base,next):next);
       const update=fixtureUpdate(base,timeline);
       if(update){previous=timeline;self.postMessage({update});return;}
     }else timeline=await execute(data,report);
