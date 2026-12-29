@@ -4,6 +4,7 @@ import {cupRecord,cupPairings} from './europeanCupHistory'
 import {calendarOrigin} from './calendarOrigin'
 import {leagueResults} from './leagueResults'
 import {isRealised} from '../temporal'
+import {cafNational160Reservations} from './cafNational160'
 import {confirmedPro2027,pro2027} from './global/professional'
 import maltaOpening from './qualification-malta-opening.json'
 import {openingSeed} from './july'
@@ -90,6 +91,14 @@ export class Calendar {
   pause(e:Edition,after:string,before:string) {
     this.pauses.set(e,[[day(after,1),day(before,-1)]])
   }
+  // Published delayed cup fixtures retain their official edition label
+  // while being played in a later calendar window.
+  extendEditionWindow(e:Edition,end:string){
+    validDate(end)
+    const nominal=(Number(e.season.slice(0,4))+1)+'-07-01'
+    check((e.competition==='MAR.Cup'&&end>nominal&&end<=(Number(e.season.slice(0,4))+3)+'-07-01'||e.competition==='TAN.Cup'&&e.season==='2025-26'&&end==='2026-07-05'),'Invalid delayed edition window')
+    e.calendarEnd=end
+  }
   private arrange(e:Edition,plan:Plan,key:string) {
     const {home,away,stage,date}=plan
     const europe=e.competition.startsWith('UEFA.')
@@ -102,7 +111,7 @@ export class Calendar {
       check(delay>=date && delay<=day(date,14),'Postponement outside rescheduling window')
     }
     const year=Number(e.season.slice(0,4)), annual=e.season.length===4
-    const end=(year+1)+(annual?'-01-01':'-07-01')
+    const end=e.calendarEnd??(year+1)+(annual?'-01-01':'-07-01')
     const league=stage==='league'||stage.startsWith('split-')||!!this.input.options.fixturePolicy&&/^(opening|closing)(-top|-bottom)?$/.test(stage)
     const top=league && /^[A-Z]{3}\.1$/.test(e.competition)
     const h=latest.get(home)??'',a=latest.get(away)??''
@@ -344,12 +353,13 @@ export class Calendar {
         for(const id of ['b92ee2db6c7005c02c18','842b1526b3cf1e9cbd6c'])this.fixed.add('2026-01-28',id)
       }
     }
-    if(input.options.registryPolicy==='registry-v1')for(const g of registryReservations(input.start,input.packs,true)){
+    if(input.options.registryPolicy!==undefined)for(const g of registryReservations(input.start,input.packs,true)){
       for(const id of [g.home,g.away])this.fixed.add(g.date,id)
     }
     if(input.start==='2026-01-01'&&expandedHistory(input.options)&&input.packs.some(p=>p.competition==='UEFA.cl')){
       for(const club of openingAccess.clubs)if(!this.clubs[club.id])register(club as Club)
     }
+    for(const g of cafNational160Reservations(input.start,input.packs))for(const id of [g.home,g.away])this.fixed.add(g.date,id)
     for (const c of input.options.reserve ?? []) register(c)
     for(const [code,groups] of Object.entries(feederCatalogue(input))){
       const pools=code==='ROU.3'?[0,2,4,6].map(i=>[...groups[i],...groups[i+1]]):groups
@@ -453,7 +463,7 @@ export class Calendar {
         const blocked=(d:string)=>busy(d)||league && international(d)
         // Summer leagues can leave two qualifying opponents with disjoint
         // rest days for over 60 days. Search up to the actual edition boundary.
-        const end=(Number(e.season.slice(0,4))+1)+(e.season.length===4?'-01-01':'-07-01')
+        const end=e.calendarEnd??(Number(e.season.slice(0,4))+1)+(e.season.length===4?'-01-01':'-07-01')
         let available=''
         for (const gap of [3,2]) {
           for (let i=0;gap===2 || i<=2;i++) {

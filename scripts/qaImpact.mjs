@@ -22,7 +22,7 @@ const impact={
   continental:['r5-qualification','r5-regulations','r5-rollover','r5-real-rollover','club-continental','global-club-integration','continental-fifa-integration','global-coefficients','continental-access','continental-views','club-domestic-continental','uefa-linked','global-clubs'],
   uefa:['club-domestic-uefa-july','club-uefa-feeder-pools','club-uefa-i5-opening','club-european-playoffs','club-federations','club-federation-followup','club-association-rules','club-oberliga','club-gamma','club-russian-cup','club-domestic-regional','club-geography','r3-registry','r4-reserve-framework','r4-reserve-seasons','club-reserve-rules','reserve-catalogue','club-phase-catalogue','league-engine','league-audit','opening-fixtures'],
   afc:['club-domestic-afc','club-domestic-afc-more','club-afc-i5-more','club-domestic-expansion','opening-fixtures','league-audit','league-engine'],
-  caf:['club-domestic-caf','club-domestic-expansion','opening-fixtures','league-audit','league-engine'],
+  caf:['club-domestic-caf','caf-national-160','caf-july-archives-160','caf-angola-cup-160','caf-morocco-cup-160','caf-nigeria-prior-160','caf-rsa-opening-160','caf-tanzania-cup-160','caf-tunisia-cup-160','club-domestic-expansion','opening-fixtures','league-audit','league-engine'],
   north:['club-domestic-mls','club-domestic-mexico-profile','club-domestic-north-american-cups','club-north-american-cup-continental','club-domestic-expansion','opening-fixtures','league-audit','league-engine'],
   south:['club-domestic-south','club-domestic-expansion','opening-fixtures','league-audit','league-engine'],
   ofc:['club-domestic-nz','club-domestic-nz-i5','club-domestic-expansion','opening-fixtures','league-audit','league-engine'],

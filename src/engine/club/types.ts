@@ -69,7 +69,7 @@ export type LeagueRule = Ranking & {
 export type Movement = { club: string; kind: 'promotion' | 'relegation' | 'qualification'; target: string; entry?: string }
 export type Edition = {
   globalQualification?: import("./global/qualification").Award[]; globalOutcomes?: import("./global/qualification").CompactResult[];
-  competition: string; title: string; season: string; clubs: Record<string, Club>; fixtures: Fixture[]
+  competition: string; title: string; season: string; calendarEnd?: string; clubs: Record<string, Club>; fixtures: Fixture[]
   qualificationCup?: import('./qualification').CupOutcome
   // The projected next field has no legal place for these affiliates.
   // No sporting movement or destination can be inferred from a vacancy.
@@ -114,7 +114,7 @@ export type CupRule = {
 }
 export type RatingSettlement = {date:string; matches:number; changes:Record<string,{before:number;after:number;played:number}>}
 export type Options = MatchOptions & {
-  registryPolicy?: 'registry-v1'
+  registryPolicy?: 'registry-v1'|'registry-v2'
   afcDomesticPolicy?: 'afc-pathways-v1'
 
   globalPolicy?: 'global-v1'

@@ -1,3 +1,5 @@
+import cafNational160 from '../cafNational160.json'
+import tunisia160 from '../tunisiaCup160.json'
 import {egyptCupField} from '../egyptCup'
 import {ghanaCupField} from '../ghanaCup'
 import {algeriaCupField} from '../algeriaCup'
@@ -87,13 +89,24 @@ export function resolveContinentalAccess(cal:Calendar,p:Pack,plan:Access){
      pools.push({...pool,members:order,expected:order.length,settledOrder:order})
      continue
    }
-   if(['EGY.Cup','GHA.Cup','ALG.Cup'].includes(link.competition)){
+   // A new cup with an incomplete or unsettled qualifying path must not
+   // fall through to the generic champion resolver.
+   if(['NGA.Cup','MAR.Cup','ANG.Cup','TAN.Cup'].includes(link.competition))return
+   if(['EGY.Cup','GHA.Cup','ALG.Cup','RSA.Cup','TUN.Cup'].includes(link.competition)){
      const host=link.competition.split('.')[0]
-     const field=host==='ALG'?algeriaCupField():host==='GHA'?ghanaCupField():egyptCupField()
-     const expected=field.length
+     const rsa=host==='RSA',tun=host==='TUN',newCup=rsa||tun
+     const opening=source.season==='2025-26',july=cal.input.start==='2026-07-01'
+     const packet=cal.regulation(link.competition,source.season)?.registryField
+     const declared=packet?.source?.trim()&&/^\d{4}-\d\d-\d\d$/.test(packet.knownBy)&&Number.isFinite(Date.parse(packet.knownBy))&&new Date(packet.knownBy).toISOString().slice(0,10)===packet.knownBy&&packet.knownBy<=cal.input.start?packet.groups.flat():[]
+     const field=rsa?(july&&opening?[...new Set(cafNational160.RSA.flatMap(g=>[g.home,g.away]))]:declared):
+       tun?(opening?(july?[...new Set(tunisia160.archive.flatMap(g=>[g.home,g.away]))]:
+         [...tunisia160.openingProfessional.flat(),...tunisia160.openingAmateur.flat(),tunisia160.openingBye,...tunisia160.openingTop]):
+         [...declared,...Object.keys(cal.editions.find(e=>e.competition==='TUN.1'&&e.season===source.season)?.clubs??{})]):
+       host==='ALG'?algeriaCupField():host==='GHA'?ghanaCupField():egyptCupField()
+     const expected=rsa?32:tun?(opening?(july?32:113):115):field.length
      const cutoff=(plan.year-1)+'-07-01'
      if(plan.confederation!=='CAF'||plan.competition!=='CAF.cc'||pool.kind!=='cup'||pool.association!==host||
-        link.membership||link.result!=='champion'||!cal.input.settings[link.competition]||cal.input.settings[link.competition]==='database-only'||source.season!=='2025-26'||
+        link.membership||link.result!=='champion'||!cal.input.settings[link.competition]||cal.input.settings[link.competition]==='database-only'||(newCup?source.season!==season(plan.competition,plan.year-1):!opening)||field.length!==expected||new Set(field).size!==expected||
         Number(link.season.slice(0,4))+1>=plan.year||!settledCup(source,cutoff,expected)||
         pool.expected!==expected||pool.members.length!==expected||!field.every(id=>source.clubs[id])||
         new Set(pool.members).size!==expected||!pool.members.every(id=>source.clubs[id]&&cal.clubs[id]?.association===host&&

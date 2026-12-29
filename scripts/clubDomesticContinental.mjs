@@ -66,6 +66,44 @@ try{
     assert.equal(regionalPlan(before,regional,'CAF.cc',2027).slots[0].pool,host+'.1')
     console.log('PASS '+host+' Cup actual champion to explicit CAF Confederation Cup route, cutoff and licence gates')
   }
+  {
+    // The verified July Nedbank Cup main bracket is a valid sporting route;
+    // open provincial qualifiers and truncated Nigeria archives are not.
+    const code='RSA.Cup',selection=resolveSelection({[code]:'background','NGA.Cup':'background'},jul)
+    selection['CAF.cc']='background'
+    const packs=await db.load(jul,selection),cup=packs.find(p=>p.competition==='CAF.cc')
+    const initial=create(packs,73,selection,opts),source=initial.editions.find(e=>e.competition===code&&e.season==='2025-26')
+    assert(source?.complete&&source.champion)
+    const cal=new Calendar(initial);cal.editions.push(...initial.editions)
+    const regional={pools:{RSA:Object.keys(source.clubs)},caf:{'CAF.cc':{RSA:1}},nominationPools:[]}
+    const plan=regionalPlan(cal,regional,'CAF.cc',2027)
+    assert.equal(plan.slots[0].pool,code)
+    assert.equal(resolveContinentalAccess(cal,cup,plan)?.[0].club,source.champion)
+    assert.equal(resolveContinentalAccess(cal,cup,regionalPlan(cal,{...regional,licences:{RSA:{}}},'CAF.cc',2027)),undefined)
+    const final=source.fixtures.at(-1),bad=new Calendar(initial)
+    bad.editions.push(...initial.editions.map(e=>e===source?{...e,fixtures:e.fixtures.map(f=>f===final?{...f,date:'2026-07-01'}:f)}:e))
+    assert.equal(resolveContinentalAccess(bad,cup,regionalPlan(bad,regional,'CAF.cc',2027)),undefined)
+    const nigeria=initial.editions.find(e=>e.competition==='NGA.Cup'&&e.season==='2026')
+    assert(nigeria&&!nigeria.complete)
+    const ngaPlan=regionalPlan(cal,{pools:{NGA:Object.keys(nigeria.clubs)},caf:{'CAF.cc':{NGA:1}},nominationPools:[]},'CAF.cc',2027)
+    assert.equal(ngaPlan.slots[0].pool,'NGA.1')
+    console.log('PASS RSA national cup to CAF CC with cutoff and licence gates; Nigeria remains unresolved')
+  }
+  for(const start of [jan,jul]){
+    const code='TUN.Cup',selection=resolveSelection({[code]:'background'},start)
+    selection['CAF.cc']='background'
+    const packs=await db.load(start,selection),cup=packs.find(p=>p.competition==='CAF.cc')
+    const initial=create(packs,73,selection,opts),finish=start===jan?apply(initial,{type:'advance',through:'2026-06-30'}):initial
+    const source=finish.editions.find(e=>e.competition===code&&e.season==='2025-26')
+    assert(source?.complete&&source.champion)
+    const cal=new Calendar(finish);cal.editions.push(...finish.editions)
+    const regional={pools:{TUN:Object.keys(source.clubs)},caf:{'CAF.cc':{TUN:1}},nominationPools:[]}
+    const plan=regionalPlan(cal,regional,'CAF.cc',2027)
+    assert.equal(plan.slots[0].pool,code)
+    assert.equal(resolveContinentalAccess(cal,cup,plan)?.[0].club,source.champion)
+    assert.equal(resolveContinentalAccess(cal,cup,regionalPlan(cal,{...regional,licences:{TUN:{}}},'CAF.cc',2027)),undefined)
+    console.log('PASS',start,'Tunisian Cup to CAF CC with exact dated field and licence gate')
+  }
   // QA-only frozen other-country entrants: not a 2028 access-list claim.
   const settings=resolveSelection({'BRA.2':'detailed'},jan)
   settings['CONM.lib']='background'

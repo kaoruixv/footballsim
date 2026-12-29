@@ -75,7 +75,7 @@ export type Edition = {
   transfers?:{club:string; target:string; stage:string}[];
   splits?:string[][]; periods?:(Row & {club:string})[][]; continentalWinner?:string;
   complete?:boolean; champion?:string; supportersShield?:string; regularSeasonWinner?:string; periodChampions?:Partial<Record<'opening'|'closing',string>>; warnings?:string[];
-  competition:string; season:string; clubs:Record<string,Club>; fixtures:Fixture[];
+  competition:string; season:string; calendarEnd?:string; clubs:Record<string,Club>; fixtures:Fixture[];
   table?: (Row & {club:string})[]; movements:Movement[];
 };
 // The bridge maps C2's native state to these views. Snapshot data must be JSON safe.

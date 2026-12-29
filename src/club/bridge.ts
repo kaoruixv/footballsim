@@ -120,7 +120,7 @@ export function fullBackground(settings:Settings,start:Start,federations=false,p
     if(host==='ENG'){
       include('ENG.FA')
       include('ENG.EFL')
-    }else if(!['RUS','USA','CAN'].includes(host)&&cupDefinition(host+'.Cup',start))include(host+'.Cup')
+    }else if(!['RUS','USA','CAN'].includes(host)&&(!(['RSA','NGA','MAR','TUN','ANG','TAN'].includes(host)||start==='2026-07-01'&&['ALG','EGY','GHA'].includes(host))||policy==='selective-v9')&&cupDefinition(host+'.Cup',start))include(host+'.Cup')
   }
   if(all||hosts.has('SUI'))include('LIE.Cup')
   if(all)for(const entry of cupEntries(start))if(entry.competition!=='RUS.Cup')include(entry.competition)
@@ -149,7 +149,13 @@ export function resolveSelection(requested:Settings,start:Start,policy:Selection
   }
   // These cup fields require the linked league memberships, not an invented
   // pool ranking. Selecting the competition pins its minimum league depth.
-  for(const [code,depth] of [['ENG.EFLTrophy',4],['NIR.LeagueCup',2],['POR.LeagueCup',2],['KOR.K34Championship',4],['KOR.Cup',4],['JPN.LeagueCup',3],['KSA.Cup',2],['KSA.Supercup',2]] as const)if(requested[code]){
+  for(const [code,depth] of [
+    ['THA.LeagueCup',2],['THA.Cup',2],['CHN.Cup',3],['BRA.Cup',2],
+    ['UAE.Cup',2],['QAT.Cup',2],['ISL.LeagueCupA',2],['SCO.ChallengeCup',4],
+    ['WAL.SecondTierCup',2],['ITA.SerieCCup',3],['ENG.NationalLeagueCup',5],['ENG.FATrophy',8],
+    ['ENG.EFLTrophy',4],['NIR.LeagueCup',2],['POR.LeagueCup',2],['KOR.K34Championship',4],
+    ['KOR.Cup',4],['JPN.LeagueCup',3],['KSA.Cup',2],['KSA.Supercup',2]
+  ] as const)if(requested[code]){
     const host=code.split('.')[0];depths.set(host,Math.max(depths.get(host)??0,depth))
   }
   // Division A phases exchange clubs with four parallel summer fields.

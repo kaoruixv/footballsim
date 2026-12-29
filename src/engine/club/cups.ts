@@ -1,3 +1,4 @@
+import {cafNational160Rule} from './cafNational160'
 import {northAmericanCupRule} from './northAmericanCupData'
 import {southCups} from './southData'
 import { specialEntries, specialRule } from './specialCups'
@@ -86,6 +87,7 @@ const policies:Record<string,Pick<CupRule,'draw'|'late'|'minHostGap'>>={
   SCO:{late:{round:32,source:'top'}}
 }
 export function cupDefinition(code: string, start?: Start, c4=true): CupRule | undefined {
+  if(c4&&cafNational160Rule(code,start))return cafNational160Rule(code,start)
   if(c4&&code==='KSA.Supercup')return {generated:true,calendar:'winter',from:['KSA.1','KSA.2'],
     rounds:['08-12','08-16'].map(on=>({on,legs:1 as const,neutral:true,directKicks:true}))}
   if(c4&&code==='KSA.Cup')return {generated:true,calendar:'winter',from:['KSA.1','KSA.2'],
@@ -100,7 +102,7 @@ export function cupDefinition(code: string, start?: Start, c4=true): CupRule | u
   }
   if(c4&&northAmericanCupRule(code))return northAmericanCupRule(code)
   if(c4&&southCups.some(c=>c.competition===code))return {calendar:'summer',generated:true,from:[code.split('.')[0]+'.1'],rounds:[]}
-  if(c4&&registryRule(code))return registryRule(code)
+  if(c4&&registryRule(code,start))return registryRule(code,start)
   if (c4 && specialRule(code,start)) return specialRule(code,start)
   const [host, name] = code.split('.')
   const t = templates[host]

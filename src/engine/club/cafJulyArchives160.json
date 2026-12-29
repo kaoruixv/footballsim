@@ -1,0 +1,1701 @@
+{
+  "EGY.Cup": {
+    "clubs": {
+      "0b6f1cd68693d62fb4ec": {
+        "id": "0b6f1cd68693d62fb4ec",
+        "name": "Ghazl El Mahalla",
+        "association": "EGY",
+        "elo": null
+      },
+      "13a34163a72538f4f005": {
+        "id": "13a34163a72538f4f005",
+        "name": "Modern Sport",
+        "association": "EGY",
+        "elo": null
+      },
+      "226c494451acf97a0154": {
+        "id": "226c494451acf97a0154",
+        "name": "Ismaily",
+        "association": "EGY",
+        "elo": null
+      },
+      "2db66bba79d36ba902d4": {
+        "id": "2db66bba79d36ba902d4",
+        "name": "دكرنس",
+        "association": "EGY",
+        "elo": null
+      },
+      "305b56e51fbc0c7ea194": {
+        "id": "305b56e51fbc0c7ea194",
+        "name": "Ceramica Cleopatra",
+        "association": "EGY",
+        "elo": null
+      },
+      "30fa78680db4a4d45230": {
+        "id": "30fa78680db4a4d45230",
+        "name": "Abo Qir Semad",
+        "association": "EGY",
+        "elo": null
+      },
+      "32adec50287a70a93b23": {
+        "id": "32adec50287a70a93b23",
+        "name": "بورفؤاد",
+        "association": "EGY",
+        "elo": null
+      },
+      "4174ed2870f93b52e32e": {
+        "id": "4174ed2870f93b52e32e",
+        "name": "FC Masar",
+        "association": "EGY",
+        "elo": null
+      },
+      "44001f070de20ba97fe1": {
+        "id": "44001f070de20ba97fe1",
+        "name": "ENPPI",
+        "association": "EGY",
+        "elo": null
+      },
+      "44810c77df573985fad9": {
+        "id": "44810c77df573985fad9",
+        "name": "El-Qanah Club",
+        "association": "EGY",
+        "elo": null
+      },
+      "48b2a47e36122c99051b": {
+        "id": "48b2a47e36122c99051b",
+        "name": "Wadi Degla",
+        "association": "EGY",
+        "elo": null
+      },
+      "54683de7e12ba28e428a": {
+        "id": "54683de7e12ba28e428a",
+        "name": "Kahrabaa Ismailia",
+        "association": "EGY",
+        "elo": null
+      },
+      "68b7b52888c62e4603b1": {
+        "id": "68b7b52888c62e4603b1",
+        "name": "ZED FC",
+        "association": "EGY",
+        "elo": null
+      },
+      "69c2fc568ed6b17e10cd": {
+        "id": "69c2fc568ed6b17e10cd",
+        "name": "El Gouna",
+        "association": "EGY",
+        "elo": null
+      },
+      "70f4030d7eb6ccd441a9": {
+        "id": "70f4030d7eb6ccd441a9",
+        "name": "Al Ahly SC",
+        "association": "EGY",
+        "elo": null
+      },
+      "7190f58511ce51aa6980": {
+        "id": "7190f58511ce51aa6980",
+        "name": "Al Ittihad Alexandria",
+        "association": "EGY",
+        "elo": null
+      },
+      "7e98be7b5132d3fd751c": {
+        "id": "7e98be7b5132d3fd751c",
+        "name": "Baladeyet Al-Mahalla",
+        "association": "EGY",
+        "elo": null
+      },
+      "8ebb268b55d2c65d8cd3": {
+        "id": "8ebb268b55d2c65d8cd3",
+        "name": "Petrojet",
+        "association": "EGY",
+        "elo": null
+      },
+      "9880048bd485c5d989d3": {
+        "id": "9880048bd485c5d989d3",
+        "name": "Asyut Petroleum",
+        "association": "EGY",
+        "elo": null
+      },
+      "a5e7ae3f2cd22eec95d9": {
+        "id": "a5e7ae3f2cd22eec95d9",
+        "name": "Al Masry",
+        "association": "EGY",
+        "elo": null
+      },
+      "b1fe4bda2cd53c3c8db8": {
+        "id": "b1fe4bda2cd53c3c8db8",
+        "name": "Tala’ea El Gaish",
+        "association": "EGY",
+        "elo": null
+      },
+      "b47c4c21669aff4f39be": {
+        "id": "b47c4c21669aff4f39be",
+        "name": "National Bank of Egypt",
+        "association": "EGY",
+        "elo": null
+      },
+      "b4b94e06ea966d5fa4b8": {
+        "id": "b4b94e06ea966d5fa4b8",
+        "name": "تليفونات بني سويف",
+        "association": "EGY",
+        "elo": null
+      },
+      "b857ee65b87e9a5816ec": {
+        "id": "b857ee65b87e9a5816ec",
+        "name": "El-Sekka El-Hadid",
+        "association": "EGY",
+        "elo": null
+      },
+      "d2093284a2e0b751a5ab": {
+        "id": "d2093284a2e0b751a5ab",
+        "name": "Pharco",
+        "association": "EGY",
+        "elo": null
+      },
+      "d2f95e97715ae165c2fe": {
+        "id": "d2f95e97715ae165c2fe",
+        "name": "نادي جي",
+        "association": "EGY",
+        "elo": null
+      },
+      "d6652addcd19da1726e9": {
+        "id": "d6652addcd19da1726e9",
+        "name": "Telecom Egypt",
+        "association": "EGY",
+        "elo": null
+      },
+      "e0a3991feaa07032b618": {
+        "id": "e0a3991feaa07032b618",
+        "name": "Pyramids FC",
+        "association": "EGY",
+        "elo": null
+      },
+      "e8857211be2426d921c8": {
+        "id": "e8857211be2426d921c8",
+        "name": "Zamalek",
+        "association": "EGY",
+        "elo": null
+      },
+      "ed1f1ab143cfcc8e1fe1": {
+        "id": "ed1f1ab143cfcc8e1fe1",
+        "name": "Al Mokawloon Al Arab",
+        "association": "EGY",
+        "elo": null
+      },
+      "fb6c02af5218c1bb194c": {
+        "id": "fb6c02af5218c1bb194c",
+        "name": "Haras El Hodoud",
+        "association": "EGY",
+        "elo": null
+      },
+      "ff2f8e61ced821c83379": {
+        "id": "ff2f8e61ced821c83379",
+        "name": "Smouha",
+        "association": "EGY",
+        "elo": null
+      }
+    },
+    "archive": [
+      {
+        "stage": "R32",
+        "date": "2025-12-27",
+        "home": "70f4030d7eb6ccd441a9",
+        "away": "d6652addcd19da1726e9",
+        "score": {
+          "hg": 1,
+          "ag": 2,
+          "regulation": [
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "stage": "R32",
+        "date": "2025-11-30",
+        "home": "d2093284a2e0b751a5ab",
+        "away": "b4b94e06ea966d5fa4b8",
+        "score": {
+          "hg": 2,
+          "ag": 0
+        }
+      },
+      {
+        "stage": "R32",
+        "date": "2025-11-27",
+        "home": "b47c4c21669aff4f39be",
+        "away": "32adec50287a70a93b23",
+        "score": {
+          "hg": 4,
+          "ag": 1,
+          "regulation": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "stage": "R32",
+        "date": "2025-11-30",
+        "home": "44001f070de20ba97fe1",
+        "away": "ed1f1ab143cfcc8e1fe1",
+        "score": {
+          "hg": 1,
+          "ag": 0
+        }
+      },
+      {
+        "stage": "R32",
+        "date": "2025-11-27",
+        "home": "8ebb268b55d2c65d8cd3",
+        "away": "48b2a47e36122c99051b",
+        "score": {
+          "hg": 1,
+          "ag": 0
+        }
+      },
+      {
+        "stage": "R32",
+        "date": "2025-12-27",
+        "home": "13a34163a72538f4f005",
+        "away": "44810c77df573985fad9",
+        "score": {
+          "hg": 1,
+          "ag": 0,
+          "regulation": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "stage": "R32",
+        "date": "2025-12-04",
+        "home": "69c2fc568ed6b17e10cd",
+        "away": "9880048bd485c5d989d3",
+        "score": {
+          "hg": 2,
+          "ag": 1
+        }
+      },
+      {
+        "stage": "R32",
+        "date": "2025-12-22",
+        "home": "e0a3991feaa07032b618",
+        "away": "4174ed2870f93b52e32e",
+        "score": {
+          "hg": 2,
+          "ag": 0
+        }
+      },
+      {
+        "stage": "R32",
+        "date": "2025-12-28",
+        "home": "e8857211be2426d921c8",
+        "away": "7e98be7b5132d3fd751c",
+        "score": {
+          "hg": 1,
+          "ag": 0
+        }
+      },
+      {
+        "stage": "R32",
+        "date": "2025-12-23",
+        "home": "305b56e51fbc0c7ea194",
+        "away": "30fa78680db4a4d45230",
+        "score": {
+          "hg": 2,
+          "ag": 0,
+          "regulation": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "stage": "R32",
+        "date": "2025-12-01",
+        "home": "b1fe4bda2cd53c3c8db8",
+        "away": "b857ee65b87e9a5816ec",
+        "score": {
+          "hg": 2,
+          "ag": 0
+        }
+      },
+      {
+        "stage": "R32",
+        "date": "2025-11-29",
+        "home": "7190f58511ce51aa6980",
+        "away": "54683de7e12ba28e428a",
+        "score": {
+          "hg": 0,
+          "ag": 1,
+          "regulation": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "stage": "R32",
+        "date": "2025-12-01",
+        "home": "fb6c02af5218c1bb194c",
+        "away": "226c494451acf97a0154",
+        "score": {
+          "hg": 3,
+          "ag": 1,
+          "regulation": [
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "stage": "R32",
+        "date": "2025-11-27",
+        "home": "ff2f8e61ced821c83379",
+        "away": "0b6f1cd68693d62fb4ec",
+        "score": {
+          "hg": 3,
+          "ag": 1
+        }
+      },
+      {
+        "stage": "R32",
+        "date": "2025-12-26",
+        "home": "68b7b52888c62e4603b1",
+        "away": "d2f95e97715ae165c2fe",
+        "score": {
+          "hg": 1,
+          "ag": 0
+        }
+      },
+      {
+        "stage": "R32",
+        "date": "2025-12-22",
+        "home": "a5e7ae3f2cd22eec95d9",
+        "away": "2db66bba79d36ba902d4",
+        "score": {
+          "hg": 4,
+          "ag": 2
+        }
+      },
+      {
+        "stage": "R16",
+        "date": "2025-12-27",
+        "home": "b1fe4bda2cd53c3c8db8",
+        "away": "54683de7e12ba28e428a",
+        "score": {
+          "hg": 1,
+          "ag": 1,
+          "regulation": [
+            1,
+            1
+          ],
+          "kicks": [
+            4,
+            2
+          ]
+        }
+      },
+      {
+        "stage": "R16",
+        "date": "2025-12-28",
+        "home": "b47c4c21669aff4f39be",
+        "away": "44001f070de20ba97fe1",
+        "score": {
+          "hg": 0,
+          "ag": 1,
+          "regulation": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "stage": "R16",
+        "date": "2026-01-08",
+        "home": "fb6c02af5218c1bb194c",
+        "away": "ff2f8e61ced821c83379",
+        "score": {
+          "hg": 1,
+          "ag": 1,
+          "kicks": [
+            5,
+            4
+          ]
+        }
+      },
+      {
+        "stage": "R16",
+        "date": "2026-01-13",
+        "home": "d6652addcd19da1726e9",
+        "away": "d2093284a2e0b751a5ab",
+        "score": {
+          "hg": 2,
+          "ag": 1
+        }
+      },
+      {
+        "stage": "R16",
+        "date": "2026-01-20",
+        "home": "69c2fc568ed6b17e10cd",
+        "away": "e0a3991feaa07032b618",
+        "score": {
+          "hg": 0,
+          "ag": 3
+        }
+      },
+      {
+        "stage": "R16",
+        "date": "2026-01-20",
+        "home": "8ebb268b55d2c65d8cd3",
+        "away": "13a34163a72538f4f005",
+        "score": {
+          "hg": 2,
+          "ag": 1,
+          "regulation": [
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "stage": "R16",
+        "date": "2026-01-21",
+        "home": "68b7b52888c62e4603b1",
+        "away": "a5e7ae3f2cd22eec95d9",
+        "score": {
+          "hg": 0,
+          "ag": 0,
+          "kicks": [
+            5,
+            4
+          ]
+        }
+      },
+      {
+        "stage": "R16",
+        "date": "2026-02-17",
+        "home": "e8857211be2426d921c8",
+        "away": "305b56e51fbc0c7ea194",
+        "score": {
+          "hg": 1,
+          "ag": 2
+        }
+      },
+      {
+        "stage": "QF",
+        "date": "2026-02-14",
+        "home": "fb6c02af5218c1bb194c",
+        "away": "68b7b52888c62e4603b1",
+        "score": {
+          "hg": 1,
+          "ag": 1,
+          "kicks": [
+            2,
+            4
+          ]
+        }
+      },
+      {
+        "stage": "QF",
+        "date": "2026-02-21",
+        "home": "d6652addcd19da1726e9",
+        "away": "44001f070de20ba97fe1",
+        "score": {
+          "hg": 0,
+          "ag": 2,
+          "regulation": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "stage": "QF",
+        "date": "2026-03-13",
+        "home": "305b56e51fbc0c7ea194",
+        "away": "b1fe4bda2cd53c3c8db8",
+        "score": {
+          "hg": 0,
+          "ag": 0,
+          "kicks": [
+            5,
+            6
+          ]
+        }
+      },
+      {
+        "stage": "QF",
+        "date": "2026-03-17",
+        "home": "8ebb268b55d2c65d8cd3",
+        "away": "e0a3991feaa07032b618",
+        "score": {
+          "hg": 0,
+          "ag": 2
+        }
+      },
+      {
+        "stage": "SF",
+        "date": "2026-03-18",
+        "home": "b1fe4bda2cd53c3c8db8",
+        "away": "68b7b52888c62e4603b1",
+        "score": {
+          "hg": 1,
+          "ag": 3,
+          "regulation": [
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "stage": "SF",
+        "date": "2026-04-03",
+        "home": "44001f070de20ba97fe1",
+        "away": "e0a3991feaa07032b618",
+        "score": {
+          "hg": 0,
+          "ag": 4
+        }
+      },
+      {
+        "stage": "final",
+        "date": "2026-05-10",
+        "home": "68b7b52888c62e4603b1",
+        "away": "e0a3991feaa07032b618",
+        "score": {
+          "hg": 1,
+          "ag": 2
+        }
+      }
+    ],
+    "champion": "e0a3991feaa07032b618"
+  },
+  "GHA.Cup": {
+    "clubs": {
+      "068c039606776abb5549": {
+        "id": "068c039606776abb5549",
+        "name": "FC AshantiGold '04",
+        "association": "GHA",
+        "elo": null
+      },
+      "0704cd8d58c1f5dfe4ec": {
+        "id": "0704cd8d58c1f5dfe4ec",
+        "name": "Berekum Chelsea FC",
+        "association": "GHA",
+        "elo": null
+      },
+      "0e6fbe2751c416f7f719": {
+        "id": "0e6fbe2751c416f7f719",
+        "name": "Tamale City FC",
+        "association": "GHA",
+        "elo": null
+      },
+      "12dc5979ef73f7e3a369": {
+        "id": "12dc5979ef73f7e3a369",
+        "name": "Kumasi King Faisal FC",
+        "association": "GHA",
+        "elo": null
+      },
+      "2320f3d287c056eabecc": {
+        "id": "2320f3d287c056eabecc",
+        "name": "Swedru All Blacks United FC",
+        "association": "GHA",
+        "elo": null
+      },
+      "2cf827531e0d915f2ac0": {
+        "id": "2cf827531e0d915f2ac0",
+        "name": "Inter Allies FC",
+        "association": "GHA",
+        "elo": null
+      },
+      "428e9cedb2fd628ff4d5": {
+        "id": "428e9cedb2fd628ff4d5",
+        "name": "Wenchi Young Apostles FC",
+        "association": "GHA",
+        "elo": null
+      },
+      "584e9dbf7b1e91d262f1": {
+        "id": "584e9dbf7b1e91d262f1",
+        "name": "Kpando Heart of Lions",
+        "association": "GHA",
+        "elo": null
+      },
+      "673ecb6f4e9ae9bafa2f": {
+        "id": "673ecb6f4e9ae9bafa2f",
+        "name": "Yapei United FC",
+        "association": "GHA",
+        "elo": null
+      },
+      "72597f59e40d673521ed": {
+        "id": "72597f59e40d673521ed",
+        "name": "Police National FC",
+        "association": "GHA",
+        "elo": null
+      },
+      "759431ea8298c34b8467": {
+        "id": "759431ea8298c34b8467",
+        "name": "Aduana FC",
+        "association": "GHA",
+        "elo": null
+      },
+      "7af3279eb13457b2dcb0": {
+        "id": "7af3279eb13457b2dcb0",
+        "name": "Karela United FC",
+        "association": "GHA",
+        "elo": null
+      },
+      "8628bcfa7ad345fce34f": {
+        "id": "8628bcfa7ad345fce34f",
+        "name": "Port City FC",
+        "association": "GHA",
+        "elo": null
+      },
+      "86847402b29852b7335c": {
+        "id": "86847402b29852b7335c",
+        "name": "Real Tamale United",
+        "association": "GHA",
+        "elo": null
+      },
+      "8c18d3efaf7f3e1e078c": {
+        "id": "8c18d3efaf7f3e1e078c",
+        "name": "Berekum Arsenal FC",
+        "association": "GHA",
+        "elo": null
+      },
+      "9115065cbdec0d00b715": {
+        "id": "9115065cbdec0d00b715",
+        "name": "Asanska FC",
+        "association": "GHA",
+        "elo": null
+      },
+      "9dd45f485f2d8415ff7a": {
+        "id": "9dd45f485f2d8415ff7a",
+        "name": "Medeama SC",
+        "association": "GHA",
+        "elo": null
+      },
+      "a0cf6eeeaa1db3d36782": {
+        "id": "a0cf6eeeaa1db3d36782",
+        "name": "FC Samartex",
+        "association": "GHA",
+        "elo": null
+      },
+      "a2b911035a76292d801a": {
+        "id": "a2b911035a76292d801a",
+        "name": "Na God FC",
+        "association": "GHA",
+        "elo": null
+      },
+      "a8754ac82becba83cc04": {
+        "id": "a8754ac82becba83cc04",
+        "name": "True Life FC",
+        "association": "GHA",
+        "elo": null
+      },
+      "aa39bd17642d8269f925": {
+        "id": "aa39bd17642d8269f925",
+        "name": "Asante Kotoko FC",
+        "association": "GHA",
+        "elo": null
+      },
+      "ac6a6832fa58b6b15d6f": {
+        "id": "ac6a6832fa58b6b15d6f",
+        "name": "West Africa Football Academy",
+        "association": "GHA",
+        "elo": null
+      },
+      "b2320d61d0ac47dd0836": {
+        "id": "b2320d61d0ac47dd0836",
+        "name": "Debiso Soccer Lions FC",
+        "association": "GHA",
+        "elo": null
+      },
+      "b3f8e35c68a9f512329a": {
+        "id": "b3f8e35c68a9f512329a",
+        "name": "SEFWI All Stars FC",
+        "association": "GHA",
+        "elo": null
+      },
+      "c9fb5ec01184227b28a0": {
+        "id": "c9fb5ec01184227b28a0",
+        "name": "Victory Club Warriors FC",
+        "association": "GHA",
+        "elo": null
+      },
+      "cdabc3220c200998e206": {
+        "id": "cdabc3220c200998e206",
+        "name": "Techiman Eleven Wonders FC",
+        "association": "GHA",
+        "elo": null
+      },
+      "daafa90dd1ff4cb5ab5f": {
+        "id": "daafa90dd1ff4cb5ab5f",
+        "name": "Nations FC",
+        "association": "GHA",
+        "elo": null
+      },
+      "dca2effbcb61c6add949": {
+        "id": "dca2effbcb61c6add949",
+        "name": "Techiman Liberty Youth",
+        "association": "GHA",
+        "elo": null
+      },
+      "e1f241fe29ac0afd9f0c": {
+        "id": "e1f241fe29ac0afd9f0c",
+        "name": "Home Stars FC",
+        "association": "GHA",
+        "elo": null
+      },
+      "e28960f2acccc75d7eda": {
+        "id": "e28960f2acccc75d7eda",
+        "name": "Bibiani Gold Stars",
+        "association": "GHA",
+        "elo": null
+      },
+      "ee96251453770d2ddf2a": {
+        "id": "ee96251453770d2ddf2a",
+        "name": "Dreams FC",
+        "association": "GHA",
+        "elo": null
+      },
+      "f89c0da72ca3b9ecbbbf": {
+        "id": "f89c0da72ca3b9ecbbbf",
+        "name": "Attram de Visser SC",
+        "association": "GHA",
+        "elo": null
+      }
+    },
+    "archive": [
+      {
+        "stage": "R32",
+        "date": "2025-12-30",
+        "home": "8628bcfa7ad345fce34f",
+        "away": "f89c0da72ca3b9ecbbbf",
+        "score": {
+          "hg": 0,
+          "ag": 0,
+          "kicks": [
+            2,
+            4
+          ]
+        }
+      },
+      {
+        "stage": "R32",
+        "date": "2025-12-31",
+        "home": "86847402b29852b7335c",
+        "away": "673ecb6f4e9ae9bafa2f",
+        "score": {
+          "hg": 3,
+          "ag": 0
+        }
+      },
+      {
+        "stage": "R32",
+        "date": "2025-12-31",
+        "home": "daafa90dd1ff4cb5ab5f",
+        "away": "068c039606776abb5549",
+        "score": {
+          "hg": 3,
+          "ag": 0
+        }
+      },
+      {
+        "stage": "R32",
+        "date": "2025-12-31",
+        "home": "0704cd8d58c1f5dfe4ec",
+        "away": "428e9cedb2fd628ff4d5",
+        "score": {
+          "hg": 1,
+          "ag": 0
+        }
+      },
+      {
+        "stage": "R32",
+        "date": "2025-12-31",
+        "home": "8c18d3efaf7f3e1e078c",
+        "away": "759431ea8298c34b8467",
+        "score": {
+          "hg": 0,
+          "ag": 2
+        }
+      },
+      {
+        "stage": "R32",
+        "date": "2025-12-31",
+        "home": "dca2effbcb61c6add949",
+        "away": "c9fb5ec01184227b28a0",
+        "score": {
+          "hg": 1,
+          "ag": 0
+        }
+      },
+      {
+        "stage": "R32",
+        "date": "2025-12-31",
+        "home": "a0cf6eeeaa1db3d36782",
+        "away": "b2320d61d0ac47dd0836",
+        "score": {
+          "hg": 9,
+          "ag": 1
+        }
+      },
+      {
+        "stage": "R32",
+        "date": "2025-12-31",
+        "home": "ee96251453770d2ddf2a",
+        "away": "9115065cbdec0d00b715",
+        "score": {
+          "hg": 2,
+          "ag": 0
+        }
+      },
+      {
+        "stage": "R32",
+        "date": "2025-12-31",
+        "home": "e1f241fe29ac0afd9f0c",
+        "away": "2cf827531e0d915f2ac0",
+        "score": {
+          "hg": 1,
+          "ag": 2
+        }
+      },
+      {
+        "stage": "R32",
+        "date": "2025-12-31",
+        "home": "ac6a6832fa58b6b15d6f",
+        "away": "a8754ac82becba83cc04",
+        "score": {
+          "hg": 0,
+          "ag": 1
+        }
+      },
+      {
+        "stage": "R32",
+        "date": "2026-01-01",
+        "home": "cdabc3220c200998e206",
+        "away": "72597f59e40d673521ed",
+        "score": {
+          "hg": 3,
+          "ag": 2
+        }
+      },
+      {
+        "stage": "R32",
+        "date": "2026-01-07",
+        "home": "0e6fbe2751c416f7f719",
+        "away": "7af3279eb13457b2dcb0",
+        "score": {
+          "hg": 0,
+          "ag": 0,
+          "kicks": [
+            14,
+            13
+          ]
+        }
+      },
+      {
+        "stage": "R32",
+        "date": "2026-01-07",
+        "home": "aa39bd17642d8269f925",
+        "away": "12dc5979ef73f7e3a369",
+        "score": {
+          "hg": 1,
+          "ag": 0
+        }
+      },
+      {
+        "stage": "R32",
+        "date": "2026-01-07",
+        "home": "9dd45f485f2d8415ff7a",
+        "away": "e28960f2acccc75d7eda",
+        "score": {
+          "hg": 3,
+          "ag": 1
+        }
+      },
+      {
+        "stage": "R32",
+        "date": "2026-01-07",
+        "home": "2320f3d287c056eabecc",
+        "away": "b3f8e35c68a9f512329a",
+        "score": {
+          "hg": 0,
+          "ag": 0,
+          "kicks": [
+            5,
+            4
+          ]
+        }
+      },
+      {
+        "stage": "R32",
+        "date": "2026-01-07",
+        "home": "584e9dbf7b1e91d262f1",
+        "away": "a2b911035a76292d801a",
+        "score": {
+          "hg": 2,
+          "ag": 0
+        }
+      },
+      {
+        "stage": "R16",
+        "date": "2026-02-06",
+        "home": "cdabc3220c200998e206",
+        "away": "f89c0da72ca3b9ecbbbf",
+        "score": {
+          "hg": 0,
+          "ag": 4
+        }
+      },
+      {
+        "stage": "R16",
+        "date": "2026-02-07",
+        "home": "daafa90dd1ff4cb5ab5f",
+        "away": "2320f3d287c056eabecc",
+        "score": {
+          "hg": 2,
+          "ag": 1
+        }
+      },
+      {
+        "stage": "R16",
+        "date": "2026-02-07",
+        "home": "9dd45f485f2d8415ff7a",
+        "away": "a0cf6eeeaa1db3d36782",
+        "score": {
+          "hg": 0,
+          "ag": 0,
+          "kicks": [
+            4,
+            2
+          ]
+        }
+      },
+      {
+        "stage": "R16",
+        "date": "2026-02-08",
+        "home": "a8754ac82becba83cc04",
+        "away": "584e9dbf7b1e91d262f1",
+        "score": {
+          "hg": 2,
+          "ag": 3
+        }
+      },
+      {
+        "stage": "R16",
+        "date": "2026-02-08",
+        "home": "aa39bd17642d8269f925",
+        "away": "759431ea8298c34b8467",
+        "score": {
+          "hg": 0,
+          "ag": 0,
+          "kicks": [
+            2,
+            4
+          ]
+        }
+      },
+      {
+        "stage": "R16",
+        "date": "2026-02-08",
+        "home": "dca2effbcb61c6add949",
+        "away": "86847402b29852b7335c",
+        "score": {
+          "hg": 3,
+          "ag": 0
+        }
+      },
+      {
+        "stage": "R16",
+        "date": "2026-02-08",
+        "home": "0704cd8d58c1f5dfe4ec",
+        "away": "0e6fbe2751c416f7f719",
+        "score": {
+          "hg": 1,
+          "ag": 0
+        }
+      },
+      {
+        "stage": "R16",
+        "date": "2026-02-08",
+        "home": "ee96251453770d2ddf2a",
+        "away": "2cf827531e0d915f2ac0",
+        "score": {
+          "hg": 4,
+          "ag": 2
+        }
+      },
+      {
+        "stage": "QF",
+        "date": "2026-03-14",
+        "home": "759431ea8298c34b8467",
+        "away": "dca2effbcb61c6add949",
+        "score": {
+          "hg": 3,
+          "ag": 0
+        }
+      },
+      {
+        "stage": "QF",
+        "date": "2026-03-15",
+        "home": "ee96251453770d2ddf2a",
+        "away": "584e9dbf7b1e91d262f1",
+        "score": {
+          "hg": 1,
+          "ag": 1,
+          "regulation": [
+            1,
+            1
+          ],
+          "kicks": [
+            4,
+            3
+          ]
+        }
+      },
+      {
+        "stage": "QF",
+        "date": "2026-03-15",
+        "home": "daafa90dd1ff4cb5ab5f",
+        "away": "0704cd8d58c1f5dfe4ec",
+        "score": {
+          "hg": 0,
+          "ag": 0,
+          "regulation": [
+            0,
+            0
+          ],
+          "kicks": [
+            4,
+            3
+          ]
+        }
+      },
+      {
+        "stage": "QF",
+        "date": "2026-03-15",
+        "home": "f89c0da72ca3b9ecbbbf",
+        "away": "9dd45f485f2d8415ff7a",
+        "score": {
+          "hg": 0,
+          "ag": 3,
+          "regulation": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "stage": "SF",
+        "date": "2026-04-17",
+        "home": "759431ea8298c34b8467",
+        "away": "daafa90dd1ff4cb5ab5f",
+        "score": {
+          "hg": 0,
+          "ag": 1
+        }
+      },
+      {
+        "stage": "SF",
+        "date": "2026-04-18",
+        "home": "ee96251453770d2ddf2a",
+        "away": "9dd45f485f2d8415ff7a",
+        "score": {
+          "hg": 3,
+          "ag": 2
+        }
+      },
+      {
+        "stage": "final",
+        "date": "2026-05-31",
+        "home": "ee96251453770d2ddf2a",
+        "away": "daafa90dd1ff4cb5ab5f",
+        "score": {
+          "hg": 1,
+          "ag": 1,
+          "regulation": [
+            1,
+            1
+          ],
+          "kicks": [
+            4,
+            5
+          ]
+        }
+      }
+    ],
+    "champion": "daafa90dd1ff4cb5ab5f"
+  },
+  "ALG.Cup": {
+    "clubs": {
+      "0651a6f4b8a47a9ea051": {
+        "id": "0651a6f4b8a47a9ea051",
+        "name": "US Hamaissa",
+        "association": "ALG",
+        "elo": null
+      },
+      "0a291748d14a2c5d20dc": {
+        "id": "0a291748d14a2c5d20dc",
+        "name": "CRB Béni Tamou",
+        "association": "ALG",
+        "elo": null
+      },
+      "0e1e22ef939a0d759287": {
+        "id": "0e1e22ef939a0d759287",
+        "name": "MB Rouissat",
+        "association": "ALG",
+        "elo": null
+      },
+      "102a77c38d0885b176de": {
+        "id": "102a77c38d0885b176de",
+        "name": "RC Arbaâ",
+        "association": "ALG",
+        "elo": null
+      },
+      "104e2f62868799f078e4": {
+        "id": "104e2f62868799f078e4",
+        "name": "JS Bordj Ménaïel",
+        "association": "ALG",
+        "elo": null
+      },
+      "1cc5e1caec59b224fde0": {
+        "id": "1cc5e1caec59b224fde0",
+        "name": "RA Aïn Defla",
+        "association": "ALG",
+        "elo": null
+      },
+      "1e5a3193309e8ca257a3": {
+        "id": "1e5a3193309e8ca257a3",
+        "name": "GC Mascara",
+        "association": "ALG",
+        "elo": null
+      },
+      "1ed4f48fa205d23cd904": {
+        "id": "1ed4f48fa205d23cd904",
+        "name": "ES Mostaganem",
+        "association": "ALG",
+        "elo": null
+      },
+      "2424803f80fcfff39a22": {
+        "id": "2424803f80fcfff39a22",
+        "name": "MC El Bayadh",
+        "association": "ALG",
+        "elo": null
+      },
+      "24a87f63fb8ae270bd83": {
+        "id": "24a87f63fb8ae270bd83",
+        "name": "ES Ben Aknoun",
+        "association": "ALG",
+        "elo": null
+      },
+      "25ef20ed16cd036a4ac4": {
+        "id": "25ef20ed16cd036a4ac4",
+        "name": "ESF Bir El Ater",
+        "association": "ALG",
+        "elo": null
+      },
+      "262f5483016cad2c7de1": {
+        "id": "262f5483016cad2c7de1",
+        "name": "DRB Kadiria",
+        "association": "ALG",
+        "elo": null
+      },
+      "2a73cba8c1be8e775aff": {
+        "id": "2a73cba8c1be8e775aff",
+        "name": "ASO Chlef",
+        "association": "ALG",
+        "elo": null
+      },
+      "2d1fff3b59c41dcaf786": {
+        "id": "2d1fff3b59c41dcaf786",
+        "name": "MC Oran",
+        "association": "ALG",
+        "elo": null
+      },
+      "2dc370cf2693fd987fec": {
+        "id": "2dc370cf2693fd987fec",
+        "name": "OM Mers El Hadjadj",
+        "association": "ALG",
+        "elo": null
+      },
+      "2f215737f36b429da5bd": {
+        "id": "2f215737f36b429da5bd",
+        "name": "MC Saïda",
+        "association": "ALG",
+        "elo": null
+      },
+      "3096f4f50c4c6265a3ac": {
+        "id": "3096f4f50c4c6265a3ac",
+        "name": "A Bou Saïda",
+        "association": "ALG",
+        "elo": null
+      },
+      "3518c0f1a43175edcba0": {
+        "id": "3518c0f1a43175edcba0",
+        "name": "NRB Bethioua",
+        "association": "ALG",
+        "elo": null
+      },
+      "37c1ffe97e608dda8542": {
+        "id": "37c1ffe97e608dda8542",
+        "name": "NA Hussein Dey",
+        "association": "ALG",
+        "elo": null
+      },
+      "48ed0928dc86ec98014c": {
+        "id": "48ed0928dc86ec98014c",
+        "name": "JSM Béjaïa",
+        "association": "ALG",
+        "elo": null
+      },
+      "4f8727528fb5c88dfd51": {
+        "id": "4f8727528fb5c88dfd51",
+        "name": "CR Témouchent",
+        "association": "ALG",
+        "elo": null
+      },
+      "4fac4c099f816f5aac14": {
+        "id": "4fac4c099f816f5aac14",
+        "name": "USF Constantine",
+        "association": "ALG",
+        "elo": null
+      },
+      "51f52ff4dd627b3cb7fa": {
+        "id": "51f52ff4dd627b3cb7fa",
+        "name": "JS Kabylie",
+        "association": "ALG",
+        "elo": null
+      },
+      "565b619a5505bda4d242": {
+        "id": "565b619a5505bda4d242",
+        "name": "IRB Sedrata",
+        "association": "ALG",
+        "elo": null
+      },
+      "5c63a94ba8e4bf3e50ce": {
+        "id": "5c63a94ba8e4bf3e50ce",
+        "name": "MO Béjaïa",
+        "association": "ALG",
+        "elo": null
+      },
+      "67632709a74353dcfa27": {
+        "id": "67632709a74353dcfa27",
+        "name": "Olympique Akbou",
+        "association": "ALG",
+        "elo": null
+      },
+      "68a1ff23a4f23c2841da": {
+        "id": "68a1ff23a4f23c2841da",
+        "name": "ASB Metlili Chaamba",
+        "association": "ALG",
+        "elo": null
+      },
+      "6dae2beb9f37c40c2883": {
+        "id": "6dae2beb9f37c40c2883",
+        "name": "ES Sétif",
+        "association": "ALG",
+        "elo": null
+      },
+      "704a059f4929db8ec8e7": {
+        "id": "704a059f4929db8ec8e7",
+        "name": "USM Alger",
+        "association": "ALG",
+        "elo": null
+      },
+      "75143f6fffc6b013ee2c": {
+        "id": "75143f6fffc6b013ee2c",
+        "name": "ESM Kolèa",
+        "association": "ALG",
+        "elo": null
+      },
+      "7941bb7ddb833227989f": {
+        "id": "7941bb7ddb833227989f",
+        "name": "NRB Béni Oulbane",
+        "association": "ALG",
+        "elo": null
+      },
+      "79ebbb37f21cd977e651": {
+        "id": "79ebbb37f21cd977e651",
+        "name": "MC Sidi Ali Boussidi",
+        "association": "ALG",
+        "elo": null
+      },
+      "7b7267323939a7e473fe": {
+        "id": "7b7267323939a7e473fe",
+        "name": "MB Hassi Messaoud",
+        "association": "ALG",
+        "elo": null
+      },
+      "7faeca79fb61c648d8b5": {
+        "id": "7faeca79fb61c648d8b5",
+        "name": "WA Boufarik",
+        "association": "ALG",
+        "elo": null
+      },
+      "87dcda25749d48e8745c": {
+        "id": "87dcda25749d48e8745c",
+        "name": "Paradou AC",
+        "association": "ALG",
+        "elo": null
+      },
+      "89e2b363a41d8dc646f9": {
+        "id": "89e2b363a41d8dc646f9",
+        "name": "MB Barika",
+        "association": "ALG",
+        "elo": null
+      },
+      "8f6af130bf6b7079e5f4": {
+        "id": "8f6af130bf6b7079e5f4",
+        "name": "NC Magra",
+        "association": "ALG",
+        "elo": null
+      },
+      "8f9ef30c16fe1e04e182": {
+        "id": "8f9ef30c16fe1e04e182",
+        "name": "WB Aïn Benian",
+        "association": "ALG",
+        "elo": null
+      },
+      "937e2ba1a8709c2257e0": {
+        "id": "937e2ba1a8709c2257e0",
+        "name": "SC Mecheria",
+        "association": "ALG",
+        "elo": null
+      },
+      "9c2a12e12a9e1fbe0e57": {
+        "id": "9c2a12e12a9e1fbe0e57",
+        "name": "USM Khenchela",
+        "association": "ALG",
+        "elo": null
+      },
+      "9d7b3e283abea322f742": {
+        "id": "9d7b3e283abea322f742",
+        "name": "ORB Oued Fodda",
+        "association": "ALG",
+        "elo": null
+      },
+      "9dd71bd80d8d8452c191": {
+        "id": "9dd71bd80d8d8452c191",
+        "name": "JSM El Biar",
+        "association": "ALG",
+        "elo": null
+      },
+      "a3d1a8b9f2f48f64a249": {
+        "id": "a3d1a8b9f2f48f64a249",
+        "name": "NRB Teleghma",
+        "association": "ALG",
+        "elo": null
+      },
+      "a425a1ed63510cd21556": {
+        "id": "a425a1ed63510cd21556",
+        "name": "MC Alger",
+        "association": "ALG",
+        "elo": null
+      },
+      "a71a48c068710bbade8c": {
+        "id": "a71a48c068710bbade8c",
+        "name": "CS Constantine",
+        "association": "ALG",
+        "elo": null
+      },
+      "a7c01190d37f339470e8": {
+        "id": "a7c01190d37f339470e8",
+        "name": "JS Saoura",
+        "association": "ALG",
+        "elo": null
+      },
+      "b0e5a48f96f1291ac767": {
+        "id": "b0e5a48f96f1291ac767",
+        "name": "CR Béni Thour",
+        "association": "ALG",
+        "elo": null
+      },
+      "ba6d691cfd917c2ba5e9": {
+        "id": "ba6d691cfd917c2ba5e9",
+        "name": "FCB Frendai",
+        "association": "ALG",
+        "elo": null
+      },
+      "bbe2834c1d8ec168954d": {
+        "id": "bbe2834c1d8ec168954d",
+        "name": "Sidi Abdelmoumen",
+        "association": "ALG",
+        "elo": null
+      },
+      "beb16bf4310e863be9c8": {
+        "id": "beb16bf4310e863be9c8",
+        "name": "AS Khroub",
+        "association": "ALG",
+        "elo": null
+      },
+      "cf08e213f14edc8ccd16": {
+        "id": "cf08e213f14edc8ccd16",
+        "name": "MO Constantine",
+        "association": "ALG",
+        "elo": null
+      },
+      "cf9d25c0e0b76cd05c14": {
+        "id": "cf9d25c0e0b76cd05c14",
+        "name": "US Béchar Djedid",
+        "association": "ALG",
+        "elo": null
+      },
+      "d02c8eef9d90b161496c": {
+        "id": "d02c8eef9d90b161496c",
+        "name": "CRB Tessala",
+        "association": "ALG",
+        "elo": null
+      },
+      "d4c72db16553edfa2409": {
+        "id": "d4c72db16553edfa2409",
+        "name": "USM Annaba",
+        "association": "ALG",
+        "elo": null
+      },
+      "d65903f391acf85914aa": {
+        "id": "d65903f391acf85914aa",
+        "name": "CA Batna",
+        "association": "ALG",
+        "elo": null
+      },
+      "d89e4aabf6a5be001e1f": {
+        "id": "d89e4aabf6a5be001e1f",
+        "name": "CSSW Illizi",
+        "association": "ALG",
+        "elo": null
+      },
+      "ddb2bfc6440d2370e411": {
+        "id": "ddb2bfc6440d2370e411",
+        "name": "CR Belouizdad",
+        "association": "ALG",
+        "elo": null
+      },
+      "e7bd32cb7b0596304eaf": {
+        "id": "e7bd32cb7b0596304eaf",
+        "name": "CB Mila",
+        "association": "ALG",
+        "elo": null
+      },
+      "eb03d22c124a2576a47b": {
+        "id": "eb03d22c124a2576a47b",
+        "name": "USM El Harrach",
+        "association": "ALG",
+        "elo": null
+      },
+      "ecfb02ce16e496b9ee34": {
+        "id": "ecfb02ce16e496b9ee34",
+        "name": "US Naama",
+        "association": "ALG",
+        "elo": null
+      },
+      "ed03cb7b883cc7edb6e0": {
+        "id": "ed03cb7b883cc7edb6e0",
+        "name": "CRB Adrar",
+        "association": "ALG",
+        "elo": null
+      },
+      "f014dc277873bbcb78c9": {
+        "id": "f014dc277873bbcb78c9",
+        "name": "ASM Oran",
+        "association": "ALG",
+        "elo": null
+      },
+      "f1a2988b1636ec6c70bc": {
+        "id": "f1a2988b1636ec6c70bc",
+        "name": "CRB Kais",
+        "association": "ALG",
+        "elo": null
+      },
+      "ffffc4cf32fb0a5ae42b": {
+        "id": "ffffc4cf32fb0a5ae42b",
+        "name": "JB Aïn Kercha",
+        "association": "ALG",
+        "elo": null
+      }
+    },
+    "archive": [
+      {
+        "stage": "R16",
+        "date": "2026-01-12",
+        "home": "eb03d22c124a2576a47b",
+        "away": "704a059f4929db8ec8e7",
+        "score": {
+          "hg": 2,
+          "ag": 3,
+          "regulation": [
+            2,
+            2
+          ]
+        }
+      },
+      {
+        "stage": "R16",
+        "date": "2026-01-13",
+        "home": "a425a1ed63510cd21556",
+        "away": "24a87f63fb8ae270bd83",
+        "score": {
+          "hg": 1,
+          "ag": 0,
+          "regulation": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "stage": "R16",
+        "date": "2026-01-15",
+        "home": "d65903f391acf85914aa",
+        "away": "87dcda25749d48e8745c",
+        "score": {
+          "hg": 3,
+          "ag": 3,
+          "regulation": [
+            2,
+            2
+          ],
+          "kicks": [
+            3,
+            1
+          ]
+        }
+      },
+      {
+        "stage": "R16",
+        "date": "2026-01-15",
+        "home": "1ed4f48fa205d23cd904",
+        "away": "a7c01190d37f339470e8",
+        "score": {
+          "hg": 0,
+          "ag": 2
+        }
+      },
+      {
+        "stage": "R16",
+        "date": "2026-01-15",
+        "home": "ddb2bfc6440d2370e411",
+        "away": "f014dc277873bbcb78c9",
+        "score": {
+          "hg": 3,
+          "ag": 0
+        }
+      },
+      {
+        "stage": "R16",
+        "date": "2026-01-16",
+        "home": "2a73cba8c1be8e775aff",
+        "away": "2f215737f36b429da5bd",
+        "score": {
+          "hg": 0,
+          "ag": 1
+        }
+      },
+      {
+        "stage": "R16",
+        "date": "2026-01-16",
+        "home": "a71a48c068710bbade8c",
+        "away": "6dae2beb9f37c40c2883",
+        "score": {
+          "hg": 2,
+          "ag": 1,
+          "regulation": [
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "stage": "R16",
+        "date": "2026-01-17",
+        "home": "48ed0928dc86ec98014c",
+        "away": "37c1ffe97e608dda8542",
+        "score": {
+          "hg": 3,
+          "ag": 0
+        }
+      },
+      {
+        "stage": "QF",
+        "date": "2026-03-03",
+        "home": "ddb2bfc6440d2370e411",
+        "away": "a425a1ed63510cd21556",
+        "score": {
+          "hg": 3,
+          "ag": 2,
+          "regulation": [
+            2,
+            2
+          ]
+        }
+      },
+      {
+        "stage": "QF",
+        "date": "2026-03-03",
+        "home": "a71a48c068710bbade8c",
+        "away": "48ed0928dc86ec98014c",
+        "score": {
+          "hg": 1,
+          "ag": 0
+        }
+      },
+      {
+        "stage": "QF",
+        "date": "2026-03-04",
+        "home": "704a059f4929db8ec8e7",
+        "away": "a7c01190d37f339470e8",
+        "score": {
+          "hg": 1,
+          "ag": 0
+        }
+      },
+      {
+        "stage": "QF",
+        "date": "2026-03-04",
+        "home": "d65903f391acf85914aa",
+        "away": "2f215737f36b429da5bd",
+        "score": {
+          "hg": 1,
+          "ag": 0
+        }
+      },
+      {
+        "stage": "SF",
+        "date": "2026-04-24",
+        "home": "d65903f391acf85914aa",
+        "away": "704a059f4929db8ec8e7",
+        "score": {
+          "hg": 1,
+          "ag": 3,
+          "regulation": [
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "stage": "SF",
+        "date": "2026-04-24",
+        "home": "a71a48c068710bbade8c",
+        "away": "ddb2bfc6440d2370e411",
+        "score": {
+          "hg": 2,
+          "ag": 3
+        }
+      },
+      {
+        "stage": "final",
+        "date": "2026-04-30",
+        "home": "704a059f4929db8ec8e7",
+        "away": "ddb2bfc6440d2370e411",
+        "score": {
+          "hg": 2,
+          "ag": 1
+        }
+      }
+    ],
+    "champion": "704a059f4929db8ec8e7"
+  }
+}

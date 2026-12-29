@@ -78,8 +78,8 @@ try{
     console.log('PASS',start,'CAF reviewed fields, cup seeding, rollover, no invented history, qualification standings and save replay')
   }
   assert(generatedEntries(jan,true).some(e=>e.competition==='EGY.Cup'))
-  assert(!generatedEntries(jul,true).some(e=>e.competition==='EGY.Cup'))
-  assert(!resolveSelection({'EGY.1':'background'},jul)['EGY.Cup'])
+  assert(generatedEntries(jul,true).some(e=>e.competition==='EGY.Cup'))
+  assert.equal(resolveSelection({'EGY.1':'background'},jul)['EGY.Cup'],'background')
   const egyptSelection=resolveSelection({'EGY.Cup':'detailed'},jan)
   const egyptPacks=await db.load(jan,egyptSelection)
   const egyptInitial=create(egyptPacks,73,egyptSelection,opts)
@@ -154,7 +154,7 @@ try{
   console.log('PASS South Africa both second tiers, all dated provincial feeder pools, two-way national exchange and July hold')
   for(const [host,champ,count] of [['EGY','70f4030d7eb6ccd441a9',4],['TUN','500532becce9d0aaf3f8',1],['TAN','ea933b75fce100270efd',1]]){
     const code=host+'.Supercup'
-    assert(generatedEntries(jan,true).some(e=>e.competition===code));assert(!generatedEntries(jul,true).some(e=>e.competition===code))
+    assert(generatedEntries(jan,true).some(e=>e.competition===code));assert.equal(generatedEntries(jul,true).some(e=>e.competition===code),host==='TUN')
     const settings=resolveSelection({[code]:'detailed'},jan)
     const initial=create(await db.load(jan,settings),73,settings,opts),end=apply(initial,{type:'advance',through:'2027-06-30'})
     const opening=ed(end,code,'2025-26')
@@ -174,7 +174,7 @@ try{
     assert.deepEqual(['R32','R16','QF','SF','final'].map(s=>cup.fixtures.filter(f=>f.stage===s).length),[16,8,4,2,1])
     assert.equal(cup.fixtures.filter(f=>f.source==='historical').length,10)
     assert(cup.fixtures.filter(f=>['R32','R16'].includes(f.stage)).every(f=>f.directKicks))
-    assert(ed(end,'GHA.Cup','2026-27').deferred&&!resolveSelection({'GHA.1':'background'},jul)['GHA.Cup'])
+    assert(ed(end,'GHA.Cup','2026-27').deferred&&resolveSelection({'GHA.1':'background'},jul)['GHA.Cup']==='background')
     clubEngine.validate(JSON.parse(JSON.stringify(end)),end.start,end.settings)
     assert.deepEqual(apply(apply(initial,{type:'advance',through:'2026-06-30'}),{type:'advance',through:'2027-06-30'}).editions,end.editions)
   }
@@ -188,7 +188,7 @@ try{
     const end=apply(initial,{type:'advance',through:'2027-06-30'}),cup=ed(end,'ALG.Cup','2025-26')
     assert(cup.complete&&cup.champion)
     assert.deepEqual(['R64','R32','R16','QF','SF','final'].map(s=>cup.fixtures.filter(f=>f.stage===s).length),[32,16,8,4,2,1])
-    assert(ed(end,'ALG.Cup','2026-27').deferred&&!resolveSelection({'ALG.1':'background'},jul)['ALG.Cup'])
+    assert(ed(end,'ALG.Cup','2026-27').deferred&&resolveSelection({'ALG.1':'background'},jul)['ALG.Cup']==='background')
     clubEngine.validate(JSON.parse(JSON.stringify(end)),end.start,end.settings)
     assert.deepEqual(apply(apply(initial,{type:'advance',through:'2026-06-30'}),{type:'advance',through:'2027-06-30'}).editions,end.editions)
   }

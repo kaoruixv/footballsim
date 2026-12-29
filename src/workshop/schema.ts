@@ -115,7 +115,10 @@ const reserveVersions=Object.fromEntries(Object.entries(preRegistryVersions)
   .flatMap(([version,label])=>['reserves-v1','reserves-v2'].map(policy=>
     [version.replace('-selective-v9-', '-selective-v9-'+policy+'-'),label+' · '+policy])))
 const combinedVersions={...preRegistryVersions,...reserveVersions}
-const registryVersions=Object.fromEntries(Object.entries(combinedVersions).map(([version,label])=>[version+'-registry-v1',label+' · R3 competition registry']))
+const registryVersions=Object.fromEntries(Object.entries(combinedVersions).flatMap(([version,label])=>[
+  [version+'-registry-v1',label+' · R3 competition registry'],
+  [version+'-registry-v2',label+' · 1.6 domestic cups']
+]))
 // Global competitions pin a distinct, current linked UEFA engine version.
 const globalVersions=Object.fromEntries(Object.entries({...combinedVersions,...registryVersions})
   .filter(([version])=>/^club-c45\.5(?:-real1)?-/.test(version)&&version.includes('-linked-v1'))

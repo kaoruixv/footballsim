@@ -1,3 +1,4 @@
+import type {Edition} from '../types'
 import type {Calendar} from '../calendar'
 import type {Access} from './continental'
 
@@ -30,11 +31,39 @@ export function southPlan(cal:Calendar,scenario:SouthScenario,competition:'CONM.
       source:live?id+'/'+previous:'db150/88cf9287/'+id+' projected'})
     const major=association==='ARG'||association==='BRA'
     const count=lib?(association==='BRA'?7:major?6:4):major?6:4
+    const knockout=lib&&association==='BRA'&&cal.input.settings['BRA.Cup']&&
+      cal.editions.some(e=>e.competition==='BRA.Cup'&&e.season===previous&&!e.deferred)
     for(let rank=1;rank<=count;rank++){
       const stage=!lib?(major?'direct':'first'):rank<=(major?5:2)?'group_stage_direct':
         !major&&rank===4&&!['CHI','COL'].includes(association)?'phase_1':'phase_2'
-      plan.slots.push({pool:id,stage,rank,source:(live?'Domestic allocation ':'Projected league allocation ')+rank,passDown:true})
+      plan.slots.push({pool:id,stage,rank,source:knockout?'Série A / Copa do Brasil sporting order '+rank:(live?'Domestic allocation ':'Projected league allocation ')+rank,passDown:true})
     }
   }
   return plan
+}
+
+// CBF 2026 competition regulations, article 4. The frozen seven Brazilian
+// slots include five direct places. The cup supplies one direct and one
+// preliminary berth. A duplicate right returns to the league.
+export function brazilAccess(league:Edition,cup:Edition,editions:Edition[],cutoff:string){
+  const final=cup.fixtures.at(-1)
+  if(!cup.complete||cup.deferred||!cup.champion||!final||final.stage!=='final'||final.winner!==cup.champion||
+    ![final.home,final.away].includes(cup.champion)||Object.keys(cup.clubs).length!==16||
+    cup.fixtures.length!==29||cup.fixtures.some(f=>!f.score||!f.counts||f.date>=cutoff))return
+  const runner=final.home===cup.champion?final.away:final.home
+  const relegated=new Set(league.movements.filter(m=>m.kind==='relegation').map(m=>m.club))
+  const promoted=editions.find(e=>e.competition==='BRA.2'&&e.season===league.season&&e.complete)
+    ?.movements.filter(m=>m.kind==='promotion'&&m.target==='BRA.1').map(m=>m.club)??[]
+  const next=editions.find(e=>e.competition==='BRA.1'&&Number(e.season)===Number(league.season)+1)
+  const order=league.table?.map(r=>r.club)??[]
+  const eligible=new Set(next?Object.keys(next.clubs):[...order.filter(id=>!relegated.has(id)),...promoted])
+  const holders=editions.filter(e=>['CONM.lib','CONM.sud'].includes(e.competition)&&e.season===cup.season&&e.complete)
+    .map(e=>e.champion)
+  const field=order.filter(id=>eligible.has(id)&&!holders.includes(id))
+  if(field.length<7)return
+  const direct=field.slice(0,4)
+  const finalists=[cup.champion,runner].filter(id=>eligible.has(id)&&!holders.includes(id)&&!direct.includes(id))
+  if(finalists[0])direct.push(finalists[0])
+  for(const id of field)if(direct.length<5&&!direct.includes(id))direct.push(id)
+  return [...new Set([...direct,...finalists,...field])]
 }

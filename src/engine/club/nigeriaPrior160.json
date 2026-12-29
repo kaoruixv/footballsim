@@ -1,0 +1,534 @@
+{
+  "clubs": {
+    "3b1b7751fbe4d0bbf67c": {
+      "id": "3b1b7751fbe4d0bbf67c",
+      "association": "NGA",
+      "name": "El-Kanemi Warriors FC (Maiduguri)",
+      "elo": null
+    },
+    "a7a4e4c06498260b6e96": {
+      "id": "a7a4e4c06498260b6e96",
+      "association": "NGA",
+      "name": "Enyimba FC (Aba)",
+      "elo": null
+    },
+    "c54a08b5362ebfe3eadf": {
+      "id": "c54a08b5362ebfe3eadf",
+      "association": "NGA",
+      "name": "Abakaliki FC (Abakaliki)",
+      "elo": null
+    },
+    "4f34b6d9cd9eaecf475e": {
+      "id": "4f34b6d9cd9eaecf475e",
+      "association": "NGA",
+      "name": "Katsina United FC",
+      "elo": null
+    },
+    "65b5425becb138d9fca4": {
+      "id": "65b5425becb138d9fca4",
+      "association": "NGA",
+      "name": "Nasarawa United FC (Lafia)",
+      "elo": null
+    },
+    "547fc217b9ecd22677a7": {
+      "id": "547fc217b9ecd22677a7",
+      "association": "NGA",
+      "name": "Ijele FC",
+      "elo": null
+    },
+    "c0d1463ed791d46bf924": {
+      "id": "c0d1463ed791d46bf924",
+      "association": "NGA",
+      "name": "Bayelsa United FC (Yenagoa)",
+      "elo": null
+    },
+    "4d722eb91532a27f3741": {
+      "id": "4d722eb91532a27f3741",
+      "association": "NGA",
+      "name": "FC Basira (Lafia)",
+      "elo": null
+    },
+    "0abfb95829aa58a865c7": {
+      "id": "0abfb95829aa58a865c7",
+      "association": "NGA",
+      "name": "Warri Wolves FC",
+      "elo": null
+    },
+    "20601e070fb343694e86": {
+      "id": "20601e070fb343694e86",
+      "association": "NGA",
+      "name": "3SC Shooting Stars (Ibadan)",
+      "elo": null
+    },
+    "e680cfa0980a8eaa299a": {
+      "id": "e680cfa0980a8eaa299a",
+      "association": "NGA",
+      "name": "Wikki Tourists FC (Bauchi)",
+      "elo": null
+    },
+    "c6aee11fa59bc4a5fd77": {
+      "id": "c6aee11fa59bc4a5fd77",
+      "association": "NGA",
+      "name": "Rovers FC (Calabar)",
+      "elo": null
+    },
+    "8f5a43ca9b6c08ebe264": {
+      "id": "8f5a43ca9b6c08ebe264",
+      "association": "NGA",
+      "name": "Ikorodu City FC (Lagos)",
+      "elo": null
+    },
+    "341c229dc88bb14d3095": {
+      "id": "341c229dc88bb14d3095",
+      "association": "NGA",
+      "name": "Crown FC (Ogbomosho)",
+      "elo": null
+    },
+    "fa998e41667f36cc3405": {
+      "id": "fa998e41667f36cc3405",
+      "association": "NGA",
+      "name": "Beyond Limits FA (Ikenne)",
+      "elo": null
+    },
+    "ab614f448e4ee6d891bb": {
+      "id": "ab614f448e4ee6d891bb",
+      "association": "NGA",
+      "name": "Rivers United",
+      "elo": null
+    },
+    "8c3d1f2bd6b7ff493678": {
+      "id": "8c3d1f2bd6b7ff493678",
+      "association": "NGA",
+      "name": "Mighty Jets Feeder",
+      "elo": null
+    },
+    "f1ef8439e610af775973": {
+      "id": "f1ef8439e610af775973",
+      "association": "NGA",
+      "name": "Akwa United (Uyo)",
+      "elo": null
+    },
+    "0b1e0405ee199e75ee91": {
+      "id": "0b1e0405ee199e75ee91",
+      "association": "NGA",
+      "name": "Inter Lagos FC",
+      "elo": null
+    },
+    "87dfa6345363c961f597": {
+      "id": "87dfa6345363c961f597",
+      "association": "NGA",
+      "name": "Junior Danburam FC",
+      "elo": null
+    },
+    "8d1c1f8d5eac1f3e6c8d": {
+      "id": "8d1c1f8d5eac1f3e6c8d",
+      "association": "NGA",
+      "name": "Lobi Stars FC (Makurdi)",
+      "elo": null
+    },
+    "000b7be5f36cb6518a74": {
+      "id": "000b7be5f36cb6518a74",
+      "association": "NGA",
+      "name": "Solution FC (Awka)",
+      "elo": null
+    },
+    "73571f239d9c302ddf07": {
+      "id": "73571f239d9c302ddf07",
+      "association": "NGA",
+      "name": "Kwara United FC (Ilorin)",
+      "elo": null
+    },
+    "f3c39d9a5a18252a75d6": {
+      "id": "f3c39d9a5a18252a75d6",
+      "association": "NGA",
+      "name": "Gombe United FC (Gombe)",
+      "elo": null
+    },
+    "138e1c80ce616f78f0ae": {
+      "id": "138e1c80ce616f78f0ae",
+      "association": "NGA",
+      "name": "Sunshine Stars FC (Akure)",
+      "elo": null
+    },
+    "30a9467784fd9d7aca2c": {
+      "id": "30a9467784fd9d7aca2c",
+      "association": "NGA",
+      "name": "Plateau United FC (Jos)",
+      "elo": null
+    },
+    "07e9a5c3dd02f73701a2": {
+      "id": "07e9a5c3dd02f73701a2",
+      "association": "NGA",
+      "name": "Osun United (Osogbo)",
+      "elo": null
+    },
+    "aede6bf3613a1ae231e1": {
+      "id": "aede6bf3613a1ae231e1",
+      "association": "NGA",
+      "name": "E-World FC",
+      "elo": null
+    },
+    "3e9754747c16b9a1ef1d": {
+      "id": "3e9754747c16b9a1ef1d",
+      "association": "NGA",
+      "name": "Bendel Insurance FC (Benin City)",
+      "elo": null
+    },
+    "89492acb24fd11c2a0bb": {
+      "id": "89492acb24fd11c2a0bb",
+      "association": "NGA",
+      "name": "Adamawa United FC (Yola)",
+      "elo": null
+    },
+    "dd353e765108fa6a80a2": {
+      "id": "dd353e765108fa6a80a2",
+      "association": "NGA",
+      "name": "Heartland FC (Owerri)",
+      "elo": null
+    },
+    "12237ccf4d05a874e7f5": {
+      "id": "12237ccf4d05a874e7f5",
+      "association": "NGA",
+      "name": "Rangers International FC (Enugu)",
+      "elo": null
+    }
+  },
+  "archive": [
+    {
+      "home": "3b1b7751fbe4d0bbf67c",
+      "away": "a7a4e4c06498260b6e96",
+      "stage": "R32",
+      "date": "2025-04-02",
+      "score": {
+        "hg": 0,
+        "ag": 1
+      }
+    },
+    {
+      "home": "c54a08b5362ebfe3eadf",
+      "away": "4f34b6d9cd9eaecf475e",
+      "stage": "R32",
+      "date": "2025-04-02",
+      "score": {
+        "hg": 0,
+        "ag": 0,
+        "kicks": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "home": "65b5425becb138d9fca4",
+      "away": "547fc217b9ecd22677a7",
+      "stage": "R32",
+      "date": "2025-04-02",
+      "score": {
+        "hg": 5,
+        "ag": 0
+      }
+    },
+    {
+      "home": "c0d1463ed791d46bf924",
+      "away": "4d722eb91532a27f3741",
+      "stage": "R32",
+      "date": "2025-04-02",
+      "score": {
+        "hg": 2,
+        "ag": 0
+      }
+    },
+    {
+      "home": "e680cfa0980a8eaa299a",
+      "away": "c6aee11fa59bc4a5fd77",
+      "stage": "R32",
+      "date": "2025-04-02",
+      "score": {
+        "hg": 1,
+        "ag": 0
+      }
+    },
+    {
+      "home": "8f5a43ca9b6c08ebe264",
+      "away": "341c229dc88bb14d3095",
+      "stage": "R32",
+      "date": "2025-04-02",
+      "score": {
+        "hg": 3,
+        "ag": 1
+      }
+    },
+    {
+      "home": "fa998e41667f36cc3405",
+      "away": "ab614f448e4ee6d891bb",
+      "stage": "R32",
+      "date": "2025-04-02",
+      "score": {
+        "hg": 2,
+        "ag": 1
+      }
+    },
+    {
+      "home": "8c3d1f2bd6b7ff493678",
+      "away": "f1ef8439e610af775973",
+      "stage": "R32",
+      "date": "2025-04-02",
+      "score": {
+        "hg": 0,
+        "ag": 2
+      }
+    },
+    {
+      "home": "8d1c1f8d5eac1f3e6c8d",
+      "away": "000b7be5f36cb6518a74",
+      "stage": "R32",
+      "date": "2025-04-02",
+      "score": {
+        "hg": 1,
+        "ag": 2
+      }
+    },
+    {
+      "home": "73571f239d9c302ddf07",
+      "away": "f3c39d9a5a18252a75d6",
+      "stage": "R32",
+      "date": "2025-04-02",
+      "score": {
+        "hg": 1,
+        "ag": 0
+      }
+    },
+    {
+      "home": "138e1c80ce616f78f0ae",
+      "away": "30a9467784fd9d7aca2c",
+      "stage": "R32",
+      "date": "2025-04-02",
+      "score": {
+        "hg": 0,
+        "ag": 1
+      }
+    },
+    {
+      "home": "07e9a5c3dd02f73701a2",
+      "away": "aede6bf3613a1ae231e1",
+      "stage": "R32",
+      "date": "2025-04-02",
+      "score": {
+        "hg": 1,
+        "ag": 1,
+        "kicks": [
+          4,
+          2
+        ]
+      }
+    },
+    {
+      "home": "3e9754747c16b9a1ef1d",
+      "away": "89492acb24fd11c2a0bb",
+      "stage": "R32",
+      "date": "2025-04-02",
+      "score": {
+        "hg": 3,
+        "ag": 0
+      }
+    },
+    {
+      "home": "dd353e765108fa6a80a2",
+      "away": "12237ccf4d05a874e7f5",
+      "stage": "R32",
+      "date": "2025-04-02",
+      "score": {
+        "hg": 1,
+        "ag": 1,
+        "kicks": [
+          3,
+          5
+        ]
+      }
+    },
+    {
+      "home": "a7a4e4c06498260b6e96",
+      "away": "c54a08b5362ebfe3eadf",
+      "stage": "R16",
+      "date": "2025-04-16",
+      "score": {
+        "hg": 0,
+        "ag": 2
+      }
+    },
+    {
+      "home": "65b5425becb138d9fca4",
+      "away": "c0d1463ed791d46bf924",
+      "stage": "R16",
+      "date": "2025-04-16",
+      "score": {
+        "hg": 1,
+        "ag": 1,
+        "kicks": [
+          5,
+          3
+        ]
+      }
+    },
+    {
+      "home": "0abfb95829aa58a865c7",
+      "away": "e680cfa0980a8eaa299a",
+      "stage": "R16",
+      "date": "2025-04-16",
+      "score": {
+        "hg": 1,
+        "ag": 1,
+        "kicks": [
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "home": "8f5a43ca9b6c08ebe264",
+      "away": "fa998e41667f36cc3405",
+      "stage": "R16",
+      "date": "2025-04-16",
+      "score": {
+        "hg": 2,
+        "ag": 0
+      }
+    },
+    {
+      "home": "f1ef8439e610af775973",
+      "away": "0b1e0405ee199e75ee91",
+      "stage": "R16",
+      "date": "2025-04-16",
+      "score": {
+        "hg": 1,
+        "ag": 0
+      }
+    },
+    {
+      "home": "000b7be5f36cb6518a74",
+      "away": "73571f239d9c302ddf07",
+      "stage": "R16",
+      "date": "2025-04-16",
+      "score": {
+        "hg": 0,
+        "ag": 3
+      }
+    },
+    {
+      "home": "30a9467784fd9d7aca2c",
+      "away": "07e9a5c3dd02f73701a2",
+      "stage": "R16",
+      "date": "2025-04-16",
+      "score": {
+        "hg": 2,
+        "ag": 1
+      }
+    },
+    {
+      "home": "3e9754747c16b9a1ef1d",
+      "away": "12237ccf4d05a874e7f5",
+      "stage": "R16",
+      "date": "2025-04-16",
+      "score": {
+        "hg": 0,
+        "ag": 1
+      }
+    },
+    {
+      "home": "c54a08b5362ebfe3eadf",
+      "away": "65b5425becb138d9fca4",
+      "stage": "QF",
+      "date": "2025-05-03",
+      "score": {
+        "hg": 1,
+        "ag": 1,
+        "kicks": [
+          5,
+          4
+        ]
+      }
+    },
+    {
+      "home": "e680cfa0980a8eaa299a",
+      "away": "8f5a43ca9b6c08ebe264",
+      "stage": "QF",
+      "date": "2025-05-03",
+      "score": {
+        "hg": 0,
+        "ag": 1
+      }
+    },
+    {
+      "home": "f1ef8439e610af775973",
+      "away": "73571f239d9c302ddf07",
+      "stage": "QF",
+      "date": "2025-05-03",
+      "score": {
+        "hg": 2,
+        "ag": 2,
+        "kicks": [
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "home": "30a9467784fd9d7aca2c",
+      "away": "12237ccf4d05a874e7f5",
+      "stage": "QF",
+      "date": "2025-05-03",
+      "score": {
+        "hg": 0,
+        "ag": 1
+      }
+    },
+    {
+      "home": "c54a08b5362ebfe3eadf",
+      "away": "8f5a43ca9b6c08ebe264",
+      "stage": "SF",
+      "date": "2025-05-21",
+      "score": {
+        "hg": 0,
+        "ag": 0,
+        "kicks": [
+          5,
+          4
+        ]
+      }
+    },
+    {
+      "home": "73571f239d9c302ddf07",
+      "away": "12237ccf4d05a874e7f5",
+      "stage": "SF",
+      "date": "2025-05-21",
+      "score": {
+        "hg": 1,
+        "ag": 0
+      }
+    },
+    {
+      "home": "c54a08b5362ebfe3eadf",
+      "away": "73571f239d9c302ddf07",
+      "stage": "final",
+      "date": "2025-06-28",
+      "score": {
+        "hg": 0,
+        "ag": 0,
+        "kicks": [
+          3,
+          4
+        ]
+      }
+    }
+  ],
+  "byes": [
+    {
+      "winner": "0abfb95829aa58a865c7",
+      "loser": "20601e070fb343694e86"
+    },
+    {
+      "winner": "0b1e0405ee199e75ee91",
+      "loser": "87dfa6345363c961f597"
+    }
+  ]
+}

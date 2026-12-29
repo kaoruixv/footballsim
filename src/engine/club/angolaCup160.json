@@ -1,0 +1,926 @@
+{
+  "clubs": {
+    "3f399fc7a64c6f652df8": {
+      "id": "3f399fc7a64c6f652df8",
+      "name": "ASA de Luanda",
+      "association": "ANG",
+      "elo": null
+    },
+    "2520a7f6810778bd01aa": {
+      "id": "2520a7f6810778bd01aa",
+      "name": "Sport Cabinda e Benfica",
+      "association": "ANG",
+      "elo": null
+    },
+    "8c21c80bb602b3b93683": {
+      "id": "8c21c80bb602b3b93683",
+      "name": "Kinkoxi FC do Soyo",
+      "association": "ANG",
+      "elo": null
+    },
+    "222702ec7db360bfca58": {
+      "id": "222702ec7db360bfca58",
+      "name": "Cimac Futebol Clube",
+      "association": "ANG",
+      "elo": null
+    },
+    "daedfcca5016c3b02c79": {
+      "id": "daedfcca5016c3b02c79",
+      "name": "Pombos Unidos Futebol Clube do Negage",
+      "association": "ANG",
+      "elo": null
+    },
+    "25bd63287309d4a165e0": {
+      "id": "25bd63287309d4a165e0",
+      "name": "RSD Guelson FC",
+      "association": "ANG",
+      "elo": null
+    },
+    "a80a95da55f2226fae32": {
+      "id": "a80a95da55f2226fae32",
+      "name": "Britan FC",
+      "association": "ANG",
+      "elo": null
+    },
+    "9bffc5f1c2c31c36637c": {
+      "id": "9bffc5f1c2c31c36637c",
+      "name": "Sporting de Luanda",
+      "association": "ANG",
+      "elo": null
+    },
+    "bd037b547993f62ebbfd": {
+      "id": "bd037b547993f62ebbfd",
+      "name": "Nacional de Benguela",
+      "association": "ANG",
+      "elo": null
+    },
+    "70944904c744ba9ff020": {
+      "id": "70944904c744ba9ff020",
+      "name": "Clube Naval de Porto Amboim",
+      "association": "ANG",
+      "elo": null
+    },
+    "b3b1efef099e2a7218b3": {
+      "id": "b3b1efef099e2a7218b3",
+      "name": "Clube Desportivo do Cacolo",
+      "association": "ANG",
+      "elo": null
+    },
+    "24b7698d664ec9b4a7cd": {
+      "id": "24b7698d664ec9b4a7cd",
+      "name": "Futebol Clube Jovens de Hoje",
+      "association": "ANG",
+      "elo": null
+    },
+    "040f6e34e445b983fdb1": {
+      "id": "040f6e34e445b983fdb1",
+      "name": "JGM (Huambo)",
+      "association": "ANG",
+      "elo": null
+    },
+    "e97417fc298cb7cad3fe": {
+      "id": "e97417fc298cb7cad3fe",
+      "name": "Recreativo da Caíla",
+      "association": "ANG",
+      "elo": null
+    },
+    "b3ae4d6cae32ae328a07": {
+      "id": "b3ae4d6cae32ae328a07",
+      "name": "Associação dos Flamingos da Caponte",
+      "association": "ANG",
+      "elo": null
+    },
+    "22c672889668dc6db4aa": {
+      "id": "22c672889668dc6db4aa",
+      "name": "Futebol Clube Almeida Comercial",
+      "association": "ANG",
+      "elo": null
+    },
+    "0b3de65eeb6f30d6dedb": {
+      "id": "0b3de65eeb6f30d6dedb",
+      "name": "Sporting de Benguela",
+      "association": "ANG",
+      "elo": null
+    },
+    "3233b4e12908e4f17cbf": {
+      "id": "3233b4e12908e4f17cbf",
+      "name": "Academia Desportiva VGC do Moxico",
+      "association": "ANG",
+      "elo": null
+    },
+    "631e9f628b16b5353655": {
+      "id": "631e9f628b16b5353655",
+      "name": "Redonda FC",
+      "association": "ANG",
+      "elo": null
+    },
+    "fbf9025e0d53843d7442": {
+      "id": "fbf9025e0d53843d7442",
+      "name": "Desportivo da Huíla",
+      "association": "ANG",
+      "elo": null
+    },
+    "58311d94d519d5ce61dd": {
+      "id": "58311d94d519d5ce61dd",
+      "name": "Carmona SC",
+      "association": "ANG",
+      "elo": null
+    },
+    "35ea3a7d6849d9fdf198": {
+      "id": "35ea3a7d6849d9fdf198",
+      "name": "Sagrada Esperança",
+      "association": "ANG",
+      "elo": null
+    },
+    "0a55cafd423136bfbe80": {
+      "id": "0a55cafd423136bfbe80",
+      "name": "GD Escolinha Isaac",
+      "association": "ANG",
+      "elo": null
+    },
+    "e0e1ea6c6b5e1fd91186": {
+      "id": "e0e1ea6c6b5e1fd91186",
+      "name": "CD São Salvador",
+      "association": "ANG",
+      "elo": null
+    },
+    "df8a21c36ac1186b4abc": {
+      "id": "df8a21c36ac1186b4abc",
+      "name": "Académica do Lobito",
+      "association": "ANG",
+      "elo": null
+    },
+    "982706e7b74ec94af4c4": {
+      "id": "982706e7b74ec94af4c4",
+      "name": "Interclube de Luanda",
+      "association": "ANG",
+      "elo": null
+    },
+    "6232e3872174c6a35c4f": {
+      "id": "6232e3872174c6a35c4f",
+      "name": "Bravos do Maquis",
+      "association": "ANG",
+      "elo": null
+    },
+    "350e7d2323c4c637ebc1": {
+      "id": "350e7d2323c4c637ebc1",
+      "name": "Kabuscorp SC",
+      "association": "ANG",
+      "elo": null
+    },
+    "ec4090ecac90df285b30": {
+      "id": "ec4090ecac90df285b30",
+      "name": "1º de Maio Benguela",
+      "association": "ANG",
+      "elo": null
+    },
+    "954344840727f0dffa26": {
+      "id": "954344840727f0dffa26",
+      "name": "1º de Agosto",
+      "association": "ANG",
+      "elo": null
+    },
+    "4d2a924f4364459d1628": {
+      "id": "4d2a924f4364459d1628",
+      "name": "Desportivo da Lunda-Sul",
+      "association": "ANG",
+      "elo": null
+    },
+    "7b5602fdc026a8cf2081": {
+      "id": "7b5602fdc026a8cf2081",
+      "name": "Wiliete SC",
+      "association": "ANG",
+      "elo": null
+    },
+    "dc2cd8b602288dc0e404": {
+      "id": "dc2cd8b602288dc0e404",
+      "name": "Petro de Luanda",
+      "association": "ANG",
+      "elo": null
+    },
+    "70de385724725c3df822": {
+      "id": "70de385724725c3df822",
+      "name": "Escola de Formação Sinergia da Lunda-Sul",
+      "association": "ANG",
+      "elo": null
+    },
+    "ef012cbee402c429a34a": {
+      "id": "ef012cbee402c429a34a",
+      "name": "GD 17 de Maio de Benguela",
+      "association": "ANG",
+      "elo": null
+    },
+    "31007104b8bf5b6e2288": {
+      "id": "31007104b8bf5b6e2288",
+      "name": "FC Cabinda",
+      "association": "ANG",
+      "elo": null
+    },
+    "c6030d99b3a605d33d6a": {
+      "id": "c6030d99b3a605d33d6a",
+      "name": "Ambaca FC",
+      "association": "ANG",
+      "elo": null
+    },
+    "b4dd1a9dddb203b66655": {
+      "id": "b4dd1a9dddb203b66655",
+      "name": "Recreativo do Quela",
+      "association": "ANG",
+      "elo": null
+    },
+    "cd57d0fee48c153b5e14": {
+      "id": "cd57d0fee48c153b5e14",
+      "name": "Marítimo de Benguela",
+      "association": "ANG",
+      "elo": null
+    },
+    "6dd36ca173c4e618ecb4": {
+      "id": "6dd36ca173c4e618ecb4",
+      "name": "FC Luanda",
+      "association": "ANG",
+      "elo": null
+    },
+    "18c18a30111bdb0da387": {
+      "id": "18c18a30111bdb0da387",
+      "name": "Samba SC do Dande",
+      "association": "ANG",
+      "elo": null
+    },
+    "adf94fda75f0f1469b90": {
+      "id": "adf94fda75f0f1469b90",
+      "name": "Nedji AFC de Luanda",
+      "association": "ANG",
+      "elo": null
+    }
+  },
+  "archive25": [
+    {
+      "stage": "Preliminary",
+      "date": "2025-03-26",
+      "home": "3f399fc7a64c6f652df8",
+      "away": "2520a7f6810778bd01aa",
+      "score": {
+        "hg": 1,
+        "ag": 0
+      }
+    },
+    {
+      "stage": "Preliminary",
+      "date": "2025-03-26",
+      "home": "8c21c80bb602b3b93683",
+      "away": "222702ec7db360bfca58",
+      "score": {
+        "hg": 1,
+        "ag": 0
+      }
+    },
+    {
+      "stage": "Preliminary",
+      "date": "2025-03-26",
+      "home": "daedfcca5016c3b02c79",
+      "away": "25bd63287309d4a165e0",
+      "score": {
+        "hg": 2,
+        "ag": 5
+      }
+    },
+    {
+      "stage": "Preliminary",
+      "date": "2025-03-26",
+      "home": "bd037b547993f62ebbfd",
+      "away": "70944904c744ba9ff020",
+      "score": {
+        "hg": 5,
+        "ag": 3
+      }
+    },
+    {
+      "stage": "Preliminary",
+      "date": "2025-03-26",
+      "home": "b3b1efef099e2a7218b3",
+      "away": "24b7698d664ec9b4a7cd",
+      "score": {
+        "hg": 1,
+        "ag": 0
+      }
+    },
+    {
+      "stage": "Preliminary",
+      "date": "2025-03-26",
+      "home": "040f6e34e445b983fdb1",
+      "away": "e97417fc298cb7cad3fe",
+      "score": {
+        "hg": 0,
+        "ag": 1
+      }
+    },
+    {
+      "stage": "Preliminary",
+      "date": "2025-03-26",
+      "home": "b3ae4d6cae32ae328a07",
+      "away": "22c672889668dc6db4aa",
+      "score": {
+        "hg": 1,
+        "ag": 0
+      }
+    },
+    {
+      "stage": "Preliminary",
+      "date": "2025-03-27",
+      "home": "a80a95da55f2226fae32",
+      "away": "9bffc5f1c2c31c36637c",
+      "score": {
+        "hg": 0,
+        "ag": 3
+      }
+    },
+    {
+      "stage": "Preliminary",
+      "date": "2025-03-27",
+      "home": "0b3de65eeb6f30d6dedb",
+      "away": "3233b4e12908e4f17cbf",
+      "score": {
+        "hg": 13,
+        "ag": 1
+      }
+    },
+    {
+      "stage": "R1",
+      "date": "2025-04-02",
+      "home": "b3b1efef099e2a7218b3",
+      "away": "631e9f628b16b5353655",
+      "score": {
+        "hg": 0,
+        "ag": 2
+      }
+    },
+    {
+      "stage": "R1",
+      "date": "2025-04-02",
+      "home": "25bd63287309d4a165e0",
+      "away": "fbf9025e0d53843d7442",
+      "score": {
+        "hg": 0,
+        "ag": 0,
+        "kicks": [
+          5,
+          3
+        ]
+      }
+    },
+    {
+      "stage": "R1",
+      "date": "2025-04-02",
+      "home": "3f399fc7a64c6f652df8",
+      "away": "58311d94d519d5ce61dd",
+      "score": {
+        "hg": 0,
+        "ag": 1
+      }
+    },
+    {
+      "stage": "R1",
+      "date": "2025-04-02",
+      "home": "8c21c80bb602b3b93683",
+      "away": "35ea3a7d6849d9fdf198",
+      "score": {
+        "hg": 0,
+        "ag": 3
+      }
+    },
+    {
+      "stage": "R1",
+      "date": "2025-04-02",
+      "home": "0b3de65eeb6f30d6dedb",
+      "away": "0a55cafd423136bfbe80",
+      "score": {
+        "hg": 0,
+        "ag": 1
+      }
+    },
+    {
+      "stage": "R1",
+      "date": "2025-04-02",
+      "home": "e97417fc298cb7cad3fe",
+      "away": "e0e1ea6c6b5e1fd91186",
+      "score": {
+        "hg": 0,
+        "ag": 3
+      }
+    },
+    {
+      "stage": "R1",
+      "date": "2025-04-02",
+      "home": "bd037b547993f62ebbfd",
+      "away": "df8a21c36ac1186b4abc",
+      "score": {
+        "hg": 0,
+        "ag": 0,
+        "kicks": [
+          4,
+          2
+        ]
+      }
+    },
+    {
+      "stage": "R1",
+      "date": "2025-04-03",
+      "home": "9bffc5f1c2c31c36637c",
+      "away": "b3ae4d6cae32ae328a07",
+      "score": {
+        "hg": 2,
+        "ag": 0
+      }
+    },
+    {
+      "stage": "R16",
+      "date": "2025-04-16",
+      "home": "35ea3a7d6849d9fdf198",
+      "away": "982706e7b74ec94af4c4",
+      "score": {
+        "hg": 1,
+        "ag": 0
+      }
+    },
+    {
+      "stage": "R16",
+      "date": "2025-04-16",
+      "home": "bd037b547993f62ebbfd",
+      "away": "6232e3872174c6a35c4f",
+      "score": {
+        "hg": 1,
+        "ag": 2
+      }
+    },
+    {
+      "stage": "R16",
+      "date": "2025-04-16",
+      "home": "0a55cafd423136bfbe80",
+      "away": "350e7d2323c4c637ebc1",
+      "score": {
+        "hg": 2,
+        "ag": 3
+      }
+    },
+    {
+      "stage": "R16",
+      "date": "2025-04-16",
+      "home": "25bd63287309d4a165e0",
+      "away": "ec4090ecac90df285b30",
+      "score": {
+        "hg": 1,
+        "ag": 2
+      }
+    },
+    {
+      "stage": "R16",
+      "date": "2025-04-16",
+      "home": "58311d94d519d5ce61dd",
+      "away": "954344840727f0dffa26",
+      "score": {
+        "hg": 1,
+        "ag": 4
+      }
+    },
+    {
+      "stage": "R16",
+      "date": "2025-04-16",
+      "home": "9bffc5f1c2c31c36637c",
+      "away": "4d2a924f4364459d1628",
+      "score": {
+        "hg": 0,
+        "ag": 0,
+        "kicks": [
+          5,
+          4
+        ]
+      }
+    },
+    {
+      "stage": "R16",
+      "date": "2025-04-16",
+      "home": "e0e1ea6c6b5e1fd91186",
+      "away": "7b5602fdc026a8cf2081",
+      "score": {
+        "hg": 2,
+        "ag": 0
+      }
+    },
+    {
+      "stage": "R16",
+      "date": "2025-04-16",
+      "home": "631e9f628b16b5353655",
+      "away": "dc2cd8b602288dc0e404",
+      "score": {
+        "hg": 0,
+        "ag": 3
+      }
+    },
+    {
+      "stage": "QF",
+      "date": "2025-04-30",
+      "home": "e0e1ea6c6b5e1fd91186",
+      "away": "9bffc5f1c2c31c36637c",
+      "score": {
+        "hg": 2,
+        "ag": 1
+      }
+    },
+    {
+      "stage": "QF",
+      "date": "2025-04-30",
+      "home": "6232e3872174c6a35c4f",
+      "away": "350e7d2323c4c637ebc1",
+      "score": {
+        "hg": 0,
+        "ag": 2
+      }
+    },
+    {
+      "stage": "QF",
+      "date": "2025-04-30",
+      "home": "954344840727f0dffa26",
+      "away": "ec4090ecac90df285b30",
+      "score": {
+        "hg": 2,
+        "ag": 0
+      }
+    },
+    {
+      "stage": "QF",
+      "date": "2025-04-30",
+      "home": "dc2cd8b602288dc0e404",
+      "away": "35ea3a7d6849d9fdf198",
+      "score": {
+        "hg": 1,
+        "ag": 1,
+        "kicks": [
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "stage": "SF",
+      "date": "2025-05-14",
+      "home": "35ea3a7d6849d9fdf198",
+      "away": "954344840727f0dffa26",
+      "score": {
+        "hg": 0,
+        "ag": 0,
+        "kicks": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "stage": "SF",
+      "date": "2025-05-14",
+      "home": "350e7d2323c4c637ebc1",
+      "away": "e0e1ea6c6b5e1fd91186",
+      "score": {
+        "hg": 0,
+        "ag": 0,
+        "kicks": [
+          4,
+          3
+        ]
+      }
+    },
+    {
+      "stage": "final",
+      "date": "2025-05-31",
+      "home": "350e7d2323c4c637ebc1",
+      "away": "954344840727f0dffa26",
+      "score": {
+        "hg": 1,
+        "ag": 0
+      }
+    }
+  ],
+  "archive26": [
+    {
+      "stage": "Preliminary",
+      "date": "2026-04-01",
+      "home": "70de385724725c3df822",
+      "away": "ef012cbee402c429a34a",
+      "score": {
+        "hg": 3,
+        "ag": 0
+      },
+      "counts": false
+    },
+    {
+      "stage": "Preliminary",
+      "date": "2026-04-01",
+      "home": "0b3de65eeb6f30d6dedb",
+      "away": "e97417fc298cb7cad3fe",
+      "score": {
+        "hg": 1,
+        "ag": 0
+      }
+    },
+    {
+      "stage": "Preliminary",
+      "date": "2026-04-01",
+      "home": "31007104b8bf5b6e2288",
+      "away": "c6030d99b3a605d33d6a",
+      "score": {
+        "hg": 3,
+        "ag": 0
+      },
+      "counts": false
+    },
+    {
+      "stage": "Preliminary",
+      "date": "2026-04-01",
+      "home": "b4dd1a9dddb203b66655",
+      "away": "cd57d0fee48c153b5e14",
+      "score": {
+        "hg": 3,
+        "ag": 0
+      },
+      "counts": false
+    },
+    {
+      "stage": "Preliminary",
+      "date": "2026-04-01",
+      "home": "6dd36ca173c4e618ecb4",
+      "away": "18c18a30111bdb0da387",
+      "score": {
+        "hg": 0,
+        "ag": 1
+      }
+    },
+    {
+      "stage": "R1",
+      "date": "2026-04-14",
+      "home": "adf94fda75f0f1469b90",
+      "away": "0a55cafd423136bfbe80",
+      "score": {
+        "hg": 1,
+        "ag": 1,
+        "kicks": [
+          4,
+          3
+        ]
+      }
+    },
+    {
+      "stage": "R1",
+      "date": "2026-04-15",
+      "home": "bd037b547993f62ebbfd",
+      "away": "25bd63287309d4a165e0",
+      "score": {
+        "hg": 0,
+        "ag": 1
+      }
+    },
+    {
+      "stage": "R1",
+      "date": "2026-04-15",
+      "home": "70de385724725c3df822",
+      "away": "df8a21c36ac1186b4abc",
+      "score": {
+        "hg": 0,
+        "ag": 3
+      },
+      "counts": false
+    },
+    {
+      "stage": "R1",
+      "date": "2026-04-15",
+      "home": "b4dd1a9dddb203b66655",
+      "away": "4d2a924f4364459d1628",
+      "score": {
+        "hg": 0,
+        "ag": 1
+      }
+    },
+    {
+      "stage": "R1",
+      "date": "2026-04-15",
+      "home": "31007104b8bf5b6e2288",
+      "away": "fbf9025e0d53843d7442",
+      "score": {
+        "hg": 0,
+        "ag": 3
+      },
+      "counts": false
+    },
+    {
+      "stage": "R1",
+      "date": "2026-04-15",
+      "home": "18c18a30111bdb0da387",
+      "away": "982706e7b74ec94af4c4",
+      "score": {
+        "hg": 0,
+        "ag": 5
+      }
+    },
+    {
+      "stage": "R1",
+      "date": "2026-04-15",
+      "home": "0b3de65eeb6f30d6dedb",
+      "away": "631e9f628b16b5353655",
+      "score": {
+        "hg": 1,
+        "ag": 1,
+        "kicks": [
+          1,
+          4
+        ]
+      }
+    },
+    {
+      "stage": "R1",
+      "date": "2026-04-16",
+      "home": "3f399fc7a64c6f652df8",
+      "away": "7b5602fdc026a8cf2081",
+      "score": {
+        "hg": 1,
+        "ag": 1,
+        "kicks": [
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "stage": "R16",
+      "date": "2026-04-22",
+      "home": "982706e7b74ec94af4c4",
+      "away": "6232e3872174c6a35c4f",
+      "score": {
+        "hg": 2,
+        "ag": 2,
+        "kicks": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "stage": "R16",
+      "date": "2026-04-22",
+      "home": "25bd63287309d4a165e0",
+      "away": "350e7d2323c4c637ebc1",
+      "score": {
+        "hg": 0,
+        "ag": 3
+      }
+    },
+    {
+      "stage": "R16",
+      "date": "2026-04-22",
+      "home": "631e9f628b16b5353655",
+      "away": "e0e1ea6c6b5e1fd91186",
+      "score": {
+        "hg": 1,
+        "ag": 1,
+        "kicks": [
+          9,
+          10
+        ]
+      }
+    },
+    {
+      "stage": "R16",
+      "date": "2026-04-22",
+      "home": "fbf9025e0d53843d7442",
+      "away": "9bffc5f1c2c31c36637c",
+      "score": {
+        "hg": 3,
+        "ag": 0
+      },
+      "counts": false
+    },
+    {
+      "stage": "R16",
+      "date": "2026-04-22",
+      "home": "adf94fda75f0f1469b90",
+      "away": "35ea3a7d6849d9fdf198",
+      "score": {
+        "hg": 0,
+        "ag": 0,
+        "kicks": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "stage": "R16",
+      "date": "2026-04-22",
+      "home": "df8a21c36ac1186b4abc",
+      "away": "dc2cd8b602288dc0e404",
+      "score": {
+        "hg": 0,
+        "ag": 4
+      }
+    },
+    {
+      "stage": "R16",
+      "date": "2026-04-22",
+      "home": "7b5602fdc026a8cf2081",
+      "away": "954344840727f0dffa26",
+      "score": {
+        "hg": 0,
+        "ag": 0,
+        "kicks": [
+          4,
+          3
+        ]
+      }
+    },
+    {
+      "stage": "R16",
+      "date": "2026-04-23",
+      "home": "4d2a924f4364459d1628",
+      "away": "ec4090ecac90df285b30",
+      "score": {
+        "hg": 1,
+        "ag": 0
+      }
+    },
+    {
+      "stage": "QF",
+      "date": "2026-04-29",
+      "home": "982706e7b74ec94af4c4",
+      "away": "dc2cd8b602288dc0e404",
+      "score": {
+        "hg": 1,
+        "ag": 3
+      }
+    },
+    {
+      "stage": "QF",
+      "date": "2026-04-29",
+      "home": "7b5602fdc026a8cf2081",
+      "away": "4d2a924f4364459d1628",
+      "score": {
+        "hg": 1,
+        "ag": 0
+      }
+    },
+    {
+      "stage": "QF",
+      "date": "2026-04-29",
+      "home": "adf94fda75f0f1469b90",
+      "away": "350e7d2323c4c637ebc1",
+      "score": {
+        "hg": 0,
+        "ag": 1
+      }
+    },
+    {
+      "stage": "QF",
+      "date": "2026-04-29",
+      "home": "e0e1ea6c6b5e1fd91186",
+      "away": "fbf9025e0d53843d7442",
+      "score": {
+        "hg": 0,
+        "ag": 0,
+        "kicks": [
+          1,
+          3
+        ]
+      }
+    },
+    {
+      "stage": "SF",
+      "date": "2026-05-27",
+      "home": "350e7d2323c4c637ebc1",
+      "away": "fbf9025e0d53843d7442",
+      "score": {
+        "hg": 2,
+        "ag": 1
+      }
+    },
+    {
+      "stage": "SF",
+      "date": "2026-05-27",
+      "home": "7b5602fdc026a8cf2081",
+      "away": "dc2cd8b602288dc0e404",
+      "score": {
+        "hg": 1,
+        "ag": 1,
+        "kicks": [
+          4,
+          3
+        ]
+      }
+    },
+    {
+      "stage": "final",
+      "date": "2026-05-31",
+      "home": "7b5602fdc026a8cf2081",
+      "away": "350e7d2323c4c637ebc1",
+      "score": {
+        "hg": 2,
+        "ag": 1
+      }
+    }
+  ]
+}

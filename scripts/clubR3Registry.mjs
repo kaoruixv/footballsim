@@ -12,7 +12,7 @@ globalThis.fetch=async url=>{
 try {
   const {create,apply,clubEngine}=await server.ssrLoadModule('/src/engine/club/index.ts')
   const {ClubDatabase,generatedEntries}=await server.ssrLoadModule('/src/club/database.ts')
-  const {registryCompetitions,registryOpening}=await server.ssrLoadModule('/src/engine/club/registryRules.ts')
+  const {registryCompetitions,registryOpening,registryEntries,originalRegistry}=await server.ssrLoadModule('/src/engine/club/registryRules.ts')
   const {supercupField,registryNationalCup,registryCup}=await server.ssrLoadModule('/src/engine/club/registryCups.ts')
   const db=new ClubDatabase()
   const registry=JSON.parse(await readFile(new URL('../research/FootballSim-UEFA-Competition-Registry.json',import.meta.url)))
@@ -40,9 +40,9 @@ try {
   assert.equal(registry.baselineCatalogueRows.length,550)
   assert.equal(registry.additionalCompetitionCandidates.length,94)
   // R3 owns eight cups. The expanded catalogue also includes regional cups and leagues.
-  const registryCodes=Object.keys(registryCompetitions)
+  const registryCodes=Object.keys(originalRegistry)
   assert.equal(registryCodes.length,8)
-  for(const [start,baselineCount,expandedCount] of [['2026-01-01',318,474],['2026-07-01',262,386]]){
+  for(const [start,baselineCount,expandedCount] of [['2026-01-01',318,498],['2026-07-01',262,413]]){
     const index=await db.index(start)
     const baseline=[...index.competitions,...generatedEntries(start)].map(e=>e.competition)
     const catalogue=new Set(baseline)
@@ -53,10 +53,13 @@ try {
     const expanded=[...index.competitions,...generatedEntries(start,true)].map(e=>e.competition)
     const ids=new Set(expanded)
     assert.equal(ids.size,expanded.length,start+' duplicate expanded IDs')
-    assert.equal(ids.size,expandedCount,start+' expanded catalogue')
+    const extra=registryEntries(start).filter(e=>!registryCodes.includes(e.competition))
+    const nationalCups=['RSA.Cup','NGA.Cup','MAR.Cup','TUN.Cup','ANG.Cup','TAN.Cup',...(start==='2026-07-01'?['EGY.Cup','GHA.Cup','ALG.Cup']:[])]
+    for(const code of nationalCups)assert(ids.has(code)&&!catalogue.has(code),start+' missing new CAF cup '+code)
+    assert.equal(ids.size,expandedCount+extra.length,start+' expanded catalogue')
     assert.deepEqual(baseline.filter(code=>!ids.has(code)),[])
     const additions=new Set(expanded.filter(code=>!catalogue.has(code)))
-    for(const code of [...registryCodes,'UAE.LeagueCup','KSA.1','KSA.2','BRA.1','BRA.2','EGY.1','EGY.2','KOR.1','KOR.2','TUN.1']){
+    for(const code of [...registryCodes,...extra.map(e=>e.competition),'UAE.LeagueCup','KSA.1','KSA.2','BRA.1','BRA.2','EGY.1','EGY.2','KOR.1','KOR.2','TUN.1']){
       assert(additions.has(code),start+' missing expansion '+code)
     }
     if(start==='2026-07-01')for(const code of ['CHN.1','CHN.2','PNG.1'])assert(additions.has(code),code)

@@ -40,9 +40,10 @@ try {
   assert.deepEqual(apply(apply(initial,{type:'advance',through:'2027-12-31'}),{type:'advance',through:'2028-12-31'}).editions,end.editions)
   assert.deepEqual(requiredBackground({'CHN.2':'detailed'},jul),{'CHN.1':'background'})
   const china=resolveSelection({'CHN.2':'detailed'},jul)
-  assert.deepEqual(china,{'CHN.2':'detailed','CHN.1':'background','CHN.3':'background'})
+  assert.deepEqual(china,{'CHN.Cup':'background','CHN.2':'detailed','CHN.1':'background','CHN.3':'background'})
   const chinaPacks=await new ClubDatabase().load(jul,china)
-  assert(chinaPacks.every(p=>p.results.length===0&&Object.keys(p.clubs).length===(p.competition==='CHN.3'?24:16)))
+  assert.deepEqual(chinaPacks.find(p=>p.competition==='CHN.Cup').clubs,{})
+  assert(chinaPacks.filter(p=>p.competition!=='CHN.Cup').every(p=>p.results.length===0&&Object.keys(p.clubs).length===(p.competition==='CHN.3'?24:16)))
   assert.equal(chinaPacks.find(p=>p.competition==='CHN.2').clubs['23fc5648f1ea67cc7ff6'].name,'Ningbo FC')
   const chinaInitial=create(chinaPacks,1234,china,options)
   const chinaEnd=apply(chinaInitial,{type:'advance',through:'2029-12-31'})
@@ -59,7 +60,7 @@ try {
     assert.equal(Object.keys(nextUpper.clubs).length,16);assert.equal(Object.keys(nextLower.clubs).length,16)
   }
   const poolSettings=resolveSelection({'CHN.1':'detailed','CHN.2':'database-only'},jul)
-  assert.deepEqual(poolSettings,{'CHN.1':'detailed','CHN.2':'database-only','CHN.3':'database-only'})
+  assert.deepEqual(poolSettings,{'CHN.Cup':'background','CHN.1':'detailed','CHN.2':'database-only','CHN.3':'database-only'})
   const poolInitial=create(await new ClubDatabase().load(jul,poolSettings),4321,poolSettings,options)
   const poolEnd=apply(poolInitial,{type:'advance',through:'2029-12-31'})
   for(const y of [2027,2028]){
@@ -95,7 +96,7 @@ try {
   }
   for(const start of [jan,jul]){
     const settings=resolveSelection({'BRA.2':'detailed'},start)
-    assert.deepEqual(settings,{'BRA.2':'detailed','BRA.1':'background'})
+    assert.deepEqual(settings,{...(start===jul?{'BRA.Cup':'background'}:{}),'BRA.2':'detailed','BRA.1':'background'})
     const initial=create(await new ClubDatabase().load(start,settings),625,settings,options)
     const end=apply(initial,{type:'advance',through:'2028-12-31'})
     const year=start===jan?'2026':'2027'
@@ -138,7 +139,9 @@ try {
   ]){
     const settings=resolveSelection({[selected]:'detailed'},start)
     const packs=await new ClubDatabase().load(start,settings)
-    assert.equal(packs.length,teams.length+(host==='JPN'||host==='MAR'?1:0))
+    const expectedExtra=host==='JPN'?['JPN.4']:host==='MAR'?['MAR.3','MAR.Cup']:[host+'.Cup']
+    assert.equal(packs.length,teams.length+expectedExtra.length)
+    for(const code of expectedExtra)assert(packs.some(p=>p.competition===code),code)
     const state=apply(create(packs,110,settings,options),{type:'advance',through:'2029-07-01'})
     for(const season of ['2026-27','2027-28']){
       const editions=teams.map((_,i)=>state.editions.find(e=>e.competition===host+'.'+(i+1)&&e.season===season))
@@ -168,7 +171,7 @@ try {
     console.log('PASS major league pyramid:',host)
   }
   const tun=resolveSelection({'TUN.1':'detailed'},jan)
-  assert.deepEqual(tun,{'TUN.1':'detailed','TUN.Supercup':'background','TUN.2.a':'background','TUN.2.b':'background',...Object.fromEntries([1,2,3,4].map(i=>['TUN.3.'+i,'database-only']))})
+  assert.deepEqual(tun,{'TUN.1':'detailed','TUN.Supercup':'background','TUN.Cup':'background','TUN.2.a':'background','TUN.2.b':'background',...Object.fromEntries([1,2,3,4].map(i=>['TUN.3.'+i,'database-only']))})
   const tunEnd=apply(create(await new ClubDatabase().load(jan,tun),777,tun,options),{type:'advance',through:'2029-07-01'})
   for(const season of ['2026-27','2027-28']){
     const [top,a,b]=['TUN.1','TUN.2.a','TUN.2.b'].map(code=>tunEnd.editions.find(e=>e.competition===code&&e.season===season))

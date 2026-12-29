@@ -1,0 +1,705 @@
+{
+  "clubs": {
+    "94bf1326afba27900711": {
+      "id": "94bf1326afba27900711",
+      "name": "Mashujaa FC",
+      "association": "TAN",
+      "elo": null
+    },
+    "d2797e1c3685ed8112cf": {
+      "id": "d2797e1c3685ed8112cf",
+      "name": "Geita Gold FC",
+      "association": "TAN",
+      "elo": null
+    },
+    "61c26a9c266d8fdba6f5": {
+      "id": "61c26a9c266d8fdba6f5",
+      "name": "Cosmopolitan FC",
+      "association": "TAN",
+      "elo": null
+    },
+    "3af581cfd1a9654ccfe9": {
+      "id": "3af581cfd1a9654ccfe9",
+      "name": "KMC FC",
+      "association": "TAN",
+      "elo": null
+    },
+    "06fbd08bd9cfd39476d1": {
+      "id": "06fbd08bd9cfd39476d1",
+      "name": "Tanzania Prisons FC",
+      "association": "TAN",
+      "elo": null
+    },
+    "66c44348c9aa5bf150da": {
+      "id": "66c44348c9aa5bf150da",
+      "name": "Bigman",
+      "association": "TAN",
+      "elo": null
+    },
+    "9cc1dbc1a01a7635b21b": {
+      "id": "9cc1dbc1a01a7635b21b",
+      "name": "Singida Black Stars",
+      "association": "TAN",
+      "elo": null
+    },
+    "c2f512d289e59aa54229": {
+      "id": "c2f512d289e59aa54229",
+      "name": "Leo Tena FC",
+      "association": "TAN",
+      "elo": null
+    },
+    "25b16d2509fb13131083": {
+      "id": "25b16d2509fb13131083",
+      "name": "Azam FC",
+      "association": "TAN",
+      "elo": null
+    },
+    "c418be54cee16ac82ae3": {
+      "id": "c418be54cee16ac82ae3",
+      "name": "Mbeya City FC",
+      "association": "TAN",
+      "elo": null
+    },
+    "33b95ed0cbbcd885f5c1": {
+      "id": "33b95ed0cbbcd885f5c1",
+      "name": "Mbeya Kwanza FC",
+      "association": "TAN",
+      "elo": null
+    },
+    "6bdce05cbe405757ae86": {
+      "id": "6bdce05cbe405757ae86",
+      "name": "Mambali Ushirikiano",
+      "association": "TAN",
+      "elo": null
+    },
+    "e3bc73cecef3d6fc7890": {
+      "id": "e3bc73cecef3d6fc7890",
+      "name": "Polisi Tanzania FC",
+      "association": "TAN",
+      "elo": null
+    },
+    "dcbd0b6922371622cc00": {
+      "id": "dcbd0b6922371622cc00",
+      "name": "Songea United",
+      "association": "TAN",
+      "elo": null
+    },
+    "572d0ac38d4e30a3e81d": {
+      "id": "572d0ac38d4e30a3e81d",
+      "name": "Mtibwa Sugar FC",
+      "association": "TAN",
+      "elo": null
+    },
+    "2ef8673eeb5e669c16f4": {
+      "id": "2ef8673eeb5e669c16f4",
+      "name": "Town Stars",
+      "association": "TAN",
+      "elo": null
+    },
+    "5dcd2d08350279b49e7a": {
+      "id": "5dcd2d08350279b49e7a",
+      "name": "Giraffe Academy",
+      "association": "TAN",
+      "elo": null
+    },
+    "18f5eebb6776ef012fd8": {
+      "id": "18f5eebb6776ef012fd8",
+      "name": "Green Warriors",
+      "association": "TAN",
+      "elo": null
+    },
+    "c28314d768560612bfcd": {
+      "id": "c28314d768560612bfcd",
+      "name": "JKT Tanzania FC",
+      "association": "TAN",
+      "elo": null
+    },
+    "5177e0f4e527825289aa": {
+      "id": "5177e0f4e527825289aa",
+      "name": "Biashara United",
+      "association": "TAN",
+      "elo": null
+    },
+    "e01f8b13bc73941b7c37": {
+      "id": "e01f8b13bc73941b7c37",
+      "name": "Tabora United",
+      "association": "TAN",
+      "elo": null
+    },
+    "5cf6d2af7eb089314779": {
+      "id": "5cf6d2af7eb089314779",
+      "name": "Transit Camp FC",
+      "association": "TAN",
+      "elo": null
+    },
+    "ad2c6e188edffceacc3e": {
+      "id": "ad2c6e188edffceacc3e",
+      "name": "Singida Fountain Gate",
+      "association": "TAN",
+      "elo": null
+    },
+    "c3443c401a9a99014473": {
+      "id": "c3443c401a9a99014473",
+      "name": "Stand United FC",
+      "association": "TAN",
+      "elo": null
+    },
+    "1ed8d9db7a32c65e5a9e": {
+      "id": "1ed8d9db7a32c65e5a9e",
+      "name": "Simba SC",
+      "association": "TAN",
+      "elo": null
+    },
+    "e7be95de9c6e17bd1a2a": {
+      "id": "e7be95de9c6e17bd1a2a",
+      "name": "TMA Stars FC",
+      "association": "TAN",
+      "elo": null
+    },
+    "4637301cb35570d6f913": {
+      "id": "4637301cb35570d6f913",
+      "name": "Kiluvya FC",
+      "association": "TAN",
+      "elo": null
+    },
+    "de460afa48b5c33e0b79": {
+      "id": "de460afa48b5c33e0b79",
+      "name": "Pamba Jiji FC",
+      "association": "TAN",
+      "elo": null
+    },
+    "9c77fd678f363e36c752": {
+      "id": "9c77fd678f363e36c752",
+      "name": "Kagera Sugar FC",
+      "association": "TAN",
+      "elo": null
+    },
+    "00a9a9358f15839ed509": {
+      "id": "00a9a9358f15839ed509",
+      "name": "Namungo FC",
+      "association": "TAN",
+      "elo": null
+    },
+    "ea933b75fce100270efd": {
+      "id": "ea933b75fce100270efd",
+      "name": "Young Africans",
+      "association": "TAN",
+      "elo": null
+    },
+    "4aa6ddafed4169858eb3": {
+      "id": "4aa6ddafed4169858eb3",
+      "name": "Coastal Union FC",
+      "association": "TAN",
+      "elo": null
+    },
+    "9fedafa5a656c95478a5": {
+      "id": "9fedafa5a656c95478a5",
+      "name": "Mbuni FC",
+      "association": "TAN",
+      "elo": null
+    },
+    "16cfd8437df111d13945": {
+      "id": "16cfd8437df111d13945",
+      "name": "TRA United SC",
+      "association": "TAN",
+      "elo": null
+    },
+    "bd5d2fc482c2ce2459cc": {
+      "id": "bd5d2fc482c2ce2459cc",
+      "name": "Dodoma Jiji FC",
+      "association": "TAN",
+      "elo": null
+    }
+  },
+  "prior": [
+    {
+      "stage": "R32",
+      "date": "2025-03-01",
+      "home": "94bf1326afba27900711",
+      "away": "d2797e1c3685ed8112cf",
+      "score": {
+        "hg": 1,
+        "ag": 0
+      }
+    },
+    {
+      "stage": "R32",
+      "date": "2025-03-02",
+      "home": "61c26a9c266d8fdba6f5",
+      "away": "3af581cfd1a9654ccfe9",
+      "score": {
+        "hg": 0,
+        "ag": 2
+      }
+    },
+    {
+      "stage": "R32",
+      "date": "2025-03-02",
+      "home": "06fbd08bd9cfd39476d1",
+      "away": "66c44348c9aa5bf150da",
+      "score": {
+        "hg": 1,
+        "ag": 1,
+        "kicks": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "stage": "R32",
+      "date": "2025-03-02",
+      "home": "9cc1dbc1a01a7635b21b",
+      "away": "c2f512d289e59aa54229",
+      "score": {
+        "hg": 4,
+        "ag": 0
+      }
+    },
+    {
+      "stage": "R32",
+      "date": "2025-03-02",
+      "home": "25b16d2509fb13131083",
+      "away": "c418be54cee16ac82ae3",
+      "score": {
+        "hg": 1,
+        "ag": 1,
+        "kicks": [
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "stage": "R32",
+      "date": "2025-03-03",
+      "home": "33b95ed0cbbcd885f5c1",
+      "away": "6bdce05cbe405757ae86",
+      "score": {
+        "hg": 3,
+        "ag": 0
+      }
+    },
+    {
+      "stage": "R32",
+      "date": "2025-03-03",
+      "home": "e3bc73cecef3d6fc7890",
+      "away": "dcbd0b6922371622cc00",
+      "score": {
+        "hg": 0,
+        "ag": 1
+      }
+    },
+    {
+      "stage": "R32",
+      "date": "2025-03-03",
+      "home": "572d0ac38d4e30a3e81d",
+      "away": "2ef8673eeb5e669c16f4",
+      "score": {
+        "hg": 5,
+        "ag": 3
+      }
+    },
+    {
+      "stage": "R32",
+      "date": "2025-03-03",
+      "home": "5dcd2d08350279b49e7a",
+      "away": "18f5eebb6776ef012fd8",
+      "score": {
+        "hg": 1,
+        "ag": 0
+      }
+    },
+    {
+      "stage": "R32",
+      "date": "2025-03-03",
+      "home": "c28314d768560612bfcd",
+      "away": "5177e0f4e527825289aa",
+      "score": {
+        "hg": 2,
+        "ag": 1
+      }
+    },
+    {
+      "stage": "R32",
+      "date": "2025-03-03",
+      "home": "e01f8b13bc73941b7c37",
+      "away": "5cf6d2af7eb089314779",
+      "score": {
+        "hg": 1,
+        "ag": 1,
+        "kicks": [
+          4,
+          2
+        ]
+      }
+    },
+    {
+      "stage": "R32",
+      "date": "2025-03-10",
+      "home": "ad2c6e188edffceacc3e",
+      "away": "c3443c401a9a99014473",
+      "score": {
+        "hg": 1,
+        "ag": 1,
+        "kicks": [
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "stage": "R32",
+      "date": "2025-03-11",
+      "home": "1ed8d9db7a32c65e5a9e",
+      "away": "e7be95de9c6e17bd1a2a",
+      "score": {
+        "hg": 3,
+        "ag": 0
+      }
+    },
+    {
+      "stage": "R32",
+      "date": "2025-03-11",
+      "home": "4637301cb35570d6f913",
+      "away": "de460afa48b5c33e0b79",
+      "score": {
+        "hg": 0,
+        "ag": 3
+      }
+    },
+    {
+      "stage": "R32",
+      "date": "2025-03-11",
+      "home": "9c77fd678f363e36c752",
+      "away": "00a9a9358f15839ed509",
+      "score": {
+        "hg": 3,
+        "ag": 0
+      }
+    },
+    {
+      "stage": "R32",
+      "date": "2025-03-12",
+      "home": "ea933b75fce100270efd",
+      "away": "4aa6ddafed4169858eb3",
+      "score": {
+        "hg": 3,
+        "ag": 1
+      }
+    },
+    {
+      "stage": "R16",
+      "date": "2025-03-13",
+      "home": "9cc1dbc1a01a7635b21b",
+      "away": "3af581cfd1a9654ccfe9",
+      "score": {
+        "hg": 1,
+        "ag": 0
+      }
+    },
+    {
+      "stage": "R16",
+      "date": "2025-03-13",
+      "home": "c28314d768560612bfcd",
+      "away": "33b95ed0cbbcd885f5c1",
+      "score": {
+        "hg": 3,
+        "ag": 0
+      }
+    },
+    {
+      "stage": "R16",
+      "date": "2025-03-13",
+      "home": "c418be54cee16ac82ae3",
+      "away": "572d0ac38d4e30a3e81d",
+      "score": {
+        "hg": 2,
+        "ag": 1
+      }
+    },
+    {
+      "stage": "R16",
+      "date": "2025-03-26",
+      "home": "c3443c401a9a99014473",
+      "away": "5dcd2d08350279b49e7a",
+      "score": {
+        "hg": 3,
+        "ag": 1
+      }
+    },
+    {
+      "stage": "R16",
+      "date": "2025-03-27",
+      "home": "1ed8d9db7a32c65e5a9e",
+      "away": "66c44348c9aa5bf150da",
+      "score": {
+        "hg": 2,
+        "ag": 1
+      }
+    },
+    {
+      "stage": "R16",
+      "date": "2025-03-28",
+      "home": "e01f8b13bc73941b7c37",
+      "away": "9c77fd678f363e36c752",
+      "score": {
+        "hg": 1,
+        "ag": 1,
+        "kicks": [
+          3,
+          5
+        ]
+      }
+    },
+    {
+      "stage": "R16",
+      "date": "2025-03-29",
+      "home": "ea933b75fce100270efd",
+      "away": "dcbd0b6922371622cc00",
+      "score": {
+        "hg": 2,
+        "ag": 0
+      }
+    },
+    {
+      "stage": "R16",
+      "date": "2025-03-29",
+      "home": "94bf1326afba27900711",
+      "away": "de460afa48b5c33e0b79",
+      "score": {
+        "hg": 0,
+        "ag": 1
+      }
+    },
+    {
+      "stage": "QF",
+      "date": "2025-04-13",
+      "home": "1ed8d9db7a32c65e5a9e",
+      "away": "c418be54cee16ac82ae3",
+      "score": {
+        "hg": 3,
+        "ag": 1
+      }
+    },
+    {
+      "stage": "QF",
+      "date": "2025-04-14",
+      "home": "c28314d768560612bfcd",
+      "away": "de460afa48b5c33e0b79",
+      "score": {
+        "hg": 3,
+        "ag": 1
+      }
+    },
+    {
+      "stage": "QF",
+      "date": "2025-04-14",
+      "home": "9cc1dbc1a01a7635b21b",
+      "away": "9c77fd678f363e36c752",
+      "score": {
+        "hg": 2,
+        "ag": 0
+      }
+    },
+    {
+      "stage": "QF",
+      "date": "2025-04-15",
+      "home": "ea933b75fce100270efd",
+      "away": "c3443c401a9a99014473",
+      "score": {
+        "hg": 8,
+        "ag": 1
+      }
+    },
+    {
+      "stage": "SF",
+      "date": "2025-05-18",
+      "home": "ea933b75fce100270efd",
+      "away": "c28314d768560612bfcd",
+      "score": {
+        "hg": 2,
+        "ag": 0
+      }
+    },
+    {
+      "stage": "SF",
+      "date": "2025-05-31",
+      "home": "1ed8d9db7a32c65e5a9e",
+      "away": "9cc1dbc1a01a7635b21b",
+      "score": {
+        "hg": 1,
+        "ag": 3
+      }
+    },
+    {
+      "stage": "final",
+      "date": "2025-06-29",
+      "home": "ea933b75fce100270efd",
+      "away": "9cc1dbc1a01a7635b21b",
+      "score": {
+        "hg": 2,
+        "ag": 0
+      }
+    }
+  ],
+  "opening": [
+    {
+      "stage": "R16",
+      "date": "2026-04-10",
+      "home": "c28314d768560612bfcd",
+      "away": "9fedafa5a656c95478a5",
+      "score": {
+        "hg": 3,
+        "ag": 0
+      }
+    },
+    {
+      "stage": "R16",
+      "date": "2026-04-10",
+      "home": "d2797e1c3685ed8112cf",
+      "away": "94bf1326afba27900711",
+      "score": {
+        "hg": 0,
+        "ag": 0,
+        "kicks": [
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "stage": "R16",
+      "date": "2026-04-11",
+      "home": "4aa6ddafed4169858eb3",
+      "away": "de460afa48b5c33e0b79",
+      "score": {
+        "hg": 2,
+        "ag": 0
+      }
+    },
+    {
+      "stage": "R16",
+      "date": "2026-04-11",
+      "home": "ea933b75fce100270efd",
+      "away": "e7be95de9c6e17bd1a2a",
+      "score": {
+        "hg": 1,
+        "ag": 0
+      }
+    },
+    {
+      "stage": "R16",
+      "date": "2026-04-12",
+      "home": "00a9a9358f15839ed509",
+      "away": "16cfd8437df111d13945",
+      "score": {
+        "hg": 0,
+        "ag": 2
+      }
+    },
+    {
+      "stage": "R16",
+      "date": "2026-04-12",
+      "home": "1ed8d9db7a32c65e5a9e",
+      "away": "bd5d2fc482c2ce2459cc",
+      "score": {
+        "hg": 3,
+        "ag": 1
+      }
+    },
+    {
+      "stage": "R16",
+      "date": "2026-04-12",
+      "home": "9cc1dbc1a01a7635b21b",
+      "away": "c418be54cee16ac82ae3",
+      "score": {
+        "hg": 5,
+        "ag": 1
+      }
+    },
+    {
+      "stage": "R16",
+      "date": "2026-04-12",
+      "home": "25b16d2509fb13131083",
+      "away": "ad2c6e188edffceacc3e",
+      "score": {
+        "hg": 4,
+        "ag": 0
+      }
+    },
+    {
+      "stage": "QF",
+      "date": "2026-05-16",
+      "home": "4aa6ddafed4169858eb3",
+      "away": "9cc1dbc1a01a7635b21b",
+      "score": {
+        "hg": 0,
+        "ag": 0,
+        "kicks": [
+          4,
+          2
+        ]
+      }
+    },
+    {
+      "stage": "QF",
+      "date": "2026-05-16",
+      "home": "c28314d768560612bfcd",
+      "away": "ea933b75fce100270efd",
+      "score": {
+        "hg": 0,
+        "ag": 2
+      }
+    },
+    {
+      "stage": "QF",
+      "date": "2026-05-17",
+      "home": "94bf1326afba27900711",
+      "away": "25b16d2509fb13131083",
+      "score": {
+        "hg": 0,
+        "ag": 1
+      }
+    },
+    {
+      "stage": "QF",
+      "date": "2026-05-17",
+      "home": "1ed8d9db7a32c65e5a9e",
+      "away": "16cfd8437df111d13945",
+      "score": {
+        "hg": 4,
+        "ag": 0
+      }
+    },
+    {
+      "stage": "SF",
+      "date": "2026-06-20",
+      "home": "1ed8d9db7a32c65e5a9e",
+      "away": "4aa6ddafed4169858eb3",
+      "score": {
+        "hg": 4,
+        "ag": 0
+      }
+    },
+    {
+      "stage": "SF",
+      "date": "2026-06-21",
+      "home": "25b16d2509fb13131083",
+      "away": "ea933b75fce100270efd",
+      "score": {
+        "hg": 3,
+        "ag": 2,
+        "regulation": [
+          2,
+          2
+        ]
+      }
+    }
+  ],
+  "final": {
+    "home": "1ed8d9db7a32c65e5a9e",
+    "away": "25b16d2509fb13131083",
+    "date": "2026-07-04"
+  }
+}

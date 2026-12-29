@@ -1,0 +1,684 @@
+{
+  "clubs": {
+    "96d38d7490e794bf8c7e": {
+      "id": "96d38d7490e794bf8c7e",
+      "name": "Polokwane City",
+      "association": "RSA",
+      "elo": null
+    },
+    "029c57484619693a6c9e": {
+      "id": "029c57484619693a6c9e",
+      "name": "The Bees",
+      "association": "RSA",
+      "elo": null
+    },
+    "aa2ded3a051a6d8ec5a3": {
+      "id": "aa2ded3a051a6d8ec5a3",
+      "name": "Sekhukhune United",
+      "association": "RSA",
+      "elo": null
+    },
+    "a238c0101e99ea86d600": {
+      "id": "a238c0101e99ea86d600",
+      "name": "Cape Town City",
+      "association": "RSA",
+      "elo": null
+    },
+    "90a9baa43008756c96a2": {
+      "id": "90a9baa43008756c96a2",
+      "name": "Kaizer Chiefs",
+      "association": "RSA",
+      "elo": null
+    },
+    "924afada5d2248e6b055": {
+      "id": "924afada5d2248e6b055",
+      "name": "Free Agents",
+      "association": "RSA",
+      "elo": null
+    },
+    "c62f107f99d7f9507256": {
+      "id": "c62f107f99d7f9507256",
+      "name": "Mpheni Home Defenders",
+      "association": "RSA",
+      "elo": null
+    },
+    "4b376b3484f8f6fd9248": {
+      "id": "4b376b3484f8f6fd9248",
+      "name": "Hungry Lions",
+      "association": "RSA",
+      "elo": null
+    },
+    "d50172907ec4d093c20a": {
+      "id": "d50172907ec4d093c20a",
+      "name": "Magesi FC",
+      "association": "RSA",
+      "elo": null
+    },
+    "518362254cfe9e2b1b30": {
+      "id": "518362254cfe9e2b1b30",
+      "name": "SuperSport United",
+      "association": "RSA",
+      "elo": null
+    },
+    "80a8b1be3aa4d740f1c9": {
+      "id": "80a8b1be3aa4d740f1c9",
+      "name": "Mamelodi Sundowns",
+      "association": "RSA",
+      "elo": null
+    },
+    "5c87d79b238a3d1546b3": {
+      "id": "5c87d79b238a3d1546b3",
+      "name": "Sibanye Golden Stars",
+      "association": "RSA",
+      "elo": null
+    },
+    "ac2b184edab469f5ac81": {
+      "id": "ac2b184edab469f5ac81",
+      "name": "Royal AM",
+      "association": "RSA",
+      "elo": null
+    },
+    "585ade69b77e011c6b40": {
+      "id": "585ade69b77e011c6b40",
+      "name": "Milford FC",
+      "association": "RSA",
+      "elo": null
+    },
+    "f0c64606a1b63058d198": {
+      "id": "f0c64606a1b63058d198",
+      "name": "Richards Bay FC",
+      "association": "RSA",
+      "elo": null
+    },
+    "e6be7245bedc7ae4ef7a": {
+      "id": "e6be7245bedc7ae4ef7a",
+      "name": "Orlando Pirates",
+      "association": "RSA",
+      "elo": null
+    },
+    "a08c5eca90ef64a442d9": {
+      "id": "a08c5eca90ef64a442d9",
+      "name": "Venda FC",
+      "association": "RSA",
+      "elo": null
+    },
+    "c13cc29b7f5e50e1cc78": {
+      "id": "c13cc29b7f5e50e1cc78",
+      "name": "Cape Town Spurs",
+      "association": "RSA",
+      "elo": null
+    },
+    "9edaf38543c16567fe78": {
+      "id": "9edaf38543c16567fe78",
+      "name": "Golden Arrows",
+      "association": "RSA",
+      "elo": null
+    },
+    "e9ef57e872644ca4398a": {
+      "id": "e9ef57e872644ca4398a",
+      "name": "Chippa United",
+      "association": "RSA",
+      "elo": null
+    },
+    "37b5b121b90a7412aa32": {
+      "id": "37b5b121b90a7412aa32",
+      "name": "TS Galaxy",
+      "association": "RSA",
+      "elo": null
+    },
+    "b5a96db12893062a8b92": {
+      "id": "b5a96db12893062a8b92",
+      "name": "Vasco da Gama",
+      "association": "RSA",
+      "elo": null
+    },
+    "2851109080074228b907": {
+      "id": "2851109080074228b907",
+      "name": "Stellenbosch FC",
+      "association": "RSA",
+      "elo": null
+    },
+    "1e03908a0d3958cba2e7": {
+      "id": "1e03908a0d3958cba2e7",
+      "name": "Kruger United",
+      "association": "RSA",
+      "elo": null
+    },
+    "80c3e24cdbb059445772": {
+      "id": "80c3e24cdbb059445772",
+      "name": "AmaZulu",
+      "association": "RSA",
+      "elo": null
+    },
+    "d49aa9817c062f5e4401": {
+      "id": "d49aa9817c062f5e4401",
+      "name": "Mighty Eagles",
+      "association": "RSA",
+      "elo": null
+    },
+    "dfec75ac01bd712b0fec": {
+      "id": "dfec75ac01bd712b0fec",
+      "name": "Lerumo Lions",
+      "association": "RSA",
+      "elo": null
+    },
+    "92e3a20df12ec3bc1d43": {
+      "id": "92e3a20df12ec3bc1d43",
+      "name": "Durban City",
+      "association": "RSA",
+      "elo": null
+    },
+    "58d8eb9a22162800da12": {
+      "id": "58d8eb9a22162800da12",
+      "name": "Umvoti",
+      "association": "RSA",
+      "elo": null
+    },
+    "da556819d46db48fcaa2": {
+      "id": "da556819d46db48fcaa2",
+      "name": "Baroka FC",
+      "association": "RSA",
+      "elo": null
+    },
+    "49c98fefb71c3a2532a3": {
+      "id": "49c98fefb71c3a2532a3",
+      "name": "Pretoria Callies",
+      "association": "RSA",
+      "elo": null
+    },
+    "f562e818bce528185306": {
+      "id": "f562e818bce528185306",
+      "name": "Marumo Gallants",
+      "association": "RSA",
+      "elo": null
+    },
+    "8a299ddcd39da6fabab5": {
+      "id": "8a299ddcd39da6fabab5",
+      "name": "Upington City",
+      "association": "RSA",
+      "elo": null
+    },
+    "af1dac03cb2eb815d6c3": {
+      "id": "af1dac03cb2eb815d6c3",
+      "name": "Leicesterford City",
+      "association": "RSA",
+      "elo": null
+    },
+    "fe60adc02ccb223ba32f": {
+      "id": "fe60adc02ccb223ba32f",
+      "name": "University of Pretoria",
+      "association": "RSA",
+      "elo": null
+    },
+    "949e5301f3a5080e27a1": {
+      "id": "949e5301f3a5080e27a1",
+      "name": "Midlands Wanderers",
+      "association": "RSA",
+      "elo": null
+    },
+    "792f52add65700830b8e": {
+      "id": "792f52add65700830b8e",
+      "name": "Highbury FC",
+      "association": "RSA",
+      "elo": null
+    },
+    "9043b1806de5e8800cfd": {
+      "id": "9043b1806de5e8800cfd",
+      "name": "Black Leopards",
+      "association": "RSA",
+      "elo": null
+    },
+    "98d81591a408b8e4248e": {
+      "id": "98d81591a408b8e4248e",
+      "name": "Casric Stars",
+      "association": "RSA",
+      "elo": null
+    },
+    "1303a839f6a970e35235": {
+      "id": "1303a839f6a970e35235",
+      "name": "Gomora United",
+      "association": "RSA",
+      "elo": null
+    }
+  },
+  "priorField": [
+    "96d38d7490e794bf8c7e",
+    "029c57484619693a6c9e",
+    "aa2ded3a051a6d8ec5a3",
+    "a238c0101e99ea86d600",
+    "90a9baa43008756c96a2",
+    "924afada5d2248e6b055",
+    "c62f107f99d7f9507256",
+    "4b376b3484f8f6fd9248",
+    "d50172907ec4d093c20a",
+    "518362254cfe9e2b1b30",
+    "80a8b1be3aa4d740f1c9",
+    "5c87d79b238a3d1546b3",
+    "ac2b184edab469f5ac81",
+    "585ade69b77e011c6b40",
+    "f0c64606a1b63058d198",
+    "e6be7245bedc7ae4ef7a",
+    "a08c5eca90ef64a442d9",
+    "c13cc29b7f5e50e1cc78",
+    "9edaf38543c16567fe78",
+    "e9ef57e872644ca4398a",
+    "37b5b121b90a7412aa32",
+    "b5a96db12893062a8b92",
+    "2851109080074228b907",
+    "1e03908a0d3958cba2e7",
+    "80c3e24cdbb059445772",
+    "d49aa9817c062f5e4401",
+    "dfec75ac01bd712b0fec",
+    "92e3a20df12ec3bc1d43",
+    "58d8eb9a22162800da12",
+    "da556819d46db48fcaa2",
+    "49c98fefb71c3a2532a3",
+    "f562e818bce528185306"
+  ],
+  "withdrawal": {
+    "home": "ac2b184edab469f5ac81",
+    "away": "585ade69b77e011c6b40",
+    "scheduled": "2025-01-27",
+    "decision": "2025-02-25"
+  },
+  "archive": [
+    {
+      "stage": "R32",
+      "date": "2025-01-24",
+      "home": "49c98fefb71c3a2532a3",
+      "away": "f562e818bce528185306",
+      "score": {
+        "hg": 0,
+        "ag": 1
+      }
+    },
+    {
+      "stage": "R32",
+      "date": "2025-01-25",
+      "home": "9edaf38543c16567fe78",
+      "away": "e9ef57e872644ca4398a",
+      "score": {
+        "hg": 1,
+        "ag": 2
+      }
+    },
+    {
+      "stage": "R32",
+      "date": "2025-01-25",
+      "home": "58d8eb9a22162800da12",
+      "away": "da556819d46db48fcaa2",
+      "score": {
+        "hg": 0,
+        "ag": 3
+      }
+    },
+    {
+      "stage": "R32",
+      "date": "2025-01-25",
+      "home": "a08c5eca90ef64a442d9",
+      "away": "c13cc29b7f5e50e1cc78",
+      "score": {
+        "hg": 1,
+        "ag": 3
+      }
+    },
+    {
+      "stage": "R32",
+      "date": "2025-01-25",
+      "home": "dfec75ac01bd712b0fec",
+      "away": "92e3a20df12ec3bc1d43",
+      "score": {
+        "hg": 0,
+        "ag": 2
+      }
+    },
+    {
+      "stage": "R32",
+      "date": "2025-01-25",
+      "home": "80a8b1be3aa4d740f1c9",
+      "away": "5c87d79b238a3d1546b3",
+      "score": {
+        "hg": 5,
+        "ag": 2
+      }
+    },
+    {
+      "stage": "R32",
+      "date": "2025-01-26",
+      "home": "f0c64606a1b63058d198",
+      "away": "e6be7245bedc7ae4ef7a",
+      "score": {
+        "hg": 1,
+        "ag": 3
+      }
+    },
+    {
+      "stage": "R32",
+      "date": "2025-01-26",
+      "home": "c62f107f99d7f9507256",
+      "away": "4b376b3484f8f6fd9248",
+      "score": {
+        "hg": 3,
+        "ag": 1
+      }
+    },
+    {
+      "stage": "R32",
+      "date": "2025-01-26",
+      "home": "96d38d7490e794bf8c7e",
+      "away": "029c57484619693a6c9e",
+      "score": {
+        "hg": 1,
+        "ag": 0
+      }
+    },
+    {
+      "stage": "R32",
+      "date": "2025-01-26",
+      "home": "90a9baa43008756c96a2",
+      "away": "924afada5d2248e6b055",
+      "score": {
+        "hg": 4,
+        "ag": 0
+      }
+    },
+    {
+      "stage": "R32",
+      "date": "2025-01-27",
+      "home": "aa2ded3a051a6d8ec5a3",
+      "away": "a238c0101e99ea86d600",
+      "score": {
+        "hg": 2,
+        "ag": 0
+      }
+    },
+    {
+      "stage": "R32",
+      "date": "2025-01-28",
+      "home": "80c3e24cdbb059445772",
+      "away": "d49aa9817c062f5e4401",
+      "score": {
+        "hg": 5,
+        "ag": 1
+      }
+    },
+    {
+      "stage": "R32",
+      "date": "2025-01-28",
+      "home": "2851109080074228b907",
+      "away": "1e03908a0d3958cba2e7",
+      "score": {
+        "hg": 2,
+        "ag": 1
+      }
+    },
+    {
+      "stage": "R32",
+      "date": "2025-01-28",
+      "home": "d50172907ec4d093c20a",
+      "away": "518362254cfe9e2b1b30",
+      "score": {
+        "hg": 0,
+        "ag": 2
+      }
+    },
+    {
+      "stage": "R32",
+      "date": "2025-01-29",
+      "home": "37b5b121b90a7412aa32",
+      "away": "b5a96db12893062a8b92",
+      "score": {
+        "hg": 7,
+        "ag": 0
+      }
+    },
+    {
+      "stage": "R16",
+      "date": "2025-02-12",
+      "home": "518362254cfe9e2b1b30",
+      "away": "c13cc29b7f5e50e1cc78",
+      "score": {
+        "hg": 2,
+        "ag": 1,
+        "regulation": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "stage": "R16",
+      "date": "2025-02-13",
+      "home": "2851109080074228b907",
+      "away": "96d38d7490e794bf8c7e",
+      "score": {
+        "hg": 2,
+        "ag": 0
+      }
+    },
+    {
+      "stage": "R16",
+      "date": "2025-02-14",
+      "home": "92e3a20df12ec3bc1d43",
+      "away": "37b5b121b90a7412aa32",
+      "score": {
+        "hg": 2,
+        "ag": 1
+      }
+    },
+    {
+      "stage": "R16",
+      "date": "2025-02-15",
+      "home": "e6be7245bedc7ae4ef7a",
+      "away": "da556819d46db48fcaa2",
+      "score": {
+        "hg": 3,
+        "ag": 1
+      }
+    },
+    {
+      "stage": "R16",
+      "date": "2025-02-15",
+      "home": "90a9baa43008756c96a2",
+      "away": "e9ef57e872644ca4398a",
+      "score": {
+        "hg": 3,
+        "ag": 0
+      }
+    },
+    {
+      "stage": "R16",
+      "date": "2025-02-15",
+      "home": "f562e818bce528185306",
+      "away": "80c3e24cdbb059445772",
+      "score": {
+        "hg": 1,
+        "ag": 0
+      }
+    },
+    {
+      "stage": "R16",
+      "date": "2025-02-16",
+      "home": "80a8b1be3aa4d740f1c9",
+      "away": "c62f107f99d7f9507256",
+      "score": {
+        "hg": 2,
+        "ag": 0
+      }
+    },
+    {
+      "stage": "R16",
+      "date": "2025-03-02",
+      "home": "585ade69b77e011c6b40",
+      "away": "aa2ded3a051a6d8ec5a3",
+      "score": {
+        "hg": 1,
+        "ag": 2
+      }
+    },
+    {
+      "stage": "QF",
+      "date": "2025-03-08",
+      "home": "518362254cfe9e2b1b30",
+      "away": "e6be7245bedc7ae4ef7a",
+      "score": {
+        "hg": 2,
+        "ag": 2,
+        "kicks": [
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "stage": "QF",
+      "date": "2025-03-08",
+      "home": "2851109080074228b907",
+      "away": "90a9baa43008756c96a2",
+      "score": {
+        "hg": 1,
+        "ag": 3
+      }
+    },
+    {
+      "stage": "QF",
+      "date": "2025-03-09",
+      "home": "92e3a20df12ec3bc1d43",
+      "away": "f562e818bce528185306",
+      "score": {
+        "hg": 0,
+        "ag": 0,
+        "kicks": [
+          1,
+          4
+        ]
+      }
+    },
+    {
+      "stage": "QF",
+      "date": "2025-03-28",
+      "home": "80a8b1be3aa4d740f1c9",
+      "away": "aa2ded3a051a6d8ec5a3",
+      "score": {
+        "hg": 1,
+        "ag": 0,
+        "regulation": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "stage": "SF",
+      "date": "2025-04-13",
+      "home": "e6be7245bedc7ae4ef7a",
+      "away": "f562e818bce528185306",
+      "score": {
+        "hg": 1,
+        "ag": 0
+      }
+    },
+    {
+      "stage": "SF",
+      "date": "2025-04-13",
+      "home": "80a8b1be3aa4d740f1c9",
+      "away": "90a9baa43008756c96a2",
+      "score": {
+        "hg": 1,
+        "ag": 2
+      }
+    },
+    {
+      "stage": "final",
+      "date": "2025-05-10",
+      "home": "90a9baa43008756c96a2",
+      "away": "e6be7245bedc7ae4ef7a",
+      "score": {
+        "hg": 2,
+        "ag": 1
+      }
+    }
+  ],
+  "qualifying": [
+    {
+      "stage": "MFC qualification",
+      "date": "2025-12-02",
+      "home": "1e03908a0d3958cba2e7",
+      "away": "792f52add65700830b8e",
+      "score": {
+        "hg": 0,
+        "ag": 3
+      }
+    },
+    {
+      "stage": "MFC qualification",
+      "date": "2025-12-02",
+      "home": "9043b1806de5e8800cfd",
+      "away": "98d81591a408b8e4248e",
+      "score": {
+        "hg": 0,
+        "ag": 1
+      }
+    },
+    {
+      "stage": "MFC qualification",
+      "date": "2025-12-03",
+      "home": "a238c0101e99ea86d600",
+      "away": "8a299ddcd39da6fabab5",
+      "score": {
+        "hg": 0,
+        "ag": 1
+      }
+    },
+    {
+      "stage": "MFC qualification",
+      "date": "2025-12-03",
+      "home": "4b376b3484f8f6fd9248",
+      "away": "a08c5eca90ef64a442d9",
+      "score": {
+        "hg": 2,
+        "ag": 1
+      }
+    },
+    {
+      "stage": "MFC qualification",
+      "date": "2025-12-03",
+      "home": "dfec75ac01bd712b0fec",
+      "away": "949e5301f3a5080e27a1",
+      "score": {
+        "hg": 1,
+        "ag": 0
+      }
+    },
+    {
+      "stage": "MFC qualification",
+      "date": "2025-12-03",
+      "home": "585ade69b77e011c6b40",
+      "away": "da556819d46db48fcaa2",
+      "score": {
+        "hg": 2,
+        "ag": 0
+      }
+    },
+    {
+      "stage": "MFC qualification",
+      "date": "2025-12-03",
+      "home": "029c57484619693a6c9e",
+      "away": "1303a839f6a970e35235",
+      "score": {
+        "hg": 0,
+        "ag": 1
+      }
+    },
+    {
+      "stage": "MFC qualification",
+      "date": "2025-12-10",
+      "home": "af1dac03cb2eb815d6c3",
+      "away": "fe60adc02ccb223ba32f",
+      "score": {
+        "hg": 1,
+        "ag": 2
+      }
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import {brazilAccess} from './south'
 import {southTop} from '../southData'
 import {southOrder} from '../southQualification'
 import {mlsContinentalOrder} from '../mls'
@@ -108,6 +109,15 @@ export function rollingOrder(cal:Calendar,plan:Access,pool:EligiblePool,link:Dom
      members.some(id=>!source.clubs[id]||(mls?!['USA','CAN'].includes(cal.clubs[id]?.association):cal.clubs[id]?.association!==host&&!(host==='MAS'&&cal.clubs[id]?.association==='BRU'&&cal.clubs[id]?.name==='DPMM'))||affiliations[id]&&affiliations[id]!==plan.confederation))return
   if(mls&&(!members.every(id=>pool.members.includes(id)&&source.clubs[id].association===pack.clubs[id]?.association&&cal.clubs[id]?.association===pack.clubs[id]?.association)||source.movements.some(m=>m.kind!=='qualification')))return
   for(const id of members)affiliations[id]=plan.confederation
+  if(host==='BRA'&&plan.competition==='CONM.lib'&&link.result==='table'&&cal.input.settings['BRA.Cup']){
+    const cup=cal.editions.find(e=>e.competition==='BRA.Cup'&&e.season===link.season)
+    if(cup&&!cup.deferred){
+      const ids=brazilAccess(source,cup,cal.editions,cutoff)
+      if(!ids||ids.some(id=>cal.clubs[id]?.association!=='BRA'||affiliations[id]&&affiliations[id]!=='CONMEBOL'))return
+      for(const id of ids)affiliations[id]='CONMEBOL'
+      return {...pool,members:ids,expected:ids.length,settledOrder:ids,source:pool.source+'; Copa do Brasil '+link.season+' article 4'}
+    }
+  }
   if(southTop(link.competition)){
     if(link.result!=='table')return
     const ids=southOrder(source,cal.editions,plan.competition)
@@ -128,6 +138,35 @@ export function rollingOrder(cal:Calendar,plan:Access,pool:EligiblePool,link:Dom
   }else if(['shield','conference-winner','mls-qualifiers','cup-qualifiers'].includes(link.result))return
   if(host==='MAS'&&order)order=order.filter(id=>cal.clubs[id].association===host)
   let provenance=pool.source
+  // The regional plan already owns the edition's slot counts, licensing
+  // exclusions and cross-tier deduplication. Reorder the sporting pool only.
+  if(order&&link.result==='table'&&plan.ruleSource.startsWith('AFC ')){
+    const opening=link.season==='2025-26'
+    const knockoutSizes:Record<string,number>={
+      QAT:20,UAE:opening?8:29,THA:16,CHN:16,HKG:opening?8:10,JOR:opening?6:16,SGP:2
+    }
+    const size=knockoutSizes[host]
+    const cup=size&&cal.editions.find(e=>e.competition===host+'.Cup'&&e.season===link.season)
+    if(cup&&!cup.deferred){
+      const winner=cup.champion
+      const settled=host==='SGP'&&!opening?
+        cup.complete&&Object.keys(cup.clubs).length===7&&cup.fixtures.length===15&&
+        cup.fixtures.every(f=>f.score&&f.counts&&f.date<cutoff)&&cup.fixtures.at(-1)?.winner===winner:
+        settledCup(cup,cutoff,size)
+      if(!settled||!winner||!cup.clubs[winner]||cal.clubs[winner]?.association!==host||affiliations[winner]&&affiliations[winner]!=='AFC')return
+      // Earlier competitions are excluded by resolveContinentalAccess.
+      // Keep second-tier nominations behind all Elite allocations.
+      const elite=plan.competition==='AFC.elite'
+      const two=plan.competition==='AFC.two'
+      const priority=elite&&['QAT','UAE','CHN'].includes(host)||
+        two&&['THA','HKG','JOR','SGP'].includes(host)
+      if(priority){
+        affiliations[winner]='AFC'
+        order=[...new Set([...(elite||host==='HKG'?[order[0]]:[]),winner,...order])]
+        provenance+='; '+cup.competition+'/'+link.season+' projected sporting priority with league pass-down'
+      }
+    }
+  }
   if(order&&host==='KSA'&&plan.competition==='AFC.two'&&link.result==='table'){
     const cup=cal.editions.find(e=>e.competition==='KSA.Cup'&&e.season===link.season)
     if(cup?.champion&&order.includes(cup.champion)&&settledCup(cup,cutoff,link.season==='2025-26'?4:32)){
@@ -197,7 +236,7 @@ export function regionalPlan(cal:Calendar,data:Regional,competition:Cup,year:num
       // league for two-entry associations. A rejected champion's replacement
       // requires committee approval; do not silently treat it as league pass-down.
       const id=host+'.Cup',label=season(competition,year-1)
-      const source=competition==='CAF.cc'&&count>0&&['EGY','GHA','ALG'].includes(host)&&
+      const source=competition==='CAF.cc'&&count>0&&['EGY','GHA','ALG','RSA','TUN'].includes(host)&&
         cal.editions.find(e=>e.competition===id&&e.season===label&&e.complete&&!e.deferred)
       if(source){
         const members=Object.keys(source.clubs)

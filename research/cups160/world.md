@@ -1,0 +1,19 @@
+# Dated international handoffs for domestic competitions
+
+## China and Korea
+
+The East Asian match ledger supplies the July round-of-16 survivors. [CFA draw](https://www.thecfa.cn/zuxiebei/20260626/37811.html) and [winner paths](https://news.zhibo8.com/zuqiu/2026-06-25/6a3cbd1d08e61native.htm) establish match numbers 65–79, hosts and the remaining single-match bracket. Individual match days within windows are projections. The missing early amateur entries preclude a January field. A later edition requires eight supplied ties with sixteen eligible senior identities.
+
+[Chinese Super Cup notice](https://www.thecfa.cn/qttz/20260106/37172.html) and [result](https://www.thecfa.cn/zyls1/20260302/37371.html) establish the March 1 neutral fixture. [K League announcement](https://www.kleague.com/news_view.do?orderBy=seq&seq=94180) specifies home advantage and the domestic double rule. The July snapshot records both completed shields. The January Korea title depends on available prior titles. There is no separate continental nomination for either shield.
+
+## Americas
+
+The Americas packets use cbf-cups.json and mx-cups.json. The [Brazilian Super Cup](https://www.cbf.com.br/futebol-brasileiro/noticias/detalhes/competicoes-campeonato-brasileiro-serie-a/supercopa-rei-sera-em-1-de-fevereiro-em-brasilia) is scheduled at the January start and settled in July. [Brazilian knockout and access](brazil.md) describes the two finalists’ paths. [Liga MX's title match](https://www.mlssoccer.com/news/inter-miami-cf-to-host-2026-michelob-ultra-campeones-cup-on-september-16-at-nu-stadium-in-miami) uses the July 25 fixture. The second domestic title is unresolved in January. Future double champions receive the trophy once without a match.
+
+## Continental qualification
+
+Only later sporting pools can consume settled results. Existing frozen AFC openings, slot counts, access tiers, dated licensing filters and exclusion of champions already selected for a higher competition continue to apply. The model projects future nomination priority from the last reviewed rules. The policy does not predict future licence approvals. The senior association must match the entrant. An active but unresolved knockout or a result on or after the cutoff prevents settlement. A deferred field leaves the underlying league projection in force. A duplicate entitlement passes down in league order.
+
+- Qatar, the UAE and China project the national cup winner behind the league champion for Elite allocation. Use the existing slot scenario for each edition. China’s [May allocation](https://www.thecfa.cn/qttz/20260519/37691.html) covers the preceding season. The 2027/28 projection extrapolates that priority. [UAE 2025/26 rule](https://www.emaratalyoum.com/sports/local/2025-08-27-1.1968053) and [QFA nomination](https://www.qfa.qa/news/السد-والشمال-إلى-النخبة..-والريان-في-دوري-أبطال-آسيا-2).
+- Thailand, Singapore, Jordan and Hong Kong project a sporting route into ACL Two. Hong Kong assigns its first place to the league. Jordan’s cup route is a provisional nomination behind the already allocated league champion. Clubs already in Elite remain excluded from a second nomination. [Thailand overlap procedure](https://www.pptvhd36.com/sport/news/258611), [FAS sections 8.1–8.4](https://www.fas.org.sg/wp-content/uploads/2025/09/Singapore-Premier-League-2025-26-Regulations.pdf#page=11), [Hong Kong route](https://hk.on.cc/hk/bkn/cnt/sport/20260611/bkn-20260611104951192-0611_00882_001.html) and [AFC regional slots](https://assets.the-afc.com/downloads/tournament-regulations/AFC-Men%27s-Club-Competitions-2026-27-Slot-Allocation-4-May-2026.pdf#page=2).
+- These are sporting priorities in projected editions. The seeded supercups, Tier 3 and youth trophies, Senior Shield and Thai League Cup supply no additional places. The Serie C cup affects promotion playoff entry. Existing European national cup, league cup and duplicate-qualification rules govern UEFA access.

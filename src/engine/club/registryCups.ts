@@ -1,4 +1,20 @@
 import {type Calendar,season,warning,editionKey,day} from './calendar'
+import {europeanLeagueCups,europeanLeagueCup} from './europeanLeagueCups'
+import {europeanShields,europeanShield} from './europeanShields'
+import {worldShield} from './worldShields'
+import {malaysiaCup} from './malaysiaCup'
+import {chinaCup} from './chinaCup'
+import {westAsiaEntries,westAsiaCup} from './westAsia160'
+import {southeastCup,southeastEntries} from './southeast160'
+import {italianSerieCCup} from './italianSerieCCup'
+import {welshSecondTier,welshEntries} from './welshSecondTier'
+import {singaporeCup} from './singapore160'
+import {africa160} from './africa160'
+import {brazilCup} from './brazilCup'
+import {emiratesCup} from './emiratesCup'
+import {qatarCup} from './qatarCup'
+import {nationalLeagueCup} from './nationalLeagueCup'
+import {faTrophy} from './faTrophy'
 import {roundRobin,standings} from './formats'
 import {shuffle} from './match'
 import {startCupHistory} from './europeanCupHistory'
@@ -29,7 +45,7 @@ function fieldInput(cal:Calendar,e:Edition):RegistryField|undefined{
   if(!valid(cal,value.groups.flat()))return undefined
   return value
 }
-function finalOpponent(cup:Edition|undefined){
+export function finalOpponent(cup:Edition|undefined){
   if(!cup?.complete||!cup.champion)return
   const final=cup.fixtures.filter(f=>f.stage==='final'&&f.score).at(-1)
   if(!final)return
@@ -124,9 +140,20 @@ function finland(cal:Calendar,e:Edition,year:number,current:Editions,prior:Editi
   const old=registryOpening(e.competition,'2026-01-01')?.groups??[]
   const field=members(current.get('FIN.1'))
   const declared=fieldInput(cal,e)?.groups
-  const groups=opening?.groups??declared??old
+  let groups=opening?.groups??declared??old
+  if(cal.input.options.registryPolicy==='registry-v2'&&!opening&&!declared&&old.length===2){
+    // Retain the published regional pools for known clubs. Entrants that
+    // have no drawn region occupy the vacancies in a provisional seeded draw.
+    const newcomers=keyed(cal,e,field.filter(id=>!old.flat().includes(id)),'promoted')
+    groups=old.map(pool=>{
+      const retained=pool.filter(id=>field.includes(id))
+      return [...retained,...newcomers.splice(0,6-retained.length)]
+    })
+    if(groups.flat().some(id=>!old.flat().includes(id)))
+      warning(e,'Newly eligible clubs assigned to vacant group places by a provisional draw.')
+  }
   if(groups.length!==2||groups.some(g=>g.length!==6)||!valid(cal,groups.flat(),12)||groups.flat().some(id=>!field.includes(id)))
-    return defer(e,'Requires two declared six-club geographical groups; no arbitrary replacement of promoted clubs.')
+    return defer(e,'Requires two six-club groups drawn from the current twelve-club Finnish top flight.')
   e.splits=groups;e.phaseTables={}
   for(const id of groups.flat())cal.add(e,id)
   const tables=groups.map((g,i)=>{
@@ -208,7 +235,23 @@ function trophy(cal:Calendar,e:Edition,year:number,current:Editions){
 
 export function registryCup(cal:Calendar,p:Pack,year:number,current:Editions,prior:Editions,entries:Set<string>){
   const row=registryCompetitions[p.competition],label=row.calendar==='summer'?String(year):season(year)
+  if(Object.hasOwn(europeanShields,p.competition))return europeanShield(cal,p,year,current,prior,entries)
   const e=cal.open(p.competition,p.title,label,[])
+  if(['BRA.Supercup','MEX.Supercup','KOR.Supercup','CHN.Supercup'].includes(p.competition))return worldShield(cal,e,year,prior)
+  if(Object.hasOwn(europeanLeagueCups,p.competition))return europeanLeagueCup(cal,e,year,current,prior,fieldInput(cal,e))
+  if(p.competition==='MAS.Cup')return malaysiaCup(cal,e,year,current,fieldInput(cal,e))
+  if(p.competition==='CHN.Cup')return chinaCup(cal,e,year,current,fieldInput(cal,e))
+  if(Object.hasOwn(westAsiaEntries,p.competition))return westAsiaCup(cal,e,year,current,prior,fieldInput(cal,e))
+  if(Object.hasOwn(southeastEntries,p.competition))return southeastCup(cal,e,year,current,prior,fieldInput(cal,e))
+  if(Object.hasOwn(welshEntries,p.competition))return welshSecondTier(cal,e,year,current,prior,fieldInput(cal,e))
+  if(p.competition==='SGP.Supercup')return singaporeCup(cal,e,year,current,prior)
+  if(p.competition==='TUN.Supercup')return africa160(cal,e,year,current,prior,fieldInput(cal,e))
+  if(p.competition==='BRA.Cup')return brazilCup(cal,e,year,current,prior,fieldInput(cal,e))
+  if(p.competition==='UAE.Cup')return emiratesCup(cal,e,year,current,prior)
+  if(p.competition==='QAT.Cup')return qatarCup(cal,e,year,current,prior)
+  if(p.competition==='ITA.SerieCCup')return italianSerieCCup(cal,e,year,current,prior,fieldInput(cal,e))
+  if(p.competition==='ENG.NationalLeagueCup')return nationalLeagueCup(cal,e,year,current)
+  if(p.competition==='ENG.FATrophy')return faTrophy(cal,e,year,current)
   if(p.competition==='NIR.LeagueCup')return northernIreland(cal,e,year,current,entries)
   if(p.competition==='POR.LeagueCup')return portugal(cal,e,year)
   if(p.competition==='FIN.LeagueCup')return finland(cal,e,year,current,prior)
@@ -220,7 +263,7 @@ export function registryCup(cal:Calendar,p:Pack,year:number,current:Editions,pri
 // This is a native championship edition, not a UEFA qualification decider.
 export function registryNorwayOpening(cal:Calendar,p:Pack,year:number):Edition|undefined{
   const opening=registryOpening('NOR.Cup',cal.input.start,season(year))
-  if(cal.input.options.registryPolicy!=='registry-v1'||!opening?.matches||p.opening||p.ties?.length||p.results.length)return
+  if(cal.input.options.registryPolicy===undefined||!opening?.matches||p.opening||p.ties?.length||p.results.length)return
   const ms=opening.matches
   if(!valid(cal,ms.flatMap(m=>[m.home,m.away]),16))return
   const e=cal.open(p.competition,p.title,season(year),ms.flatMap(m=>[m.home,m.away]))
@@ -237,7 +280,7 @@ export function registryNorwayOpening(cal:Calendar,p:Pack,year:number):Edition|u
 // Explicit national-cup entrant packets: do not backfill a district/county
 // outcome with a club selected on strength. Only complete declared fields.
 export function registryNationalCup(cal:Calendar,p:Pack,year:number):Edition|undefined{
-  if(cal.input.options.registryPolicy!=='registry-v1'||!['GER.Cup','CRO.Cup'].includes(p.competition))return
+  if(cal.input.options.registryPolicy===undefined||!['GER.Cup','CRO.Cup'].includes(p.competition))return
   if(p.season===season(year)&&(p.results.length||p.opening||p.ties?.length))return
   if(p.competition==='GER.Cup'){
     const rule=cupDefinition(p.competition,cal.input.start)

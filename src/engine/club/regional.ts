@@ -103,10 +103,27 @@ export function regionalPlayoffs(cal:Calendar, feeders:Edition[], rules:Record<s
     if (!finals.every(w=>!!w)) return false
     for (const winner of finals) promote(winner!.club)
   } else if (mode==='national') {
-    // Serie C. No Coppa Italia Serie C draw exists in these packs.
-    // Nominate the strongest fourth, then slide that group's entrants up.
-    warning(e,'Serie C cup berth estimated from the best fourth-placed finisher.')
-    const cup=rows.map(g=>g[3]).sort(rank)[0]
+    // Lega Pro playoff regulations, article 1. A finalist already
+    // promoted, in the top three or in the survival field cannot use the berth.
+    const trophy=cal.editions.find(c=>c.competition==='ITA.SerieCCup'&&c.season===e.season)
+    const fallback=rows.map(g=>g[3]).sort(rank)[0]
+    let cup=fallback
+    if(trophy&&!trophy.deferred){
+      if(!trophy.complete||!trophy.champion)return false
+      const final=trophy.fixtures.find(f=>f.stage==='final'&&f.winner===trophy.champion)
+      if(!final)return false
+      const other=final.home===trophy.champion?final.away:final.home
+      const group=groups.find(g=>g.clubs[trophy.champion!])
+      const fourth=group?rows[groups.indexOf(group)][3]:undefined
+      const eligibleCup=(id:string)=>rows.flat().find(r=>r.club===id&&r.rank>3&&
+        !groups.some(g=>g.movements.some(m=>m.club===id&&m.kind==='relegation')))
+      const berth=eligibleCup(trophy.champion)??eligibleCup(other)??fourth
+      if(!berth)return false
+      cup=berth
+      warning(e,'Serie C national playoff berth settled by the cup final and league eligibility.')
+    }else{
+      warning(e,'Serie C cup berth estimated from the best fourth-placed finisher.')
+    }
     function round(high:Row[],low:Row[],stage:string,offset:number,policy:'single'|'seed'|'open') {
       const results=high.map((a,i)=>tie(stage,a,low[i],offset,policy))
       if (results.every(r=>!!r)) return results as Row[]

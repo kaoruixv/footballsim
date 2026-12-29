@@ -1,3 +1,4 @@
+import {cafNational160Entries,cafNational160Clubs,isCafNational160} from '../engine/club/cafNational160'
 import {koreanCupAmateurs} from '../engine/club/koreaCup'
 import {algeriaCupCode,algeriaCupClubs} from '../engine/club/algeriaCup'
 import {ghanaCupCode,ghanaCupAmateurs} from '../engine/club/ghanaCup'
@@ -13,6 +14,8 @@ import release from './release.json';
 import {cupEntries} from '../engine/club'
 import {afcCupEntries} from '../engine/club/cups'
 import {cafCupEntries} from '../engine/club/specialCups'
+import {malaysiaEntrants} from '../engine/club/malaysiaCup'
+import {thaiCupEntrants} from '../engine/club/southeast160'
 import {registryEntries} from '../engine/club/registryRules'
 import {cups,season,continental} from '../engine/club/global/catalogue'
 import {isGlobal} from '../engine/club/global/qualification'
@@ -53,14 +56,19 @@ async function globalPack(start:Start,code:string):Promise<Pack>{
   return {competition,season,title,tier,status,start,releaseReady:false,source:'simulation',rules:{},clubs,results:[],details:[],estimates:Object.fromEntries(Object.values(clubs).map(c=>[c.id,c.estimate!])),global:globalSnapshot(start),...(anchor?{continental:anchor}:{})};
 }
 function cupTemplates(start:Start,expanded=false) {
-  return [...cupEntries(start,expanded), ...(expanded?[...registryEntries(start),...afcCupEntries(start),...cafCupEntries(start),...southCups]:[]), ...(start==='2026-07-01'?[julyCup]:[])];
+  return [...cupEntries(start,expanded), ...(expanded?[...registryEntries(start),...cafNational160Entries(start),...afcCupEntries(start),...cafCupEntries(start),...southCups]:[]), ...(start==='2026-07-01'?[julyCup]:[])];
 }
 function generatedCup(start:Start, code:string):Pack | undefined {
   if(code==='RUS.Cup')return structuredClone(russianPack(start));
   const entry=cupTemplates(start,true).find(e=>e.competition===code);
   if (!entry) return;
   const {competition,season,title,tier,status}=entry;
-  const clubs:Record<string,Club>=code===ghanaCupCode?structuredClone(ghanaCupAmateurs):code===algeriaCupCode?structuredClone(algeriaCupClubs):code==='KOR.Cup'?koreanCupAmateurs():{};
+  const clubs:Record<string,Club>=isCafNational160(code,start)?cafNational160Clubs(code,start):
+    code===ghanaCupCode?structuredClone(ghanaCupAmateurs):
+    code===algeriaCupCode?structuredClone(algeriaCupClubs):
+    code==='KOR.Cup'?koreanCupAmateurs():
+    code==='MAS.Cup'?malaysiaEntrants():
+    code==='THA.Cup'||code==='THA.LeagueCup'?thaiCupEntrants(code==='THA.LeagueCup'):{};
   return {competition,season,title,tier,status,start,releaseReady:false,
     source:'simulation',rules:{},clubs,results:[],estimates:Object.fromEntries(Object.values(clubs).filter(c=>c.estimate!==undefined).map(c=>[c.id,c.estimate!])),details:[]};
 }
@@ -125,7 +133,7 @@ export function validatePack(p:Pack, start:Start, code:string) {
     const expected=generatedCup(start,code);
     check(expected?.season===p.season && p.source==='simulation' && !p.results.length && !p.ties?.length && !p.standings &&
       Object.keys(p.clubs).length===Object.keys(expected.clubs).length &&
-      (code!==ghanaCupCode&&code!==algeriaCupCode||JSON.stringify(p.clubs)===JSON.stringify(expected.clubs)) &&
+      (code!==ghanaCupCode&&code!==algeriaCupCode&&code!=='MAS.Cup'&&code!=='THA.Cup'&&code!=='THA.LeagueCup'||JSON.stringify(p.clubs)===JSON.stringify(expected.clubs)) &&
       Object.entries(p.clubs).every(([id,c])=>expected.clubs[id]?.name===c.name&&expected.clubs[id]?.association===c.association&&c.elo===null&&p.estimates[id]===expected.estimates[id]));
   }
   if(isGlobal(code)){

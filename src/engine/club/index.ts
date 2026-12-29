@@ -1,6 +1,7 @@
 import {regionalApplications} from './russianRegions'
 import {privateCoverage} from './leagueResults'
 import {calendarOrigin,firstStartDate} from './calendarOrigin'
+import {cafNational160,isCafNational160} from './cafNational160'
 import {calendarProgress,type ReportProgress} from '../../club/timelineProgress';
 import {regionalPolicy,membershipPolicy,feederPolicy,auditedPolicy,regionalliga,playoffPolicy,revisedFederations,federationPolicy,federationRules} from './federations'
 import {redraw} from './geography'
@@ -34,7 +35,8 @@ import {reserveOwner,reserveRulesEnabled} from './reserveRules'
 import { allocations, federationPlayoffs, gibraltarPlayoff, splitPlayoffs, continentalPlayoffs, domesticAccess, hasChampionsPlace } from './access'
 import { cupDefinition } from './cups'
 import {registryCup,registryNationalCup,registryNorwayOpening} from './registryCups'
-import {registryAcademies,registryCompetitions} from './registryRules'
+import {europeanShields} from './europeanShields'
+import {newDomesticCup,registryAcademies,registryRule} from './registryRules'
 import { unique,standings } from './formats'
 import { check, playMatch, strength, validateScore, supportedScoringPolicy } from './match'
 import type { Command, Edition, Fixture, Inputs, Options, Pack, Settings, Start, State } from './types'
@@ -86,7 +88,7 @@ export function versionFor(options: Options) {
   check(options.globalPolicy===undefined||options.globalPolicy==='global-v1'&&options.domesticVersion===defaultDomesticVersion,'Invalid global club policy')
   check(options.reservePolicy===undefined||['reserves-v1','reserves-v2'].includes(options.reservePolicy)&&options.domesticPolicy==='selective-v9'&&
     (options.eloPolicy==='half-year-v8'||options.eloPolicy==='half-year-v9'),'Unsupported reserve policy')
-  check(options.registryPolicy===undefined||options.registryPolicy==='registry-v1'&&options.domesticVersion===defaultDomesticVersion,'Invalid competition registry policy')
+  check(options.registryPolicy===undefined||['registry-v1','registry-v2'].includes(options.registryPolicy)&&options.domesticVersion===defaultDomesticVersion,'Invalid competition registry policy')
   check(options.geographyPolicy===undefined||options.geographyPolicy==='geography-v1'&&options.domesticPolicy==='selective-v9','Invalid geography policy')
   const suffix=[options.russianCupDraw,options.geographyPolicy,options.globalPolicy,options.russiaAccess,options.scoringPolicy,options.domesticPolicy,options.reservePolicy,options.uefaPolicy,options.qualificationPolicy,options.substitutionPolicy,options.eligibilityPolicy,formationPolicy,options.suspensionPolicy,options.registryPolicy].filter(Boolean).map(s=>'-'+s).join('')
   if(options.substitutionPolicy)check(options.domesticVersion===defaultDomesticVersion&&options.realRosters!==undefined&&options.naturalPositions===true,'Substitution policy requires strict real rosters')
@@ -280,7 +282,7 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
       if(options.domesticPolicy?.startsWith('selective-'))e.deferred=true
       warning(e, 'No competition definition. Historical records only.')
     } else {
-      check(p.season === (p.competition==='NZL.Cup'||rule?.calendar === 'summer' ? '2026' : season(initialWinter)), 'Invalid initial season ' + p.competition)
+      check(p.season === (p.competition==='MAR.Cup'?'2024-25':start==='2026-07-01'&&['EGY.Cup','GHA.Cup','ALG.Cup'].includes(p.competition)?'2025-26':p.competition==='NZL.Cup'||rule?.calendar === 'summer' ? '2026' : season(initialWinter)), 'Invalid initial season ' + p.competition)
       fields.set(p.competition, Object.keys(p.clubs).sort())
     }
   }
@@ -504,7 +506,7 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
             continue
           }
           const rule = cupRule(p.competition,y)
-          if (rule?.calendar === 'summer') leagues.set(p.competition,p.rules?.northAmericanCup?northAmericanCup(cal,p,y,priorSummer?.get(p.competition)):registryCompetitions[p.competition]?registryCup(cal,p,y,leagues,priorSummer??new Map(),new Set()):definedCup(cal, p, y, leagues, rule, priorSummer))
+          if (rule?.calendar === 'summer') leagues.set(p.competition,p.rules?.northAmericanCup?northAmericanCup(cal,p,y,priorSummer?.get(p.competition)):isCafNational160(p.competition,start)?cafNational160(cal,p,y,leagues):registryRule(p.competition,start)?registryCup(cal,p,y,leagues,priorSummer??new Map(),new Set()):definedCup(cal, p, y, leagues, rule, priorSummer))
         }
         summers.set(y, leagues)
         continue
@@ -567,7 +569,7 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
         if (!first && !prior?.complete && !prior?.deferred &&
           !(options.domesticPolicy && prior?.fixtures.some(f=>f.historicalUnknown))) continue
         const field = rule?.generated ? new Map([...leagues, ...(summers.get(y) ?? [])]) : leagues
-        const native=registryCompetitions[p.competition]?registryCup(cal,p,y,field,previous,europeanEntrants):
+        const native=isCafNational160(p.competition,start)?cafNational160(cal,p,y,field):registryRule(p.competition,start)?registryCup(cal,p,y,field,Object.hasOwn(europeanShields,p.competition)?priorEditions:previous,europeanEntrants):
           p.competition==='NOR.Cup'?registryNorwayOpening(cal,p,y):registryNationalCup(cal,p,y)
         const transition=!native&&options.qualificationPolicy==='annex-v3'&&p.competition==='NOR.Cup'?norwayOpeningCup(cal,y,domesticOrder(start,options,history,y+1)):undefined
         const e = native??transition??(rule?.special ? specialCup(cal,p,y,field,previous,europeanEntrants) : rule ? definedCup(cal, p, y, field, rule, previous,europeanEntrants) :
@@ -644,8 +646,8 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
 
 export function create(packs: Pack[], seed: number, settings: Settings, options: Options = {}): State {
   check(packs.length, 'Select competitions')
-  if(packs.some(p=>registryCompetitions[p.competition])){
-    options={...options,registryPolicy:'registry-v1'}
+  if(packs.some(p=>registryRule(p.competition,p.start))){
+    options={...options,registryPolicy:packs.some(p=>newDomesticCup(p.competition))?'registry-v2':'registry-v1'}
     const academies=registryAcademies(packs[0].start,packs)
     if(academies.length){
       // Stable, explicitly unrated academy identities; median League Two
@@ -681,6 +683,10 @@ export function create(packs: Pack[], seed: number, settings: Settings, options:
 }
 
 export function current(state: State, code: string) {
+  if(code==='TAN.Cup'){
+    const pending=state.editions.find(e=>e.competition===code&&e.calendarEnd&&state.date<e.calendarEnd&&!e.complete&&e.fixtures.some(g=>g.date>=state.date))
+    if(pending)return pending
+  }
   for (let i=state.editions.length-1;i>=0;i--) {
     const edition=state.editions[i]
     if (edition.competition===code) return edition
@@ -692,7 +698,8 @@ export function history(state: State) {
   return state.editions.filter(e => e.complete && e !== latest.get(e.competition))
 }
 
-export function seasonBoundary(e:Pick<Edition,'season'>&Partial<Pick<Edition,'competition'>>) {
+export function seasonBoundary(e:Pick<Edition,'season'>&Partial<Pick<Edition,'competition'|'calendarEnd'>>) {
+  if(['MAR.Cup','TAN.Cup'].includes(e.competition??'')&&e.calendarEnd)return e.calendarEnd
   if(e.competition==='USA.1'&&e.season==='2027')return '2027-07-01'
   return (Number(e.season.slice(0,4))+1)+(e.season.length===4?'-01-01':'-07-01')
 }

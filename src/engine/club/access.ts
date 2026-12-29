@@ -285,7 +285,7 @@ export function federationPlayoffs(cal:Calendar,leagues:Map<string,Edition>,year
         if(host==='NIR'){
           const edition=leagues.get('NIR.LeagueCup')
           const nominated=cal.regulation(e.competition,e.season)?.leagueCupWinner
-          const native=cal.input.options.registryPolicy==='registry-v1'&&edition
+          const native=cal.input.options.registryPolicy!==undefined&&edition
           if(!review&&native&&!edition.complete&&!nominated){missing();continue}
           const winner=review&&edition?(edition.complete?edition.champion:undefined):nominated??(native&&edition.complete?edition.champion:undefined)
           if(review&&!v3){
