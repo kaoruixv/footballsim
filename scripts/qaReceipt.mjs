@@ -116,6 +116,31 @@ function policyOnlyReduction(previous,current,name){
   }catch{return false;}
 }
 
+// A full local receipt can survive a CI-only completed-edition audit fix
+// after its exact candidate was pushed to main but Pages failed. The complete
+// local command registry and all app/test inputs for that registry are still
+// identical; CI will independently execute the corrected audit on the new SHA.
+// This is not cross-artifact or partial-scope reuse.
+function ciOnlyFullCorrection(previous,current){
+  if(previous?.mode!=='full'||previous.state!=='passed'||current.mode!=='full')return false;
+  const {candidate:before,tree:oldTree,releaseScope:oldScope,...oldConfig}=previous.identity??{};
+  const {candidate:after,tree:newTree,releaseScope:newScope,...newConfig}=current.identity??{};
+  if(!same(oldConfig,newConfig)||!Array.isArray(oldConfig.plan)||
+     oldConfig.plan.some(row=>row.some(arg=>typeof arg==='string'&&(arg.includes('auditInputs.mjs')||arg.includes('test:editions'))))||
+     !/^[0-9a-f]{40}$/.test(before??'')||!/^[0-9a-f]{40}$/.test(after??''))return false;
+  // A failed publish's head may now be origin/main. Never allow an unrelated
+  // baseline change; a still-unmoved baseline is equally safe for full QA.
+  if(!same(oldScope,newScope)&&newScope?.base!==before)return false;
+  try{
+    if(git('rev-list','--parents','-n','1',after)!==after+' '+before||
+       git('rev-parse',before+'^{tree}')!==oldTree||git('rev-parse',after+'^{tree}')!==newTree||
+       git('rev-parse','HEAD')!==after)return false;
+    const changed=git('diff','--no-renames','--name-only','-z',before,after).split('\0').filter(Boolean);
+    const allowed=new Set(['scripts/auditInputs.mjs','scripts/qaReceipt.mjs','scripts/qaRunnerTest.mjs','TESTING.md','STATUS.md']);
+    return changed.includes('scripts/auditInputs.mjs')&&changed.every(path=>allowed.has(path));
+  }catch{return false;}
+}
+
 // Audited source-only gates. These load checked-in simulation/fixture/save
 // inputs through Vite SSR (or isolated Vite port fixtures), never the built UI
 // or artwork. A change to ANY tracked path outside the narrow exclusions below
@@ -220,7 +245,7 @@ export function reuse(dir,receipt,name,source){
   const check=previous?.checks?.[name];
   if(!previous?.artifact||previous.state==='invalid'||!valid(prior,name,check))return null;
   const exact=previous.artifact===receipt.artifact&&
-    (same(previous.identity,receipt.identity)||policyOnlyReduction(previous.identity,receipt.identity,name));
+    (same(previous.identity,receipt.identity)||policyOnlyReduction(previous.identity,receipt.identity,name)||ciOnlyFullCorrection(previous,receipt));
   // Cross-artifact reuse is only possible after a successful new build and
   // only from a completed release-scope receipt. Build/package/UI/browser
   // evidence never enters this branch. The current receipt remains exact.

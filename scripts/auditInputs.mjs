@@ -22,7 +22,19 @@ try {
       assert.match(state.activeTournament.editionNote,/Fictional/,at)
       fictional++
     }
-    const {state:played}=cmd.applyFixture(state,{mode:'instant'})
+    // This is an audit of fully completed editions, not a command issued on
+    // the opening-year live calendar. Postponed finals can land in the next
+    // year or beyond (Asian Cup 2023 and AFF Cup 2020). Explicitly let the audit
+    // consume those dated results, without changing the live cursor policy.
+    const firstUnplayed=(year+3)+'-01-01'
+    if(type==='ASIAN_CUP'&&year===2023&&!qual){
+      const reserved=cmd.applyFixture(state,{mode:'instant'}).state
+      const future=s.getAllTournamentMatches(reserved.activeTournament)
+      assert.equal(reserved.activeTournament.status,'GROUPS',at)
+      assert(future.length>0&&future.every(m=>!m.played&&m.predetermined?.played),at)
+      assert.deepEqual(reserved.nations,state.nations,at)
+    }
+    const {state:played}=cmd.applyFixture(state,{mode:'instant',firstUnplayed})
     const t=played.activeTournament,matches=s.getAllTournamentMatches(t)
     assert.equal(t.status,'FINISHED',at)
     assert(played.nations[t.championId],at)
@@ -45,7 +57,7 @@ try {
     const groups=zone===undefined?entry.groups:entry.qualificationZones[zone]?.groups
     const group=groups?.findIndex(g=>editable(g,zone===undefined?undefined:entry.qualificationZones[zone]))
     if(group>=0&&['GROUPS','QUALIFYING'].includes(entry.status)){
-      const sample=cmd.applyFixture(state,{mode:'group',group,zone}).state
+      const sample=cmd.applyFixture(state,{mode:'group',group,zone,firstUnplayed}).state
       const fixtures=x=>(zone===undefined?x.groups:x.qualificationZones[zone].groups)[group].matches
       const before=fixtures(sample.activeTournament)
       // Editing the first leg can legitimately resimulate the second.

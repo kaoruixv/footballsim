@@ -6,6 +6,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {setTimeout as delay} from 'node:timers/promises';
 import {once} from 'node:events';
+import {coreChecks} from './qaImpact.mjs';
 
 const root=mkdtempSync(join(tmpdir(),'footballsim-runner-'));
 const cwd=join(root,'first'),other=join(root,'second');
@@ -115,6 +116,24 @@ try{
   assert.match(launcherFixed,/3\/3 passed · 2 reused/);
   assert.match(launcherFixed,/\[3\/3\] clubLauncherBrowser/);
   run(['--verify']);
+  // An independent CI-only audit fix after a failed Pages build keeps a
+  // completed full local receipt only when exact app bytes and all local
+  // commands/configuration match, including a main ref advanced to that SHA.
+  write('scripts/qaPlan.mjs',two);
+  write('scripts/auditInputs.mjs','// original CI-only audit');
+  git('add','.');git('commit','-qm','CI audit fixture');
+  assert.match(run(['--full']),/2\/2 passed · 0 reused/);
+  git('update-ref','refs/remotes/origin/main','HEAD');
+  write('scripts/auditInputs.mjs','// explicit retrospective audit horizon');
+  git('commit','-qam','CI-only audit correction after failed Pages push');
+  assert.match(run(['--full']),/2\/2 passed · 2 reused/);
+  run(['--verify','--full']);
+  const auditPlan=`export const plan=[['build','node','build.mjs'],['audit','node','scripts/auditInputs.mjs']];`;
+  write('scripts/qaPlan.mjs',auditPlan);git('commit','-qam','audit now covered by local registry');
+  assert.match(run(['--full']),/2\/2 passed · 0 reused/);
+  write('scripts/auditInputs.mjs','// local gate changed');git('commit','-qam','local audit correction');
+  assert.match(run(['--full']),/2\/2 passed · 0 reused/);
+  write('scripts/qaPlan.mjs',two);git('commit','-qam','restore original fixture plan');
   // The host can resume an isolated clubBrowser assertion correction without
   // replaying unaffected successful checks or ever reusing the corrected test.
   const clubPlan=`export const plan=[['build','node','build.mjs'],['probe','node','probe.mjs'],['clubBrowser','node','scripts/clubBrowser.mjs']];`;
@@ -180,7 +199,8 @@ try{
   git('add','.');git('commit','-qm','scoped baseline');
   git('update-ref','refs/remotes/origin/main','HEAD');
   write('STATUS.md','documentation patch');git('add','.');git('commit','-qm','scoped patch');
-  assert.match(run(),/impact \(25\/108 gates\)/);
+  const coreCount=coreChecks.length,fullCount=real.plan.length;
+  assert.ok(run().includes(`impact (${coreCount}/${fullCount} gates)`));
   run(['--verify']);
   run(['--full','--verify'],1);
   write('fail','');
@@ -188,7 +208,7 @@ try{
   rmSync(join(cwd,'fail'));
   const expanded=run();
   assert.match(expanded,/Known out-of-scope failure requires full QA: club-domestic-caf/);
-  assert.match(expanded,/108\/108 passed/);
+  assert.ok(expanded.includes(`${fullCount}/${fullCount} passed`));
   run(['--full','--verify']);
   git('update-ref','refs/remotes/origin/main','HEAD');
   run(['--verify'],1); // old baseline identity cannot authorize a different one
@@ -211,7 +231,7 @@ try{
   git('add','.');git('commit','-qm','dependency reuse baseline');
   git('update-ref','refs/remotes/origin/main','HEAD');
   write('STATUS.md','previous patch');git('commit','-qam','previous verified source patch');
-  assert.match(run(),/25\/25 passed · 0 reused/);
+  assert.ok(run().includes(`${coreCount}/${coreCount} passed · 0 reused`));
   write('src/club/Competition.tsx','new UI');
   write('src/club/release.json',JSON.stringify({version:'c0-18',sha256:{crests:'new','2026-01-01':'same'}}));
   write('club-data/c0-18/crests/logo.png','new crest');
@@ -236,19 +256,19 @@ try{
   // The exact current receipt can resume normally. Changing an engine input,
   // a roster manifest digest, or a test itself invalidates cross-tree reuse.
   write('src/engine/model.ts','changed engine');git('commit','-qam','engine change');
-  assert.match(run(),/108\/108 passed · 0 reused/);
+  assert.ok(run().includes(`${fullCount}/${fullCount} passed · 0 reused`));
   // A new baseline returns scope to impact for the following checks.
   git('update-ref','refs/remotes/origin/main','HEAD');
   write('STATUS.md','new published baseline');git('commit','-qam','next patch');
-  assert.match(run(),/25\/25 passed · 0 reused/);
+  assert.ok(run().includes(`${coreCount}/${coreCount} passed · 0 reused`));
   write('src/club/release.json',JSON.stringify({version:'c0-18',sha256:{crests:'new','2026-01-01':'changed'}}));
   git('commit','-qam','non-artwork manifest change');
-  assert.match(run(),/108\/108 passed · 0 reused/);
+  assert.ok(run().includes(`${fullCount}/${fullCount} passed · 0 reused`));
   git('update-ref','refs/remotes/origin/main','HEAD');
   write('STATUS.md','fresh baseline');git('commit','-qam','new verified patch');
-  assert.match(run(),/25\/25 passed · 0 reused/);
+  assert.ok(run().includes(`${coreCount}/${coreCount} passed · 0 reused`));
   write('scripts/clubFixtureReplay.mjs','// changed fixture');git('commit','-qam','changed source assertion');
-  assert.match(run(),/25\/25 passed · 0 reused/);
+  assert.ok(run().includes(`${coreCount}/${coreCount} passed · 0 reused`));
   console.log('PASS dependency reuse across rebuilt artifacts, and rejection of changed engine, manifest, and test inputs');
   console.log('PASS actual scoped runner, known failure escalation, full verification and baseline invalidation');
   console.log('PASS worktree locking, interruption, retry, rebuild, policy-only reuse, invalidation, permission stop and deployment guards');

@@ -1,5 +1,11 @@
 # Current project status (short handoff)
 
+## 1.6.0 CI-only edition audit repair · 2026-12-30
+
+- `8b7430a3` passed all 143 fresh host gates ([receipt](../qa-club-elo-table/browser-ucSssB/receipt.json)) and pushed to main. Pages run [52797070553](https://github.com/kaoruixv/footballsim/actions/runs/52797070553) failed at `auditInputs.mjs` in `test:editions`: Asian Cup 2023 finals are in 2024, so live-mode instant correctly reserves matches beyond the 2023 cursor. No Pages publication confirmed. Repair uses explicit completed-edition audit horizon (including AFF Cup 2020 final Jan 2022) and asserts live reservation/nation-state invariance separately. No application changes.
+- PASS complete `npm run test:editions` (625 cases, 556 group and 493 bracket edits), temporal engine, national calendar and standalone dates; other CI deterministic checks including tactics, exact legacy upgrade, national resume/imports/Son/replay, full 170-timeline 9,379-season matrix passed. Logs `/tmp/fs160-ci-editions-fixed.log`, `/tmp/fs160-ci-after/`, `/tmp/fs160-audit-*.log`. Exact existing host dist SHA matches 143-pass artifact `36f6918b…`.
+- QA receipt guard now supports direct-child CI-only audit correction over exact full local artifact and unchanged plan/configuration, including main advancing to the previously verified failed-deploy parent. Receipt/impact/real disposable runner regression PASS, including refusal when local audit gate is added or engine/artifact changes. Use host `bash scripts/clubIntegratedBrowserQa.sh --full --deploy`; unchanged host config should reuse all 143 prior passes, reissuing a new exact full receipt, and CI independently executes corrected audit. No new push or deployment performed here.
+
 ## 1.6.0 release QA repair · 2026-12-30
 
 - Host full receipt `../qa-club-elo-table/browser-0cJqgR/receipt.json` at frozen `f3c01981`: 140/143 passes, three assertions. Repair payload `8f91612c`: regenerate exactly one R2 coverage row for the 32 sourced DFB first-round fixtures; include FA Vase in both launcher opening inventories; recover later complete dated DFB draw when exactly one eligible team per first-round tie and all known winners agree. Seven unsourced first-round results remain unscored and without inferred winners. Ordinary forward simulation and prior-pack behavior retained.
