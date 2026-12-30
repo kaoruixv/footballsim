@@ -82,7 +82,7 @@ try {
   }
   // Compare identical synthetic match evidence under domestic and European weighting.
   const clubs={a:{id:'a',name:'A',association:'ENG',elo:1500},b:{id:'b',name:'B',association:'ENG',elo:1500}}
-  const make=competition=>({start:'2026-01-01',date:'2026-07-01',seed,options:{eloPolicy:policy},packs:[],settings:{},played:[],edits:{},editions:[{competition,clubs,fixtures:[{home:'a',away:'b',date:'2026-02-01',score:{hg:1,ag:0},counts:true,neutral:true}]}]})
+  const make=competition=>({start:'2026-01-01',date:'2026-07-01',seed,options:{eloPolicy:policy},packs:[],settings:{},played:[],edits:{},editions:[{competition,clubs,fixtures:[{id:'sample',home:'a',away:'b',date:'2026-02-01',score:{hg:1,ag:0},counts:true,neutral:true}]}]})
   const domestic=settleRatings(make('ENG.1'))[1].changes
   const european=settleRatings(make('UEFA.cl'))[1].changes
   assert(european.a.after>domestic.a.after)
@@ -113,13 +113,17 @@ try {
     const fixtureState=make('ENG.1')
     fixtureState.editions[0].clubs={a:{...clubs.a,elo:2000},b:{...clubs.b,elo:1770}}
     fixtureState.editions[0].fixtures=Array.from({length:n},(_,i)=>({
-      home:'a',away:'b',date:'2026-02-'+String(i+1).padStart(2,'0'),score:{hg:i<15?1:0,ag:i<15?0:1},counts:true,neutral:true
+      id:'neutral-'+i,home:'a',away:'b',date:'2026-02-'+String(i+1).padStart(2,'0'),score:{hg:i<15?1:0,ag:i<15?0:1},counts:true,neutral:true
     }))
     const expectedActual=ratingExpectation(2000,1770,0)
     const regular=15*Math.round(1200*(1-expectedActual)*(1-(2000-1930)/600))+4*Math.round(1200*(-expectedActual))
     const settled=settleRatings(fixtureState)[1].changes.a
     assert.equal(settled.after,Math.round((2000+regular/100)*100)/100)
     assert.equal(settled.played,19)
+    // T1 settles each fixture key once even if the same report is repeated.
+    const fixtures=fixtureState.editions[0].fixtures
+    fixtures.push({...fixtures[0]})
+    assert.deepEqual(settleRatings(fixtureState)[1].changes.a,settled)
     console.log('15/19 expected wins => zero extra bonus; genuine over/underperformance =>',above,below)
     // With no fixtures, no development bonus is awarded to reserve/idle clubs.
     const idle=make('UEFA.cl');idle.packs=[{competition:'UEFA.cl',tier:null,clubs}];idle.editions[0].fixtures=[]

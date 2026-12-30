@@ -233,20 +233,20 @@ try {
   }
   // Exercise the real background loader, including the Swiss divisions
   // that supply the Liechtenstein Cup in the January snapshot.
-  const {generatedEntries}=await server.ssrLoadModule('/src/club/database.ts')
+  const {ClubDatabase,generatedEntries}=await server.ssrLoadModule('/src/club/database.ts')
+  const db=new ClubDatabase()
+  db.json=async (start,path)=>JSON.parse(readFileSync('club-data/c0-18/'+start+'/'+path+'.json','utf8'))
   const {requiredBackground}=await server.ssrLoadModule('/src/club/bridge.ts')
   for(const start of ['2026-01-01','2026-07-01']){
     const path='club-data/c0-18/'+start+'/'
     const read=f=>JSON.parse(readFileSync(path+f+'.json'))
     const selected=[...baseline.map(h=>h+'.1'),...codes,'ENG.FA','ENG.EFL','SUI.2']
-    const packs=selected.filter(c=>existsSync(path+'core/'+c+'.json')).map(c=>read('core/'+c))
-    for(const e of generatedEntries(start).filter(e=>e.competition.endsWith('.Cup')))
-      packs.push(e.competition==='RUS.Cup'?JSON.parse(readFileSync(`src/engine/club/russianCup-${start}.json`,'utf8')):{...e,start,clubs:{},ties:[],results:[]})
-    const background=Object.fromEntries(packs.map(p=>[p.competition,'background']))
-    for(const c of Object.keys(requiredBackground(background,start))){
-      background[c]='background'
-      packs.push(read('core/'+c))
-    }
+    const requested=[...selected.filter(c=>existsSync(path+'core/'+c+'.json')),
+      ...generatedEntries(start).map(e=>e.competition).filter(c=>c.endsWith('.Cup'))]
+    const background=Object.fromEntries(requested.map(c=>[c,'background']))
+    Object.assign(background,requiredBackground(background,start))
+    // Include generated regional packs and reconcile the Russian cup field.
+    const packs=await db.load(start,background,undefined,false)
     const s=apply(create(packs,19,background,{domesticPolicy:'background-v1',reserve:read('reserve').clubs}),{type:'advance',through:'2029-06-30'})
     for(const year of [2026,2027,2028]){
       const group=codes.map(c=>s.editions.find(x=>parseInt(x.season)===year && x.competition===c))
@@ -262,4 +262,5 @@ try {
     }
     console.log(start,packs.length,'background packs verified through 2028-29')
   }
+  db.close()
 }finally{await server.close()}

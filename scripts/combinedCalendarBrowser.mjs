@@ -1,3 +1,4 @@
+import {clubBulkData} from './clubBulkData.mjs';
 import {records} from './stage5cCopyBrowser.mjs';
 import assert from 'node:assert/strict';
 import {preview,createServer} from 'vite';
@@ -20,7 +21,9 @@ async function fullCatalogue(){
     const selected=all.filter(e=>hasFormat(e.competition,start)).map(e=>e.competition);
     const settings=resolveSelection(Object.fromEntries(selected.map(code=>[code,'background'])),start);
     const core='/clubs/'+release.version+'/'+start+'/core/';
-    return {count:all.length,selected:selected.length,packs:Object.keys(settings).sort(),corePaths:competitions.filter(e=>settings[e.competition]).map(e=>core+e.competition+'.json').sort()};
+    const bulkPath='/clubs/'+release.version+'/bulk/'+start+'/core.json';
+    const bulk=clubBulkData('club-data/'+release.version,start,'core');
+    return {start,core,bulkPath,bulk,count:all.length,selected:selected.length,packs:Object.keys(settings).sort(),corePaths:competitions.filter(e=>settings[e.competition]).map(e=>core+e.competition+'.json').sort()};
   }finally{await ssr.close()}
 }
 const expectedFull=fullScope?await fullCatalogue():null;
@@ -87,11 +90,11 @@ try {
           }
         };
       });
-      const clubPacks=new Set();
+      const coreResponses=[];
       page.on('pageerror',error=>errors.push(error.message));
       page.on('response',response=>{
         const path=new URL(response.url()).pathname;
-        if(response.ok()&&path.startsWith('/clubs/')&&path.includes('/core/'))clubPacks.add(path);
+        if(path.startsWith('/clubs/')&&(path.includes('/core/')||path.endsWith('/core.json')))coreResponses.push(response);
       });
       page.setDefaultTimeout(45000);
       await page.route('**/*',route=>new URL(route.request().url()).hostname==='127.0.0.1'?route.continue():route.abort());
@@ -146,14 +149,27 @@ try {
         assert.equal(Object.keys(initial.uefa).length,3);
         await click('Club competitions');
         const competition=page.getByLabel('Competition',{exact:true});
-        const core='/clubs/'+release.version+'/2026-07-01/core/';
+        // Wide startup transfers one aggregate. Verify the actual response
+        // against the release files, then resolve its individual member paths.
+        const {start,core,bulkPath,bulk,corePaths}=expectedFull;
+        const paths=()=>coreResponses.map(response=>new URL(response.url()).pathname);
+        assert.deepEqual(paths(),[bulkPath],'Expected one release core aggregate');
+        const response=coreResponses[0];
+        assert(response.ok()&&response.headers()['content-type']?.includes('json'));
+        const body=await response.text();
+        assert(body===bulk,'Browser core aggregate differs from the canonical release');
+        const data=JSON.parse(body);
+        assert.equal(data.start,start);
+        assert.equal(data.kind,'core');
+        const clubPacks=new Set(Object.keys(data.entries).map(code=>core+code+'.json'));
+        assert.deepEqual([...clubPacks].sort(),corePaths,'Full scope core members must match the catalogue exactly');
         for(const code of ['UEFA.cl','UEFA.el','UEFA.co']){
           assert(clubPacks.has(core+code+'.json'));
           await competition.selectOption(code);
           await click('Matches');
           await page.getByLabel('Match filter').waitFor();
         }
-        assert.deepEqual([...clubPacks].sort(),expectedFull.corePaths,'Full scope core requests must match the catalogue exactly');
+        assert.deepEqual(paths(),[bulkPath],'UEFA navigation must reuse loaded core packs');
       }
       if(!fullScope){
         // The national field and draft date follow the live shared timeline.

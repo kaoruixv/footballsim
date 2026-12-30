@@ -22,6 +22,9 @@ try {
     await input.fill('2026-07-01');
     await click('Launch 2026-07-01 Simulation');
     await date('2026-07-01').waitFor({timeout:60000});
+    const format=page.getByRole('dialog',{name:'FIFA World Cup format',exact:true});
+    await format.getByRole('button',{name:'Close',exact:true}).click();
+    await format.waitFor({state:'hidden'});
     await date('2026-07-01').click();
     await page.getByLabel('Timeline date',{exact:true}).fill('2026-07-03');
     await click('Apply date');
