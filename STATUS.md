@@ -1,5 +1,12 @@
 # Current project status (short handoff)
 
+## 1.6.0 release freeze staging · 2026-12-30
+
+- Dedicated `codex/160-release-freeze` from fully verified `44fe44be` (143/143); integrated candidate `78b27b1c` includes stage `1c1aaadf` (non-reputation payload), latest cup gameplay `112b43a6`, stadium `41229134`, common crest `26ebe877`, UEFA committed batch `eb487ab1`, world handoff `4c3b4c49`, and private-research-derived reputation `56a153e2` / handoff `8962e506`. Preserved calendar optimizations and existing save rules; source IDs and dated holds reconciled. No main merge or deployment.
+- 560 January / 486 July playable competitions; 447/392 competition logo mappings; 4,321 club crest aliases (307 added after initial stage). Stadium evidence 6,232 of 6,971 profiles, 2,034 of 2,147 reviewed gaps resolved; 113 deferred (15 top-tier). Reputation 20,351 IDs per opening, 852 medium upgrades (785 strict), 67 sensitive grades provisional. The stage and newer cup source counts are not additive. Known artwork restrictions retained; 504 bundled marks advisory on package check.
+- PASS on integrated `cb466076`: production build, package, club profiles (6,971 IDs), domestic inventory, R3 registry, club artwork and crest rendering; reputation asset manifest/hash check; deterministic venue replay and byte-identical remaining queue (with canonical SSU cup ID). Changelog-only `78b27b1c` follows. Logs `/tmp/fs160-freeze-*.log`. Earlier full receipt applies only to `44fe44be`, not to this staged candidate.
+- **Freeze/QA pending final handoff confirmation:** domestic cups and stadium explicitly handed off, world crest and reputation committed handoffs pinned; UEFA crest branch has uncommitted research files and no final handoff at inspection. Last committed UEFA batch is integrated. Do not copy unverified files. Once final handoffs confirmed, reconcile any later verified delta, commit clean final candidate, then run `bash scripts/clubIntegratedBrowserQa.sh --full` and `--full --verify` in this worktree. No `--deploy`. Remaining research goes to 1.6.1.
+
 ## 1.6.0 temporal club calendar integration · 2026-12-30
 
 - `codex/160-integration` verified payload `36060b58`. T2 `1fb61699` integrated as `e369b067` alongside T1 and flexible starts, retaining the movement update `bd120873`. [Calendar contract](TEMPORAL.md). Fixed July Morocco/Tanzania cup labels, Série C inventory and fallback, and regressions covering dated profile edits, generated packs, bulk startup, national date navigation and Elo fixture identity.
