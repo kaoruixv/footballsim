@@ -83,7 +83,11 @@ export function europeanCupResultCount(code:string,season:string,start:string,da
 }
 
 export function cupRecord(code:string,season:string,stage:string|undefined,home:string,away:string,policy:Policy='europe-v3'){
-  const key=code+'/'+season+'/'+phase(stage)+'/'+home+'/'+away
+  // Both ledgers register every edition in currentDraws. Most projected
+  // fixtures are league games with no corresponding cup edition.
+  const edition=code+'/'+season
+  if(!currentDraws.has(edition))return
+  const key=edition+'/'+phase(stage)+'/'+home+'/'+away
   return fixtures.get(key)??(expanded(policy)?additions.get(key):undefined)
 }
 

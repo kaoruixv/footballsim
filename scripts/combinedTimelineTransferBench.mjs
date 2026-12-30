@@ -4,6 +4,8 @@
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import {createServer} from 'vite'
+const samples=Number(process.argv.find(arg=>arg.startsWith('--samples='))?.slice('--samples='.length)??(process.argv.includes('--all')?1:3))
+assert(Number.isSafeInteger(samples)&&samples>0,'Expected a positive integer for --samples')
 const server=await createServer({optimizeDeps:{noDiscovery:true},server:{middlewareMode:true,hmr:false,ws:false},appType:'custom'})
 const stores={list:new Map(),timelines:new Map()}
 let timelineReads=0
@@ -69,7 +71,7 @@ try{
     return result
   }
   let expected
-  for(let i=0;i<(process.argv.includes('--all')?1:3);i++){
+  for(let i=0;i<samples;i++){
     stores.timelines.set(seed.id,structuredClone(initialRow));stores.list.set(seed.id,structuredClone(initialIndex));
     const base=assemble(await ask({kind:'open',id:seed.id}));
     global.gc?.()

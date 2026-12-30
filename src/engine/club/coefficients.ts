@@ -99,12 +99,12 @@ export function rolling(history:SeasonScores[], end:number, clubs:Record<string,
 // breaker can never inflate a five-year coefficient or a national divisor.
 export function clubRanks(history:SeasonScores[], end:number, clubs:Record<string,Club>, prior:Map<string,Edition>) {
   const {scores,associations}=rolling(history,end,clubs)
-  const seasons=referenceSeasons(history,end).reverse()
+  const tieBreakers=[scores,...referenceSeasons(history,end).reverse().map(s=>s.clubs)]
   const positions=new Map<string,number>()
   for(const [code,e] of prior) if(e.complete && /^[A-Z]{3}\.1$/.test(code))
     for(const r of e.table??[]) positions.set(r.club,r.rank)
   const compare=(a:string,b:string)=>{
-    for(const list of [scores,...seasons.map(s=>s.clubs)]) {
+    for(const list of tieBreakers) {
       const d=(list[a]??0)-(list[b]??0)
       if(d) return d
     }

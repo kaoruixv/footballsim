@@ -90,7 +90,7 @@ export class Calendar {
   regulation(code:string,label:string) {
     return this.c45 ? this.input.options.regulations?.[code+'/'+label] : undefined
   }
-  private readonly cupDates=new Set<string>()
+  private readonly cupDates=new DateMembership()
   private readonly grounds=new Set<string>()
   private readonly phaseDays=new Set<string>()
   private readonly protected=new Set<string>()
@@ -164,7 +164,7 @@ export class Calendar {
       if((forward>=end || forward>last) && (i>early || delay)) break
       for(const d of i && i<=early && !delay ? [forward,day(target,-i)] : [forward]) {
         if(d<floor || d>=end || d>last || (top && international(d,true)) || busy(d)) continue
-        if(league && (this.cupDates.has(d+'/'+home)||this.cupDates.has(d+'/'+away))) continue
+        if(league && this.cupDates.busy(d,home,away)) continue
         if(breaks?.some(([a,b])=>d>=a&&d<=b) || league && this.pauses.get(e)?.some(([a,b])=>d>=a&&d<=b)) continue
         const before=day(d,-1), after=day(d,1)
         if(busy(before)||busy(after)) continue
@@ -226,7 +226,7 @@ export class Calendar {
     }
     if(this.c45) for(const p of input.packs) {
       if(p.competition==='ENG.FA' && p.ties?.length) for(const id of Object.keys(p.clubs))
-        for(const offset of [-1,0,1]) this.cupDates.add(day('2026-01-10',offset)+'/'+id)
+        for(const offset of [-1,0,1]) this.cupDates.add(day('2026-01-10',offset),id)
     }
     this.played = new Set(input.played)
     const register = (c: Club, estimate?: number) => {

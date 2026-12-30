@@ -99,14 +99,23 @@ export function schedule(cal: Calendar, e: Edition, ids: string[], legs: number,
     const span = (Date.parse(to) - Date.parse(from)) / 86400000
     check(span >= count - 1, 'Insufficient matchdays '+editionKey(e)+' '+stage)
     const internationalPause=cal.modern&&/^[A-Z]{3}\.1$/.test(e.competition)
-    let available=internationalPause||cal.input.options.fixturePolicy?
-      Array.from({length:span+1},(_,i)=>day(from,i)).filter(d=>!internationalPause||!international(d,cal.c45)):undefined
-    if(cal.input.options.fixturePolicy&&available){
-      // A weekly Saturday round, with midweek rounds in shorter seasons.
-      // The shared calendar still resolves venue, cup and rest conflicts.
-      const saturdays=available.filter(d=>new Date(d).getUTCDay()===6)
-      const matchdays=saturdays.length>=count?saturdays:available.filter(d=>[3,6].includes(new Date(d).getUTCDay()))
-      if(matchdays.length>=count)available=matchdays
+    let available:string[]|undefined
+    if(internationalPause||cal.input.options.fixturePolicy){
+      available=[]
+      const saturdays:string[]=[], midweekAndSaturdays:string[]=[]
+      // Each offset is a UTC day, including days excluded for internationals.
+      const firstWeekday=new Date(from).getUTCDay()
+      for(let i=0;i<=span;i++){
+        const d=day(from,i)
+        if(internationalPause&&international(d,cal.c45))continue
+        available.push(d)
+        if(!cal.input.options.fixturePolicy)continue
+        const weekday=(firstWeekday+i)%7
+        if(weekday===6)saturdays.push(d)
+        if(weekday===3||weekday===6)midweekAndSaturdays.push(d)
+      }
+      if(saturdays.length>=count)available=saturdays
+      else if(midweekAndSaturdays.length>=count)available=midweekAndSaturdays
     }
     for (let i = 0; i < count; i++) {
       const t = i / Math.max(1,count-1)
