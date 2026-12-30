@@ -27,7 +27,7 @@ export type Pack = {
 }
 export type Fixture = Pairing & {
   id: string; stage: string; date: string; originalDate?: string; counts: boolean; round?: number; neutral?: boolean
-  tie?: string; leg?: number; firstLeg?: string; deciding?: boolean; directKicks?: boolean; awayGoalsRule?: boolean; drawWinner?: string; noExtraTime?: boolean
+  tie?: string; leg?: number; firstLeg?: string; deciding?: boolean; extraMinutes?: 20; directKicks?: boolean; awayGoalsRule?: boolean; drawWinner?: string; noExtraTime?: boolean
   regeneration?:number
   seededClub?:string
   publishedPairing?:true

@@ -3,7 +3,7 @@ import {matchId,seasonId,type Fixture,type Edition} from '../../club/contract'
 import type {State} from './types'
 import {chanceEvents,possessionSequence,shotStats} from '../matchStats'
 import {shootoutPlan} from '../shootout'
-import {competitionRates,experimentalScoringPolicy,fixtureDetail,matchRates,randomFor,shootout} from './match'
+import {extraFactor,playedMinutes,competitionRates,experimentalScoringPolicy,fixtureDetail,matchRates,randomFor,shootout} from './match'
 import {fixtureRating} from './seasonalElo'
 import {matchAward} from '../squads'
 import {teamDiscipline} from './discipline'
@@ -101,9 +101,9 @@ function reportData(f:Fixture,e:Scope,state:Context){
   const {gap,base}=matchRates(f,home,away,seed,key,reportOptions(state,e.competition))
   const rates=f.kickoff?.rates??base
   const refined=state.options.scoringPolicy===experimentalScoringPolicy
-  const total=refined?rates.map((r,i)=>r+(s.regulation?(f.kickoff?.extraRates?.[i]??r)*.31:0)):rates
+  const total=refined?rates.map((r,i)=>r+(s.regulation?(f.kickoff?.extraRates?.[i]??r)*extraFactor(f):0)):rates
   const detail=f.detail??fixtureDetail(f,s,seed,key,gap,total[0],total[1],undefined,f.kickoff?.plans,refined)
-  const duration=s.regulation?120:90
+  const duration=playedMinutes(f)
   const goals:GoalEvent[]=p?.goals?.map(g=>({...g}))??detail.goals.map(({minute,club})=>({
     minute,teamId:club,teamOnly:true,scorerName:''
   }))
@@ -111,7 +111,7 @@ function reportData(f:Fixture,e:Scope,state:Context){
   const cards=p?.cards??ids.flatMap(id=>teamCards(seed,key,id,duration)).sort((a,b)=>a.minute-b.minute)
   const penalties=regulationKicks(f,goals,randomFor(seed,key+'/report/penalties'))
   const roll=randomFor(seed,key+'/report/stats')
-  const factor=s.regulation?1.31:1
+  const factor=s.regulation?1+extraFactor(f):1
   const shotRates=refined?total:base.map(r=>r*factor)
   const shots=shotStats(e.clubs[f.home],e.clubs[f.away],s.hg,s.ag,shotRates[0],shotRates[1],
     detail.possession,goals,penalties,roll)
@@ -166,6 +166,6 @@ export function clubMatchReport(f:Fixture,e:Scope,state:Context):Match|undefined
   }
   return {id:f.id,fixtureDate:f.date,homeId:f.home,awayId:f.away,homeScore:s.hg,awayScore:s.ag,
     played:true,stage:f.tie?'PLAYOFF':'GROUP',groupName:f.stage,regulation:s.regulation,
-    wentToExtraTime:!!s.regulation,homePen:s.kicks?.[0],awayPen:s.kicks?.[1],tieWinnerId:f.winner,
+    wentToExtraTime:duration>90,...(f.extraMinutes?{extraMinutes:f.extraMinutes}:{}),homePen:s.kicks?.[0],awayPen:s.kicks?.[1],tieWinnerId:f.winner,
     shootout,penalties,goals,cards,stats,sheets:p?.sheets,formations:p?.formations}
 }

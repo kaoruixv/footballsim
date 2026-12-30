@@ -2,7 +2,7 @@
 
 [Opening inventory](current.csv) · [Intake pins](README.md) · [CAF by stage](africa.md)
 
-The original 37 now include 31 implemented entries. [Estonia](estonia.md) joins the July start from the last 16. [Spain](spain160.md), [Malta](northFollowup.md) and [Hungary](eastReview.md) close three of the last ten. [Bosnia, Kosovo, Belarus, Kazakhstan, Northern Ireland and Luxembourg](shieldFollowup.md) add six supercups outside that list. See the [western review](westReview.md), [Asian follow-up](regionalFollowup.md) and [Americas and CAF review](regionsReview.md). July still lacks Cyprus’s division packs and the English National League Cup invitations.
+The original 37 now include 32 implemented entries. [Northern Ireland’s Intermediate Cup](niIntermediate.md) resumes the verified January third round and archives the completed edition in July. [Estonia](estonia.md) joins the July start from the last 16. [Spain](spain160.md), [Malta](northFollowup.md) and [Hungary](eastReview.md) close three of the last ten. [Bosnia, Kosovo, Belarus, Kazakhstan, Northern Ireland and Luxembourg](shieldFollowup.md) add six supercups outside that list. See the [western review](westReview.md), [Asian follow-up](regionalFollowup.md) and [Americas and CAF review](regionsReview.md). July still lacks Cyprus’s division packs and the English National League Cup invitations.
 
 ## Cyprus
 
@@ -16,7 +16,6 @@ The original 37 now include 31 implemented entries. [Estonia](estonia.md) joins 
 | [FIN.RegionsCup](https://www-assets.palloliitto.fi/62562/1768387037-miesten-suomen-cup-ja-regions-cup-roots-saannot-2026.pdf#page=1) | The qualifying Suomen Cup losses need dated lower-division IDs and eligibility checks. |
 | [FIN.RootsCup](https://www-assets.palloliitto.fi/62562/1768387037-miesten-suomen-cup-ja-regions-cup-roots-saannot-2026.pdf#page=1) | The separate Roots admissions and elimination path need their own dated crosswalk. |
 | [GER.StateCups](https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/modus) | Require 21 state draws, association keys and the extra DFB-Pokal nominations. A national draw would change qualification. |
-| [NIR.IntermediateCup](https://www.irishfa.com/news/2025/november/mccombs-coach-travel-intermediate-cup-round-three-draw) | January round of 32 lacks IDs for Lisburn Rangers and Sirocco Works. Coleraine Reserves and Cliftonville Olympic need separate squad records. |
 | [NIR.JuniorCup](https://www.irishfa.com/news/2025/november/fonacab-craig-stanfield-junior-cup-fourth-round-draw) | January round of 32 lacks Belfast United, Connor and FC Antrim IDs. Dergview Reserves, Limavady United U21 and Crumlin Star II need distinct records. |
 
 ## Regional evidence

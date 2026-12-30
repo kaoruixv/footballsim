@@ -51,7 +51,7 @@ export function replayMatch(f:Fixture,edition?:Edition,state?:State):Match|undef
   if(!s||!p?.goals||f.historicalUnknown||!f.counts||f.source==='historical')return;
   if(p.goals.filter(g=>g.teamId===f.home).length!==s.hg||p.goals.filter(g=>g.teamId===f.away).length!==s.ag)return;
   return {id:f.id,homeId:f.home,awayId:f.away,homeScore:s.hg,awayScore:s.ag,played:true,stage:'GROUP',groupName:f.stage,
-    homePen:s.kicks?.[0],awayPen:s.kicks?.[1],wentToExtraTime:p.duration>90,goals:p.goals,cards:p.cards,sheets:p.sheets,formations:p.formations};
+    homePen:s.kicks?.[0],awayPen:s.kicks?.[1],wentToExtraTime:p.duration>90,...(p.duration===110?{extraMinutes:20 as const}:{}),goals:p.goals,cards:p.cards,sheets:p.sheets,formations:p.formations};
 }
 export function ClubMatchCentre({fixture:f,edition,state,close,edit,regenerate,play,blocked,busy,initialEditing=false,initialWatch=false,editor}:{
   editor?:(club:Club)=>React.ReactNode;

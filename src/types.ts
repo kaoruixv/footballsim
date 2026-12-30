@@ -392,6 +392,7 @@ export interface Match {
   homePen?: number | null;
   awayPen?: number | null;
   wentToExtraTime?: boolean;
+  extraMinutes?: 20;
   decidedBy?: MatchDeciderType;
   replayScore?: string;
   played: boolean;

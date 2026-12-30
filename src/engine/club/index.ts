@@ -36,6 +36,7 @@ import {reserveOwner,reserveRulesEnabled} from './reserveRules'
 import { allocations, federationPlayoffs, gibraltarPlayoff, splitPlayoffs, continentalPlayoffs, domesticAccess, hasChampionsPlace } from './access'
 import { cupDefinition } from './cups'
 import {registryCup,registryNationalCup,registryNorwayOpening} from './registryCups'
+import {intermediateParents} from './irishIntermediate160'
 import {europeanShields} from './europeanShields'
 import {newDomesticCup,registryAcademies,registryRule} from './registryRules'
 import { unique,standings } from './formats'
@@ -653,6 +654,9 @@ export function create(packs: Pack[], seed: number, settings: Settings, options:
   check(packs.length, 'Select competitions')
   if(packs.some(p=>registryRule(p.competition,p.start))){
     options={...options,registryPolicy:packs.some(p=>newDomesticCup(p.competition))?'registry-v2':'registry-v1'}
+    if(packs.some(p=>p.competition==='NIR.IntermediateCup')){
+      options={...options,reserveParents:{...options.reserveParents,...intermediateParents}}
+    }
     const academies=registryAcademies(packs[0].start,packs)
     if(academies.length){
       // Stable, explicitly unrated academy identities; median League Two

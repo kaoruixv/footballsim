@@ -165,6 +165,25 @@ try {
       assert(bad.deferred&&!bad.fixtures.length&&!bad.champion)
     }
   }
+  {
+    const code='NIR.IntermediateCup',start='2026-07-01',season='2026-27'
+    const clubs=Array.from({length:32},(_,i)=>({id:(i+79).toString(16).padStart(20,'0'),name:'QA squad '+i,association:'NIR',elo:null,estimate:1019}))
+    const groups=Array.from({length:16},(_,i)=>clubs.slice(i*2,i*2+2).map(c=>c.id))
+    const p={competition:code,season,title:code,start,releaseReady:false,status:'generated',source:'simulation',rules:{},clubs:{},results:[],estimates:{},details:[]}
+    const play=(draw,knownBy=start,tier='NIR.3')=>{
+      const packet={source:'QA only approved Intermediate ties',knownBy,groups:draw}
+      const cal=new Calendar({start,date:'2027-06-30',seed:61,packs:[p],options:{...options,registryPolicy:'registry-v2',reserve:clubs,
+        regulations:{[code+'/'+season]:{registryField:packet}}},settings:{[code]:'background'},played:[],edits:{}})
+      return registryCup(cal,p,2026,new Map([[tier,{clubs:{[clubs[0].id]:clubs[0]}}]]),new Map(),new Set())
+    }
+    const games=play(groups)
+    assert(games.complete&&games.champion&&games.fixtures.length===31)
+    assert.deepEqual(games.fixtures.filter(f=>f.stage==='R32').map(f=>[f.home,f.away]),groups)
+    for(const invalid of [play(groups.slice(1)),play(groups.slice(1).concat([groups[2]])),play(groups,'2026-07-02'),
+      play(groups,start,'NIR.2'),play([groups.flat()])]){
+      assert(invalid.deferred&&!invalid.fixtures.length&&!invalid.champion)
+    }
+  }
   for(const [code,required] of [['HUN.AmateurCup',2],['MLT.NationalCup',4]]){
     const host=code.slice(0,3),start='2026-07-01',label='2026-27'
     const cs=Array.from({length:required},(_,i)=>({id:(i+1).toString(16).padStart(20,'0'),name:'QA entrant '+i,association:host,elo:null,estimate:1110}))

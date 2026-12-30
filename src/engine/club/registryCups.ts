@@ -1,3 +1,4 @@
+import {intermediateCup} from './irishIntermediate160'
 import {estoniaSmallCup} from './estoniaSmallCup'
 import {type Calendar,season,warning,editionKey,day} from './calendar'
 import {europeanLeagueCups,europeanLeagueCup} from './europeanLeagueCups'
@@ -243,13 +244,14 @@ function trophy(cal:Calendar,e:Edition,year:number,current:Editions){
 export function registryCup(cal:Calendar,p:Pack,year:number,current:Editions,prior:Editions,entries:Set<string>){
   const row=registryCompetitions[p.competition],label=row.calendar==='summer'?String(year):season(year)
   if(Object.hasOwn(europeanShields,p.competition))return europeanShield(cal,p,year,current,prior,entries)
-  if(p.competition==='MLT.NationalCup'||p.competition==='HUN.AmateurCup'){
+  if(p.competition==='NIR.IntermediateCup'||p.competition==='MLT.NationalCup'||p.competition==='HUN.AmateurCup'){
+    const build=p.competition==='NIR.IntermediateCup'?intermediateCup:amateurFinals
     if(year===2026&&cal.input.start==='2026-07-01'){
       const archive=cal.open(p.competition,p.title,'2025-26',[])
-      amateurFinals(cal,archive,2025,current)
+      build(cal,archive,2025,current)
     }
     const e=cal.open(p.competition,p.title,label,[])
-    return amateurFinals(cal,e,year,current,fieldInput(cal,e))
+    return build(cal,e,year,current,fieldInput(cal,e))
   }
   const e=cal.open(p.competition,p.title,label,[])
   if(p.competition==='EST.SmallCup')return estoniaSmallCup(cal,e,year,current,fieldInput(cal,e))

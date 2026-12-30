@@ -6,7 +6,7 @@ import {congestionContribution} from '../matchDynamics'
 import {Availability,openingGames} from './availability'
 import {moraleAt,confidenceAfter,isRivalry,type Confidence} from './confidence'
 import {fixtureRating,ratingExpectation,ratingLookup,ratedClubs} from './seasonalElo'
-import {strength,homeEdge,competitionRates,usesMatchDynamics,experimentalScoringPolicy,check,playMatch} from './match'
+import {playedMinutes,strength,homeEdge,competitionRates,usesMatchDynamics,experimentalScoringPolicy,check,playMatch} from './match'
 import {matchKey} from './calendar'
 import type {Command,Inputs,State,Fixture,Edition} from './types'
 import type {Coaching,ClubPlan} from './players'
@@ -254,7 +254,7 @@ function resolveGames(input:Inputs,pending:Map<string,Entry>,keys:string[],cache
         if(event.fixture.date>=asOf&&(recorded?.get(event.key)??Infinity)>batch)continue
         prior=afterResult(prior,event.day,id,event.fixture,event.expected,event.derby,refined)
         book?.record(event.key,event.day,id,event.fixture)
-        if(refined)fatigue+=congestionContribution(event.day,day,event.fixture.score?.regulation?120:90)
+        if(refined)fatigue+=congestionContribution(event.day,day,playedMinutes(event.fixture))
       }
       return {book,morale:moraleAt(prior,day),fatigue:Math.min(.045,fatigue)}
     }
@@ -314,7 +314,7 @@ function resolveGames(input:Inputs,pending:Map<string,Entry>,keys:string[],cache
           const prediction=side===0?expected:1-expected
           if(refined){
             const list=(recent.get(id)??[]).filter(r=>day-r.day<6)
-            list.push({day,duration:score.regulation?120:90})
+            list.push({day,duration:playedMinutes(result)})
             recent.set(id,list)
           }
           confidence.set(id,afterResult(confidence.get(id),day,id,result,prediction,derby,refined))

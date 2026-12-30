@@ -2,6 +2,7 @@
 // playable: runtime entries must have an explicit builder and data contract.
 import {westAsiaEntries,singaporeOpening} from './westAsia160'
 import {italianReservations} from './italianSerieCCup'
+import {intermediateDates} from './irishIntermediate160'
 import {welshEntries,welshDates} from './welshSecondTier'
 import {singaporeEntries} from './singapore160'
 import {vietnamOpening} from './vietnamCups'
@@ -33,6 +34,7 @@ export const registryCompetitions:Record<string,Candidate>={
   ...originalRegistry,
   'CYP.LowerCup':{title:'Cyprus Third Division and STOK Cup',calendar:'winter',from:['CYP.3','CYP.4'],category:'specialist'},
   'ESP.FederacionCup':{title:'Copa Federación',calendar:'winter',from:['ESP.1','ESP.2','ESP.3.1','ESP.3.2','ESP.4.1','ESP.4.2','ESP.4.3','ESP.4.4','ESP.4.5','ESP.Cup'],category:'specialist'},
+  'NIR.IntermediateCup':{title:'McComb’s Coach Travel Intermediate Cup',calendar:'winter',from:['NIR.1','NIR.2','NIR.3'],category:'specialist'},
   'EST.SmallCup':{title:'Väikesed karikavõistlused',calendar:'summer',from:['EST.4','EST.5.se','EST.5.nw'],category:'specialist'},
   'HUN.AmateurCup':{title:'Amatőr Kupa',calendar:'winter',from:['HUN.1'],category:'specialist'},
   'MLT.NationalCup':{title:'BOV Amateur Cup',calendar:'winter',from:['MLT.1'],category:'specialist'},
@@ -101,7 +103,7 @@ export function registryEntries(start:Start){
 // The Calendar reserves already published fixtures before scheduling leagues.
 // No date is reserved for a draw where only pairings or groups were published.
 export function registryReservations(start:Start,packs:Pack[],nativeNorway=false){
-  return [...welshDates(start,packs),...southeastDates(start,packs),...italianReservations(start,packs),...europeanShieldReservations(start,packs),...packs.flatMap(p=>shieldDates(p.competition,start)),...scottishReservations(start,packs),...packs.flatMap(p=>{
+  return [...intermediateDates(start,packs.some(p=>p.competition==='NIR.IntermediateCup')),...welshDates(start,packs),...southeastDates(start,packs),...italianReservations(start,packs),...europeanShieldReservations(start,packs),...packs.flatMap(p=>shieldDates(p.competition,start)),...scottishReservations(start,packs),...packs.flatMap(p=>{
     if(!registryCompetitions[p.competition]&&!(nativeNorway&&p.competition==='NOR.Cup'))return []
     return (registryOpening(p.competition,start,p.season)?.matches??[]).filter((m):m is Pairing&{date:string}=>!!m.date&&m.date>=start)
   })]

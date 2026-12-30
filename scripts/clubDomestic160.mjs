@@ -18,7 +18,7 @@ try {
   // Closed opening editions and outstanding invitation/title dependencies.
   const holds={
     '2026-01-01':'BIH.Supercup QAT.QatarCup ALB.Supercup AND.Supercup BEL.Supercup CYP.Supercup GIB.PepeReyes ISR.Supercup KOR.Supercup MEX.Supercup POL.Supercup POR.Supercup ROU.Supercup SMR.Supercup'.split(' '),
-    '2026-07-01':'ESP.FederacionCup EST.Supercup ISL.LeagueCupA ISL.Supercup LTU.Supercup LVA.Supercup SCO.ChallengeCup'.split(' '),
+    '2026-07-01':'NIR.IntermediateCup ESP.FederacionCup EST.Supercup ISL.LeagueCupA ISL.Supercup LTU.Supercup LVA.Supercup SCO.ChallengeCup'.split(' '),
   }
   for(const start of ['2026-01-01','2026-07-01']){
     const codes=[...(await db.index(start)).competitions,...generatedEntries(start,true)].map(c=>c.competition)
@@ -74,9 +74,94 @@ try {
         assert(!Object.keys(s.settings).some(key=>key.startsWith('ENG.10')))
         assert(!codes.includes('ENG.FAVase'))
         assert(codes.includes(code))
-        const e=s.editions.find(e=>e.competition===code)
+        const listed=s.editions.filter(e=>e.competition===code)
+        const e=code==='NIR.IntermediateCup'?listed.find(e=>e.season===season):listed[0]
         assert(e,code)
         assert.equal(Boolean(e.deferred),holds[start].includes(code),code+' opening availability')
+        if(code==='NIR.IntermediateCup'){
+          const jan=start==='2026-01-01'
+          assert.equal(listed.length,jan?1:2)
+          const opening=listed.find(c=>c.season==='2025-26')
+          const cup=s.packs.find(p=>p.competition===code)
+          const ids=Object.keys(opening.clubs)
+          assert.equal(ids.length,32)
+          assert.equal(new Set(ids).size,32)
+          assert.equal(Object.keys(cup.clubs).length,24)
+          assert.deepEqual(Object.keys(s.settings).filter(id=>id.startsWith('NIR.')&&/^NIR\.\d/.test(id)).sort(),['NIR.1','NIR.2','NIR.3'])
+          assert(!s.editions.some(l=>l.competition.startsWith('ENG.10')))
+          assert.equal(Object.values(opening.clubs).filter(c=>c.name==='St James Swifts').length,1)
+          assert(!Object.values(cup.clubs).some(c=>c.name==='St James Swifts'))
+          assert(Object.values(cup.clubs).every(c=>c.association==='NIR'&&c.elo===null&&
+            !s.packs.some(p=>p.tier&&p.clubs[c.id])))
+          const exists=name=>Object.values(opening.clubs).find(c=>c.name===name)
+          for(const [name,owner] of [['Cliftonville Olympic','Cliftonville FC'],['Coleraine Reserves','Coleraine FC']]){
+            const id=exists(name).id
+            const parent=s.options.reserveParents[id]
+            assert.notEqual(id,parent)
+            assert(!opening.clubs[parent])
+            assert.equal(s.packs.find(p=>p.competition==='NIR.1').clubs[parent].name,owner)
+          }
+          assert(exists('St James Swifts')&&exists('Cliftonville Olympic')&&exists('Coleraine Reserves'))
+          assert(exists('Lisburn Rangers')&&!exists('Lisburn Distillery FC'))
+          const ties=opening.fixtures.filter(f=>f.stage==='R32')
+          assert.equal(ties.length,16)
+          assert.deepEqual(ties.flatMap(f=>[f.home,f.away]).sort(),ids.sort())
+          if(jan){
+            assert.equal(opening.fixtures.length,16)
+            const {playMatch,playedMinutes,extraFactor}=await server.ssrLoadModule('/src/engine/club/match.ts')
+            const {clubMatchReport}=await server.ssrLoadModule('/src/engine/club/report.ts')
+            const {matchDuration}=await server.ssrLoadModule('/src/engine/matchDuration.ts')
+            // Explicit edits exercise early ET, the shootout and the archived-save defaults.
+            const score={hg:1,ag:1,regulation:[0,0],kicks:[4,3]}
+            const tie=ties[0]
+            assert.equal(playedMinutes(tie),90)
+            assert.equal(playedMinutes({...tie,extraMinutes:undefined},score),120)
+            assert.equal(extraFactor({...tie,extraMinutes:undefined}),.31)
+            assert.equal(extraFactor(tie),.31*2/3)
+            for(const detailed of [false,true]){
+              const minutes=new Set()
+              for(let seed=1;seed<=48;seed++){
+                const match=playMatch(tie,opening.clubs,seed,'qa-ifa-'+seed,{},detailed,undefined,score)
+                assert.equal(playedMinutes(match),110)
+                assert.equal(match.winner,match.home)
+                const report=clubMatchReport(match,opening,{...s,seed})
+                assert.equal(matchDuration(report),110)
+                assert(report.cards.every(c=>c.minute<=110))
+                for(const goal of report.goals){
+                  assert(goal.minute>90&&goal.minute<=110)
+                  minutes.add(goal.minute)
+                }
+              }
+              assert(minutes.has(91)&&minutes.has(110))
+            }
+            assert(ties.every(f=>f.date==='2026-01-24'&&f.publishedDate&&f.publishedPairing&&!f.score))
+            assert(!opening.complete&&!opening.champion)
+            const ordered=ties.slice().sort((a,b)=>a.tie.localeCompare(b.tie,'en',{numeric:true}))
+            assert.deepEqual(ordered.map(f=>[opening.clubs[f.home].name,opening.clubs[f.away].name].join('|')),[
+              'Desertmartin|Dundonald','Ballymacash Rangers|Dunmurry YM',
+              'East Belfast|Dromara Village','Cliftonville Olympic|Sirocco Works',
+              'Coleraine Reserves|Rathfriland Rangers','Crewe United|St James Swifts',
+              'Islandmagee|Oxford Sunnyside','Kilmore Rec.|Crumlin United',
+              'Lisburn Rangers|Dergview','Moyola Park|Dromore Amateurs',
+              'Seagoe|Newtowne','St Mary’s (Newtownabbey)|Ballyclare Comrades',
+              'St Mary’s YC|Holywood','Ballymoney United|Crumlin Star',
+              'Strabane Athletic|Wellington Rec.','Malachians|Comber Rec.',
+            ])
+          }else{
+            assert.equal(opening.fixtures.length,31)
+            assert.equal(opening.clubs[opening.champion].name,'Crumlin Star')
+            assert(opening.fixtures.every(f=>f.source==='historical'&&f.publishedPairing&&f.publishedDate))
+            const last=opening.fixtures.at(-1)
+            assert.deepEqual([last.date,last.score.hg,last.score.ag],['2026-04-21',3,1])
+            const removed=exists('Strabane Athletic').id
+            const tie=opening.fixtures.find(f=>f.stage==='QF'&&f.home===removed)
+            assert(tie.winner===removed&&tie.away===opening.champion)
+            assert.deepEqual(tie.score.kicks,[4,3])
+            assert(opening.fixtures.some(f=>f.stage==='SF'&&f.away===opening.champion))
+            assert(!opening.fixtures.some(f=>f.stage==='SF'&&[f.home,f.away].includes(removed)))
+            assert(s.editions.find(l=>l.competition===code&&l.season==='2026-27').deferred)
+          }
+        }
         if(code==='EST.SmallCup'){
           assert.equal(start,'2026-07-01')
           assert.equal(Object.keys(e.clubs).length,16)
@@ -175,6 +260,17 @@ try {
         // follow the match number regardless of rescheduling or same-day order.
         const byStage=stage=>done.fixtures.filter(f=>f.stage===stage)
           .sort((a,b)=>a.tie.localeCompare(b.tie,'en',{numeric:true})||a.leg-b.leg)
+        if(code==='NIR.IntermediateCup'){
+          assert.equal(done.fixtures.length,31)
+          assert.deepEqual(['R32','R16','QF','SF','final'].map(stage=>byStage(stage).length),[16,8,4,2,1])
+          assert(!done.movements.length)
+          assert(done.fixtures.every(f=>f.leg===1&&f.deciding&&f.extraMinutes===20&&!f.directKicks&&
+            !!f.neutral===(f.stage==='SF'||f.stage==='final')))
+          if(start==='2026-01-01'){
+            assert(done.fixtures.every(f=>f.source==='simulated'&&!!f.publishedPairing===(f.stage==='R32')))
+            assert.equal(done.fixtures.at(-1).winner,done.champion)
+          }
+        }
         if(code==='EST.SmallCup'){
           assert.equal(done.fixtures.length,14)
           assert(done.fixtures.filter(f=>f.stage==='R16').every(f=>f.publishedPairing))
@@ -415,13 +511,13 @@ try {
     }
     const additions=start==='2026-01-01'?['CYP.LowerCup','VIE.Cup','VIE.Supercup']:['VIE.Supercup','FIJ.Supercup','VEN.SuperCup']
     if(start==='2026-07-01')additions.push('LUX.Supercup','EST.SmallCup')
-    additions.push('NIR.CharityShield','BLR.Supercup','KAZ.Supercup','BIH.Supercup','KOS.Supercup','ESP.FederacionCup','MLT.NationalCup','HUN.AmateurCup','QAT.QatarCup')
+    additions.push('NIR.IntermediateCup','NIR.CharityShield','BLR.Supercup','KAZ.Supercup','BIH.Supercup','KOS.Supercup','ESP.FederacionCup','MLT.NationalCup','HUN.AmateurCup','QAT.QatarCup')
     if(start==='2026-01-01')additions.push('HKG.LeagueCup','MAS.Supercup')
     const rolled=await resume(additions)
     for(const code of additions){
       const editions=rolled.editions.filter(e=>e.competition===code)
       assert(editions.length>1,code+' missing rollover')
-      if(code==='EST.SmallCup')assert(editions.slice(1).every(e=>e.deferred&&!e.fixtures.length))
+      if(code==='EST.SmallCup'||code==='NIR.IntermediateCup')assert(editions.slice(1).every(e=>e.deferred&&!e.fixtures.length))
       for(const cup of editions.slice(1)){
         assert(!cup.fixtures.some(f=>f.source==='historical'),code+' archive leakage')
         if(cup.deferred)assert(!cup.champion&&!cup.fixtures.length&&cup.warnings.length)

@@ -59,7 +59,7 @@ export type Fixture = {
   compact?:import('../engine/club/lightweight').CompactReport;
   players?:import('../engine/management').PlayerReport;
   id:string; home:string; away:string; originalDate?:string; date?:string; counts:boolean;
-  round?:number; stage?:string; leg?:number; firstLeg?:string; winner?:string; deciding?:boolean; directKicks?:boolean; awayGoalsRule?:boolean; drawWinner?:string; noExtraTime?:boolean; tie?:string;
+  round?:number; stage?:string; leg?:number; firstLeg?:string; winner?:string; deciding?:boolean; extraMinutes?:20; directKicks?:boolean; awayGoalsRule?:boolean; drawWinner?:string; noExtraTime?:boolean; tie?:string;
   kickoff?:import('../engine/club/types').Fixture['kickoff'];
   detail?:import('../engine/club/types').Fixture['detail'];
   score?:Score; source:'historical'|'edited'|'simulated'|'scheduled';

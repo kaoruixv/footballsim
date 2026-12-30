@@ -110,7 +110,17 @@ export function competitionRates(options:MatchOptions,packs:Pick<Pack,'competiti
   return rates
 }
 
-type Sides=Pick<Fixture,'home'|'away'|'neutral'|'tie'>
+// Preserve the original 30-minute scoring calibration for unmarked fixtures.
+// Irish FA Intermediate Cup rule 11 uses two periods of ten minutes.
+export function extraFactor(f:Pick<Fixture,'extraMinutes'>){
+  return f.extraMinutes===20 ? .31*2/3 : .31
+}
+export function playedMinutes(f:Pick<Fixture,'extraMinutes'|'score'>,score=f.score){
+  if(score?.regulation)return 90+(f.extraMinutes??30)
+  return f.extraMinutes&&score?.kicks?90+f.extraMinutes:90
+}
+
+type Sides=Pick<Fixture,'home'|'away'|'neutral'|'tie'|'extraMinutes'>
 export function matchRates(f:Sides & {stage?:string},home:number,away:number,seed:number,key:string,
   options:FixtureOptions){
   const {chaos=35,goalRate=1}=options
@@ -151,10 +161,10 @@ export function fixtureDetail(f:Sides,score:Score,seed:number,key:string,gap:num
     const roll = randomFor(seed, key + '/detail')
     const fallback=refined&&!players&&plans?scoringExposure([],[1,1],randomFor(seed,key+'/players'),plans,true):undefined
     const goals = [score.hg, score.ag].flatMap((n, i) => Array.from({ length: n }, (_, j) => ({
-      club: i ? f.away : f.home, minute: j < (score.regulation?.[i] ?? n) ? players?.exposure.minute(i)??fallback?.minute(i)??1 + Math.floor(90 * roll()) : 91 + Math.floor(30 * roll())
+      club: i ? f.away : f.home, minute: j < (score.regulation?.[i] ?? n) ? players?.exposure.minute(i)??fallback?.minute(i)??1 + Math.floor(90 * roll()) : 91 + Math.floor((f.extraMinutes??30) * roll())
     }))).sort((a, b) => a.minute - b.minute)
     if(goalsOnly)return {possession:0,xg:[0,0],goals}
-    const share=possession(gap,roll())+(refined&&players?manpowerPossessionShift(players.cards(),f.home,score.regulation?120:90):0)+(players?possessionShift(players.sheets):plans?possessionShift(plans.map(p=>({formation:'4-4-2',captain:'',...p}))):0)
+    const share=possession(gap,roll())+(refined&&players?manpowerPossessionShift(players.cards(),f.home,playedMinutes(f,score)):0)+(players?possessionShift(players.sheets):plans?possessionShift(plans.map(p=>({formation:'4-4-2',captain:'',...p}))):0)
     return { possession: Math.max(15,Math.min(85,share)), xg: [estimatedXg(score.hg, h, roll()), estimatedXg(score.ag, a, roll())], goals }
 }
 
@@ -220,8 +230,8 @@ export function playMatch(f: Fixture, clubs: Record<string, Club>, seed: number,
       score.regulation = [hg, ag]
       const extraExposure=players?.extra()??exposure?.extra
       const extra=legacyAutomatic?[h,a]:extraExposure??[h,a]
-      score.hg += samplePoisson(extra[0] * .31, random)
-      score.ag += samplePoisson(extra[1] * .31, random)
+      score.hg += samplePoisson(extra[0] * extraFactor(f), random)
+      score.ag += samplePoisson(extra[1] * extraFactor(f), random)
     }
   }
   let margin = score.hg - score.ag + carry
@@ -241,9 +251,9 @@ export function playMatch(f: Fixture, clubs: Record<string, Club>, seed: number,
     result.kickoff={morale,plans:sheets,rates:[h,a],...(refined?{fatigue}:{}),...(refined&&score.regulation?{extraRates:(exposure?.extra??[h,a]) as [number,number]}:{})}
   }
   if (detailed || players) {
-    const total=refined&&score.regulation?[h+(result.kickoff?.extraRates?.[0]??h)*.31,a+(result.kickoff?.extraRates?.[1]??a)*.31]:[h,a]
+    const total=refined&&score.regulation?[h+(result.kickoff?.extraRates?.[0]??h)*extraFactor(f),a+(result.kickoff?.extraRates?.[1]??a)*extraFactor(f)]:[h,a]
     const detail=fixtureDetail(f,score,seed,key,gap,total[0],total[1],players,plans,refined,compact)
-    if(players)result.players=players.finish(detail.goals,score.regulation?120:90,compact)
+    if(players)result.players=players.finish(detail.goals,playedMinutes(f,score),compact)
     if(!compact)result.detail=detail
   }
   return result

@@ -6,10 +6,10 @@ The audit joins all 98 associations with playable league or cup packs. A row is 
 
 | Opening | Associations | National | League | Super | Specialist | Domestic cup IDs | Entire catalogue |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| January | 92 | 84 | 15 | 53 | 13 | 165 | 552 |
-| July | 92 | 79 | 12 | 53 | 11 | 155 | 458 |
+| January | 92 | 84 | 15 | 53 | 14 | 166 | 535 |
+| July | 92 | 79 | 12 | 53 | 13 | 157 | 442 |
 
-66 distinct additions across the two starts. January adds 60 and July adds 54 relative to each opening. These counts include completed archives. [Follow-up verification and remaining fields](review.md). The July Tunisian Super Cup reuses the January archive ID. The calendar retains January’s historical champion and score. Opening tests simulate each available field to a winner, including fields already decided before the anchor. Registry tests check the 14 January and seven July interim holds separately from the CAF stage checks. Rollover depends on the competition.
+68 distinct additions across the two starts. January adds 61 and July adds 56 relative to each opening. These counts include completed archives. [Follow-up verification and remaining fields](review.md). The July Tunisian Super Cup reuses the January archive ID. The calendar retains January’s historical champion and score. Opening tests simulate each available field to a winner, including fields already decided before the anchor. Registry tests check the 15 January and eight July interim holds separately from the CAF stage checks. Rollover depends on the competition.
 
 ## Evidence pins
 
@@ -25,7 +25,7 @@ Use publication dates, explicit carry-over and identity gates within the referen
 - National · `ANG.Cup`, `MAR.Cup`, `NGA.Cup`, `RSA.Cup`, `TAN.Cup`, `TUN.Cup`, `VIE.Cup`, `HKG.Cup`, `JOR.Cup`, `MAS.Cup`, `QAT.Cup`, `SGP.Cup`, `THA.Cup`, `UAE.Cup`
 - League · `HKG.LeagueCup`, `ISL.LeagueCupA`, `SCO.ChallengeCup`, `THA.LeagueCup`, `WAL.SecondTierCup`
 - Super · `NIR.CharityShield`, `BLR.Supercup`, `KAZ.Supercup`, `BIH.Supercup`, `KOS.Supercup`, `MAS.Supercup`, `ALB.Supercup`, `AND.Supercup`, `ARM.Supercup`, `BEL.Supercup`, `BRA.Supercup`, `BUL.Supercup`, `CYP.Supercup`, `EST.Supercup`, `GEO.Supercup`, `GIB.PepeReyes`, `GRE.Supercup`, `ISL.Supercup`, `ISR.Supercup`, `KOR.Supercup`, `LTU.Supercup`, `LVA.Supercup`, `MEX.Supercup`, `MLT.Supercup`, `POL.Supercup`, `POR.Supercup`, `ROU.Supercup`, `RUS.Supercup`, `SGP.Supercup`, `SMR.Supercup`, `TUR.Supercup`, `VIE.Supercup`
-- Specialist · `ESP.FederacionCup`, `MLT.NationalCup`, `HUN.AmateurCup`, `QAT.QatarCup`, `CYP.LowerCup`, `ENG.FATrophy`, `ENG.NationalLeagueCup`, `HKG.SeniorShield`, `ITA.SerieCCup`
+- Specialist · `NIR.IntermediateCup`, `ESP.FederacionCup`, `MLT.NationalCup`, `HUN.AmateurCup`, `QAT.QatarCup`, `CYP.LowerCup`, `ENG.FATrophy`, `ENG.NationalLeagueCup`, `HKG.SeniorShield`, `ITA.SerieCCup`
 
 ### July only
 
@@ -34,13 +34,13 @@ Use publication dates, explicit carry-over and identity gates within the referen
 
 ## UEFA review
 
-30 of the original 37 proposals now have builders. The 21 shields use dated participants or prior sporting outcomes. Nine more cover the Spanish Federation Cup, Maltese National Cup, Hungarian Amateur Cup, the Cyprus lower-division cup, the FA Trophy, National League Cup, Scottish Challenge Cup, Icelandic League Cup A and Coppa Italia Serie C. The Belarusian, Kazakh, Bosnian, Kosovan, Northern Irish and Luxembourg supercups and the Welsh second-tier competition sit outside those 37. The National League Cup and Welsh second-tier cup use January evidence only. July Scottish invitations remain unresolved.
+32 of the original 37 proposals now have builders. The 21 shields use dated participants or prior sporting outcomes. Eleven more cover the [Northern Ireland Intermediate Cup](niIntermediate.md), the [Estonian Small Cup](estonia.md), the Spanish Federation Cup, Maltese National Cup, Hungarian Amateur Cup, the Cyprus lower-division cup, the FA Trophy, National League Cup, Scottish Challenge Cup, Icelandic League Cup A and Coppa Italia Serie C. The Belarusian, Kazakh, Bosnian, Kosovan, Northern Irish and Luxembourg supercups and the Welsh second-tier competition sit outside those 37. The National League Cup and Welsh second-tier cup use January evidence only. July Scottish invitations remain unresolved.
 
 [FA Trophy evidence](../west/cups/README.md) joins all 336 accepted clubs to league memberships at each anchor. January resumes from the 16 announced fourth-round ties. July simulates the 335-match field using the approved exemptions. Later draws, regional divisions of the draw and admissions are provisional. A changed field must still pass the Step 1–4 divisional and senior-club checks. The Trophy snapshot excludes FA Vase registrations. No extra playable tier is introduced.
 
 [National League Cup format](https://www.premierleague.com/en/news/4358790/draw-made-for-202526-national-league-cup) and [knockout rules](https://images.gc.nationalleagueservices.co.uk/72e44fe0-97b7-11f0-8272-85e5ec66f27c.pdf#page=8) support seven National League sides and West Ham United U21. The academy has its own reserve identity, linked to the senior parent. The [January 8 announcement](https://www.premierleague.com/en/news/4531274/national-league-cup-quarter-final-draw-announced) corroborates the survivors. The January start projects the draw and dates. Invitations require fresh confirmation.
 
-[The seven outstanding candidates](review.md) require admission records, distinct club identities or linked qualification decisions. The [baseline inventory](audit.csv) retains the original association IDs.
+[The five outstanding candidates](review.md) require admission records, distinct club identities or linked qualification decisions. The [baseline inventory](audit.csv) retains the original association IDs.
 
 [Belarus and Kazakhstan](shieldFollowup.md) · [Supercup rules](europeanShields.md) · [Scotland and Iceland](europeanLeagueCups.md) · [Italy](italianSerieCCup.md) · [Wales](wales.md)
 

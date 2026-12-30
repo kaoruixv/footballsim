@@ -122,8 +122,8 @@ NED,2026-01-01,5,NED.Cup,,NED.Supercup,,
 NED,2026-07-01,3,NED.Cup,,NED.Supercup,,
 NGA,2026-01-01,5,NGA.Cup,,,,
 NGA,2026-07-01,1,NGA.Cup,,,,
-NIR,2026-01-01,3,NIR.Cup,NIR.LeagueCup,NIR.CharityShield,,NIR.IntermediateCup NIR.JuniorCup
-NIR,2026-07-01,3,NIR.Cup,NIR.LeagueCup,NIR.CharityShield,,NIR.IntermediateCup NIR.JuniorCup
+NIR,2026-01-01,3,NIR.Cup,NIR.LeagueCup,NIR.CharityShield,NIR.IntermediateCup,NIR.JuniorCup
+NIR,2026-07-01,3,NIR.Cup,NIR.LeagueCup,NIR.CharityShield,NIR.IntermediateCup,NIR.JuniorCup
 NOR,2026-01-01,4,NOR.Cup,,,,
 NOR,2026-07-01,4,NOR.Cup,,,,
 NZL,2026-01-01,9,NZL.Cup,,,,
