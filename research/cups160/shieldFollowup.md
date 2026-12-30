@@ -21,3 +21,20 @@ The first eight competition, start and team records in the UEFA [shields handoff
 Subsequent spring matches take the last completed league and cup trophies, including the Belarusian winter edition that closed the preceding spring. A double awaits the federation’s decision. No continental place.
 
 The [separate national draws](../../../160-research-uefa/research/160-uefa/cups-summer/README.md) concern existing BLR.Cup and KAZ.Cup. The July Belarus field still has two unregistered hosts, Krumkachy and Viktoria. The handoff supplies four January Belarus quarterfinal ties and two July Kazakhstan semifinal ties. The [league review](https://kffleague.kz/ru/news/512) corroborates the Kazakh survivors. These opening brackets still need independent draw recovery for the existing national cup engine.
+
+## Northern Ireland and Luxembourg
+
+[UEFA return packet](../../../160-research-uefa/research/160-uefa/cups-shields/README.md) at `6d57a1d0`. The two archived scores and winners are documented. Conflicting shootout totals stay empty. A domestic double holds a future edition pending a federation decision. Neither shield awards a European place.
+
+- January preserves Dungannon Swifts winning at Windsor Park on July 4, 2025 after a scoreless match with Linfield. July schedules Larne v Coleraine at Inver Park on July 3, 2026 at 19:45 local. The engine schedules by day. The competition notice shows the announced time. The 2025 direct-penalty format is provisional for 2026.
+- January omits Luxembourg. July archives league champion Atert Bissen beating cup holder Differdange on penalties after 1–1 on June 28. No second match is drawn. Future venues and direct penalties are projected.
+
+- [2025-07-04 · 2025 final and champion](https://www.irishnews.com/sport/soccer/penalty-shootout-sees-dungannon-swifts-oust-linfield-in-action-mental-health-nifl-charity-shield-B6SUCNKJ7NF3XIGHUCUDVDFBWI/)
+- [2025-07-04 · league match review and winner](https://www.nifootballleague.com/news/2025/july/dungannon-swifts-charity-shield-winners-2025/)
+- [2025-07-04 · alternative shoot-out report](https://www.hellorayo.co.uk/downtown-country/sport/news/charity-shield-swifts-take-shoot-out-victory-once-again-2)
+- [2026-06-26 · pairing qualification roles and date venue](https://colerainefc.com/curtain-raiser/)
+- [2026-06-30 · June NIFL release bounded by month end](https://www.nifootballleague.com/news/2026/june/players-against-dementia-named-as-new-nifl-charity-partner/)
+- [2025-05-30 · prior double and January field hold](https://today.rtl.lu/sport/local/fc-differdange-completes-domestic-double-2308678)
+- [2026-05-30 · cup champion](https://today.rtl.lu/sport/local/fc-differdange-03-crowned-cup-winners-for-seventh-time-2080496147)
+- [2026-06-29 · champion venue date equal score and shoot-out](https://today.rtl.lu/sport/local/bissen-win-super-cup-against-differdange-1210042071)
+- [2026-06-29 · RTL Luxembourg shoot-out account](https://www.rtl.lu/sport/futtball/news/bissen-gewennt-dsupercoupe-geint-deifferdeng-1999492349)

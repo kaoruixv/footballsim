@@ -36,6 +36,8 @@ const shields:Record<string,Shield>={
   'ISR.Supercup':{title:'Champion of Champions',on:'07-16',double:'runner-up',direct:true,home:true},
   'LTU.Supercup':{title:'LFF Supertaurė',on:'02-16',double:'runner-up',direct:true,calendar:'summer'},
   'LVA.Supercup':{title:'Latvijas Superkauss',on:'02-28',double:'defer',direct:true,calendar:'summer'},
+  'LUX.Supercup':{title:'Supercoupe du Luxembourg',on:'07-10',double:'defer',direct:true},
+  'NIR.CharityShield':{title:'NIFL Charity Shield',on:'07-04',double:'defer',direct:true,home:true},
   'MLT.Supercup':{title:'Malta Super Cup',on:'09-07',double:'runner-up',direct:false},
   'POL.Supercup':{title:'Superpuchar Polski',on:'07-16',double:'cup-finalist',direct:true,home:true},
   'POR.Supercup':{title:'Supertaça Cândido de Oliveira',on:'08-02',double:'cup-finalist',direct:false,extra:'POR.2'},
@@ -86,6 +88,13 @@ const fields:Record<string,Opening[]>={
   'ISR.Supercup':[{start:jul,year:2026,ids:['a871b4db7be84320bb2e','40e0f34d64e27e60dfe9']}],
   'LTU.Supercup':[{start:jan,year:2026,ids:['8eb3412d14c1c133f56a','cb6d7966468d639231e2']}],
   'LVA.Supercup':[{start:jan,year:2026,ids:['33e05fa611f04c7edcf9','ec2dcf4e380aa5096472'],dates:['2026-02-28']}],
+  'NIR.CharityShield':[
+    {start:jan,year:2025,ids:['e113a3040f8a13d5592a','82479fe1204bdf686aba']},
+    {start:jul,year:2026,ids:['26f646b9131a1685fbc4','842b1526b3cf1e9cbd6c'],dates:['2026-07-03']},
+  ],
+  'LUX.Supercup':[
+    {start:jul,year:2026,ids:['0bb485d05d8b277ed0a0','56ae377b481afb3e990b']},
+  ],
   'MLT.Supercup':[
     {start:jan,year:2025,ids:['36a098add88f27e6ec7b','87a10af4dccd690591ee']},
     {start:jul,year:2026,ids:['015e7abed1bedaf2286b','3908e3cf6313a8cb9933']}
@@ -197,6 +206,26 @@ export function europeanShield(cal:Calendar,p:Pack,year:number,_current:Editions
     warning(e,'Zrinjski and Sarajevo qualified. Postponement unresolved at the opening. Await a federation replacement date.')
     return e
   }
+  const charity=code==='NIR.CharityShield',luxembourg=code==='LUX.Supercup'
+  if(opening&&(luxembourg||charity&&year===2025)){
+    const [home,away]=opening.ids
+    if([home,away].some(id=>!cal.clubs[id]||cal.clubs[id].placeholder)){
+      e.deferred=true
+      warning(e,'Historical Super Cup club identity missing for this start.')
+      return e
+    }
+    cal.add(e,home)
+    cal.add(e,away)
+    const goals=luxembourg?1:0
+    const winner=luxembourg?home:away
+    cal.game(e,{home,away,stage:'final',leg:1,tie:'final.1',deciding:true,neutral:luxembourg,directKicks:true,
+      date:luxembourg?'2026-06-28':'2025-07-04',score:{hg:goals,ag:goals},winner,source:'historical',
+      publishedDate:true,publishedPairing:true},undefined,true)
+    e.champion=winner
+    e.complete=true
+    warning(e,'Decided by penalties. Conflicting shootout totals withheld.')
+    return e
+  }
   const eastern=code==='BLR.Supercup'||code==='KAZ.Supercup'
   if(eastern&&year===2026&&cal.input.start===jul){
     // Both 28 February finals ended 2–2. The cup holders won 5–4 on kicks.
@@ -245,6 +274,8 @@ export function europeanShield(cal:Calendar,p:Pack,year:number,_current:Editions
     warning(e,'Requires verified titleholders, eligible replacement and stable entrant IDs. No substitute selected.')
     return e
   }
+  if(charity&&opening)warning(e,'Published for 19:45 local at Inver Park. Direct penalties under the previous played format.')
+  if((charity||luxembourg)&&!opening)warning(e,'Projected venue and direct penalties. A domestic double awaits a confirmed replacement rule.')
   if(eastern)warning(e,'Provisional neutral ground and direct penalties. A double awaits an approved replacement rule.')
   if(kosovo)warning(e,'January 2026 notice specified Antalya for that edition only. Single neutral match. Prior FFK extra-time procedure, penalties projected if still level.')
   if(bosnia)warning(e,'League champion hosting. Direct penalties after 90 under the previous played format. A double awaits federation approval.')

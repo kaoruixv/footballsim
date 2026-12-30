@@ -79,7 +79,7 @@ function registryAvailable(code:string,start?:Start){
   if(code==='ENG.NationalLeagueCup')return start!=='2026-07-01'
   if(code==='WAL.SecondTierCup')return start!=='2026-07-01'
   if(code==='CYP.LowerCup'||code==='VIE.Cup')return start!=='2026-07-01'
-  if(code==='VEN.SuperCup'||code==='FIJ.Supercup')return start==='2026-07-01'
+  if(code==='LUX.Supercup'||code==='VEN.SuperCup'||code==='FIJ.Supercup')return start==='2026-07-01'
   if(code==='JOR.Cup'||code==='MAS.Cup'||code==='MAS.Supercup'||code.startsWith('SGP.'))return start!=='2026-07-01'
   if(code==='TUN.Supercup')return start==='2026-07-01'
   if(code==='UAE.Cup'||code==='QAT.Cup')return start!=='2026-07-01'
