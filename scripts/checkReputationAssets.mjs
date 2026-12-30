@@ -14,8 +14,8 @@ export function checkReputationAssets(root,source=root){
   assert.deepEqual(Object.keys(manifest).sort(),['anchors','files','rowFields','scale','schema','sourceCommit','sourceSha256']);
   assert.equal(manifest.schema,1);
   assert.equal(manifest.scale,10000);
-  assert.equal(manifest.sourceCommit,'c12cb4f982f1bacedc21d50ed3820faed50f1214');
-  assert.equal(manifest.sourceSha256,'c48fa32b62ed0372c93061a08a45fa5c138553e01ecb5dfa69213e7fd09b531c');
+  assert.equal(manifest.sourceCommit,'56a153e241e186475bdda4675f520656395097d9');
+  assert.equal(manifest.sourceSha256,'4c2bbf993c4cdd332c7f641d318a9df76810f4299ef16bdfb6e2a78fb2719e00');
   assert.deepEqual(manifest.rowFields,['domestic','worldwide','confidence','membershipStatus','priorOnly']);
   assert.deepEqual(manifest.anchors,{'2026-01-01':20351,'2026-07-01':20351});
   const anchors=Object.keys(manifest.anchors),ids=anchors.map(()=>new Set());

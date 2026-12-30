@@ -8,8 +8,8 @@ from pathlib import Path
 import re
 import sys
 
-SOURCE_COMMIT = 'c12cb4f982f1bacedc21d50ed3820faed50f1214'
-SOURCE_SHA256 = 'c48fa32b62ed0372c93061a08a45fa5c138553e01ecb5dfa69213e7fd09b531c'
+SOURCE_COMMIT = '56a153e241e186475bdda4675f520656395097d9'
+SOURCE_SHA256 = '4c2bbf993c4cdd332c7f641d318a9df76810f4299ef16bdfb6e2a78fb2719e00'
 ANCHORS = ('2026-01-01', '2026-07-01')
 COUNT = 20351
 root = Path(__file__).resolve().parents[1] / 'club-data/profiles/reputation'
