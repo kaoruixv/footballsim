@@ -1,5 +1,10 @@
 # Current project status (short handoff)
 
+## 1.6.0 release QA repair · 2026-12-30
+
+- Host full receipt `../qa-club-elo-table/browser-0cJqgR/receipt.json` at frozen `f3c01981`: 140/143 passes, three assertions. Repair payload `8f91612c`: regenerate exactly one R2 coverage row for the 32 sourced DFB first-round fixtures; include FA Vase in both launcher opening inventories; recover later complete dated DFB draw when exactly one eligible team per first-round tie and all known winners agree. Seven unsourced first-round results remain unscored and without inferred winners. Ordinary forward simulation and prior-pack behavior retained.
+- PASS exact `opening-fixtures` (550 rows), `european-cup-results` (1,247 ledger scores and 40 editions, all 49 DFB historical scores), R3, domestic160, clubStartDates, temporalClubCalendar, fixture replay, historical club fixtures, build and public package. Launcher browser attempted, localhost EPERM before assertions. Logs `/tmp/fs160-euro-*.log`, `/tmp/fs160-opening-postfix.log`, `/tmp/fs160-repair-*.log`. Full prior 140 passes are evidence on old candidate only: engine/artifact changed and existing release receipt policy requires full QA for the minor release. No waiver or policy change. Resume on Mac with `bash scripts/clubIntegratedBrowserQa.sh --full --deploy`. No deployment yet.
+
 ## 1.6.0 frozen release candidate · 2026-12-30
 
 - Dedicated `codex/160-release-freeze` from fully verified `44fe44be` (143/143); integrated candidate `78b27b1c` includes stage `1c1aaadf` (non-reputation payload), latest cup gameplay `112b43a6`, stadium `41229134`, common crest `26ebe877`, UEFA committed batch `eb487ab1`, world handoff `4c3b4c49`, and private-research-derived reputation `56a153e2` / handoff `8962e506`. Preserved calendar optimizations and existing save rules; source IDs and dated holds reconciled. No main merge or deployment.
