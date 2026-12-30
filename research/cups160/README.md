@@ -6,8 +6,8 @@ The audit joins all 99 associations with playable league or cup packs. A row is 
 
 | Opening | Associations | National | League | Super | Specialist | Domestic cup IDs | Entire catalogue |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| January | 92 | 84 | 15 | 53 | 21 | 173 | 542 |
-| July | 93 | 80 | 12 | 53 | 38 | 183 | 468 |
+| January | 92 | 84 | 15 | 53 | 21 | 173 | 560 |
+| July | 93 | 80 | 12 | 53 | 38 | 183 | 486 |
 
 94 distinct additions across the two starts. January adds 68 and July adds 82 relative to each opening. These counts include completed archives. [Follow-up verification and remaining fields](review.md). The July Tunisian Super Cup reuses the January archive ID. The calendar retains January’s historical champion and score. Opening checks preserve completed fixtures, play eligible fields to a winner and stop at missing admission decisions. Registry tests check the 17 January and ten July interim holds separately from the CAF stage checks. Rollover depends on the competition.
 
