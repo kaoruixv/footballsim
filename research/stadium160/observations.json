@@ -1,0 +1,837 @@
+{
+  "baseline": "14c4d72c",
+  "sourceFiles": {
+    "research/160-uefa/grounds-west/sources.csv": {
+      "commit": "3ea0b82f",
+      "sha256": "2cd6a584307a0c6cfd63259dc7b5cb92b5b4840e5ac0d979f02a4bb735a657ff"
+    },
+    "research/160-uefa/grounds-west/grounds.csv": {
+      "commit": "3ea0b82f",
+      "sha256": "49aca7befaedc43adb3fbe56cf54cb8b44587ff65e60963f764f11cf6fc071c9"
+    },
+    "research/160-uefa/cups-east/sources.csv": {
+      "commit": "3ea0b82f",
+      "sha256": "d62f8983aa68c46e91af42b1cb615ed3aaade1dc0cee94fc522787b5185dd2dc"
+    },
+    "research/160-uefa/cups-east/venues.csv": {
+      "commit": "3ea0b82f",
+      "sha256": "a59d05bfd60a45bb95ba7d9da5b9d6ca1f3bd0bc8f64f9be3a1aaefddb6ae0ca"
+    }
+  },
+  "observations": [
+    {
+      "id": "d9d76678b339084a19d4",
+      "clubName": "Annan Athletic",
+      "association": "SCO",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Galabank Stadium",
+        "source": "https://historic-media.scottishfa.co.uk/media/13327/sfa_handbook-2025-26_a5_digital.pdf",
+        "referenceLocator": "3ea0b82f:research/160-uefa/grounds-west/grounds.csv#row=2; source PDF page 3",
+        "referenceEdition": "2025/26",
+        "referenceScope": "2025/26 Scottish FA handbook ground label; publication day unverified; reference only, not a confirmed venue at an opening."
+      }
+    },
+    {
+      "id": "d2c512a08d5103700116",
+      "clubName": "Elgin City",
+      "association": "SCO",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Borough Briggs",
+        "source": "https://historic-media.scottishfa.co.uk/media/13327/sfa_handbook-2025-26_a5_digital.pdf",
+        "referenceLocator": "3ea0b82f:research/160-uefa/grounds-west/grounds.csv#row=4; source PDF page 12",
+        "referenceEdition": "2025/26",
+        "referenceScope": "2025/26 Scottish FA handbook ground label; publication day unverified; reference only, not a confirmed venue at an opening."
+      }
+    },
+    {
+      "id": "cded0aff1a5ba932ced2",
+      "clubName": "FC Spartans",
+      "association": "SCO",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Vanloq Community Stadium",
+        "source": "https://historic-media.scottishfa.co.uk/media/13327/sfa_handbook-2025-26_a5_digital.pdf",
+        "referenceLocator": "3ea0b82f:research/160-uefa/grounds-west/grounds.csv#row=6; source PDF page 22",
+        "referenceEdition": "2025/26",
+        "referenceScope": "2025/26 Scottish FA handbook ground label; publication day unverified; reference only, not a confirmed venue at an opening."
+      }
+    },
+    {
+      "id": "ed4dd4c8b5a75172208e",
+      "clubName": "Cove Rangers FC",
+      "association": "SCO",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Balmoral Stadium",
+        "source": "https://historic-media.scottishfa.co.uk/media/13327/sfa_handbook-2025-26_a5_digital.pdf",
+        "referenceLocator": "3ea0b82f:research/160-uefa/grounds-west/grounds.csv#row=8; source PDF page 8",
+        "referenceEdition": "2025/26",
+        "referenceScope": "2025/26 Scottish FA handbook ground label; publication day unverified; reference only, not a confirmed venue at an opening."
+      }
+    },
+    {
+      "id": "a9aa95332d939db808bc",
+      "clubName": "Kelty Hearts FC",
+      "association": "SCO",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "New Central Park",
+        "source": "https://historic-media.scottishfa.co.uk/media/13327/sfa_handbook-2025-26_a5_digital.pdf",
+        "referenceLocator": "3ea0b82f:research/160-uefa/grounds-west/grounds.csv#row=10; source PDF page 18",
+        "referenceEdition": "2025/26",
+        "referenceScope": "2025/26 Scottish FA handbook ground label; publication day unverified; reference only, not a confirmed venue at an opening."
+      }
+    },
+    {
+      "id": "6a567d5f4c5879633a5d",
+      "clubName": "Montrose",
+      "association": "SCO",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Links Park Stadium",
+        "source": "https://historic-media.scottishfa.co.uk/media/13327/sfa_handbook-2025-26_a5_digital.pdf",
+        "referenceLocator": "3ea0b82f:research/160-uefa/grounds-west/grounds.csv#row=12; source PDF page 19",
+        "referenceEdition": "2025/26",
+        "referenceScope": "2025/26 Scottish FA handbook ground label; publication day unverified; reference only, not a confirmed venue at an opening."
+      }
+    },
+    {
+      "id": "dcc395a640b28dd209de",
+      "clubName": "Stenhousemuir",
+      "association": "SCO",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Ochilview Park",
+        "source": "https://historic-media.scottishfa.co.uk/media/13327/sfa_handbook-2025-26_a5_digital.pdf",
+        "referenceLocator": "3ea0b82f:research/160-uefa/grounds-west/grounds.csv#row=14; source PDF page 23",
+        "referenceEdition": "2025/26",
+        "referenceScope": "2025/26 Scottish FA handbook ground label; publication day unverified; reference only, not a confirmed venue at an opening."
+      }
+    },
+    {
+      "id": "369510e44a2ee306687d",
+      "clubName": "Ayr United",
+      "association": "SCO",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Somerset Park",
+        "source": "https://historic-media.scottishfa.co.uk/media/13327/sfa_handbook-2025-26_a5_digital.pdf",
+        "referenceLocator": "3ea0b82f:research/160-uefa/grounds-west/grounds.csv#row=16; source PDF page 4",
+        "referenceEdition": "2025/26",
+        "referenceScope": "2025/26 Scottish FA handbook ground label; publication day unverified; reference only, not a confirmed venue at an opening."
+      }
+    },
+    {
+      "id": "5844fb15394721e66057",
+      "clubName": "Greenock Morton",
+      "association": "SCO",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Cappielow Park",
+        "source": "https://historic-media.scottishfa.co.uk/media/13327/sfa_handbook-2025-26_a5_digital.pdf",
+        "referenceLocator": "3ea0b82f:research/160-uefa/grounds-west/grounds.csv#row=18; source PDF page 15",
+        "referenceEdition": "2025/26",
+        "referenceScope": "2025/26 Scottish FA handbook ground label; publication day unverified; reference only, not a confirmed venue at an opening."
+      }
+    },
+    {
+      "id": "ed55ce96af9404ac42ea",
+      "clubName": "Partick Thistle",
+      "association": "SCO",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Firhill Stadium",
+        "source": "https://historic-media.scottishfa.co.uk/media/13327/sfa_handbook-2025-26_a5_digital.pdf",
+        "referenceLocator": "3ea0b82f:research/160-uefa/grounds-west/grounds.csv#row=20; source PDF page 20",
+        "referenceEdition": "2025/26",
+        "referenceScope": "2025/26 Scottish FA handbook ground label; publication day unverified; reference only, not a confirmed venue at an opening."
+      }
+    },
+    {
+      "id": "b98edb9f8d3abe331982",
+      "clubName": "Queen's Park",
+      "association": "SCO",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "The City Stadium",
+        "source": "https://queensparkfc.co.uk/queens-park-v-annan-athletic-match-preview/",
+        "referenceLocator": "3ea0b82f:research/160-uefa/grounds-west/grounds.csv#row=22",
+        "referenceEdition": "2025/26",
+        "referenceScope": "Dated club home-programme reference; not a verified home-ground interval.",
+        "referenceDate": "2025-06-23"
+      }
+    },
+    {
+      "id": "b98edb9f8d3abe331982",
+      "clubName": "Queen's Park",
+      "association": "SCO",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "The City Stadium",
+        "source": "https://queensparkfc.co.uk/2026-27-william-hill-championship-fixtures-released/",
+        "referenceLocator": "3ea0b82f:research/160-uefa/grounds-west/grounds.csv#row=23",
+        "referenceEdition": "2026/27",
+        "referenceScope": "Dated club home-programme reference; not a verified home-ground interval.",
+        "referenceDate": "2026-06-18"
+      }
+    },
+    {
+      "id": "50e685bb3301ef160574",
+      "clubName": "Raith Rovers",
+      "association": "SCO",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Stark’s Park",
+        "source": "https://historic-media.scottishfa.co.uk/media/13327/sfa_handbook-2025-26_a5_digital.pdf",
+        "referenceLocator": "3ea0b82f:research/160-uefa/grounds-west/grounds.csv#row=24; source PDF page 21",
+        "referenceEdition": "2025/26",
+        "referenceScope": "2025/26 Scottish FA handbook ground label; publication day unverified; reference only, not a confirmed venue at an opening."
+      }
+    },
+    {
+      "id": "74f1b28c548cff6d4fea",
+      "clubName": "Dunipace",
+      "association": "SCO",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Westfield Park",
+        "source": "https://historic-media.scottishfa.co.uk/media/13327/sfa_handbook-2025-26_a5_digital.pdf",
+        "referenceLocator": "3ea0b82f:research/160-uefa/grounds-west/grounds.csv#row=27; source PDF page 11",
+        "referenceEdition": "2025/26",
+        "referenceScope": "2025/26 Scottish FA handbook ground label; publication day unverified; reference only, not a confirmed venue at an opening."
+      }
+    },
+    {
+      "id": "ee9acb5ea57ea20f78e7",
+      "clubName": "Hill of Beath Hawthorn",
+      "association": "SCO",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Keirs Park",
+        "source": "https://historic-media.scottishfa.co.uk/media/13327/sfa_handbook-2025-26_a5_digital.pdf",
+        "referenceLocator": "3ea0b82f:research/160-uefa/grounds-west/grounds.csv#row=28; source PDF page 16",
+        "referenceEdition": "2025/26",
+        "referenceScope": "2025/26 Scottish FA handbook ground label; publication day unverified; reference only, not a confirmed venue at an opening."
+      }
+    },
+    {
+      "id": "ae806fed2d94dcdc219b",
+      "clubName": "Lochee United",
+      "association": "SCO",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Thomson Park",
+        "source": "https://historic-media.scottishfa.co.uk/media/13327/sfa_handbook-2025-26_a5_digital.pdf",
+        "referenceLocator": "3ea0b82f:research/160-uefa/grounds-west/grounds.csv#row=29; source PDF page 18",
+        "referenceEdition": "2025/26",
+        "referenceScope": "2025/26 Scottish FA handbook ground label; publication day unverified; reference only, not a confirmed venue at an opening."
+      }
+    },
+    {
+      "id": "b87bb0d66d406967230c",
+      "clubName": "Musselburgh Athletic",
+      "association": "SCO",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Olivebank Stadium",
+        "source": "https://historic-media.scottishfa.co.uk/media/13327/sfa_handbook-2025-26_a5_digital.pdf",
+        "referenceLocator": "3ea0b82f:research/160-uefa/grounds-west/grounds.csv#row=30; source PDF page 19",
+        "referenceEdition": "2025/26",
+        "referenceScope": "2025/26 Scottish FA handbook ground label; publication day unverified; reference only, not a confirmed venue at an opening."
+      }
+    },
+    {
+      "id": "3370cec74886f5877458",
+      "clubName": "Auchinleck Talbot",
+      "association": "SCO",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Beechwood Park",
+        "source": "https://troonfootballclub.co.uk/talbot-230825-preview/",
+        "referenceLocator": "3ea0b82f:research/160-uefa/grounds-west/grounds.csv#row=31",
+        "referenceEdition": "2025/26",
+        "referenceScope": "Dated club-published opponent ground/capacity reference; capacity not independently licensed/verified.",
+        "referenceDate": "2025-08-19",
+        "listedLocation": "Auchinleck",
+        "capacity": 4000,
+        "capacitySource": "https://troonfootballclub.co.uk/talbot-230825-preview/"
+      }
+    },
+    {
+      "id": "f0f85653d3469db3dcb0",
+      "clubName": "Beith Juniors",
+      "association": "SCO",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Bellsdale Park",
+        "source": "https://troonfootballclub.co.uk/beith-100126-preview/",
+        "referenceLocator": "3ea0b82f:research/160-uefa/grounds-west/grounds.csv#row=32",
+        "referenceEdition": "2025/26",
+        "referenceScope": "Dated club-published opponent ground/capacity reference; capacity not independently licensed/verified.",
+        "referenceDate": "2026-02-11",
+        "listedLocation": "Beith",
+        "capacity": 2200,
+        "capacitySource": "https://troonfootballclub.co.uk/beith-100126-preview/"
+      }
+    },
+    {
+      "id": "9f9ce64da360ae4e51b5",
+      "clubName": "Cumnock Juniors",
+      "association": "SCO",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Townhead Park",
+        "source": "https://troonfootballclub.co.uk/cumnock-011125-preview/",
+        "referenceLocator": "3ea0b82f:research/160-uefa/grounds-west/grounds.csv#row=33",
+        "referenceEdition": "2025/26",
+        "referenceScope": "Dated club-published opponent ground/capacity reference; capacity not independently licensed/verified.",
+        "referenceDate": "2025-10-28",
+        "listedLocation": "Cumnock",
+        "capacity": 3000,
+        "capacitySource": "https://troonfootballclub.co.uk/cumnock-011125-preview/"
+      }
+    },
+    {
+      "id": "d5eef9032e3ee8510516",
+      "clubName": "Dalbeattie Star",
+      "association": "SCO",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Islecroft Stadium",
+        "source": "https://historic-media.scottishfa.co.uk/media/13327/sfa_handbook-2025-26_a5_digital.pdf",
+        "referenceLocator": "3ea0b82f:research/160-uefa/grounds-west/grounds.csv#row=34; source PDF page 9",
+        "referenceEdition": "2025/26",
+        "referenceScope": "2025/26 Scottish FA handbook ground label; publication day unverified; reference only, not a confirmed venue at an opening."
+      }
+    },
+    {
+      "id": "c4c1ad7b44fc5d8b06db",
+      "clubName": "Johnstone Burgh",
+      "association": "SCO",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Keanie Park",
+        "source": "https://troonfootballclub.co.uk/burgh-220426-preview/",
+        "referenceLocator": "3ea0b82f:research/160-uefa/grounds-west/grounds.csv#row=35",
+        "referenceEdition": "2025/26",
+        "referenceScope": "Dated club-published opponent ground/capacity reference; capacity not independently licensed/verified.",
+        "referenceDate": "2026-04-19",
+        "listedLocation": "Johnstone",
+        "capacity": 3000,
+        "capacitySource": "https://troonfootballclub.co.uk/burgh-220426-preview/"
+      }
+    },
+    {
+      "id": "02f87ff50757465f7c18",
+      "clubName": "Kilwinning Rangers",
+      "association": "SCO",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Buffs Park",
+        "source": "https://troonfootballclub.co.uk/kilwinning-300126-preview/",
+        "referenceLocator": "3ea0b82f:research/160-uefa/grounds-west/grounds.csv#row=36",
+        "referenceEdition": "2025/26",
+        "referenceScope": "Dated club-published opponent ground/capacity reference; capacity not independently licensed/verified.",
+        "referenceDate": "2026-01-28",
+        "listedLocation": "Kilwinning",
+        "capacity": 2800,
+        "capacitySource": "https://troonfootballclub.co.uk/kilwinning-300126-preview/"
+      }
+    },
+    {
+      "id": "591ae4a1771b30f6920f",
+      "clubName": "Largs Thistle",
+      "association": "SCO",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Barrfields Park",
+        "source": "https://troonfootballclub.co.uk/largs-180426-preview/",
+        "referenceLocator": "3ea0b82f:research/160-uefa/grounds-west/grounds.csv#row=37",
+        "referenceEdition": "2025/26",
+        "referenceScope": "Dated club-published opponent ground/capacity reference; capacity not independently licensed/verified.",
+        "referenceDate": "2026-04-15",
+        "listedLocation": "Largs",
+        "capacity": 4500,
+        "capacitySource": "https://troonfootballclub.co.uk/largs-180426-preview/"
+      }
+    },
+    {
+      "id": "4060c79d6ce1d9ea44ef",
+      "clubName": "Newton Stewart",
+      "association": "SCO",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Blairmount Park",
+        "source": "https://historic-media.scottishfa.co.uk/media/13327/sfa_handbook-2025-26_a5_digital.pdf",
+        "referenceLocator": "3ea0b82f:research/160-uefa/grounds-west/grounds.csv#row=38; source PDF page 20",
+        "referenceEdition": "2025/26",
+        "referenceScope": "2025/26 Scottish FA handbook ground label; publication day unverified; reference only, not a confirmed venue at an opening."
+      }
+    },
+    {
+      "id": "68bceee4289ac264fcd1",
+      "clubName": "Pollok",
+      "association": "SCO",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Newlandsfield Park",
+        "source": "https://troonfootballclub.co.uk/pollok-110426-preview/",
+        "referenceLocator": "3ea0b82f:research/160-uefa/grounds-west/grounds.csv#row=39",
+        "referenceEdition": "2025/26",
+        "referenceScope": "Dated club-published opponent ground/capacity reference; capacity not independently licensed/verified.",
+        "referenceDate": "2026-04-08",
+        "listedLocation": "Shawlands",
+        "capacity": 2088,
+        "capacitySource": "https://troonfootballclub.co.uk/pollok-110426-preview/"
+      }
+    },
+    {
+      "id": "e7bb7f63ebc9e28f34ed",
+      "clubName": "Renfrew",
+      "association": "SCO",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "New Western Park",
+        "source": "https://troonfootballclub.co.uk/renfrew-170126-preview/",
+        "referenceLocator": "3ea0b82f:research/160-uefa/grounds-west/grounds.csv#row=40",
+        "referenceEdition": "2025/26",
+        "referenceScope": "Dated club-published opponent ground/capacity reference; capacity not independently licensed/verified.",
+        "referenceDate": "2026-01-16",
+        "listedLocation": "Renfrew",
+        "capacity": 1000,
+        "capacitySource": "https://troonfootballclub.co.uk/renfrew-170126-preview/"
+      }
+    },
+    {
+      "id": "06bfd4f3c46dec1978e3",
+      "clubName": "Sheki City",
+      "association": "AZE",
+      "target": "reportedGrounds",
+      "ground": {
+        "name": "Rekord Arena",
+        "source": "https://www.affa.az/index.php/news/azrbaycan-kuboku-i-tsnifat-mrhlsinin-tyinatlar/79147",
+        "referenceLocator": "3ea0b82f:research/160-uefa/cups-east/venues.csv#row=2",
+        "referenceEdition": "2025/26",
+        "referenceScope": "Cup match venue assignment for 2025-10-09; reported site only, not a permanent home ground.",
+        "referenceDate": "2025-10-06"
+      }
+    },
+    {
+      "id": "ca95e9651f94ddf23d1c",
+      "clubName": "Qaradağ (Lökbatan)",
+      "association": "AZE",
+      "target": "reportedGrounds",
+      "ground": {
+        "name": "Lökbatan OİK",
+        "source": "https://www.affa.az/index.php/news/azrbaycan-kuboku-i-tsnifat-mrhlsinin-tyinatlar/79147",
+        "referenceLocator": "3ea0b82f:research/160-uefa/cups-east/venues.csv#row=3",
+        "referenceEdition": "2025/26",
+        "referenceScope": "Cup match venue assignment for 2025-10-09; reported site only, not a permanent home ground.",
+        "referenceDate": "2025-10-06"
+      }
+    },
+    {
+      "id": "5671c013bfe5b1282bf6",
+      "clubName": "Dinamo (Bakı)",
+      "association": "AZE",
+      "target": "reportedGrounds",
+      "ground": {
+        "name": "Binə qəsəbə stadionu",
+        "source": "https://www.affa.az/index.php/news/azrbaycan-kuboku-i-tsnifat-mrhlsinin-tyinatlar/79147",
+        "referenceLocator": "3ea0b82f:research/160-uefa/cups-east/venues.csv#row=4",
+        "referenceEdition": "2025/26",
+        "referenceScope": "Cup match venue assignment for 2025-10-09; reported site only, not a permanent home ground.",
+        "referenceDate": "2025-10-06"
+      }
+    },
+    {
+      "id": "65c2b9ab29e5e94e20a1",
+      "clubName": "Gäncläri (Ağstafa)",
+      "association": "AZE",
+      "target": "reportedGrounds",
+      "ground": {
+        "name": "Ağstafa şəhər stadionu",
+        "source": "https://www.affa.az/index.php/news/azrbaycan-kuboku-i-tsnifat-mrhlsinin-tyinatlar/79147",
+        "referenceLocator": "3ea0b82f:research/160-uefa/cups-east/venues.csv#row=5",
+        "referenceEdition": "2025/26",
+        "referenceScope": "Cup match venue assignment for 2025-10-09; reported site only, not a permanent home ground.",
+        "referenceDate": "2025-10-06"
+      }
+    },
+    {
+      "id": "743ba8c36b9f3d951bda",
+      "clubName": "FC Göygöl",
+      "association": "AZE",
+      "target": "reportedGrounds",
+      "ground": {
+        "name": "Göygöl OİK",
+        "source": "https://www.affa.az/index.php/news/azrbaycan-kuboku-i-tsnifat-mrhlsinin-tyinatlar/79147",
+        "referenceLocator": "3ea0b82f:research/160-uefa/cups-east/venues.csv#row=6",
+        "referenceEdition": "2025/26",
+        "referenceScope": "Cup match venue assignment for 2025-10-10; reported site only, not a permanent home ground.",
+        "referenceDate": "2025-10-06"
+      }
+    },
+    {
+      "id": "d7ead87c52784eef573a",
+      "clubName": "FC Quba",
+      "association": "AZE",
+      "target": "reportedGrounds",
+      "ground": {
+        "name": "Quba OİK",
+        "source": "https://www.affa.az/index.php/news/azrbaycan-kuboku-i-tsnifat-mrhlsinin-tyinatlar/79147",
+        "referenceLocator": "3ea0b82f:research/160-uefa/cups-east/venues.csv#row=7",
+        "referenceEdition": "2025/26",
+        "referenceScope": "Cup match venue assignment for 2025-10-10; reported site only, not a permanent home ground.",
+        "referenceDate": "2025-10-06"
+      }
+    },
+    {
+      "id": "589dc82a88cfaca5c305",
+      "clubName": "Şimal (Xaçmaz)",
+      "association": "AZE",
+      "target": "reportedGrounds",
+      "ground": {
+        "name": "Şamaxı OİK",
+        "source": "https://www.affa.az/index.php/news/azrbaycan-kuboku-ii-tsnifat-mrhlsinin-tyinatlar/79365",
+        "referenceLocator": "3ea0b82f:research/160-uefa/cups-east/venues.csv#row=9",
+        "referenceEdition": "2025/26",
+        "referenceScope": "Cup match venue assignment for 2025-10-29; reported site only, not a permanent home ground.",
+        "referenceDate": "2025-10-27"
+      }
+    },
+    {
+      "id": "207863256ad13cec04e8",
+      "clubName": "FC Xankändi",
+      "association": "AZE",
+      "target": "reportedGrounds",
+      "ground": {
+        "name": "Ağsu şəhər stadionu",
+        "source": "https://www.affa.az/index.php/news/azrbaycan-kuboku-ii-tsnifat-mrhlsinin-tyinatlar/79365",
+        "referenceLocator": "3ea0b82f:research/160-uefa/cups-east/venues.csv#row=10",
+        "referenceEdition": "2025/26",
+        "referenceScope": "Cup match venue assignment for 2025-10-29; reported site only, not a permanent home ground.",
+        "referenceDate": "2025-10-27"
+      }
+    },
+    {
+      "id": "83497e6acece6d8ec229",
+      "clubName": "FC Zaqatala",
+      "association": "AZE",
+      "target": "reportedGrounds",
+      "ground": {
+        "name": "Zaqatala OİK",
+        "source": "https://www.affa.az/index.php/news/azrbaycan-kuboku-ii-tsnifat-mrhlsinin-tyinatlar/79365",
+        "referenceLocator": "3ea0b82f:research/160-uefa/cups-east/venues.csv#row=11",
+        "referenceEdition": "2025/26",
+        "referenceScope": "Cup match venue assignment for 2025-10-29; reported site only, not a permanent home ground.",
+        "referenceDate": "2025-10-27"
+      }
+    },
+    {
+      "id": "0b760bb39b8845ce938a",
+      "clubName": "Säbail (Bakı)",
+      "association": "AZE",
+      "target": "reportedGrounds",
+      "ground": {
+        "name": "ASCO Arena",
+        "source": "https://www.affa.az/index.php/news/azrbaycan-kuboku-ii-tsnifat-mrhlsinin-tyinatlar/79365",
+        "referenceLocator": "3ea0b82f:research/160-uefa/cups-east/venues.csv#row=12",
+        "referenceEdition": "2025/26",
+        "referenceScope": "Cup match venue assignment for 2025-10-29; reported site only, not a permanent home ground.",
+        "referenceDate": "2025-10-27"
+      }
+    },
+    {
+      "id": "3ca80aea9c966df83a13",
+      "clubName": "MOİK (Bakı)",
+      "association": "AZE",
+      "target": "reportedGrounds",
+      "ground": {
+        "name": "Binə qəsəbə stadionu",
+        "source": "https://qol.az/news/219330-1-ci-liqada-15-oyunun-vaxti-aciqlandi",
+        "referenceLocator": "3ea0b82f:research/160-uefa/cups-east/venues.csv#row=13",
+        "referenceEdition": "2025/26",
+        "referenceScope": "League match venue assignment for 2025-12-10; reported site only, not a permanent home ground.",
+        "referenceDate": "2025-11-15"
+      }
+    },
+    {
+      "id": "c6692e07b9cfb164bd78",
+      "clubName": "Şäfa (Bakı)",
+      "association": "AZE",
+      "target": "reportedGrounds",
+      "ground": {
+        "name": "Binə qəsəbə stadionu",
+        "source": "https://qol.az/news/219330-1-ci-liqada-15-oyunun-vaxti-aciqlandi",
+        "referenceLocator": "3ea0b82f:research/160-uefa/cups-east/venues.csv#row=14",
+        "referenceEdition": "2025/26",
+        "referenceScope": "League match venue assignment for 2025-12-11; reported site only, not a permanent home ground.",
+        "referenceDate": "2025-11-15"
+      }
+    },
+    {
+      "id": "83497e6acece6d8ec229",
+      "clubName": "FC Zaqatala",
+      "association": "AZE",
+      "target": "reportedGrounds",
+      "ground": {
+        "name": "Zaqatala OİK stadionu",
+        "source": "https://qol.az/news/219330-1-ci-liqada-15-oyunun-vaxti-aciqlandi",
+        "referenceLocator": "3ea0b82f:research/160-uefa/cups-east/venues.csv#row=15",
+        "referenceEdition": "2025/26",
+        "referenceScope": "League match venue assignment for 2025-12-17; reported site only, not a permanent home ground.",
+        "referenceDate": "2025-11-15"
+      }
+    },
+    {
+      "id": "77bb34251f1c2389802d",
+      "clubName": "FC Mingäçevir",
+      "association": "AZE",
+      "target": "reportedGrounds",
+      "ground": {
+        "name": "Y. Məmmədzadə adına Mingəçevir şəhər stadionu (ehtiyat meydança)",
+        "source": "https://qol.az/news/219330-1-ci-liqada-15-oyunun-vaxti-aciqlandi",
+        "referenceLocator": "3ea0b82f:research/160-uefa/cups-east/venues.csv#row=17",
+        "referenceEdition": "2025/26",
+        "referenceScope": "League match venue assignment for 2025-12-24; reported site only, not a permanent home ground.",
+        "referenceDate": "2025-11-15"
+      }
+    },
+    {
+      "id": "589dc82a88cfaca5c305",
+      "clubName": "Şimal (Xaçmaz)",
+      "association": "AZE",
+      "target": "reportedGrounds",
+      "ground": {
+        "name": "Şamaxı OİK stadionu",
+        "source": "https://qol.az/news/219330-1-ci-liqada-15-oyunun-vaxti-aciqlandi",
+        "referenceLocator": "3ea0b82f:research/160-uefa/cups-east/venues.csv#row=18",
+        "referenceEdition": "2025/26",
+        "referenceScope": "League match venue assignment for 2025-12-17; reported site only, not a permanent home ground.",
+        "referenceDate": "2025-11-15"
+      }
+    },
+    {
+      "id": "88cdd9dde74346e51e16",
+      "clubName": "Difai (Ağsu)",
+      "association": "AZE",
+      "target": "reportedGrounds",
+      "ground": {
+        "name": "Ağsu şəhər stadionu",
+        "source": "https://qol.az/news/219330-1-ci-liqada-15-oyunun-vaxti-aciqlandi",
+        "referenceLocator": "3ea0b82f:research/160-uefa/cups-east/venues.csv#row=19",
+        "referenceEdition": "2025/26",
+        "referenceScope": "League match venue assignment for 2025-12-18; reported site only, not a permanent home ground.",
+        "referenceDate": "2025-11-15"
+      }
+    },
+    {
+      "id": "a2faf0d5051eed9e1605",
+      "clubName": "Şahdağ (Qusar)",
+      "association": "AZE",
+      "target": "reportedGrounds",
+      "ground": {
+        "name": "Şamaxı OİK stadionu",
+        "source": "https://qol.az/news/219330-1-ci-liqada-15-oyunun-vaxti-aciqlandi",
+        "referenceLocator": "3ea0b82f:research/160-uefa/cups-east/venues.csv#row=20",
+        "referenceEdition": "2025/26",
+        "referenceScope": "League match venue assignment for 2025-12-18; reported site only, not a permanent home ground.",
+        "referenceDate": "2025-11-15"
+      }
+    },
+    {
+      "id": "c2b0c9adca3f8f307eb8",
+      "clubName": "Syunik (Kapan)",
+      "association": "ARM",
+      "target": "reportedGrounds",
+      "ground": {
+        "name": "Lernagorts Stadium, Kapan",
+        "source": "https://fastnews.am/sport/post/hayastani-gavath-nakhnakan-phvouli-handipvoumnerin-yndaraj",
+        "referenceLocator": "3ea0b82f:research/160-uefa/cups-east/venues.csv#row=22",
+        "referenceEdition": "2025/26",
+        "referenceScope": "Cup match venue assignment for 2025-09-16; reported site only, not a permanent home ground.",
+        "referenceDate": "2025-09-16"
+      }
+    },
+    {
+      "id": "06c3f1f2f4bfdae647b0",
+      "clubName": "Mika (Yerevan)",
+      "association": "ARM",
+      "target": "reportedGrounds",
+      "ground": {
+        "name": "ՄԶՀՀԿ, Yerevan",
+        "source": "https://fastnews.am/sport/post/hayastani-gavath-nakhnakan-phvouli-handipvoumnerin-yndaraj",
+        "referenceLocator": "3ea0b82f:research/160-uefa/cups-east/venues.csv#row=23",
+        "referenceEdition": "2025/26",
+        "referenceScope": "Cup match venue assignment for 2025-09-17; reported site only, not a permanent home ground.",
+        "referenceDate": "2025-09-16"
+      }
+    },
+    {
+      "id": "8d75df60909099bd4010",
+      "clubName": "Andranik (Vardenis)",
+      "association": "ARM",
+      "target": "reportedGrounds",
+      "ground": {
+        "name": "Ջունիոր Սպորտ, Yerevan",
+        "source": "https://armsport.am/579172/",
+        "referenceLocator": "3ea0b82f:research/160-uefa/cups-east/venues.csv#row=25",
+        "referenceEdition": "2025/26",
+        "referenceScope": "Cup match venue assignment for 2025-10-29; reported site only, not a permanent home ground.",
+        "referenceDate": "2025-10-11"
+      }
+    },
+    {
+      "id": "c2b0c9adca3f8f307eb8",
+      "clubName": "Syunik (Kapan)",
+      "association": "ARM",
+      "target": "reportedGrounds",
+      "ground": {
+        "name": "Lernagorts Stadium, Kapan",
+        "source": "https://armsport.am/579172/",
+        "referenceLocator": "3ea0b82f:research/160-uefa/cups-east/venues.csv#row=26",
+        "referenceEdition": "2025/26",
+        "referenceScope": "Cup match venue assignment for 2025-10-30; reported site only, not a permanent home ground.",
+        "referenceDate": "2025-10-11"
+      }
+    },
+    {
+      "id": "e8a2832cc228bf96f26f",
+      "clubName": "Sardarapat (Armavir)",
+      "association": "ARM",
+      "target": "reportedGrounds",
+      "ground": {
+        "name": "H. Tonoyan City Stadium, Armavir",
+        "source": "https://armsport.am/579172/",
+        "referenceLocator": "3ea0b82f:research/160-uefa/cups-east/venues.csv#row=27",
+        "referenceEdition": "2025/26",
+        "referenceScope": "Cup match venue assignment for 2025-10-30; reported site only, not a permanent home ground.",
+        "referenceDate": "2025-10-11"
+      }
+    }
+  ],
+  "holds": [
+    {
+      "id": "d9d76678b339084a19d4",
+      "club": "Annan Athletic",
+      "ground": "Galabank Stadium",
+      "locator": "3ea0b82f:research/160-uefa/grounds-west/grounds.csv#row=3",
+      "reason": "2026-09-23 directory later than both openings; no backdating."
+    },
+    {
+      "id": "d2c512a08d5103700116",
+      "club": "Elgin City",
+      "ground": "Borough Briggs Stadium",
+      "locator": "3ea0b82f:research/160-uefa/grounds-west/grounds.csv#row=5",
+      "reason": "2026-09-23 directory later than both openings; no backdating."
+    },
+    {
+      "id": "cded0aff1a5ba932ced2",
+      "club": "FC Spartans",
+      "ground": "Ainslie Park Stadium",
+      "locator": "3ea0b82f:research/160-uefa/grounds-west/grounds.csv#row=7",
+      "reason": "2026-09-23 directory later than both openings; no backdating."
+    },
+    {
+      "id": "ed4dd4c8b5a75172208e",
+      "club": "Cove Rangers FC",
+      "ground": "Balmoral Stadium",
+      "locator": "3ea0b82f:research/160-uefa/grounds-west/grounds.csv#row=9",
+      "reason": "2026-09-23 directory later than both openings; no backdating."
+    },
+    {
+      "id": "a9aa95332d939db808bc",
+      "club": "Kelty Hearts FC",
+      "ground": "New Central Park",
+      "locator": "3ea0b82f:research/160-uefa/grounds-west/grounds.csv#row=11",
+      "reason": "2026-09-23 directory later than both openings; no backdating."
+    },
+    {
+      "id": "6a567d5f4c5879633a5d",
+      "club": "Montrose",
+      "ground": "Links Park Stadium",
+      "locator": "3ea0b82f:research/160-uefa/grounds-west/grounds.csv#row=13",
+      "reason": "2026-09-23 directory later than both openings; no backdating."
+    },
+    {
+      "id": "dcc395a640b28dd209de",
+      "club": "Stenhousemuir",
+      "ground": "Ochilview Park",
+      "locator": "3ea0b82f:research/160-uefa/grounds-west/grounds.csv#row=15",
+      "reason": "2026-09-23 directory later than both openings; no backdating."
+    },
+    {
+      "id": "369510e44a2ee306687d",
+      "club": "Ayr United",
+      "ground": "Somerset Park",
+      "locator": "3ea0b82f:research/160-uefa/grounds-west/grounds.csv#row=17",
+      "reason": "2026-09-23 directory later than both openings; no backdating."
+    },
+    {
+      "id": "5844fb15394721e66057",
+      "club": "Greenock Morton",
+      "ground": "Cappielow Park",
+      "locator": "3ea0b82f:research/160-uefa/grounds-west/grounds.csv#row=19",
+      "reason": "2026-09-23 directory later than both openings; no backdating."
+    },
+    {
+      "id": "ed55ce96af9404ac42ea",
+      "club": "Partick Thistle",
+      "ground": "Firhill Stadium",
+      "locator": "3ea0b82f:research/160-uefa/grounds-west/grounds.csv#row=21",
+      "reason": "2026-09-23 directory later than both openings; no backdating."
+    },
+    {
+      "id": "50e685bb3301ef160574",
+      "club": "Raith Rovers",
+      "ground": "Stark’s Park",
+      "locator": "3ea0b82f:research/160-uefa/grounds-west/grounds.csv#row=25",
+      "reason": "2026-09-23 directory later than both openings; no backdating."
+    },
+    {
+      "id": "1fb84e9666a8277ef3e3",
+      "club": "Invergordon",
+      "ground": "Ali MacGregor Park",
+      "locator": "3ea0b82f:research/160-uefa/grounds-west/grounds.csv#row=26",
+      "reason": "2026-09-23 directory later than both openings; no backdating."
+    },
+    {
+      "id": "67e9138e514f7b759c2b",
+      "club": "Troon",
+      "ground": "Portland Park",
+      "locator": "3ea0b82f:research/160-uefa/grounds-west/grounds.csv#row=41",
+      "reason": "2026-09-23 directory later than both openings; no backdating."
+    },
+    {
+      "id": "6dcee64debd99f818dea",
+      "club": "FC Cäbrayıl",
+      "ground": "Şamaxı OİK",
+      "locator": "3ea0b82f:research/160-uefa/cups-east/venues.csv#row=8",
+      "reason": "Pinned identity/name conflict in stadium scope; no attachment."
+    },
+    {
+      "id": "6dcee64debd99f818dea",
+      "club": "FC Cäbrayıl",
+      "ground": "Şamaxı OİK stadionu",
+      "locator": "3ea0b82f:research/160-uefa/cups-east/venues.csv#row=16",
+      "reason": "Pinned identity/name conflict in stadium scope; no attachment."
+    },
+    {
+      "id": "7777ed98f77c33fa22ad",
+      "club": "Araks (Ararat)",
+      "ground": "Charentsavan City Stadium",
+      "locator": "3ea0b82f:research/160-uefa/cups-east/venues.csv#row=21",
+      "reason": "Pinned identity/name conflict in stadium scope; no attachment."
+    },
+    {
+      "id": "7777ed98f77c33fa22ad",
+      "club": "Araks (Ararat)",
+      "ground": "Charentsavan City Stadium",
+      "locator": "3ea0b82f:research/160-uefa/cups-east/venues.csv#row=24",
+      "reason": "Pinned identity/name conflict in stadium scope; no attachment."
+    }
+  ]
+}

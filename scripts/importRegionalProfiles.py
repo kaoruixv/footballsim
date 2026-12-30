@@ -154,6 +154,24 @@ def add_stadium_handoff(clubs,review):
                 c.setdefault('regionalGrounds',[]).append(g)
                 named.append(g)
 
+def add_stadium160(clubs,review):
+    """Append pinned, exact-ID reference rows; never change grounds or fixtures."""
+    path=ROOT/'research/stadium160/observations.json'
+    if not path.is_file():return
+    data=read(path)
+    sources={f'{v["commit"]}:{k}' for k,v in data['sourceFiles'].items()}
+    for r in data['observations']:
+        id=r['id']
+        assert id in clubs and id not in review
+        c=clubs[id];assert (c['name'],c['association'])==(r['clubName'],r['association'])
+        target=r['target'];assert target in ('regionalGrounds','reportedGrounds')
+        g=r['ground'];assert label(g['name']) and g['source'].startswith('https://')
+        assert g['referenceLocator'].split('#row=')[0] in sources and g['referenceScope']
+        assert not g.get('referenceDate') or re.fullmatch(r'\d{4}-\d{2}-\d{2}',g['referenceDate']) and g['referenceDate']<'2026-07-01'
+        if 'capacity' in g:assert type(g['capacity']) is int and 0<g['capacity']<=150000 and g['capacitySource']==g['source']
+        if target=='reportedGrounds':assert 'reported site only' in g['referenceScope']
+        if g not in c.setdefault(target,[]):c[target].append(g)
+
 def main():
     check=sys.argv[1:]==['--check'];assert check or len(sys.argv)==1
     clubs,core,top,review=runtime_clubs()
@@ -174,6 +192,7 @@ def main():
             assert re.fullmatch('[a-f0-9]{20}',id) and row['observations']
             clubs.setdefault(id,dict(id=id,name=row['name'],association=row['association']))
     add_stadium_handoff(clubs,review)
+    add_stadium160(clubs,review)
     groups=collections.defaultdict(dict)
     for id,c in sorted(clubs.items()):groups[shard(id)][id]=c
     report=coverage(clubs,core,top,read(PROFILE/'coverage.json'))
