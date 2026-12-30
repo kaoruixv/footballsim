@@ -52,7 +52,7 @@ export function SeasonTimeline({state,fixtures,selected,combined,open,scope,setS
       {shown.map((f,i)=><div key={f.competition+'/'+f.id}>
         {shown[i-1]?.date!==f.date&&<h3 className="bg-inset px-4 py-2 text-xs font-bold text-accent-ink">{readable(f.date)}</h3>}
         <div className="schedule-row" onClick={()=>open(f)}>
-          <span className="fixture-title text-xs text-muted"><CompetitionLogo code={f.national?f.nationalType:f.competition} size={21}/>{f.national?'International':'Club'} · {f.national?(loadHistory?<button type="button" className="text-accent-ink hover:underline" onClick={e=>{e.stopPropagation();inspect(f.competition,'edition')}}>{f.title}</button>:f.title):<CompetitionLink code={f.competition} season={f.season} label={f.title}/>}{f.projectedPairing?' · Simulated pairing':''}{f.projected?' · Estimated date':''}</span>
+          <span className="fixture-title text-xs text-muted"><CompetitionLogo code={f.national?f.nationalType:f.competition} size={21}/>{f.national?'International':'Club'} · {f.national?(loadHistory?<button type="button" className="text-accent-ink hover:underline" onClick={e=>{e.stopPropagation();inspect(f.competition,'edition')}}>{f.title}</button>:f.title):<CompetitionLink code={f.competition} season={f.season} label={f.title}/>}{f.projectedPairing?' · Simulated pairing':''}{f.projected?' · Estimated date':''}{f.predetermined&&<span className="text-amber-ink"> · Predetermined · {f.predetermined}</span>}</span>
           <strong className="club-pair">
             {f.national?nationLink(f.homeNationId,f.home):<ClubLink className="club-side home-side" club={f.homeClub} name={f.home}/>}
             <span className="font-normal text-muted">vs</span>

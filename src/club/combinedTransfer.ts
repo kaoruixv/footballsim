@@ -2,9 +2,6 @@ import type {ClubView} from './calendarView'
 import type {Timeline} from './saves'
 import type {State} from '../engine/club'
 
-// The warm combined worker and its caller both retain the same committed
-// revision. Omit only origin fields and editions that retained their exact
-// reference in the worker. A cold read still sends a complete view.
 // A full deterministic replay can recreate an identical edition. Compare its
 // complete own-property contents before retaining it; never infer equality from a score,
 // competition ID or unchanged fixture count. This is a transport optimization,
@@ -39,7 +36,12 @@ export function shareMatchEditions(base:Timeline,next:Timeline):Timeline {
   return shared?{...next,snapshot:{...next.snapshot,simulation:{...simulation,state:{...state,editions}}}}:next
 }
 
-export type ReusedClubView={id:string;revision:number;packs?:true;enginePacks?:true;options?:true;rosters?:true;reserve?:true;editions?:number[]}
+// Only the preceding committed revision can supply shared data. A cold read
+// still sends a complete view.
+export type ReusedClubView={
+  id:string;revision:number;packs?:true;enginePacks?:true;options?:true;rosters?:true;reserve?:true
+  ratingHistory?:true;editions?:number[];fixtureChanges?:[edition:number,indices:number[]][]
+}
 export function combinedTransfer(next:Timeline,base?:Timeline) {
   const {national:_,snapshot,...summary}=next
   const simulation=snapshot.simulation!,state=simulation.state
@@ -60,14 +62,30 @@ export function combinedTransfer(next:Timeline,base?:Timeline) {
         reuse.reserve=true;options={...options,reserve:undefined}
       }
     }
+    if(state.ratingHistory&&state.ratingHistory===prior.ratingHistory)reuse.ratingHistory=true
     const kept:number[]=[]
-    editions=editions.filter((e,i)=>{
-      if(e!==prior.editions[i])return true
-      kept.push(i);return false
-    })
+    editions=[]
+    for(const [i,e] of state.editions.entries()){
+      const old=prior.editions[i]
+      if(e===old){kept.push(i);continue}
+      // A regular matchday generally changes only a few fixtures. Retain the
+      // complete updated edition metadata and send the changed rows in order.
+      if(old&&old.competition===e.competition&&old.season===e.season&&old.fixtures.length===e.fixtures.length){
+        const changed:number[]=[]
+        e.fixtures.forEach((f,j)=>{if(f!==old.fixtures[j])changed.push(j)})
+        if(changed.length<e.fixtures.length){
+          (reuse.fixtureChanges??=[]).push([i,changed])
+          editions.push({...e,fixtures:changed.map(j=>e.fixtures[j])})
+          continue
+        }
+      }
+      editions.push(e)
+    }
     if(kept.length)reuse.editions=kept
   }
-  const view={...summary,snapshot:{...snapshot,packs,simulation:{...simulation,state:{...state,packs:enginePacks,options,editions:[]}}}}
+  const output:State={...state,packs:enginePacks,options,editions:[]}
+  if(reuse?.ratingHistory)output.ratingHistory=undefined
+  const view={...summary,snapshot:{...snapshot,packs,simulation:{...simulation,state:output}}}
   return {view,editions,reuse}
 }
 
@@ -89,11 +107,29 @@ export function restoreCombinedTransfer(result:ClubView,editions:State['editions
       if(reuse.rosters){if(state.options.realRosters!==undefined||!prior.options.realRosters)throw new Error('Unexpected shared roster.');state.options.realRosters=prior.options.realRosters}
       if(reuse.reserve){if(state.options.reserve!==undefined||!prior.options.reserve)throw new Error('Unexpected shared reserve.');state.options.reserve=prior.options.reserve}
     }
+    if(reuse.ratingHistory){
+      if(state.ratingHistory!==undefined||!prior.ratingHistory)throw new Error('Invalid shared rating history.')
+      state.ratingHistory=prior.ratingHistory
+    }
     const kept=new Set(reuse.editions??[])
     if(kept.size!==(reuse.editions?.length??0)||[...kept].some(i=>!Number.isSafeInteger(i)||i<0||i>=editionCount||!prior.editions[i])||
       editions.length+kept.size!==editionCount)throw new Error('Invalid shared edition count.')
     let i=0
     state.editions=Array.from({length:editionCount},(_,index)=>kept.has(index)?prior.editions[index]:editions[i++])
+    let last=-1
+    for(const [index,indices] of reuse.fixtureChanges??[]){
+      const old=prior.editions[index],e=state.editions[index]
+      if(!Number.isSafeInteger(index)||index<=last||kept.has(index)||!old||!e||e.competition!==old.competition||
+        e.season!==old.season||!Array.isArray(indices)||indices.length!==e.fixtures.length||indices.length>=old.fixtures.length)
+        throw new Error('Invalid shared fixture count.')
+      const fixtures=old.fixtures.slice()
+      for(const [j,k] of indices.entries()){
+        if(!Number.isSafeInteger(k)||k<0||k>=fixtures.length||(j>0&&k<=indices[j-1]))throw new Error('Invalid shared fixture index.')
+        fixtures[k]=e.fixtures[j]
+      }
+      state.editions[index]={...e,fixtures}
+      last=index
+    }
   }else{
     if(editions.length!==editionCount)throw new Error('Invalid combined edition count.')
     state.editions=editions

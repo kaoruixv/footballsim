@@ -308,6 +308,49 @@ export function runHostVote(
     campaignMomentum.set(opt.id, (simulationRandom() - 0.5) * (0.4 + driftNorm * 1.4));
   }
 
+  // Bid attributes stay fixed across voters and elimination rounds. Keep the
+  // noise draws and the exact floating-point addition order in the ballot.
+  function assess(opt: typeof options[number]) {
+    const coHosts = opt.nationIds.map((id) => nations[id]).filter(Boolean);
+    if (coHosts.length === 0) return;
+
+    const avgElo = coHosts.reduce((s, c) => s + c.elo, 0) / coHosts.length;
+    const peakElo = Math.max(...coHosts.map((c) => c.elo));
+    const avgRep = coHosts.reduce((s, c) => s + computeNationPrestige(c, year), 0) / coHosts.length;
+    const prestige = ((avgElo * 0.5 + peakElo * 0.5) - 1600) / 350 + (avgRep - 40) / 65;
+    // Stadium infrastructure readiness: solo hosts without qualified stadiums face construction penalties
+    const readiness = evaluateBidVenueReadiness(opt.nationIds, competition, year, nations);
+    const infraPenalty =
+      readiness.shortfall === 0 && !readiness.needsFlagship
+        ? 0.55
+        : readiness.shortfall <= 2
+          ? -0.25 * readiness.shortfall
+          : -0.45 * readiness.shortfall;
+    const freshness = coHosts.some((c) => recentHostIds.slice(-3).includes(c.id))
+      ? -1.4
+      : 0.35;
+    const rotation =
+      competition === 'WORLD_CUP' &&
+      lastHostConf &&
+      coHosts.every((c) => getEffectiveConfederation(c, year) !== lastHostConf)
+        ? 0.6
+        : 0;
+    const optKey = [...opt.nationIds].sort().join('+');
+    const isHistBid = Boolean(historicalBidKey && optKey === historicalBidKey);
+    const histBonus = isHistBid ? historicalGravity : 0;
+    const jointAppeal =
+      coHosts.length > 1
+        ? year >= 2030
+          ? 0.65 + driftNorm * 0.45
+          : year >= 2022
+            ? 0.35 + driftNorm * 0.30
+            : 0
+        : 0;
+    return {confederations:new Set(coHosts.map(c=>getEffectiveConfederation(c,year))),
+      prestige, infraPenalty, freshness, rotation, histBonus, jointAppeal};
+  }
+  const bids = new Map(options.map(opt => [opt, assess(opt)]));
+
   let remaining = [...options];
   const rounds: HostBidRound[] = [];
   let winnerOpt = remaining[0];
@@ -323,44 +366,10 @@ export function runHostVote(
       const voterConf = getEffectiveConfederation(voter, year);
 
       for (const opt of remaining) {
-        const coHosts = opt.nationIds.map((id) => nations[id]).filter(Boolean);
-        if (coHosts.length === 0) continue;
-
-        const sameConf = coHosts.some((c) => getEffectiveConfederation(c, year) === voterConf)
-          ? 1.15
-          : 0;
-        const avgElo = coHosts.reduce((s, c) => s + c.elo, 0) / coHosts.length;
-        const peakElo = Math.max(...coHosts.map((c) => c.elo));
-        const avgRep = coHosts.reduce((s, c) => s + computeNationPrestige(c, year), 0) / coHosts.length;
-        const prestige = ((avgElo * 0.5 + peakElo * 0.5) - 1600) / 350 + (avgRep - 40) / 65;
-        // Stadium infrastructure readiness: solo hosts without qualified stadiums face construction penalties
-        const readiness = evaluateBidVenueReadiness(opt.nationIds, competition, year, nations);
-        const infraPenalty =
-          readiness.shortfall === 0 && !readiness.needsFlagship
-            ? 0.55
-            : readiness.shortfall <= 2
-              ? -0.25 * readiness.shortfall
-              : -0.45 * readiness.shortfall;
-        const freshness = coHosts.some((c) => recentHostIds.slice(-3).includes(c.id))
-          ? -1.4
-          : 0.35;
-        const rotation =
-          competition === 'WORLD_CUP' &&
-          lastHostConf &&
-          coHosts.every((c) => getEffectiveConfederation(c, year) !== lastHostConf)
-            ? 0.6
-            : 0;
-        const optKey = [...opt.nationIds].sort().join('+');
-        const isHistBid = Boolean(historicalBidKey && optKey === historicalBidKey);
-        const histBonus = isHistBid ? historicalGravity : 0;
-        const jointAppeal =
-          coHosts.length > 1
-            ? year >= 2030
-              ? 0.65 + driftNorm * 0.45
-              : year >= 2022
-                ? 0.35 + driftNorm * 0.30
-                : 0
-            : 0;
+        const bid = bids.get(opt);
+        if (!bid) continue;
+        const {prestige, infraPenalty, freshness, rotation, histBonus, jointAppeal} = bid;
+        const sameConf = bid.confederations.has(voterConf) ? 1.15 : 0;
         const lobby = campaignMomentum.get(opt.id) ?? 0;
         const voterNoise = (simulationRandom() - 0.5) * (1.35 + driftNorm * 1.1);
 

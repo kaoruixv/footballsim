@@ -131,7 +131,6 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
     return ()=>{live=false};
   },[anchor,retry,db]);
 
-  const associations=useMemo(()=>({...data?.associations, UEFA:'UEFA', FIFA:'FIFA global competitions',AFC:'AFC',CAF:'CAF',CCAF:'Concacaf',CONM:'CONMEBOL',OFC:'OFC'}) as Record<string,string>,[data]);
   const entries=useMemo(()=>{
     if(data?.start!==anchor) return [];
     const catalogue:Catalogue["competitions"]=[...data.competitions,...generatedEntries(anchor,true)];
@@ -142,6 +141,15 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
       partial:!entry.ties&&opensLater(anchor,entry.season,entry.results,entry.competition),
     }));
   },[data,anchor,early]);
+  // Some cup-only associations have no league in this anchor's index.
+  const associations=useMemo(()=>{
+    const labels:Record<string,string>={...data?.associations, UEFA:'UEFA', FIFA:'FIFA global competitions',AFC:'AFC',CAF:'CAF',CCAF:'Concacaf',CONM:'CONMEBOL',OFC:'OFC'}
+    for(const entry of entries){
+      const code=entry.competition.split('.')[0]
+      labels[code]??=modernAssociation(code)?.name??code
+    }
+    return labels
+  },[data,entries]);
   const selected=useMemo(()=>entries.filter(e=>settings[e.competition]),[entries,settings]);
   // Keep the open list available for picking a replacement after removing
   // its last selected competition.

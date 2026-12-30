@@ -414,3 +414,34 @@ Exact full saved snapshot hash matched all July runs (`fabe8134814f…`); Januar
 ## T2 calendar reads
 
 Node 26.15, Vite SSR, seed 1701, background ENG.1 / ENG.2 / SWE.1, half-year-v9. Create using the c0-18 core packs, then completeDomesticSeason for the opening English year. Median of 11 performance.now() samples of effectiveClubState on a fresh shallow state copy was 3.33 ms (Jan 2026) and 2.92 ms (Jul 2026). Repeating on the same snapshot with the weak cache or reading an untouched initial state took under 0.01 ms. These are read times only. First access with pending scores rebuilds competition formats across loaded seasons, so large multi-season views can cost more. No extra reports or standings are serialized.
+
+## 1.6.0 calendar integration vs 1.5.3 · 2026-12-29
+
+Compared 14c4d72c with e18cf78b plus T2 1fb61699 and T3 48374ad6 after conflict resolution. macOS arm64, Node 26.15.0, Vite SSR, same dependencies. Two processes per case with version order reversed on the second pass, three samples each including the first. Times are median [range] in ms. Concurrent QA may affect timings.
+
+| Workload | 1.5.3 | Integrated | Highest process RSS MiB, before → after |
+|---|---:|---:|---:|
+| National 2032, 996 fixtures | 321 [284–437] | 344 [307–512] | 1,044 → 1,266 (joint national and club process) |
+| ENG.1/2 July 2026 to July 2028, 1,878 fixtures | 227.5 [197–249] | 250 [226–279] | same process |
+| Combined Jan 1, 2026 | 36.4 [34.7–40.0] | 42.7 [40.0–47.6] | 1,170 → 1,280 |
+| Combined Jul 1, 2026 | 135.8 [116.4–148.4] | 148.5 [140.3–161.4] | 1,265 → 1,256 |
+
+- Run `node --expose-gc scripts/sharedMatchTimelineBench.mjs legacy` (seed 1506). Validation passed and all six runs matched across versions for both world and club state SHA-256 (08257316 and a6ab44f5 prefixes).
+- Run `node --expose-gc scripts/combinedTimelineTransferBench.mjs 2026-01-01 --reuse`, then repeat with 2026-07-01 (seed 19, 15 selected leagues). Opening-day worker handler includes cloned storage and transfer, excludes browser rendering and disk. Reconstructed snapshot and national view matched storage every time. Stored hashes were stable within each version and differed between versions (Jan 1f4c8b4c → bda2feec, Jul e2ab1f03 → b07df189). Reply bytes rose from 225,805 to 356,346 and 4,405,897 to 4,433,755 respectively. Median pre-save time rose from 7.6 to 10.0 ms and 87.3 to 97.7 ms. Profile pre-save work and January reply contents before tuning. RSS includes test setup and validation.
+- Adding `--all` in July verified exact reconstruction at scale in one run each. Selection grew from 386 to 444 competitions and 413 to 481 editions. Handler time was 944.6 → 1,095.6 ms and peak RSS 1,454 → 1,364 MiB. The larger workload prevents attributing this difference to calendar code alone.
+
+## 1.6.0 calendar performance fixes · 2026-12-30
+
+Same Mac, Node 26.15.0, Vite SSR, 1.5.3 `14c4d72c`, integrated `580d43ef` and the optimized tree in this commit. Ran the two commands above with the same seeds and both Combined dates. Three independent processes per case per version, three samples each including the first. Rotated version order (old/pre/new, new/old/pre, pre/new/old), sequential runs. Median [range] in ms. The earlier six-run 7–17% gap varied on retest, especially for national and club. Use these paired measurements for comparison.
+
+| Workload | 1.5.3 | Integrated | Optimized | Highest RSS MiB, old/pre/new |
+| --- | ---: | ---: | ---: | ---: |
+| National 2032 | 326 [302–488] | 336 [314–520] | 288 [257–438] | 1236 / 1256 / 1261 |
+| Club through July 2028 | 237 [218–262] | 256 [219–283] | 236 [206–281] | same joint process |
+| Combined Jan, 15 selected | 42.4 [36.4–53.9] | 44.5 [40.2–51.3] | 39.6 [37.5–46.8] | 1274 / 1271 / 1268 |
+| Combined July, 15 selected | 136.3 [124.1–145.8] | 160.7 [145.8–183.4] | 36.9 [35.1–47.5] | 1279 / 1296 / 1258 |
+
+- Inspector CPU sampling at 150 μs across nine national advances identified repeated bid scoring and rest checks. Hoisting invariant bid assessments and indexing blocked days reduced inclusive openYear samples from 3,039 to 671 and preserved ballot arithmetic and RNG order. Club CPU profiling (`node --cpu-prof --expose-gc scripts/sharedMatchTimelineBench.mjs legacy`) showed Calendar.game self time 175→137 ms after sharing day reservations and narrowing lookup work. Club latency is at parity within variation.
+- January changed only 16 fixtures in two editions. Share league rules and opening ledgers per batch, read single-window Elo directly, and reuse immutable role lists. A separate 100-advance January compute probe fell from 4.15 to 3.19 ms per call. Worker replies use exact previous-revision references for ratings and unchanged fixture rows. January reply 356,346→40,959 bytes, median transfer 1.7→0.3 ms. July had zero due games and 111 identical editions. Reuse those domestic editions inside the settlement period with no edits or policy changes. July compute 106.6→3.4 ms, reply 4,433,755→154,371 bytes. Save cloning dominates both optimized Combined cases. This models worker + structured clone, excluding disk and rendering.
+- All replay assertions and snapshot/calendar reconstruction checks passed. All 27 national and club runs per workload retained the same hashes (08257316, a6ab44f5). Both Combined stored hashes matched the prior 1.6.0 per start (bda2feec, b07df189). Separate migration probe loaded January and July Combined records generated by both prior commits, validated, advanced through day 10 directly and via a storage round trip after day 1, and compared the full club and national states.
+- July `--reuse --all` scale check (one sample each). 1.5.3 had 386 selections/413 editions at 856 ms. The two 1.6.0 builds had 444 selections/481 editions and identical stored hashes (015cfa5d), 975→924 ms. Full global admission logic still runs here. Different catalogues prevent a like-for-like comparison.

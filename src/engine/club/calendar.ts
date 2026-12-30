@@ -35,13 +35,18 @@ type Plan = Pairing & Pick<Fixture, 'stage' | 'date'> & Partial<Fixture>
 // date/club strings for every fixture across the entire timeline.
 class DateMembership {
   private readonly days=new Map<string,Set<string>>()
-  has(date:string,id:string){return this.days.get(date)?.has(id)??false}
+  busy(date:string,home:string,away:string){
+    const ids=this.days.get(date)
+    return !!ids&&(ids.has(home)||ids.has(away))
+  }
   add(date:string,id:string){
     let ids=this.days.get(date)
     if(!ids)this.days.set(date,ids=new Set())
     ids.add(id)
   }
 }
+
+type PublishedSlot = {date:string;exact:boolean}
 
 type RecordedGame = Pairing & {date:string} & (
   | {source:'historical';score:{hg:number;ag:number}}
@@ -58,11 +63,13 @@ export class Calendar {
   readonly cutoff?:string
   readonly origin:string
   readonly recordedLeagues=new Map<string,Map<string,RecordedGame>>()
-  private readonly opening=new Map<string,{date:string;exact:boolean}>()
+  private readonly opening=new Map<string,Map<string,PublishedSlot>>()
   private readonly publishedTies=new Map<string,string[][]>()
   private readonly fixtureIds = new Map<string,Set<string>>()
-  private readonly booked = new DateMembership()
-  private readonly fixed = new DateMembership()
+  // Both published reservations and projected games block either participant.
+  // Entries only accumulate, so a single lookup covers both sources.
+  private readonly occupied = new DateMembership()
+  private readonly edits?: Inputs['edits']
   // Edition and fixture IDs already exist in the projection. Avoid retaining
   // a second full compound key for each fixture merely to validate edits.
   hasMatch(key:string){
@@ -126,8 +133,7 @@ export class Calendar {
     }
     const venue=!plan.neutral && this.input.options.venues?.[home]
     const breaks=this.regulation(e.competition,e.season)?.breaks
-    const busy=(d:string)=>this.fixed.has(d,home)||this.fixed.has(d,away)||
-      this.booked.has(d,home)||this.booked.has(d,away)
+    const busy=(d:string)=>this.occupied.busy(d,home,away)
     // When a published window conflicts with the rest target, preserve
     // the announced days rather than importing a later postponement.
     const window=qualifying&&!delay&&plan.tie?this.publishedTies.get(editionKey(e)+'/'+plan.tie)?.[(plan.leg??1)-1]:undefined
@@ -201,13 +207,14 @@ export class Calendar {
   }
   private readonly rates:ReturnType<typeof competitionRates>
   constructor(readonly input: Inputs,private readonly play:typeof playMatch=playMatch,private readonly finish?:ReadonlySet<string>) {
+    if(Object.keys(input.edits).length)this.edits=input.edits
     this.origin=calendarOrigin(input.start,input.options)
     this.cutoff=recordedCutoff(input.options)
     if(this.cutoff)for(const p of input.packs){
       if(!p.competition?.startsWith('UEFA.'))continue
       // Announced UEFA dates take priority over generated domestic windows.
       for(const fixture of europeanReservations(input.start,input.options,p)){
-        for(const club of [fixture.home,fixture.away])this.fixed.add(fixture.date,club)
+        for(const club of [fixture.home,fixture.away])this.occupied.add(fixture.date,club)
       }
     }
     this.rates=competitionRates(input.options,input.packs)
@@ -255,8 +262,8 @@ export class Calendar {
           !p.continental.access?.some(a=>a.competition==='OFC.pro'&&a.year===2027)?pro2027:undefined
         for(const rows of [professional,games.ofc,games.pro,games.elite,games.cl,games.conf,qualifying]){
           for(const [date,home,away] of rows??[])if(date>=input.start){
-            this.fixed.add(date,home)
-            this.fixed.add(date,away)
+            this.occupied.add(date,home)
+            this.occupied.add(date,away)
           }
         }
       }
@@ -303,7 +310,7 @@ export class Calendar {
           }else{
             recorded.set(pair,{date,home,away,score:{hg,ag},source:'historical'})
           }
-          for(const club of [home,away])this.fixed.add(date,club)
+          for(const club of [home,away])this.occupied.add(date,club)
           const venue=input.options.venues?.[home]
           if(venue)this.grounds.add(date+'/'+venue)
         }
@@ -317,6 +324,7 @@ export class Calendar {
         }
       }
       const provisional=new Set(p.opening?.provisional)
+      let published=this.opening.get(season)
       for (const g of p.scheduled ?? []) {
         const pair=g.home+'/'+g.away
         if(p.fixtureRevision){
@@ -325,7 +333,8 @@ export class Calendar {
             p.competition.endsWith('.Cup')?'round-1':'final'
           const slot=pairing(g.home,g.away,g.round)
           const actual=recorded.get(slot)?.date??rearranged.get(slot)
-          this.opening.set(prefix+stage+'/'+pair+(p.tier?'/'+g.round:''),{date:actual??g.date,exact:!!actual||!provisional.has(pair)})
+          if(!published)this.opening.set(season,published=new Map())
+          published.set(stage+'/'+pair+(p.tier?'/'+g.round:''),{date:actual??g.date,exact:!!actual||!provisional.has(pair)})
         }
         check(Object.keys(g).every(k => ['home', 'away', 'date', 'round'].includes(k)), 'Unexpected scheduled result')
       }
@@ -338,28 +347,28 @@ export class Calendar {
         const fixedDate=rearranged.get(pair)??g.date
         const venue=this.c45 && input.options.venues?.[g.home]
         if(venue)this.grounds.add(fixedDate+'/'+venue)
-        for (const club of [g.home, g.away]) this.fixed.add(fixedDate,club)
+        for (const club of [g.home, g.away]) this.occupied.add(fixedDate,club)
       }
     }
     if(input.options.qualificationPolicy==='annex-v3'&&input.start==='2026-01-01'){
       const maltese=input.packs.find(p=>p.competition==='MLT.1')
       if(maltese&&!maltese.results.length)for(const f of [...maltaOpening.recorded,...maltaOpening.schedule]){
-        for(const id of [f.home,f.away])this.fixed.add(f.date,id)
+        for(const id of [f.home,f.away])this.occupied.add(f.date,id)
         const venue=input.options.venues?.[f.home]
         if(venue)this.grounds.add(f.date+'/'+venue)
       }
       if(!input.packs.some(p=>p.competition==='NIR.LeagueCup')&&input.packs.some(p=>p.competition==='NIR.1')){
-        for(const id of ['e113a3040f8a13d5592a','b6f032c17305c7de0197'])this.fixed.add('2026-01-27',id)
-        for(const id of ['b92ee2db6c7005c02c18','842b1526b3cf1e9cbd6c'])this.fixed.add('2026-01-28',id)
+        for(const id of ['e113a3040f8a13d5592a','b6f032c17305c7de0197'])this.occupied.add('2026-01-27',id)
+        for(const id of ['b92ee2db6c7005c02c18','842b1526b3cf1e9cbd6c'])this.occupied.add('2026-01-28',id)
       }
     }
     if(input.options.registryPolicy!==undefined)for(const g of registryReservations(input.start,input.packs,true)){
-      for(const id of [g.home,g.away])this.fixed.add(g.date,id)
+      for(const id of [g.home,g.away])this.occupied.add(g.date,id)
     }
     if(input.start==='2026-01-01'&&expandedHistory(input.options)&&input.packs.some(p=>p.competition==='UEFA.cl')){
       for(const club of openingAccess.clubs)if(!this.clubs[club.id])register(club as Club)
     }
-    for(const g of cafNational160Reservations(input.start,input.packs))for(const id of [g.home,g.away])this.fixed.add(g.date,id)
+    for(const g of cafNational160Reservations(input.start,input.packs))for(const id of [g.home,g.away])this.occupied.add(g.date,id)
     for (const c of input.options.reserve ?? []) register(c)
     for(const [code,groups] of Object.entries(feederCatalogue(input))){
       const pools=code==='ROU.3'?[0,2,4,6].map(i=>[...groups[i],...groups[i+1]]):groups
@@ -408,7 +417,8 @@ export class Calendar {
     this.add(e, away)
     const occurrence=recorded&&stage==='league'&&!plan.round&&this.input.options.resultPolicy==='europe-v3'
       ?plan.date:undefined
-    const id = plan.id ?? [stage, plan.round ?? occurrence ?? '', plan.leg ?? '', home, away].map(encodeURIComponent).join(':')
+    const id = plan.id ?? [encodeURIComponent(stage),encodeURIComponent(plan.round??occurrence??''),
+      encodeURIComponent(plan.leg??''),encodeURIComponent(home),encodeURIComponent(away)].join(':')
     const key = matchKey(e, id)
     const edition=editionKey(e)
     let ids=this.fixtureIds.get(edition)
@@ -416,7 +426,7 @@ export class Calendar {
     check(!ids.has(id),'Duplicate match '+key)
     ids.add(id)
     // A playoff can repeat a league pairing, even at the same ground.
-    const publication=!plan.score&&this.opening.get(edition+'/'+stage+'/'+home+'/'+away+
+    const publication=!plan.score&&this.opening.get(edition)?.get(stage+'/'+home+'/'+away+
       (stage==='league'&&!e.competition.startsWith('UEFA.')?'/'+plan.round:''))
     const publishedTie=plan.tie&&this.publishedTies.has(edition+'/'+plan.tie)
     const seedSide=publishedTie&&plan.tie?openingSeed(plan.tie):undefined
@@ -440,9 +450,7 @@ export class Calendar {
     if (recorded && !plan.score) check(date >= this.origin, 'Pre-start schedule without result')
     if (!recorded) {
       check(date >= (expandedHistory(this.input.options)?this.origin:this.input.start), 'Cannot invent pre-start fixtures')
-      const busy=(d:string)=>{
-        return this.fixed.has(d,home)||this.booked.has(d,home)||this.fixed.has(d,away)||this.booked.has(d,away)
-      }
+      const busy=(d:string)=>this.occupied.busy(d,home,away)
       if (this.c45) date=this.arrange(e,plan,key)
       else if (this.input.options.domesticVersion===2) {
         const latest=e.competition.startsWith('UEFA.') ? this.europeanDates :
@@ -495,7 +503,7 @@ export class Calendar {
     }
     const ground=this.c45 && !plan.neutral && this.input.options.venues?.[home]
     if(ground) this.grounds.add(date+'/'+ground)
-    for (const c of [home, away]) this.booked.add(date,c)
+    for (const c of [home, away]) this.occupied.add(date,c)
     const cutoff=this.input.options.historicalCutoff
     const unknown=!!cutoff&&!plan.score&&(date<cutoff||!recorded&&plan.date<cutoff)
     const f: Fixture = { source: 'scheduled', counts: true, ...plan, id, date,
@@ -516,9 +524,9 @@ export class Calendar {
     if (this.modern && plan.date!==date) f.originalDate=plan.date
     const revision=this.input.regenerations?.[key]
     if(revision&&!f.score&&!unknown)f.regeneration=revision
-    const edit = this.input.edits[key]
+    const edit = this.edits?.[key]
     const ready = !f.firstLeg || first?.score
-    const selected=this.finish?.has(editionKey(e)) || (this.finish?.has('UEFA/qualifying/'+e.season) &&
+    const selected=this.finish?.has(edition) || (this.finish?.has('UEFA/qualifying/'+e.season) &&
       e.competition.startsWith('UEFA.') && /^(Q[123]|PO)/.test(stage))
     if(selected&&ready&&f.counts&&!unknown&&!f.score&&!edit&&date>=this.input.date)
       this.played.add(key)

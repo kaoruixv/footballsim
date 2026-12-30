@@ -378,9 +378,18 @@ export class ClubDatabase {
   }
   private checkedRosters(rosters:import('../engine/club/realRosters').RealRosters){
     check(rosters&&typeof rosters==='object'&&!Array.isArray(rosters));
+    // Identical read-only role lists occur on thousands of players. Share
+    // them within this validated slice so IndexedDB clones each list once.
+    const roles=new Map<string,readonly string[]>();
     for(const [id,roster] of Object.entries(rosters)){
       check(validClub(id)&&Array.isArray(roster)&&roster.every(p=>p.isReal===true&&validRoles(p)&&typeof p.id==='string'&&p.id&&typeof p.name==='string'&&p.name&&
         ['GK','DF','MF','FW'].includes(p.position)&&Number.isFinite(p.rating)&&p.rating>0&&p.rating<=100),'Invalid real roster index');
+      for(const player of roster)if(player.recordedRoles){
+        const key=player.recordedRoles.join(',');
+        const prior=roles.get(key);
+        if(prior)player.recordedRoles=prior;
+        else roles.set(key,player.recordedRoles);
+      }
     }
     return rosters;
   }

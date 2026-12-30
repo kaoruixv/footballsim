@@ -1,4 +1,5 @@
 import type {CompetitionType,Match,Tournament} from '../types';
+import {ecuador59} from './editionCalendar';
 import {day} from './dateMath';
 import {finalsYear} from './editionRules';
 import {afconMarchWindow,publishedFixtureDate} from '../data/historical/combinedFixtureRecords';
@@ -55,9 +56,20 @@ export function nationalFixtureDate(t:Tournament,m:Match) {
   if(m.stage==='PLAYOFF'&&t.status==='QUALIFYING') return day(year+'-03-24',matchday*5);
   if(t.type==='NATIONS_LEAGUE'&&(m.stage==='QF'||m.stage==='PLAYOFF')) return day(year+'-03-25',matchday*4);
   const published=publishedFinals[t.type+'/'+t.year];
+  // Two separate windows in the edition catalogue. Only the month is known
+  // here, so use projected matchdays unless a dated fixture took precedence.
+  if(t.type==='COPA_AMERICA'&&t.year===1959&&m.stage==='GROUP')
+    return day(t.editionId===ecuador59?'1959-12-01':'1959-03-01',4*matchday);
   const start=published?.opening??year+'-'+(finalsStart[t.type]??'06-15');
   const offset=m.stage==='GROUP'?4*matchday+(t.firstStageGroups?.length?12:0):
     m.stage==='PLAYOFF'?13:published?.stages[m.stage]??rounds[m.stage]??0;
   return day(start,offset+(m.leg===2?4:0));
 }
 
+
+// A campaign opened after its nominal start has no simulated past. Show and
+// reserve its outstanding matches at the same floor as the daily runner.
+export function calendarFixtureDate(t:Tournament,m:Match,cursor?:string){
+  const date=nationalFixtureDate(t,m);
+  return cursor&&!m.played&&date<cursor?cursor:date;
+}

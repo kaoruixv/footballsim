@@ -185,16 +185,21 @@ function byDate(pending:Map<string,Entry>){
     }
 }
 
-// An independent, non-final league batch cannot change any prior kickoff.
+// A matchday shares the opening ledger and ratings across divisions.
+// Keep player condition and the pending fixture set local to each batch.
+export function leagueContext(state:State){
+  const origin=calendarOrigin(state.start,state.options)
+  return {origin,lookup:ratingLookup(state.ratingHistory),rates:competitionRates(state.options,state.packs),
+    opening:openingGames(state.packs,origin)}
+}
+
 // Include each participating club's earlier games across competitions, using
 // the same date order, ratings, morale and suspension rules as a full replay.
-export function playLeagueFixtures(state:State,edition:Edition,fixtures:Fixture[]){
-  const origin=calendarOrigin(state.start,state.options)
+export function playLeagueFixtures(state:State,edition:Edition,fixtures:Fixture[],context=leagueContext(state)){
+  const {origin,lookup,rates,opening}=context
   const pending=new Map<string,Entry>()
   const clubs=new Set(fixtures.flatMap(f=>[f.home,f.away]))
   const history=state.ratingHistory!
-  const lookup=ratingLookup(history)
-  const rates=competitionRates(state.options,state.packs)
   function add(e:Edition,f:Fixture){
     const key=matchKey(e,f.id)
     const pair=ratedClubs(f,e.clubs,state.ratingAsOf?.[key]??f.date,history[0].date,lookup)
@@ -208,7 +213,7 @@ export function playLeagueFixtures(state:State,edition:Edition,fixtures:Fixture[
   for(const f of fixtures)add(edition,f)
   const results=new Map<string,Fixture>()
   resolveGames(state,pending,[...pending.keys()].sort(byDate(pending)),results,
-    {teams:{},log:{},enabled:false},openingGames(state.packs,origin))
+    {teams:{},log:{},enabled:false},opening)
   return results
 }
 

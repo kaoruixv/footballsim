@@ -17,6 +17,22 @@ try{
   const db=new ClubDatabase(),selected={'AND.1':'background'}
   const opened=await saves.startSimulation(saves.create('Calendar',start,await db.load(start,selected),selected,19,'half-year-v9'),db,true)
   const base=opened.snapshot.simulation.state
+  // No fixtures on the opening day. A warm advance must serialize in
+  // precisely the same order as rebuilding the season from the save inputs.
+  const quiet=advance(base,start)
+  const cold=advance({...base,editions:[]},start)
+  assert.equal(quiet.editions,base.editions)
+  assert.equal(quiet.ratingHistory,base.ratingHistory)
+  assert.equal(JSON.stringify(quiet),JSON.stringify(cold))
+  assert.equal(base.date,start)
+  const first=current(base,'AND.1').fixtures.find(f=>!f.score&&f.counts&&!f.historicalUnknown)
+  assert(first.date>start)
+  assert.deepEqual(advance(quiet,first.date),advance(base,first.date))
+  const level={...base.settings,'AND.1':'detailed'}
+  const command={type:'advance',through:start}
+  const changed=apply(base,command,level)
+  assert.equal(changed.settings['AND.1'],'detailed')
+  assert.deepEqual(changed,apply({...base,editions:[]},command,level))
   const projected=finish(finish(base,'AND.1'),'AND.Cup')
   const final=current(projected,'AND.Cup').fixtures.find(f=>f.stage==='final')
   assert(final.winner)

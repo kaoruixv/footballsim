@@ -25,6 +25,10 @@ try {
     const format=page.getByRole('dialog',{name:'FIFA World Cup format',exact:true});
     await format.getByRole('button',{name:'Close',exact:true}).click();
     await format.waitFor({state:'hidden'});
+    const calendar=page.getByRole('region',{name:'National calendar',exact:true});
+    const selected=calendar.getByLabel('Calendar date',{exact:true});
+    assert.equal(await selected.inputValue(),'2026-07-01');
+    assert.equal(await calendar.getByRole('button',{name:'Open schedule'}).count(),0);
     await date('2026-07-01').click();
     await page.getByLabel('Timeline date',{exact:true}).fill('2026-07-03');
     await click('Apply date');
@@ -33,6 +37,12 @@ try {
     await page.reload();
     await click(/Continue Saved Timeline/);
     await date('2026-07-03').waitFor();
+    await format.getByRole('button',{name:'Close',exact:true}).click();
+    await format.waitFor({state:'hidden'});
+    assert.equal(await selected.inputValue(),'2026-07-03');
+    await calendar.getByRole('button',{name:'Advance 1 day',exact:true}).click();
+    await date('2026-07-04').waitFor({timeout:60000});
+    assert.equal(await selected.inputValue(),'2026-07-04');
     assert.deepEqual(errors,[]);
     console.log(`PASS ${viewport.width}px dated launcher, date advance, saved clock reopen`);
     await page.context().close();

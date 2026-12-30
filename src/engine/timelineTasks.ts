@@ -1,4 +1,5 @@
-import {nationalFixtureDate} from './nationalFixtureDates';
+import {advanceNationalCalendar} from './nationalCalendar';
+import {calendarFixtureDate,nationalFixtureDate} from './nationalFixtureDates';
 import {publishedFixtureDate} from '../data/historical/combinedFixtureRecords';
 import type {SharedQualifiers} from './qualificationTransfer';
 import type {CompetitionType, DrawMode, HostVoteResult, TimelineState, TournamentSize} from '../types';
@@ -14,7 +15,8 @@ import {activateNationalResults,applyFixture, recordEdition} from './timelineCom
 export type Simulation =
   | {kind:'fixtures'; command: Omit<FixtureCommand,'history'|'calendar'|'onProgress'|'firstUnplayed'>;sharedCalendar?:{cutoff?:string;date?:string}}
   | {kind:'edit'; id:string; result?:FixedResult; regenerate:boolean;sharedCalendar?:{cutoff?:string;date?:string}}
-  | {kind:'advance-date'; date:string}
+  | {kind:'advance-date';date:string}
+  | {kind:'calendar';date:string}
   | {kind:'advance'; year:number}
   | {kind:'skip'; year:number}
   | {kind:'instant'; type:CompetitionType; hosts?:string|string[]; size?:TournamentSize|'AUTO';
@@ -28,15 +30,16 @@ export function simulateTimeline(input:TimelineState, job:Simulation):Outcome {
   let playedCount=0;
   let notice:string|undefined;
   let state:TimelineState;
+  const clock:{date:string;cutoff?:string}|undefined=input.nationalCalendar??(input.nationalDate?{date:input.nationalDate}:undefined);
   if(job.kind==='advance-date'||input.nationalCalendar&&(job.kind==='advance'||job.kind==='skip')){
     state=advanceDatedNational(input,job.kind==='advance-date'?job.date:job.year+'-01-01');
   }else if(job.kind==='fixtures'){
-    const shared=job.sharedCalendar??input.nationalCalendar;
+    const shared=job.sharedCalendar??clock;
     if(shared&&input.activeTournament?.historicalIncomplete)throw new Error('Incomplete historical fixtures are read-only.');
     const calendar:FixtureCommand['calendar']=shared?{
       through:'9998-12-31',
       dateFor:(t,m)=>{
-        const date=nationalFixtureDate(t,m);
+        const date=calendarFixtureDate(t,m,input.nationalDate);
         return shared.cutoff&&date<shared.cutoff?'9999-12-31':date;
       },
       publishedDate:publishedFixtureDate,onPlayed:()=>{}
@@ -44,27 +47,31 @@ export function simulateTimeline(input:TimelineState, job:Simulation):Outcome {
     ({state,playedCount}=applyFixture(input,{...job.command,calendar,firstUnplayed:shared?.date??shared?.cutoff}));
   }else{
     state=runCommand(input,prev=>{
+      if(job.kind==='calendar')return advanceNationalCalendar(prev,job.date);
       if(job.kind==='edit'){
         const t=prev.activeTournament;
-        const shared=job.sharedCalendar??prev.nationalCalendar;
+        const shared=job.sharedCalendar??clock;
         if(shared&&t){
           const fixture=getAllTournamentMatches(t).find(m=>m.id===job.id);
           if(t.historicalIncomplete||fixture&&shared.cutoff&&nationalFixtureDate(t,fixture)<shared.cutoff)
             throw new Error('Recorded pre-start and incomplete historical fixtures are read-only.');
           const firstUnplayed=shared.date??shared.cutoff;
           if(fixture&&firstUnplayed)return changeResult(prev,job.id,job.result,job.regenerate,
-            {firstUnplayed,date:nationalFixtureDate(t,fixture)});
+            {firstUnplayed,date:calendarFixtureDate(t,fixture,input.nationalDate)});
         }
         return changeResult(prev,job.id,job.result,job.regenerate);
       }
       if(job.kind==='advance'){
+        if(prev.nationalDate)return advanceNationalCalendar(prev,job.year+'-01-01');
         let next=prev;
         while(next.currentYear<job.year) next=simulateCalendarYear(next,true);
         return next;
       }
       if(job.kind==='skip'){
         const skipped=simulateBackgroundYears(prev,prev.currentYear,job.year-1);
-        return activateNationalResults(processEventsUpToYear({...skipped,currentYear:job.year},job.year),(job.year+1)+'-01-01');
+        const target=processEventsUpToYear({...skipped,currentYear:job.year},job.year);
+        if(prev.nationalDate)return advanceNationalCalendar({...target,nationalDate:undefined},job.year+'-01-01');
+        return activateNationalResults(target,(job.year+1)+'-01-01');
       }
       if(prev.nationalCalendar)throw new Error('Open an existing competition on the national calendar.');
       const world=processEventsUpToYear(prev,prev.currentYear);

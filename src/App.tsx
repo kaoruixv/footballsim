@@ -1,3 +1,4 @@
+import {NationalCalendar} from './components/NationalCalendar';
 import {nationalFixtureDate} from './engine/nationalFixtureDates';
 import {startDatedNational,nextDatedNationalEvent} from './engine/standaloneNational';
 import {day} from './engine/dateMath';
@@ -406,6 +407,8 @@ export default function App({useSession=useTimeline,shared}:AppProps={}) {
     const updatedTournament=next.activeTournament!;
     if(updatedTournament.qualificationZones?.some(pendingReview))
       showToast('Review UEFA playoff eligibility before advancing.');
+    else if((state.nationalDate||state.nationalCalendar)&&playedCount)
+      showToast(`${playedCount} fixtures simulated. Future results count after matchday.`);
     else if(cmd.mode==='group'&&cmd.group!==undefined){
       const groups=cmd.zone===undefined?t.groups:t.qualificationZones?.[cmd.zone]?.groups;
       showToast(`${groups?.[cmd.group]?.name} · ${playedCount} fixture${playedCount===1?'':'s'} played`);
@@ -1124,6 +1127,12 @@ export default function App({useSession=useTimeline,shared}:AppProps={}) {
         </div>}
         <main className="flex-1 pb-12">
           {activeScreen === 'WORKSHOP' && <Workshop national={state} timelineId={timeline.summary?.id} club={shared?.club}/>}
+          {!shared&&activeScreen==='TOURNAMENT'&&<NationalCalendar state={state} busy={simulating}
+            onAdvance={date=>void perform({kind:'calendar',date})}
+            onOpen={id=>{
+              if(state.tournaments.some(t=>t.id===id))setArchiveTournamentId(id);
+              else if(state.activeTournament?.id!==id)handleResumeOngoingTournament(id);
+            }}/>}
           {activeScreen === 'TOURNAMENT' && (
             <TournamentView
               state={state}

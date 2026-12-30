@@ -38,6 +38,10 @@ try{
  const historical=getAllTournamentMatches(t).find(m=>m.played);assert(historical);
  assert.throws(()=>simulateTimeline(active,{kind:'edit',id:historical.id,result:{score:[20,0]},regenerate:false}),/read-only/);
  const next='2026-07-03';const advanced=simulateTimeline(clone(future),{kind:'advance-date',date:next}).state;
+ const scheduled=simulateTimeline(clone(future),{kind:'calendar',date:next}).state;
+ assert.deepEqual(clone(scheduled),clone(advanced));
+ assert.equal(scheduled.nationalDate,undefined);
+ assert.throws(()=>validateTimeline({...advanced,nationalDate:next}),/calendar date/);
  validateTimeline(advanced);assert.equal(advanced.nationalCalendar.date,next);
  assert.deepEqual(clone(advanced),clone(advanceDatedNational(future,next)));
  const finished=[...advanced.ongoingTournaments,...advanced.tournaments].find(x=>x.id===t.id);

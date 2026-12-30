@@ -48,7 +48,7 @@ try{
   const {restoreReports}=await load('engine/archiveStats')
   const {runCommand}=await load('engine/simulationContext')
   const {calendarView}=await load('club/calendarView')
-  const {restoreCombinedTransfer}=await load('club/combinedTransfer')
+  const {combinedTransfer,restoreCombinedTransfer,shareMatchEditions}=await load('club/combinedTransfer')
   const {simulateTimeline}=await load('engine/timelineTasks')
   const db=new ClubDatabase(),start='2026-07-01',settings={'ENG.1':'background'}
   const initial=saves.create('Worker protocol',start,await db.load(start,settings,undefined,true),settings,19,'half-year-v8')
@@ -127,6 +127,36 @@ try{
     return result;
   }
   const oldView=assembleCalendar(await ask({kind:'open',id:current.id}));
+  // Isolate sparse transfer from the scheduler so this also exercises a
+  // matchday on which two rows change, even if the opening day has no games.
+  {
+    const state=oldView.snapshot.simulation.state
+    const index=state.editions.findIndex(e=>e.fixtures.length>=3)
+    assert(index>=0&&state.ratingHistory)
+    const old=state.editions[index]
+    const fixtures=old.fixtures.map((f,i)=>i===0||i===2?{...f,originalDate:f.date}:f)
+    // A replay of a correction can reconstruct equal editions alongside a
+    // partially updated one. Only the equal editions can be shared whole.
+    const editions=structuredClone(state.editions).with(index,{...old,fixtures})
+    const simulation={...oldView.snapshot.simulation,state:{...state,edits:{...state.edits},editions}}
+    const next={...oldView,revision:oldView.revision+1,snapshot:{...oldView.snapshot,simulation}}
+    const replay=shareMatchEditions(oldView,next)
+    const delta=combinedTransfer(replay,oldView)
+    assert.equal(delta.editions.length,1)
+    assert.deepEqual(delta.reuse.fixtureChanges,[[index,[0,2]]])
+    assert(delta.reuse.ratingHistory&&!delta.view.snapshot.simulation.state.ratingHistory)
+    assert.equal(delta.editions[0].fixtures.length,2)
+    const restore=(changes=delta.reuse.fixtureChanges)=>restoreCombinedTransfer(structuredClone(delta.view),
+      structuredClone(delta.editions),editions.length,{...delta.reuse,fixtureChanges:changes},oldView)
+    const restored=restore().snapshot.simulation.state
+    assert.deepEqual(restored,simulation.state)
+    assert.equal(restored.editions[index].fixtures[1],old.fixtures[1])
+    assert.equal(restored.ratingHistory,state.ratingHistory)
+    for(const invalid of [[0],[0,0],[2,0],[0,fixtures.length],[-1,2]])
+      assert.throws(()=>restore([[index,invalid]]),/Invalid shared fixture/)
+    assert.throws(()=>restore([[index,[0,2]],[index,[0,2]]]),/Invalid shared fixture/)
+    console.log('PASS · sparse combined fixture transfer and invalid index rejection')
+  }
   const warm=await ask({kind:'change',id:current.id,revision:current.revision,action:{type:'advance',through:current.date},reuseOrigin:true,reuseCalendar:true});
   const reply=warm.find(m=>m.timeline);
   assert(reply?.reuse?.packs&&reply.reuse.enginePacks,'Warm advance must omit unchanged source packs');

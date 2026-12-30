@@ -1,3 +1,4 @@
+import {validNationalDate} from '../engine/nationalCalendar';
 import {validPlan,shapes,gridRole} from '../engine/management'
 import { MAX_TIMELINE_YEAR } from '../data/timelineYears';
 import type {CustomTournamentTemplate as Template, TimelineState, Tournament, Match, TournamentGroup} from '../types';
@@ -54,6 +55,7 @@ function drawMode(mode:string){
 
 export function validateTimeline(s:TimelineState,known:(t:Tournament)=>boolean=()=>false){
   check(object(s)&&text(s.scenarioId)&&text(s.scenarioName)&&year(s.currentYear),'scenario or year');
+  if(s.nationalDate!==undefined)check(s.nationalCalendar===undefined&&validNationalDate(s.nationalDate)&&s.nationalDate.startsWith(s.currentYear+'-'),'national calendar date');
   check((s.startYear==null||year(s.startYear))&&(s.lastDriftYear==null||year(s.lastDriftYear)),'start or drift year');
   if(s.nationalCalendar!==undefined){
     const c=s.nationalCalendar;

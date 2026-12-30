@@ -93,6 +93,8 @@ export const plan = [
   ["club-table-insights", "node", "scripts/clubTableInsights.mjs"],
   ["season-recovery", "node", "scripts/seasonRecovery.mjs"],
   ["combined-catalogue", "node", "scripts/combinedFullCatalogue.mjs"],
+  ["calendar-integration", "node", "scripts/calendarIntegration.mjs"],
+  ["national-calendar", "node", "scripts/nationalCalendar.mjs"],
   ["national-shared-session", "node", "scripts/combinedNationalSession.mjs"],
   ["temporal-engine", "node", "scripts/temporalEngine.mjs"],
   ["temporal-save", "node", "scripts/temporalSaveCheck.mjs"],
@@ -136,6 +138,7 @@ export const plan = [
   // Includes stage5cPublic.mjs and timelineWorkerBrowser.mjs; do not run them twice.
   ["international-browser", "npm", "run", "test:international:browser"],
   ["national-browser", "npm", "run", "test:national:browser"],
+  ["national-calendar-browser", "node", "scripts/nationalCalendarBrowser.mjs"],
   ["timelines-browser", "npm", "run", "test:timelines:browser"],
   ["mobile", "npm", "run", "test:mobile"],
   ["performance", "npm", "run", "test:performance"],

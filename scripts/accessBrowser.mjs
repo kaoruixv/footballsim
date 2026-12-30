@@ -131,6 +131,12 @@ try{
   await p.getByRole('checkbox',{name:/Use historical draws for qualifying/}).first().check()
   await button('Start 2022 Historical Qualifiers').click()
   const exported=await save(true)
+  const calendar=p.getByRole('region',{name:'National calendar'})
+  const fixtures=calendar.locator('.national-calendar__fixture')
+  assert.equal(await fixtures.count(),24)
+  await enter(button(/^Show more fixtures/,calendar))
+  await calendar.locator('.national-calendar__fixture:focus').waitFor()
+  assert(await active(fixtures.nth(24)))
   await p.getByText('Compare a saved branch',{exact:true}).click()
   const file=p.getByLabel('Choose an exported timeline')
   await p.evaluate(()=>{

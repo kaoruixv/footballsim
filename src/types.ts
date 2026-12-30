@@ -804,6 +804,8 @@ export interface TimelineState {
   scenarioName: string;
   startYear?: number;
   currentYear: number;
+  /** First unplayed day. Absent for independent tournaments and shared worlds. */
+  nationalDate?: string;
   lastDriftYear?: number;
   nations: Record<string, Nation>;
   events: GeopoliticalEvent[];

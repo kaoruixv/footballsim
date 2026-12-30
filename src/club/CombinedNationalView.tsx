@@ -10,9 +10,7 @@ import {NationModal} from '../components/NationModal';
 import {QualificationRoutes} from '../components/QualificationRoutes';
 import type {ScheduledGame} from './CalendarControls';
 
-function scoreline(m:{homeScore:number|null;awayScore:number|null;homePen?:number|null;awayPen?:number|null}){
-  return (m.homeScore??'–')+' – '+(m.awayScore??'–')+(m.homePen==null?'':' ('+m.homePen+'–'+m.awayPen+' pens)')
-}
+import {scoreline} from './calendarView'
 
 export function CombinedNationalView({calendar,date,game,loadHistory,openCompetition,playMatch,playThrough}:{calendar:CalendarView;loadHistory:(show:(source:Timeline)=>void)=>void;date:string;game?:ScheduledGame;openCompetition:(id:string)=>void;playMatch:(competition:string,match:string)=>void;playThrough:(date:string)=>void}){
   const {names,editions}=calendar;

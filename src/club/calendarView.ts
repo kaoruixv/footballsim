@@ -64,3 +64,7 @@ export function sameCalendarSource(before:CombinedNational,after:CombinedNationa
 }
 export type CalendarView=ReturnType<typeof calendarView>;
 export type ClubView=Timeline & {calendar?:CalendarView};
+
+export function scoreline(m:{homeScore:number|null;awayScore:number|null;homePen?:number|null;awayPen?:number|null}){
+  return (m.homeScore??'–')+' – '+(m.awayScore??'–')+(m.homePen==null?'':' ('+m.homePen+'–'+m.awayPen+' pens)')
+}

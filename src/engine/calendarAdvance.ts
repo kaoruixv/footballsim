@@ -136,6 +136,7 @@ export function simulateCalendarYear(input:TimelineState, allEnabled=false,progr
     const y=prev.currentYear;
     const cur=processEventsUpToYear(prev,y);
     const next=withWorld(cur,()=>runCalendar(cur,y,allEnabled,false,progress));
+    if(prev.nationalDate)return {...next,nationalDate:next.currentYear+'-01-01'};
     return activateNationalResults(next,(next.currentYear+1)+'-01-01');
   });
 }

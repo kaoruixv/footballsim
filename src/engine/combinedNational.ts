@@ -1,14 +1,15 @@
-import {isRealised} from './temporal';
+import {compareResults,isRealised} from './temporal';
 import {calendarProgress,type ReportProgress} from '../club/timelineProgress';
 import type {CompetitionType,Match,TimelineState,Tournament} from '../types';
 import {calendarPlan,processEventsUpToYear} from './calendarAdvance';
 import {day} from './dateMath';
 import {nationalFixtureDate} from './nationalFixtureDates';
 export {nationalFixtureDate} from './nationalFixtureDates';
+import {isCompetitionEnabledInSettings} from './schedule';
 import {canPlayLeg} from './fixtures';
 import {applyPublishedGroups,editionRecords,publishedFixtureDate,historicalResult} from '../data/historical/combinedFixtureRecords';
 import {continueTimeline,startTimeline,withWorld,withLegacyQualificationDraws} from './simulationContext';
-import {buildCnlGoldCup,createEdition,creditTitle,getAllTournamentMatches,prepareVenues,runFixtures,startRecordedUnlKnockouts} from './simulator';
+import {buildCnlGoldCup,createCustomTournamentFromTemplate,createEdition,creditTitle,getAllTournamentMatches,prepareVenues,runFixtures,startRecordedUnlKnockouts} from './simulator';
 import {recordEdition} from './timelineCommands';
 import {createCustomYearState} from './worldBuilder';
 
@@ -28,12 +29,16 @@ function openYear(world:TimelineState,year:number,strictHistory=false) {
   let next=processEventsUpToYear({...world,currentYear:year},year);
   for(const activity of calendarPlan(next,year,true)){
     if(activity.reason&&!activity.reason.startsWith('included in '))continue;
-    if(activity.type==='CUSTOM')continue;
     // The recorded 2026 World Cup begins with the finals draw. An unresolved
     // 2025 qualifying edition would block that draw when January opens.
     if(strictHistory&&activity.type==='WORLD_CUP'&&activity.finalsYear===2026&&activity.phase==='QUALIFYING')continue;
+    const template=activity.type==='CUSTOM'&&world.nationalDate
+      ?next.customTemplates?.find(x=>x.id===activity.customTemplateId):undefined;
+    if(activity.type==='CUSTOM'&&!template)continue;
     if(activity.type==='GOLD_CUP'&&activity.finalsYear>=2027&&next.settings.enableConcacafNationsLeague)continue;
-    const edition=withWorld(next,()=>createEdition({
+    const edition=withWorld(next,()=>template
+      ?createCustomTournamentFromTemplate(activity.finalsYear,template,next.nations,next.settings,next.tournaments)
+      :createEdition({
       year:activity.finalsYear,type:activity.type,nations:next.nations,settings:next.settings,
       withQualifications:activity.phase==='QUALIFYING',drawMode:'HISTORICAL_DRAW',
       completedTournaments:next.tournaments,editionId:activity.editionId,
@@ -54,12 +59,20 @@ function openYear(world:TimelineState,year:number,strictHistory=false) {
 function playBefore(world:TimelineState,from:string,to:string,expired:WeakSet<Tournament>,historicalCutoff?:string,report?: (date:string)=>void) {
   let next=world;
   let floor=from;
-  const playedDates=new Map<string,Set<string>>();
+  // Index the three blocked days once per played match. A later manual
+  // result only affects its own window, even when loaded out of order.
+  const restUntil=new Map<string,Map<string,string>>();
   const earliestRelevant=day(from,-1);
   function recordDate(match:Match){
     if(!match.played||!match.fixtureDate||match.fixtureDate<earliestRelevant)return;
+    const date=match.fixtureDate;
+    const window=[day(date,-1),date,day(date,1)];
+    const resume=day(date,2);
     for(const id of [match.homeId,match.awayId]){
-      if(id){const dates=playedDates.get(id)??new Set<string>();dates.add(match.fixtureDate);playedDates.set(id,dates);}
+      if(!id)continue;
+      let blocked=restUntil.get(id);
+      if(!blocked)restUntil.set(id,blocked=new Map());
+      for(const d of window)if((blocked.get(d)??'')<resume)blocked.set(d,resume);
     }
   }
   // A finished edition can include manually played future fixtures.
@@ -76,6 +89,11 @@ function playBefore(world:TimelineState,from:string,to:string,expired:WeakSet<To
     if(!relevant)expired.add(t);
   }
   for(const t of world.ongoingTournaments??[])for(const match of getAllTournamentMatches(t))recordDate(match);
+  // Independent play can stop between a completed stage and its next draw.
+  // Resume those transitions once, even when there is no outstanding slot
+  // to trigger the daily loop. Leave incomplete historical draws untouched.
+  const resume=new Set(world.nationalDate?(world.ongoingTournaments??[]).filter(t=>
+    !t.historicalIncomplete&&!activeNationalFixtures(t).some(m=>!m.played&&m.homeId&&m.awayId)):[]);
   function dateAfterRest(t:Tournament,m:Match){
     let date=nationalFixtureDate(t,m);
     if(historicalCutoff){
@@ -87,19 +105,16 @@ function playBefore(world:TimelineState,from:string,to:string,expired:WeakSet<To
     // projected fixture past it. Only dates inside the rest window conflict.
     // For ordinary chronological advancement this is the same two-day rule.
     if(date<floor)date=floor;
+    const home=m.homeId&&restUntil.get(m.homeId);
+    const away=m.awayId&&restUntil.get(m.awayId);
     for(;;){
-      const before=date;
-      const lower=day(date,-1),upper=day(date,1);
-      for(const id of [m.homeId,m.awayId]){
-        const dates=id?playedDates.get(id):undefined;
-        const conflict=dates?.has(upper)?upper:dates?.has(before)?before:dates?.has(lower)?lower:undefined;
-        if(conflict&&day(conflict,2)>date)date=day(conflict,2);
-      }
-      if(date===before)return date;
+      const h=home&&home.get(date),a=away&&away.get(date);
+      if(!h&&!a)return date;
+      date=h&&(!a||h>a)?h:a!;
     }
   }
   for(;;){
-    let earliest=to;
+    let earliest=resume.size?floor:to;
     const ongoing=next.ongoingTournaments??[];
     const priority=ongoing.map(t=>({t,remaining:activeNationalFixtures(t).filter(m=>!m.played&&m.homeId&&m.awayId),published:false}));
     for(const {t,remaining} of priority)for(const m of remaining){
@@ -118,10 +133,13 @@ function playBefore(world:TimelineState,from:string,to:string,expired:WeakSet<To
     const waiting:Tournament[]=[];
     for(const entry of priority)entry.published=entry.remaining.some(m=>
       m.fixtureDate===onDate&&!m.projectedFixtureDate||publishedFixtureDate(entry.t,m)===onDate);
-    priority.sort((a,b)=>Number(b.published)-Number(a.published));
+    // Selecting a competition parks the previous one at the end of the list.
+    // UI order must never decide who gets a rest day or the next random draw.
+    priority.sort((a,b)=>Number(b.published)-Number(a.published)||
+      (world.nationalDate?compareResults(onDate,a.t.id,onDate,b.t.id):0));
     // Earlier competitions can consume rest days. Recheck dates in play order.
     for(const {t,remaining} of priority){
-      if(!remaining.some(m=>canPlayLeg(t,m)&&dateFor(t,m)<=onDate)){
+      if(!resume.delete(t)&&!remaining.some(m=>canPlayLeg(t,m)&&dateFor(t,m)<=onDate)){
         waiting.push(t);
         continue;
       }
@@ -131,7 +149,8 @@ function playBefore(world:TimelineState,from:string,to:string,expired:WeakSet<To
       played+=result.playedCount;
       if(result.updatedTournament.status==='FINISHED'){
         creditTitle(result.updatedTournament,result.updatedNations);
-        next=recordEdition(next,result.updatedTournament,result.updatedNations);
+        next=recordEdition(next,result.updatedTournament,result.updatedNations,
+          !world.nationalDate||isCompetitionEnabledInSettings(t.type,next.settings));
         if(result.updatedTournament.type==='CONCACAF_NATIONS_LEAGUE'&&result.updatedTournament.year>=2027&&!next.tournaments.some(e=>e.type==='GOLD_CUP'&&e.year===result.updatedTournament.year)&&!ongoing.some(e=>e.type==='GOLD_CUP'&&e.year===result.updatedTournament.year)){
           const gold=withWorld(next,()=>buildCnlGoldCup(result.updatedTournament,next.nations));
           if(gold)waiting.push(gold);

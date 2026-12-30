@@ -154,6 +154,12 @@ export function fixtureRating(state:Pick<State,'ratingHistory'|'ratingAsOf'>,clu
 }
 
 export function ratingLookup(history:RatingSettlement[]=[]){
+  // The opening settlement already indexes every club. No secondary
+  // history index is needed until a second window has been settled.
+  if(history.length===1){
+    const period=history[0]
+    return (club:Club,date:string)=>date<period.date?strength(club):period.changes[club.id]?.after??strength(club)
+  }
   const index=new Map<string,{date:string;rating:number}[]>()
   for(const period of history)for(const [id,c] of Object.entries(period.changes)){
     const points=index.get(id)??[]

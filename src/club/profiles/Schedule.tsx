@@ -94,7 +94,7 @@ export function Schedule({id,record,data,open,today}:{id:string;record:ReturnTyp
                 <span className="min-w-0"><ClubLink club={opponent} size={18}/><span className="hidden text-muted sm:block"><CompetitionLink code={e.competition} season={e.season} label={title}/></span></span>
                 <button type="button" aria-label={['Match details',name,date??'Date unknown',title,venue,status,result,score,extras].filter(Boolean).join(' · ')} onClick={()=>open(m)}
                   className="text-right tabular-nums hover:underline">{result?<span className="club-form items-center"><b>{score}</b><span className={result}>{result}</span></span>:
-                  <span className={m===next?'font-bold text-accent-ink':'text-muted'}>{status}</span>}
+                  <span className={m===next?'font-bold text-accent-ink':'text-muted'}>{status}{score&&<b className="block">{score}</b>}</span>}
                   {extras&&<small className="hidden sm:block">{extras}</small>}</button>
               </div>
               <button className="p-2" aria-label={'Fixture information · '+name} aria-expanded={active} onClick={()=>expand(active?'':m.key)}>

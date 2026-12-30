@@ -93,7 +93,11 @@ try{
         assert.equal(skipped.date,pinDate===before.date?new Date(Date.parse(pinDate)+86400000).toISOString().slice(0,10):pinDate)
         if(pinDate>before.date){
           const game=engine.current(state(skipped),'ENG.2').fixtures.find(f=>f.id===targeted.nextPinned.id)
-          assert(game&&!game.score,'Stop before the pinned kickoff')
+          const prior=engine.current(before,'ENG.2').fixtures.find(f=>f.id===targeted.nextPinned.id)
+          assert(game&&prior)
+          assert.deepEqual(game.score,prior.score,'Stopping before kickoff preserves any reservation')
+          const live=engine.current(engine.effectiveClubState(state(skipped)),'ENG.2')
+          assert(live.fixtures.some(f=>f.id===game.id&&!f.score),'Stop before the pinned kickoff')
         }
       }
       const national={names:{x:'X',y:'Y'},editions:[{active:true,id:'wc2030',name:'World Cup 2030',type:'WORLD_CUP',dates:[{date:before.date,scheduled:true,match:{id:'pin-national',homeId:'x',awayId:'y'}}]}]}
@@ -101,7 +105,20 @@ try{
       assert.equal(mixed.nextPinned.id,'pin-national')
       assert.equal(mixed.shown.length,1)
       assert.equal(pinnedAdvanceThrough(before.date,mixed.nextPinned),before.date)
-      const action={type:'advance',through:quick.shown[0].date}
+      // Exercise the incremental worker update on the first new simulation.
+      // An earlier reserved-only date can advance without changing an edition.
+      if(quick.shown[0].predetermined){
+        const reserved={type:'advance',through:quick.shown[0].date}
+        const activated=saves.change(t,reserved)
+        assert.deepEqual(state(activated),engine.apply({...before,editions:[]},reserved,t.settings))
+        assert.equal(engine.effectiveClubState(state(activated)).date,activated.date)
+        saves.validate(structuredClone(saves.storageCopy(activated)))
+      }
+      const firstNew=before.editions.flatMap(e=>e.fixtures)
+        .filter(f=>!f.score&&f.counts&&!f.historicalUnknown&&f.date>=before.date)
+        .sort((a,b)=>a.date.localeCompare(b.date))[0]
+      assert(firstNew)
+      const action={type:'advance',through:firstNew.date}
       const next=saves.change(t,action)
       const cold=engine.apply({...before,editions:[]},action,t.settings)
       assert.deepEqual(state(next),cold)

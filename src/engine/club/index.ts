@@ -12,7 +12,7 @@ import {validRoles} from '../roleAssignment'
 import {clubResultPhase} from '../temporal'
 import {nextRatingBoundary,ratingLookup,ratedBuilder,settleRatings} from './seasonalElo'
 import {usesMatchDynamics} from './match'
-import {managedProjection,configure,playLeagueFixtures} from './coaching'
+import {managedProjection,configure,leagueContext,playLeagueFixtures} from './coaching'
 import { interzone,latvianFinals } from './regional'
 import { specialCup } from './specialCups'
 import { julyEntries, julySeeding } from './july'
@@ -740,7 +740,8 @@ export function seasonBoundary(e:Pick<Edition,'season'>&Partial<Pick<Edition,'co
 // Until the last regular fixture, a league only updates its running table.
 // Leave draws, phase changes, policy/level changes and corrections to project.
 // A result on or after the first unplayed date cannot settle a rating period.
-function regularEdition(state:State,input:Inputs,e:Edition,games:Fixture[]){
+type Matchday = {rules:Map<number,ReturnType<typeof leagueRulesFor>>;context?:ReturnType<typeof leagueContext>}
+function regularEdition(state:State,input:Inputs,e:Edition,games:Fixture[],batch:Matchday={rules:new Map()}){
   const {options,settings}=input
   const code=e.competition
   if(!usesMatchDynamics(options.scoringPolicy)||options.domesticPolicy!=='selective-v9'||
@@ -752,9 +753,12 @@ function regularEdition(state:State,input:Inputs,e:Edition,games:Fixture[]){
     e.fixtures.some(f=>f.stage!=='league'||f.tie||f.leg)||
     games.some(f=>f.date<state.date||f.source!=='scheduled'||f.historicalUnknown||!f.counts||f.score)||
     e.fixtures.filter(f=>!f.score&&!f.historicalUnknown&&f.counts).length<=games.length)return
-  const rule=leagueRulesFor(input.start,Number(e.season.slice(0,4)),options)[code]
+  const year=Number(e.season.slice(0,4))
+  let rules=batch.rules.get(year)
+  if(!rules)batch.rules.set(year,rules=leagueRulesFor(input.start,year,options))
+  const rule=rules[code]
   if(!rule||rule.championship==='periods')return
-  const results=playLeagueFixtures(state,e,games)
+  const results=playLeagueFixtures(state,e,games,batch.context??=leagueContext(state))
   const fixtures=e.fixtures.map(f=>f.score?f:results.get(matchKey(e,f.id))??f)
   const adjustments=Object.fromEntries(e.table.map(r=>[r.club,r.adjustment]))
   const table=standings(e.table.map(r=>r.club),fixtures,adjustments,{...rule,...options.rankings?.[code]},input.seed,editionKey(e))
@@ -803,10 +807,24 @@ function playCalendarDay(state:State,input:Inputs):State|undefined {
     }
     if(games.length)due.set(e,games)
   }
-  if(!due.size)return
+  if(!due.size){
+    // Within a rating period a quiet domestic interval has no new inputs.
+    // Keep global admissions, pre-anchor deductions, manual results and
+    // policy changes on the full projection path.
+    const {options,settings}=input
+    if(state.date<state.start||options.globalPolicy||options.coaching||options.leagues||options.cups||
+      options.regulations||options.domesticPolicy!=='selective-v9'||!usesMatchDynamics(options.scoringPolicy)||
+      !state.ratingHistory?.length||state.invalidated.length||state.played.length||state.regenerations||
+      Object.keys(state.edits).length||state.kickoffWindows||state.ratingAsOf||
+      Object.keys(settings).length!==state.packs.length||
+      state.packs.some(p=>settings[p.competition]!==state.settings[p.competition])||
+      state.editions.some(e=>e.calendarEnd&&e.calendarEnd>state.date&&e.calendarEnd<=input.date))return
+    return leagueUpdate(state,state.editions,input)
+  }
   const editions=state.editions.slice()
+  const batch:Matchday={rules:new Map()}
   for(const [e,games] of due){
-    const updated=regularEdition(state,input,e,games)
+    const updated=regularEdition(state,input,e,games,batch)
     if(!updated)return
     editions[editions.indexOf(e)]=updated
   }

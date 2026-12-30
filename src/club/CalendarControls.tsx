@@ -2,7 +2,7 @@ import {useState} from 'react'
 import {Play,ChevronDown} from 'lucide-react'
 import {day} from '../engine/club/calendar'
 import {nextRatingBoundary} from '../engine/club/seasonalElo'
-import type {CalendarView} from './calendarView'
+import {scoreline,type CalendarView} from './calendarView'
 import type {Club} from './contract'
 import type {State,Command} from '../engine/club'
 import {lastCombinedDate} from './contract'
@@ -13,7 +13,7 @@ export const readable=(d:string)=>new Date(d+'T00:00:00Z').toLocaleDateString('e
 
 export type ScheduledGame={
   date:string; id:string; competition:string; title:string; home:string; away:string;
-  national:boolean; nationalType?:import('../types').CompetitionType; projected:boolean; projectedPairing?:boolean; homeClub?:Club; awayClub?:Club; homeNationId?:string; awayNationId?:string; season?:string
+  predetermined?:string; national:boolean; nationalType?:import('../types').CompetitionType; projected:boolean; projectedPairing?:boolean; homeClub?:Club; awayClub?:Club; homeNationId?:string; awayNationId?:string; season?:string
 }
 
 // Read only the fixtures the current draw can schedule. Rest periods and new
@@ -52,9 +52,11 @@ export function schedule(state:State,national:CalendarView|undefined,selected:st
     let firstDate:string|undefined
     for(const f of e.fixtures) {
       if(firstOnly&&firstDate&&f.date>firstDate)break
-      if(f.historicalUnknown||f.score||!f.counts||!f.date||f.date<state.date)continue
+      if(f.historicalUnknown||!f.counts||!f.date||f.date<state.date)continue
       firstDate=f.date
-      include({date:f.date,id:f.id,competition:e.competition,title:e.title,national:false,projected:!f.publishedDate,projectedPairing:!f.publishedDate&&!f.publishedPairing,homeClub:e.clubs[f.home],awayClub:e.clubs[f.away],season:e.season,
+      include({date:f.date,id:f.id,
+        predetermined:f.score?scoreline({homeScore:f.score.hg,awayScore:f.score.ag,homePen:f.score.kicks?.[0],awayPen:f.score.kicks?.[1]}):undefined,
+        competition:e.competition,title:e.title,national:false,projected:!f.publishedDate,projectedPairing:!f.publishedDate&&!f.publishedPairing,homeClub:e.clubs[f.home],awayClub:e.clubs[f.away],season:e.season,
         home:e.clubs[f.home]?.name??f.home,away:e.clubs[f.away]?.name??f.away})
     }
   }
@@ -66,6 +68,7 @@ export function schedule(state:State,national:CalendarView|undefined,selected:st
       for(const {match:m,date,scheduled,publishedDate,publishedPairing} of t.dates) {
         if(!scheduled||!m.homeId||!m.awayId)continue
         include({date:date<state.date?state.date:date,id:m.id,competition:t.id,title:t.name,national:true,nationalType:t.type,
+          predetermined:m.predetermined?scoreline(m.predetermined):undefined,
           projectedPairing:!publishedPairing,
           projected:(!publishedDate&&(!m.fixtureDate||!!m.projectedFixtureDate))||date<state.date,
           home:names[m.homeId]??m.homeId,away:names[m.awayId]??m.awayId,homeNationId:m.homeId,awayNationId:m.awayId})
