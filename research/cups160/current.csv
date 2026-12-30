@@ -11,6 +11,7 @@ ARG,2026-01-01,1,ARG.Cup,,ARG.SuperCup,ARG.Trophy,
 ARG,2026-07-01,1,ARG.Cup,,ARG.SuperCup,ARG.Trophy,
 ARM,2026-01-01,2,ARM.Cup,,ARM.Supercup,,
 ARM,2026-07-01,2,ARM.Cup,,ARM.Supercup,,
+AUS,2026-07-01,0,AUS.Cup,,,,
 AUT,2026-01-01,5,AUT.Cup,,,,
 AUT,2026-07-01,2,AUT.Cup,,,,
 AZE,2026-01-01,3,AZE.Cup,,,,
@@ -46,23 +47,23 @@ ECU,2026-01-01,1,ECU.Cup,,ECU.SuperCup,,
 ECU,2026-07-01,1,ECU.Cup,,ECU.SuperCup,,
 EGY,2026-01-01,8,EGY.Cup,EGY.LeagueCup,EGY.Supercup,,
 EGY,2026-07-01,2,EGY.Cup,,,,
-ENG,2026-01-01,19,ENG.FA,ENG.EFL,ENG.Shield,ENG.EFLTrophy ENG.FATrophy ENG.NationalLeagueCup,ENG.FAVase
-ENG,2026-07-01,19,ENG.FA,ENG.EFL,ENG.Shield,ENG.EFLTrophy ENG.FATrophy,ENG.FAVase ENG.NationalLeagueCup
+ENG,2026-01-01,19,ENG.FA,ENG.EFL,ENG.Shield,ENG.EFLTrophy ENG.FATrophy ENG.FAVase ENG.NationalLeagueCup,
+ENG,2026-07-01,19,ENG.FA,ENG.EFL,ENG.Shield,ENG.EFLTrophy ENG.FATrophy ENG.FAVase,ENG.NationalLeagueCup
 ESP,2026-01-01,9,ESP.Cup,,ESP.Supercup,ESP.FederacionCup,
 ESP,2026-07-01,9,ESP.Cup,,ESP.Supercup,ESP.FederacionCup,
 EST,2026-01-01,6,EST.Cup,,EST.Supercup,,EST.SmallCup
 EST,2026-07-01,6,EST.Cup,,EST.Supercup,EST.SmallCup,
 FIJ,2026-07-01,1,,,FIJ.Supercup,,
-FIN,2026-01-01,6,FIN.Cup,FIN.LeagueCup,,,FIN.RegionsCup FIN.RootsCup
-FIN,2026-07-01,6,FIN.Cup,FIN.LeagueCup,,,FIN.RegionsCup FIN.RootsCup
+FIN,2026-01-01,6,FIN.Cup,FIN.LeagueCup,,FIN.RegionsCup FIN.RootsCup,
+FIN,2026-07-01,6,FIN.Cup,FIN.LeagueCup,,FIN.RegionsCup FIN.RootsCup,
 FRA,2026-01-01,6,FRA.Cup,,FRA.Supercup,,
 FRA,2026-07-01,3,FRA.Cup,,FRA.Supercup,,
 FRO,2026-01-01,3,FRO.Cup,,,,
 FRO,2026-07-01,3,FRO.Cup,,,,
 GEO,2026-01-01,4,GEO.Cup,,GEO.Supercup,,
 GEO,2026-07-01,4,GEO.Cup,,GEO.Supercup,,
-GER,2026-01-01,8,GER.Cup,,GER.Supercup,,GER.StateCups
-GER,2026-07-01,8,GER.Cup,,GER.Supercup,,GER.StateCups
+GER,2026-01-01,8,GER.Cup,,GER.Supercup,GER.StateCups.BER,GER.StateCups
+GER,2026-07-01,8,GER.Cup,,GER.Supercup,GER.StateCups.BAD GER.StateCups.BB GER.StateCups.BER GER.StateCups.BY GER.StateCups.HB GER.StateCups.HE GER.StateCups.HH GER.StateCups.MR GER.StateCups.MV GER.StateCups.NDS GER.StateCups.NR GER.StateCups.RHL GER.StateCups.SBD GER.StateCups.SH GER.StateCups.SL GER.StateCups.SN GER.StateCups.ST GER.StateCups.SW GER.StateCups.TH GER.StateCups.WF GER.StateCups.WUE,GER.StateCups
 GHA,2026-01-01,5,GHA.Cup,,GHA.Supercup,,
 GHA,2026-07-01,2,GHA.Cup,,GHA.Supercup,,
 GIB,2026-01-01,1,GIB.Cup,,GIB.PepeReyes,,
@@ -122,8 +123,8 @@ NED,2026-01-01,5,NED.Cup,,NED.Supercup,,
 NED,2026-07-01,3,NED.Cup,,NED.Supercup,,
 NGA,2026-01-01,5,NGA.Cup,,,,
 NGA,2026-07-01,1,NGA.Cup,,,,
-NIR,2026-01-01,3,NIR.Cup,NIR.LeagueCup,NIR.CharityShield,NIR.IntermediateCup,NIR.JuniorCup
-NIR,2026-07-01,3,NIR.Cup,NIR.LeagueCup,NIR.CharityShield,NIR.IntermediateCup,NIR.JuniorCup
+NIR,2026-01-01,3,NIR.Cup,NIR.LeagueCup,NIR.CharityShield,NIR.IntermediateCup NIR.JuniorCup,
+NIR,2026-07-01,3,NIR.Cup,NIR.LeagueCup,NIR.CharityShield,NIR.IntermediateCup NIR.JuniorCup,
 NOR,2026-01-01,4,NOR.Cup,,,,
 NOR,2026-07-01,4,NOR.Cup,,,,
 NZL,2026-01-01,9,NZL.Cup,,,,

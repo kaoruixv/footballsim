@@ -32,8 +32,9 @@ try{
     const all=[...index.competitions,...generatedEntries(start,true)]
     const ids=new Set(all.map(p=>p.competition))
     assert.equal(ids.size,all.length,start+' duplicate competition ID')
-    assert(!all.some(row=>row.competition==='ENG.FAVase'||row.competition.startsWith('ENG.10')||
+    assert(!all.some(row=>row.competition.startsWith('ENG.10')||
       row.competition.startsWith('ENG.')&&row.tier>=10),start+' English eligibility boundary')
+    assert(ids.has('ENG.FAVase')&&!all.find(row=>row.competition==='ENG.FAVase').tier)
     const rows=new Map(), codes=new Set()
     for(const {competition:code,tier} of all){
       if(federation.test(code)||!hasFormat(code,start))continue
@@ -76,10 +77,16 @@ try{
       const legacy=new Set(original.flatMap(row=>row.slice(3,7).join(' ').split(' ').filter(Boolean)))
       const missing=confirmed.map(c=>c.proposalId).filter(id=>!legacy.has(id))
       assert.equal(missing.length,37)
-      assert.equal(missing.filter(id=>!codes.has(id)).length,start===starts[0]?6:7)
+      assert.equal(missing.filter(id=>!codes.has(id)).length,start===starts[0]?2:3)
       assert.deepEqual(original.flatMap(row=>row.at(-1).split(' ').filter(Boolean)).sort(),missing.slice().sort())
       assert.deepEqual(missing.filter(id=>!codes.has(id)&&!['CYP.LowerCup','ENG.NationalLeagueCup'].includes(id)).sort(),
-        ['ENG.FAVase',...(start===starts[0]?['EST.SmallCup']:[]),'FIN.RegionsCup','FIN.RootsCup','GER.StateCups','NIR.JuniorCup'])
+        [...(start===starts[0]?['EST.SmallCup']:[]),'GER.StateCups'])
+      // The registry has one German umbrella proposal. Individual associations
+      // retain separate editions. Leave the incomplete umbrella in the queue.
+      const states=[...codes].filter(c=>c.startsWith('GER.StateCups.'))
+      assert.equal(states.length,start===starts[0]?1:21)
+      assert(states.includes('GER.StateCups.BER'))
+      assert.equal(codes.has('AUS.Cup'),start===starts[1])
       assert.equal(legacy.size,start===starts[0]?105:101)
       assert.equal(original.filter(row=>uefa.has(row[0])).length,55)
       for(const [association,,leagues] of original){

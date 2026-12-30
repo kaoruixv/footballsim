@@ -99,6 +99,7 @@ try {
     }
   }
   // Structural packets only (synthetic test identities, never production data).
+  const {resolveSelection}=await server.ssrLoadModule('/src/club/bridge.ts')
   const {Calendar}=await server.ssrLoadModule('/src/engine/club/calendar.ts')
   for(const [host,seedCount,total] of [['GER',32,64],['CRO',16,48]]){
     const cs=Array.from({length:total},(_,i)=>({id:(i+1).toString(16).padStart(20,'0'),name:'QA club '+i,association:host,elo:null,estimate:1450}))
@@ -248,9 +249,48 @@ try {
   const elapsed=await open('2026-07-01',['FIN.LeagueCup','FIN.1'])
   assert(ed(elapsed,'FIN.LeagueCup').deferred)
   assert.equal(ed(elapsed,'FIN.LeagueCup').fixtures.length,0)
+  const july='2026-07-01'
+  const states=generatedEntries(july,true).map(x=>x.competition).filter(c=>c.startsWith('GER.StateCups.'))
+  assert.equal(states.length,21)
+  const germanPacks=resolveSelection({'GER.Cup':'background'},july)
+  const german=await open(july,[...Object.keys(germanPacks),...states])
+  const draw=ed(german,'GER.Cup')
+  assert.equal(draw.fixtures.length,32,JSON.stringify(draw.warnings))
+  assert.equal(new Set(draw.fixtures.flatMap(t=>[t.home,t.away])).size,64)
+  assert(draw.fixtures.every(t=>t.publishedPairing&&t.publishedDate&&t.home!==t.away&&!t.score))
+  assert.deepEqual(draw.fixtures.map(t=>t.date).sort(),[...Array(4).fill('2026-08-21'),...Array(11).fill('2026-08-22'),
+    ...Array(11).fill('2026-08-23'),...Array(4).fill('2026-08-24'),'2026-09-01','2026-09-02'])
+  for(const code of states){
+    const title=ed(german,code,'2025-26')
+    assert(title.complete&&title.champion&&draw.fixtures.some(t=>t.home===title.champion),code+' state route')
+    if(code==='GER.StateCups.NR'){
+      const second=title.fixtures[0].away
+      assert.notEqual(title.champion,second)
+      assert(draw.fixtures.some(t=>t.home===second),'Niederrhein runner-up replaces top-four Duisburg')
+    }
+  }
+  const [,won]=finish(german,'GER.Cup','2026-27')
+  assert.equal(won.fixtures.length,63)
+  assert(won.fixtures.at(-1).date>='2027-05-29'&&!won.fixtures.at(-1).publishedDate)
+  assert(won.fixtures.at(-1).neutral)
+  const domestic=await open(july,Object.keys(germanPacks))
+  assert.deepEqual(fixtures(ed(domestic,'GER.Cup')),fixtures(draw))
+  const legacyGermany=structuredClone(domestic.packs)
+  delete legacyGermany.find(p=>p.competition==='GER.Cup').rules.dfbJuneDraw
+  const previousGermany=create(legacyGermany,61,domestic.settings,domestic.options)
+  assert.deepEqual(previousGermany.editions.find(e=>e.competition==='GER.Cup')?.fixtures.filter(f=>f.publishedPairing)??[],[])
+  console.log('PASS 21 independent association winners, 64 unique national entrants, dated draw, standalone and prior pack')
   const italian=await open('2026-07-01',['ITA.Supercup','ITA.1','ITA.Cup'])
-  assert(ed(italian,'ITA.Supercup').deferred)
-  assert.equal(ed(italian,'ITA.Supercup').fixtures.length,0)
+  const single=ed(italian,'ITA.Supercup')
+  assert.equal(single.fixtures.length,1)
+  const [decider]=single.fixtures
+  assert.deepEqual([decider.home,decider.away],['bfbd1dde8e9b89dbe4e9','83ec789fa7d1fea23a3b'])
+  assert(decider.publishedPairing&&!decider.publishedDate&&decider.neutral&&!decider.directKicks&&!decider.score)
+  const oldItaly=structuredClone(italian.packs)
+  delete oldItaly.find(p=>p.competition==='ITA.Supercup').rules.singleFinal2026
+  const saved=create(oldItaly,italian.seed,italian.settings,italian.options)
+  assert(ed(saved,'ITA.Supercup').deferred)
+  assert.equal(ed(saved,'ITA.Supercup').fixtures.length,0)
   assert.deepEqual(supercupField(['a','b'],'a','runner-up'),['a','b'])
   assert.deepEqual(supercupField(['a','b'],'a','cup-finalist','c'),['a','c'])
   assert.deepEqual(supercupField(['a','b'],'a','defer'),[])

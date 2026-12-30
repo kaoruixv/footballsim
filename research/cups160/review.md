@@ -2,7 +2,7 @@
 
 [Opening inventory](current.csv) · [Intake pins](README.md) · [CAF by stage](africa.md)
 
-The original 37 now include 32 implemented entries. [Northern Ireland’s Intermediate Cup](niIntermediate.md) resumes the verified January third round and archives the completed edition in July. [Estonia](estonia.md) joins the July start from the last 16. [Spain](spain160.md), [Malta](northFollowup.md) and [Hungary](eastReview.md) close three of the last ten. [Bosnia, Kosovo, Belarus, Kazakhstan, Northern Ireland and Luxembourg](shieldFollowup.md) add six supercups outside that list. See the [western review](westReview.md), [Asian follow-up](regionalFollowup.md) and [Americas and CAF review](regionsReview.md). July still lacks Cyprus’s division packs and the English National League Cup invitations.
+The original 37 now include 36 entries with a dedicated builder. [Northern Ireland’s Intermediate Cup](niIntermediate.md) resumes the verified January third round and archives the completed edition in July. [Estonia](estonia.md) joins the July start from the last 16. [Spain](spain160.md), [Malta](northFollowup.md) and [Hungary](eastReview.md) close three of the last ten. [Bosnia, Kosovo, Belarus, Kazakhstan, Northern Ireland and Luxembourg](shieldFollowup.md) add six supercups outside that list. See the [western review](westReview.md), [Asian follow-up](regionalFollowup.md) and [Americas and CAF review](regionsReview.md). July still lacks Cyprus’s division packs and the English National League Cup invitations.
 
 ## Cyprus
 
@@ -12,11 +12,7 @@ The original 37 now include 32 implemented entries. [Northern Ireland’s Interm
 
 | Registry ID and evidence | Outstanding evidence |
 |---|---|
-| [ENG.FAVase](https://www.thefa.com/competitions/fa-vase/more/round-dates) | Separate Step 5–6 and exempt entrant IDs required. FA Trophy admissions exclude the Vase. English Tier 10 stays closed. |
-| [FIN.RegionsCup](https://www-assets.palloliitto.fi/62562/1768387037-miesten-suomen-cup-ja-regions-cup-roots-saannot-2026.pdf#page=1) | The qualifying Suomen Cup losses need dated lower-division IDs and eligibility checks. |
-| [FIN.RootsCup](https://www-assets.palloliitto.fi/62562/1768387037-miesten-suomen-cup-ja-regions-cup-roots-saannot-2026.pdf#page=1) | The separate Roots admissions and elimination path need their own dated crosswalk. |
-| [GER.StateCups](https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/modus) | Require 21 state draws, association keys and the extra DFB-Pokal nominations. A national draw would change qualification. |
-| [NIR.JuniorCup](https://www.irishfa.com/news/2025/november/fonacab-craig-stanfield-junior-cup-fourth-round-draw) | January round of 32 lacks Belfast United, Connor and FC Antrim IDs. Dergview Reserves, Limavady United U21 and Crumlin Star II need distinct records. |
+| [GER.StateCups](https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/modus) | [Berlin and the 21 title records](runIn.md) now feed the July DFB field. Full prior rounds and new regional draws are still open. |
 
 ## Regional evidence
 
@@ -24,4 +20,4 @@ The original 37 now include 32 implemented entries. [Northern Ireland’s Interm
 - **Fiji.** [First leg](https://www.fijifootball.com.fj/rewa-take-first-leg-advantage-over-labasa/) and [decision](https://www.fbcnews.com.fj/sports/football/rewa-retain-cvc-title-after-goalless-draw-in-labasa/) establish Rewa’s February 1–0 aggregate win over Labasa, archived in July. No later draw until the Battle of the Giants winner and level-aggregate rules are available. Other district cups need independent draws.
 - **Venezuela.** [The May 30 award](https://ligafutve.org/la-supercopa-de-venezuela-llega-a-las-vitrinas-de-ucv/) closes July's Supercopa with Universidad Central as champion without a fixture. Future domestic doubles require a federation decision. January predates confirmation. Paraguay still needs 46 entrant identities. Earlier Americas simulations retain their own draw and result policies.
 - **CAF.** The national-stage payload at `codex/160-cups-caf` (37f099f4 and d6299e50), the subsequent July archive port and the combined access review supersede several of the initial identity holds. [National-stage notes](africa.md) distinguish completed records, ongoing draws and open admissions. July can replay historical brackets while later editions wait for declarations.
-- **Other regional holds.** The opening fields for Australia and Japan still have identity or qualifier gaps. Void draws in Iran and Iraq cannot supply cup winners. Existing South American and North American IDs count once, including events with later records that were unavailable on the opening date. See the [dated audit](README.md) for country-specific gaps.
+- **Other regional holds.** The [July Australia Cup](runIn.md) now has 32 entries. Japan still has prefectural and identity gaps. Void draws in Iran and Iraq cannot supply cup winners. Existing South American and North American IDs count once, including events with later records that were unavailable on the opening date. See the [dated audit](README.md) for country-specific gaps.

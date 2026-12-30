@@ -67,6 +67,12 @@ try {
         const rows=p.locator('.competition-pick .competition-logo');
         const catalogue=await p.locator('[data-competition]').evaluateAll(els=>els.map(el=>el.dataset.competition));
         assert.equal(catalogue.length,count);
+        for(const code of ['MAR.Cup','TAN.Cup','VIE.Supercup','HUN.AmateurCup','MLT.NationalCup','QAT.QatarCup','ESP.FederacionCup','BIH.Supercup','KOS.Supercup',...(start==='2026-01-01'?['HKG.LeagueCup','MAS.Supercup']:[])])assert(catalogue.includes(code),code);
+        if(start==='2026-07-01')assert(!catalogue.includes('MAR.1')&&!catalogue.includes('TAN.1'));
+        for(const code of ['ENG.FAVase','NIR.JuniorCup','GER.StateCups.BER','FIN.RegionsCup','FIN.RootsCup'])assert(catalogue.includes(code),code)
+        assert.equal(catalogue.filter(c=>c.startsWith('GER.StateCups.')).length,start==='2026-07-01'?21:1)
+        assert.equal(catalogue.includes('AUS.Cup'),start==='2026-07-01');
+        assert(!catalogue.some(code=>code.startsWith('ENG.10')));
         assert.equal(new Set(catalogue).size,count,'Competitive catalogue must not duplicate stable IDs');
         for(const code of [...expanded,'KSA.1','KSA.2','KSA.Supercup','KSA.Cup','KSA.3.1','KSA.3.2','BRA.1','BRA.2','BRA.3','UAE.1','QAT.1','THA.1','ALG.1','CAN.1','GHA.1','NGA.1','RSA.1','EGY.1','EGY.2','KOR.1','KOR.2','TUN.1','MEX.1','USA.1','USA.2','USA.3','USA.3.nextpro','USA.Cup','CAN.Cup','USA.USLCup','ARG.1','COL.1','CHI.1','URU.1','ECU.1','PAR.1','PER.1','BOL.1','VEN.1','NZL.1','NZL.Cup','ANG.1','RSA.LeagueCup','UAE.LeagueCup',...(start==='2026-07-01'?['NIR.3','CRO.3','CHN.1','CHN.2','CHN.3','KOR.3','KOR.4','KOR.K34Championship','JPN.4','JPN.LeagueCup','KOR.Cup','IRQ.1','IRQ.2','MDA.3','CZE.4.a','CZE.4.b','CZE.4.c','CZE.4.d','CZE.4.e','CZE.4.f','SVK.3.zapad','SVK.3.stred','SVK.3.vychod','PNG.1','JPN.1','JPN.2','JPN.3','FIJ.1','SOL.1','NCL.1','SUI.3','SUI.4.1','SUI.4.2','SUI.4.3']:['UAE.2','QAT.2','THA.2','MAR.1','MAR.2','TUN.1','TUN.2.a','TUN.2.b','ALG.2.ce','ALG.2.cw','RSA.2','JAM.1','TAN.1','IRN.1','IRN.2','IRQ.1','IRQ.2','EGY.LeagueCup','ALG.Cup'])])assert(catalogue.includes(code),'Missing expanded competition '+code);
         assert.equal(await rows.count(),catalogue.filter(code=>Object.hasOwn(logos,code)).length);

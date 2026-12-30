@@ -2,11 +2,9 @@
 
 1 January and 1 July 2026 on `cb7956da`. Cross-checked the dated core packs, feeder admission and the regional UEFA handoff. Its western entrant sheet contains six Scottish or Welsh competition codes. None of the three competitions below has a complete stable-ID draw packet there. The strongest partial candidates are Spain’s twelve direct entrants and Berlin’s four semifinalists.
 
-## ENG.FAVase · hold
+## ENG.FAVase · fourth round verified
 
-The [8 December 2025 FA draw notice](https://www.thefa.com/news/2025/dec/08/isuzu-fa-vase-fourth-round-proper-draw-20250812) confirms sixteen fourth-round ties scheduled for 17 January. The published count does not resolve a 32-club ID packet. Require every pairing and any outstanding third-round slots at the cutoff. The existing Trophy roster covers Step 1–4 membership. Reusing the Trophy field would admit the wrong clubs.
-
-The [26 June 2026 accepted and exempt lists](https://www.thefa.com/news/2026/jun/26/clubs-accepted-exemptions-mens-fa-cup-fa-youth-fa-trophy-fa-vase-2026-27) are in scope for July. The [first qualifying draws on 3 July](https://www.thefa.com/news/2026/jul/02/2026-27-early-round-cup-draws) fall after the anchor. Match the accepted and exempt lists separately to Step 5 and Step 6 senior IDs with dated cup admission, regional pots and byes. Keep Tier 10 closed. A database-only club can support a verified cup entrant. Neither the winners nor the finalists earn a continental place or automatic promotion. Hold both starts.
+[January field, late decisions and July archive](vase.md). Cup-only registrations keep Tier 10 closed. July 2026/27 awaits fresh pairings.
 
 ## ESP.FederacionCup · preliminary review superseded by the [national ledger](spain160.md)
 
@@ -16,10 +14,6 @@ The [RFEF national draw of 3 September 2025](https://rfef.es/es/noticias/definid
 
 Five clear name matches to July senior league IDs are Sestao River (`f8e4169332d9c31a3f24`), Terrassa FC (`48b73db22cc08e81d185`), Recreativo Huelva (`14684597b2081e10a764`), Orihuela (`168d58e7036617ba2643`), SD Compostela (`dd6e453e4f52168adc53`). Salamanca CF UDS requires an identity ruling against the July label UD Salamanca. Avoid the separate Unionistas ID. Six other direct slots lack a matching July playable name in this check (Leioa, Badalona, Atlético Saguntino, Motril, Dos Hermanas 1971 and UD San Fernando). The territorial phase, reserve restrictions and geographical draw still need verified joins. Transfer exactly the four national semifinalists into the **same season** Copa del Rey before its draw, without a second direct UEFA award. Hold activation until the 32 IDs and downstream positions are complete.
 
-## GER.StateCups · Berlin pilot candidate only
+## GER.StateCups · 21 July archives and Berlin January semifinals
 
-The [17 November 2025 BFV draw](https://www.berliner-fussball.de/mehr-als-fussball/news/ansicht/liveticker-zur-cosy-wasch-landespokalauslosung) lists two senior men’s semifinals as well as junior and reserve draws. The senior pairings resolve to Sparta Lichtenberg (`r3-GER.5-SV%20Sparta%20Lichtenberg%201911`) v BFC Dynamo Berlin (`82df7b112851aae81d52`), and VSG Altglienicke (`3d5b6cd073fa20faa891`) v Hertha Zehlendorf (`a442179aca2ab52ef280`). Sparta is a conditional feeder ID under `regionalPolicy`. The selected playable `GER.4.nord` source must populate `feederCatalogue`. The Berlin clubs’ own league is not that feeder activation key. The July pack labels and divisions have changed, so the four January IDs cannot form a new annual field.
-
-The [27 August 2025 DFB admission summary](https://www.dfb.de/news/faq-hier-ist-wehen-wiesbaden-gegen-bayern-live-im-tv-und-stream-zu-sehen/) and [DFB competition rules](https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/modus) reconcile 64 slots. Thirty-six Bundesliga and 2. Bundesliga clubs, four eligible 3. Liga sides, 21 association winners and three additional nominations. Bavaria, Lower Saxony and Westphalia held the three extra nominations in that edition. Re-evaluate the size-based award, district-specific selection and duplicate or ineligible replacement chain each year. An eligible state winner enters the following season’s DFB-Pokal. There is no independent European slot.
-
-Berlin is a feasible partial season after feeder wiring and dated venue and tiebreak verification. A separate Berlin edition needs an actual eligible feeder in standalone saves, stable association and district keys, and an eligible alternate on overlap. The existing `registryNationalCup` takes two pots of 32 and 32. It does not derive 21 district outcomes from a single nationwide competition. Hold the umbrella until the other twenty draws, all memberships and the three nomination routes are verified.
+[Official entrants, state results and DFB-Pokal admission](runIn.md). The national draw is independent of each state's matches.

@@ -1,7 +1,7 @@
 import {day, editionKey, warning, type Calendar} from './calendar'
 import {roundRobin, standings} from './formats'
 import {shuffle} from './match'
-import type {Edition, Row, Pack, Start} from './types'
+import type {Edition, Row, Pack, Start, Options} from './types'
 import type {RegistryField} from './registryRules'
 
 type Editions = Map<string, Edition>
@@ -53,6 +53,54 @@ export function scottishReservations(start:Start,packs:Pack[]) {
 
 // Pot pairs form three perfect matchings. A second cyclic shift gives
 // each club a different opponent on its return visit to the same pot.
+// SPFL 17 July 2025 roster. These are squad identities, never a new
+// season's waiver decisions. Only a dated, explicit field can select them.
+const challengeB:Record<string,{name:string;parent:string}>={
+  'a19352550e9ab43fe2b9':{name:'Aberdeen B',parent:'67f1d6f46b210053b196'},
+  '89d0081b57c1434adb00':{name:'Celtic B',parent:'954ba60632d0430aabb2'},
+  'fd2b5d0b1eac7335571f':{name:'Dundee B',parent:'824d4e4112a883ac1829'},
+  '159c7a46951288c41c77':{name:'Dundee United B',parent:'17a0b545941b004a675d'},
+  '1f6a6f4746151d65ce68':{name:'Heart of Midlothian B',parent:'b9706637d41b951bf990'},
+  'a22085f9df26dfad8199':{name:'Hibernian B',parent:'d3261f35fb89d48f20f9'},
+  '8d4ab90f096075efbd7b':{name:'Kilmarnock B',parent:'d6f0f5a3848600f6ef45'},
+  'd4d687663d1e175a6c86':{name:'Motherwell B',parent:'1e7f00f47b9068be7ab7'},
+  '877e2602e24f19590b1f':{name:'Rangers B',parent:'82e42107d39bc29bed9c'},
+  'c93a0ba909a18e360d3f':{name:'St Mirren B',parent:'97574ced5a60d3756c4b'},
+}
+const invited2026=new Set([
+  'bac98346179b2c488f19',
+  '801d5ab57e53753330ff',
+  'e4b3aefa2a432330ccf7',
+  'd92c8732aaf076152cc8',
+  'cdcf902418d7d2e209b1',
+  '3468ac637587d202aafd',
+  '3d35f29efbf6ac315c5d',
+  '415c4f70fdb3efe26ad8',
+  '38ffdf6319dce6441a0e',
+  '0dd1935dc17fe9661486',
+])
+
+export function registerScottishB(packs:Pack[],options:Options):Options{
+  if(!packs.some(p=>p.competition==='SCO.ChallengeCup'))return options
+  const requested=new Set<string>()
+  for(const [key,rules] of Object.entries(options.regulations??{})){
+    if(!key.startsWith('SCO.ChallengeCup/'))continue
+    const packet=rules.registryField
+    if(!packet?.source?.trim()||!packet.knownBy||packet.knownBy>packs[0].start)continue
+    for(const id of packet.groups[1]??[])if(Object.hasOwn(challengeB,id))requested.add(id)
+  }
+  if(!requested.size)return options
+  const reserve=[...options.reserve??[]],parents={...options.reserveParents}
+  const known=new Set([...packs.flatMap(p=>Object.keys(p.clubs)),...reserve.map(c=>c.id)])
+  for(const id of requested){
+    const {name,parent}=challengeB[id]
+    if(parents[id]&&parents[id]!==parent)continue
+    if(!known.has(id))reserve.push({id,name,association:'SCO',elo:null,estimate:1476})
+    parents[id]=parent
+  }
+  return {...options,reserve,reserveParents:parents}
+}
+
 function scottishLeague(cal:Calendar,e:Edition,year:number,current:Editions,declared?:RegistryField) {
   const members=(code:string)=>Object.keys(current.get(code)?.clubs??{})
   const [guests=[],colts=[]]=declared?.groups??[]
@@ -61,7 +109,9 @@ function scottishLeague(cal:Calendar,e:Edition,year:number,current:Editions,decl
   const pots=[members('SCO.3'),members('SCO.4'),guests,colts]
   const ids=pots.flat()
   const top=new Set(members('SCO.1'))
-  if(declared?.groups.length!==2||pots.some(g=>g.length!==10)||championship.length!==10||
+  const july=year===2026&&cal.input.start==='2026-07-01'
+  if((july&&guests.some(id=>!invited2026.has(id)))||declared?.groups.length!==2||
+    pots.some(g=>g.length!==10)||championship.length!==10||
     new Set([...championship,...ids]).size!==50||new Set(colts.map(id=>parents[id])).size!==10||
     colts.some(id=>!top.has(parents[id])||cal.clubs[id].association!=='SCO')||
     guests.some(id=>top.has(id)||parents[id]||cal.clubs[id].association!=='SCO')) {

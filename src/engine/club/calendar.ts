@@ -9,6 +9,7 @@ import {confirmedPro2027,pro2027} from './global/professional'
 import maltaOpening from './qualification-malta-opening.json'
 import {openingSeed} from './july'
 import {registryReservations} from './registryRules'
+import {nationalDraw,stateEntries,stateFallback} from './germanStates160'
 import {feederCatalogue} from './feederCatalogue'
 import {calibratedClub,usesCalibratedElo} from './eloCalibration'
 import { international, protectedDates } from './windows'
@@ -369,6 +370,9 @@ export class Calendar {
       for(const club of openingAccess.clubs)if(!this.clubs[club.id])register(club as Club)
     }
     for(const g of cafNational160Reservations(input.start,input.packs))for(const id of [g.home,g.away])this.occupied.add(g.date,id)
+    if(input.start==='2026-07-01'&&input.packs.some(p=>p.competition==='GER.Cup'&&p.rules?.dfbJuneDraw===true)){
+      for(const game of nationalDraw)for(const id of [game.home,game.away])this.occupied.add(game.date,id)
+    }
     for (const c of input.options.reserve ?? []) register(c)
     for(const [code,groups] of Object.entries(feederCatalogue(input))){
       const pools=code==='ROU.3'?[0,2,4,6].map(i=>[...groups[i],...groups[i+1]]):groups
@@ -378,6 +382,12 @@ export class Calendar {
         register(club)
         return club.id
       }))
+    }
+    // Standalone Landespokale also work with database-only parent leagues.
+    // Reuse live Oberliga membership and its seasonal estimate when available.
+    for(const p of input.packs){
+      if(!Object.hasOwn(stateEntries,p.competition)&&!(p.competition==='GER.Cup'&&p.rules?.dfbJuneDraw===true))continue
+      for(const club of stateFallback(p.competition,input.start))if(!this.clubs[club.id])register(club)
     }
   }
   add(e: Edition, id: string) {

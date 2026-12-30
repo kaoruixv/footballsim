@@ -36,6 +36,9 @@ import {reserveOwner,reserveRulesEnabled} from './reserveRules'
 import { allocations, federationPlayoffs, gibraltarPlayoff, splitPlayoffs, continentalPlayoffs, domesticAccess, hasChampionsPlace } from './access'
 import { cupDefinition } from './cups'
 import {registryCup,registryNationalCup,registryNorwayOpening} from './registryCups'
+import {finnishParents} from './finnish160'
+import {registerScottishB} from './europeanLeagueCups'
+import {juniorParents} from './irishJunior160'
 import {intermediateParents} from './irishIntermediate160'
 import {europeanShields} from './europeanShields'
 import {newDomesticCup,registryAcademies,registryRule} from './registryRules'
@@ -576,7 +579,7 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
           !(options.domesticPolicy && prior?.fixtures.some(f=>f.historicalUnknown))) continue
         const field = rule?.generated ? new Map([...leagues, ...(summers.get(y) ?? [])]) : leagues
         const native=isCafNational160(p.competition,start)?cafNational160(cal,p,y,field):registryRule(p.competition,start)?registryCup(cal,p,y,field,Object.hasOwn(europeanShields,p.competition)?priorEditions:previous,europeanEntrants):
-          p.competition==='NOR.Cup'?registryNorwayOpening(cal,p,y):registryNationalCup(cal,p,y)
+          p.competition==='NOR.Cup'?registryNorwayOpening(cal,p,y):registryNationalCup(cal,p,y,field)
         const transition=!native&&options.qualificationPolicy==='annex-v3'&&p.competition==='NOR.Cup'?norwayOpeningCup(cal,y,domesticOrder(start,options,history,y+1)):undefined
         const e = native??transition??(rule?.special ? specialCup(cal,p,y,field,previous,europeanEntrants) : rule ? definedCup(cal, p, y, field, rule, previous,europeanEntrants) :
           cup(cal, p.competition, p.title, y, leagues, first ? p : undefined, new Set(Object.values(routes).flat())))
@@ -657,6 +660,14 @@ export function create(packs: Pack[], seed: number, settings: Settings, options:
     if(packs.some(p=>p.competition==='NIR.IntermediateCup')){
       options={...options,reserveParents:{...options.reserveParents,...intermediateParents}}
     }
+    const parents={...options.reserveParents}
+    for(const pack of packs){
+      const links=pack.competition==='NIR.JuniorCup'?juniorParents:
+        pack.competition==='FIN.RegionsCup'||pack.competition==='FIN.RootsCup'?finnishParents:undefined
+      if(links)for(const id of Object.keys(pack.clubs))if(links[id])parents[id]=links[id]
+    }
+    if(Object.keys(parents).length)options={...options,reserveParents:parents}
+    options=registerScottishB(packs,options)
     const academies=registryAcademies(packs[0].start,packs)
     if(academies.length){
       // Stable, explicitly unrated academy identities; median League Two

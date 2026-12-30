@@ -259,6 +259,23 @@ export function regionalPlan(cal:Calendar,data:Regional,competition:Cup,year:num
       for(let i=0;i<2;i++)for(let j=0;j<counts[offset+i];j++)add(host,zone+(i?' preliminary':''))
     }
   }
+  // June 2026 Australian sporting route applies to 2027/28 only. Keep
+  // the existing national quota, higher-tier exclusions and licence pool.
+  // Never grant a federation side a licence based on its sporting result.
+  if(two&&year===2028&&cal.input.start==='2026-07-01'&&
+    cal.input.settings['AUS.Cup']&&cal.input.settings['AUS.Cup']!=='database-only'){
+    const cup=cal.editions.find(e=>e.competition==='AUS.Cup'&&e.season==='2026')
+    const winner=cup?.champion
+    const slot=plan.slots.find(s=>s.pool==='AUS.1'&&!s.stage.includes('preliminary'))
+    const pool=plan.pools.find(p=>p.id==='AUS.1')
+    if(slot&&pool&&cup&&winner&&pool.members.includes(winner)&&
+      !plan.excluded?.includes(winner)&&settledCup(cup,'2027-07-01',32)){
+      const members=[winner,...pool.members.filter(id=>id!==winner)]
+      pool.members=members
+      pool.settledOrder=members
+      slot.source='AUS.Cup/2026 sporting priority, subject to licensing and Elite exclusion'
+    }
+  }
   if(!caf&&year===2027&&!elite){
     // Promotion of a licensed titleholder can exhaust an association's
     // entire licence category. A vacancy then becomes a preliminary bye.

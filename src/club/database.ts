@@ -16,6 +16,11 @@ import {afcCupEntries} from '../engine/club/cups'
 import {cafCupEntries} from '../engine/club/specialCups'
 import {malaysiaEntrants} from '../engine/club/malaysiaCup'
 import {federationGuests} from '../engine/club/spanishFederation160'
+import {stateEntries,stateGuests} from '../engine/club/germanStates160'
+import {finnishGuests} from '../engine/club/finnish160'
+import {juniorGuests} from '../engine/club/irishJunior160'
+import {australiaGuests} from '../engine/club/australia160'
+import {vaseGuests} from '../engine/club/faVase160'
 import {intermediateGuests} from '../engine/club/irishIntermediate160'
 import {smallCupGuests} from '../engine/club/estoniaSmallCup'
 import {amateurArchiveClubs} from '../engine/club/amateurFinals160'
@@ -68,6 +73,11 @@ function generatedCup(start:Start, code:string):Pack | undefined {
   if (!entry) return;
   const {competition,season,title,tier,status}=entry;
   const clubs:Record<string,Club>=isCafNational160(code,start)?cafNational160Clubs(code,start):
+    Object.hasOwn(stateEntries,code)?stateGuests(code,start):
+    code==='FIN.RegionsCup'||code==='FIN.RootsCup'?finnishGuests(code,start):
+    code==='NIR.JuniorCup'?juniorGuests(start):
+    code==='AUS.Cup'?australiaGuests(start):
+    code==='ENG.FAVase'?vaseGuests(start):
     code==='NIR.IntermediateCup'?intermediateGuests():
     code==='EST.SmallCup'?smallCupGuests():
     code==='ESP.FederacionCup'?federationGuests(start):
@@ -77,7 +87,8 @@ function generatedCup(start:Start, code:string):Pack | undefined {
     code==='MAS.Cup'?malaysiaEntrants():
     code==='THA.Cup'||code==='THA.LeagueCup'?thaiCupEntrants(code==='THA.LeagueCup'):amateurArchiveClubs(code,start);
   return {competition,season,title,tier,status,start,releaseReady:false,
-    source:'simulation',rules:{},clubs,results:[],estimates:Object.fromEntries(Object.values(clubs).filter(c=>c.estimate!==undefined).map(c=>[c.id,c.estimate!])),details:[]};
+    source:'simulation',rules:start==='2026-07-01'&&code==='ITA.Supercup'?{singleFinal2026:true}:
+      start==='2026-07-01'&&code==='GER.Cup'?{dfbJuneDraw:true}:{},clubs,results:[],estimates:Object.fromEntries(Object.values(clubs).filter(c=>c.estimate!==undefined).map(c=>[c.id,c.estimate!])),details:[]};
 }
 
 // Only the selected, same-start packs may supply observations for clubs
@@ -140,7 +151,7 @@ export function validatePack(p:Pack, start:Start, code:string) {
     const expected=generatedCup(start,code);
     check(expected?.season===p.season && p.source==='simulation' && !p.results.length && !p.ties?.length && !p.standings &&
       Object.keys(p.clubs).length===Object.keys(expected.clubs).length &&
-      (!isCafNational160(code,start)&&code!=='NIR.IntermediateCup'&&code!=='EST.SmallCup'&&code!=='HUN.AmateurCup'&&code!=='MLT.NationalCup'&&code!=='ESP.FederacionCup'&&code!==ghanaCupCode&&code!==algeriaCupCode&&code!=='MAS.Cup'&&code!=='THA.Cup'&&code!=='THA.LeagueCup'||JSON.stringify(p.clubs)===JSON.stringify(expected.clubs)) &&
+      (!isCafNational160(code,start)&&!Object.hasOwn(stateEntries,code)&&code!=='FIN.RegionsCup'&&code!=='FIN.RootsCup'&&code!=='NIR.JuniorCup'&&code!=='AUS.Cup'&&code!=='ENG.FAVase'&&code!=='NIR.IntermediateCup'&&code!=='EST.SmallCup'&&code!=='HUN.AmateurCup'&&code!=='MLT.NationalCup'&&code!=='ESP.FederacionCup'&&code!==ghanaCupCode&&code!==algeriaCupCode&&code!=='MAS.Cup'&&code!=='THA.Cup'&&code!=='THA.LeagueCup'||JSON.stringify(p.clubs)===JSON.stringify(expected.clubs)) &&
       Object.entries(p.clubs).every(([id,c])=>expected.clubs[id]?.name===c.name&&expected.clubs[id]?.association===c.association&&c.elo===null&&p.estimates[id]===expected.estimates[id]));
   }
   if(isGlobal(code)){
@@ -405,7 +416,11 @@ export class ClubDatabase {
       const data = await this.json<Catalogue>(start,'index',version);
       check(data.start===start && data.competitions.every(e=>validCode(e.competition) && e.title && e.season)
         && new Set(data.competitions.map(e=>e.competition)).size===data.competitions.length);
-      return version===databaseVersion?{...data,associations:{...data.associations,...expansionAssociations(start)},competitions:data.competitions}:data;
+      if(version!==databaseVersion)return data;
+      // The July Throne Cup and Federation Cup have their own fields, even
+      // though neither host has a league pack at the later opening.
+      const cupHosts:Record<string,string>=start==='2026-07-01'?{AUS:'Australia',MAR:'Morocco',TAN:'Tanzania'}:{};
+      return {...data,associations:{...cupHosts,...data.associations,...expansionAssociations(start)}};
     });
   }
   async load(start:Start, settings:Settings, version=databaseVersion, opening:boolean|NonNullable<Pack['fixtureRevision']>=true) {

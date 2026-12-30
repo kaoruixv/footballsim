@@ -2,6 +2,11 @@
 // playable: runtime entries must have an explicit builder and data contract.
 import {westAsiaEntries,singaporeOpening} from './westAsia160'
 import {italianReservations} from './italianSerieCCup'
+import {stateEntries} from './germanStates160'
+import {finnishDates} from './finnish160'
+import {juniorDates} from './irishJunior160'
+import {australiaDates} from './australia160'
+import {vaseDates} from './faVase160'
 import {intermediateDates} from './irishIntermediate160'
 import {welshEntries,welshDates} from './welshSecondTier'
 import {singaporeEntries} from './singapore160'
@@ -32,6 +37,7 @@ export const originalRegistry:Record<string,Candidate>={
 }
 export const registryCompetitions:Record<string,Candidate>={
   ...originalRegistry,
+  ...stateEntries,
   'CYP.LowerCup':{title:'Cyprus Third Division and STOK Cup',calendar:'winter',from:['CYP.3','CYP.4'],category:'specialist'},
   'ESP.FederacionCup':{title:'Copa Federación',calendar:'winter',from:['ESP.1','ESP.2','ESP.3.1','ESP.3.2','ESP.4.1','ESP.4.2','ESP.4.3','ESP.4.4','ESP.4.5','ESP.Cup'],category:'specialist'},
   'NIR.IntermediateCup':{title:'McComb’s Coach Travel Intermediate Cup',calendar:'winter',from:['NIR.1','NIR.2','NIR.3'],category:'specialist'},
@@ -62,6 +68,11 @@ export const registryCompetitions:Record<string,Candidate>={
   'QAT.Cup':{title:'Amir Cup',calendar:'winter',from:['QAT.1','QAT.2'],category:'national'},
   'ITA.SerieCCup':{title:'Coppa Italia Serie C',calendar:'winter',from:['ITA.3.a','ITA.3.b','ITA.3.c','ITA.Cup'],category:'specialist'},
   'ENG.NationalLeagueCup':{title:'National League Cup',calendar:'winter',from:['ENG.1','ENG.5'],category:'specialist'},
+  'FIN.RegionsCup':{title:'Miesten Regions Cup',calendar:'summer',from:[],category:'specialist'},
+  'FIN.RootsCup':{title:'Miesten Roots Cup',calendar:'summer',from:[],category:'specialist'},
+  'NIR.JuniorCup':{title:'fonaCAB Craig Stanfield Junior Cup',calendar:'winter',from:['NIR.1','NIR.2','NIR.3'],category:'specialist'},
+  'AUS.Cup':{title:'Hahn Australia Cup',calendar:'summer',from:[],category:'national'},
+  'ENG.FAVase':{title:'Isuzu FA Vase',calendar:'winter',from:[],category:'specialist'},
   'ENG.FATrophy':{title:'FA Trophy',calendar:'winter',from:trophyDivisions,category:'specialist'},
 }
 export const newDomesticCup=(code:string)=>Object.hasOwn(registryCompetitions,code)&&!Object.hasOwn(originalRegistry,code)
@@ -86,6 +97,8 @@ function registryAvailable(code:string,start?:Start){
   if(code==='JOR.Cup'||code==='MAS.Cup'||code==='MAS.Supercup'||code.startsWith('SGP.'))return start!=='2026-07-01'
   if(code==='TUN.Supercup')return start==='2026-07-01'
   if(code==='UAE.Cup'||code==='QAT.Cup')return start!=='2026-07-01'
+  if(Object.hasOwn(stateEntries,code))return code==='GER.StateCups.BER'||start==='2026-07-01'
+  if(code==='AUS.Cup')return start==='2026-07-01'
   if(code==='BRA.Cup'||code.startsWith('CHN.'))return start!=='2026-01-01'
   return true
 }
@@ -103,10 +116,23 @@ export function registryEntries(start:Start){
 // The Calendar reserves already published fixtures before scheduling leagues.
 // No date is reserved for a draw where only pairings or groups were published.
 export function registryReservations(start:Start,packs:Pack[],nativeNorway=false){
-  return [...intermediateDates(start,packs.some(p=>p.competition==='NIR.IntermediateCup')),...welshDates(start,packs),...southeastDates(start,packs),...italianReservations(start,packs),...europeanShieldReservations(start,packs),...packs.flatMap(p=>shieldDates(p.competition,start)),...scottishReservations(start,packs),...packs.flatMap(p=>{
-    if(!registryCompetitions[p.competition]&&!(nativeNorway&&p.competition==='NOR.Cup'))return []
-    return (registryOpening(p.competition,start,p.season)?.matches??[]).filter((m):m is Pairing&{date:string}=>!!m.date&&m.date>=start)
-  })]
+  return [
+    ...finnishDates(start,packs.some(p=>p.competition==='FIN.RootsCup')),
+    ...australiaDates(start,packs.some(p=>p.competition==='AUS.Cup')),
+    ...juniorDates(start,packs.some(p=>p.competition==='NIR.JuniorCup')),
+    ...vaseDates(start,packs.some(p=>p.competition==='ENG.FAVase')),
+    ...intermediateDates(start,packs.some(p=>p.competition==='NIR.IntermediateCup')),
+    ...welshDates(start,packs),
+    ...southeastDates(start,packs),
+    ...italianReservations(start,packs),
+    ...europeanShieldReservations(start,packs),
+    ...packs.flatMap(p=>shieldDates(p.competition,start)),
+    ...scottishReservations(start,packs),
+    ...packs.flatMap(p=>{
+      if(!registryCompetitions[p.competition]&&!(nativeNorway&&p.competition==='NOR.Cup'))return []
+      return (registryOpening(p.competition,start,p.season)?.matches??[]).filter((m):m is Pairing&{date:string}=>!!m.date&&m.date>=start)
+    })
+  ]
 }
 export function registryAcademies(start:Start,packs:Pack[]){
   const efl=packs.some(p=>p.competition==='ENG.EFLTrophy')?registryOpening('ENG.EFLTrophy',start)?.academies??[]:[]

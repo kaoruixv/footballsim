@@ -1,3 +1,8 @@
+import {dfbCup,stateCup,stateEntries} from './germanStates160'
+import {finnishCup} from './finnish160'
+import {juniorCup, juniorArchive} from './irishJunior160'
+import {australiaCup} from './australia160'
+import {vaseArchive,vaseCup} from './faVase160'
 import {intermediateCup} from './irishIntermediate160'
 import {estoniaSmallCup} from './estoniaSmallCup'
 import {type Calendar,season,warning,editionKey,day} from './calendar'
@@ -244,6 +249,34 @@ function trophy(cal:Calendar,e:Edition,year:number,current:Editions){
 export function registryCup(cal:Calendar,p:Pack,year:number,current:Editions,prior:Editions,entries:Set<string>){
   const row=registryCompetitions[p.competition],label=row.calendar==='summer'?String(year):season(year)
   if(Object.hasOwn(europeanShields,p.competition))return europeanShield(cal,p,year,current,prior,entries)
+  if(p.competition==='NIR.JuniorCup'){
+    if(year===2026&&cal.input.start==='2026-07-01'){
+      juniorArchive(cal,cal.open(p.competition,p.title,'2025-26',[]))
+    }
+    const e=cal.open(p.competition,p.title,label,[])
+    return juniorCup(cal,e,year,current,fieldInput(cal,e))
+  }
+  if(Object.hasOwn(stateEntries,p.competition)){
+    if(year===2026&&cal.input.start==='2026-07-01'){
+      stateCup(cal,cal.open(p.competition,p.title,'2025-26',[]),2025)
+    }
+    return stateCup(cal,cal.open(p.competition,p.title,label,[]),year)
+  }
+  if(p.competition==='FIN.RegionsCup'||p.competition==='FIN.RootsCup'){
+    const e=cal.open(p.competition,p.title,label,[])
+    return finnishCup(cal,e,year,current,fieldInput(cal,e))
+  }
+  if(p.competition==='AUS.Cup'){
+    const e=cal.open(p.competition,p.title,label,[])
+    return australiaCup(cal,e,year,fieldInput(cal,e))
+  }
+  if(p.competition==='ENG.FAVase'){
+    if(year===2026&&cal.input.start==='2026-07-01'){
+      vaseArchive(cal,cal.open(p.competition,p.title,'2025-26',[]))
+    }
+    const e=cal.open(p.competition,p.title,label,[])
+    return vaseCup(cal,e,year,current,fieldInput(cal,e))
+  }
   if(p.competition==='NIR.IntermediateCup'||p.competition==='MLT.NationalCup'||p.competition==='HUN.AmateurCup'){
     const build=p.competition==='NIR.IntermediateCup'?intermediateCup:amateurFinals
     if(year===2026&&cal.input.start==='2026-07-01'){
@@ -282,6 +315,15 @@ export function registryCup(cal:Calendar,p:Pack,year:number,current:Editions,pri
   if(p.competition==='POR.LeagueCup')return portugal(cal,e,year)
   if(p.competition==='FIN.LeagueCup')return finland(cal,e,year,current,prior)
   if(p.competition==='ENG.EFLTrophy')return trophy(cal,e,year,current)
+  // Only newly built July packs record the May council decision. Older
+  // snapshots lack this marker and retain their original admission policy.
+  if(p.competition==='ITA.Supercup'&&year===2026&&cal.input.start==='2026-07-01'&&p.rules?.singleFinal2026===true){
+    const home='bfbd1dde8e9b89dbe4e9',away='83ec789fa7d1fea23a3b'
+    if(!valid(cal,[home,away],2))return defer(e,'Missing Italian double winner or Coppa Italia finalist.')
+    warning(e,'Inter and Lazio qualified for a single final. December window and neutral venue projected. Previous two-team extra-time rules applied.')
+    const match=cal.game(e,{home,away,stage:'final',date:'2026-12-20',tie:'final.1',leg:1,neutral:true,deciding:true,publishedPairing:true})
+    return finish(e,match.winner)
+  }
   return supercup(cal,e,year,current,prior)
 }
 
@@ -305,7 +347,10 @@ export function registryNorwayOpening(cal:Calendar,p:Pack,year:number):Edition|u
 
 // Explicit national-cup entrant packets: do not backfill a district/county
 // outcome with a club selected on strength. Only complete declared fields.
-export function registryNationalCup(cal:Calendar,p:Pack,year:number):Edition|undefined{
+export function registryNationalCup(cal:Calendar,p:Pack,year:number,current:Editions=new Map()):Edition|undefined{
+  if(p.competition==='GER.Cup'&&cal.input.start==='2026-07-01'&&year===2026&&p.rules?.dfbJuneDraw===true){
+    return dfbCup(cal,cal.open(p.competition,p.title,season(year),[]),current)
+  }
   if(cal.input.options.registryPolicy===undefined||!['GER.Cup','CRO.Cup'].includes(p.competition))return
   if(p.season===season(year)&&(p.results.length||p.opening||p.ties?.length))return
   if(p.competition==='GER.Cup'){

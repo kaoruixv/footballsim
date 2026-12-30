@@ -17,8 +17,8 @@ try {
   const options={domesticVersion:7,domesticPolicy:'selective-v9',eloPolicy:'half-year-v8',eligibilityPolicy:'final-parent-v1'}
   // Closed opening editions and outstanding invitation/title dependencies.
   const holds={
-    '2026-01-01':'BIH.Supercup QAT.QatarCup ALB.Supercup AND.Supercup BEL.Supercup CYP.Supercup GIB.PepeReyes ISR.Supercup KOR.Supercup MEX.Supercup POL.Supercup POR.Supercup ROU.Supercup SMR.Supercup'.split(' '),
-    '2026-07-01':'NIR.IntermediateCup ESP.FederacionCup EST.Supercup ISL.LeagueCupA ISL.Supercup LTU.Supercup LVA.Supercup SCO.ChallengeCup'.split(' '),
+    '2026-01-01':'FIN.RegionsCup FIN.RootsCup BIH.Supercup QAT.QatarCup ALB.Supercup AND.Supercup BEL.Supercup CYP.Supercup GIB.PepeReyes ISR.Supercup KOR.Supercup MEX.Supercup POL.Supercup POR.Supercup ROU.Supercup SMR.Supercup'.split(' '),
+    '2026-07-01':'NIR.JuniorCup ENG.FAVase NIR.IntermediateCup ESP.FederacionCup EST.Supercup ISL.LeagueCupA ISL.Supercup LTU.Supercup LVA.Supercup SCO.ChallengeCup'.split(' '),
   }
   for(const start of ['2026-01-01','2026-07-01']){
     const codes=[...(await db.index(start)).competitions,...generatedEntries(start,true)].map(c=>c.competition)
@@ -65,19 +65,138 @@ try {
     assert(!Object.keys(original.settings).includes('ISL.LeagueCupA'))
     if(start==='2026-01-01')assert(!codes.includes('EST.SmallCup'))
     const {newDomesticCup,registryEntries}=await server.ssrLoadModule('/src/engine/club/registryRules.ts')
-    const {settledCup,rollingOrder}=await server.ssrLoadModule('/src/engine/club/global/regional.ts')
+    const {settledCup,rollingOrder,regionalPlan}=await server.ssrLoadModule('/src/engine/club/global/regional.ts')
     const {brazilAccess}=await server.ssrLoadModule('/src/engine/club/global/south.ts')
     for(const {competition:code,season} of registryEntries(start).filter(p=>newDomesticCup(p.competition))){
       try{
         const s=await open([code])
         assert.equal(s.options.registryPolicy,'registry-v2')
         assert(!Object.keys(s.settings).some(key=>key.startsWith('ENG.10')))
-        assert(!codes.includes('ENG.FAVase'))
+        assert(codes.includes('ENG.FAVase'))
         assert(codes.includes(code))
         const listed=s.editions.filter(e=>e.competition===code)
-        const e=code==='NIR.IntermediateCup'?listed.find(e=>e.season===season):listed[0]
+        if(code==='SCO.ChallengeCup'&&start==='2026-07-01'){
+          // Synthetic registration exercises the admission path. It must not
+          // become the default field and a July 16 decision is too late.
+          const guests=[
+            'bac98346179b2c488f19',
+            '801d5ab57e53753330ff',
+            'e4b3aefa2a432330ccf7',
+            'd92c8732aaf076152cc8',
+            'cdcf902418d7d2e209b1',
+            '3468ac637587d202aafd',
+            '3d35f29efbf6ac315c5d',
+            '415c4f70fdb3efe26ad8',
+            '38ffdf6319dce6441a0e',
+            '0dd1935dc17fe9661486',
+          ]
+          const colts=[
+            'a19352550e9ab43fe2b9',
+            '89d0081b57c1434adb00',
+            'fd2b5d0b1eac7335571f',
+            '159c7a46951288c41c77',
+            '1f6a6f4746151d65ce68',
+            'a22085f9df26dfad8199',
+            '8d4ab90f096075efbd7b',
+            'd4d687663d1e175a6c86',
+            '877e2602e24f19590b1f',
+            'c93a0ba909a18e360d3f',
+          ]
+          assert(!s.options.reserve?.some(c=>colts.includes(c.id)))
+          const packet=(knownBy,guestsIn=guests)=>create(s.packs,61,s.settings,{...options,
+            regulations:{[code+'/'+season]:{registryField:{source:'QA only',knownBy,groups:[guestsIn,colts]}}}})
+          const accepted=packet('2026-06-30')
+          const league=accepted.editions.find(l=>l.competition===code&&l.season===season)
+          assert.equal(Object.keys(league.clubs).length,50)
+          assert.equal(new Set(colts.map(id=>accepted.options.reserveParents[id])).size,10)
+          assert(league.fixtures.length===120)
+          assert(packet('2026-07-16').editions.find(l=>l.competition===code&&l.season===season).deferred)
+          assert(packet('2026-06-30',guests.slice(1)).editions.find(l=>l.competition===code&&l.season===season).deferred)
+          clubEngine.validate(JSON.parse(JSON.stringify(accepted)),start,accepted.settings)
+        }
+        if(code.startsWith('GER.StateCups.')){
+          const previous=listed.find(l=>l.season==='2025-26')
+          if(start==='2026-01-01'){
+            assert.equal(code,'GER.StateCups.BER')
+            assert.equal(previous.fixtures.length,2)
+            assert(previous.fixtures.every(f=>f.publishedPairing&&!f.publishedDate&&!f.score))
+            const won=finish(s,code,season)
+            assert.equal(won.fixtures.length,3)
+            assert(won.fixtures.at(-1).neutral)
+          }else{
+            assert.equal(listed.length,2)
+            assert(previous.complete&&previous.champion&&previous.fixtures.length===1)
+            const f=previous.fixtures[0]
+            assert(f.source==='historical'&&f.date==='2026-05-23'&&f.winner===previous.champion)
+            assert(listed.find(l=>l.season===season).deferred)
+          }
+          clubEngine.validate(JSON.parse(JSON.stringify(s)),start,s.settings)
+          continue
+        }
+        const e=['NIR.JuniorCup','ENG.FAVase','NIR.IntermediateCup'].includes(code)?listed.find(e=>e.season===season):listed[0]
         assert(e,code)
         assert.equal(Boolean(e.deferred),holds[start].includes(code),code+' opening availability')
+        if(code==='FIN.RegionsCup'||code==='FIN.RootsCup'){
+          const roots=code==='FIN.RootsCup'
+          if(start==='2026-01-01'){
+            assert(e.deferred&&!e.fixtures.length&&!Object.keys(e.clubs).length)
+          }else{
+            assert.equal(Object.keys(e.clubs).length,8)
+            const history=e.fixtures.filter(f=>f.source==='historical')
+            assert.equal(history.length,roots?3:4)
+            assert(history.every(f=>f.date<start&&f.score&&f.directKicks))
+            assert.deepEqual(history.find(f=>f.score.kicks).score.kicks,roots?[3,1]:[4,3])
+            if(roots){
+              const live=e.fixtures.find(f=>!f.score)
+              assert(live.date==='2026-07-04'&&live.publishedDate&&live.publishedPairing)
+            }
+          }
+        }
+        if(code==='AUS.Cup'){
+          assert.equal(start,'2026-07-01')
+          assert.equal(Object.keys(e.clubs).length,32)
+          assert.equal(e.fixtures.length,16)
+          assert(e.fixtures.every(f=>f.publishedDate&&f.publishedPairing&&!f.score&&f.date>start&&f.date<='2026-07-30'))
+          assert(Object.values(e.clubs).every(c=>c.association==='AUS'&&!c.placeholder))
+        }
+        if(code==='NIR.JuniorCup'){
+          const archive=listed.find(l=>l.season==='2025-26')
+          const cup=s.packs.find(p=>p.competition===code)
+          assert.equal(Object.keys(cup.clubs).length,start==='2026-01-01'?31:32)
+          assert(Object.values(cup.clubs).every(c=>c.association==='NIR'&&c.elo===null&&!c.placeholder))
+          if(start==='2026-01-01'){
+            assert.equal(e.fixtures.length,15)
+            assert(e.fixtures.every(f=>f.date==='2026-01-03'&&f.publishedPairing&&f.publishedDate&&f.extraMinutes===20&&!f.score))
+            const held=apply(s,{type:'advance',through:'2026-05-15'})
+            const field=held.editions.find(l=>l.competition===code)
+            assert(field.deferred&&!field.champion&&field.fixtures.every(f=>f.score))
+            clubEngine.validate(JSON.parse(JSON.stringify(held)),start,held.settings)
+          }else{
+            assert.equal(archive.fixtures.length,29)
+            assert(archive.complete&&archive.fixtures.every(f=>f.source==='historical'))
+            assert.equal(archive.clubs[archive.champion].name,'Enniskillen Town United')
+            assert.deepEqual(archive.fixtures.at(-1).score,{hg:4,ag:0})
+          }
+          continue
+        }
+        if(code==='ENG.FAVase'){
+          const cup=s.packs.find(p=>p.competition===code)
+          assert(!cup.tier)
+          assert(Object.values(cup.clubs).every(c=>c.association==='ENG'&&c.elo===null&&!c.placeholder))
+          if(start==='2026-01-01'){
+            assert.equal(e.fixtures.length,16)
+            assert.equal(Object.keys(e.clubs).length,32)
+            assert.equal(Object.keys(cup.clubs).length,32)
+            assert(e.fixtures.every(f=>f.date==='2026-01-17'&&!f.score&&f.publishedPairing&&f.publishedDate&&f.directKicks))
+          }else{
+            const archive=listed.find(l=>l.season==='2025-26')
+            assert.equal(Object.keys(cup.clubs).length,2)
+            assert.equal(archive.fixtures.length,5)
+            assert(archive.complete&&archive.champion&&archive.fixtures.every(f=>f.source==='historical'))
+            assert.deepEqual(archive.fixtures.at(-1).score,{hg:0,ag:0,kicks:[4,2]})
+            assert.equal(archive.clubs[archive.champion].name,'AFC Stoneham')
+          }
+        }
         if(code==='NIR.IntermediateCup'){
           const jan=start==='2026-01-01'
           assert.equal(listed.length,jan?1:2)
@@ -260,6 +379,42 @@ try {
         // follow the match number regardless of rescheduling or same-day order.
         const byStage=stage=>done.fixtures.filter(f=>f.stage===stage)
           .sort((a,b)=>a.tie.localeCompare(b.tie,'en',{numeric:true})||a.leg-b.leg)
+        if(code==='FIN.RegionsCup'||code==='FIN.RootsCup'){
+          assert.deepEqual(['QF','SF','final'].map(stage=>byStage(stage).length),[4,2,1])
+          const [a,b,c,d]=byStage('QF')
+          assert.deepEqual(byStage('SF').map(f=>[f.home,f.away]),[[a.winner,b.winner],[c.winner,d.winner]])
+          assert(done.fixtures.every(f=>f.deciding&&!!f.directKicks===(f.stage==='QF'||code==='FIN.RootsCup')))
+          assert(byStage('final')[0].neutral&&!done.movements.length)
+        }
+        if(code==='AUS.Cup'){
+          assert.deepEqual(['R32','R16','QF','SF','final'].map(stage=>byStage(stage).length),[16,8,4,2,1])
+          const pros=new Set([4,5,6,8,9,11,12,13,14,15].map(i=>byStage('R32')[i].away))
+          assert(done.fixtures.every(f=>f.deciding&&!f.directKicks&&f.leg===1))
+          assert.equal(done.fixtures.filter(f=>f.neutral).length,1)
+          assert(byStage('final')[0].neutral)
+          assert(done.fixtures.every(f=>f.neutral||!pros.has(f.home)||pros.has(f.away)))
+          const winner=done.champion
+          const eligible=[...Object.keys(done.clubs).filter(id=>id!==winner).slice(0,9),winner]
+          const regional={pools:{AUS:eligible},nominationPools:[],allocation:{East:{AUS:[1,1,1,0,0,0]}}}
+          const plan=(cup,mode='background')=>regionalPlan({editions:[cup],input:{start,settings:{[code]:mode},packs:s.packs}},
+            regional,'AFC.two',2028)
+          assert.equal(plan(done).pools[0].settledOrder[0],winner)
+          assert.equal(plan(done).slots.length,1)
+          assert.equal(plan({...done,complete:false}).pools[0].settledOrder,undefined)
+          assert.equal(plan(done,'database-only').pools[0].settledOrder,undefined)
+          assert.equal(plan({...done,fixtures:done.fixtures.slice(1)}).pools[0].settledOrder,undefined)
+          assert.equal(eligible.at(-1),winner,'Never mutate the shared licensing pool')
+        }
+        if(code==='ENG.FAVase'){
+          assert.deepEqual(['R32','R16','QF','SF','final'].map(stage=>byStage(stage).length),[16,8,4,4,1])
+          for(const first of byStage('SF').filter(f=>f.leg===1)){
+            const back=byStage('SF').find(f=>f.firstLeg===first.id)
+            assert(!first.deciding&&back.deciding&&back.directKicks&&!back.awayGoalsRule)
+            assert.deepEqual([first.home,first.away],[back.away,back.home])
+          }
+          assert(done.fixtures.filter(f=>f.stage!=='SF').every(f=>f.directKicks&&f.leg===1&&!!f.neutral===(f.stage==='final')))
+          assert(!done.movements.length&&!done.fixtures.some(f=>f.score.regulation))
+        }
         if(code==='NIR.IntermediateCup'){
           assert.equal(done.fixtures.length,31)
           assert.deepEqual(['R32','R16','QF','SF','final'].map(stage=>byStage(stage).length),[16,8,4,2,1])
@@ -510,14 +665,15 @@ try {
       }catch(err){console.error('FAIL',start,code,err.stack?.split('\n').slice(0,4));process.exitCode=1}
     }
     const additions=start==='2026-01-01'?['CYP.LowerCup','VIE.Cup','VIE.Supercup']:['VIE.Supercup','FIJ.Supercup','VEN.SuperCup']
-    if(start==='2026-07-01')additions.push('LUX.Supercup','EST.SmallCup')
-    additions.push('NIR.IntermediateCup','NIR.CharityShield','BLR.Supercup','KAZ.Supercup','BIH.Supercup','KOS.Supercup','ESP.FederacionCup','MLT.NationalCup','HUN.AmateurCup','QAT.QatarCup')
+    if(start==='2026-07-01')additions.push('AUS.Cup','LUX.Supercup','EST.SmallCup')
+    additions.push('FIN.RegionsCup','FIN.RootsCup','NIR.JuniorCup','ENG.FAVase','NIR.IntermediateCup','NIR.CharityShield','BLR.Supercup','KAZ.Supercup','BIH.Supercup','KOS.Supercup','ESP.FederacionCup','MLT.NationalCup','HUN.AmateurCup','QAT.QatarCup')
     if(start==='2026-01-01')additions.push('HKG.LeagueCup','MAS.Supercup')
+    additions.push(...codes.filter(c=>c.startsWith('GER.StateCups.')))
     const rolled=await resume(additions)
     for(const code of additions){
       const editions=rolled.editions.filter(e=>e.competition===code)
       assert(editions.length>1,code+' missing rollover')
-      if(code==='EST.SmallCup'||code==='NIR.IntermediateCup')assert(editions.slice(1).every(e=>e.deferred&&!e.fixtures.length))
+      if(['FIN.RegionsCup','FIN.RootsCup'].includes(code)||code.startsWith('GER.StateCups.')||code==='AUS.Cup'||code==='NIR.JuniorCup'||code==='ENG.FAVase'||code==='EST.SmallCup'||code==='NIR.IntermediateCup')assert(editions.slice(1).every(e=>e.deferred&&!e.fixtures.length))
       for(const cup of editions.slice(1)){
         assert(!cup.fixtures.some(f=>f.source==='historical'),code+' archive leakage')
         if(cup.deferred)assert(!cup.champion&&!cup.fixtures.length&&cup.warnings.length)
