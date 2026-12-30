@@ -1,0 +1,24 @@
+[
+  {
+    "id": "a1e904077432cb8961ab",
+    "name": "Platense",
+    "path": "research/artwork160/world/a1e904077432cb8961ab.png",
+    "source": "https://www.ligaprofesional.ar/wp-content/uploads/2025/06/PLA-Clubes-2.png",
+    "sourcePage": "https://www.ligaprofesional.ar/clubes/platense/",
+    "author": "Liga Profesional de Fútbol de AFA (club mark)",
+    "rights": "Official league/competition display; publication rights unresolved (advisory).",
+    "sha256": "bd4eea130ce31af6f7013c42a35a619ce25b321ee7f461421bfaa0e287766df4",
+    "identityEvidence": "Named club crest on official club profile page."
+  },
+  {
+    "id": "fe5dc00a4da05537d698",
+    "name": "Barracas Central",
+    "path": "research/artwork160/world/fe5dc00a4da05537d698.png",
+    "source": "https://www.ligaprofesional.ar/wp-content/uploads/2024/06/BAR-escudo.png",
+    "sourcePage": "https://www.ligaprofesional.ar/clubes/barracas-central",
+    "author": "Liga Profesional de Fútbol de AFA (club mark)",
+    "rights": "Official league/competition display; publication rights unresolved (advisory).",
+    "sha256": "6f00f3e5606c973bb9329fd14c637491187188efe6655720a30dc1e1a1fd49b5",
+    "identityEvidence": "Named club crest on official club profile page."
+  }
+]

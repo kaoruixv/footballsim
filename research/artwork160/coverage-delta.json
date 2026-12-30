@@ -1,0 +1,14 @@
+{
+  "playable": {
+    "beforeUnique": 2172,
+    "afterUnique": 2086,
+    "beforeRows": 4013,
+    "afterRows": 3788
+  },
+  "feederOnly": {
+    "beforeUnique": 789,
+    "afterUnique": 783,
+    "beforeRows": 931,
+    "afterRows": 919
+  }
+}

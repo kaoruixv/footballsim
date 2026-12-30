@@ -1,0 +1,87 @@
+{
+  "gitHead": "36060b5814cbd9c7b63806f5e10209fb57d6dcc3",
+  "anchors": {
+    "2026-01-01": {
+      "playable": {
+        "competitions": 483,
+        "completeCompetitions": 177,
+        "openingMembershipCompetitions": 322,
+        "otherScope": 161,
+        "clubAppearances": 5664,
+        "coveredAppearances": 3627,
+        "missingAppearances": 2037,
+        "previewOnlyAppearances": 97,
+        "identityReviewFlags": 9,
+        "brokenExplicitPaths": 0,
+        "brokenAliases": 0,
+        "brokenReservePaths": 0,
+        "loadErrors": 0,
+        "distinctClubIds": 5056,
+        "distinctCovered": 3316,
+        "distinctMissing": 1740,
+        "distinctInconsistent": 0
+      },
+      "feederOnly": {
+        "competitions": 55,
+        "completeCompetitions": 0,
+        "openingMembershipCompetitions": 55,
+        "otherScope": 0,
+        "clubAppearances": 681,
+        "coveredAppearances": 0,
+        "missingAppearances": 681,
+        "previewOnlyAppearances": 0,
+        "identityReviewFlags": 0,
+        "brokenExplicitPaths": 0,
+        "brokenAliases": 0,
+        "brokenReservePaths": 0,
+        "loadErrors": 0,
+        "distinctClubIds": 681,
+        "distinctCovered": 0,
+        "distinctMissing": 681,
+        "distinctInconsistent": 0
+      }
+    },
+    "2026-07-01": {
+      "playable": {
+        "competitions": 425,
+        "completeCompetitions": 143,
+        "openingMembershipCompetitions": 272,
+        "otherScope": 153,
+        "clubAppearances": 5174,
+        "coveredAppearances": 3198,
+        "missingAppearances": 1976,
+        "previewOnlyAppearances": 126,
+        "identityReviewFlags": 8,
+        "brokenExplicitPaths": 0,
+        "brokenAliases": 0,
+        "brokenReservePaths": 0,
+        "loadErrors": 0,
+        "distinctClubIds": 4494,
+        "distinctCovered": 2871,
+        "distinctMissing": 1623,
+        "distinctInconsistent": 0
+      },
+      "feederOnly": {
+        "competitions": 20,
+        "completeCompetitions": 0,
+        "openingMembershipCompetitions": 20,
+        "otherScope": 0,
+        "clubAppearances": 259,
+        "coveredAppearances": 9,
+        "missingAppearances": 250,
+        "previewOnlyAppearances": 0,
+        "identityReviewFlags": 0,
+        "brokenExplicitPaths": 0,
+        "brokenAliases": 0,
+        "brokenReservePaths": 0,
+        "loadErrors": 0,
+        "distinctClubIds": 259,
+        "distinctCovered": 9,
+        "distinctMissing": 250,
+        "distinctInconsistent": 0
+      }
+    }
+  },
+  "reportedIssues": 4944,
+  "globalCandidatePoolIssueIdsPerAnchor": 2672
+}

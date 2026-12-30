@@ -1,0 +1,46 @@
+[
+  {
+    "id": "ac49b93f7a4fafda8e06",
+    "name": "KTS Weszło",
+    "path": "research/artwork160/uefa/ac49b93f7a4fafda8e06.png",
+    "source": "https://mksmazovia.com/wp-content/uploads/2023/01/weszlo.png",
+    "sourcePage": "https://mksmazovia.com/",
+    "author": "Club emblem; author not disclosed",
+    "rights": "Unknown; publication rights unresolved",
+    "sha256": "535a0b5c0601cd1c4b6626746ca7225261fe24da1f19b73bbd8fe5791cf5d800",
+    "identityEvidence": "Official MKS Mazovia III liga table labeled WESZŁO Warszawa with linked crest; image inspected visually."
+  },
+  {
+    "id": "d965a5e5a6b625eafbb1",
+    "name": "Pelikan Łowicz",
+    "path": "research/artwork160/uefa/d965a5e5a6b625eafbb1.png",
+    "source": "https://mksmazovia.com/wp-content/uploads/herby/pelikan_lowicz.png",
+    "sourcePage": "https://mksmazovia.com/",
+    "author": "Club emblem; author not disclosed",
+    "rights": "Unknown; publication rights unresolved",
+    "sha256": "67f164c67504d3423adae3c2db3a5e90c4c1c5e424c9583ec6ed3470aff5418d",
+    "identityEvidence": "Official MKS Mazovia III liga table labeled PELIKAN Łowicz with linked crest; image inspected visually."
+  },
+  {
+    "id": "19393bafa274260ba4af",
+    "name": "Polonia Lidzbark Warmiński",
+    "path": "research/artwork160/uefa/19393bafa274260ba4af.png",
+    "source": "https://mksmazovia.com/wp-content/uploads/2026/07/polonia-lw.png",
+    "sourcePage": "https://mksmazovia.com/",
+    "author": "Club emblem; author not disclosed",
+    "rights": "Unknown; publication rights unresolved",
+    "sha256": "eea2bd2a71138eedc6bcf77a953ddc3240fde7a61b007f25e3c6e35ee3a23b95",
+    "identityEvidence": "Official MKS Mazovia III liga table labeled POLONIA Lidzbark Warm. with linked crest; image inspected visually."
+  },
+  {
+    "id": "242f0957633ce5cd5f74",
+    "name": "Mazovia Mińsk Mazowiecki",
+    "path": "research/artwork160/uefa/242f0957633ce5cd5f74.png",
+    "source": "https://mksmazovia.com/wp-content/uploads/herby/mazovia.png",
+    "sourcePage": "https://mksmazovia.com/",
+    "author": "Club emblem; author not disclosed",
+    "rights": "Unknown; publication rights unresolved",
+    "sha256": "d30f96899282519ec3fea7ba6ab482a1b2346014b55bee575e6b3bf7f1f185e6",
+    "identityEvidence": "Official MKS Mazovia III liga table labeled MAZOVIA Mińsk Mazowiecki with linked crest; image inspected visually."
+  }
+]

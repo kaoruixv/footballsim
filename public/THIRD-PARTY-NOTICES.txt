@@ -1442,3 +1442,475 @@ west-SUI-e3193352d581802dbf9c — FC Thalwil — Seeklogo green crossed reed cre
 https://images.seeklogo.com/logo-png/26/1/fc-thalwil-logo-png_seeklogo-266768.png
 https://seeklogo.com/vector-logo/266768/fc-thalwil
 Seeklogo green crossed reed crest corroborated by official club statutes https://www.fcthalwil.ch/fileadmin/user_upload/Dokumente/Statuten_2016.pdf
+
+1.6.0 additional club identification artwork (provenance and unresolved rights review advisory):
+
+005fdd99270eb9334daf — Athletico Paranaense — Athletico Paranaense — Commons PD-textlogo assessment. Identification only. Trademark and territory review by integration owner before distribution.
+https://commons.wikimedia.org/wiki/File:Club_Athletico_Paranaense_logo.svg
+https://commons.wikimedia.org/wiki/File:Club_Athletico_Paranaense_logo.svg
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+044d51448877f319f48b — Cúcuta Deportivo — Cúcuta Deportivo — Commons PD-textlogo assessment. Identification only. Trademark and territory review by integration owner before distribution.
+https://commons.wikimedia.org/wiki/File:Escudo_del_C%C3%BAcuta_Deportivo.svg
+https://commons.wikimedia.org/wiki/File:Escudo_del_C%C3%BAcuta_Deportivo.svg
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+0dcfddf5cb7e7233f783 — Monterey Bay FC — Monterey Bay FC — Commons PD-textlogo assessment. Identification only. Trademark and territory review by integration owner before distribution.
+https://commons.wikimedia.org/wiki/File:Monterey_Bay_Football_Club_logo.svg
+https://commons.wikimedia.org/wiki/File:Monterey_Bay_Football_Club_logo.svg
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+2dff0b839fad40cb2e73 — Técnico Universitario — Técnico Universitario — Commons PD-textlogo assessment. Identification only. Trademark and territory review by integration owner before distribution.
+https://commons.wikimedia.org/wiki/File:T%C3%A9cnico_Universitario.png
+https://commons.wikimedia.org/wiki/File:T%C3%A9cnico_Universitario.png
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+3206b00e5866a9406d19 — Peñarol — Peñarol — Commons PD-textlogo assessment. Identification only. Trademark and territory review by integration owner before distribution.
+https://commons.wikimedia.org/wiki/File:Escudo_del_Club_Atl%C3%A9tico_Pe%C3%B1arol.svg
+https://commons.wikimedia.org/wiki/File:Escudo_del_Club_Atl%C3%A9tico_Pe%C3%B1arol.svg
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+3799236a99f62d577798 — Bahia — Bahia — Commons PD-textlogo assessment. Identification only. Trademark and territory review by integration owner before distribution.
+https://commons.wikimedia.org/wiki/File:Esporte_Clube_Bahia_logo.svg
+https://commons.wikimedia.org/wiki/File:Esporte_Clube_Bahia_logo.svg
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+41f22779823ae8a00ccd — Internacional — Internacional — Commons PD-textlogo assessment. Identification only. Trademark and territory review by integration owner before distribution.
+https://commons.wikimedia.org/wiki/File:Escudo_do_Sport_Club_Internacional.svg
+https://commons.wikimedia.org/wiki/File:Escudo_do_Sport_Club_Internacional.svg
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+42293ecb3c77566b6aa2 — Emelec — Emelec — Commons PD-textlogo assessment. Identification only. Trademark and territory review by integration owner before distribution.
+https://commons.wikimedia.org/wiki/File:EscudoCSEmelec.png
+https://commons.wikimedia.org/wiki/File:EscudoCSEmelec.png
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+442693119ab9a49f92c5 — Juventud de Las Piedras — Juventud de Las Piedras — Commons PD-textlogo assessment. Identification only. Trademark and territory review by integration owner before distribution.
+https://commons.wikimedia.org/wiki/File:Juventud_de_Las_Piedras.png
+https://commons.wikimedia.org/wiki/File:Juventud_de_Las_Piedras.png
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+4c6de2b1fb967609a31d — Vitória — Vitória — Commons PD-textlogo assessment. Identification only. Trademark and territory review by integration owner before distribution.
+https://commons.wikimedia.org/wiki/File:Esporte_Clube_Vit%C3%B3ria_%282024%29.svg
+https://commons.wikimedia.org/wiki/File:Esporte_Clube_Vit%C3%B3ria_%282024%29.svg
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+501599b15ed4cdfaea6b — Fluminense — Fluminense — Commons PD-textlogo assessment. Identification only. Trademark and territory review by integration owner before distribution.
+https://commons.wikimedia.org/wiki/File:Fluminense_FC_escudo.png
+https://commons.wikimedia.org/wiki/File:Fluminense_FC_escudo.png
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+52005608aaade299e11b — Sporting Club Jacksonville — Sporting Club Jacksonville — Commons PD-textlogo assessment. Identification only. Trademark and territory review by integration owner before distribution.
+https://commons.wikimedia.org/wiki/File:Sporting_Club_Jacksonville_logo.svg
+https://commons.wikimedia.org/wiki/File:Sporting_Club_Jacksonville_logo.svg
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+58983897af9054affa74 — América de Cali — América de Cali — Commons PD-textlogo assessment. Identification only. Trademark and territory review by integration owner before distribution.
+https://commons.wikimedia.org/wiki/File:Escudo_Am%C3%A9rica_de_Cali_2019.png
+https://commons.wikimedia.org/wiki/File:Escudo_Am%C3%A9rica_de_Cali_2019.png
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+6ad51ed861141f572f92 — Liverpool FC (Montevideo) — Liverpool FC (Montevideo) — Commons PD-textlogo assessment. Identification only. Trademark and territory review by integration owner before distribution.
+https://commons.wikimedia.org/wiki/File:Escudo-Liverpool.png
+https://commons.wikimedia.org/wiki/File:Escudo-Liverpool.png
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+6b0c551da59ff3433378 — Grêmio — Grêmio — Commons PD-textlogo assessment. Identification only. Trademark and territory review by integration owner before distribution.
+https://commons.wikimedia.org/wiki/File:Gremio_logo.svg
+https://commons.wikimedia.org/wiki/File:Gremio_logo.svg
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+7c3f0e154fe123f59a6b — Universidad Católica (Ecuador) — Universidad Católica (Ecuador) — Commons PD-textlogo assessment. Identification only. Trademark and territory review by integration owner before distribution.
+https://commons.wikimedia.org/wiki/File:Club_Deportivo_Universidad_Cat%C3%B3lica_del_Ecuador_Logo.svg
+https://commons.wikimedia.org/wiki/File:Club_Deportivo_Universidad_Cat%C3%B3lica_del_Ecuador_Logo.svg
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+82ff9d1ae95f28e3145e — Boston River — Boston River — Commons PD-textlogo assessment. Identification only. Trademark and territory review by integration owner before distribution.
+https://commons.wikimedia.org/wiki/File:Escudo_Boston_River.png
+https://commons.wikimedia.org/wiki/File:Escudo_Boston_River.png
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+af1fe375697b89b944a2 — Los Angeles FC — Los Angeles FC — Commons PD-textlogo assessment. Identification only. Trademark and territory review by integration owner before distribution.
+https://commons.wikimedia.org/wiki/File:Los_Angeles_Football_Club.svg
+https://commons.wikimedia.org/wiki/File:Los_Angeles_Football_Club.svg
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+b21912edc381db75be60 — Argentinos Juniors — Argentinos Juniors — Commons PD-textlogo assessment. Identification only. Trademark and territory review by integration owner before distribution.
+https://commons.wikimedia.org/wiki/File:Escudo_de_la_Asociaci%C3%B3n_Atl%C3%A9tica_Argentinos_Juniors.svg
+https://commons.wikimedia.org/wiki/File:Escudo_de_la_Asociaci%C3%B3n_Atl%C3%A9tica_Argentinos_Juniors.svg
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+c9f9dafbc9af83d8ab5b — Universidad de Chile — Universidad de Chile — Commons PD-textlogo assessment. Identification only. Trademark and territory review by integration owner before distribution.
+https://commons.wikimedia.org/wiki/File:Logo_Universidad_de_Chile.svg
+https://commons.wikimedia.org/wiki/File:Logo_Universidad_de_Chile.svg
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+cd8a78043d6784c2a07a — Cruz Azul — Cruz Azul — Commons PD-textlogo assessment. Identification only. Trademark and territory review by integration owner before distribution.
+https://commons.wikimedia.org/wiki/File:Club_de_F%C3%BAtbol_Cruz_Azul_logo.svg
+https://commons.wikimedia.org/wiki/File:Club_de_F%C3%BAtbol_Cruz_Azul_logo.svg
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+e5721dc984a25fc2e95f — Sporting Cristal — Sporting Cristal — Commons PD-textlogo assessment. Identification only. Trademark and territory review by integration owner before distribution.
+https://commons.wikimedia.org/wiki/File:Escudo_del_Club_Sporting_Cristal.svg
+https://commons.wikimedia.org/wiki/File:Escudo_del_Club_Sporting_Cristal.svg
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+e59227e87e9701411914 — San Lorenzo — San Lorenzo — Commons PD-textlogo assessment. Identification only. Trademark and territory review by integration owner before distribution.
+https://commons.wikimedia.org/wiki/File:Escudo_Sportivo_San_Lorenzo.png
+https://commons.wikimedia.org/wiki/File:Escudo_Sportivo_San_Lorenzo.png
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+f2cbacdf3461a58f5043 — Minnesota United FC 2 — Minnesota United FC 2 — Commons PD-textlogo assessment. Identification only. Trademark and territory review by integration owner before distribution.
+https://commons.wikimedia.org/wiki/File:Minnesota_United_2_logo.png
+https://commons.wikimedia.org/wiki/File:Minnesota_United_2_logo.png
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+fb1d3c361090fe9d8a95 — Junior FC — Junior FC — Commons PD-textlogo assessment. Identification only. Trademark and territory review by integration owner before distribution.
+https://commons.wikimedia.org/wiki/File:Junior_Barranquilla_logo.svg
+https://commons.wikimedia.org/wiki/File:Junior_Barranquilla_logo.svg
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+60cb2396776442161af9 — Dubai City — Dubai City Football Club — Commons PD-textlogo — https://commons.wikimedia.org/wiki/Template:PD-textlogo; Official DCFC mark sourced from former official club website; current club identity verified, same edition-specific 2026 art not established. Prior database private review only; Commons PD-textlogo separately rechecked. Do not treat as proof of unchanged mark or trademark grant.
+https://commons.wikimedia.org/wiki/File:DCFC%2BLogo.jpg
+https://commons.wikimedia.org/wiki/File:DCFC%2BLogo.jpg
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+40fb212a4db9bf200ec5 — Ferroviária — Ferroviária (SP) (club identity; credit on source page) — commons_simple. Private identification only pending rights and trademark review. Live canonical Commons PD-textlogo/simple geometry tag, indexed direct identity and exact local PNG bytes checked; visually clear simple crest in local montage. Public domain tag is not an owner territory/trademark clearance. Local preview only.
+https://commons.wikimedia.org/wiki/File:Escudo_Associa%C3%A7%C3%A3o_Ferrovi%C3%A1ria_de_Esportes.png
+https://commons.wikimedia.org/wiki/File:Escudo_Associa%C3%A7%C3%A3o_Ferrovi%C3%A1ria_de_Esportes.png
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+e52deef55fafc8121910 — Defensa y Justicia — Defensa y Justicia (club identity; credit on source page) — commons_simple. Private identification only pending rights and trademark review. Live canonical Commons PD-textlogo/simple geometry tag, indexed direct identity and exact local PNG bytes checked; visually clear simple crest in local montage. Public domain tag is not an owner territory/trademark clearance. Local preview only.
+https://commons.wikimedia.org/wiki/File:Defensa_y_Justicia_2014.png
+https://commons.wikimedia.org/wiki/File:Defensa_y_Justicia_2014.png
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+c100eb4adb34e9ac1e2f — Newell’s Old Boys — Newell’s Old Boys (club identity; credit on source page) — commons_simple. Private identification only pending rights and trademark review. Live canonical Commons PD-textlogo/simple geometry tag, indexed direct identity and exact local PNG bytes checked; visually clear simple crest in local montage. Public domain tag is not an owner territory/trademark clearance. Local preview only.
+https://commons.wikimedia.org/wiki/File:Newell%27s_Old_Boys_Escudo.png
+https://commons.wikimedia.org/wiki/File:Newell%27s_Old_Boys_Escudo.png
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+5979cf57ce4b7180df39 — Vélez Sarsfield — Vélez Sarsfield (club identity; credit on source page) — commons_simple. Private identification only pending rights and trademark review. Live canonical Commons PD-textlogo/simple geometry tag, indexed direct identity and exact local PNG bytes checked; visually clear simple crest in local montage. Public domain tag is not an owner territory/trademark clearance. Local preview only.
+https://commons.wikimedia.org/wiki/File:Escudo_V%C3%A9lez_Sarsfield.png
+https://commons.wikimedia.org/wiki/File:Escudo_V%C3%A9lez_Sarsfield.png
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+9381102dd52447bfcb24 — Juventude — Juventude (club identity; credit on source page) — commons_simple. Private identification only pending rights and trademark review. Live canonical Commons PD-textlogo/simple geometry tag, indexed direct identity and exact local PNG bytes checked; visually clear simple crest in local montage. Public domain tag is not an owner territory/trademark clearance. Local preview only.
+https://commons.wikimedia.org/wiki/File:Juventude_crest.png
+https://commons.wikimedia.org/wiki/File:Juventude_crest.png
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+9d6562aa120f4e489dac — Mirassol — Mirassol (club identity; credit on source page) — commons_simple. Private identification only pending rights and trademark review. Live canonical Commons PD-textlogo/simple geometry tag, indexed direct identity and exact local PNG bytes checked; visually clear simple crest in local montage. Public domain tag is not an owner territory/trademark clearance. Local preview only.
+https://commons.wikimedia.org/wiki/File:Mirassol_FC_escudo.jpg
+https://commons.wikimedia.org/wiki/File:Mirassol_FC_escudo.jpg
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+8cc1beae53925e1261a5 — Levski (Karlovo) — FK Levski Karlovo — Commons PD-textlogo assessment; identification-only local preview, trademark/territory and dated-mark review required before publication. 2024 club identity in Bulgarian clubs directory; 2026 continuity not independently visually confirmed
+https://commons.wikimedia.org/wiki/File%3AFK_Levski_Karlovo_%28logo%29.svg
+https://commons.wikimedia.org/wiki/File%3AFK_Levski_Karlovo_%28logo%29.svg
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+de23a04fd7982d58da93 — CS Cartaginés — Club Sport Cartaginés Deportiva S.A. — Commons PD-textlogo — https://commons.wikimedia.org/wiki/Template:PD-textlogo; Existing regional record confirms Commons PD-textlogo; visual inspection of cached PNG confirms simple mark and club identity. No claim of current edition continuity beyond recorded source and stable memberships. Distribution/trademark and jurisdiction review required. Do not copy alias to reserve team without separate identity evidence.
+https://commons.wikimedia.org/wiki/File%3AEscudo_del_Club_Sport_Cartagin%C3%A9s.svg
+https://commons.wikimedia.org/wiki/File%3AEscudo_del_Club_Sport_Cartagin%C3%A9s.svg
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+e09cdf190f105b2a9d31 — Deportivo Saprissa — Deportivo Saprissa. Vectorized by TicoTico — Commons PD-textlogo — https://commons.wikimedia.org/wiki/Template:PD-textlogo; Existing regional record confirms Commons PD-textlogo; visual inspection of cached PNG confirms simple mark and club identity. No claim of current edition continuity beyond recorded source and stable memberships. Distribution/trademark and jurisdiction review required. Do not copy alias to reserve team without separate identity evidence.
+https://commons.wikimedia.org/wiki/File%3AEscudo_Saprissa_2012.svg
+https://commons.wikimedia.org/wiki/File%3AEscudo_Saprissa_2012.svg
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+836e34b2a397def141bb — LD Alajuelense — Liga Deportiva Alajuelense — Commons PD-textlogo — https://commons.wikimedia.org/wiki/Template:PD-textlogo; Existing regional record confirms Commons PD-textlogo; visual inspection of cached PNG confirms simple mark and club identity. No claim of current edition continuity beyond recorded source and stable memberships. Distribution/trademark and jurisdiction review required. Do not copy alias to reserve team without separate identity evidence.
+https://commons.wikimedia.org/wiki/File%3AEscudo_de_la_Liga_Deportiva_Alajuelense.png
+https://commons.wikimedia.org/wiki/File%3AEscudo_de_la_Liga_Deportiva_Alajuelense.png
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+1167f7bf8cc55cc39bd3 — Atlante — Atlante FC — Commons PD-textlogo — https://commons.wikimedia.org/wiki/Template:PD-textlogo; Existing regional record confirms Commons PD-textlogo; visual inspection of cached PNG confirms simple mark and club identity. No claim of current edition continuity beyond recorded source and stable memberships. Distribution/trademark and jurisdiction review required. Do not copy alias to reserve team without separate identity evidence.
+https://commons.wikimedia.org/wiki/File%3AAtlante_FC_2022_Logo.svg
+https://commons.wikimedia.org/wiki/File%3AAtlante_FC_2022_Logo.svg
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+300cd47e690b46dccef2 — Atlas FC — pescudo — Commons PD-textlogo — https://commons.wikimedia.org/wiki/Template:PD-textlogo; Existing regional record confirms Commons PD-textlogo; visual inspection of cached PNG confirms simple mark and club identity. No claim of current edition continuity beyond recorded source and stable memberships. Distribution/trademark and jurisdiction review required. Do not copy alias to reserve team without separate identity evidence.
+https://commons.wikimedia.org/wiki/File%3AF%C3%BAtbol_Club_Atlas.svg
+https://commons.wikimedia.org/wiki/File%3AF%C3%BAtbol_Club_Atlas.svg
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+67da91d5491b6ea2d4f4 — Chicago Fire FC — Matthew Wolff / Chicago Fire FC — Commons PD-textlogo — https://commons.wikimedia.org/wiki/Template:PD-textlogo; Existing regional record confirms Commons PD-textlogo; visual inspection of cached PNG confirms simple mark and club identity. No claim of current edition continuity beyond recorded source and stable memberships. Distribution/trademark and jurisdiction review required. Do not copy alias to reserve team without separate identity evidence.
+https://commons.wikimedia.org/wiki/File%3ACHI_Logo-2021.svg
+https://commons.wikimedia.org/wiki/File%3ACHI_Logo-2021.svg
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+8c6c641a84fa0b8df2e8 — Columbus Crew — Columbus Crew — Commons PD-textlogo — https://commons.wikimedia.org/wiki/Template:PD-textlogo; Existing regional record confirms Commons PD-textlogo; visual inspection of cached PNG confirms simple mark and club identity. No claim of current edition continuity beyond recorded source and stable memberships. Distribution/trademark and jurisdiction review required. Do not copy alias to reserve team without separate identity evidence.
+https://commons.wikimedia.org/wiki/File%3AColumbus_Crew_logo_2021.svg
+https://commons.wikimedia.org/wiki/File%3AColumbus_Crew_logo_2021.svg
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+46d3f05a93858ff68ab5 — New England Revolution — New England Revolution — Commons PD-textlogo — https://commons.wikimedia.org/wiki/Template:PD-textlogo; Existing regional record confirms Commons PD-textlogo; visual inspection of cached PNG confirms simple mark and club identity. No claim of current edition continuity beyond recorded source and stable memberships. Distribution/trademark and jurisdiction review required. Do not copy alias to reserve team without separate identity evidence.
+https://commons.wikimedia.org/wiki/File%3ALogo_of_New_England_Revolution_%282021%29.svg
+https://commons.wikimedia.org/wiki/File%3ALogo_of_New_England_Revolution_%282021%29.svg
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+6559659147656b9e139d — Portland Timbers — Portland Timbers — Commons PD-textlogo — https://commons.wikimedia.org/wiki/Template:PD-textlogo; Existing regional record confirms Commons PD-textlogo; visual inspection of cached PNG confirms simple mark and club identity. No claim of current edition continuity beyond recorded source and stable memberships. Distribution/trademark and jurisdiction review required. Do not copy alias to reserve team without separate identity evidence.
+https://commons.wikimedia.org/wiki/File%3APortland_Timbers_logo.svg
+https://commons.wikimedia.org/wiki/File%3APortland_Timbers_logo.svg
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+255875516d6d71835364 — Tampa Bay Rowdies — Tampa Bay Rowdies — Commons PD-textlogo — https://commons.wikimedia.org/wiki/Template:PD-textlogo; Existing regional record confirms Commons PD-textlogo; visual inspection of cached PNG confirms simple mark and club identity. No claim of current edition continuity beyond recorded source and stable memberships. Distribution/trademark and jurisdiction review required. Do not copy alias to reserve team without separate identity evidence.
+https://commons.wikimedia.org/wiki/File%3ATampa_Bay_Rowdies_logo_%28with_Tampa_Bay%2C_two_gold_stars%29.svg
+https://commons.wikimedia.org/wiki/File%3ATampa_Bay_Rowdies_logo_%28with_Tampa_Bay%2C_two_gold_stars%29.svg
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+b9f5a4343e3205d857bb — Cuiabá (MT) — Cuiabá (MT) — Commons PD-textlogo assessment; identification-only private local preview, trademark/territory/edition review required; no grant of publication rights.
+https://commons.wikimedia.org/wiki/File:Cuiab%C3%A1_EC_crest.png
+https://commons.wikimedia.org/wiki/File:Cuiab%C3%A1_EC_crest.png
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+0455a37c7de94a3f5623 — Náutico (PE) — Náutico (PE) — Commons PD-textlogo assessment; identification-only private local preview, trademark/territory/edition review required; no grant of publication rights.
+https://commons.wikimedia.org/wiki/File:Clube_N%C3%A1utico_Capibaribe_%282010%29.svg
+https://commons.wikimedia.org/wiki/File:Clube_N%C3%A1utico_Capibaribe_%282010%29.svg
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+555d7bac5435a34066ee — Santos FC — Santos FC — Commons PD-textlogo assessment; identification-only private local preview, trademark/territory/edition review required; no grant of publication rights.
+https://commons.wikimedia.org/wiki/File:Santos_Logo.png
+https://commons.wikimedia.org/wiki/File:Santos_Logo.png
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+1368d27f32426a69d9dc — São Bernardo (SP) — São Bernardo (SP) — Commons PD-textlogo assessment; identification-only private local preview, trademark/territory/edition review required; no grant of publication rights.
+https://commons.wikimedia.org/wiki/File:S%C3%A3o_Bernardo_FC_2020_crest.png
+https://commons.wikimedia.org/wiki/File:S%C3%A3o_Bernardo_FC_2020_crest.png
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+5dc0275f12c641521f26 — São Paulo — São Paulo — Commons PD-textlogo assessment; identification-only private local preview, trademark/territory/edition review required; no grant of publication rights.
+https://commons.wikimedia.org/wiki/File:Bra_sp_sao-paulo_2006oficial.png
+https://commons.wikimedia.org/wiki/File:Bra_sp_sao-paulo_2006oficial.png
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+c86fd0fd96b9813f35a2 — CF Montréal — CF Montréal — Commons PD-textlogo assessment; identification-only private local preview, trademark/territory/edition review required; no grant of publication rights.
+https://commons.wikimedia.org/wiki/File%3ALogo_of_CF_Montreal_2023.svg
+https://commons.wikimedia.org/wiki/File%3ALogo_of_CF_Montreal_2023.svg
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+e5f910c13b23049bb342 — Vancouver Whitecaps FC — Adam Whitecaps — Creative Commons Attribution-ShareAlike 4.0 International (https://creativecommons.org/licenses/by-sa/4.0/); Adam Whitecaps, Wikimedia Commons, VRT ticket #2025100710010017. Resized/raster PNG derivation; credit source and indicate changes. Public distribution still pending trademark/territory review and license compliance.
+https://commons.wikimedia.org/wiki/File%3AVAN_Logo_PRI_FC_RGB_2160x2160.png
+https://commons.wikimedia.org/wiki/File%3AVAN_Logo_PRI_FC_RGB_2160x2160.png
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+8a9a1e4a62af29e8432e — Deportivo Toluca FC — Deportivo Toluca Fútbol Club S.A. de C.V. — Commons PD-textlogo assessment; identification-only private local preview, trademark/territory/edition review required; no grant of publication rights.
+https://commons.wikimedia.org/wiki/File%3AClub_Toluca_Logo.svg
+https://commons.wikimedia.org/wiki/File%3AClub_Toluca_Logo.svg
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+af5f799c0e012ceabb4f — North Texas SC — North Texas SC — Commons PD-textlogo assessment; identification-only private local preview, trademark/territory/edition review required; no grant of publication rights.
+https://commons.wikimedia.org/wiki/File%3ANorth_Texas_SC_logo.svg
+https://commons.wikimedia.org/wiki/File%3ANorth_Texas_SC_logo.svg
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+82c6169d5b896e551047 — FC Schaffhausen — FC Schaffhausen (mark; artwork author not established) — Commons PD-textlogo assessment; trademark warning present; Identifying mark only, private local preview, copyright/trademark/territory and dated-mark review required before publication. Source availability/free download not a publication grant.
+https://commons.wikimedia.org/wiki/File:Fc_Schaffhausen.svg
+https://commons.wikimedia.org/wiki/File:Fc_Schaffhausen.svg
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+12fad0999647738dcd10 — Ituano — Club emblem rights holder; source recorded in I1 registry (artist unverified) — commons_simple. Private identification only pending rights and trademark review.
+https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Escudo_Oficial_do_Ituano_Futebol_Clube.svg/250px-Escudo_Oficial_do_Ituano_Futebol_Clube.svg.png
+https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Escudo_Oficial_do_Ituano_Futebol_Clube.svg/250px-Escudo_Oficial_do_Ituano_Futebol_Clube.svg.png
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+2906dad719431ca1742e — Inter de Limeira — Club emblem rights holder; source recorded in I1 registry (artist unverified) — commons_simple. Private identification only pending rights and trademark review.
+https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Inter_de_Limeira.svg/250px-Inter_de_Limeira.svg.png
+https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Inter_de_Limeira.svg/250px-Inter_de_Limeira.svg.png
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+2a60cf09c9690cc5e606 — Maringá — Club emblem rights holder; source recorded in I1 registry (artist unverified) — commons_simple. Private identification only pending rights and trademark review.
+https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Escudo_do_Maring%C3%A1_FC_2026.png/250px-Escudo_do_Maring%C3%A1_FC_2026.png
+https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Escudo_do_Maring%C3%A1_FC_2026.png/250px-Escudo_do_Maring%C3%A1_FC_2026.png
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+2f0c4ae1713a16c4f17f — Barra — Club emblem rights holder; source recorded in I1 registry (artist unverified) — commons_simple. Private identification only pending rights and trademark review.
+https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Barra_FC_2021_crest.png/250px-Barra_FC_2021_crest.png
+https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Barra_FC_2021_crest.png/250px-Barra_FC_2021_crest.png
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+5efd9afba9d374c4bcad — Racing Casablanca — Club emblem rights holder; source recorded in I1 registry (artist unverified) — CC0-1.0. Private identification only pending rights and trademark review.
+https://upload.wikimedia.org/wikipedia/commons/3/38/Racing_de_Casablanca_%28logo%29.png
+https://upload.wikimedia.org/wikipedia/commons/3/38/Racing_de_Casablanca_%28logo%29.png
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+a4e46fc8cf51b5a0ee36 — Volta Redonda — Club emblem rights holder; source recorded in I1 registry (artist unverified) — commons_simple. Private identification only pending rights and trademark review.
+https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Escudo_Oficial_do_Volta_Redonda_Futebol_Clube.png/250px-Escudo_Oficial_do_Volta_Redonda_Futebol_Clube.png
+https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Escudo_Oficial_do_Volta_Redonda_Futebol_Clube.png/250px-Escudo_Oficial_do_Volta_Redonda_Futebol_Clube.png
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+f235aaca72a88e9187f0 — FC Nelson — Club emblem rights holder; source recorded in I1 registry (artist unverified) — CC0-1.0. Private identification only pending rights and trademark review.
+https://upload.wikimedia.org/wikipedia/commons/1/12/FC-Nelson-Logo-%282011-Present%29.jpg
+https://upload.wikimedia.org/wikipedia/commons/1/12/FC-Nelson-Logo-%282011-Present%29.jpg
+Previously verified exact ID and source; original bytes SHA match pinned 1.5.2/continental source. Prior internal rights-review hold revised to advisory based on recorded Commons copyright status; explicit source/identity holds preserved.
+
+b7ff490c6bb8353d8c1b — Deal Town — Deal Town FC — Official club/league identification artwork; no public software redistribution licence established. Private local preview only; public rights and territory clearance required.
+https://www.dealtownfc.co.uk/
+https://www.dealtownfc.co.uk/
+Previously verified exact ID and official club/league/federation source; original bytes SHA match pinned source. No specific source restrictions documented in provenance; old internal pending-review gate revised to advisory. No redistribution clearance claimed.
+
+054ceaeaf3383ad83161 — Blyth Town — Blyth Town FC / Northern Premier League provider — Official club/league identification artwork; no public software redistribution licence established. Private local preview only; public rights and territory clearance required.
+https://www.thenpl.co.uk/clubs/blyth-town
+https://www.thenpl.co.uk/clubs/blyth-town
+Previously verified exact ID and official club/league/federation source; original bytes SHA match pinned source. No specific source restrictions documented in provenance; old internal pending-review gate revised to advisory. No redistribution clearance claimed.
+
+f0f85653d3469db3dcb0 — Beith Juniors — Beith Juniors FC / Scottish Lowland Football League provider — Official Scottish Lowland Football League club artwork, current club profile and named fixture. Public redistribution licence not established; local identification preview only, rights and territory clearance required.
+https://slfl.co.uk/clubs/beith-juniors/
+https://slfl.co.uk/clubs/beith-juniors/
+Previously verified exact ID and official club/league/federation source; original bytes SHA match pinned source. No specific source restrictions documented in provenance; old internal pending-review gate revised to advisory. No redistribution clearance claimed.
+
+d5eef9032e3ee8510516 — Dalbeattie Star — Dalbeattie Star FC / Scottish Lowland Football League provider — Official Scottish Lowland Football League club artwork, current club profile and named fixture. Public redistribution licence not established; local identification preview only, rights and territory clearance required.
+https://slfl.co.uk/clubs/dalbeattie-star/
+https://slfl.co.uk/clubs/dalbeattie-star/
+Previously verified exact ID and official club/league/federation source; original bytes SHA match pinned source. No specific source restrictions documented in provenance; old internal pending-review gate revised to advisory. No redistribution clearance claimed.
+
+591ae4a1771b30f6920f — Largs Thistle — Largs Thistle FC / Scottish Lowland Football League provider — Official Scottish Lowland Football League club artwork, current club profile and named fixture. Public redistribution licence not established; local identification preview only, rights and territory clearance required.
+https://slfl.co.uk/clubs/largs-thistle/
+https://slfl.co.uk/clubs/largs-thistle/
+Previously verified exact ID and official club/league/federation source; original bytes SHA match pinned source. No specific source restrictions documented in provenance; old internal pending-review gate revised to advisory. No redistribution clearance claimed.
+
+e7bb7f63ebc9e28f34ed — Renfrew — Renfrew FC / Scottish Lowland Football League provider — Official Scottish Lowland Football League club artwork, current club profile and named fixture. Public redistribution licence not established; local identification preview only, rights and territory clearance required.
+https://slfl.co.uk/clubs/renfrew/
+https://slfl.co.uk/clubs/renfrew/
+Previously verified exact ID and official club/league/federation source; original bytes SHA match pinned source. No specific source restrictions documented in provenance; old internal pending-review gate revised to advisory. No redistribution clearance claimed.
+
+67e9138e514f7b759c2b — Troon — Troon FC / Scottish Lowland Football League provider — Official Scottish Lowland Football League club artwork, current club profile and named fixture. Public redistribution licence not established; local identification preview only, rights and territory clearance required.
+https://slfl.co.uk/clubs/troon/
+https://slfl.co.uk/clubs/troon/
+Previously verified exact ID and official club/league/federation source; original bytes SHA match pinned source. No specific source restrictions documented in provenance; old internal pending-review gate revised to advisory. No redistribution clearance claimed.
+
+1a2934b92b82c27eea6a — Pacific FC — Pacific FC (via Canada Soccer) — Official football authority source; club mark identification-only local preview, publication rights and trademark clearance unresolved. Resized to 256 px from retrieved PNG.
+https://www.canadasoccer.com/championship/canChamp/2025/
+https://www.canadasoccer.com/championship/canChamp/2025/
+Previously verified exact ID and official club/league/federation source; original bytes SHA match pinned source. No specific source restrictions documented in provenance; old internal pending-review gate revised to advisory. No redistribution clearance claimed.
+
+9354fc1aa32379b93a44 — Vancouver FC — Vancouver FC (via Canada Soccer) — Official football authority source; club mark identification-only local preview, publication rights and trademark clearance unresolved. Resized to 256 px from retrieved PNG.
+https://www.canadasoccer.com/championship/canChamp/2025/
+https://www.canadasoccer.com/championship/canChamp/2025/
+Previously verified exact ID and official club/league/federation source; original bytes SHA match pinned source. No specific source restrictions documented in provenance; old internal pending-review gate revised to advisory. No redistribution clearance claimed.
+
+e5ec3394c2ecf1db20c7 — Cavalry FC — Cavalry FC (via Canada Soccer) — Official football authority source; club mark identification-only local preview, publication rights and trademark clearance unresolved. Resized to 256 px from retrieved PNG.
+https://www.canadasoccer.com/championship/canChamp/2025/
+https://www.canadasoccer.com/championship/canChamp/2025/
+Previously verified exact ID and official club/league/federation source; original bytes SHA match pinned source. No specific source restrictions documented in provenance; old internal pending-review gate revised to advisory. No redistribution clearance claimed.
+
+2ad8378b585a026a32c6 — Forge FC — Forge FC (via Canada Soccer) — Official football authority source; club mark identification-only local preview, publication rights and trademark clearance unresolved. Resized to 256 px from retrieved PNG.
+https://www.canadasoccer.com/championship/canChamp/2025/
+https://www.canadasoccer.com/championship/canChamp/2025/
+Previously verified exact ID and official club/league/federation source; original bytes SHA match pinned source. No specific source restrictions documented in provenance; old internal pending-review gate revised to advisory. No redistribution clearance claimed.
+
+eaa23cf05b4914dcff91 — Inter Toronto FC — Inter Toronto FC (via Canada Soccer) — Official football authority source; club mark identification-only local preview, publication rights and trademark clearance unresolved. Resized to 256 px from retrieved PNG.
+https://www.canadasoccer.com/championship/canChamp/2025/
+https://www.canadasoccer.com/championship/canChamp/2025/
+Previously verified exact ID and official club/league/federation source; original bytes SHA match pinned source. No specific source restrictions documented in provenance; old internal pending-review gate revised to advisory. No redistribution clearance claimed.
+
+e242437062255090fa9f — Atlético Ottawa — Atlético Ottawa (via Canada Soccer) — Official football authority source; club mark identification-only local preview, publication rights and trademark clearance unresolved. Resized to 256 px from retrieved PNG.
+https://www.canadasoccer.com/championship/canChamp/2025/
+https://www.canadasoccer.com/championship/canChamp/2025/
+Previously verified exact ID and official club/league/federation source; original bytes SHA match pinned source. No specific source restrictions documented in provenance; old internal pending-review gate revised to advisory. No redistribution clearance claimed.
+
+663cdbe54125817dc3ba — HFX Wanderers FC — HFX Wanderers FC (via Canada Soccer) — Official football authority source; club mark identification-only local preview, publication rights and trademark clearance unresolved. Resized to 256 px from retrieved PNG.
+https://www.canadasoccer.com/championship/canChamp/2025/
+https://www.canadasoccer.com/championship/canChamp/2025/
+Previously verified exact ID and official club/league/federation source; original bytes SHA match pinned source. No specific source restrictions documented in provenance; old internal pending-review gate revised to advisory. No redistribution clearance claimed.
+
+928c8204d199e32167d3 — FC Supra du Québec — FC Supra du Québec (via Canadian Premier League) — Official football authority source; club mark identification-only local preview, publication rights and trademark clearance unresolved. Resized to 256 px from retrieved PNG.
+https://www.cplsoccer.com/account/favourite-team
+https://www.cplsoccer.com/account/favourite-team
+Previously verified exact ID and official club/league/federation source; original bytes SHA match pinned source. No specific source restrictions documented in provenance; old internal pending-review gate revised to advisory. No redistribution clearance claimed.
+
+d823ff4d200254bb2d85 — Harborough — Actual club artwork, supplied by official club or league website; rights holder not independently established. — Official identification artwork; no redistribution licence established. Private local preview only; public rights and territory clearance required.
+https://harboroughtownfc.org/club/about
+https://harboroughtownfc.org/club/about
+Previously verified exact ID and official club/league/federation source; original bytes SHA match pinned source. No specific source restrictions documented in provenance; old internal pending-review gate revised to advisory. No redistribution clearance claimed.
+
+74f1b28c548cff6d4fea — Dunipace — Actual club artwork, supplied by official club or league website; rights holder not independently established. — Official identification artwork; no redistribution licence established. Private local preview only; public rights and territory clearance required.
+https://slfl.co.uk/clubs/dunipace/
+https://slfl.co.uk/clubs/dunipace/
+Previously verified exact ID and official club/league/federation source; original bytes SHA match pinned source. No specific source restrictions documented in provenance; old internal pending-review gate revised to advisory. No redistribution clearance claimed.
+
+14a9ab91661953274e1e — Bromsgrove — Actual club artwork, supplied by official club or league website; rights holder not independently established. — Official identification artwork; no redistribution licence established. Private local preview only; public rights and territory clearance required.
+https://bromsgrovesporting.co.uk/
+https://bromsgrovesporting.co.uk/
+Previously verified exact ID and official club/league/federation source; original bytes SHA match pinned source. No specific source restrictions documented in provenance; old internal pending-review gate revised to advisory. No redistribution clearance claimed.
+
+9af238f03a814a4f906a — Bideford — Actual club artwork, supplied by official club or league website; rights holder not independently established. — Official identification artwork; no redistribution licence established. Private local preview only; public rights and territory clearance required.
+https://www.pitchero.com/clubs/bidefordafc/
+https://www.pitchero.com/clubs/bidefordafc/
+Previously verified exact ID and official club/league/federation source; original bytes SHA match pinned source. No specific source restrictions documented in provenance; old internal pending-review gate revised to advisory. No redistribution clearance claimed.
+
+7e33dfe7227b7aaede64 — Bath — Actual club artwork, supplied by official club or league website; rights holder not independently established. — Official identification artwork; no redistribution licence established. Private local preview only; public rights and territory clearance required.
+https://www.bathcity.com/
+https://www.bathcity.com/
+Previously verified exact ID and official club/league/federation source; original bytes SHA match pinned source. No specific source restrictions documented in provenance; old internal pending-review gate revised to advisory. No redistribution clearance claimed.
+
+b8991a371af29a614b83 — Chichester — Actual club artwork, supplied by official club or league website; rights holder not independently established. — Official identification artwork; no redistribution licence established. Private local preview only; public rights and territory clearance required.
+https://chichestercityfc.co.uk/
+https://chichestercityfc.co.uk/
+Previously verified exact ID and official club/league/federation source; original bytes SHA match pinned source. No specific source restrictions documented in provenance; old internal pending-review gate revised to advisory. No redistribution clearance claimed.
+
+0bf42655593b53271b5d — Bashley — Actual club artwork, supplied by official club or league website; rights holder not independently established. — Official identification artwork; no redistribution licence established. Private local preview only; public rights and territory clearance required.
+https://bashley-fc.com/
+https://bashley-fc.com/
+Previously verified exact ID and official club/league/federation source; original bytes SHA match pinned source. No specific source restrictions documented in provenance; old internal pending-review gate revised to advisory. No redistribution clearance claimed.
+
+6757baeb244477c9e013 — Welling Utd — Actual club artwork, supplied by official club or league website; rights holder not independently established. — Official identification artwork; no redistribution licence established. Private local preview only; public rights and territory clearance required.
+https://wellingunited.com/
+https://wellingunited.com/
+Previously verified exact ID and official club/league/federation source; original bytes SHA match pinned source. No specific source restrictions documented in provenance; old internal pending-review gate revised to advisory. No redistribution clearance claimed.
+
+5cddca0916137d546a09 — Brantham Athletic — Actual club artwork, supplied by official club or league website; rights holder not independently established. — Official identification artwork; no redistribution licence established. Private local preview only; public rights and territory clearance required.
+https://www.isthmian.co.uk/clubs/brantham-athletic
+https://www.isthmian.co.uk/clubs/brantham-athletic
+Previously verified exact ID and official club/league/federation source; original bytes SHA match pinned source. No specific source restrictions documented in provenance; old internal pending-review gate revised to advisory. No redistribution clearance claimed.
+
+c367435fcb4204b9e892 — Downham Town — Actual club artwork, supplied by official club or league website; rights holder not independently established. — Official identification artwork; no redistribution licence established. Private local preview only; public rights and territory clearance required.
+https://www.isthmian.co.uk/clubs/downham-town
+https://www.isthmian.co.uk/clubs/downham-town
+Previously verified exact ID and official club/league/federation source; original bytes SHA match pinned source. No specific source restrictions documented in provenance; old internal pending-review gate revised to advisory. No redistribution clearance claimed.
+
+8398b2aa682fa9e19df3 — Mildenhall Town — Actual club artwork, supplied by official club or league website; rights holder not independently established. — Official identification artwork; no redistribution licence established. Private local preview only; public rights and territory clearance required.
+https://www.isthmian.co.uk/clubs/mildenhall-town
+https://www.isthmian.co.uk/clubs/mildenhall-town
+Previously verified exact ID and official club/league/federation source; original bytes SHA match pinned source. No specific source restrictions documented in provenance; old internal pending-review gate revised to advisory. No redistribution clearance claimed.
+
+ac49b93f7a4fafda8e06 — KTS Weszło — Club emblem; author not disclosed — Unknown; publication rights unresolved
+https://mksmazovia.com/
+https://mksmazovia.com/wp-content/uploads/2023/01/weszlo.png
+Official MKS Mazovia III liga table labeled WESZŁO Warszawa with linked crest; image inspected visually.
+
+d965a5e5a6b625eafbb1 — Pelikan Łowicz — Club emblem; author not disclosed — Unknown; publication rights unresolved
+https://mksmazovia.com/
+https://mksmazovia.com/wp-content/uploads/herby/pelikan_lowicz.png
+Official MKS Mazovia III liga table labeled PELIKAN Łowicz with linked crest; image inspected visually.
+
+19393bafa274260ba4af — Polonia Lidzbark Warmiński — Club emblem; author not disclosed — Unknown; publication rights unresolved
+https://mksmazovia.com/
+https://mksmazovia.com/wp-content/uploads/2026/07/polonia-lw.png
+Official MKS Mazovia III liga table labeled POLONIA Lidzbark Warm. with linked crest; image inspected visually.
+
+242f0957633ce5cd5f74 — Mazovia Mińsk Mazowiecki — Club emblem; author not disclosed — Unknown; publication rights unresolved
+https://mksmazovia.com/
+https://mksmazovia.com/wp-content/uploads/herby/mazovia.png
+Official MKS Mazovia III liga table labeled MAZOVIA Mińsk Mazowiecki with linked crest; image inspected visually.
+
+a1e904077432cb8961ab — Platense — Liga Profesional de Fútbol de AFA (club mark) — Official league/competition display; publication rights unresolved (advisory).
+https://www.ligaprofesional.ar/clubes/platense/
+https://www.ligaprofesional.ar/wp-content/uploads/2025/06/PLA-Clubes-2.png
+Named club crest on official club profile page.
+
+fe5dc00a4da05537d698 — Barracas Central — Liga Profesional de Fútbol de AFA (club mark) — Official league/competition display; publication rights unresolved (advisory).
+https://www.ligaprofesional.ar/clubes/barracas-central
+https://www.ligaprofesional.ar/wp-content/uploads/2024/06/BAR-escudo.png
+Named club crest on official club profile page.
+
+1.6.0 additional competition identification artwork (provenance and unresolved rights review advisory):
+
+CAN.Cup — Canadian Championship — Nelson Nogaró (Commons uploader); Canada Soccer competition mark — Commons CC0 asserted by uploader; underlying trademark and artwork rights not independently granted, identification only.
+https://commons.wikimedia.org/wiki/File:Canadian_Championship_Logo.png
+Sponsor-neutral Canadian Championship maple leaf shield, silver Voyageurs Cup and EST. 2008. 2026 identity cross-check: official Canada Soccer 2026 regulations, page 1; the source depicts the same core mark sans TELUS sponsor.
+
+BRA.Cup — Copa do Brasil — Confederação Brasileira de Futebol (CBF); Commons uploader Candidyeoman55 — Commons PD-textlogo; underlying trademark rights reserved; identification only.
+https://commons.wikimedia.org/wiki/File:Copa_do_Brasil_logo_(2018).svg
+Sponsor-neutral 2018 competition logo (green/yellow cup, blue Copa do Brasil lettering), in use as competition identifier in 2026 Wikipedia article; not the distinct 2027 rebrand.

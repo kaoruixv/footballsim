@@ -35,13 +35,14 @@ try{
  const {Crest,bundledCrest}=await server.ssrLoadModule('/src/club/Crest.tsx');
  const {DivisionArtwork}=await server.ssrLoadModule('/src/club/Selection.tsx');
  const html=(C,props)=>renderToStaticMarkup(React.createElement(C,props));
- for(const [start,count] of [['2026-01-01',434],['2026-07-01',360]]){
+ for(const [start,count] of [['2026-01-01',435],['2026-07-01',362]]){
   const base=JSON.parse(readFileSync('club-data/c0-18/'+start+'/index.json'));
   const codes=[...base.competitions,...generatedEntries(start,true)].map(e=>e.competition);
   assert.equal(codes.filter(code=>Object.hasOwn(logos,code)).length,count);
   for(const code of codes)assert(Object.hasOwn(logos,code)||Object.hasOwn(pending,code),'No artwork or explicit fallback for '+code);
  }
  assert(html(CompetitionLogo,{code:'ARG.1'}).includes('arg_lpf.png'));
+ for(const code of ['CAN.Cup','BRA.Cup'])assert(html(CompetitionLogo,{code}).includes(logos[code]),code);
  assert(html(CompetitionLogo,{code:'UAE.LeagueCup'}).includes('Organizer artwork'));
  for(const row of preview.filter(r=>r.kind==='competition'&&r.publicationCleared!==true&&r.reviewAdvisory!==true)){
   const markup=html(CompetitionLogo,{code:row.id});

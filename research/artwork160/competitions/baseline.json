@@ -1,0 +1,6655 @@
+[
+  {
+    "code": "AFC.challenge",
+    "title": "AFC Challenge League",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "AFC.elite",
+    "title": "AFC Champions League Elite",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "AFC.two",
+    "title": "AFC Champions League Two",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "ALB.1",
+    "title": "Kategoria Superiore",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "alb-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ALB.2",
+    "title": "Liga e parë",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "alb-2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ALB.3.a",
+    "title": "Liga e dytë · A",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "alb-3-a.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ALB.3.b",
+    "title": "Liga e dytë · B",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "alb-3-a.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ALB.4.a",
+    "title": "Liga e tretë · A",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "alb-4-a.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ALB.4.b",
+    "title": "Liga e tretë · B",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "alb-4-a.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ALB.Cup",
+    "title": "Albanian Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "alb-cup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ALB.Supercup",
+    "title": "Superkupa e Shqipërisë",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "alb-fa.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ALG.1",
+    "title": "Ligue Professionnelle 1",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "alg_t1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ALG.2.ce",
+    "title": "Ligue 2 Amateur – CE",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "alg_t2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ALG.2.cw",
+    "title": "Ligue 2 Amateur – CW",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "alg_t2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ALG.3.ce",
+    "title": "Inter-Régions – CE",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "feederOnly",
+    "mapped": null,
+    "pending": "league",
+    "hardHold": false
+  },
+  {
+    "code": "ALG.3.cw",
+    "title": "Inter-Régions – CW",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "feederOnly",
+    "mapped": null,
+    "pending": "league",
+    "hardHold": false
+  },
+  {
+    "code": "ALG.3.e",
+    "title": "Inter-Régions – E",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "feederOnly",
+    "mapped": null,
+    "pending": "league",
+    "hardHold": false
+  },
+  {
+    "code": "ALG.3.se",
+    "title": "Inter-Régions – SE",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "feederOnly",
+    "mapped": null,
+    "pending": "league",
+    "hardHold": false
+  },
+  {
+    "code": "ALG.3.sw-a",
+    "title": "Inter-Régions – SW-A",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "feederOnly",
+    "mapped": null,
+    "pending": "league",
+    "hardHold": false
+  },
+  {
+    "code": "ALG.3.sw-b",
+    "title": "Inter-Régions – SW-B",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "feederOnly",
+    "mapped": null,
+    "pending": "league",
+    "hardHold": false
+  },
+  {
+    "code": "ALG.3.w",
+    "title": "Inter-Régions – W",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "feederOnly",
+    "mapped": null,
+    "pending": "league",
+    "hardHold": false
+  },
+  {
+    "code": "ALG.Cup",
+    "title": "Coupe d’Algérie",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "ALG.Supercup",
+    "title": "Supercoupe d’Algérie",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "AND.1",
+    "title": "Primera Divisió",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "and-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "AND.2",
+    "title": "Segona Divisió",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "and-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "AND.Cup",
+    "title": "Andorran Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "and-fa.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "AND.Supercup",
+    "title": "Supercopa d’Andorra",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "and-fa.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ANG.1",
+    "title": "Girabola",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "ang_t1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ANG.Cup",
+    "title": "Taça de Angola",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "ANG.Supercup",
+    "title": "Supertaça de Angola",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "ARG.1",
+    "title": "Liga Profesional",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "arg_lpf.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ARG.Cup",
+    "title": "Copa Argentina",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "ARG.SuperCup",
+    "title": "Supercopa Argentina",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "ARG.Trophy",
+    "title": "Trofeo de Campeones",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "ARM.1",
+    "title": "Armenian Premier League",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "arm-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ARM.2",
+    "title": "Arrajin Khumb (First League)",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "arm-2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ARM.Cup",
+    "title": "Armenian Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "arm-cup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ARM.Supercup",
+    "title": "Armenian Super Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "arm-fa.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "AUT.1",
+    "title": "Bundesliga",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "aut-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "AUT.2",
+    "title": "2. Liga (Second Level)",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "aut-2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "AUT.3.mitte",
+    "title": "Regionalliga · MITTE",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "aut-3-mitte.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "AUT.3.ost",
+    "title": "Regionalliga · OST",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "aut-3-ost.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "AUT.3.west",
+    "title": "Regionalliga · WEST",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "aut-3-west.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "AUT.Cup",
+    "title": "ÖFB-Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "aut-cup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "AZE.1",
+    "title": "Misli Premyer Liqası",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "aze-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "AZE.2",
+    "title": "Azärbaycan Liqa 1",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "aze-2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "AZE.3",
+    "title": "Azärbaycan Liqa 2",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "aze-3.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "AZE.Cup",
+    "title": "Azerbaijan Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "aze-cup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "BEL.1",
+    "title": "Pro League",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "bel-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "BEL.2",
+    "title": "Challenger Pro League",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "bel-2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "BEL.Cup",
+    "title": "Croky Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "bel-cup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "BEL.Supercup",
+    "title": "Belgian Super Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "bel-fa.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "BIH.1",
+    "title": "Premijer Liga 2025/26",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "bih-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "BIH.2.fbih",
+    "title": "Prva Liga · FBIH",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "bih-2-fbih.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "BIH.2.rs",
+    "title": "Prva Liga · RS",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "bih-2-rs.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "BIH.3.fbih-centar",
+    "title": "Druga Liga · FBIH-CENTAR",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "bih-3-fbih-centar.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "BIH.3.fbih-jug",
+    "title": "Druga Liga · FBIH-JUG",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "bih-3-fbih-centar.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "BIH.3.fbih-sjever",
+    "title": "Druga Liga · FBIH-SJEVER",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "bih-3-fbih-centar.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "BIH.3.fbih-zapad",
+    "title": "Druga Liga · FBIH-ZAPAD",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "bih-3-fbih-centar.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "BIH.3.rs-istok",
+    "title": "Druga Liga · RS-ISTOK",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "bih-3-rs-istok.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "BIH.3.rs-zapad",
+    "title": "Druga Liga · RS-ZAPAD",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "bih-3-rs-istok.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "BIH.Cup",
+    "title": "Bosnia and Herzegovina Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "bih-fa.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "BLR.1",
+    "title": "Vyšejšaja Liha 2026",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "blr-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "BLR.2",
+    "title": "Pieršaja Liha",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "blr-2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "BLR.Cup",
+    "title": "Belarusian Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "blr-cup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "BOL.1",
+    "title": "División Profesional",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "conmebol_bol1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "BOL.Cup",
+    "title": "Copa Bolivia",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "BRA.1",
+    "title": "Campeonato Brasileiro Série A",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "bra_seriea.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "BRA.2",
+    "title": "Campeonato Brasileiro Série B",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "conmebol_bra2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "BRA.3",
+    "title": "Série C",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "feederOnly",
+    "mapped": null,
+    "pending": "league",
+    "hardHold": false
+  },
+  {
+    "code": "BRA.Cup",
+    "title": "Copa do Brasil",
+    "anchors": [
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "BRA.Supercup",
+    "title": "Supercopa Rei",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "BUL.1",
+    "title": "Prva profesionalna Liga",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "bul-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "BUL.2",
+    "title": "Vtora profesionalna liga",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "bul-2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "BUL.3.ne",
+    "title": "Treta liga · NE",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "bul-3-ne.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "BUL.3.nw",
+    "title": "Treta liga · NW",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "bul-3-ne.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "BUL.3.se",
+    "title": "Treta liga · SE",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "bul-3-ne.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "BUL.3.sw",
+    "title": "Treta liga · SW",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "bul-3-ne.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "BUL.Cup",
+    "title": "Bulgarian Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "bul-cup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "BUL.Supercup",
+    "title": "Supercup of Bulgaria",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "bul-fa.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "CAF.cc",
+    "title": "CAF Confederation Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "CAF.cl",
+    "title": "CAF Champions League",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "CAN.1",
+    "title": "Canadian Premier League",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "cpl.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "CAN.Cup",
+    "title": "Canadian Championship",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "CCAF.caribbean",
+    "title": "Concacaf Caribbean Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": true
+  },
+  {
+    "code": "CCAF.cc",
+    "title": "Concacaf Champions Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "CCAF.central",
+    "title": "Concacaf Central American Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": true
+  },
+  {
+    "code": "CHI.1",
+    "title": "Liga de Primera",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "conmebol_chi1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "CHI.Cup",
+    "title": "Copa Chile",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "CHI.LeagueCup",
+    "title": "Copa de la Liga",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "CHI.SuperCup",
+    "title": "Supercopa de Chile",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "CHN.1",
+    "title": "Chinese Super League",
+    "anchors": [
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "chn_csl.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "CHN.2",
+    "title": "China League One",
+    "anchors": [
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "league",
+    "hardHold": false
+  },
+  {
+    "code": "CHN.3",
+    "title": "China League Two",
+    "anchors": [
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "league",
+    "hardHold": false
+  },
+  {
+    "code": "CHN.Cup",
+    "title": "Chinese FA Cup",
+    "anchors": [
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "CHN.Supercup",
+    "title": "Chinese FA Super Cup",
+    "anchors": [
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "COL.1",
+    "title": "Liga BetPlay",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "conmebol_col1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "COL.Cup",
+    "title": "Copa Colombia",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "COL.SuperCup",
+    "title": "Superliga de Colombia",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "CONM.lib",
+    "title": "Copa Libertadores",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": true
+  },
+  {
+    "code": "CONM.rec",
+    "title": "Recopa Sudamericana",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": true
+  },
+  {
+    "code": "CONM.sud",
+    "title": "Copa Sudamericana",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": true
+  },
+  {
+    "code": "CRO.1",
+    "title": "Croatian League",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "cro-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "CRO.2",
+    "title": "1. HNL",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "cro-2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "CRO.3",
+    "title": "2. HNL",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "cro-3.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "CRO.Cup",
+    "title": "Hrvatski nogometni kup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "cro-cup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "CYP.1",
+    "title": "2025/26 Cypriot First Division",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "cyp-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "CYP.2",
+    "title": "Cypriot Second Division",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "cyp-2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "CYP.3",
+    "title": "Cypriot Third Division",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "cyp-2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "CYP.4",
+    "title": "STOK Elite Division (4th level)",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "cyp-4.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "CYP.Cup",
+    "title": "Cypriot Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "cyp-cup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "CYP.Supercup",
+    "title": "Cyprus Super Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "cyp-fa.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "CZE.1",
+    "title": "Chance liga",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "cze-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "CZE.2",
+    "title": "Národní liga",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "cze-2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "CZE.3.a",
+    "title": "ČFL and MSFL · A",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "cze-3-a.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "CZE.3.b",
+    "title": "ČFL and MSFL · B",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "cze-3-a.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "CZE.3.msfl",
+    "title": "ČFL and MSFL · MSFL",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "cze-3-a.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "CZE.4.a",
+    "title": "4. ČFL A — feeder pool",
+    "anchors": [
+      "2026-07-01"
+    ],
+    "category": "feederOnly",
+    "mapped": null,
+    "pending": "league",
+    "hardHold": false
+  },
+  {
+    "code": "CZE.4.b",
+    "title": "4. ČFL B — feeder pool",
+    "anchors": [
+      "2026-07-01"
+    ],
+    "category": "feederOnly",
+    "mapped": null,
+    "pending": "league",
+    "hardHold": false
+  },
+  {
+    "code": "CZE.4.c",
+    "title": "4. ČFL C — feeder pool",
+    "anchors": [
+      "2026-07-01"
+    ],
+    "category": "feederOnly",
+    "mapped": null,
+    "pending": "league",
+    "hardHold": false
+  },
+  {
+    "code": "CZE.4.d",
+    "title": "4. MSL D — feeder pool",
+    "anchors": [
+      "2026-07-01"
+    ],
+    "category": "feederOnly",
+    "mapped": null,
+    "pending": "league",
+    "hardHold": false
+  },
+  {
+    "code": "CZE.4.e",
+    "title": "4. MSL E — feeder pool",
+    "anchors": [
+      "2026-07-01"
+    ],
+    "category": "feederOnly",
+    "mapped": null,
+    "pending": "league",
+    "hardHold": false
+  },
+  {
+    "code": "CZE.4.f",
+    "title": "4. MSL F — feeder pool",
+    "anchors": [
+      "2026-07-01"
+    ],
+    "category": "feederOnly",
+    "mapped": null,
+    "pending": "league",
+    "hardHold": false
+  },
+  {
+    "code": "CZE.Cup",
+    "title": "MOL Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "cze-cup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "DEN.1",
+    "title": "Superligaen",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "den-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "DEN.2",
+    "title": "1. division",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "den-2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "DEN.3",
+    "title": "2. Division",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "den-3.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "DEN.4",
+    "title": "3. Division",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "den-4.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "DEN.Cup",
+    "title": "DBU Pokalen",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "den-cup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ECU.1",
+    "title": "LigaPro Serie A",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "conmebol_ecu1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ECU.Cup",
+    "title": "Copa Ecuador",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "ECU.SuperCup",
+    "title": "Supercopa Ecuador",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "EGY.1",
+    "title": "Egyptian Premier League",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "egy_premier.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "EGY.2",
+    "title": "Egyptian Second Division A",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "egy_t2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "EGY.3.1a",
+    "title": "Second Division B – Group 1A",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "feederOnly",
+    "mapped": null,
+    "pending": "league",
+    "hardHold": false
+  },
+  {
+    "code": "EGY.3.1b",
+    "title": "Second Division B – Group 1B",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "feederOnly",
+    "mapped": null,
+    "pending": "league",
+    "hardHold": false
+  },
+  {
+    "code": "EGY.3.2a",
+    "title": "Second Division B – Group 2A",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "feederOnly",
+    "mapped": null,
+    "pending": "league",
+    "hardHold": false
+  },
+  {
+    "code": "EGY.3.2b",
+    "title": "Second Division B – Group 2B",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "feederOnly",
+    "mapped": null,
+    "pending": "league",
+    "hardHold": false
+  },
+  {
+    "code": "EGY.3.3a",
+    "title": "Second Division B – Group 3A",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "feederOnly",
+    "mapped": null,
+    "pending": "league",
+    "hardHold": false
+  },
+  {
+    "code": "EGY.3.3b",
+    "title": "Second Division B – Group 3B",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "feederOnly",
+    "mapped": null,
+    "pending": "league",
+    "hardHold": false
+  },
+  {
+    "code": "EGY.Cup",
+    "title": "Egypt Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "EGY.LeagueCup",
+    "title": "Egypt Capital Cup",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "EGY.Supercup",
+    "title": "Egyptian Super Cup",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "ENG.1",
+    "title": "Premier League",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "eng-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ENG.2",
+    "title": "Championship",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "eng-2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ENG.3",
+    "title": "League One",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "eng-3.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ENG.4",
+    "title": "League Two",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "eng-4.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ENG.5",
+    "title": "National League",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "eng-5.svg",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ENG.6.national-league-north",
+    "title": "National League · NATIONAL LEAGUE NORTH",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "eng-6-national-league-north.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ENG.6.national-league-south",
+    "title": "National League · NATIONAL LEAGUE SOUTH",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "eng-6-national-league-south.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ENG.7.isthmian",
+    "title": "Premier Division · ISTHMIAN",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "eng-7-isthmian.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ENG.7.northern-premier-league",
+    "title": "Premier Division · NORTHERN PREMIER LEAGUE",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "eng-7-northern-premier-league.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ENG.7.southern-central",
+    "title": "Premier Division · SOUTHERN CENTRAL",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "eng-7-southern-central.svg",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ENG.7.southern-south",
+    "title": "Premier Division · SOUTHERN SOUTH",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "eng-7-southern-central.svg",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ENG.8.isthmian-north",
+    "title": "Division One · ISTHMIAN NORTH",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "eng-7-isthmian.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ENG.8.isthmian-south-central",
+    "title": "Division One · ISTHMIAN SOUTH CENTRAL",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "eng-7-isthmian.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ENG.8.isthmian-south-east",
+    "title": "Division One · ISTHMIAN SOUTH EAST",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "eng-7-isthmian.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ENG.8.northern-east",
+    "title": "Division One · NORTHERN EAST",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "eng-8-northern-east.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ENG.8.northern-midlands",
+    "title": "Division One · NORTHERN MIDLANDS",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "eng-8-northern-midlands.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ENG.8.northern-west",
+    "title": "Division One · NORTHERN WEST",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "eng-8-northern-west.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ENG.8.southern-central",
+    "title": "Division One · SOUTHERN CENTRAL",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "eng-7-southern-central.svg",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ENG.8.southern-south",
+    "title": "Division One · SOUTHERN SOUTH",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "eng-7-southern-central.svg",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ENG.EFL",
+    "title": "EFL Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "eng-efl.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ENG.EFLTrophy",
+    "title": "EFL Trophy",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "eng-efltrophy.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ENG.FA",
+    "title": "FA Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "eng-fa.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ENG.FATrophy",
+    "title": "FA Trophy",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "eng-fatrophy.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ENG.NationalLeagueCup",
+    "title": "National League Cup",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "eng-nationalleaguecup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ENG.Shield",
+    "title": "FA Community Shield",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "eng-shield.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ESP.1",
+    "title": "La Liga",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "esp-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ESP.2",
+    "title": "Segunda División",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "esp-2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ESP.3.1",
+    "title": "Primera RFEF · 1",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "esp-3-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ESP.3.2",
+    "title": "Primera RFEF · 2",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "esp-3-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ESP.4.1",
+    "title": "Segunda Federación · 1",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "esp-4-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ESP.4.2",
+    "title": "Segunda Federación · 2",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "esp-4-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ESP.4.3",
+    "title": "Segunda Federación · 3",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "esp-4-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ESP.4.4",
+    "title": "Segunda Federación · 4",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "esp-4-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ESP.4.5",
+    "title": "Segunda Federación · 5",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "esp-4-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ESP.Cup",
+    "title": "Copa del Rey",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "esp-cup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ESP.Supercup",
+    "title": "Supercopa de España",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "esp-supercup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "EST.1",
+    "title": "Premium liiga 2026",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "est-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "EST.2",
+    "title": "Esiliiga",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "est-2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "EST.3",
+    "title": "Esiliiga B",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "est-3.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "EST.4",
+    "title": "Teine liiga",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "est-4.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "EST.5.nw",
+    "title": "Teine liiga B · NW",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "est-5-nw.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "EST.5.se",
+    "title": "Teine liiga B · SE",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "est-5-nw.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "EST.Cup",
+    "title": "Estonian Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "est-cup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "EST.Supercup",
+    "title": "Eesti Superkarikas",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "est-fa.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "FIFA.cwc",
+    "title": "FIFA Club World Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": true
+  },
+  {
+    "code": "FIFA.ic",
+    "title": "FIFA Intercontinental Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "FIJ.1",
+    "title": "Fiji Premier League",
+    "anchors": [
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "fij_premier.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "FIN.1",
+    "title": "Veikkausliiga",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "fin-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "FIN.2",
+    "title": "Ykkosliga",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "fin-2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "FIN.3",
+    "title": "Ykkönen",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "fin-3.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "FIN.4.a",
+    "title": "Kakkonen A",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "fin-4-a.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "FIN.4.b",
+    "title": "Kakkonen B",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "fin-4-a.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "FIN.4.c",
+    "title": "Kakkonen C",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "fin-4-a.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "FIN.Cup",
+    "title": "Suomen Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "fin-cup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "FIN.LeagueCup",
+    "title": "Liigacup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "fin-leaguecup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "FRA.1",
+    "title": "Ligue 1",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "fra-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "FRA.2",
+    "title": "Ligue 2",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "fra-2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "FRA.3",
+    "title": "National",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "fra-3.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "FRA.4.a",
+    "title": "National 2 · A",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "fra-4-a.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "FRA.4.b",
+    "title": "National 2 · B",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "fra-4-a.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "FRA.4.c",
+    "title": "National 2 · C",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "fra-4-a.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "FRA.Cup",
+    "title": "Coupe de France",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "fra-cup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "FRA.Supercup",
+    "title": "Trophée des Champions",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "fra-supercup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "FRO.1",
+    "title": "Betrideildin",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "fro-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "FRO.2",
+    "title": "1. deild",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "fro-2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "FRO.3",
+    "title": "2. deild",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "fro-3.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "FRO.Cup",
+    "title": "Løgmanssteypið",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "fro-cup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "GEO.1",
+    "title": "Crystalbet Erovnuli Liga",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "geo-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "GEO.2",
+    "title": "Crystalbet Erovnuli Liga 2",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "geo-2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "GEO.3",
+    "title": "Liga 3",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "geo-3.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "GEO.4",
+    "title": "Liga 4",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "geo-3.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "GEO.Cup",
+    "title": "Georgian Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "geo-cup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "GEO.Supercup",
+    "title": "Slava Metreveli Super Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "geo-fa.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "GER.1",
+    "title": "Bundesliga",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "ger-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "GER.2",
+    "title": "2. Bundesliga",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "ger-2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "GER.3",
+    "title": "3. Liga",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "ger-3.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "GER.4.bayern",
+    "title": "Regionalliga · BAYERN",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "ger-4-bayern.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "GER.4.nord",
+    "title": "Regionalliga · NORD",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "ger-4-nord.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "GER.4.nordost",
+    "title": "Regionalliga · NORDOST",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "ger-4-nordost.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "GER.4.sudwest",
+    "title": "Regionalliga · SUDWEST",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "ger-4-sudwest.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "GER.4.west",
+    "title": "Regionalliga · WEST",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "ger-4-west.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "GER.Cup",
+    "title": "DFB-Pokal",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "ger-cup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "GER.Supercup",
+    "title": "Franz Beckenbauer Supercup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "ger-supercup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "GHA.1",
+    "title": "Ghana Premier League",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "gha_t1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "GHA.2.1a",
+    "title": "Division One League – Zone 1A",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "feederOnly",
+    "mapped": "gha_t2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "GHA.2.1b",
+    "title": "Division One League – Zone 1B",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "feederOnly",
+    "mapped": "gha_t2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "GHA.2.2",
+    "title": "Division One League – Zone 2",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "feederOnly",
+    "mapped": "gha_t2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "GHA.2.3",
+    "title": "Division One League – Zone 3",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "feederOnly",
+    "mapped": "gha_t2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "GHA.Cup",
+    "title": "MTN FA Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "GHA.Supercup",
+    "title": "Champion of Champions",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "GIB.1",
+    "title": "National League",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "gib-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "GIB.Cup",
+    "title": "Rock Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "gib-cup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "GIB.PepeReyes",
+    "title": "Pepe Reyes Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "gib-fa.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "GRE.1",
+    "title": "Super League",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "gre-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "GRE.2",
+    "title": "Super League 2",
+    "anchors": [
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "gre-2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "GRE.2.a",
+    "title": "Super League 2 · A",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "gre-2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "GRE.2.b",
+    "title": "Super League 2 · B",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "gre-2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "GRE.Cup",
+    "title": "Greek Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "gre-cup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "GRE.Supercup",
+    "title": "Greek Super Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "gre-fa.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "HKG.1",
+    "title": "Hong Kong Premier League",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "hkg_premier.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "HKG.Cup",
+    "title": "Hong Kong FA Cup",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "HKG.SeniorShield",
+    "title": "Hong Kong Senior Shield",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "HUN.1",
+    "title": "NB I",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "hun-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "HUN.2",
+    "title": "NB II",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "hun-2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "HUN.3.ne",
+    "title": "NB III · NE",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "hun-3-ne.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "HUN.3.nw",
+    "title": "NB III · NW",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "hun-3-ne.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "HUN.3.se",
+    "title": "NB III · SE",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "hun-3-ne.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "HUN.3.sw",
+    "title": "NB III · SW",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "hun-3-ne.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "HUN.Cup",
+    "title": "Magyar Kupa",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "hun-cup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "IDN.1",
+    "title": "Indonesia Super League",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "idn_super.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "IDN.2.1",
+    "title": "Championship — Group 1",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "idn_championship.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "IDN.2.2",
+    "title": "Championship — Group 2",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "idn_championship.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "IRL.1",
+    "title": "Premier Division",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "irl-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "IRL.2",
+    "title": "First Division",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "irl-2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "IRL.Cup",
+    "title": "FAI Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "irl-cup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "IRL.PresidentsCup",
+    "title": "President’s Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "irl-fa.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "IRN.1",
+    "title": "Persian Gulf Pro League",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "irn_t1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "IRN.2",
+    "title": "Azadegan League",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "irn_t2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "IRQ.1",
+    "title": "Iraq Stars League",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "irq_t1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "IRQ.2",
+    "title": "Iraqi Premier Division League",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "irq_t2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ISL.1",
+    "title": "Urvalsdeild",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "isl-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ISL.2",
+    "title": "1. Deild",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "isl-2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ISL.Cup",
+    "title": "Bikarkeppni",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "isl-cup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ISL.LeagueCupA",
+    "title": "Lengjubikar karla A",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "isl-fa.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ISL.Supercup",
+    "title": "Meistarakeppni KSÍ",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "isl-fa.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ISR.1",
+    "title": "Ligat Ha'Al",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "isr-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ISR.2",
+    "title": "Liga Leumit",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "isr-2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ISR.Cup",
+    "title": "State Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "isr-fa.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ISR.Supercup",
+    "title": "Champion of Champions",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "isr-fa.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ITA.1",
+    "title": "Serie A",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "ita-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ITA.2",
+    "title": "Serie B",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "ita-2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ITA.3.a",
+    "title": "Serie C · A",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "ita-3-a.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ITA.3.b",
+    "title": "Serie C · B",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "ita-3-a.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ITA.3.c",
+    "title": "Serie C · C",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "ita-3-c.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ITA.4.a",
+    "title": "Serie D · A",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "ita-4-a.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ITA.4.b",
+    "title": "Serie D · B",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "ita-4-a.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ITA.4.c",
+    "title": "Serie D · C",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "ita-4-a.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ITA.4.d",
+    "title": "Serie D · D",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "ita-4-a.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ITA.4.e",
+    "title": "Serie D · E",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "ita-4-a.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ITA.4.f",
+    "title": "Serie D · F",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "ita-4-a.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ITA.4.g",
+    "title": "Serie D · G",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "ita-4-a.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ITA.4.h",
+    "title": "Serie D · H",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "ita-4-a.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ITA.4.i",
+    "title": "Serie D · I",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "ita-4-a.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ITA.Cup",
+    "title": "Coppa Italia",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "ita-cup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ITA.SerieCCup",
+    "title": "Coppa Italia Serie C",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "ita-serieccup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ITA.Supercup",
+    "title": "Supercoppa Italiana",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "ita-supercup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "JAM.1",
+    "title": "Jamaica Premier League",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "jam1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "JOR.1",
+    "title": "Jordan Pro League",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "jor_t1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "JOR.Cup",
+    "title": "Jordan FA Cup",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "JPN.1",
+    "title": "J1 League",
+    "anchors": [
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "jpn_j1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "JPN.2",
+    "title": "J2 League",
+    "anchors": [
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "jpn_j2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "JPN.3",
+    "title": "J3 League",
+    "anchors": [
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "jpn_j3.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "JPN.4",
+    "title": "Japan Football League",
+    "anchors": [
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "jpn_jfl.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "JPN.LeagueCup",
+    "title": "Levain Cup",
+    "anchors": [
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "KAZ.1",
+    "title": "QFL Olimpbet Premier League",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "kaz-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "KAZ.2",
+    "title": "Bırınşı Liga (Second Level)",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "kaz-2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "KAZ.3.ne",
+    "title": "Ekinsi Lïgaşı · NE",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "kaz-3-ne.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "KAZ.3.sw",
+    "title": "Ekinsi Lïgaşı · SW",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "kaz-3-ne.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "KAZ.Cup",
+    "title": "Kazakhstan Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "kaz-cup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "KOR.1",
+    "title": "K League 1",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "kor_kleague1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "KOR.2",
+    "title": "K League 2",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "kor_kleague2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "KOR.3",
+    "title": "K3 League",
+    "anchors": [
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "kor_k3.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "KOR.4",
+    "title": "K4 League",
+    "anchors": [
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "kor_k4.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "KOR.Cup",
+    "title": "Korea Cup",
+    "anchors": [
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "KOR.K34Championship",
+    "title": "K3–K4 Championship",
+    "anchors": [
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "KOR.Supercup",
+    "title": "K League Super Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "KOS.1",
+    "title": "Superliga",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "kos-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "KOS.2",
+    "title": "Liga e Parë",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "kos-2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "KOS.3",
+    "title": "Liga e Dytë",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "kos-3.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "KOS.Cup",
+    "title": "Kosovo Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "kos-fa.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "KSA.1",
+    "title": "Saudi Pro League",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "ksa_pro.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "KSA.2",
+    "title": "Saudi First Division League",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "ksa_t2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "KSA.3.1",
+    "title": "Saudi Second Division — Group 1",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "ksa_t3.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "KSA.3.2",
+    "title": "Saudi Second Division — Group 2",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "ksa_t3.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "KSA.Cup",
+    "title": "King's Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "KSA.Supercup",
+    "title": "Saudi Super Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "LIE.Cup",
+    "title": "Liechtensteiner Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "lie-cup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "LTU.1",
+    "title": "Toplyga 2026",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "ltu-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "LTU.2",
+    "title": "I Lyga",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "ltu-2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "LTU.3",
+    "title": "LFF II Lyga A Divizionas",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "ltu-3.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "LTU.4",
+    "title": "LFF II Lyga B Divizionas",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "ltu-4.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "LTU.Cup",
+    "title": "LFF taurė",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "ltu-cup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "LTU.Supercup",
+    "title": "LFF Supertaurė",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "ltu-fa.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "LUX.1",
+    "title": "Nationaldivision (BGL Ligue)",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "lux-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "LUX.2",
+    "title": "Ehrenpromotion",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "lux-2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "LUX.Cup",
+    "title": "Luxembourg Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "lux-fa.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "LVA.1",
+    "title": "Virslīga",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "lva-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "LVA.2",
+    "title": "1. Līga",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "lva-2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "LVA.3.a",
+    "title": "2. Līga · A",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "lva-3-a.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "LVA.3.b",
+    "title": "2. Līga · B",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "lva-3-a.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "LVA.4.central",
+    "title": "3. Līga · CENTRAL",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "lva-4-central.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "LVA.4.east",
+    "title": "3. Līga · EAST",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "lva-4-central.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "LVA.4.north",
+    "title": "3. Līga · NORTH",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "lva-4-central.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "LVA.4.west",
+    "title": "3. Līga · WEST",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "lva-4-central.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "LVA.Cup",
+    "title": "Latvijas kauss",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "lva-cup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "LVA.Supercup",
+    "title": "Latvijas Superkauss",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "lva-fa.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "MAR.1",
+    "title": "Botola Pro 1",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "mar_botola.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "MAR.2",
+    "title": "Botola Pro 2",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "mar_t2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "MAR.3",
+    "title": "Championnat National Amateur",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "feederOnly",
+    "mapped": null,
+    "pending": "league",
+    "hardHold": false
+  },
+  {
+    "code": "MAR.Cup",
+    "title": "Coupe du Trône",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "MAS.1",
+    "title": "Malaysia Super League",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "mas_super.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "MAS.Cup",
+    "title": "Piala Malaysia",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "MDA.1",
+    "title": "Superliga 2025/26",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "mda-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "MDA.2.a",
+    "title": "Liga 1 · A",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "mda-2-a.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "MDA.2.b",
+    "title": "Liga 1 · B",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "mda-2-a.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "MDA.3",
+    "title": "Liga 2 — feeder pool",
+    "anchors": [
+      "2026-07-01"
+    ],
+    "category": "feederOnly",
+    "mapped": "mda-3-nord.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "MDA.3.nord",
+    "title": "Liga 2 · NORD",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "mda-3-nord.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "MDA.3.sud",
+    "title": "Liga 2 · SUD",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "mda-3-nord.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "MDA.Cup",
+    "title": "Moldovan Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "mda-cup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "MEX.1",
+    "title": "Liga MX",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "mex_ligamx.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "MEX.Supercup",
+    "title": "Campeón de Campeones",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "MKD.1",
+    "title": "Prva Liga",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "mkd-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "MKD.2",
+    "title": "Vtora Liga",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "mkd-2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "MKD.Cup",
+    "title": "Macedonian Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "mkd-cup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "MLT.1",
+    "title": "Premier League",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "mlt-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "MLT.2",
+    "title": "Challenge League",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "mlt-2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "MLT.3",
+    "title": "National Amateur League I",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "mlt-3.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "MLT.4",
+    "title": "National Amateur League II",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "mlt-4.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "MLT.Cup",
+    "title": "FA Trophy",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "mlt-cup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "MLT.Supercup",
+    "title": "Malta Super Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "mlt-fa.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "MNE.1",
+    "title": "Prva Crnogorska Fudbal Liga",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "mne-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "MNE.2",
+    "title": "Druga Liga",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "mne-2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "MNE.Cup",
+    "title": "Montenegrin Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "mne-cup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "NCL.1",
+    "title": "Super Ligue",
+    "anchors": [
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "ncl_super.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "NED.1",
+    "title": "Eredivisie",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "ned-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "NED.2",
+    "title": "Eerste Divisie",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "ned-2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "NED.3",
+    "title": "Tweede Divisie",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "ned-3.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "NED.4.a",
+    "title": "Derde Divisie · A",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "ned-4-a.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "NED.4.b",
+    "title": "Derde Divisie · B",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "ned-4-a.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "NED.Cup",
+    "title": "KNVB Beker",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "ned-cup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "NED.Supercup",
+    "title": "Johan Cruijff Schaal",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "ned-supercup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "NGA.1",
+    "title": "Nigeria Premier Football League",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "nga_t1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "NGA.2.a",
+    "title": "National League – Conference A",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "feederOnly",
+    "mapped": "nga_t2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "NGA.2.b",
+    "title": "National League – Conference B",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "feederOnly",
+    "mapped": "nga_t2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "NGA.2.c",
+    "title": "National League – Conference C",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "feederOnly",
+    "mapped": "nga_t2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "NGA.2.d",
+    "title": "National League – Conference D",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "feederOnly",
+    "mapped": "nga_t2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "NGA.Cup",
+    "title": "President Federation Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "NIR.1",
+    "title": "IFA Premiership",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "nir-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "NIR.2",
+    "title": "Championship",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "nir-2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "NIR.3",
+    "title": "Premier Intermediate League",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "nir-3.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "NIR.Cup",
+    "title": "Irish Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "nir-cup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "NIR.LeagueCup",
+    "title": "BetMcLean Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "nifl.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "NOR.1",
+    "title": "Eliteserien",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "nor-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "NOR.2",
+    "title": "1st Division",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "nor-2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "NOR.3.1",
+    "title": "Division 2 - Gr. 1",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "nor-3-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "NOR.3.2",
+    "title": "Division 2 - Gr. 2",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "nor-3-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "NOR.Cup",
+    "title": "NM menn",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "nor-cup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "NZL.1",
+    "title": "National League Championship",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "nzl_championship.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "NZL.2.central",
+    "title": "Central League",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "nzl_central.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "NZL.2.north",
+    "title": "Northern League",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "nzl_northern.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "NZL.2.south",
+    "title": "Southern League",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "nzl_southern.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "NZL.3.canterbury",
+    "title": "Canterbury Premiership",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "league",
+    "hardHold": false
+  },
+  {
+    "code": "NZL.3.central",
+    "title": "Central League 2",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "league",
+    "hardHold": false
+  },
+  {
+    "code": "NZL.3.nelson",
+    "title": "Nelson League",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "league",
+    "hardHold": false
+  },
+  {
+    "code": "NZL.3.north",
+    "title": "NRFL Championship",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "nzl_nrfl.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "NZL.3.otago",
+    "title": "Southern Premier League",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "league",
+    "hardHold": false
+  },
+  {
+    "code": "NZL.Cup",
+    "title": "Chatham Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "OFC.cl",
+    "title": "OFC Men's Champions League",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "OFC.pro",
+    "title": "OFC Professional League",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "ofc_pro.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "PAR.1",
+    "title": "División de Honor",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "conmebol_par1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "PAR.Cup",
+    "title": "Copa Paraguay",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "PAR.SuperCup",
+    "title": "Supercopa Paraguay",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "PER.1",
+    "title": "Liga 1",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "conmebol_per1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "PER.Cup",
+    "title": "Copa de la Liga",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "PER.SuperCup",
+    "title": "Supercopa Peruana",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "PNG.1",
+    "title": "Papua New Guinea Premier Soccer League",
+    "anchors": [
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "png_psl.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "POL.1",
+    "title": "Ekstraklasa",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "pol-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "POL.2",
+    "title": "I Liga",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "pol-2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "POL.3",
+    "title": "II Liga",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "pol-3.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "POL.4.1",
+    "title": "III liga · 1",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "pol-4-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "POL.4.2",
+    "title": "III liga · 2",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "pol-4-2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "POL.4.3",
+    "title": "III liga · 3",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "pol-4-3.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "POL.4.4",
+    "title": "III liga · 4",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "pol-4-4.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "POL.Cup",
+    "title": "Puchar Polski",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "pol-cup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "POL.Supercup",
+    "title": "Superpuchar Polski",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "pol-supercup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "POR.1",
+    "title": "Primeira Liga",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "por-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "POR.2",
+    "title": "Liga Portugal 2",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "por-2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "POR.3.a",
+    "title": "Liga Portugal 3 · A",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "por-3-a.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "POR.3.b",
+    "title": "Liga Portugal 3 · B",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "por-3-a.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "POR.Cup",
+    "title": "Taça de Portugal",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "por-cup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "POR.LeagueCup",
+    "title": "Taça da Liga",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "por-leaguecup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "POR.Supercup",
+    "title": "Supertaça Cândido de Oliveira",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "por-supercup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "QAT.1",
+    "title": "Qatar Stars League",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "qat_t1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "QAT.2",
+    "title": "Qatar Second Division",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "qat_t2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "QAT.Cup",
+    "title": "Amir Cup",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "ROU.1",
+    "title": "Liga 1",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "rou-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ROU.2",
+    "title": "Liga a 2-a",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "rou-2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ROU.Cup",
+    "title": "Romanian Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "rou-cup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "ROU.Supercup",
+    "title": "Supercupa României",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "rou-fa.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "RSA.1",
+    "title": "Betway Premiership",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "rsa_premiership.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "RSA.2",
+    "title": "Motsepe Foundation Championship",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "rsa_t2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "RSA.3.ec-coast",
+    "title": "ABC Motsepe League – EC-coast",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "feederOnly",
+    "mapped": "rsa_t3.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "RSA.3.ec-inland",
+    "title": "ABC Motsepe League – EC-inland",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "feederOnly",
+    "mapped": "rsa_t3.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "RSA.3.fs",
+    "title": "ABC Motsepe League – FS",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "feederOnly",
+    "mapped": "rsa_t3.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "RSA.3.gp",
+    "title": "ABC Motsepe League – GP",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "feederOnly",
+    "mapped": "rsa_t3.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "RSA.3.kzn-a",
+    "title": "ABC Motsepe League – KZN-A",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "feederOnly",
+    "mapped": "rsa_t3.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "RSA.3.kzn-b",
+    "title": "ABC Motsepe League – KZN-B",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "feederOnly",
+    "mapped": "rsa_t3.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "RSA.3.lp-a",
+    "title": "ABC Motsepe League – LP-A",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "feederOnly",
+    "mapped": "rsa_t3.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "RSA.3.lp-b",
+    "title": "ABC Motsepe League – LP-B",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "feederOnly",
+    "mapped": "rsa_t3.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "RSA.3.mp-a",
+    "title": "ABC Motsepe League – MP-A",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "feederOnly",
+    "mapped": "rsa_t3.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "RSA.3.mp-b",
+    "title": "ABC Motsepe League – MP-B",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "feederOnly",
+    "mapped": "rsa_t3.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "RSA.3.nc-a",
+    "title": "ABC Motsepe League – NC-A",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "feederOnly",
+    "mapped": "rsa_t3.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "RSA.3.nc-b",
+    "title": "ABC Motsepe League – NC-B",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "feederOnly",
+    "mapped": "rsa_t3.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "RSA.3.nw-a",
+    "title": "ABC Motsepe League – NW-A",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "feederOnly",
+    "mapped": "rsa_t3.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "RSA.3.nw-b",
+    "title": "ABC Motsepe League – NW-B",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "feederOnly",
+    "mapped": "rsa_t3.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "RSA.3.wc-a",
+    "title": "ABC Motsepe League – WC-A",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "feederOnly",
+    "mapped": "rsa_t3.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "RSA.3.wc-b",
+    "title": "ABC Motsepe League – WC-B",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "feederOnly",
+    "mapped": "rsa_t3.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "RSA.Cup",
+    "title": "Nedbank Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "RSA.LeagueCup",
+    "title": "Carling Knockout",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "RSA.MTN8",
+    "title": "MTN8",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "RUS.1",
+    "title": "Russian Premier League",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "rus-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "RUS.2",
+    "title": "First League",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "rus-2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "RUS.3.gold",
+    "title": "Second League Division A — Gold",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "rus3-groups.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "RUS.3.silver",
+    "title": "Second League Division A — Silver",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "rus3-groups.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "RUS.4.1",
+    "title": "Second League Division B — Group 1",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "rus4-groups.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "RUS.4.2",
+    "title": "Second League Division B — Group 2",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "rus4-groups.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "RUS.4.3",
+    "title": "Second League Division B — Group 3",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "rus4-groups.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "RUS.4.4",
+    "title": "Second League Division B — Group 4",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "rus4-groups.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "RUS.5.central-1",
+    "title": "Third League — Centre 1",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "feederOnly",
+    "mapped": null,
+    "pending": "league",
+    "hardHold": false
+  },
+  {
+    "code": "RUS.5.central-2",
+    "title": "Third League — Centre 2",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "feederOnly",
+    "mapped": null,
+    "pending": "league",
+    "hardHold": false
+  },
+  {
+    "code": "RUS.5.golden-ring",
+    "title": "Third League — Golden Ring",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "feederOnly",
+    "mapped": null,
+    "pending": "league",
+    "hardHold": false
+  },
+  {
+    "code": "RUS.5.moscow",
+    "title": "Third League — Moscow",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "feederOnly",
+    "mapped": null,
+    "pending": "league",
+    "hardHold": false
+  },
+  {
+    "code": "RUS.5.moscow-region",
+    "title": "Third League — Moscow Region",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "feederOnly",
+    "mapped": null,
+    "pending": "league",
+    "hardHold": false
+  },
+  {
+    "code": "RUS.5.north-west",
+    "title": "Third League — North West",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "feederOnly",
+    "mapped": null,
+    "pending": "league",
+    "hardHold": false
+  },
+  {
+    "code": "RUS.5.petersburg",
+    "title": "Third League — Saint Petersburg",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "feederOnly",
+    "mapped": null,
+    "pending": "league",
+    "hardHold": false
+  },
+  {
+    "code": "RUS.5.siberia",
+    "title": "Third League — Siberia — Gold",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "feederOnly",
+    "mapped": null,
+    "pending": "league",
+    "hardHold": false
+  },
+  {
+    "code": "RUS.5.south",
+    "title": "Third League — South and North Caucasus",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "feederOnly",
+    "mapped": null,
+    "pending": "league",
+    "hardHold": false
+  },
+  {
+    "code": "RUS.5.ural-west-siberia",
+    "title": "Third League — Ural and West Siberia",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "feederOnly",
+    "mapped": null,
+    "pending": "league",
+    "hardHold": false
+  },
+  {
+    "code": "RUS.5.volga",
+    "title": "Third League — Volga",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "feederOnly",
+    "mapped": null,
+    "pending": "league",
+    "hardHold": false
+  },
+  {
+    "code": "RUS.Cup",
+    "title": "Russian Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "rus-cup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "RUS.Supercup",
+    "title": "Russian Super Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "rus-supercup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "SCO.1",
+    "title": "Premiership",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "sco-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "SCO.2",
+    "title": "Championship",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "sco-2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "SCO.3",
+    "title": "League One",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "sco-3.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "SCO.4",
+    "title": "League Two",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "sco-4.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "SCO.5.highland",
+    "title": "Football League · HIGHLAND",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "sco-5-highland.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "SCO.5.lowland",
+    "title": "Football League · LOWLAND",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "sco-5-lowland.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "SCO.5.lowland-east",
+    "title": "Football League · LOWLAND EAST",
+    "anchors": [
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "sco-5-lowland.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "SCO.5.lowland-west",
+    "title": "Football League · LOWLAND WEST",
+    "anchors": [
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "sco-5-lowland.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "SCO.ChallengeCup",
+    "title": "Scottish Challenge Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "sco-challengecup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "SCO.Cup",
+    "title": "Scottish Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "sco-cup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "SCO.LeagueCup",
+    "title": "Premier Sports Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "sco-leaguecup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "SGP.1",
+    "title": "Singapore Premier League",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "sgp_spl.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "SGP.Cup",
+    "title": "Singapore Cup",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "SGP.Supercup",
+    "title": "Community Shield",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "SMR.1",
+    "title": "Campionato Dilettanti 2025/26",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "smr-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "SMR.Cup",
+    "title": "Coppa Titano",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "smr-cup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "SMR.Supercup",
+    "title": "Supercoppa Sammarinese",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "smr-fa.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "SOL.1",
+    "title": "SIFF Super League",
+    "anchors": [
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "sol_s.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "SRB.1",
+    "title": "Superliga",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "srb-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "SRB.2",
+    "title": "Prva Liga",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "srb-2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "SRB.Cup",
+    "title": "Kup Srbije",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "srb-cup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "SUI.1",
+    "title": "Super League",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "sui-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "SUI.2",
+    "title": "Challenge League",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "sui-2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "SUI.3",
+    "title": "Promotion League",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "sui-3.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "SUI.4.1",
+    "title": "First League - Classic · 1",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "sui-4-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "SUI.4.2",
+    "title": "First League - Classic · 2",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "sui-4-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "SUI.4.3",
+    "title": "First League - Classic · 3",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "sui-4-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "SUI.Cup",
+    "title": "Schweizer Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "sui-cup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "SVK.1",
+    "title": "Fortuna liga",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "svk-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "SVK.2",
+    "title": "II. Liga",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "svk-2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "SVK.3.stred",
+    "title": "III. Liga · STRED",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "svk-3-stred.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "SVK.3.vychod",
+    "title": "III. Liga · VYCHOD",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "svk-3-stred.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "SVK.3.zapad",
+    "title": "III. Liga · ZAPAD",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "svk-3-stred.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "SVK.Cup",
+    "title": "Slovnaft Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "svk-cup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "SVN.1",
+    "title": "1. SNL",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "svn-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "SVN.2",
+    "title": "2. SNL",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "svn-2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "SVN.3.vzhod",
+    "title": "3. SNL · VZHOD",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "svn-3-vzhod.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "SVN.3.zahod",
+    "title": "3. SNL · ZAHOD",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "svn-3-vzhod.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "SVN.Cup",
+    "title": "Pokal Slovenije",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "svn-cup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "SWE.1",
+    "title": "Allsvenskan",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "swe-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "SWE.2",
+    "title": "Superettan",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "swe-2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "SWE.3.norra",
+    "title": "Div 1 - Norra",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "swe-3-norra.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "SWE.3.sodra",
+    "title": "Div 1 - Södra",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "swe-3-norra.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "SWE.Cup",
+    "title": "Svenska Cupen",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "swe-cup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "TAN.1",
+    "title": "NBC Premier League",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "tan_t1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "TAN.2",
+    "title": "NBC Championship",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "feederOnly",
+    "mapped": null,
+    "pending": "league",
+    "hardHold": false
+  },
+  {
+    "code": "TAN.Cup",
+    "title": "CRDB Bank Federation Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "TAN.Supercup",
+    "title": "Community Shield",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "THA.1",
+    "title": "Thai League 1",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "tha_t1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "THA.2",
+    "title": "Thai League 2",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "tha_t2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "THA.Cup",
+    "title": "Chang FA Cup",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "THA.LeagueCup",
+    "title": "Muang Thai Cup",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "TUN.1",
+    "title": "Ligue Professionnelle 1",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "tun_t1-fa.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "TUN.2.a",
+    "title": "Ligue Professionnelle 2 – A",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "tun_t2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "TUN.2.b",
+    "title": "Ligue Professionnelle 2 – B",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "tun_t2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "TUN.3.1",
+    "title": "Ligue Amateur 1 – Group 1",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "feederOnly",
+    "mapped": null,
+    "pending": "league",
+    "hardHold": false
+  },
+  {
+    "code": "TUN.3.2",
+    "title": "Ligue Amateur 1 – Group 2",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "feederOnly",
+    "mapped": null,
+    "pending": "league",
+    "hardHold": false
+  },
+  {
+    "code": "TUN.3.3",
+    "title": "Ligue Amateur 1 – Group 3",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "feederOnly",
+    "mapped": null,
+    "pending": "league",
+    "hardHold": false
+  },
+  {
+    "code": "TUN.3.4",
+    "title": "Ligue Amateur 1 – Group 4",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "feederOnly",
+    "mapped": null,
+    "pending": "league",
+    "hardHold": false
+  },
+  {
+    "code": "TUN.Cup",
+    "title": "Coupe de Tunisie",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "TUN.Supercup",
+    "title": "Tunisian Super Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "tun_t1-fa.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "TUR.1",
+    "title": "Süper Lig",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "tur-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "TUR.2",
+    "title": "1. Lig",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "tur-2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "TUR.Cup",
+    "title": "Turkish Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "tur-cup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "TUR.Supercup",
+    "title": "Süper Kupa",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "tur-supercup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "UAE.1",
+    "title": "UAE Pro League",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "uae_t1-fa.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "UAE.2",
+    "title": "UAE First Division",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "uae_t2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "UAE.Cup",
+    "title": "President’s Cup",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "UAE.LeagueCup",
+    "title": "ADIB Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "uae_t1-fa.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "UEFA.cl",
+    "title": "Champions League",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "uefa-cl.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "UEFA.co",
+    "title": "Conference League",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "uefa-co.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "UEFA.el",
+    "title": "Europa League",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "uefa-el.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "UKR.1",
+    "title": "VBet Premier League 2025/26",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "ukr-1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "UKR.2",
+    "title": "First League",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "ukr-2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "UKR.Cup",
+    "title": "Ukrainian Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "ukr-cup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "URU.1",
+    "title": "Liga AUF Uruguaya",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "conmebol_uru1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "URU.Cup",
+    "title": "Copa AUF Uruguay",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "URU.SuperCup",
+    "title": "Supercopa Uruguaya",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "USA.1",
+    "title": "Major League Soccer",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "mls.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "USA.2",
+    "title": "USL Championship",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "usl_c.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "USA.3",
+    "title": "USL League One",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "usl_1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "USA.3.nextpro",
+    "title": "MLS NEXT Pro",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "mlsnp.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "USA.Cup",
+    "title": "U.S. Open Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": true
+  },
+  {
+    "code": "USA.USLCup",
+    "title": "USL Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "VEN.1",
+    "title": "Liga FUTVE",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "conmebol_ven1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "VEN.Cup",
+    "title": "Copa Venezuela",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  },
+  {
+    "code": "VIE.1",
+    "title": "V.League 1",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "vie_v1.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "VIE.2",
+    "title": "V.League 2",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": "vie_v2.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "WAL.1",
+    "title": "Uwch Gynghrair Cymru (Cymru Premier)",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "wal-1.svg",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "WAL.2.cymru-north",
+    "title": "Second Level · CYMRU-NORTH",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "wal-2-cymru-north.svg",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "WAL.2.cymru-south",
+    "title": "Second Level · CYMRU-SOUTH",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "wal-2-cymru-south.svg",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "WAL.Cup",
+    "title": "Welsh Cup",
+    "anchors": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "category": "playable",
+    "mapped": "wal-cup.png",
+    "pending": null,
+    "hardHold": false
+  },
+  {
+    "code": "WAL.SecondTierCup",
+    "title": "Welsh Blood Service League Cup",
+    "anchors": [
+      "2026-01-01"
+    ],
+    "category": "playable",
+    "mapped": null,
+    "pending": "cup",
+    "hardHold": false
+  }
+]
