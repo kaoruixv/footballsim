@@ -13,5 +13,12 @@ export function profileRuntimeIds(){
  for(const club of read('src/engine/club/global/database.json').clubs)ids.add(club.club_id);
  const handoff='research/stadium152/verified-observation-handoff.json';
  if(existsSync(handoff))for(const id of Object.keys(read(handoff).clubs))ids.add(id);
+ const venueIds=new Set(read('research/stadium160/residual/russian-profile-ids.json'));
+ for(const anchor of Object.values(read('src/engine/club/russianDivisionB.json')))
+  for(const field of Object.values(anchor))for(const club of field.clubs)
+   if(venueIds.has(club.id)&&club.association==='RUS')ids.add(club.id);
+ // The profile importer checks the manifest against each named competition register.
+ for(const keys of Object.values(read('research/stadium160/residual/cup-profile-ids.json')))
+  for(const id of keys)ids.add(id);
  return ids;
 }

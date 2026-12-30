@@ -1,0 +1,27 @@
+{
+  "70944904c744ba9ff020": {
+    "club": "Clube Naval de Porto Amboim",
+    "source": "https://dw.angonet.org/wp-content/uploads/Agosto-Salvo-Automaticamente.pdf#page=71",
+    "reason": "August 2025 interview reports unfinished works. Use of Recreativo do Libolo’s field was conditional."
+  },
+  "e4a9f238a48336cedc82": {
+    "club": "Legion Makhachkala | Pobeda Nizhny Novgorod",
+    "source": "src/engine/club/russianDivisionB.json",
+    "reason": "Division ID changes teams between starts. Keep the separately verified Pobeda cup record on 19a0d52b5206eb6d7f58 only."
+  },
+  "d93ad2bfe9a095b1e20d": {
+    "club": "Rodina-3 Moscow | Rodina-M Moscow",
+    "source": "src/engine/club/russianDivisionB.json",
+    "reason": "Reserve labels differ by start. Require a team continuity check before sharing any home assignment."
+  },
+  "0519b2deeb5859c7522b": {
+    "club": "Tosno",
+    "source": "https://www.rfs.ru/news/224725",
+    "reason": "The federation identifies the St Petersburg team and Elektron for cup games on 26 July 2026, after both cutoffs. The regional namesake and defunct professional club are distinct."
+  },
+  "f82a152fe7c7b075ab2b": {
+    "club": "Football School Chita",
+    "source": "research/russia160/membership-cup-crosswalk.csv",
+    "reason": "Cup-only school entry. Neither FC Chita home records nor youth tournament sites substantiate this senior side’s ground."
+  }
+}

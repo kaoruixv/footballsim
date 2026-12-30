@@ -1,0 +1,1113 @@
+{
+  "baseline": "1c1aaadf",
+  "sourceFiles": {
+    "research/160-uefa/completion-152/next/baltic/location-evidence.csv": {
+      "commit": "1eea6b8fc635494c08b3be4646ac54679492e587",
+      "sha256": "f8437e88e07071a8c89555dcaa9e0fdd41a73d3277bbaaea1aa185dae2422ef9"
+    },
+    "research/160-uefa/completion-152/next/poland/location-evidence.csv": {
+      "commit": "1eea6b8fc635494c08b3be4646ac54679492e587",
+      "sha256": "14b51ca08a61f6c1ca252dba1cf646ff7162498e78d1e6f5b354619c20d70e10"
+    },
+    "research/160-uefa/completion-152/next/swiss/location-evidence.csv": {
+      "commit": "1eea6b8fc635494c08b3be4646ac54679492e587",
+      "sha256": "fe4cb31cd789aafb9d28e97f072b9144f87e524b7c8b344f2678da6413a90271"
+    },
+    "research/americas160/ground-checks.csv": {
+      "commit": "bd229ec773482b0e9bcdb9d1a33e57c783f2b3f2",
+      "sha256": "9d1d52602f88a09f5b06c5affafb30ab3d74ecf0e7c78d8c8e2a231449cb02de"
+    },
+    "research/priority160/new-caledonia-venues.csv": {
+      "commit": "815a9ee94975d70f2b6a5eb5cb40b6b5758f2463",
+      "sha256": "cbc5556d1639b10d831f1e6d4ff0687074397b2e5cd9a09ddfac7f4889ac6b23"
+    }
+  },
+  "observations": [
+    {
+      "id": "06305cd7ec3e38f9912a",
+      "clubName": "Rīgas Futbola Skola (2. Līga)",
+      "association": "LVA",
+      "target": "reportedGrounds",
+      "ground": {
+        "name": "Sporta bāze Daugavgrīva",
+        "source": "https://lff.lv/speles/rigas-futbola-skola-fk-dinamo-riga-23537498/",
+        "referenceLocator": "1eea6b8fc635494c08b3be4646ac54679492e587:research/160-uefa/completion-152/next/baltic/location-evidence.csv#row=2",
+        "referenceEdition": "2026 reference",
+        "referenceScope": "2026 May 9 official home fixture; reported site only, not permanent ground or opening assignment.",
+        "listedLocation": "Rīga",
+        "referenceDate": "2026-05-09"
+      }
+    },
+    {
+      "id": "387994979c123353da5d",
+      "clubName": "Helios (Tartu)",
+      "association": "EST",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Tartu Annelinna kunstmurustaadion",
+        "source": "https://jalgpall.ee/voistlused/team/3836",
+        "referenceLocator": "1eea6b8fc635494c08b3be4646ac54679492e587:research/160-uefa/completion-152/next/baltic/location-evidence.csv#row=3",
+        "referenceEdition": "2026 reference",
+        "referenceScope": "Official first-team registered home; EJL address differs from ESR Annemõisa tn 7 https://www.spordiregister.ee/et/ehitis/2395/annelinna_kunstmuruvaljak/detail; retain discrepancy and verify exact entrance before geocoding. Undated 2026 reference only, not a confirmed opening home-ground interval.",
+        "listedLocation": "Tartu"
+      }
+    },
+    {
+      "id": "ad65af5874d3201c1a96",
+      "clubName": "Huima/Urho",
+      "association": "FIN",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Äänekosken Liikuntapuisto Keskuskenttä",
+        "source": "https://huima.jopox.fi/joukkueet/16810/sivut/5145/otteluinfo",
+        "referenceLocator": "1eea6b8fc635494c08b3be4646ac54679492e587:research/160-uefa/completion-152/next/baltic/location-evidence.csv#row=4",
+        "referenceEdition": "2026 reference",
+        "referenceScope": "Official match info describes all home matches at Liikuntapuisto; seasonal indoor and artificial pitches before natural main field; city address https://www.aanekoski.fi/kulttuuri-ja-liikunta/ulkoliikunta/liikuntapuisto. Undated 2026 reference only, not a confirmed opening home-ground interval.",
+        "listedLocation": "Äänekoski"
+      }
+    },
+    {
+      "id": "ce0b476079ccc02d88dd",
+      "clubName": "Kalev U21 (Tartu)",
+      "association": "EST",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Ülenurme staadion",
+        "source": "https://jalgpall.ee/voistlused/1/team/5718",
+        "referenceLocator": "1eea6b8fc635494c08b3be4646ac54679492e587:research/160-uefa/completion-152/next/baltic/location-evidence.csv#row=6",
+        "referenceEdition": "2026 reference",
+        "referenceScope": "Official registered reserve venue; ESR as of 18 Feb 2026 reports 312 spectator seats https://www.spordiregister.ee/et/ehitis/1469/ulenurme_staadion. Undated 2026 reference only, not a confirmed opening home-ground interval.",
+        "listedLocation": "Ülenurme",
+        "capacity": 312,
+        "capacitySource": "https://www.spordiregister.ee/et/ehitis/1469/ulenurme_staadion"
+      }
+    },
+    {
+      "id": "d521fe9c353bab177cf5",
+      "clubName": "Lootos (Põlva)",
+      "association": "EST",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Põlva Lootospark",
+        "source": "https://jalgpall.ee/voistlused/team/55",
+        "referenceLocator": "1eea6b8fc635494c08b3be4646ac54679492e587:research/160-uefa/completion-152/next/baltic/location-evidence.csv#row=7",
+        "referenceEdition": "2026 reference",
+        "referenceScope": "EJL registered home; ESR legal address Kesk tn 25 with address clarification Piiri tn 1B https://www.spordiregister.ee/et/ehitis/994/jalgpallistaadion_lootospark/detail; club stadium history notes 150 completed seats out of planned 300 not necessarily total capacity so keep blank. Undated 2026 reference only, not a confirmed opening home-ground interval.",
+        "listedLocation": "Põlva"
+      }
+    },
+    {
+      "id": "ddb7b94403073b2187ac",
+      "clubName": "Placet (Tallinn)",
+      "association": "EST",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Infoneti Lasnamäe staadion",
+        "source": "https://jalgpall.ee/voistlused/team/6361",
+        "referenceLocator": "1eea6b8fc635494c08b3be4646ac54679492e587:research/160-uefa/completion-152/next/baltic/location-evidence.csv#row=8",
+        "referenceEdition": "2026 reference",
+        "referenceScope": "EJL first-team venue; EJL stadium registry capacity 200 https://jalgpall.ee/ejl/staadionid/152 overrides secondary listing 600. Undated 2026 reference only, not a confirmed opening home-ground interval.",
+        "listedLocation": "Tallinn",
+        "capacity": 200,
+        "capacitySource": "https://jalgpall.ee/ejl/staadionid/152"
+      }
+    },
+    {
+      "id": "e41a3e0207afea9954c9",
+      "clubName": "Ida-Viru Noova (Kohtla-Järve)",
+      "association": "EST",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Kohtla-Järve kunstmuruväljak",
+        "source": "https://jalgpall.ee/voistlused/2/team/6554",
+        "referenceLocator": "1eea6b8fc635494c08b3be4646ac54679492e587:research/160-uefa/completion-152/next/baltic/location-evidence.csv#row=9",
+        "referenceEdition": "2026 reference",
+        "referenceScope": "EJL registered first-team home; ESR as of 19 Feb 2026 confirms facility identity/address 39a and 39b https://www.spordiregister.ee/et/ehitis/848/kohtlajarve_spordikeskuse_kunstmurukattega_jalgpallivaljak. Undated 2026 reference only, not a confirmed opening home-ground interval.",
+        "listedLocation": "Kohtla-Järve"
+      }
+    },
+    {
+      "id": "f9fcf8c573f1942a41bb",
+      "clubName": "Kalev (Tartu)",
+      "association": "EST",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Ülenurme staadion",
+        "source": "https://jalgpall.ee/voistlused/52/team/5143",
+        "referenceLocator": "1eea6b8fc635494c08b3be4646ac54679492e587:research/160-uefa/completion-152/next/baltic/location-evidence.csv#row=10",
+        "referenceEdition": "2026 reference",
+        "referenceScope": "Official registered first-team venue; ESR as of 18 Feb 2026 reports 312 spectator seats https://www.spordiregister.ee/et/ehitis/1469/ulenurme_staadion. Undated 2026 reference only, not a confirmed opening home-ground interval.",
+        "listedLocation": "Ülenurme",
+        "capacity": 312,
+        "capacitySource": "https://www.spordiregister.ee/et/ehitis/1469/ulenurme_staadion"
+      }
+    },
+    {
+      "id": "0b9e07b89fa8a3e4a095",
+      "clubName": "Olimpia Zambrów",
+      "association": "POL",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Stadion Miejski w Zambrowie",
+        "source": "https://archiwum.zambrow.pl/turysta/w-wolnym-czasie/",
+        "referenceLocator": "1eea6b8fc635494c08b3be4646ac54679492e587:research/160-uefa/completion-152/next/poland/location-evidence.csv#row=2",
+        "referenceEdition": "undated facility reference",
+        "referenceScope": "municipal facility and club tenant; municipality confirmed grandstand capacity. Reference only, not confirmed at an opening.",
+        "listedLocation": "Zambrów"
+      }
+    },
+    {
+      "id": "15b33405ab7d31f3df5a",
+      "clubName": "Stilon Gorzów Wielkopolski",
+      "association": "POL",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Stadion OSiR",
+        "source": "https://3ligagrupa3.pl/druzyna/stilon-gorzow/",
+        "referenceLocator": "1eea6b8fc635494c08b3be4646ac54679492e587:research/160-uefa/completion-152/next/poland/location-evidence.csv#row=3",
+        "referenceEdition": "undated facility reference",
+        "referenceScope": "club-listed venue; PZPN 13th round 2026 confirms Olympic street number 1; reported total; seating count inconsistent. Reference only, not confirmed at an opening.",
+        "listedLocation": "Gorzów Wielkopolski",
+        "capacity": 5000,
+        "capacitySource": "https://3ligagrupa3.pl/druzyna/stilon-gorzow/"
+      }
+    },
+    {
+      "id": "57912a507296c62195a9",
+      "clubName": "KS ROW 1964 Rybnik",
+      "association": "POL",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Stadion MOSiR",
+        "source": "https://3ligagrupa3.pl/druzyna/row-1964-rybnik-2/",
+        "referenceLocator": "1eea6b8fc635494c08b3be4646ac54679492e587:research/160-uefa/completion-152/next/poland/location-evidence.csv#row=6",
+        "referenceEdition": "undated facility reference",
+        "referenceScope": "club venue and municipal venue address; reported seated capacity. Reference only, not confirmed at an opening.",
+        "listedLocation": "Rybnik",
+        "capacity": 10304,
+        "capacitySource": "https://3ligagrupa3.pl/druzyna/row-1964-rybnik-2/"
+      }
+    },
+    {
+      "id": "west-SUI-25bb4085ef4e21c73e30",
+      "clubName": "FC Gossau",
+      "association": "SUI",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Sportanlage Buechenwald",
+        "source": "https://www.europlan-online.de/sportanlage-buechenwald/stadion-96839.html",
+        "referenceLocator": "1eea6b8fc635494c08b3be4646ac54679492e587:research/160-uefa/completion-152/next/swiss/location-evidence.csv#row=2",
+        "referenceEdition": "March 2025 facility opening reference",
+        "referenceScope": "New main field opened March 2025; official project https://www.sportweltgossau.ch/ confirms 600 seats and FC Gossau tenant; secondary total 2500; link coordinates; older ground capacity explicitly superseded. Reference only, not confirmed at an opening.",
+        "listedLocation": "Gossau",
+        "capacity": 2500,
+        "capacitySource": "https://www.europlan-online.de/sportanlage-buechenwald/stadion-96839.html",
+        "coordinates": [
+          47.409503,
+          9.255831
+        ],
+        "coordinateSource": "https://www.europlan-online.de/sportanlage-buechenwald/stadion-96839.html"
+      }
+    },
+    {
+      "id": "west-SUI-d509bab367f40d2fb2b3",
+      "clubName": "FC Locarno",
+      "association": "SUI",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Stadio del Lido",
+        "source": "https://www.fclocarno.ch/societa/stadio",
+        "referenceLocator": "1eea6b8fc635494c08b3be4646ac54679492e587:research/160-uefa/completion-152/next/swiss/location-evidence.csv#row=5",
+        "referenceEdition": "undated club venue reference",
+        "referenceScope": "Official club 5000 standing + 1000 seated; address https://www.fclocarno.ch/contatti; secondary map link https://www.europlan-online.de/stadio-comunale-lido/stadion-2569.html; tourism source gives 10000 max but prefer club 6000. Reference only, not confirmed at an opening.",
+        "listedLocation": "Locarno",
+        "capacity": 6000,
+        "capacitySource": "https://www.fclocarno.ch/societa/stadio"
+      }
+    },
+    {
+      "id": "west-SUI-d509bab367f40d2fb2b3",
+      "clubName": "FC Locarno",
+      "association": "SUI",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Stadio del Lido",
+        "source": "https://www.europlan-online.de/stadio-comunale-lido/stadion-2569.html",
+        "referenceLocator": "1eea6b8fc635494c08b3be4646ac54679492e587:research/160-uefa/completion-152/next/swiss/location-evidence.csv#row=5",
+        "referenceEdition": "undated map reference",
+        "referenceScope": "Secondary linked stadium coordinates only; not confirmed at an opening.",
+        "listedLocation": "Locarno",
+        "coordinates": [
+          46.162687,
+          8.801544
+        ],
+        "coordinateSource": "https://www.europlan-online.de/stadio-comunale-lido/stadion-2569.html"
+      }
+    },
+    {
+      "id": "fec0c76d763eb8d11305",
+      "clubName": "Oakland Roots SC",
+      "association": "USA",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Oakland Coliseum",
+        "source": "https://www.oaklandrootssc.com/news/2024/08/22/oakland-roots-sports-club-announces-field-orientation-and-general-capacity-for-2025-at-the-oakland-coliseum/",
+        "referenceLocator": "bd229ec773482b0e9bcdb9d1a33e57c783f2b3f2:research/americas160/ground-checks.csv#row=7",
+        "referenceEdition": "2025 football configuration",
+        "referenceScope": "15,000 typical seats can scale for special dates. Hold extrapolation to 2026. Historical configuration only; not confirmed at either 2026 opening.",
+        "listedLocation": "Oakland",
+        "capacity": 15000,
+        "capacitySource": "https://www.oaklandrootssc.com/news/2024/08/22/oakland-roots-sports-club-announces-field-orientation-and-general-capacity-for-2025-at-the-oakland-coliseum/",
+        "referenceDate": "2024-08-22"
+      }
+    },
+    {
+      "id": "ba9b0ebe93f237158f91",
+      "clubName": "AS Mont-Dore",
+      "association": "NCL",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Stade Boéwa de Boulari",
+        "source": "https://www.fedcalfoot.com/Tout-savoir-sur-la-reprise-Super-Ligue--Coup-d-envoi-ce-samedi-17-mai_a1721.html",
+        "referenceLocator": "815a9ee94975d70f2b6a5eb5cb40b6b5758f2463:research/priority160/new-caledonia-venues.csv#row=2",
+        "referenceEdition": "2025",
+        "referenceScope": "Named club-ground association in 2025 transition-season venue plan; not 2026 tenure; historical reference only, not an opening assignment."
+      }
+    },
+    {
+      "id": "c5c548ccebfbd49c6eae",
+      "clubName": "CA Saint-Louis",
+      "association": "NCL",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Stade Boéwa de Boulari",
+        "source": "https://www.fedcalfoot.com/Tout-savoir-sur-la-reprise-Super-Ligue--Coup-d-envoi-ce-samedi-17-mai_a1721.html",
+        "referenceLocator": "815a9ee94975d70f2b6a5eb5cb40b6b5758f2463:research/priority160/new-caledonia-venues.csv#row=3",
+        "referenceEdition": "2025",
+        "referenceScope": "Named club-ground association in 2025 transition-season venue plan; not 2026 tenure; historical reference only, not an opening assignment."
+      }
+    },
+    {
+      "id": "33894f0a9a4888d1b066",
+      "clubName": "Hienghène Sport",
+      "association": "NCL",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Stade municipal de Hienghène",
+        "source": "https://www.fedcalfoot.com/Tout-savoir-sur-la-reprise-Super-Ligue--Coup-d-envoi-ce-samedi-17-mai_a1721.html",
+        "referenceLocator": "815a9ee94975d70f2b6a5eb5cb40b6b5758f2463:research/priority160/new-caledonia-venues.csv#row=4",
+        "referenceEdition": "2025",
+        "referenceScope": "Named club-ground association in 2025 transition-season venue plan; not 2026 tenure; historical reference only, not an opening assignment."
+      }
+    },
+    {
+      "id": "9f7d802fe272394ebcbd",
+      "clubName": "AS Tiga Sport",
+      "association": "NCL",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Stade Numa Daly",
+        "source": "https://www.oceaniafootball.com/ofc-champions-league-club-profile-tiga-sport-new-caledonia/",
+        "referenceLocator": "815a9ee94975d70f2b6a5eb5cb40b6b5758f2463:research/priority160/new-caledonia-venues.csv#row=5",
+        "referenceEdition": "2023-04-26",
+        "referenceScope": "OFC club profile, Nouméa; capacity only approximate, not imported as integer; historical reference only, not an opening assignment.",
+        "listedLocation": "Nouméa",
+        "referenceDate": "2023-04-26"
+      }
+    },
+    {
+      "id": "16cadfd1b0d1a7fc29c0",
+      "clubName": "Armagh City",
+      "association": "NIR",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Holm Park",
+        "source": "https://www.nifootballleague.com/all-clubs/armagh-city",
+        "referenceLocator": "research/stadium160/next/web-evidence.csv#row=2",
+        "referenceEdition": "undated club/league reference",
+        "referenceScope": "League club directory names ground; approximate capacity omitted. Reference only, not a confirmed opening home-ground interval.",
+        "listedLocation": "Armagh"
+      }
+    },
+    {
+      "id": "34d1739737322e1f158a",
+      "clubName": "H&W Welders",
+      "association": "NIR",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Blanchflower Stadium",
+        "source": "https://www.nifootballleague.com/all-clubs/hw-welders/",
+        "referenceLocator": "research/stadium160/next/web-evidence.csv#row=3",
+        "referenceEdition": "undated club/league reference",
+        "referenceScope": "League club directory names H&W Welders; 2025/26 fixtures name same club; approximate capacity omitted. Reference only, not a confirmed opening home-ground interval.",
+        "listedLocation": "Belfast"
+      }
+    },
+    {
+      "id": "5eb0d90c31bb04db2f0c",
+      "clubName": "Harland & Wolff Welders",
+      "association": "NIR",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Blanchflower Stadium",
+        "source": "https://www.nifootballleague.com/all-clubs/hw-welders/",
+        "referenceLocator": "research/stadium160/next/web-evidence.csv#row=4",
+        "referenceEdition": "undated club/league reference",
+        "referenceScope": "League directory and 2025/26 fixtures identify Harland & Wolff Welders; separate July ID preserved; approximate capacity omitted. Reference only, not a confirmed opening home-ground interval.",
+        "listedLocation": "Belfast"
+      }
+    },
+    {
+      "id": "87e5e56c2963373234be",
+      "clubName": "Ards FC",
+      "association": "NIR",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Clandeboye Park",
+        "source": "https://www.nifootballleague.com/all-clubs/ards/",
+        "referenceLocator": "research/stadium160/next/web-evidence.csv#row=5",
+        "referenceEdition": "undated club/league reference",
+        "referenceScope": "League club directory; capacity approximate, omitted. Reference only, not a confirmed opening home-ground interval.",
+        "listedLocation": "Bangor"
+      }
+    },
+    {
+      "id": "9279e33ae570467c36de",
+      "clubName": "Institute FC",
+      "association": "NIR",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Ryan McBride Brandywell Stadium",
+        "source": "https://www.nifootballleague.com/all-clubs/institute",
+        "referenceLocator": "research/stadium160/next/web-evidence.csv#row=6",
+        "referenceEdition": "undated club/league reference",
+        "referenceScope": "League club directory names ground and 3700 all-seated capacity. Reference only, not a confirmed opening home-ground interval.",
+        "listedLocation": "Derry",
+        "capacity": 3700,
+        "capacitySource": "https://www.nifootballleague.com/all-clubs/institute"
+      }
+    },
+    {
+      "id": "a1711de9ee38d430a1f6",
+      "clubName": "Annagh United FC",
+      "association": "NIR",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "BMG Arena",
+        "source": "https://www.nifootballleague.com/all-clubs/annagh-united/",
+        "referenceLocator": "research/stadium160/next/web-evidence.csv#row=7",
+        "referenceEdition": "undated club/league reference",
+        "referenceScope": "League club directory gives 1250 capacity including 100 seats. Reference only, not a confirmed opening home-ground interval.",
+        "listedLocation": "Portadown",
+        "capacity": 1250,
+        "capacitySource": "https://www.nifootballleague.com/all-clubs/annagh-united/"
+      }
+    },
+    {
+      "id": "acbf9d0782627cb2b985",
+      "clubName": "Warrenpoint Town FC",
+      "association": "NIR",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Milltown",
+        "source": "https://www.nifootballleague.com/all-clubs/warrenpoint-town/",
+        "referenceLocator": "research/stadium160/next/web-evidence.csv#row=8",
+        "referenceEdition": "undated club/league reference",
+        "referenceScope": "League club directory; approximate capacity omitted. Reference only, not a confirmed opening home-ground interval.",
+        "listedLocation": "Warrenpoint"
+      }
+    },
+    {
+      "id": "b34de75218e99ad7aab0",
+      "clubName": "Dundela",
+      "association": "NIR",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Wilgar Park",
+        "source": "https://www.nifootballleague.com/media/11192/2022-23-nifl-handbook.pdf#page=25",
+        "referenceLocator": "research/stadium160/next/web-evidence.csv#row=9",
+        "referenceEdition": "2022/23 league handbook",
+        "referenceScope": "League handbook historically names ground; conflicting capacity omitted. Reference only, not a confirmed opening home-ground interval.",
+        "listedLocation": "Belfast"
+      }
+    },
+    {
+      "id": "be3be9f409b933dfd888",
+      "clubName": "Ballinamallard United FC",
+      "association": "NIR",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Ferney Park",
+        "source": "https://www.nifootballleague.com/all-clubs/ballinamallard-united/",
+        "referenceLocator": "research/stadium160/next/web-evidence.csv#row=10",
+        "referenceEdition": "undated club/league reference",
+        "referenceScope": "League club directory; approximate capacity omitted. Reference only, not a confirmed opening home-ground interval.",
+        "listedLocation": "Ballinamallard"
+      }
+    },
+    {
+      "id": "c04f4cd99ddb5b23f862",
+      "clubName": "Loughgall FC",
+      "association": "NIR",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Lakeview Park",
+        "source": "https://www.nifootballleague.com/all-clubs/loughgall/",
+        "referenceLocator": "research/stadium160/next/web-evidence.csv#row=11",
+        "referenceEdition": "undated club/league reference",
+        "referenceScope": "League club directory names ground. Reference only, not a confirmed opening home-ground interval.",
+        "listedLocation": "Loughgall"
+      }
+    },
+    {
+      "id": "e58346e0620bf8df8b01",
+      "clubName": "Cong An Ho Chi Minh City",
+      "association": "VIE",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Thống Nhất Stadium",
+        "source": "https://vpf.vn/team/cong-an-tphcm/?sid=40725",
+        "referenceLocator": "research/stadium160/next/web-evidence.csv#row=12",
+        "referenceEdition": "2025/26 league profile",
+        "referenceScope": "VPF league profile names ground and 15000 capacity; alternative match sites possible. Reference only, not a confirmed opening home-ground interval.",
+        "listedLocation": "Ho Chi Minh City",
+        "capacity": 15000,
+        "capacitySource": "https://vpf.vn/team/cong-an-tphcm/?sid=40725"
+      }
+    },
+    {
+      "id": "1e03908a0d3958cba2e7",
+      "clubName": "Kruger United",
+      "association": "RSA",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "KaNyamazane Stadium",
+        "source": "https://www.sabcsport.com/soccer/news/home-form-the-foundation-of-kruger-uniteds-promotion",
+        "referenceLocator": "research/stadium160/next/web-evidence.csv#row=13",
+        "referenceEdition": "2025/26 season reference",
+        "referenceScope": "SABC reports 2025/26 home form at KaNyamazane Stadium; club also lists Mbombela Stadium; no exclusive tenure inferred. Reference only, not a confirmed opening home-ground interval.",
+        "listedLocation": "KaNyamazane"
+      }
+    },
+    {
+      "id": "585ade69b77e011c6b40",
+      "clubName": "Milford FC",
+      "association": "RSA",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Mhlathuze Sports Complex",
+        "source": "https://milfordfc.com/stadium/",
+        "referenceLocator": "research/stadium160/next/web-evidence.csv#row=14",
+        "referenceEdition": "undated club/league reference",
+        "referenceScope": "Official club stadium profile names ground and 10000 seats; later top-flight tenure unverified. Reference only, not a confirmed opening home-ground interval.",
+        "listedLocation": "Richards Bay",
+        "capacity": 10000,
+        "capacitySource": "https://milfordfc.com/stadium/"
+      }
+    },
+    {
+      "id": "c0d1463ed791d46bf924",
+      "clubName": "Bayelsa United FC (Yenagoa)",
+      "association": "NGA",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Samson Siasia Stadium",
+        "source": "https://npfl-live.com/team/bayelsa-united-f-c/",
+        "referenceLocator": "research/stadium160/next/web-evidence.csv#row=15",
+        "referenceEdition": "undated club/league reference",
+        "referenceScope": "NPFL live club profile lists venue; contractor also identifies it as Bayelsa United home ground. Reference only, not a confirmed opening home-ground interval.",
+        "listedLocation": "Yenagoa"
+      }
+    },
+    {
+      "id": "ffc66f97b25f19d90cdb",
+      "clubName": "Doma United FC (Gombe)",
+      "association": "NGA",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Gombe Township Stadium",
+        "source": "https://domaunited.com/club/",
+        "referenceLocator": "research/stadium160/next/web-evidence.csv#row=16",
+        "referenceEdition": "undated club/league reference",
+        "referenceScope": "Official club profile describes matchdays at ground. Reference only, not a confirmed opening home-ground interval.",
+        "listedLocation": "Gombe"
+      }
+    },
+    {
+      "id": "8c7761e16feab0249c15",
+      "clubName": "Sporting Lagos",
+      "association": "NGA",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Mobolaji Johnson Arena",
+        "source": "https://culturecustodian.com/sporting-lagos-remarkable-16-month-journey-rising-from-nnl-to-npfl/",
+        "referenceLocator": "research/stadium160/next/web-evidence.csv#row=17",
+        "referenceEdition": "2023 historical club interview",
+        "referenceScope": "Historical club interview names ground in early club history; 2026 tenure unverified. Reference only, not a confirmed opening home-ground interval.",
+        "listedLocation": "Lagos"
+      }
+    },
+    {
+      "id": "34b775eeac00ad94a667",
+      "clubName": "Sporting (Saku)",
+      "association": "EST",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Saku staadion",
+        "source": "https://jalgpall.ee/voistlused/team/2521",
+        "referenceLocator": "research/stadium160/next/web-evidence.csv#row=18",
+        "referenceEdition": "2026 league registration reference",
+        "referenceScope": "EJL team profile for 2026 season names registered home ground. Reference only, not a confirmed opening home-ground interval.",
+        "listedLocation": "Saku"
+      }
+    },
+    {
+      "id": "cc355022df7c80e3adc1",
+      "clubName": "Eastern",
+      "association": "HKG",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Mong Kok Stadium",
+        "source": "https://hkfa.com/en/news/hong-kong-football-news/21938/detail",
+        "referenceLocator": "research/stadium160/next/topflight-web-evidence.csv#row=2",
+        "referenceEdition": "2025/26 league home-stadium table",
+        "referenceScope": "HKFA list explicitly assigns Eastern and Lee Man the same home stadium for 2025/26; LCSD 2021/22 annual report gives historical seating capacity 6668 (https://www.lcsd.gov.hk/dept/annualrpt/2021-22/en/leisure_services/recreational-sports/); current facilities page separately lists spectator, VIP and wheelchair seats; no present-day capacity extrapolation. Reference only; not a confirmed opening home-ground interval.",
+        "listedLocation": "Mong Kok, Kowloon",
+        "capacity": 6668,
+        "capacitySource": "https://www.lcsd.gov.hk/dept/annualrpt/2021-22/en/leisure_services/recreational-sports/"
+      }
+    },
+    {
+      "id": "8628bcfa7ad345fce34f",
+      "clubName": "Port City FC",
+      "association": "GHA",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Kukurantumi Ohene Park",
+        "source": "https://www.ghanafa.org/gfa-lifts-kukurantumi-ohene-park-ban-fines-port-city-and-true-democracy-over-crowd-trouble",
+        "referenceLocator": "research/stadium160/next/topflight-web-evidence.csv#row=3",
+        "referenceEdition": "2025/26 league ground reference",
+        "referenceScope": "GFA disciplinary ruling specifically identifies Port City’s approved home venue and records lifting the temporary ban following the 4 Jan 2026 match; May 3 league coronation was also scheduled here (https://www.ghanafa.org/port-city-set-for-glorious-coronation-on-may-3). Reference only; not a confirmed opening home-ground interval.",
+        "listedLocation": "Kukurantumi"
+      }
+    },
+    {
+      "id": "068c039606776abb5549",
+      "clubName": "FC AshantiGold '04",
+      "association": "GHA",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Len Clay Stadium",
+        "source": "https://fcashantigold.com/contact",
+        "referenceLocator": "research/stadium160/next/topflight-web-evidence.csv#row=4",
+        "referenceEdition": "2025/26 home reference supported by club directory",
+        "referenceScope": "New FC AshantiGold 04 club site names its home stadium. GFA separately identifies this club hosting league fixtures 28 Dec 2025, and May 17 2026 coronation (https://www.ghanafa.org/fc-ashantigold-04-face-off-against-nsuopon-fidelity-in-top-of-the-table-clash-skyy-fc-battle-rospak-fc-zone-two-preview?amp=1 and https://ghanafa.org/fc-ashantigold-04-set-for-coronation-on-may-17); not conflated with expelled AshantiGold SC. Reference only; not a confirmed opening home-ground interval.",
+        "listedLocation": "Obuasi"
+      }
+    },
+    {
+      "id": "a164625c918f4e01929e",
+      "clubName": "Debibi United FC",
+      "association": "GHA",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Debibi Presby Park",
+        "source": "https://www.ghanafa.org/debibi-united-fc-extends-lead-in-zone-one-b-tamale-city-fc-drops-points-in-zone-one-a",
+        "referenceLocator": "research/stadium160/next/topflight-web-evidence.csv#row=5",
+        "referenceEdition": "2025/26 league home venue reference",
+        "referenceScope": "GFA reports home win against KAC Soccer Academy; corroborated by April 12 and May 2 named Debibi home fixtures (https://www.ghanafa.org/match-officials-for-access-bank-division-one-league-matchday-26-2 and https://www.ghanafa.org/match-officials-for-access-bank-division-one-league-matchday-28); not an exclusive tenure claim. Reference only; not a confirmed opening home-ground interval.",
+        "listedLocation": "Debibi"
+      }
+    },
+    {
+      "id": "9880048bd485c5d989d3",
+      "clubName": "Asyut Petroleum",
+      "association": "EGY",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Asyut University Stadium",
+        "source": "https://asyutpetroleum.com/stadium/",
+        "referenceLocator": "research/stadium160/next/topflight-web-evidence.csv#row=6",
+        "referenceEdition": "undated official club ground reference",
+        "referenceScope": "Club names university stadium as principal domestic-match venue; reported spectator capacity is approximate, so omitted. Reference only; not a confirmed opening home-ground interval.",
+        "listedLocation": "Asyut"
+      }
+    },
+    {
+      "id": "31007104b8bf5b6e2288",
+      "clubName": "FC Cabinda",
+      "association": "ANG",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Estádio Municipal do Tafe",
+        "source": "https://limanha.com/team/futebol-clube-de-cabinda/",
+        "referenceLocator": "research/stadium160/next/topflight-web-evidence.csv#row=7",
+        "referenceEdition": "2024 league directory",
+        "referenceScope": "2024 second-division team profile explicitly lists Tafe as home; later 2026 renovations and licensing prevented return, so no current use assumed. Reference only; not a confirmed opening home-ground interval.",
+        "listedLocation": "Cabinda"
+      }
+    },
+    {
+      "id": "e97417fc298cb7cad3fe",
+      "clubName": "Recreativo da Caíla",
+      "association": "ANG",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Estádio dos Mártires da Caála",
+        "source": "https://sigiisp.ispcaala.com/_repositorio/Arqui_MARIA%20AURORA%20CUNJUCA_9f34ddb182d19edee9bb28fa6c49549d.pdf#page=46",
+        "referenceLocator": "research/stadium160/next/topflight-web-evidence.csv#row=8",
+        "referenceEdition": "historical local institution reference",
+        "referenceScope": "Local higher-education repository page 46 explicitly identifies Recreativo da Caála as user of stadium; 2025 league report corroborates (https://www.opais.ao/desporto/recreativo-da-caala-complica-contas-do-apuramento/); no capacity or later venue tenure inferred. Reference only; not a confirmed opening home-ground interval.",
+        "listedLocation": "Caála"
+      }
+    },
+    {
+      "id": "0b1e0405ee199e75ee91",
+      "clubName": "Inter Lagos FC",
+      "association": "NGA",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Mobolaji Johnson Arena (Onikan Stadium)",
+        "source": "https://guardian.ng/news/2026-2027-npfl-lagos-derbies-return-as-ikorodu-city-inter-lagos-sporting-lagos-reignite-rivalry/",
+        "referenceLocator": "research/stadium160/next/topflight-web-evidence.csv#row=9",
+        "referenceEdition": "2025/26 home venue reference",
+        "referenceScope": "Guardian explicitly identifies shared home ground for Inter Lagos, Ikorodu City and Sporting Lagos; April 7 2026 promotion report identifies venue as Mobolaji Johnson Arena (https://www.naijanews.com/2026/04/07/inter-lagos-seal-npfl-promotion-after-smart-city-draw/); no exclusive use or capacity assumed. Reference only; not a confirmed opening home-ground interval.",
+        "listedLocation": "Lagos"
+      }
+    },
+    {
+      "id": "20e153954b6b9623b946",
+      "clubName": "Ranchers Bees (Kaduna)",
+      "association": "NGA",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Bako Kontagora Stadium",
+        "source": "https://leadership.ng/nnl-ranchers-bees-adopt-bako-kontagora-stadium-as-new-home-ground/",
+        "referenceLocator": "research/stadium160/next/topflight-web-evidence.csv#row=10",
+        "referenceEdition": "2025/26 adopted home reference",
+        "referenceScope": "Leadership reports adoption during 2025/26 NNL season; league statement reported 13 Dec 2025 confirms scheduled Ranchers Bees home match here (https://dailypost.ng/2025/12/13/nnl-bars-fans-from-ranchers-bees-vs-adamawa-united/). Distinguish from original Kaduna ground and later relocations; no exclusive tenure inferred. Reference only; not a confirmed opening home-ground interval.",
+        "listedLocation": "Minna"
+      }
+    },
+    {
+      "id": "437d02a0e73b2701d2bf",
+      "clubName": "Sp. Sportul",
+      "association": "MDA",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Stadionul Sătesc Suruceni",
+        "source": "https://moldfootball.com/ro/news/spartanii-sportul-vor-gazdui-adversarii-la-nisporeni",
+        "referenceLocator": "research/stadium160/next/topflight-web-evidence.csv#row=13",
+        "referenceEdition": "2025/26 phase I historical ground reference",
+        "referenceScope": "Club executive explicitly identifies Suruceni as phase I home venue; FMF official report corroborates (https://www.fmf.md/cdn/matches/40741/CSF%20Spartanii-Sportul%20-%20FC%20Petrocub.pdf#page=1). Reference only; not a confirmed opening home-ground interval.",
+        "listedLocation": "Suruceni"
+      }
+    },
+    {
+      "id": "437d02a0e73b2701d2bf",
+      "clubName": "Sp. Sportul",
+      "association": "MDA",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Stadionul Orășenesc Nisporeni",
+        "source": "https://moldfootball.com/ro/news/spartanii-sportul-vor-gazdui-adversarii-la-nisporeni",
+        "referenceLocator": "research/stadium160/next/topflight-web-evidence.csv#row=14",
+        "referenceEdition": "2025/26 phase II home plan",
+        "referenceScope": "Club executive describes switch to Nisporeni, with 4 April 2026 scheduled league home match; future Selemet return only a plan. Reference only; not a confirmed opening home-ground interval.",
+        "listedLocation": "Nisporeni"
+      }
+    },
+    {
+      "id": "42df88ab16343d3c56f2",
+      "clubName": "Balzan FC",
+      "association": "MLT",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Centenary Stadium",
+        "source": "https://balzanfc1937.com/club-history/",
+        "referenceLocator": "research/stadium160/next/topflight-web-evidence.csv#row=15",
+        "referenceEdition": "undated official club ground reference",
+        "referenceScope": "Club history explicitly says home matches at Centenary Stadium with 1700 spectator capacity; Malta FA corroborates 12 April 2026 match (https://matchcentre.mfa.com.mt/articles/general-category/bov-challenge-league-md21-review-balzan-and-birzebbuga-draw-swieqi-secure-derby-win-as-title-race-goes-to-the-wire/); shared association venue, not ownership. Reference only; not a confirmed opening home-ground interval.",
+        "listedLocation": "Ta' Qali",
+        "capacity": 1700,
+        "capacitySource": "https://balzanfc1937.com/club-history/"
+      }
+    },
+    {
+      "id": "b72ad57c18495b1c1e77",
+      "clubName": "CS Hammam-Lif",
+      "association": "TUN",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Stade Municipal de Hammam Lif",
+        "source": "https://www.ftf.org.tn/fr/club/cs-hammam-lif/",
+        "referenceLocator": "research/stadium160/next/topflight-web-evidence.csv#row=16",
+        "referenceEdition": "historical federation club directory",
+        "referenceScope": "FTF historic club profile lists stadium and 7200 capacity; roster ages indicate older edition, not a 2026 capacity claim. Reference only; not a confirmed opening home-ground interval.",
+        "listedLocation": "Hammam-Lif",
+        "capacity": 7200,
+        "capacitySource": "https://www.ftf.org.tn/fr/club/cs-hammam-lif/"
+      }
+    },
+    {
+      "id": "43cbe4a8162f49c77d20",
+      "clubName": "ES Hammam-Sousse",
+      "association": "TUN",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Stade Municipal Bou Ali-Lahouar",
+        "source": "https://www.kawarji.com/web/equipe/ESHS/es-hammam-sousse/932",
+        "referenceLocator": "research/stadium160/next/topflight-web-evidence.csv#row=17",
+        "referenceEdition": "undated club profile, historical league use",
+        "referenceScope": "Tunisia football club directory names Stade Bou Ali Lahouar; FTF historical league reports corroborate home matches at Hammam Sousse Gazon (https://www.ftf.org.tn/fr/match/42156/ and https://www.ftf.org.tn/fr/match/36644/). Reference only; not a confirmed opening home-ground interval.",
+        "listedLocation": "Hammam-Sousse"
+      }
+    },
+    {
+      "id": "d23ad25074405806e89c",
+      "clubName": "PS Sakiet Eddaier",
+      "association": "TUN",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Stade Municipal Sakiet Eddaïer",
+        "source": "https://www.livesoccertv.com/teams/tunisia/progres-sakiet-eddaier/",
+        "referenceLocator": "research/stadium160/next/topflight-web-evidence.csv#row=18",
+        "referenceEdition": "undated club profile, 2025/26 league use",
+        "referenceScope": "Club directory names municipal stadium; dated local report confirms 22 Oct 2025 home match (https://www.kawarji.com/actu-95462-ligue-2-j5-le-ps-sakiet-eddaier-bat-l-es-bouchemma-se-retrouve-le-podium.html); 4 Apr 2026 same ground recorded in GSA (https://globalsportsarchive.com/en/soccer/match/2026-04-04/ps-sakiet-eddaier-vs-kalaa-sport/4142361). Reference only; not a confirmed opening home-ground interval.",
+        "listedLocation": "Sakiet Eddaïer"
+      }
+    },
+    {
+      "id": "ed7e8226d30b1bc282e2",
+      "clubName": "Metalist'25",
+      "association": "UKR",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Central City Stadium",
+        "source": "https://upl.ua/en/report/view/14866/review",
+        "referenceLocator": "research/stadium160/next/topflight-web-evidence.csv#row=19",
+        "referenceEdition": "2025/26 relocated home reference",
+        "referenceScope": "Official UPL report explicitly identifies Zhytomyr stadium as Metalist 1925 home in 2025/26; club’s match report names Central City Stadium (https://academy.metalist1925.com/news/7709-metalist-1925-shahtar-11.html). Separate disputed FC Kharkiv ID not propagated. Reference only; not a confirmed opening home-ground interval.",
+        "listedLocation": "Zhytomyr"
+      }
+    },
+    {
+      "id": "1e8277f5e9a433399d2a",
+      "clubName": "Agmark FC Morobe Wawens",
+      "association": "PNG",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Sir Ignatius Kilage Stadium",
+        "source": "https://www.thenational.com.pg/lae-host-soccer-trials-tomorrow/",
+        "referenceLocator": "research/stadium160/next/topflight-web-evidence.csv#row=28",
+        "referenceEdition": "2018 historical home plan",
+        "referenceScope": "Morobe Football Association president directly stated in Jan 5 2018 report that stadium would be home ground for FC Morobe Wawens; 2026 tenure unverified. Reference only; not a confirmed opening home-ground interval.",
+        "listedLocation": "Lae",
+        "referenceDate": "2018-01-05"
+      }
+    },
+    {
+      "id": "d13ea2daa03020698e24",
+      "clubName": "AS Magenta",
+      "association": "NCL",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Stade Numa Daly",
+        "source": "https://www.ostadium.com/stadium/1505/stade-numa-daly",
+        "referenceLocator": "research/stadium160/next/topflight-web-evidence.csv#row=29",
+        "referenceEdition": "undated club-venue reference",
+        "referenceScope": "Community stadium profile explicitly names AS Magenta Nickel as user; OFC March 3 2020 confirms club tournament hosting here (https://www.oceaniafootball.com/francophone-derby-to-light-up-noumea/). Shared venue; not exclusive or permanent. Reference only; not a confirmed opening home-ground interval.",
+        "listedLocation": "Nouméa"
+      }
+    },
+    {
+      "id": "36966d6e255469c494ac",
+      "clubName": "AS Lössi",
+      "association": "NCL",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Stade Numa Daly",
+        "source": "https://tyzefs.bzh/fr/club/loesssi",
+        "referenceLocator": "research/stadium160/next/topflight-web-evidence.csv#row=30",
+        "referenceEdition": "undated club reference",
+        "referenceScope": "Remember Football-linked team profile explicitly lists AS Lössi stadium and city; no match-site inference; capacity omitted pending independent confirmation. Reference only; not a confirmed opening home-ground interval.",
+        "listedLocation": "Nouméa"
+      }
+    },
+    {
+      "id": "e9230a66e56b95c52b6c",
+      "clubName": "Madang United FC",
+      "association": "PNG",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Laiwaden Oval",
+        "source": "https://www.thenational.com.pg/madang-united-thrash-visitors/",
+        "referenceLocator": "research/stadium160/next/topflight-web-evidence.csv#row=31",
+        "referenceEdition": "June 2026 league home reference",
+        "referenceScope": "The National reports first home victory against NCD and several upcoming home fixtures in June, corroborated by April local home friendly report (https://www.nbc.com.pg/post/34587/madang-united-fc-and-agmark-fc-morobe-wawens-complete-match); only July-opening retrospective reference, not January evidence. Reference only; not a confirmed opening home-ground interval.",
+        "listedLocation": "Madang",
+        "referenceDate": "2026-06-09"
+      }
+    }
+  ],
+  "holds": [
+    {
+      "id": "b6c07388f37ce9d5844b",
+      "locator": "1eea6b8fc635494c08b3be4646ac54679492e587:research/160-uefa/completion-152/next/baltic/location-evidence.csv#row=5",
+      "ground": "Grobiņas pilsētas stadions",
+      "reason": "No exact fixture date supplied before July 2026; no registered home ground identified."
+    },
+    {
+      "id": "8a8f8f9796dc4537ad6d",
+      "locator": "1eea6b8fc635494c08b3be4646ac54679492e587:research/160-uefa/completion-152/next/poland/location-evidence.csv#row=4",
+      "ground": "Stadion Miejski w Sułowie",
+      "reason": "Later 2026/27 listing or autumn fixture; no pre-opening tenure evidence."
+    },
+    {
+      "id": "a04a24b2a4606a7c814e",
+      "locator": "1eea6b8fc635494c08b3be4646ac54679492e587:research/160-uefa/completion-152/next/poland/location-evidence.csv#row=5",
+      "ground": "Bugaj Arena",
+      "reason": "Later 2026/27 listing or autumn fixture; no pre-opening tenure evidence."
+    },
+    {
+      "id": "89358f7533ef8844ca2a",
+      "locator": "1eea6b8fc635494c08b3be4646ac54679492e587:research/160-uefa/completion-152/next/poland/location-evidence.csv#row=7",
+      "ground": "Stadion Miejski w Brzegu",
+      "reason": "Later 2026/27 listing or autumn fixture; no pre-opening tenure evidence."
+    },
+    {
+      "id": "282dd45545f7d0dba7ad",
+      "locator": "1eea6b8fc635494c08b3be4646ac54679492e587:research/160-uefa/completion-152/next/poland/location-evidence.csv#row=8",
+      "ground": "Stadion Miejski",
+      "reason": "Later 2026/27 listing or autumn fixture; no pre-opening tenure evidence."
+    },
+    {
+      "id": "b73721ea866c99a816ae",
+      "locator": "1eea6b8fc635494c08b3be4646ac54679492e587:research/160-uefa/completion-152/next/poland/location-evidence.csv#row=9",
+      "ground": "Stadion Miejski JKS w Jarosławiu",
+      "reason": "Later 2026/27 listing or autumn fixture; no pre-opening tenure evidence."
+    },
+    {
+      "id": "f01463a3c43a57d0630e",
+      "locator": "1eea6b8fc635494c08b3be4646ac54679492e587:research/160-uefa/completion-152/next/poland/location-evidence.csv#row=10",
+      "ground": "Gedania 1922 Gdańsk",
+      "reason": "Later 2026/27 listing or autumn fixture; no pre-opening tenure evidence."
+    },
+    {
+      "id": "baf88fa6c27219d04cea",
+      "locator": "1eea6b8fc635494c08b3be4646ac54679492e587:research/160-uefa/completion-152/next/poland/location-evidence.csv#row=11",
+      "ground": "Stadion Miejski OSiR Nowy Staw",
+      "reason": "Later 2026/27 listing or autumn fixture; no pre-opening tenure evidence."
+    },
+    {
+      "id": "d965a5e5a6b625eafbb1",
+      "locator": "1eea6b8fc635494c08b3be4646ac54679492e587:research/160-uefa/completion-152/next/poland/location-evidence.csv#row=12",
+      "ground": "Stadion Miejski KS Pelikan Łowicz",
+      "reason": "Later 2026/27 listing or autumn fixture; no pre-opening tenure evidence."
+    },
+    {
+      "id": "ac49b93f7a4fafda8e06",
+      "locator": "1eea6b8fc635494c08b3be4646ac54679492e587:research/160-uefa/completion-152/next/poland/location-evidence.csv#row=13",
+      "ground": "Aktywna Warszawa",
+      "reason": "Later 2026/27 listing or autumn fixture; no pre-opening tenure evidence."
+    },
+    {
+      "id": "west-SUI-97b502be13c3a9951564",
+      "locator": "1eea6b8fc635494c08b3be4646ac54679492e587:research/160-uefa/completion-152/next/swiss/location-evidence.csv#row=3",
+      "ground": "Centre sportif des Libellules (terrain 1)",
+      "reason": "Later federation or ambiguous cup listing; no opening tenure confirmed."
+    },
+    {
+      "id": "west-SUI-a61447d52f1aeae4acd9",
+      "locator": "1eea6b8fc635494c08b3be4646ac54679492e587:research/160-uefa/completion-152/next/swiss/location-evidence.csv#row=4",
+      "ground": "Sportzentrum Füllerich (Füllerich 1)",
+      "reason": "Later federation or ambiguous cup listing; no opening tenure confirmed."
+    },
+    {
+      "id": "west-SUI-e3193352d581802dbf9c",
+      "locator": "1eea6b8fc635494c08b3be4646ac54679492e587:research/160-uefa/completion-152/next/swiss/location-evidence.csv#row=6",
+      "ground": "Sportanlage im Brand (Brand 2)",
+      "reason": "Later federation or ambiguous cup listing; no opening tenure confirmed."
+    },
+    {
+      "id": "519b842ae0134f0d122b",
+      "locator": "815a9ee94975d70f2b6a5eb5cb40b6b5758f2463:research/priority160/new-caledonia-venues.csv#row=6",
+      "ground": "Stade Hnassé",
+      "reason": "Ground closed; club travelled during 2025 season; no reopening date established"
+    },
+    {
+      "id": "ed0dd6e9b7daa57c7dc4",
+      "locator": "815a9ee94975d70f2b6a5eb5cb40b6b5758f2463:research/priority160/new-caledonia-venues.csv#row=7",
+      "ground": "",
+      "reason": "Home ground under works; club travelled during 2025 season; name/reopening unproven here"
+    },
+    {
+      "id": "0952869daf9084a1bea1",
+      "locator": "815a9ee94975d70f2b6a5eb5cb40b6b5758f2463:research/priority160/new-caledonia-venues.csv#row=8",
+      "ground": "Stade Numa Daly",
+      "reason": "FCF playoff results explicitly located at shared venue; not permanent ground"
+    },
+    {
+      "id": "519b842ae0134f0d122b",
+      "locator": "815a9ee94975d70f2b6a5eb5cb40b6b5758f2463:research/priority160/new-caledonia-venues.csv#row=9",
+      "ground": "Stade Numa Daly",
+      "reason": "FCF playoff results explicitly located at shared venue; not permanent ground"
+    },
+    {
+      "id": "ba9b0ebe93f237158f91",
+      "locator": "815a9ee94975d70f2b6a5eb5cb40b6b5758f2463:research/priority160/new-caledonia-venues.csv#row=10",
+      "ground": "Stade Numa Daly",
+      "reason": "FCF playoff results explicitly located at shared venue; not permanent ground"
+    },
+    {
+      "id": "c5c548ccebfbd49c6eae",
+      "locator": "815a9ee94975d70f2b6a5eb5cb40b6b5758f2463:research/priority160/new-caledonia-venues.csv#row=11",
+      "ground": "Stade Numa Daly",
+      "reason": "FCF playoff results explicitly located at shared venue; not permanent ground"
+    },
+    {
+      "id": "33d6bf3300458f218517",
+      "locator": "815a9ee94975d70f2b6a5eb5cb40b6b5758f2463:research/priority160/new-caledonia-venues.csv#row=12",
+      "ground": "Stade Numa Daly",
+      "reason": "FCF playoff results explicitly located at shared venue; not permanent ground"
+    },
+    {
+      "id": "36966d6e255469c494ac",
+      "locator": "815a9ee94975d70f2b6a5eb5cb40b6b5758f2463:research/priority160/new-caledonia-venues.csv#row=13",
+      "ground": "Stade Numa Daly",
+      "reason": "FCF playoff results explicitly located at shared venue; not permanent ground"
+    },
+    {
+      "id": "d13ea2daa03020698e24",
+      "locator": "815a9ee94975d70f2b6a5eb5cb40b6b5758f2463:research/priority160/new-caledonia-venues.csv#row=14",
+      "ground": "Stade Numa Daly",
+      "reason": "FCF playoff results explicitly located at shared venue; not permanent ground"
+    },
+    {
+      "id": "33894f0a9a4888d1b066",
+      "locator": "815a9ee94975d70f2b6a5eb5cb40b6b5758f2463:research/priority160/new-caledonia-venues.csv#row=15",
+      "ground": "Stade Numa Daly",
+      "reason": "FCF playoff results explicitly located at shared venue; not permanent ground"
+    },
+    {
+      "id": "9f7d802fe272394ebcbd",
+      "locator": "815a9ee94975d70f2b6a5eb5cb40b6b5758f2463:research/priority160/new-caledonia-venues.csv#row=16",
+      "ground": "Stade Numa Daly",
+      "reason": "FCF playoff results explicitly located at shared venue; not permanent ground"
+    },
+    {
+      "id": "ed0dd6e9b7daa57c7dc4",
+      "locator": "815a9ee94975d70f2b6a5eb5cb40b6b5758f2463:research/priority160/new-caledonia-venues.csv#row=17",
+      "ground": "Stade Numa Daly",
+      "reason": "FCF playoff results explicitly located at shared venue; not permanent ground"
+    },
+    {
+      "id": "9f7d802fe272394ebcbd",
+      "locator": "815a9ee94975d70f2b6a5eb5cb40b6b5758f2463:research/priority160/new-caledonia-venues.csv#row=18",
+      "ground": "Stade Numa Daly",
+      "reason": "FCF fifth round programme, April 2026 only; July reference, not January evidence or confirmed fixed home"
+    },
+    {
+      "id": "ed0dd6e9b7daa57c7dc4",
+      "locator": "815a9ee94975d70f2b6a5eb5cb40b6b5758f2463:research/priority160/new-caledonia-venues.csv#row=19",
+      "ground": "Stade Numa Daly",
+      "reason": "FCF fifth round programme, April 2026 only; July reference, not January evidence or confirmed fixed home"
+    },
+    {
+      "id": "33d6bf3300458f218517",
+      "locator": "815a9ee94975d70f2b6a5eb5cb40b6b5758f2463:research/priority160/new-caledonia-venues.csv#row=20",
+      "ground": "Stade Numa Daly",
+      "reason": "FCF fifth round programme, April 2026 only; July reference, not January evidence or confirmed fixed home"
+    },
+    {
+      "id": "0952869daf9084a1bea1",
+      "locator": "815a9ee94975d70f2b6a5eb5cb40b6b5758f2463:research/priority160/new-caledonia-venues.csv#row=21",
+      "ground": "Stade Numa Daly",
+      "reason": "FCF fifth round programme, April 2026 only; July reference, not January evidence or confirmed fixed home"
+    },
+    {
+      "id": "36966d6e255469c494ac",
+      "locator": "815a9ee94975d70f2b6a5eb5cb40b6b5758f2463:research/priority160/new-caledonia-venues.csv#row=22",
+      "ground": "Stade Boéwa de Boulari",
+      "reason": "FCF fifth round programme, April 2026 only; July reference, not January evidence or confirmed fixed home"
+    },
+    {
+      "id": "d13ea2daa03020698e24",
+      "locator": "815a9ee94975d70f2b6a5eb5cb40b6b5758f2463:research/priority160/new-caledonia-venues.csv#row=23",
+      "ground": "Stade Boéwa de Boulari",
+      "reason": "FCF fifth round programme, April 2026 only; July reference, not January evidence or confirmed fixed home"
+    },
+    {
+      "id": "c5c548ccebfbd49c6eae",
+      "locator": "815a9ee94975d70f2b6a5eb5cb40b6b5758f2463:research/priority160/new-caledonia-venues.csv#row=24",
+      "ground": "Stade Boéwa de Boulari",
+      "reason": "FCF fifth round programme, April 2026 only; July reference, not January evidence or confirmed fixed home"
+    },
+    {
+      "id": "519b842ae0134f0d122b",
+      "locator": "815a9ee94975d70f2b6a5eb5cb40b6b5758f2463:research/priority160/new-caledonia-venues.csv#row=25",
+      "ground": "Stade Boéwa de Boulari",
+      "reason": "FCF fifth round programme, April 2026 only; July reference, not January evidence or confirmed fixed home"
+    },
+    {
+      "id": "ccac4b59c1928df3a25a",
+      "locator": "research/stadium160/next/topflight-web-evidence.csv#row=11",
+      "ground": "Stadiumi Flamurtari",
+      "reason": "UEFA club address identifies stadium; Albanian FA round 31 preview calls Vlorë venue club’s own stadium (https://fshf.org/sq/java-e-31-te-e-abissnet-superiore-nis-te-shtunen-dhe-mbyllet-te-henen-me-superduelin-af-elbasani-partizani/); August 2025 reconstruction forced a temporary swap, so no opening tenure assumed. Local core profile identityReview flag; no import until adjudicated."
+    },
+    {
+      "id": "9dad1869ff12fb94db3d",
+      "locator": "research/stadium160/next/topflight-web-evidence.csv#row=12",
+      "ground": "Stadiumi Adush Muça",
+      "reason": "Albanian FA confirms Bylis hosting Tirana at Adush Muça; round 29 report confirms Bylis hosting Flamurtari at same stadium (https://fshf.org/sq/java-29-e-abissnet-superiore-perballje-te-forta-dhe-spektakolare-fitojne-bylis-tirana/); historical UEFA directory lists City Comunual Stadium, Ballsh. Local core profile identityReview flag; no import until adjudicated."
+    },
+    {
+      "id": "4d6e5b448e452523f12e",
+      "locator": "research/stadium160/next/topflight-web-evidence.csv#row=20",
+      "ground": "Central City Stadium",
+      "reason": "Separate FC Kharkiv stable ID is disputed locally; do not propagate Metalist 1925 ground observations."
+    },
+    {
+      "id": "6dd36ca173c4e618ecb4",
+      "locator": "research/stadium160/next/topflight-web-evidence.csv#row=21",
+      "ground": "Estádio França N’dalu",
+      "reason": "League profile explicitly updated 31 Aug 2026; June promotion play-off is isolated fixture, not home assignment. Conflicting club founding history."
+    },
+    {
+      "id": "889cfb17f90192da7c72",
+      "locator": "research/stadium160/next/topflight-web-evidence.csv#row=22",
+      "ground": "Aqlah Training Grounds",
+      "reason": "Club training complex only; no home-match assignment, not Lusail World Cup Stadium."
+    },
+    {
+      "id": "35797473ea97ef7cba33",
+      "locator": "research/stadium160/next/topflight-web-evidence.csv#row=23",
+      "ground": "Şəfa Stadionu",
+      "reason": "Club explicitly says return to own ground 7 Dec 2026; exclude opening extrapolation."
+    },
+    {
+      "id": "2b92238ade9cd34b5b76",
+      "locator": "research/stadium160/next/topflight-web-evidence.csv#row=24",
+      "ground": "Abdula Ramadani",
+      "reason": "Demolished historic stadium; profile says club changes nearby grounds. No confirmed home assignment at opening."
+    },
+    {
+      "id": "4fb8514f1eaaf3f88b32",
+      "locator": "research/stadium160/next/topflight-web-evidence.csv#row=25",
+      "ground": "Acquaviva Stadium",
+      "reason": "FIGC source women’s team, not U22 men; shared FSGC fields insufficient for identified home assignment."
+    },
+    {
+      "id": "30fa78680db4a4d45230",
+      "locator": "research/stadium160/next/topflight-web-evidence.csv#row=26",
+      "ground": "Abo Qir Semad Stadium / Alexandria Stadium",
+      "reason": "Undated GSA venue conflicts with FotMob Alexandria Stadium, and lack of pre-anchor confirmed named home ground."
+    },
+    {
+      "id": "44810c77df573985fad9",
+      "locator": "research/stadium160/next/topflight-web-evidence.csv#row=27",
+      "ground": "Suez Canal Stadium",
+      "reason": "Different Suez Canal Stadium facilities and incompatible capacities; club naming evidence and pre-anchor home tenure insufficient."
+    }
+  ]
+}

@@ -6,10 +6,10 @@
       "name": "FC Cardinals",
       "elo": null
     },
-    "933271493f340eeafaa9": {
-      "id": "933271493f340eeafaa9",
+    "e7bbc266db85500b600b": {
+      "id": "e7bbc266db85500b600b",
       "association": "RSA",
-      "name": "SSU M17 FC",
+      "name": "Soweto Super United M-17",
       "elo": null
     },
     "80c3e24cdbb059445772": {
@@ -555,7 +555,7 @@
     {
       "stage": "R32",
       "date": "2026-02-10",
-      "home": "933271493f340eeafaa9",
+      "home": "e7bbc266db85500b600b",
       "away": "585ade69b77e011c6b40",
       "score": {
         "hg": 1,

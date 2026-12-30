@@ -1,0 +1,114 @@
+id,name,association,codes,anchor,topFlight,reason
+9dad1869ff12fb94db3d,KF Bylis Ballshi,ALB,ALB.1,2026-01-01,True,identityReview
+ccac4b59c1928df3a25a,Flamurtari FC Vlorë,ALB,ALB.1,2026-01-01,True,identityReview
+7a5fc7f0e03ada965c5d,CF Esperança d'Andorra,AND,AND.1,2026-01-01 | 2026-07-01,True,shared
+82fcd0a0802c04ed58ad,FC Ordino,AND,AND.1,2026-01-01 | 2026-07-01,True,shared
+bce55f398ef3cd2875d0,Sporting Escaldes,AND,AND.1,2026-07-01,True,shared
+e09a989a28b788bffb55,Penya Encarnada,AND,AND.1,2026-01-01 | 2026-07-01,True,shared
+e3f7245800a800406d8f,CE Carroi,AND,AND.1,2026-01-01 | 2026-07-01,True,shared
+6dd36ca173c4e618ecb4,FC Luanda,ANG,ANG.1,2026-07-01,True,hold
+16b3a3cf6e9b5ced347f,NCD FC,PNG,PNG.1,2026-07-01,True,shared
+1df422d90f3587824834,WaWa FC,PNG,PNG.1,2026-07-01,True,shared
+2123f40fb787ba00297c,Gulf Komara FC,PNG,PNG.1,2026-07-01,True,shared
+b0626f3a4c8ce3523b7b,Finschhafen Bavarians FC,PNG,PNG.1,2026-07-01,True,shared
+f66832d271933f23f39a,Kula FC,PNG,PNG.1,2026-07-01,True,shared
+4fb8514f1eaaf3f88b32,San Marino Academy U-22,SMR,SMR.1,2026-01-01 | 2026-07-01,True,shared
+4d6e5b448e452523f12e,FC Kharkiv,UKR,UKR.1,2026-07-01,True,hold
+229b1552cef7702e075e,Manila Digger FC,PHI,AFC.challenge,2026-01-01 | 2026-07-01,False,shared
+a77444b8645ed45db53d,FK Bylis,ALB,ALB.2,2026-07-01,False,identityReview
+c17e056cb695a3594c5f,KS Flamurtari,ALB,ALB.2,2026-07-01,False,identityReview
+df2caaf1474f30c7247b,Olimpic Shkodra,ALB,ALB.4.a,2026-01-01,False,hold
+f2439f1e46ccfd52d5c6,Kamza Sport,ALB,ALB.4.a,2026-01-01,False,hold
+dcf63f4d98d9c8e2cede,FK Apolonia Fier B,ALB,ALB.4.b,2026-01-01,False,hold
+1265d4625064707f806e,FC Santa Coloma B,AND,AND.2,2026-01-01 | 2026-07-01,False,shared
+453a016e479c85b8776b,UE Santa Coloma B,AND,AND.2,2026-01-01 | 2026-07-01,False,shared
+60d5e5560dbe8cc317e4,City Escaldes,AND,AND.2,2026-01-01 | 2026-07-01,False,shared
+6b3e31dbe2a1bbced0e3,Pirineus United FC,AND,AND.2,2026-01-01 | 2026-07-01,False,shared
+7a3e308ec800d2d0791e,Sporting Club d'Escaldes,AND,AND.2,2026-01-01,False,shared
+0a55cafd423136bfbe80,GD Escolinha Isaac,,ANG.Cup,2026-01-01 | 2026-07-01,False,fixture
+18c18a30111bdb0da387,Samba SC do Dande,,ANG.Cup,2026-07-01,False,fixture
+22c672889668dc6db4aa,Futebol Clube Almeida Comercial,,ANG.Cup,2026-01-01 | 2026-07-01,False,shared
+24b7698d664ec9b4a7cd,Futebol Clube Jovens de Hoje,,ANG.Cup,2026-01-01 | 2026-07-01,False,fixture
+2520a7f6810778bd01aa,Sport Cabinda e Benfica,,ANG.Cup,2026-01-01 | 2026-07-01,False,fixture
+3233b4e12908e4f17cbf,Academia Desportiva VGC do Moxico,,ANG.Cup,2026-01-01 | 2026-07-01,False,fixture
+70944904c744ba9ff020,Clube Naval de Porto Amboim,,ANG.Cup,2026-01-01 | 2026-07-01,False,missingProfile
+70de385724725c3df822,Escola de Formação Sinergia da Lunda-Sul,,ANG.Cup,2026-07-01,False,fixture
+b3ae4d6cae32ae328a07,Associação dos Flamingos da Caponte,,ANG.Cup,2026-01-01 | 2026-07-01,False,fixture
+b3b1efef099e2a7218b3,Clube Desportivo do Cacolo,,ANG.Cup,2026-01-01 | 2026-07-01,False,fixture
+b4dd1a9dddb203b66655,Recreativo do Quela,,ANG.Cup,2026-07-01,False,fixture
+c6030d99b3a605d33d6a,Ambaca FC,,ANG.Cup,2026-07-01,False,fixture
+cd57d0fee48c153b5e14,Marítimo de Benguela,,ANG.Cup,2026-07-01,False,fixture
+daedfcca5016c3b02c79,Pombos Unidos Futebol Clube do Negage,,ANG.Cup,2026-01-01 | 2026-07-01,False,fixture
+0a85b1e6f2d87f7ea4f8,Sardarapat-2 (Armavir),ARM,ARM.2,2026-07-01,False,hold
+0be6616c47d57ea4a5a1,Olympia (Yerevan),ARM,ARM.2,2026-07-01,False,hold
+44d41781f30cee1f11da,SK Kufstein,AUT,AUT.3.west,2026-01-01,False,hold
+90960dd73f1065cf0ead,Chernomorets 1919 (Popovo),BUL,BUL.3.ne,2026-01-01,False,hold
+a8754ac82becba83cc04,True Life FC,,GHA.Cup,2026-01-01 | 2026-07-01,False,fixture
+b2320d61d0ac47dd0836,Debiso Soccer Lions FC,,GHA.Cup,2026-01-01 | 2026-07-01,False,fixture
+1370c3e7766f18c55a59,울산남구 ULSAN,,KOR.Cup,2026-07-01,False,fixture
+14c9a76051534dd4c255,여수 아름,,KOR.Cup,2026-07-01,False,fixture
+269e915300b0e95c9f99,안성 시민,,KOR.Cup,2026-07-01,False,fixture
+4f9c1cf6a4edbd2ec657,양천 TNT,,KOR.Cup,2026-07-01,False,fixture
+637134ba11c894fd3f58,연수 송도,,KOR.Cup,2026-07-01,False,fixture
+cb9c4d4219fa648bc457,청주 쇼킹,,KOR.Cup,2026-07-01,False,fixture
+e12961d7097f10bf8a6b,Shqiponjat (Fushë Kosovë),KOS,KOS.3,2026-01-01,False,hold
+38c0f9589e77dd441185,NSS Saldus,LVA,LVA.4.west,2026-01-01 | 2026-07-01,False,fixture
+c42469a5520f8422efd7,Goldingen United (Kuldīga),LVA,LVA.4.west,2026-01-01 | 2026-07-01,False,fixture
+9c834403f604b048b455,Victoria Ialoveni,MDA,MDA.2.b,2026-07-01,False,hold
+044d1db9bb0b7ea04804,FK Makedonija Skopje,MKD,MKD.2,2026-07-01,False,identityReview
+3331501c11f3aeff3c3e,KF Shkupi,MKD,MKD.2,2026-07-01,False,identityReview
+4e7e248f71f1aa720130,Marsa FC,MLT,MLT.2,2026-01-01,False,shared
+60247ce070e28ee3e134,Żurrieq FC,MLT,MLT.2,2026-01-01 | 2026-07-01,False,shared
+6cdb3fcbf53480f09c2a,Victoria Hotspurs,MLT,MLT.2 | MLT.3,2026-01-01 | 2026-07-01,False,shared
+72cc4b209820ad5455f0,Mqabba,MLT,MLT.3 | MLT.NationalCup,2026-01-01 | 2026-07-01,False,shared
+775ea055ea0c5b707035,Kirkop United,MLT,MLT.3 | MLT.NationalCup,2026-01-01 | 2026-07-01,False,shared
+ab2b9d3311b0644225ee,Qrendi,MLT,MLT.3 | MLT.NationalCup,2026-01-01 | 2026-07-01,False,shared
+0d10ab9a0a9282e23239,Rabat Ajax,MLT,MLT.4,2026-01-01,False,shared
+19abd6cebaa827c27a7b,Mdina Knights,MLT,MLT.4,2026-01-01,False,shared
+33c23b1186f82bf5f85c,Ta' Xbiex,MLT,MLT.4 | MLT.NationalCup,2026-01-01 | 2026-07-01,False,shared
+ab2c30308cd3d1657420,Msida St. Joseph,MLT,MLT.4 | MLT.NationalCup,2026-01-01 | 2026-07-01,False,shared
+af1c0e2c509bba810270,Kalkara United,MLT,MLT.4,2026-01-01,False,shared
+b05c007c061fb3bc70f7,Siġġiewi,MLT,MLT.4,2026-01-01,False,shared
+da50a7cd2dd6b713b48c,Santa Venera Lightnings,MLT,MLT.4,2026-01-01,False,shared
+7cb088071d37232cf14a,Ejigbo City,,NGA.Cup,2026-07-01,False,fixture
+86a343b92a92daa6c501,Bida Lions,,NGA.Cup,2026-07-01,False,shared
+8c3d1f2bd6b7ff493678,Mighty Jets Feeder,,NGA.Cup,2026-01-01 | 2026-07-01,False,shared
+988d3d95a463a548c33c,Ingas FC,,NGA.Cup,2026-07-01,False,shared
+aede6bf3613a1ae231e1,E-World FC,,NGA.Cup,2026-01-01 | 2026-07-01,False,shared
+66b767cba14d5629a308,Nukuhetulu FC,,OFC.cl,2026-01-01 | 2026-07-01,False,shared
+38c6ecfb7547404f0b3d,Tahiti United,TAH,OFC.pro,2026-01-01 | 2026-07-01,False,hold
+4a98e102ff9b75e4a173,Vanuatu United FC,VAN,OFC.pro,2026-01-01 | 2026-07-01,False,hold
+c4f6788c8f75c69a4695,South Island United,NZL,OFC.pro,2026-01-01 | 2026-07-01,False,hold
+1eeeae0bdef661baef96,Zielona Gora,POL,POL.3,2026-07-01,False,hold
+629ab2a5af8579a8345a,Bielsko-Biala,POL,POL.3,2026-07-01,False,hold
+7204c896e7cf7f18ef0b,Wieczysta Kraków II,POL,POL.4.4,2026-07-01,False,hold
+d1da54d03e2c83c2efaa,NWU Students,RSA,RSA.2,2026-07-01,False,hold
+e7bbc266db85500b600b,Soweto Super United M-17,RSA,RSA.Cup,2026-07-01,False,fixture
+ebfd30c09ef5257e0d9f,Army Rockets FC,RSA,RSA.Cup,2026-07-01,False,hold
+e4a9f238a48336cedc82,Legion Makhachkala | Pobeda Nizhny Novgorod,,RUS.4.1 | RUS.4.4,2026-01-01 | 2026-07-01,False,missingProfile
+d93ad2bfe9a095b1e20d,Rodina-3 Moscow | Rodina-M Moscow,,RUS.4.3,2026-01-01 | 2026-07-01,False,missingProfile
+0519b2deeb5859c7522b,Tosno,,RUS.Cup,2026-01-01 | 2026-07-01,False,missingProfile
+535b6c778d4d410e54e6,Amkal Moscow,,RUS.Cup,2026-01-01 | 2026-07-01,False,shared
+53b9a0aa7c8a08183371,2Drots Moscow,,RUS.Cup,2026-01-01 | 2026-07-01,False,shared
+5e8df358057b41472082,Kristall MEZT Borisoglebsk,,RUS.Cup,2026-01-01 | 2026-07-01,False,shared
+7847b4c07c7d8fe4f472,FC 10 Moscow,,RUS.Cup,2026-01-01 | 2026-07-01,False,shared
+85dbe86475d26e35ab85,Moskovskaya Zastava Kristall,,RUS.Cup,2026-01-01 | 2026-07-01,False,shared
+ec127db8f3af44aab24a,Voskhozhdenie Kirovets,,RUS.Cup,2026-01-01 | 2026-07-01,False,shared
+f82a152fe7c7b075ab2b,Football School Chita,,RUS.Cup,2026-01-01 | 2026-07-01,False,missingProfile
+fcfa127937353386afd2,Anri Vladivostok,,RUS.Cup,2026-01-01 | 2026-07-01,False,shared
+ffb2ea7ef4d6d74ee943,Fankom Kirov,,RUS.Cup,2026-01-01 | 2026-07-01,False,shared
+6836594e66d4c6af4bbb,FK Javor Ivanjica,SRB,SRB.2,2026-07-01,False,identityReview
+937d6346adcc46f3cff5,Macva Sabac,SRB,SRB.2,2026-01-01,False,identityReview
+7d23bd75c0445e0b1d8c,1. FC Tatran Prešov,SVK,SVK.2,2026-07-01,False,identityReview
+5bfa5be05b7f3d088261,Brinje Grosuplje,SVN,SVN.2,2026-01-01,False,identityReview
+2ef8673eeb5e669c16f4,Town Stars,,TAN.Cup,2026-01-01,False,fixture
+5dcd2d08350279b49e7a,Giraffe Academy,,TAN.Cup,2026-01-01,False,fixture
+6bdce05cbe405757ae86,Mambali Ushirikiano,,TAN.Cup,2026-01-01,False,fixture
+c2f512d289e59aa54229,Leo Tena FC,,TAN.Cup,2026-01-01,False,fixture
+8c5f029e3755b782eb87,US Msaid,,TUN.Cup,2026-01-01,False,fixture
+1a8650fe31ba9d9067f4,FC Metalist Kharkiv,UKR,UKR.2,2026-01-01 | 2026-07-01,False,identityReview
+5c882267b62b09b63c68,Bukovyna Chernivtsi,UKR,UKR.2,2026-01-01,False,identityReview
+6c0c2d5ea077135ef528,FC Olexandriya,UKR,UKR.2,2026-07-01,False,identityReview
+7f4691920a4fc1dcaf25,FC Chornomorets Odesa,UKR,UKR.2,2026-01-01,False,identityReview
+183dad2c49b9a4efcc6f,Holywell Town,WAL,WAL.2.cymru-north,2026-01-01,False,identityReview
+42294d60ef76b4641a1e,Trefelin BGC,WAL,WAL.2.cymru-south,2026-01-01,False,identityReview

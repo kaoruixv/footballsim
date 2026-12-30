@@ -1,5 +1,5 @@
 """Import exact-ID I1 venue observations without modifying frozen engine or historical match records."""
-import collections, json, pathlib, re, sqlite3, sys, unicodedata
+import collections, csv, datetime, json, pathlib, re, sqlite3, sys, unicodedata
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 PROFILE=ROOT/'club-data/profiles'
 HANDOFF=ROOT/'research/stadium152/verified-observation-handoff.json'
@@ -172,6 +172,136 @@ def add_stadium160(clubs,review):
         if target=='reportedGrounds':assert 'reported site only' in g['referenceScope']
         if g not in c.setdefault(target,[]):c[target].append(g)
 
+def add_stadium160_next(clubs,review):
+    """Append sourced references only, without modifying dated ground intervals."""
+    path=ROOT/'research/stadium160/next/observations.json'
+    if not path.is_file():return
+    data=read(path)
+    sources={f'{v["commit"]}:{k}' for k,v in data['sourceFiles'].items()}
+    sources.update(('research/stadium160/next/web-evidence.csv','research/stadium160/next/topflight-web-evidence.csv'))
+    for r in data['observations']:
+        id=r['id'];assert id in clubs and id not in review
+        c=clubs[id];assert (c['name'],c['association'])==(r['clubName'],r['association'])
+        target=r['target'];assert target in ('regionalGrounds','reportedGrounds')
+        g=r['ground'];assert label(g['name']) and g['source'].startswith('https://')
+        assert g['referenceLocator'].split('#row=')[0] in sources and g['referenceScope']
+        assert not g.get('referenceDate') or re.fullmatch(r'\d{4}-\d{2}-\d{2}',g['referenceDate']) and g['referenceDate']<'2026-07-01'
+        if 'capacity' in g:assert type(g['capacity']) is int and 0<g['capacity']<=150000 and g['capacitySource'].startswith('https://')
+        if 'coordinates' in g:assert -90<=g['coordinates'][0]<=90 and -180<=g['coordinates'][1]<=180 and g['coordinateSource']==g['source']
+        if target=='reportedGrounds':assert 'reported site only' in g['referenceScope']
+        if g not in c.setdefault(target,[]):c[target].append(g)
+
+
+def cup_profile_roster(source):
+    """Read only the existing competition register named in the venue manifest."""
+    file, _, selector = source.partition('#')
+    path = ROOT/'src/engine/club'/file
+    assert path.resolve().is_relative_to((ROOT/'src/engine/club').resolve())
+    if file.endswith('.ts'):
+        # These four registers use literal Club objects or Korea's ID/name map.
+        assert file in ('amateurFinals160.ts', 'southeast160.ts', 'malaysiaCup.ts', 'koreaCup.ts')
+        text = path.read_text()
+        if file == 'koreaCup.ts':
+            text = text.split('const amateurs:Record<string,string>={', 1)[1].split('}', 1)[0]
+            return {key: ['KOR', name] for key, name in re.findall(r"'([0-9a-f]{20})':'([^']+)'", text)}
+        pattern = r"\{id:'([^']+)',name:'([^']+)',association:'([A-Z]{3})'"
+        return {key: [association, name] for key, name, association in re.findall(pattern, text)}
+    roster = read(path)
+    for field in selector.split('/'):
+        roster = roster[field]
+    return {club['id']: club for club in roster} if isinstance(roster, list) else roster
+
+def add_stadium160_residual(clubs, review):
+    """Import individual stable-ID references, keeping competition sites separate."""
+    directory = ROOT/'research/stadium160/residual'
+    # Admit only existing roster identities with individually reviewed venue rows.
+    scoped = set(read(directory/'russian-profile-ids.json'))
+    aliases = {
+        '5bc326b8afd0480c4496': {'Zenit-2 St. Petersburg', 'Zenit-2 Saint Petersburg'},
+        '6d7195c219a32bad68a8': {'Kolomna', 'Коломна'},
+    }
+    fields = read(ROOT/'src/engine/club/russianDivisionB.json')
+    for anchor in sorted(fields):
+        for field in fields[anchor].values():
+            for member in field['clubs']:
+                key = member['id']
+                if key in scoped:
+                    assert member['association'] == 'RUS'
+                    prior = clubs.setdefault(key, dict(id=key, name=member['name'], association='RUS'))
+                    assert member['name'] in aliases.get(key, {prior['name']}), key
+    cup_ids = set()
+    for source, keys in read(directory/'cup-profile-ids.json').items():
+        roster = cup_profile_roster(source)
+        for key in keys:
+            assert key not in clubs and key in roster, (key, source)
+            club = roster[key]
+            if isinstance(club, list):
+                association, name = club
+                club = dict(id=key, association=association, name=name)
+            assert club['id'] == key
+            clubs[key] = {field: club[field] for field in ('id', 'name', 'association')}
+            cup_ids.add(key)
+    # The cup lead reconciled the provisional SSU M17 registration to its existing senior club ID.
+    # Keep the original source row unchanged and attach its fixture-only observation to that exact ID.
+    provisional_ssu = '933271493f340eeafaa9'
+    canonical_ssu = 'e7bbc266db85500b600b'
+    ssu_roster = cup_profile_roster('cafNational160.json#clubs')
+    assert provisional_ssu not in clubs and provisional_ssu not in ssu_roster
+    assert ssu_roster[canonical_ssu] == dict(id=canonical_ssu, name='Soweto Super United M-17', association='RSA', elo=None)
+    assert (clubs[canonical_ssu]['name'], clubs[canonical_ssu]['association']) == ('Soweto Super United M-17', 'RSA')
+    # Keep the original site reports when better ground evidence becomes available.
+    seen = {}
+    followup = directory/'followup'
+    for path in sorted(directory.glob('*.csv')) + sorted(followup.glob('*.csv')):
+        with path.open(encoding='utf-8', newline='') as stream:
+            for index, row in enumerate(csv.DictReader(stream), 2):
+                locator = f'{path.relative_to(ROOT)}#row={index}'
+                key, kind = row['id'], row['kind']
+                source_identity = (row['club'], row['association'])
+                if key == provisional_ssu:
+                    assert locator == 'research/stadium160/residual/southcup.csv#row=37'
+                    assert (source_identity, kind, row['knownBy']) == (('SSU M17 FC', 'RSA'), 'fixture', '2026-02-10')
+                    key = canonical_ssu
+                    source_identity = ('Soweto Super United M-17', 'RSA')
+                if path.parent == followup:
+                    assert seen.get(key) in ('hold', 'fixture', 'shared') and kind in ('home', 'historical'), locator
+                else:
+                    assert key not in seen and key in clubs, locator
+                seen[key] = kind
+                club = clubs[key]
+                assert (club['name'], club['association']) == source_identity, locator
+                assert row['note'] and row['url'].startswith('https://'), locator
+                if kind == 'hold':
+                    continue
+                assert key not in review and kind in ('home', 'historical', 'shared', 'fixture'), locator
+                assert label(row['name']) and row['edition'], locator
+                site = kind in ('shared', 'fixture')
+                scope = {
+                    'shared': 'Competition venue, reported site only. Shared use possible.',
+                    'fixture': 'Individual fixture, reported site only.',
+                    'home': 'Home ground reference for the listed edition only.',
+                    'historical': 'Historical ground reference only.',
+                }[kind]
+                ground = dict(name=row['name'], source=row['url'], referenceLocator=locator,
+                              referenceEdition=row['edition'], referenceScope=scope+' '+row['note'])
+                if row['knownBy']:
+                    date = datetime.date.fromisoformat(row['knownBy'])
+                    assert date.isoformat() == row['knownBy'] and date < datetime.date(2026, 7, 1), locator
+                    ground['referenceDate'] = row['knownBy']
+                if row['city']:
+                    assert label(row['city']), locator
+                    ground['listedLocation'] = row['city']
+                if row['capacity']:
+                    assert 0 < int(row['capacity']) <= 150000 and row['capacitySource'].startswith('https://'), locator
+                    ground.update(capacity=int(row['capacity']), capacitySource=row['capacitySource'])
+                if row['latitude'] or row['longitude']:
+                    lat, lon = float(row['latitude']), float(row['longitude'])
+                    assert -90 <= lat <= 90 and -180 <= lon <= 180 and (lat or lon), locator
+                    ground.update(coordinates=[lat, lon], coordinateSource=row['url'])
+                club.setdefault('reportedGrounds' if site else 'regionalGrounds', []).append(ground)
+    assert all(key in seen and (clubs[key].get('regionalGrounds') or clubs[key].get('reportedGrounds'))
+               for key in scoped | cup_ids)
+
 def main():
     check=sys.argv[1:]==['--check'];assert check or len(sys.argv)==1
     clubs,core,top,review=runtime_clubs()
@@ -193,6 +323,8 @@ def main():
             clubs.setdefault(id,dict(id=id,name=row['name'],association=row['association']))
     add_stadium_handoff(clubs,review)
     add_stadium160(clubs,review)
+    add_stadium160_next(clubs,review)
+    add_stadium160_residual(clubs, review)
     groups=collections.defaultdict(dict)
     for id,c in sorted(clubs.items()):groups[shard(id)][id]=c
     report=coverage(clubs,core,top,read(PROFILE/'coverage.json'))
