@@ -22,7 +22,7 @@ try {
     const p=await context.newPage();
     p.setDefaultTimeout(12000);
     const requests=[],errors=[];
-    p.on('pageerror',err=>errors.push(err.message));
+    p.on('pageerror',err=>{errors.push(err.message);console.error(width,err.message)});
     p.on('request',req=>{if(/ClubApp-|\/clubs\//.test(req.url())) requests.push(req.url())});
     const click=(name,page=p)=>page.getByRole('button',{name,exact:typeof name==='string'}).first().click();
     const fits=async()=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'page overflow at '+width);
@@ -46,7 +46,7 @@ try {
     await p.waitForFunction(async()=> (await indexedDB.databases()).some(db=>db.name==='chronicle_pitch_timelines'));
     const national=await journal();
     await click('Clubs');
-    await p.getByText(/537 of 537/).waitFor();
+    await p.getByText(/538 of 538/).waitFor();
     await fits();
     assert(!requests.some(r=>r.includes('/core/')));
     if(width===360){
@@ -54,16 +54,21 @@ try {
       // Every rendered competition has either reviewed artwork or a labelled fallback.
       const expanded=['NIR.LeagueCup','POR.LeagueCup','FIN.LeagueCup','NED.Supercup','IRL.PresidentsCup','FRA.Supercup','ITA.Supercup','ENG.EFLTrophy','FIFA.ic','FIFA.cwc','AFC.elite','AFC.two','AFC.challenge','CAF.cl','CAF.cc','CCAF.cc','CCAF.central','CCAF.caribbean','CONM.lib','CONM.sud','CONM.rec','OFC.pro','OFC.cl'];
       const collapsed=p.locator('.country-heading[aria-expanded=false]');
-      for(const [start,count] of [['2026-07-01',444],['2026-01-01',537]]){
+      for(const [start,count] of [['2026-07-01',445],['2026-01-01',538]]){
         await p.getByLabel('Start date').fill(start);
         await p.getByText(new RegExp('^'+count+' of '+count+' competitions')).waitFor();
         await collapsed.evaluateAll(rows=>rows.forEach(row=>row.click()));
         await p.locator('[data-competition]').nth(count-1).waitFor({state:'attached'});
+        // July has these cup entries without a domestic league pack.
+        for(const [code,name] of [['TAN','Tanzania'],['MAR','Morocco']]){
+          assert.equal(await p.locator('[aria-controls="competitions-'+code+'"] strong').textContent(),name);
+          assert.equal(await p.locator('#competitions-'+code+' [data-competition="'+code+'.Cup"]').count(),1);
+        }
         const rows=p.locator('.competition-pick .competition-logo');
         const catalogue=await p.locator('[data-competition]').evaluateAll(els=>els.map(el=>el.dataset.competition));
         assert.equal(catalogue.length,count);
         assert.equal(new Set(catalogue).size,count,'Competitive catalogue must not duplicate stable IDs');
-        for(const code of [...expanded,'KSA.1','KSA.2','KSA.Supercup','KSA.Cup','KSA.3.1','KSA.3.2','BRA.1','BRA.2','UAE.1','QAT.1','THA.1','ALG.1','CAN.1','GHA.1','NGA.1','RSA.1','EGY.1','EGY.2','KOR.1','KOR.2','TUN.1','MEX.1','USA.1','USA.2','USA.3','USA.3.nextpro','USA.Cup','CAN.Cup','USA.USLCup','ARG.1','COL.1','CHI.1','URU.1','ECU.1','PAR.1','PER.1','BOL.1','VEN.1','NZL.1','NZL.Cup','ANG.1','RSA.LeagueCup','UAE.LeagueCup',...(start==='2026-07-01'?['NIR.3','CRO.3','CHN.1','CHN.2','CHN.3','KOR.3','KOR.4','KOR.K34Championship','JPN.4','JPN.LeagueCup','KOR.Cup','IRQ.1','IRQ.2','MDA.3','CZE.4.a','CZE.4.b','CZE.4.c','CZE.4.d','CZE.4.e','CZE.4.f','SVK.3.zapad','SVK.3.stred','SVK.3.vychod','PNG.1','JPN.1','JPN.2','JPN.3','FIJ.1','SOL.1','NCL.1','SUI.3','SUI.4.1','SUI.4.2','SUI.4.3']:['UAE.2','QAT.2','THA.2','MAR.1','MAR.2','TUN.1','TUN.2.a','TUN.2.b','ALG.2.ce','ALG.2.cw','RSA.2','JAM.1','TAN.1','IRN.1','IRN.2','IRQ.1','IRQ.2','EGY.LeagueCup','ALG.Cup'])])assert(catalogue.includes(code),'Missing expanded competition '+code);
+        for(const code of [...expanded,'KSA.1','KSA.2','KSA.Supercup','KSA.Cup','KSA.3.1','KSA.3.2','BRA.1','BRA.2','BRA.3','UAE.1','QAT.1','THA.1','ALG.1','CAN.1','GHA.1','NGA.1','RSA.1','EGY.1','EGY.2','KOR.1','KOR.2','TUN.1','MEX.1','USA.1','USA.2','USA.3','USA.3.nextpro','USA.Cup','CAN.Cup','USA.USLCup','ARG.1','COL.1','CHI.1','URU.1','ECU.1','PAR.1','PER.1','BOL.1','VEN.1','NZL.1','NZL.Cup','ANG.1','RSA.LeagueCup','UAE.LeagueCup',...(start==='2026-07-01'?['NIR.3','CRO.3','CHN.1','CHN.2','CHN.3','KOR.3','KOR.4','KOR.K34Championship','JPN.4','JPN.LeagueCup','KOR.Cup','IRQ.1','IRQ.2','MDA.3','CZE.4.a','CZE.4.b','CZE.4.c','CZE.4.d','CZE.4.e','CZE.4.f','SVK.3.zapad','SVK.3.stred','SVK.3.vychod','PNG.1','JPN.1','JPN.2','JPN.3','FIJ.1','SOL.1','NCL.1','SUI.3','SUI.4.1','SUI.4.2','SUI.4.3']:['UAE.2','QAT.2','THA.2','MAR.1','MAR.2','TUN.1','TUN.2.a','TUN.2.b','ALG.2.ce','ALG.2.cw','RSA.2','JAM.1','TAN.1','IRN.1','IRN.2','IRQ.1','IRQ.2','EGY.LeagueCup','ALG.Cup'])])assert(catalogue.includes(code),'Missing expanded competition '+code);
         assert.equal(await rows.count(),catalogue.filter(code=>Object.hasOwn(logos,code)).length);
         const rendered=await p.locator('[data-competition]').evaluateAll(els=>els.map(el=>[el.dataset.competition,el.querySelector('.competition-logo')?.getAttribute('src')??null]));
         for(const [code,src] of rendered){
@@ -263,7 +268,7 @@ try {
     await p.getByText('Saved · Revision 6').waitFor();
     await click('Club timelines');
     await p.getByLabel('Start date').fill('2026-07-01');
-    await p.getByText(/444 of 444/).waitFor();
+    await p.getByText(/445 of 445/).waitFor();
     await p.getByLabel('Search competitions').fill('SWE.1');
     await click(/^Add SWE\.1 /);
     await click('Create club timeline');
@@ -271,7 +276,7 @@ try {
     await fits();
     await click('Club timelines');
     await p.getByLabel('Start date').fill('2026-07-01');
-    await p.getByText(/444 of 444/).waitFor();
+    await p.getByText(/445 of 445/).waitFor();
     await click('Filters');
     await p.getByLabel('Association',{exact:true}).selectOption('GER');
     await click(/^Add GER\.Cup /);
@@ -296,7 +301,7 @@ try {
     const mode=p.getByRole('navigation',{name:'Game mode'});
     await p.getByRole('heading',{name:'Club timelines',exact:true}).waitFor();
     assert.equal(await mode.getByRole('button',{name:'Clubs',exact:true}).getAttribute('aria-pressed'),'true');
-    await p.getByText(/^537 of 537 competitions/).waitFor();
+    await p.getByText(/^538 of 538 competitions/).waitFor();
     assert(!requests.some(r=>/\/(core|detail|squad|slices|real-rosters)\//.test(r)),'Reopening the club launcher must not fetch competition or roster packs');
     await mode.getByRole('button',{name:'National teams',exact:true}).click();
     await p.getByTitle('Save and recovery').waitFor();

@@ -61,7 +61,10 @@ export function expansionEntries(start:Start):Catalogue['competitions']{
     status:f.results?.length?'provisional_results':'retrospective_membership_only',teams:f.clubs.length,results:f.results?.length??0,elo:0,ties:0,members:f.clubs.map(({id,name})=>({id,name}))}))]
 }
 export function expansionAssociations(start:Start){
-  return Object.assign({},names,Object.fromEntries(Object.values(fields[start]).map(f=>[f.code.split('.')[0],f.associationName])))
+  // July has standalone cups for associations without a July league.
+  // Share the catalogue labels only. Membership and results stay dated.
+  const labels={MAR:fields['2026-01-01']['MAR.1'].associationName,TAN:fields['2026-01-01']['TAN.1'].associationName}
+  return Object.assign({},names,labels,Object.fromEntries(Object.values(fields[start]).map(f=>[f.code.split('.')[0],f.associationName])))
 }
 export function expansionPack(start:Start,code:string):Pack|undefined{
   const f=fields[start][code]

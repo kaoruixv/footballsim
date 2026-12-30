@@ -17,6 +17,15 @@ try{
     const picker=p.getByLabel('Competition',{exact:true})
     const dialog=p.getByRole('dialog',{name:'Club match centre'})
     const bracket=p.locator('.club-bracket:visible')
+    const views=p.getByRole('group',{name:'Standings view'})
+    async function showProjection(future){
+      assert.equal(await views.getByRole('button',{name:'Current'}).getAttribute('aria-pressed'),'true')
+      await views.getByText('Results before 2026-01-01',{exact:true}).waitFor()
+      assert.equal(await future.count(),0,'Future outcomes must stay out of current standings')
+      const projected=views.getByRole('button',{name:'Projected'})
+      await projected.click()
+      assert.equal(await projected.getAttribute('aria-pressed'),'true')
+    }
     const saved=n=>p.getByText('Saved · Revision '+n,{exact:true}).waitFor({timeout:120000})
     try{
       const theme=width<600?'light':'dark'
@@ -158,6 +167,7 @@ try{
       await saved(4)
       await dialog.getByRole('button',{name:'Close match centre'}).click()
       await click('Table')
+      await showProjection(bracket.getByText(/Aggregate .*2–2/))
       await bracket.getByText(/Aggregate .*2–2/).waitFor()
       await bracket.getByText(/Penalties 5–4/).click()
       await dialog.getByRole('button',{name:'Edit result'}).waitFor()
@@ -172,6 +182,7 @@ try{
         await click('Play competition')
         await saved(revision)
         await click('Table')
+        await showProjection(p.getByText(phase,{exact:true}))
         await p.getByText(phase,{exact:true}).click()
         await fits()
         if(code==='ENG.2'){
@@ -196,6 +207,7 @@ try{
       const nav=p.getByRole('navigation',{name:'Linked UEFA competitions'})
       for(const name of ['UCL','UEL','UECL']){
         await nav.getByRole('button',{name,exact:true}).click()
+        await showProjection(bracket.locator('[data-stage=final]'))
         await bracket.locator('[data-stage=final]').waitFor()
         const rows=p.locator('.club-standings tr[data-zone=NONE]')
         assert.equal(await rows.count(),36)

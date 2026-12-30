@@ -12,12 +12,13 @@ export const coreChecks=[
   'elo-v8-replay-hash','elo-v9-selective-v9','combinedCalendarBrowser','combined-full',
   'international-browser','mobile','performance','full-save-browser'
 ];
+const clubCalendar=['temporal-club','temporal-club-effects','temporal-club-calendar','temporal-club-season','temporal-mixed-calendar'];
 const impact={
   timeline:['temporal-readers','club-ui','clubLeagueBrowser','club-table-insights','entity-navigation','entity-navigation-browser','continental-views','playback-browser'],
-  worker:['match-worker-protocol','match-worker-protocol-jan','temporal-engine','temporal-save','temporal-club','temporal-readers','season-recovery','combined-feature-policies','national-replay','national-browser','timelines-browser','elo-save-archive','elo-v8-legacy-compat'],
+  worker:['match-worker-protocol','match-worker-protocol-jan','temporal-engine','temporal-save',...clubCalendar,'temporal-readers','season-recovery','combined-feature-policies','national-replay','national-browser','timelines-browser','elo-save-archive','elo-v8-legacy-compat'],
   selection:['startup-bulk-jul','startup-bulk-jan','club-ui','club-profiles','club-artwork','opening-fixtures','league-audit','club-geography','global-clubs'],
   profile:['club-ui','club-profiles','profile-travel-browser','entity-navigation','entity-navigation-browser','venue-replay','club-table-insights'],
-  match:['temporal-engine','temporal-save','temporal-club','temporal-readers','club-ui','club-scoring','club-scoring-refined','club-match-dynamics','club-match-dynamics-experimental','shared-match-dynamics','playback-browser'],
+  match:['temporal-engine','temporal-save',...clubCalendar,'temporal-readers','club-ui','club-scoring','club-scoring-refined','club-match-dynamics','club-match-dynamics-experimental','shared-match-dynamics','playback-browser'],
   artwork:['club-ui','club-artwork','club-artwork-caf','club-artwork-asia-oceania','club-profiles','club-domestic-mexico-profile','entity-navigation-browser'],
   continental:['r5-qualification','r5-regulations','r5-rollover','r5-real-rollover','club-continental','global-club-integration','continental-fifa-integration','global-coefficients','continental-access','continental-views','club-domestic-continental','uefa-linked','global-clubs'],
   uefa:['club-domestic-uefa-july','club-uefa-feeder-pools','club-uefa-i5-opening','club-european-playoffs','club-federations','club-federation-followup','club-association-rules','club-oberliga','club-gamma','club-russian-cup','club-domestic-regional','club-geography','r3-registry','r4-reserve-framework','r4-reserve-seasons','club-reserve-rules','reserve-catalogue','club-phase-catalogue','league-engine','league-audit','opening-fixtures'],

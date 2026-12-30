@@ -37,7 +37,7 @@ try {
       const p=await context.newPage()
       p.setDefaultTimeout(15000)
       const errors=[]
-      p.on('pageerror',e=>errors.push(e.message))
+      p.on('pageerror',e=>{errors.push(e.message);console.error(width,kickoff,e.message)})
       await p.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort())
       const hit=locator=>width<600?locator.tap():locator.click()
       const click=name=>hit(p.getByRole('button',{name,exact:typeof name==='string'}).first())
@@ -209,9 +209,13 @@ try {
       else await click('Save preset')
       await p.getByText('League presets (1)',{exact:true}).waitFor()
       await p.reload()
-      await pickDate(date==='2026-07-01'?'2026-01-01':'2026-07-01')
+      const other=date==='2026-07-01'?'2026-01-01':'2026-07-01'
+      const loaded=anchor=>p.getByText(anchor==='2026-01-01'?'538 of 538 competitions':'445 of 445 competitions',{exact:true}).waitFor()
+      await pickDate(other)
+      await loaded(other)
       await p.getByText('League presets (0)',{exact:true}).waitFor()
       await pickDate(date)
+      await loaded(date)
       await count(0)
       if(width<600)await click('Saved presets')
       else await p.getByText('League presets (1)',{exact:true}).click()

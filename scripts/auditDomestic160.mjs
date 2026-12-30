@@ -67,6 +67,8 @@ try{
     const baseline=snapshot.trimEnd().split('\n').slice(1).map(line=>line.split(','))
     assert.equal(csv,await readFile('research/cups160/current.csv','utf8'),'Refresh the two-start audit after reviewing competition changes')
     assert.equal(confirmed.length,45)
+    // The expanded catalogue also counts Brazil's database-only Série C feeder.
+    const extraLeagues=new Map([['RUS',17],['BRA',1]])
     for(const [start,{rows,codes}] of byStart){
       const original=baseline.filter(row=>row[1]===start)
       const legacy=new Set(original.flatMap(row=>row.slice(3,7).join(' ').split(' ').filter(Boolean)))
@@ -76,7 +78,7 @@ try{
       assert.equal(legacy.size,start===starts[0]?105:101)
       assert.equal(original.filter(row=>uefa.has(row[0])).length,55)
       for(const [association,,leagues] of original){
-        assert.equal(rows.get(association)?.leagues,Number(leagues)+(association==='RUS'?17:0),start+' '+association+' league inventory')
+        assert.equal(rows.get(association)?.leagues,Number(leagues)+(extraLeagues.get(association)??0),start+' '+association+' league inventory')
       }
       for(const code of legacy)assert(codes.has(code),start+' removed '+code)
       for(const code of codes)assert(!/^[A-Z]{3}\.\d/.test(code),start+' misclassified league '+code)
