@@ -1,5 +1,11 @@
 # Current project status (short handoff)
 
+## 1.6.0 temporal club calendar integration · 2026-12-30
+
+- `codex/160-integration` verified payload `36060b58`. T2 `1fb61699` integrated as `e369b067` alongside T1 and flexible starts, retaining the movement update `bd120873`. [Calendar contract](TEMPORAL.md). Fixed July Morocco/Tanzania cup labels, Série C inventory and fallback, and regressions covering dated profile edits, generated packs, bulk startup, national date navigation and Elo fixture identity.
+- PASS **139/139**, zero reused. Full receipt independently verified at `../qa-club-elo-table/browser-1EurhH/receipt.json` in `../160-calendar-verification` on `36060b58`. Mixed July 20 start, 1,533 compact reservations, save replay, 584 editions and 41,291 fixtures at July 2027. V8/V9 both anchors through July 2030, 445-selection combined calendar, browser, performance and save checks passed.
+- This handoff is documentation only. Keep the verified checkout intact for receipt verification. No deployment or main merge. A later release needs explicit approval and a matching candidate receipt.
+
 ## 1.6.0 global movement integration · 2026-12-30
 
 - Integrated independent movement audit and table fixes on `e369b067`, retaining Brazil B–C and national flexible starts. 654 league/anchor records (579 playable, 75 feeder pools); strict upward-route coverage has no unexplained entries. Of the 29 previous findings, three July Russian application pools use the tested regional exchange; 19 Russian candidate-only directories and seven Czech/Moldovan feeder fields remain documented source-backed admission holds, not simulated sporting results. 45 total documented exceptions include earlier closed competitions and licensing holds. The original Library patch was unavailable; its 78-candidate list has not been reconciled. This check is not a full verification of every country’s downwards rules or playoff highlights.
