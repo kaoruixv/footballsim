@@ -1,11 +1,13 @@
+import {clubResultPhase} from '../engine/temporal'
 import {useMemo,useState} from 'react'
 import {competitionProgress,type Command,type Edition} from '../engine/club'
 
-export function SeasonActions({edition,act}:{edition:Edition;act:(command:Command)=>void}){
+export function SeasonActions({edition,act,firstUnplayed}:{firstUnplayed?:string;edition:Edition;act:(command:Command)=>void}){
   const {competition,season,rounds,status}=useMemo(()=>competitionProgress(edition),[edition])
   const [selection,select]=useState('')
   const group=rounds.find(r=>JSON.stringify(r)===selection)??rounds[0]
   const european=competition.startsWith('UEFA.')
+  const pending=firstUnplayed&&edition.fixtures.some(f=>clubResultPhase(f,firstUnplayed)==='predetermined')
   return <div className="club-season-actions">
     <div className="club-season-action-row">
     {competition.startsWith('UEFA.') && edition.entries && !edition.field &&
@@ -22,6 +24,7 @@ export function SeasonActions({edition,act}:{edition:Edition;act:(command:Comman
 </>:
     <span className="text-xs text-muted">{status==='complete'?'Competition complete':'No playable fixtures. Check missing results or qualification.'}</span>}
     </div>
-    {group&&<p className="text-xs text-muted">{european?'UEFA competitions share qualification and drop-down routes.':'Plays this competition only, until it finishes or needs another result.'}</p>}
+    {pending&&<p className="text-xs text-muted">Predetermined results count in the projected view until their match dates pass.</p>}
+    {group&&<p className="text-xs text-muted">{european?'UEFA competitions share qualification and drop-down routes.':'Plays this competition only, until it finishes or needs another result.'} The calendar stays on the current date.</p>}
   </div>
 }

@@ -1,3 +1,4 @@
+import {effectiveClubState} from '../../engine/club'
 import {realisedScore} from '../realised'
 import type {ClubView} from '../calendarView';
 import type {Edition,Fixture} from '../contract';
@@ -28,7 +29,8 @@ export function clubProfileRecord(timeline:ClubView|undefined,id:string){
   upcoming.sort((a,b)=>(a.fixture.date??'9999').localeCompare(b.fixture.date??'9999')||a.fixture.id.localeCompare(b.fixture.id));
   const leagues=editions.filter(e=>packs.some(p=>p.competition===e.competition&&p.tier!==null));
   const current=leagues.filter(e=>latest.get(e.competition)===e.season);
-  const honours=editions.flatMap<Edition & {period?:string}>(e=>e.periodChampions?Object.entries(e.periodChampions).filter(([,winner])=>winner===id).map(([period])=>({...e,period})):e.competition==='USA.1'?[...(e.complete&&e.champion===id?[{...e,period:'MLS Cup'}]:[]),...(e.supportersShield===id?[{...e,period:'Supporters’ Shield'}]:[])]:e.complete&&e.champion===id?[{...e,period:undefined}]:[]);
-  const coefficients=timeline?coefficientView(packs,state):undefined;
-  return {editions,latest,title,played,upcoming,rows,leagues,current,honours,coefficients,state,packs};
+  const live=state&&effectiveClubState(state)
+  const honours=(live?.editions??editions).flatMap<Edition & {period?:string}>(e=>e.periodChampions?Object.entries(e.periodChampions).filter(([,winner])=>winner===id).map(([period])=>({...e,period})):e.competition==='USA.1'?[...(e.complete&&e.champion===id?[{...e,period:'MLS Cup'}]:[]),...(e.supportersShield===id?[{...e,period:'Supporters’ Shield'}]:[])]:e.complete&&e.champion===id?[{...e,period:undefined}]:[]);
+  const coefficients=timeline?coefficientView(packs,live):undefined;
+  return {editions,latest,title,played,upcoming,rows,leagues,current,honours,coefficients,state,live,packs};
 }

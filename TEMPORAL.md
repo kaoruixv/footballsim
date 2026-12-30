@@ -28,3 +28,11 @@ For a club UI with optional dates, use [realisedScore](src/club/realised.ts) and
 All new fields are optional. Older national fixtures already marked played remain committed even if their effects journal is missing. Import does not reverse or reapply them. A pending report cannot contain applied effects or a workload key. Old managed club logs retain their original replay prefix. New commands use chronological prior loads.
 
 Run `npm run test:temporal` for engine, save, club, reader and shared-session coverage. The integration release still requires full QA.
+
+## T2 club competitions
+
+Use `simulateCompetition` for one league or cup, `simulateUefa` for the linked bundle and `completeDomesticSeason` for a domestic year. These commands reserve playable results at the same cursor. Missing entrants and unresolved historical fixtures still block dependent rounds. Use the original state for commands, save validation, match editing and Projected standings.
+
+For Current standings, trophies, coefficients and domestic awards, pass `effectiveClubState(state)` from `src/engine/club` to existing readers. For example, `domesticSeason(effectiveClubState(state), year)` returns live nominations and movements. The read model reuses recorded reports and applies the same format rules with future results withheld. It is cached per immutable snapshot and must never be saved or used as a command base. Form and squad history always follow the cursor. Only calendar advances and explicit season transitions move the date and open incoming fields.
+
+Run `npm run test:temporal` and `node scripts/clubSeason.mjs` for both boundary and rollover tests.

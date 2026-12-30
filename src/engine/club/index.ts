@@ -9,7 +9,8 @@ import {czechGroups,czechJulyPyramid} from './czechJuly'
 import {recycleOberliga} from './oberliga'
 import {openingRatingSettlement,usesCalibratedElo} from './eloCalibration'
 import {validRoles} from '../roleAssignment'
-import {nextRatingBoundary,ratedBuilder,settleRatings} from './seasonalElo'
+import {clubResultPhase} from '../temporal'
+import {nextRatingBoundary,ratingLookup,ratedBuilder,settleRatings} from './seasonalElo'
 import {usesMatchDynamics} from './match'
 import {managedProjection,configure,playLeagueFixtures} from './coaching'
 import { interzone,latvianFinals } from './regional'
@@ -680,6 +681,38 @@ export function create(packs: Pack[], seed: number, settings: Settings, options:
   const input = structuredClone({ packs, seed, settings, options: { domesticVersion: defaultDomesticVersion, restrictReserve: true, ...options }, start: packs[0].start, date: calendarOrigin(packs[0].start,options), played: [], edits: {} })
 
   return project(input)
+}
+
+// A read model only. Commands, validation and serialization always use the
+// projection. Re-run the format builders so split tables, transfer slots,
+// playoffs and access lists all see the same exclusive date boundary.
+// Reuse actual reports (including compact ones), never simulate a second
+// outcome or infer a result for a changed pairing.
+const effectiveViews=new WeakMap<State,State>()
+export function effectiveClubState(state:State):State {
+  const cached=effectiveViews.get(state)
+  if(cached)return cached
+  const {date,packs,start,options,settings,seed,regenerations}=state
+  if((!state.played.length&&!Object.keys(state.edits).length)||
+    !state.editions.some(e=>e.fixtures.some(f=>clubResultPhase(f,date)==='predetermined')))return state
+
+  const reports=new Map<string,Fixture>()
+  const edits:Inputs['edits']={}
+  for(const e of state.editions)for(const f of e.fixtures){
+    if(clubResultPhase(f,date)!=='realised')continue
+    const key=matchKey(e,f.id)
+    if(state.edits[key])edits[key]=state.edits[key]
+    if(f.source!=='historical')reports.set(key,f)
+  }
+  const live=buildEditions({date,packs,start,options,settings,seed,regenerations,played:[],edits},
+    (f,_clubs,_seed,key)=>{
+      const result=reports.get(key)
+      return result&&result.home===f.home&&result.away===f.away&&result.date===f.date?result:f
+    },undefined,state.ratingHistory?.length?ratingLookup(state.ratingHistory):undefined)
+  const view={...state,editions:live.editions}
+  effectiveViews.set(state,view)
+  effectiveViews.set(view,view)
+  return view
 }
 
 export function current(state: State, code: string) {

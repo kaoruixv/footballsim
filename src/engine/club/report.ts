@@ -3,7 +3,8 @@ import {matchId,seasonId,type Fixture,type Edition} from '../../club/contract'
 import type {State} from './types'
 import {chanceEvents,possessionSequence,shotStats} from '../matchStats'
 import {shootoutPlan} from '../shootout'
-import {competitionRates,experimentalScoringPolicy,fixtureDetail,matchRates,randomFor,shootout,strength} from './match'
+import {competitionRates,experimentalScoringPolicy,fixtureDetail,matchRates,randomFor,shootout} from './match'
+import {fixtureRating} from './seasonalElo'
 import {matchAward} from '../squads'
 import {teamDiscipline} from './discipline'
 
@@ -95,16 +96,9 @@ function reportData(f:Fixture,e:Scope,state:Context){
   const key=identity+(f.regeneration?'/regeneration/'+f.regeneration:'')
   const {seed}=state
   const ids=[f.home,f.away]
-  const asOf=state.ratingAsOf?.[identity]??f.date
-  function rating(id:string){
-    const history=state.ratingHistory
-    if(history)for(let i=history.length-1;i>=0;i--){
-      const period=history[i]
-      if(period.date<=asOf&&period.changes[id])return period.changes[id].after
-    }
-    return strength(e.clubs[id])
-  }
-  const {gap,base}=matchRates(f,rating(f.home),rating(f.away),seed,key,reportOptions(state,e.competition))
+  const home=fixtureRating(state,e.clubs[f.home],identity,f.date)
+  const away=fixtureRating(state,e.clubs[f.away],identity,f.date)
+  const {gap,base}=matchRates(f,home,away,seed,key,reportOptions(state,e.competition))
   const rates=f.kickoff?.rates??base
   const refined=state.options.scoringPolicy===experimentalScoringPolicy
   const total=refined?rates.map((r,i)=>r+(s.regulation?(f.kickoff?.extraRates?.[i]??r)*.31:0)):rates

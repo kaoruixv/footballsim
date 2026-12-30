@@ -11,7 +11,7 @@ try {
   const {recentForm}=await load('club/recentForm.ts')
   const {clubProfileRecord}=await load('club/profiles/model.ts')
   const {matchSummary}=await load('club/profiles/Schedule.tsx')
-  const {ClubStats,Matches}=await load('club/Competition.tsx')
+  const {ClubStats,Matches,LinkedCompetitionEdition}=await load('club/Competition.tsx')
   const {calendarView}=await load('club/calendarView.ts')
   const {CombinedNationalView}=await load('club/CombinedNationalView.tsx')
   const {startCombinedNational,activeNationalFixtures}=await load('engine/combinedNational.ts')
@@ -41,6 +41,26 @@ try {
   assert.equal(clubProfileRecord(after,id).played[0].fixture.id,first.id)
   assert.equal(recentForm(edition.fixtures,advanced.date).get(id).at(-1).result,'W')
   assert.equal(matchSummary(id,{edition,fixture},pack,advanced.date).result,'W')
+  // The competition and profile default to the live table even after the
+  // whole season has been simulated. The editable fixture tree remains intact.
+  const table=t=>render(LinkedCompetitionEdition,{timeline:t,pack,edition:t.snapshot.simulation.state.editions.find(e=>e.competition===competition)})
+  const rows=html=>html.match(/<tr[^>]*data-zone=[\s\S]*?<\/tr>/g)
+  const finished=change(timeline,{type:'simulateCompetition',competition,season:league.season})
+  const projection=finished.snapshot.simulation.state.editions.find(e=>e.competition===competition)
+  assert(projection.complete&&projection.champion)
+  const markup=table(finished)
+  assert.match(markup,/aria-pressed="true">Current/)
+  assert.match(markup,/aria-pressed="false">Projected/)
+  assert.doesNotMatch(markup,/Champion ·/)
+  assert.equal(rows(markup).length,league.table.length)
+  assert.deepEqual(rows(markup),rows(table(timeline)))
+  assert.equal(clubProfileRecord(finished,projection.champion).honours.length,0)
+  const through=projection.fixtures.map(f=>f.date).sort().at(-1)
+  const final=change(finished,{type:'advance',through})
+  assert.match(table(final),/Champion ·/)
+  assert.doesNotMatch(table(final),/Standings view/)
+  assert.equal(clubProfileRecord(final,projection.champion).honours.length,1)
+  assert.equal(finished.date,start)
   const player={...fixture,players:{duration:90,lineups:{[id]:[{name:'Detailed test',on:0}]}}}
   const compact={...fixture,id:'compact',compact:{scorers:[{teamId:id,name:'Compact test'}]}}
   const stats=date=>render(ClubStats,{edition:{...edition,fixtures:[player,compact]},state:{...state,date}})
@@ -62,5 +82,5 @@ try {
   assert.match(html,/Predetermined · 2 – 1/)
   assert.match(html,/Play through date/)
   assert.doesNotMatch(html,/Sim Match/)
-  console.log('PASS chronological club form, profiles, detailed and compact stats, editable pending fixtures and national calendar')
+  console.log('PASS current and projected standings, honours, chronological club form, profiles, detailed and compact stats, editable pending fixtures and national calendar')
 } finally { await server.close() }

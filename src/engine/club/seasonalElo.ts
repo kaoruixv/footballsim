@@ -141,6 +141,18 @@ export function settleRatings(state:State):RatingSettlement[] {
   return result
 }
 
+// Sparse reads for a single squad or match report. Respect the Elo window
+// pinned at reservation without indexing every club in every settlement.
+export function fixtureRating(state:Pick<State,'ratingHistory'|'ratingAsOf'>,club:Club,identity:string,date:string){
+  const asOf=state.ratingAsOf?.[identity]??date
+  const history=state.ratingHistory
+  if(history)for(let i=history.length-1;i>=0;i--){
+    const period=history[i]
+    if(period.date<=asOf&&period.changes[club.id])return period.changes[club.id].after
+  }
+  return strength(club)
+}
+
 export function ratingLookup(history:RatingSettlement[]=[]){
   const index=new Map<string,{date:string;rating:number}[]>()
   for(const period of history)for(const [id,c] of Object.entries(period.changes)){

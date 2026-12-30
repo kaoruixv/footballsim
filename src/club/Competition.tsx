@@ -16,7 +16,7 @@ import {clearEditResume,writeEditResume,type EditResume} from './editResume';
 import {TeamButton,TeamEditor} from '../components/TeamEditor'
 import {observedPlayers,referencePlayers} from '../engine/club/players'
 import {clubHistory} from '../engine/club/coaching'
-import {current as currentEdition,leaguePhases,competitionProgress,seasonBoundary,type State} from '../engine/club'
+import {effectiveClubState,current as currentEdition,leaguePhases,competitionProgress,seasonBoundary,type State} from '../engine/club'
 import {ArrowLeft, GitBranch, Trophy, CalendarDays, ChartNoAxesColumnIncreasing, Archive, SlidersHorizontal, Globe2} from 'lucide-react';
 import {ClubFixtureCard,ClubMatchCentre} from './ClubMatch';
 import {fixtureScorers} from '../engine/club/lightweight';
@@ -45,6 +45,34 @@ const tabs=['Overview','Table','Matches','Clubs','Stats','History'] as const;
 const CombinedNationalView=deferredView(()=>import('./CombinedNationalView').then(module=>module.CombinedNationalView));
 
 export function Competition(props:Props){return <CrestVersion.Provider value={props.timeline.database}><ClubProfileProvider act={props.act} busy={props.busy} db={props.db} timeline={props.timeline}><CompetitionWorkspace {...props}/></ClubProfileProvider></CrestVersion.Provider>}
+
+// Keep the editable fixture tree intact. Only table readers and live records
+// need the calendar projection, including its phase tables and dependencies.
+function useStandings(edition:Edition,state:State|undefined,showTable:boolean,liveRecords=false){
+  const [selection,select]=useState<string>()
+  const key=seasonId(edition.competition,edition.season)+'/'+state?.date
+  const live=useMemo(()=>state&&(showTable||liveRecords)?effectiveClubState(state):state,[state,showTable,liveRecords])
+  const selectable=showTable&&live!==state
+  const projected=selectable&&selection===key
+  const tableState=projected?state:live
+  const displayed=useMemo<Edition>(()=>{
+    if(!tableState||tableState===state||!showTable)return edition
+    const {competition,season}=edition
+    // The bridge overlays sourced opening totals for historical-only
+    // formats. These have no engine table to replace when another league
+    // has a reservation.
+    const sameEdition=(e:Edition)=>e.competition===competition&&e.season===season
+    if(edition.table&&!state?.editions.find(sameEdition)?.table)return edition
+    return tableState.editions.find(sameEdition)??
+      {competition,season,clubs:{},fixtures:[],movements:[],deferred:true,warnings:['Awaiting qualification.']}
+  },[edition,showTable,tableState,state])
+  const controls=selectable&&<div className="flex flex-wrap items-center gap-2 p-3" role="group" aria-label="Standings view">
+    <button className="fm-btn" aria-pressed={!projected} onClick={()=>select(undefined)}>Current</button>
+    <button className="fm-btn" aria-pressed={projected} onClick={()=>select(key)}>Projected</button>
+    <span className="text-xs text-muted">{projected?'Includes predetermined results. Form and player statistics follow the calendar.':'Results before '+live?.date}</span>
+  </div>
+  return {displayed,tableState,controls}
+}
 
 function CompetitionWorkspace({editResume,modes,national,timelineId,timeline:t,openNational,closeNational,nationalContent,playNational,loadWorkshop,db,busy,back,fork,act}:Props) {
   const {packs,simulation}=t.snapshot;
@@ -85,10 +113,11 @@ function CompetitionWorkspace({editResume,modes,national,timelineId,timeline:t,o
   const showNational=(edition?:string)=>{if(fullNational)return;clearEditResume(combined);setRecovering(false);setNavigation(n=>n+1);setReturnTab(tab==='National'?'National':'Overview');setTab('FullNational');openNational(edition)};
   const [branchName,setBranchName]=useState('');
   const pack=packs.find(p=>p.competition===code)!;
-  const current=useMemo(()=>view(t.snapshot,pack),[t.snapshot,pack]);
+  const scheduled=useMemo(()=>view(t.snapshot,pack),[t.snapshot,pack]);
+  const {displayed:current,tableState,controls}=useStandings(scheduled,simulation?.state,tab==='Overview'||tab==='Table',tab==='History'||tab==='Rankings'||tab==='Clubs');
   const openFixture=(f:Fixture)=>navigate('Matches',code,{id:f.id,date:f.date??t.date,competition:code,title:pack.title,
     home:current.clubs[f.home]?.name??'',away:current.clubs[f.away]?.name??'',national:false,projected:false})
-  const coefficients=useMemo(()=>tab==='Overview'||tab==='Table'||tab==='Clubs'||tab==='History'?coefficientView(packs,simulation?.state):undefined,[packs,simulation,tab]);
+  const coefficients=useMemo(()=>tab==='Overview'||tab==='Table'||tab==='Clubs'||tab==='History'?coefficientView(packs,tableState):undefined,[packs,tableState,tab]);
   const results=useMemo(()=>current.fixtures.reduce((n,f)=>n+Number(realisedScore(f,simulation?.state.date)),0),[current,simulation?.state.date]);
   const level=t.settings[code];
   const invalidated=simulation?.state.invalidated.length??0;
@@ -142,10 +171,10 @@ function CompetitionWorkspace({editResume,modes,national,timelineId,timeline:t,o
     {linked.length>0 && <p className="text-sm text-amber-ink">Start simulation will also load {linked.length>20?linked.length+' competitions':linked.join(', ')} for cup entry and progression, including lower-tier club pools.</p>}
     {invalidated>0 && <p role="status" className="text-amber-ink">The changed result removed {invalidated} dependent match records from this timeline.</p>}
     {legacy && <p className="text-xs text-amber-ink">This save uses {family} rules. Start a new timeline for expanded competitions.</p>}
-    {simulation&&tab!=='Settings'&&!fullNational&&<CalendarControls state={simulation.state} first={fixtures?.shown[0]} nextPinned={fixtures?.nextPinned} act={act} combined={combined} seasonBoundary={hasFormat(code,t.start,legacy)?seasonBoundary(current):undefined}
-      rollover={hasFormat(code,t.start,legacy)?()=>act({type:'advanceSeason',competition:code,season:current.season}):undefined}/>}
+    {simulation&&tab!=='Settings'&&!fullNational&&<CalendarControls state={simulation.state} first={fixtures?.shown[0]} nextPinned={fixtures?.nextPinned} act={act} combined={combined} seasonBoundary={hasFormat(code,t.start,legacy)?seasonBoundary(scheduled):undefined}
+      rollover={hasFormat(code,t.start,legacy)?()=>act({type:'advanceSeason',competition:code,season:scheduled.season}):undefined}/>}
     <div id="competition-detail" className="grid min-w-0 gap-3" tabIndex={-1}>
-    {fullNational?nationalContent??<p className="p-4 text-muted">Opening national competitions…</p>:tab==='Rankings'?<ClubRankings packs={packs} state={simulation?.state} open={(competition,club)=>navigate('Clubs',competition,undefined,club)}/>:
+    {fullNational?nationalContent??<p className="p-4 text-muted">Opening national competitions…</p>:tab==='Rankings'?<ClubRankings packs={packs} state={tableState} open={(competition,club)=>navigate('Clubs',competition,undefined,club)}/>:
     tab==='Settings'?<ClubSettings timeline={t} fork={fork} change={(competition,level)=>act({type:'level',level,competition})}/>:
     nationalView&&t.calendar?<CombinedNationalView key={game?.id??''} calendar={t.calendar} loadHistory={loadWorkshop} date={t.date} game={game} openCompetition={showNational} playMatch={playNational} playThrough={through=>act({type:'advance',through})}/>:<>
     {inTimeline&&combined&&<CompetitionPins {...pinState} options={options} selected={scope.startsWith('national:')?scope:code} open={c=>{if(c.startsWith('national:')){setScope(c);setLimit(24)}else{navigate('Timeline',c);setScope(c);setLimit(24)}}}/> }
@@ -175,11 +204,12 @@ function CompetitionWorkspace({editResume,modes,national,timelineId,timeline:t,o
         <div><h2 className="flex items-center gap-2 font-bold text-heading"><CompetitionLogo code={pack.competition} size={32}/>{pack.title} · {current.season}</h2>
           <p className="mt-1 text-xs text-muted">{Object.keys(current.clubs).length} clubs · {results} results · {current.globalQualification?'Qualification ledger':continental(current.competition)?current.deferred?'Awaiting qualification':current.complete?'Complete':'Continental competition':current.season===pack.season?(pack.status==='retrospective_membership_only'&&current.fixtures.some(f=>f.score&&(f.source==='simulated'||f.source==='edited'))?'Simulated results · historical coverage: membership only':coverage(pack)):'Simulated season'}</p>
         </div>
-        {nextFixture&&tab!=='Matches'&&<div className="flex min-w-0 flex-wrap gap-2"><button className="fm-btn" onClick={()=>navigate('Matches',code,nextFixture)}>Next fixture · {nextFixture.date} →</button>{nextRound&&<button className="fm-btn fm-btn-primary" onClick={()=>act({type:'simulateRound',competition:code,season:current.season,group:nextRound})}>Play next round</button>}</div>}
+        {nextFixture&&tab!=='Matches'&&<div className="flex min-w-0 flex-wrap gap-2"><button className="fm-btn" onClick={()=>navigate('Matches',code,nextFixture)}>Next fixture · {nextFixture.date} →</button>{nextRound&&<button className="fm-btn fm-btn-primary" onClick={()=>act({type:'simulateRound',competition:code,season:scheduled.season,group:nextRound})}>Play next round</button>}</div>}
       </div>
       <nav className="club-view-tabs" aria-label="Competition views">
         {tabs.map(name=><button key={name} aria-pressed={tab===name} onClick={()=>navigate(name)}>{name}</button>)}
       </nav>
+      {controls}
       {!current.table&&current.season===pack.season&&[...new Set(pack.deductions?.map(d=>d.club))].map(id=>
         <p className="px-4 pt-2 text-xs text-amber-ink" key={id}>{pack.clubs[id].name} · {pack.deductions!.filter(d=>d.club===id).reduce((n,d)=>n+d.delta,0)} points for {pack.season}</p>)}
       {current.warnings?.filter(w=>!/Elo|Unrated clubs use separate estimates/i.test(w)).map(w=><p className="px-4 pt-2 text-xs text-amber-ink" key={w}>{w}</p>)}
@@ -189,20 +219,20 @@ function CompetitionWorkspace({editResume,modes,national,timelineId,timeline:t,o
           <tbody>{current.globalQualification.map(a=><tr key={a.club}><td><AssociationLink code={({CONCACAF:'CCAF',CONMEBOL:'CONM'} as Record<string,string>)[a.confederation]??a.confederation} label={a.confederation}/></td><td><ClubLink club={current.clubs[a.club]}/></td><td>{a.route.replaceAll('_',' ')}</td><td>{a.status}</td></tr>)}</tbody></table></div>
         {!current.globalQualification.length&&<p className="text-muted text-sm">Awaiting verified or simulated sporting qualification.</p>}
       </section>}
-      {coefficients&&(tab==='Overview'||tab==='Table')&&<LeagueAccess pack={pack} year={seasonYear(current.season)+1} state={simulation?.state} coefficients={coefficients}/>}
-      {tab==='Overview'&&<div className="club-overview"><section className="min-w-0"><OverviewTable edition={current} pack={pack} packs={packs} state={simulation?.state} coefficients={coefficients} preview={!simulation || !hasFormat(code,t.start,legacy)} overview/></section><section className="club-overview-results min-w-0 p-3"><div className="mb-2 flex flex-wrap items-center justify-between gap-2"><h3 className="font-bold">Recent results</h3><button className="fm-btn" onClick={()=>navigate('Matches')}>All fixtures →</button></div>
+      {coefficients&&(tab==='Overview'||tab==='Table')&&<LeagueAccess pack={pack} year={seasonYear(current.season)+1} state={tableState} coefficients={coefficients}/>}
+      {tab==='Overview'&&<div className="club-overview"><section className="min-w-0"><OverviewTable edition={current} pack={pack} packs={packs} state={tableState} coefficients={coefficients} preview={!simulation || !hasFormat(code,t.start,legacy)} overview/></section><section className="club-overview-results min-w-0 p-3"><div className="mb-2 flex flex-wrap items-center justify-between gap-2"><h3 className="font-bold">Recent results</h3><button className="fm-btn" onClick={()=>navigate('Matches')}>All fixtures →</button></div>
         {current.fixtures.filter(f=>f.counts&&realisedScore(f,simulation?.state.date)&&!f.historicalUnknown).sort((a,b)=>(b.date??'').localeCompare(a.date??'')).slice(0,4).map(f=><ClubFixtureCard key={f.id} fixture={f} clubs={current.clubs} select={()=>openFixture(f)}/>)}
         {!results&&<p className="text-sm text-muted">No recorded results.</p>}</section></div>}
       {tab==='Overview'&&current.fixtures.some(knockout)&&<button className="fm-btn m-3" onClick={()=>navigate('Table')}>View knockout stages →</button>}
       {tab==='Stats'&&<ClubStats edition={current} state={simulation?.state}/>}
-      {tab==='Table' && <Table switchCompetition={target=>navigate('Table',target)} openFixture={openFixture} edition={current} pack={pack} packs={packs} state={simulation?.state} coefficients={coefficients} preview={!simulation || !hasFormat(code,t.start,legacy)}/>}
-      {tab==='Matches'&&simulation&&<SeasonActions edition={currentEdition(simulation.state,code)} act={act}/>}
+      {tab==='Table' && <Table switchCompetition={target=>navigate('Table',target)} openFixture={openFixture} edition={current} pack={pack} packs={packs} state={tableState} coefficients={coefficients} preview={!simulation || !hasFormat(code,t.start,legacy)}/>}
+      {tab==='Matches'&&simulation&&<SeasonActions firstUnplayed={simulation.state.date} edition={currentEdition(simulation.state,code)} act={act}/>}
       {tab==='Matches' && <Matches key={current.season+(game?.id??'')} recovery={recovering&&recovery?.season===current.season?recovery:undefined} checkpoint={{id:t.id,combined,navigation}} focus={game?.id} state={simulation?.state} edition={current} detailed={level==='detailed'} act={act} playable={!!simulation} busy={busy}
         editor={simulation&&(level==='detailed'||simulation.state.options.compactReports&&level==='background')?club=><ClubEditor key={club.id} index={evidenceIndex(pack,packs)}
           club={club} db={db} state={simulation.state} pack={pack} settings={t.settings} act={act} version={version}/>:undefined}/>}
-      {tab==='Clubs' && <Clubs coefficients={coefficients} profile={profile} edition={current} state={simulation?.state} act={act} key={t.id+pack.competition+level+current.season+profile} db={db} pack={pack} packs={packs} clubs={current.clubs} settings={t.settings} version={version}/>}
+      {tab==='Clubs' && <Clubs coefficients={coefficients} profile={profile} edition={current} state={tableState} act={act} key={t.id+pack.competition+level+current.season+profile} db={db} pack={pack} packs={packs} clubs={current.clubs} settings={t.settings} version={version}/>}
       {tab==='History' && <WorkshopHistory kind="club" id={t.id}/>}
-      {tab==='History' && <History act={act} detailed={level==='detailed'} pack={pack} packs={packs} state={simulation?.state} coefficients={coefficients} editions={simulation?engine.history(simulation.state).filter(e=>e.competition===code):[]}/>}
+      {tab==='History' && <History act={act} detailed={level==='detailed'} pack={pack} packs={packs} state={tableState} coefficients={coefficients} editions={tableState?engine.history(tableState).filter(e=>e.competition===code):[]}/>}
     </section>}
     </>}
     </div>
@@ -216,10 +246,12 @@ export function LinkedCompetitionEdition({edition,pack,timeline,act,busy}:{editi
   const [focus,setFocus]=useState<string>();
   const state=timeline.snapshot.simulation?.state;
   const packs=timeline.snapshot.packs;
-  const coefficients=useMemo(()=>coefficientView(packs,state),[packs,state]);
+  const {displayed,tableState,controls}=useStandings(edition,state,tab==='Table')
+  const coefficients=useMemo(()=>coefficientView(packs,tableState),[packs,tableState]);
   const active=!!state&&state.editions.filter(e=>e.competition===edition.competition).at(-1)?.season===edition.season&&!edition.deferred&&timeline.settings[edition.competition]!=='database-only';
   return <><nav className="flex flex-wrap gap-2" aria-label="Linked competition views">{(['Table','Matches','Clubs'] as const).map(name=><button type="button" key={name} className="fm-btn" aria-pressed={tab===name} onClick={()=>{setFocus(undefined);setTab(name)}}>{name}</button>)}</nav>
-    {tab==='Table'&&<Table edition={edition} pack={pack} packs={packs} state={state} coefficients={coefficients} preview={!state} openFixture={f=>{setFocus(f.id);setTab('Matches')}}/>}
+    {controls}
+    {tab==='Table'&&<Table edition={displayed} pack={pack} packs={packs} state={tableState} coefficients={coefficients} preview={!state} openFixture={f=>{setFocus(f.id);setTab('Matches')}}/>}
     {tab==='Matches'&&<Matches edition={edition} state={state} focus={focus} detailed={timeline.settings[edition.competition]==='detailed'} act={active?act:undefined} playable={active} busy={busy}/>}
     {tab==='Clubs'&&<ul className="grid gap-2">{Object.values(edition.clubs).map(c=><li key={c.id}><ClubLink club={c}/></li>)}</ul>}
   </>;
@@ -304,7 +336,7 @@ function Table({switchCompetition,openFixture,phaseMarks,edition:e,preview=false
       <StandingsLegend marks={marks}/>
       <button className="fm-btn m-2 sm:hidden" aria-expanded={full} onClick={()=>setFull(!full)}>{full?'Compact table':'Full table'}</button>
       <div className="club-table-scroll" tabIndex={0} role="region" aria-label="Competition standings"><table className={'fm-data club-standings w-full text-right text-xs sm:text-sm '+(full?'':'max-sm:[&_tr>:nth-child(n+5):nth-child(-n+9)]:hidden')}>
-        <caption className="p-3 text-left text-xs text-muted">{preview?'Provisional order by points, goal difference and goals scored.':phases.length>1?'Overall standings.':'Standings.'} Point adjustments are included. {firstUnplayed&&e.fixtures.some(f=>f.score&&!realisedScore(f,firstUnplayed))&&'Standings include predetermined results. Form and player statistics update after each match date. '}Form shows the last five completed matches, oldest to newest.</caption>
+        <caption className="p-3 text-left text-xs text-muted">{preview?'Provisional order by points, goal difference and goals scored.':phases.length>1?'Overall standings.':'Standings.'} Point adjustments are included. Form shows the last five completed matches, oldest to newest.</caption>
         <thead><tr>{['#','INF','Club','P','W','D','L','GF','GA','GD','Pts','Form (5)'].map((h,i)=>(tableSort.header(h,i,i===2?'text-left':'',i===0?'ascending':undefined)))}</tr></thead>
         <tbody>{tableSort.ordered.map(({row,index:i})=>{
           const list=marks.get(row.club)
@@ -635,6 +667,7 @@ function ClubEditor({index,club,db,state,pack,settings,act,version}:{index:Retur
   const source=realOnly?'Dated real player identities and recorded positions · rating estimates · registration unverified. No generated players. Missing squads use team-level simulation.':roster.length?'Dated reference players · registration unverified. Ratings and missing positions are estimated.':
     'No usable squad data. Generated players will cover all positions.'
   return <div className="mt-3 max-w-2xl">
+    {history.morale!==undefined&&<p className="p-2 text-sm">Morale · {Math.round(history.morale)}</p>}
     {history.suspensions?.length?<section className="p-2 text-sm">
       <strong>Suspensions{history.nextCompetition?' · Next fixture '+history.nextCompetition:''}</strong>
       {history.suspensions.map(({id,scope,remaining,reason},i)=><p key={id+i}>
