@@ -29,6 +29,7 @@ export const plan = [
   ["club-profiles", "node", "scripts/clubProfiles.mjs"],
   ["opening-fixtures", "node", "scripts/clubOpeningFixtures.mjs", "--catalogue"],
   ["league-audit", "node", "scripts/clubLeagueAudit.mjs"],
+  ["movement-coverage", "node", "scripts/clubMovementCoverage.mjs"],
   ["league-engine", "node", "scripts/clubLeagueEngine.mjs"],
   ["club-domestic-mexico-profile", "node", "scripts/clubDomesticMexicoProfile.mjs"],
   ["club-north-american-cup-continental", "node", "scripts/clubNorthAmericanCupContinental.mjs"],

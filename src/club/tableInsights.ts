@@ -1,3 +1,5 @@
+import {southTop} from '../engine/club/southData'
+import {southRelegationCandidates} from '../engine/club/southLeague'
 import {playoffOutcomes} from './playoffOutcomes'
 import {continental,cups,type Cup} from '../engine/club/global/catalogue'
 import {annexPlan,annexRows,localSelectorApproved,contestedDomesticRoute,minimumLeagueCompetition} from '../engine/club/qualification'
@@ -379,7 +381,6 @@ export function tableMarks(e:Edition,pack:Pack|undefined,packs:Pack[],history:Se
     if(!state.options.leagues?.['KOR.1']&&!state.options.leagues?.['KOR.2'])koreaFields(rules,size('KOR.1'),size('KOR.2'))
   }
   const available=state?packs.map(p=>p.competition):Object.keys(rules)
-  const feeders=available.filter(code=>rules[code]?.promotion?.to===e.competition)
   const route=rules[e.competition]?.promotion
   const regulation=state?.options.regulations?.[e.competition+'/'+e.season]
   const reserve=(id:string)=>!!state&&(!!state.options.reserveParents?.[id]||
@@ -465,8 +466,8 @@ export function tableMarks(e:Edition,pack:Pack|undefined,packs:Pack[],history:Se
       else if(i>=cut)put(club,{label:'R',title:downTitle,kind:'down',provisional:true})
     })
   }
-  if(regionalFeeders.length===1&&feeders.length===1){
-    const feeder=feeders[0],r=rules[feeder].promotion!
+  if(regionalFeeders.length===1){
+    const feeder=regionalFeeders[0],r=rules[feeder].promotion!
     if(r.koreanExpansion&&!divisions.some(g=>g.competition===feeder&&g.deferred)){
       const military=e.table.find(row=>e.clubs[row.club]?.name==='Gimcheon Sangmu')?.club
       const bottom=e.table.at(-1)?.club
@@ -478,7 +479,7 @@ export function tableMarks(e:Edition,pack:Pack|undefined,packs:Pack[],history:Se
       const count=promotionPlaces(r)-(r.expansion??0)
       const challenges=r.challenges??Number(!!(r.challenge||r.includeIncumbent))
       const lower=divisions.find(g=>g.competition===feeder)
-      const safe=!lower?.deferred&&!state?.options.regulations?.[feeder+'/'+e.season]?.excluded?.length&&!rules[feeder].provisional&&!regulation?.forceDown?.length&&!e.table.some(row=>reserve(row.club))
+      const safe=available.includes(feeder)&&!lower?.deferred&&!state?.options.regulations?.[feeder+'/'+e.season]?.excluded?.length&&!rules[feeder].provisional&&!regulation?.forceDown?.length&&!e.table.some(row=>reserve(row.club))
       const cut=e.table.length-count
       e.table.forEach(({club},i)=>{
         if(outcomes.has(club)||marks.get(club)?.some(m=>m.kind==='down'))return
@@ -489,6 +490,14 @@ export function tableMarks(e:Edition,pack:Pack|undefined,packs:Pack[],history:Se
           put(club,{label:'Pl',title:'Relegation playoff',kind:'survival',provisional:!(safe&&rank&&rank.best>cut-challenges&&rank.worst<=cut)})
       })
     }
+  }
+  // South American feeder pools use aggregate and historical average-point
+  // rules rather than generic promotion numbers. Keep projected status
+  // provisional until the engine records the actual exchange.
+  if(southTop(e.competition)&&!settled('relegation')&&e.table.some(r=>r.played>0)){
+    const down=southRelegationCandidates(e.competition,e.table.map(r=>r.club),[{...e,phaseTables:native?.phaseTables},...state?.editions.filter(d=>d.season!==e.season)??[]],year)
+    for(const id of down)if(!outcomes.has(id))put(id,{label:'R',title:'Projected relegation (aggregate or average-points rule)',kind:'down',provisional:true})
+    if(e.competition==='BOL.1'){const id=e.table.at(-2)?.club;if(id&&!outcomes.has(id))put(id,{label:'Pl',title:'Relegation playoff',kind:'survival',provisional:true})}
   }
   // Recorded exchanges override sporting results (e.g. withdrawals).
   // Never reorder or mutate the saved table when a tie finishes.

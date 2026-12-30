@@ -1,5 +1,10 @@
 # Current project status (short handoff)
 
+## 1.6.0 global movement integration · 2026-12-30
+
+- Integrated independent movement audit and table fixes on `e369b067`, retaining Brazil B–C and national flexible starts. 654 league/anchor records (579 playable, 75 feeder pools); strict upward-route coverage has no unexplained entries. Of the 29 previous findings, three July Russian application pools use the tested regional exchange; 19 Russian candidate-only directories and seven Czech/Moldovan feeder fields remain documented source-backed admission holds, not simulated sporting results. 45 total documented exceptions include earlier closed competitions and licensing holds. The original Library patch was unavailable; its 78-candidate list has not been reconciled. This check is not a full verification of every country’s downwards rules or playoff highlights.
+- Fixed missing provisional single-feeder relegation zones and shared South American relegation candidate calculation with rollover; Bolivia playoff outcomes carry confirmed status. Mandatory `movement-coverage` and `club-table-insights` checks are now in full and impact release QA, conservatively artifact-bound. PASS both-anchor/future movement coverage, table insights, Brazil B–C (playable and pool), South American rollover through 2028/save replay, Russian pyramid, UEFA feeder pools, QA impact and receipt, production build and public package. Logs `../qa-160-integration/movement-*-final.log`. No deployment.
+
 ## 1.6.0 match and startup performance integration · 2026-12-29
 
 - Candidate `codex/160-start-performance` on integration baseline `2bbd4a16`: match worker payload `2d8b3873` (from `adee24f3`) and startup payload `da6f05bf`. Retains strict match revisions, worker-side standalone commits and warm correction replies. Broad selections fetch optional exact core/roster aggregates; small selections unchanged, missing aggregates fall back safely. Global July startup 373→3 successful requests, 120 ms modeled 7.36→1.95 s, 500 ms modeled 27.34→3.97 s; exact save hash match. No simulation or save schema changes. [Benchmark](PERFORMANCE.md).

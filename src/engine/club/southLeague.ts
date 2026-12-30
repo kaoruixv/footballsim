@@ -214,35 +214,42 @@ export function eligible(cal:Calendar,id:string){
   return !/( "B"| II)$|^(Independiente Juniors|Vinotinto Ecuador)$/.test(cal.clubs[id].name)
 }
 
+// Shared sporting projection: use exactly the same aggregate/average order as rollover.
+export function southRelegationCandidates(code:string,top:string[],editions:{competition:string;season:string;table?:Pick<Row,'club'|'points'|'played'>[];phaseTables?:Record<string,Pick<Row,'club'|'points'|'played'>[]>}[],year:number){
+  const host=code.split('.')[0]
+  const count=host==='URU'?3:['VEN','BOL'].includes(host)?1:2
+  let down=top.slice(-count)
+  if(host in opening.prev){
+    const previous=(opening.prev as Record<string,Record<string,number[]>>)[host]
+    const average=(id:string)=>{
+      let pts=0,played=0
+      for(let y=year;y>=year-(host==='URU'?1:2);y--){
+        if(y<2026){
+          const n=previous[id]?.[host==='URU'?0:y-2024]
+          if(!n)break
+          pts+=n;played+=host==='URU'?37:host==='PAR'?44:host==='ARG'?(y===2024?41:32):(y===2024?38:40)
+        }else{
+          const season=editions.find(v=>v.competition===code&&v.season===String(y))
+          const r=(season?.phaseTables?.['Regular season']??season?.table)?.find(r=>r.club===id)
+          if(!r)break
+          pts+=r.points;played+=r.played
+        }
+      }
+      return pts/played
+    }
+    const order=top.slice().sort((a,b)=>average(b)-average(a))
+    down=host==='ARG'?distinct([order.at(-1),...top.slice().reverse()]).slice(0,2):order.slice(-count)
+  }
+  return down
+}
+
 export function settleSouth(cal:Calendar,leagues:Map<string,Edition>,fields:Map<string,string[]>,year:number){
   for(const [code,e] of leagues){
     if(!southTop(code)||!e.complete||!e.table)continue
     const host=code.split('.')[0],lower=host+'.2',pool=leagues.get(lower)
     if(!pool?.complete)continue
     const top=fields.get(code)!,bottom=fields.get(lower)!,eligibleIds=bottom.filter(id=>eligible(cal,id))
-    const count=host==='URU'?3:['VEN','BOL'].includes(host)?1:2
-    let down=top.slice(-count)
-    if(host in opening.prev){
-      const previous=(opening.prev as Record<string,Record<string,number[]>>)[host]
-      const average=(id:string)=>{
-        let pts=0,played=0
-        for(let y=year;y>=year-(host==='URU'?1:2);y--){
-          if(y<2026){
-            const n=previous[id]?.[host==='URU'?0:y-2024]
-            if(!n)break
-            pts+=n;played+=host==='URU'?37:host==='PAR'?44:host==='ARG'?(y===2024?41:32):(y===2024?38:40)
-          }else{
-            const season=cal.editions.find(v=>v.competition===code&&v.season===String(y))
-            const r=(season?.phaseTables?.['Regular season']??season?.table)?.find(r=>r.club===id)
-            if(!r)break
-            pts+=r.points;played+=r.played
-          }
-        }
-        return pts/played
-      }
-      const order=top.slice().sort((a,b)=>average(b)-average(a))
-      down=host==='ARG'?distinct([order.at(-1),...top.slice().reverse()]).slice(0,2):order.slice(-count)
-    }
+    let down=southRelegationCandidates(code,top,cal.editions,year)
     if(host==='BOL'){
       const result=cal.tie(e,'Promotion playoff',eligibleIds[1],top.at(-2)!,year+'-12-13',2)
       if(!result){e.complete=false;continue}

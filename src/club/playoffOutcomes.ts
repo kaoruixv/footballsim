@@ -8,7 +8,7 @@ const challenge=/^survival(?:-\d+)?$/
 const retention=/^(relegation$|playout$|retention-final$|oberliga-bayern-)/
 export function movementFixture(f:Fixture){
   const stage=f.stage??''
-  return promotion.test(stage)||challenge.test(stage)||retention.test(stage)||stage==='survival-pool'
+  return promotion.test(stage)||challenge.test(stage)||retention.test(stage)||stage==='survival-pool'||stage==='Promotion playoff'
 }
 
 // A playoff may be hosted by a different group or by the lower division.
@@ -38,7 +38,7 @@ export function playoffOutcomes(e:Edition,divisions:State['editions'],rules:Reco
       const stage=f.stage!
       // Other national finals (e.g. Kazakhstan) only settle the title.
       if(stage.startsWith('national-')&&route?.combined!=='national')continue
-      const survivor=retention.test(stage)
+      const survivor=retention.test(stage)||stage==='Promotion playoff'&&host.competition==='BOL.1'
       const pool=stage==='survival-pool'
       const survival=survivor||incumbent
       const live=survival?'survival':'promotion'

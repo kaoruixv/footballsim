@@ -39,6 +39,7 @@ try{
      }
      if(p.competition==='GER.3')assert.deepEqual(zones({...view,season:'2028-29'},state),expected)
      assert.deepEqual(zones(view),expected,'preview '+p.competition)
+     assert.deepEqual(zones(view,{...state,packs:[p]}),expected,'unloaded lower-tier standings '+p.competition)
      assert.deepEqual(zones({...view,movements:[{club:view.table[3].club,kind:'relegation',target:'lower'}]},state),[[4,'R',false]])
    }
  }

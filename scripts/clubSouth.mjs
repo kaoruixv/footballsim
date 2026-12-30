@@ -5,6 +5,8 @@ try{
   const {ClubDatabase}=await server.ssrLoadModule('/src/club/database.ts')
   const {resolveSelection,hasFormat,opensLater}=await server.ssrLoadModule('/src/club/bridge.ts')
   const {create,apply,defaultDomesticVersion,clubEngine}=await server.ssrLoadModule('/src/engine/club/index.ts')
+  const {tableMarks}=await server.ssrLoadModule('/src/club/tableInsights.ts')
+  const {southRelegationCandidates}=await server.ssrLoadModule('/src/engine/club/southLeague.ts')
   const {southCups}=await server.ssrLoadModule('/src/engine/club/southData.ts')
   const options={domesticVersion:defaultDomesticVersion,domesticPolicy:'selective-v9',fixturePolicy:'future-template-v1',eloPolicy:'half-year-v8'}
   const sizes={ARG:30,COL:20,CHI:16,URU:16,ECU:16,PAR:12,PER:18,BOL:16,VEN:14}
@@ -55,6 +57,14 @@ try{
         else assert(e.table.every(r=>r.played===games[h]),h+year)
         assert.equal(pool.movements.length,e.movements.length)
         assert(pool.movements.length>0)
+        const pack=packs.find(p=>p.competition===e.competition)
+        const markers=tableMarks(e,pack,packs,[],end)
+        for(const m of e.movements.filter(m=>m.kind==='relegation'))assert(markers.get(m.club).some(mark=>mark.kind==='down'&&!mark.provisional),h+year+' settled relegation')
+        if(h!=='BOL'){
+          const projected=tableMarks({...e,movements:[]},pack,packs,[],end)
+          const ids=[...projected].filter(([,ms])=>ms.some(m=>m.kind==='down')).map(([id])=>id).sort()
+          assert.deepEqual(ids,southRelegationCandidates(e.competition,e.table.map(r=>r.club),end.editions,+year).sort(),h+year+' projected relegation')
+        }
         if(year!=='2028'){
           const next=end.editions.find(x=>x.competition===h+'.1'&&x.season===String(+year+1))
           assert.deepEqual(new Set(next.table.map(r=>r.club)),new Set([...e.table.map(r=>r.club).filter(id=>!e.movements.some(m=>m.club===id)),...pool.movements.map(m=>m.club)]))
