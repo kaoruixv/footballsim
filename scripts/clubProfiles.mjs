@@ -3,10 +3,12 @@ import {readFile,readdir} from 'node:fs/promises';
 import {createServer} from 'vite';
 import {execFileSync} from 'node:child_process';
 import {profileRuntimeIds,profileShard} from './profileRuntimeIds.mjs';
+import {checkReputationAssets} from './checkReputationAssets.mjs';
 import React from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
 const base=new URL('../club-data/profiles/',import.meta.url);
 const json=async path=>JSON.parse(await readFile(new URL(path,base),'utf8'));
+checkReputationAssets('club-data/profiles/reputation');
 const coverage=await json('coverage.json'),verified=await json('verified-grounds.json');
 const input=JSON.parse(await readFile(new URL('./clubProfileObservations.json',import.meta.url)));
 const reviewed=new Map();
@@ -145,6 +147,18 @@ try{
  }
  const {clubProfileRecord}=await server.ssrLoadModule('/src/club/profiles/model.ts');
  const {create}=await server.ssrLoadModule('/src/club/saves.ts');
+ const {reputationAnchor,loadReputation}=await server.ssrLoadModule('/src/club/profiles/reputation.ts');
+ const {ReputationReference}=await server.ssrLoadModule('/src/club/profiles/ClubReputation.tsx');
+ assert.equal(reputationAnchor(undefined),undefined);
+ assert.equal(reputationAnchor('2025-12-31'),undefined);
+ assert.equal(reputationAnchor('2026-06-30'),'2026-01-01');
+ assert.equal(reputationAnchor('2026-07-01'),'2026-07-01');
+ const ref=props=>renderToStaticMarkup(React.createElement(ReputationReference,props));
+ assert(ref({}).includes('No dated estimate'));
+ assert(ref({anchor:'2026-01-01'}).includes('No estimate available'));
+ assert(ref({anchor:'2026-01-01',error:true}).includes('Could not load'));
+ const low=ref({anchor:'2026-01-01',estimate:[5235,1595,'low','unknown',true]});
+ for(const value of ['5,235','1,595','low confidence','Unknown','Model prior only','Fixed opening reference'])assert(low.includes(value));
  const {ClubProfile}=await server.ssrLoadModule('/src/club/profiles/ClubProfile.tsx');
  const {ClubProfileProvider,CompetitionLink}=await server.ssrLoadModule('/src/club/profiles/context.tsx');
  const {EntityDetails}=await server.ssrLoadModule('/src/club/profiles/EntityDetails.tsx');
@@ -199,6 +213,15 @@ try{
   requests.length=0;
   assert.deepEqual(await loadProfile('../other',signal),{venues:{}});
   assert.equal(requests.length,0);
+  for(const start of ['2026-01-01','2026-07-01']){
+    const estimate=await loadReputation(arsenal.id,start,signal);
+    assert.deepEqual(estimate,start==='2026-01-01'?[9681,8539,'high','current',false]:[9777,8670,'high','current',false]);
+    assert.deepEqual(estimate,(await json('reputation/86.json'))[start][arsenal.id]);
+    assert.deepEqual(requests.map(url=>url.split('/club-profiles/')[1]),['reputation/86.json']);
+    requests.length=0;
+  }
+  assert.equal(await loadReputation('ffffffffffffffffffff','2026-01-01',signal),undefined);
+  assert.deepEqual(requests.map(url=>url.split('/club-profiles/')[1]),['reputation/ff.json']);
  }finally{globalThis.fetch=originalFetch}
  assert.equal(referenceGround({profile:arsenal,venues:verified.venues},'2026-01-01').name,'Emirates Stadium');
  assert.equal(referenceGround({profile:barcelona,venues:verified.venues},'2026-07-01'),undefined);
@@ -228,6 +251,10 @@ try{
    assert(identityHtml.includes('Founding year source')&&identityHtml.includes('1899')&&!/\bElo\b|rating estimate/.test(identityHtml));
    for(const text of ['Current competition','Recent form','Home ground reference','Stadium','UEFA','Squad','Fixtures','History'])assert(html.includes(text));
    assert(!/\bElo\b|rating estimate/.test(html));
+   const earlier={...t,combinedStart:'2025-12-31'};
+   const early=renderToStaticMarkup(React.createElement(ClubProfile,{club:league.clubs[id],scope:{timeline:earlier,db:{}}}));
+   assert(early.includes('No dated estimate for this opening.'));
+
  }
  const blr=JSON.parse(await readFile(new URL('../research/artwork152/blr2-pass3/city-venue-research.json',import.meta.url)));
  for(const row of blr.rows){
@@ -239,5 +266,5 @@ try{
   const markup=renderToStaticMarkup(React.createElement(ClubProfile,{club:p,scope:{start:'2026-07-01'},data:{data}}));
   assert(markup.includes('Listed club location: '+row.city)&&markup.includes('not verified for the selected date')&&markup.includes(row.citySource));
  }
- console.log('PASS: '+coverage.clubs+' IDs, top-flight coverage, reviewed source mappings, lazy shard loading, provenance, shared/temporary venues, missing data, both cutoffs, cross-competition records, read-only SSR and rating privacy');
+ console.log('PASS: '+coverage.clubs+' IDs, top-flight coverage, reviewed source mappings, lazy shard loading, provenance, shared/temporary venues, missing data, both cutoffs, cross-competition records, read-only SSR, identity rating privacy and opening reputation estimates');
 }finally{await server.close()}

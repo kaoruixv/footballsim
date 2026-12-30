@@ -2,11 +2,12 @@ import assert from 'node:assert/strict'
 import {readdirSync,readFileSync} from 'node:fs'
 import {join} from 'node:path'
 import {profileRuntimeIds,profileShard} from './profileRuntimeIds.mjs'
+import {checkReputationAssets} from './checkReputationAssets.mjs'
 
-// Both public gates require the same source-identical, rating-free R6 dataset.
+// R6 identity records remain rating-free; dated research estimates have a separate audited dataset.
 export function checkProfileAssets(dir){
   const profileRoot=join(dir,'club-profiles'),profileSource='club-data/profiles';
-  assert.deepEqual(readdirSync(profileRoot).sort(),['coverage.json','records','verified-grounds.json']);
+  assert.deepEqual(readdirSync(profileRoot).sort(),['coverage.json','records','reputation','verified-grounds.json']);
   assert.deepEqual(readdirSync(join(profileRoot,'records')).sort(),readdirSync(join(profileSource,'records')).sort());
   const profileIds=new Set();
   for(const file of ['coverage.json','verified-grounds.json',...readdirSync(join(profileRoot,'records')).map(f=>'records/'+f)]){
@@ -23,4 +24,5 @@ export function checkProfileAssets(dir){
     }
   }
   assert.deepEqual([...profileIds].sort(),[...profileRuntimeIds()].sort());
+  checkReputationAssets(join(profileRoot,'reputation'),join(profileSource,'reputation'));
 }

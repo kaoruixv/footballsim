@@ -12,6 +12,7 @@ import {reserveIdentity} from '../../engine/club/reserveIdentity';
 import {databaseVersion} from '../database';
 import {type Squad,type Evidence} from '../contract';
 import {ClubRecord} from './ClubRecord';
+import {ClubReputation} from './ClubReputation';
 import {clubProfileRecord} from './model';
 import {recordedVenue,squadAtStart,referenceGround,type Ground,type ProfileData} from './data';
 import type {ProfileClub,ProfileScope} from './context';
@@ -33,6 +34,7 @@ function GroundInfo({ground}:{ground:Ground}){
 export function ClubProfile({club,scope,data}:{club:ProfileClub;scope:ProfileScope;data?:{data?:ProfileData;error?:boolean}}){
   const {timeline,db}=scope;
   const start=timeline?.start??scope.start;
+  const reputationStart=timeline?.combinedStart??timeline?.snapshot.simulation?.state.options.historicalCutoff??start;
   const record=useMemo(()=>clubProfileRecord(timeline,club.id),[timeline,club.id]);
   const profile=data?.data?.profile;
   const side=(!timeline||timeline.database===databaseVersion)?reserveIdentity(club.id):undefined;
@@ -93,6 +95,7 @@ export function ClubProfile({club,scope,data}:{club:ProfileClub;scope:ProfileSco
     {!data?<p role="status" className="text-xs text-muted">Loading identity and venue records…</p>:data.error?<p role="alert" className="text-xs text-muted">Could not load profile database. Timeline records remain available.</p>:!profile?<p className="text-xs text-muted">No supplementary identity record.</p>:(profile.identitySource||profile.identityEvidence?.length)?<p className="text-xs text-muted">{profile.identitySource&&<>{source(profile.identitySource.url,'Undated identity catalogue')} · {profile.identitySource.path}. </>}{profile.identityEvidence?.map(e=><span key={e.field}>{source(e.url,e.field==='founded'?'Founding year source':'City source')} · {e.path}. </span>)}Identity fields are not verified at the selected start.</p>:null}
     <nav aria-label="Club profile sections" className="flex flex-wrap gap-2">{['Overview','Squad','Fixtures','History','Stadium','UEFA'].map(name=><button type="button" key={name} className="fm-btn" aria-pressed={section===name} onClick={()=>setSection(name)}>{name}</button>)}</nav>
     {section==='Overview'&&<>
+      <ClubReputation id={club.id} start={reputationStart}/>
       <div className="rounded bg-inset p-3"><h3 className="font-bold">Recent form</h3>
       <div className="club-form mt-2" aria-label="Last five dated results">{recent.map(({edition,fixture:f})=>{const [gf,ga]=f.home===club.id?[f.score!.hg,f.score!.ag]:[f.score!.ag,f.score!.hg];const result=gf>ga?'W':gf<ga?'L':'D';return <span key={edition.competition+'/'+f.id} className={result} title={f.date}>{result}</span>})}{!recent.length&&<span className="unknown">–</span>}</div>
       <p className="mt-2 text-xs text-muted">Across loaded competitions, oldest to newest. Shootout draws count as draws.</p>

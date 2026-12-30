@@ -51,6 +51,13 @@ try{
    const opener=p.locator('.club-standings tbody').getByRole('button',{name:/^View profile for Arsenal\b/});
    await opener.click();
    const profile=p.getByRole('dialog',{name:/^Club profile:/});await profile.waitFor();
+   const reputation=profile.getByRole('region',{name:'Opening reputation estimate'});
+   await reputation.getByText('Domestic',{exact:true}).waitFor();
+   assert(await reputation.getByText('Worldwide',{exact:true}).isVisible());
+   assert.match(await reputation.innerText(),/2026-(01|07)-01 · (high|medium|low) confidence/);
+   assert.match(await reputation.innerText(),/Fixed opening reference/);
+   assert.equal(profileRequests.filter(url=>url.includes('/reputation/')).length,1);
+   await fits();
    const inspectMatch=async()=>{
      const trigger=profile.getByRole('button',{name:/^Match details/}).first();
      await trigger.click();
