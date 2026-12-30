@@ -55,6 +55,7 @@
   "EGY.Supercup": "cup",
   "FIFA.cwc": "cup",
   "FIFA.ic": "cup",
+  "FIJ.Supercup": "cup",
   "GHA.Cup": "cup",
   "GHA.Supercup": "cup",
   "HKG.Cup": "cup",
@@ -114,5 +115,8 @@
   "USA.Cup": "cup",
   "USA.USLCup": "cup",
   "VEN.Cup": "cup",
+  "VEN.SuperCup": "cup",
+  "VIE.Cup": "cup",
+  "VIE.Supercup": "cup",
   "WAL.SecondTierCup": "cup"
 }

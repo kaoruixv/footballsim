@@ -6,13 +6,18 @@ The [July 2025 FTF sporting regulations](https://www.ftf.org.tn/fr/wp-content/up
 
 Future fields use settled prior championships. A dated and validated competition packet can supply one group with the national cup winner followed by the losing finalist when the cup edition is unavailable. The finalist matters only in a double. Missing titleholders, missing playoff identities and duplicated entrants defer the unresolved edition.
 
-## Other regional evidence
+## National cups
 
-The CAF handoff in research/caf/160/cups/fields.csv records independently linked IDs for each dated field. The following holds apply to the cb7956da database.
+The [January and July archive intake](../caf-cups160/EVIDENCE.md) and the isolated CAF national-cup handoff supersede the earlier appearance-level holds for these stages. Club identities tied only to a published cup remain outside playable league membership. Dated declarations must pass the edition's field checks.
 
-- RSA. The January field has all 16 second-tier preliminary entrants. The round of 32 still awaited the [Western Cape qualifier on 18 January](https://plainsman.co.za/sport/2026-01-19-diedericks-strike-sends-vasco-into-nedbank-cup-round-of-32/). FC Cardinals lacks a verified stable ID. The edition ended in May, and the next eight SAFA nominations cannot be reconstructed from standings. MTN8 and the Carling Knockout already have dedicated builders.
-- TUN. The first national cup round has 55 of 97 registered identities at January. The published last 32 match only 29 IDs. The 31 May final closed that edition before the July start.
-- MAR. The 32 linked clubs in the April draw concern the earlier 2024–25 edition. The July playable catalogue has no Moroccan league pack. The dated draw cannot stand in for the next field.
-- NGA. The research ID crosswalk covers 37 of 74 entrants in January and 32 of 70 in July. Feeder and senior registrations remain distinct.
-- GHA. The January FA Cup already supplies the three absent lower-division IDs in ghanaCup.ts. The 2025–26 draw cannot be reused in July.
-- EGY. The 20-team July league is a different field from the 21-team January League Cup archive. A new draw and format are required. The 2026 Super Cup wildcard remained a [projection on 9 June](https://www.masrawy.com/sports/sports_news/details/2026/6/9/2999861).
+| Cup | January | July |
+|---|---|---|
+| [South Africa](../caf-cups160/RSA-JAN.md) | 2024–25 archive with administrative advancement, eight December qualifiers. Main draw pending. | 31 recorded main-stage games. Future fields require 16 current top-flight sides, eight second-tier qualifiers and eight provincial winners. |
+| [Nigeria](../caf-cups160/NGA-PRIOR.md) | 2025 archive from R32. 2026 state field pending. | 2026 R32 to semifinals with one walkover. Play the announced July 11 final. Conflicting R64 records remain excluded. |
+| [Tunisia](../caf-cups160/TUN.md) | 97 published preliminary entrants plus 16 Ligue I clubs, projected later byes and rounds. | Complete 31-match main-stage archive. Further editions require the new Ligue II and amateur nominations. |
+| [Morocco](../caf-cups160/MAR.md) | Prior completed 2023–24 archive. | Delayed 2024–25 cup from the published bracket with 15 last-32 scores and one outstanding tie. |
+| [Angola](../caf-cups160/ANG.md) | Completed 2024–25 national stage. | Adds the completed 2025–26 edition including six administrative decisions. |
+| [Tanzania](../caf-cups160/TAN.md) | Prior closed edition. December qualifier placeholders cannot seed the next draw. | Last 16 through semifinals preserved. Play the announced July 4 final under 2025–26. |
+| [Algeria, Egypt and Ghana](../caf-cups160/CAF-JULY-ARCHIVES.md) | Existing opening builders. | 125 historical results in the three 2025–26 main brackets. |
+
+CAF Confederation Cup sporting access now checks Tunisia at both anchors and South Africa in July alongside Algeria, Egypt and Ghana. The opening route needs the exact settled knockout field before July 1. Later South African and Tunisian fields require the dated admissions used by their builders. Licence exclusions, missing decisions and Champions League overlaps can block a nomination. Nigeria's partial bracket, the delayed Moroccan and Tanzanian editions, and Angolan administrative awards receive no automatic ticket. A fallback needs federation confirmation. Cup-only registration is distinct from continental licensing.

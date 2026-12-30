@@ -4,6 +4,7 @@ import {westAsiaEntries,singaporeOpening} from './westAsia160'
 import {italianReservations} from './italianSerieCCup'
 import {welshEntries,welshDates} from './welshSecondTier'
 import {singaporeEntries} from './singapore160'
+import {vietnamOpening} from './vietnamCups'
 import {southeastEntries,southeastDates} from './southeast160'
 import {africa160Entries} from './africa160'
 import {hammersAcademy} from './nationalLeagueCup'
@@ -30,6 +31,11 @@ export const originalRegistry:Record<string,Candidate>={
 }
 export const registryCompetitions:Record<string,Candidate>={
   ...originalRegistry,
+  'CYP.LowerCup':{title:'Cyprus Third Division and STOK Cup',calendar:'winter',from:['CYP.3','CYP.4'],category:'specialist'},
+  'VIE.Cup':{title:'Cúp Quốc gia',calendar:'winter',from:['VIE.1','VIE.2'],category:'national'},
+  'VIE.Supercup':{title:'Siêu cúp Quốc gia',calendar:'winter',from:['VIE.1','VIE.Cup'],category:'supercup'},
+  'FIJ.Supercup':{title:'Champion vs Champion',calendar:'summer',from:['FIJ.1'],category:'supercup'},
+  'VEN.SuperCup':{title:'Supercopa de Venezuela',calendar:'summer',from:['VEN.1','VEN.Cup'],category:'supercup'},
   ...europeanLeagueCups,
   ...europeanShields,
   ...africa160Entries,
@@ -56,7 +62,7 @@ export type RegistryOpening={knownBy:string;start:string;season:string;sources:s
   matches?: (Pairing&Partial<Pick<Fixture,'date'|'stage'>>)[];groups?:string[][];academies?:{id:string;parent:string;name:string}[]}
 const datedOpenings:Record<string,RegistryOpening>={
   ...opening as Record<string,RegistryOpening>,
-  'SGP.Cup':singaporeOpening,'QAT.Cup':qatarOpening,'UAE.Cup':emiratesOpening,'BRA.Cup':brazilOpening
+  'VIE.Cup':vietnamOpening,'SGP.Cup':singaporeOpening,'QAT.Cup':qatarOpening,'UAE.Cup':emiratesOpening,'BRA.Cup':brazilOpening
 }
 export function registryOpening(code:string,start:Start,label?:string):RegistryOpening|undefined{
   const key=code==='POR.LeagueCup'?code+(start==='2026-01-01'?'-JAN':'-JUL'):code
@@ -67,6 +73,8 @@ function registryAvailable(code:string,start?:Start){
   if(Object.hasOwn(southeastEntries,code))return start!=='2026-07-01'
   if(code==='ENG.NationalLeagueCup')return start!=='2026-07-01'
   if(code==='WAL.SecondTierCup')return start!=='2026-07-01'
+  if(code==='CYP.LowerCup'||code==='VIE.Cup')return start!=='2026-07-01'
+  if(code==='VEN.SuperCup'||code==='FIJ.Supercup')return start==='2026-07-01'
   if(code==='JOR.Cup'||code==='MAS.Cup'||code.startsWith('SGP.'))return start!=='2026-07-01'
   if(code==='TUN.Supercup')return start==='2026-07-01'
   if(code==='UAE.Cup'||code==='QAT.Cup')return start!=='2026-07-01'

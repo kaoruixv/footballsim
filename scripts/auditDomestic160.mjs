@@ -32,6 +32,8 @@ try{
     const all=[...index.competitions,...generatedEntries(start,true)]
     const ids=new Set(all.map(p=>p.competition))
     assert.equal(ids.size,all.length,start+' duplicate competition ID')
+    assert(!all.some(row=>row.competition==='ENG.FAVase'||row.competition.startsWith('ENG.10')||
+      row.competition.startsWith('ENG.')&&row.tier>=10),start+' English eligibility boundary')
     const rows=new Map(), codes=new Set()
     for(const {competition:code,tier} of all){
       if(federation.test(code)||!hasFormat(code,start))continue
@@ -74,6 +76,7 @@ try{
       const legacy=new Set(original.flatMap(row=>row.slice(3,7).join(' ').split(' ').filter(Boolean)))
       const missing=confirmed.map(c=>c.proposalId).filter(id=>!legacy.has(id))
       assert.equal(missing.length,37)
+      assert.equal(missing.filter(id=>!codes.has(id)).length,start===starts[0]?10:12)
       assert.deepEqual(original.flatMap(row=>row.at(-1).split(' ').filter(Boolean)).sort(),missing.slice().sort())
       assert.equal(legacy.size,start===starts[0]?105:101)
       assert.equal(original.filter(row=>uefa.has(row[0])).length,55)

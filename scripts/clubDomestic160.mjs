@@ -85,6 +85,77 @@ try {
         assert(done.champion&&done.complete&&done.clubs[done.champion],code)
         assert(!done.fixtures.some(f=>f.home===f.away||!f.score||f.date<start&&f.source!=='historical'),code)
         assert(!done.fixtures.some(f=>f.publishedDate&&f.date!==f.originalDate&&f.originalDate),code)
+        // Calendar order follows individual club availability. Bracket positions
+        // follow the match number regardless of rescheduling or same-day order.
+        const byStage=stage=>done.fixtures.filter(f=>f.stage===stage)
+          .sort((a,b)=>a.tie.localeCompare(b.tie,'en',{numeric:true})||a.leg-b.leg)
+        if(code==='CYP.LowerCup'){
+          assert.deepEqual(['R1','R16','QF','SF','final'].map(stage=>byStage(stage).length),[9,8,4,4,1])
+          assert.equal(Object.keys(done.clubs).length,25)
+          const past=byStage('R1')
+          assert(past.every(f=>f.source==='historical'&&f.date<'2026-01-01'))
+          assert.deepEqual(past.map(f=>[f.score.hg,f.score.ag]),[[0,1],[2,3],[0,2],[1,2],[1,3],[3,0],[4,0],[2,4],[3,1]])
+          assert.deepEqual(past[2].score.regulation,[0,0])
+          const round=byStage('R16')
+          assert.deepEqual([round[0].home,round[0].away],[past[3].winner,past[8].winner])
+          assert.deepEqual([round[4].home,round[4].away],[past[7].winner,past[2].winner])
+          const q=byStage('QF')
+          assert.deepEqual(q.flatMap(f=>[f.home,f.away]),[6,5,0,2,4,1,3,7].map(i=>round[i].winner))
+          assert([...round,...q].every(f=>f.publishedPairing&&!f.publishedDate))
+          for(const first of byStage('SF').filter(f=>f.leg===1)){
+            const back=byStage('SF').find(f=>f.firstLeg===first.id)
+            assert(back&&back.home===first.away&&back.away===first.home&&back.date>first.date)
+          }
+          assert.equal(byStage('SF').filter(f=>f.leg===2).length,2)
+          assert.equal(byStage('final')[0].neutral,true)
+          assert(!done.movements.some(m=>m.kind==='qualification'))
+        }
+        if(code==='VIE.Cup'){
+          assert.equal(done.fixtures.length,8)
+          assert.equal(Object.keys(done.clubs).length,9)
+          const [late]=done.fixtures
+          assert.equal(late.date,'2026-01-28')
+          assert(late.publishedPairing&&late.publishedDate)
+          assert(done.fixtures.every(f=>f.directKicks&&f.leg===1&&f.source==='simulated'))
+          const q=byStage('QF')
+          assert.equal(q.length,4)
+          assert(q.every(f=>f.publishedPairing&&!f.publishedDate))
+          assert.equal(q[3].away,late.winner)
+          const sf=byStage('SF')
+          assert.deepEqual(sf.flatMap(f=>[f.home,f.away]),q.map(f=>f.winner))
+          assert(!done.movements.some(m=>m.kind==='qualification'), 'AFF nomination cannot allocate an AFC slot')
+        }
+        if(code==='VIE.Supercup'){
+          const [game]=done.fixtures
+          assert.equal(done.fixtures.length,1)
+          if(start==='2026-01-01'){
+            assert.equal(game.source,'historical')
+            assert.equal(game.date,'2025-08-09')
+            assert.deepEqual([game.score.hg,game.score.ag],[2,3])
+            assert.equal(done.champion,game.away)
+          }else{
+            assert.equal(game.source,'simulated')
+            assert(!game.publishedDate&&game.date>=start)
+            assert(game.directKicks)
+            assert.deepEqual([done.clubs[game.home].name,done.clubs[game.away].name],['Cong An Ha Noi FC','Cong An Ho Chi Minh City'])
+          }
+        }
+        if(code==='FIJ.Supercup'){
+          const [first,second]=done.fixtures
+          assert.equal(done.fixtures.length,2)
+          assert.equal(second.firstLeg,first.id)
+          assert.equal(done.champion,first.home)
+          assert.equal(second.away,first.home)
+          assert.equal(second.winner,done.champion)
+          assert.deepEqual(done.fixtures.map(f=>[f.date,f.score.hg,f.score.ag,f.source]),[
+            ['2026-02-08',1,0,'historical'],['2026-02-14',0,0,'historical']])
+        }
+        if(code==='VEN.SuperCup'){
+          assert.equal(done.fixtures.length,0)
+          assert.equal(done.clubs[done.champion].name,'Universidad Central')
+          assert.deepEqual(Object.keys(done.clubs),[done.champion])
+          assert.equal(done.movements.length,0)
+        }
         if(code==='ENG.FATrophy'){
           assert.equal(done.fixtures.length,start==='2026-01-01'?31:335)
           assert.equal(new Set(done.fixtures.flatMap(f=>[f.home,f.away])).size,done.fixtures.length+1)
@@ -157,6 +228,23 @@ try {
         console.log('PASS',start,code,done.fixtures.length)
       }catch(err){console.error('FAIL',start,code,err.stack?.split('\n').slice(0,4));process.exitCode=1}
     }
+    const additions=start==='2026-01-01'?['CYP.LowerCup','VIE.Cup','VIE.Supercup']:['VIE.Supercup','FIJ.Supercup','VEN.SuperCup']
+    const rolled=await resume(additions)
+    for(const code of additions){
+      const editions=rolled.editions.filter(e=>e.competition===code)
+      assert(editions.length>1,code+' missing rollover')
+      for(const cup of editions.slice(1)){
+        assert(!cup.fixtures.some(f=>f.source==='historical'),code+' archive leakage')
+        if(cup.deferred)assert(!cup.champion&&!cup.fixtures.length&&cup.warnings.length)
+      }
+    }
+    for(const cup of rolled.editions.filter(e=>e.competition==='VIE.Supercup'&&e.season>='2026-27'&&start==='2026-01-01')){
+      const edition=code=>rolled.editions.find(l=>l.competition===code&&Number(l.season.slice(0,4))+1===Number(cup.season.slice(0,4)))
+      const domestic=edition('VIE.Cup'),league=edition('VIE.1')
+      if(!domestic?.champion||!league?.champion||domestic.champion===league.champion)assert(cup.deferred)
+      else assert.deepEqual([cup.fixtures[0].home,cup.fixtures[0].away],[league.champion,domestic.champion])
+    }
+    console.log('REPLAY',start,additions.join(' '),'through July 2028')
     for(const code of ['ENG.FATrophy','ITA.SerieCCup','ISL.LeagueCupA','MEX.Supercup']){
       const resumed=await resume([code])
       const future=resumed.editions.filter(e=>e.competition===code&&e.season>=(code==='ISL.LeagueCupA'?'2027':'2026')&&e.complete)
