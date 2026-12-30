@@ -2,7 +2,7 @@ import {day, editionKey, warning, type Calendar} from './calendar'
 import {roundRobin, standings} from './formats'
 import {shuffle} from './match'
 import type {Edition, Row, Pack, Start, Options} from './types'
-import type {RegistryField} from './registryRules'
+import {knownRegistryField,type RegistryField} from './registryRules'
 
 type Editions = Map<string, Edition>
 
@@ -86,8 +86,11 @@ export function registerScottishB(packs:Pack[],options:Options):Options{
   for(const [key,rules] of Object.entries(options.regulations??{})){
     if(!key.startsWith('SCO.ChallengeCup/'))continue
     const packet=rules.registryField
-    if(!packet?.source?.trim()||!packet.knownBy||packet.knownBy>packs[0].start)continue
-    for(const id of packet.groups[1]??[])if(Object.hasOwn(challengeB,id))requested.add(id)
+    if(!knownRegistryField(packet,packs[0].start)||packet.groups.length!==2||
+      packet.groups.some(g=>g.length!==10)||new Set(packet.groups.flat()).size!==20)continue
+    const [guests,colts]=packet.groups
+    if(key==='SCO.ChallengeCup/2026-27'&&packs[0].start==='2026-07-01'&&guests.some(id=>!invited2026.has(id)))continue
+    for(const id of colts)if(Object.hasOwn(challengeB,id))requested.add(id)
   }
   if(!requested.size)return options
   const reserve=[...options.reserve??[]],parents={...options.reserveParents}

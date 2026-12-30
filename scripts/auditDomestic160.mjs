@@ -84,8 +84,8 @@ try{
       // The registry has one German umbrella proposal. Individual associations
       // retain separate editions. Leave the incomplete umbrella in the queue.
       const states=[...codes].filter(c=>c.startsWith('GER.StateCups.'))
-      assert.equal(states.length,start===starts[0]?1:21)
-      assert(states.includes('GER.StateCups.BER'))
+      assert.equal(states.length,start===starts[0]?3:21)
+      for(const region of ['BER','BAD','NDS'])assert(states.includes('GER.StateCups.'+region))
       assert.equal(codes.has('AUS.Cup'),start===starts[1])
       assert.equal(legacy.size,start===starts[0]?105:101)
       assert.equal(original.filter(row=>uefa.has(row[0])).length,55)

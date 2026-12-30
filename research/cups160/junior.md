@@ -6,6 +6,8 @@ The November draw lists Ballynure OB at home against the winner of a conditional
 
 The July archive keeps all 29 reported scores from round four with the rescheduled dates, reversed hosts, shootouts and actual winner. The ledger lacks a result in the Mountfield v Kilrea United and subsequent Connor path. No fictional wins were inserted to complete that path. The recorded semifinals supply the next field. Later editions require 16 identified ties. Home draw through the quarterfinals, neutral last four, 90 minutes plus two periods of ten minutes then kicks. The eight reserve/development links with known senior IDs have independent entrants. The Rosario YC II registration is a distinct second team. The guest prior uses the existing intermediate field's 1019 estimate. Recorded results take precedence over estimates.
 
+**1.6.1 evidence needed.** The [third-round notice](https://www.irishfa.com/news/2025/october/fonacab-craig-stanfield-junior-cup-third-round-draw) and fourth-round notice both preserve the conditional route. A dated association decision, third-round return or club notice naming the fourth-round qualifier by the end of December would resolve it. The January 17 score and January fifth-round publication fall outside the opening.
+
 | Draw slot | January field |
 |---|---|
 | 1 | Ballynure OB v third-round qualifier |

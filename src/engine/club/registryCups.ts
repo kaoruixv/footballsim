@@ -32,7 +32,7 @@ import {roundRobin,standings} from './formats'
 import {shuffle} from './match'
 import {startCupHistory} from './europeanCupHistory'
 import {cupDefinition} from './cups'
-import {registryCompetitions,registryOpening,type RegistryField} from './registryRules'
+import {registryCompetitions,registryOpening,knownRegistryField,type RegistryField} from './registryRules'
 import type {Edition,Pack,Pairing,Ranking} from './types'
 
 type Editions=Map<string,Edition>
@@ -52,9 +52,7 @@ function recordRound(cal:Calendar,e:Edition,stage:string,field:Pairing[],dates:s
 function finish(e:Edition,winner?:string){if(winner){e.champion=winner;e.complete=true}return e}
 function fieldInput(cal:Calendar,e:Edition):RegistryField|undefined{
   const value=cal.regulation(e.competition,e.season)?.registryField
-  if(!value?.source?.trim()||!/^\d{4}-\d{2}-\d{2}$/.test(value.knownBy)||value.knownBy>cal.input.start)return undefined
-  const known=new Date(value.knownBy+'T00:00:00Z')
-  if(!Number.isFinite(+known)||known.toISOString().slice(0,10)!==value.knownBy)return undefined
+  if(!knownRegistryField(value,cal.input.start))return undefined
   if(!valid(cal,value.groups.flat()))return undefined
   return value
 }

@@ -110,19 +110,40 @@ try {
           assert.equal(Object.keys(league.clubs).length,50)
           assert.equal(new Set(colts.map(id=>accepted.options.reserveParents[id])).size,10)
           assert(league.fixtures.length===120)
-          assert(packet('2026-07-16').editions.find(l=>l.competition===code&&l.season===season).deferred)
-          assert(packet('2026-06-30',guests.slice(1)).editions.find(l=>l.competition===code&&l.season===season).deferred)
+          for(const rejected of [packet('2026-07-16'),packet('2026-02-29'),packet('2026-06-30',guests.slice(1)),
+            packet('2026-06-30',[guests[1],...guests.slice(1)])]){
+            assert(rejected.editions.find(l=>l.competition===code&&l.season===season).deferred)
+            assert(!rejected.options.reserve?.some(c=>colts.includes(c.id)))
+            for(const id of colts)assert.equal(rejected.options.reserveParents?.[id],s.options.reserveParents?.[id])
+          }
           clubEngine.validate(JSON.parse(JSON.stringify(accepted)),start,accepted.settings)
         }
         if(code.startsWith('GER.StateCups.')){
           const previous=listed.find(l=>l.season==='2025-26')
           if(start==='2026-01-01'){
-            assert.equal(code,'GER.StateCups.BER')
+            assert(['GER.StateCups.BER','GER.StateCups.NDS','GER.StateCups.BAD'].includes(code))
+            const fixed=code==='GER.StateCups.NDS'
+            assert.equal(Object.keys(previous.clubs).length,4)
+            assert.equal(new Set(previous.fixtures.flatMap(f=>[f.home,f.away])).size,4)
+            assert(previous.fixtures.every(f=>f.deciding&&!f.directKicks&&!f.neutral))
+            if(fixed){
+              assert(previous.fixtures.every(f=>f.date==='2026-04-06'))
+              assert(Object.keys(previous.clubs).every(id=>id.startsWith('r3-GER.5-')))
+            }
+            if(code==='GER.StateCups.BAD'){
+              const [first,second]=previous.fixtures
+              const name=id=>previous.clubs[id].name
+              assert.deepEqual([name(first.home),name(first.away),name(second.home),name(second.away)],
+                ['SV Sandhausen','VfR Mannheim','1. FC Bruchsal','SV Waldhof Mannheim'])
+              assert.equal(previous.clubs[second.home].elo,null)
+            }
             assert.equal(previous.fixtures.length,2)
-            assert(previous.fixtures.every(f=>f.publishedPairing&&!f.publishedDate&&!f.score))
+            assert(previous.fixtures.every(f=>f.publishedPairing&&!!f.publishedDate===fixed&&!f.score))
             const won=finish(s,code,season)
             assert.equal(won.fixtures.length,3)
-            assert(won.fixtures.at(-1).neutral)
+            const last=won.fixtures.at(-1)
+            assert(last.neutral&&!last.directKicks)
+            assert.deepEqual(new Set([last.home,last.away]),new Set(won.fixtures.slice(0,2).map(f=>f.winner)))
           }else{
             assert.equal(listed.length,2)
             assert(previous.complete&&previous.champion&&previous.fixtures.length===1)

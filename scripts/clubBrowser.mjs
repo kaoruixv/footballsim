@@ -70,7 +70,7 @@ try {
         for(const code of ['MAR.Cup','TAN.Cup','VIE.Supercup','HUN.AmateurCup','MLT.NationalCup','QAT.QatarCup','ESP.FederacionCup','BIH.Supercup','KOS.Supercup',...(start==='2026-01-01'?['HKG.LeagueCup','MAS.Supercup']:[])])assert(catalogue.includes(code),code);
         if(start==='2026-07-01')assert(!catalogue.includes('MAR.1')&&!catalogue.includes('TAN.1'));
         for(const code of ['ENG.FAVase','NIR.JuniorCup','GER.StateCups.BER','FIN.RegionsCup','FIN.RootsCup'])assert(catalogue.includes(code),code)
-        assert.equal(catalogue.filter(c=>c.startsWith('GER.StateCups.')).length,start==='2026-07-01'?21:1)
+        assert.equal(catalogue.filter(c=>c.startsWith('GER.StateCups.')).length,start==='2026-07-01'?21:3)
         assert.equal(catalogue.includes('AUS.Cup'),start==='2026-07-01');
         assert(!catalogue.some(code=>code.startsWith('ENG.10')));
         assert.equal(new Set(catalogue).size,count,'Competitive catalogue must not duplicate stable IDs');

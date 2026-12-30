@@ -6,10 +6,10 @@ The audit joins all 99 associations with playable league or cup packs. A row is 
 
 | Opening | Associations | National | League | Super | Specialist | Domestic cup IDs | Entire catalogue |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| January | 92 | 84 | 15 | 53 | 19 | 171 | 540 |
+| January | 92 | 84 | 15 | 53 | 21 | 173 | 542 |
 | July | 93 | 80 | 12 | 53 | 38 | 183 | 468 |
 
-94 distinct additions across the two starts. January adds 66 and July adds 82 relative to each opening. These counts include completed archives. [Follow-up verification and remaining fields](review.md). The July Tunisian Super Cup reuses the January archive ID. The calendar retains January’s historical champion and score. Opening checks preserve completed fixtures, play eligible fields to a winner and stop at missing admission decisions. Registry tests check the 17 January and ten July interim holds separately from the CAF stage checks. Rollover depends on the competition.
+94 distinct additions across the two starts. January adds 68 and July adds 82 relative to each opening. These counts include completed archives. [Follow-up verification and remaining fields](review.md). The July Tunisian Super Cup reuses the January archive ID. The calendar retains January’s historical champion and score. Opening checks preserve completed fixtures, play eligible fields to a winner and stop at missing admission decisions. Registry tests check the 17 January and ten July interim holds separately from the CAF stage checks. Rollover depends on the competition.
 
 ## Evidence pins
 
@@ -25,14 +25,14 @@ Use publication dates, explicit carry-over and identity gates within the referen
 - National · `ANG.Cup`, `MAR.Cup`, `NGA.Cup`, `RSA.Cup`, `TAN.Cup`, `TUN.Cup`, `VIE.Cup`, `HKG.Cup`, `JOR.Cup`, `MAS.Cup`, `QAT.Cup`, `SGP.Cup`, `THA.Cup`, `UAE.Cup`
 - League · `HKG.LeagueCup`, `ISL.LeagueCupA`, `SCO.ChallengeCup`, `THA.LeagueCup`, `WAL.SecondTierCup`
 - Super · `NIR.CharityShield`, `BLR.Supercup`, `KAZ.Supercup`, `BIH.Supercup`, `KOS.Supercup`, `MAS.Supercup`, `ALB.Supercup`, `AND.Supercup`, `ARM.Supercup`, `BEL.Supercup`, `BRA.Supercup`, `BUL.Supercup`, `CYP.Supercup`, `EST.Supercup`, `GEO.Supercup`, `GIB.PepeReyes`, `GRE.Supercup`, `ISL.Supercup`, `ISR.Supercup`, `KOR.Supercup`, `LTU.Supercup`, `LVA.Supercup`, `MEX.Supercup`, `MLT.Supercup`, `POL.Supercup`, `POR.Supercup`, `ROU.Supercup`, `RUS.Supercup`, `SGP.Supercup`, `SMR.Supercup`, `TUR.Supercup`, `VIE.Supercup`
-- Specialist · `ENG.FAVase`, `NIR.JuniorCup`, `FIN.RegionsCup`, `FIN.RootsCup`, `GER.StateCups.BER`, `NIR.IntermediateCup`, `ESP.FederacionCup`, `MLT.NationalCup`, `HUN.AmateurCup`, `QAT.QatarCup`, `CYP.LowerCup`, `ENG.FATrophy`, `ENG.NationalLeagueCup`, `HKG.SeniorShield`, `ITA.SerieCCup`
+- Specialist · `ENG.FAVase`, `NIR.JuniorCup`, `FIN.RegionsCup`, `FIN.RootsCup`, `GER.StateCups.BER`, `GER.StateCups.BAD`, `GER.StateCups.NDS`, `NIR.IntermediateCup`, `ESP.FederacionCup`, `MLT.NationalCup`, `HUN.AmateurCup`, `QAT.QatarCup`, `CYP.LowerCup`, `ENG.FATrophy`, `ENG.NationalLeagueCup`, `HKG.SeniorShield`, `ITA.SerieCCup`
 
 ### July only
 
 - National · `AUS.Cup`, `BRA.Cup`, `CHN.Cup`
 - Super · `LUX.Supercup`, `CHN.Supercup`, `FIJ.Supercup`, `VEN.SuperCup`
 
-- Specialist · [`EST.SmallCup`](estonia.md) and 20 further German association final records.
+- Specialist · [`EST.SmallCup`](estonia.md) and 18 further German association final records.
 
 ## UEFA review
 

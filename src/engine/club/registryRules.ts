@@ -2,7 +2,7 @@
 // playable: runtime entries must have an explicit builder and data contract.
 import {westAsiaEntries,singaporeOpening} from './westAsia160'
 import {italianReservations} from './italianSerieCCup'
-import {stateEntries} from './germanStates160'
+import {stateAvailable,stateDates,stateEntries} from './germanStates160'
 import {finnishDates} from './finnish160'
 import {juniorDates} from './irishJunior160'
 import {australiaDates} from './australia160'
@@ -77,6 +77,12 @@ export const registryCompetitions:Record<string,Candidate>={
 }
 export const newDomesticCup=(code:string)=>Object.hasOwn(registryCompetitions,code)&&!Object.hasOwn(originalRegistry,code)
 export type RegistryField={source:string;knownBy:string;groups:string[][]}
+export function knownRegistryField(value:RegistryField|undefined,start:Start):value is RegistryField{
+  if(!value?.source?.trim()||!/^\d{4}-\d{2}-\d{2}$/.test(value.knownBy)||value.knownBy>start)return false
+  const known=new Date(value.knownBy+'T00:00:00Z')
+  if(!Number.isFinite(+known)||known.toISOString().slice(0,10)!==value.knownBy)return false
+  return Array.isArray(value.groups)&&value.groups.every(g=>Array.isArray(g)&&g.every(id=>typeof id==='string'))
+}
 export type RegistryOpening={knownBy:string;start:string;season:string;sources:string[];
   matches?: (Pairing&Partial<Pick<Fixture,'date'|'stage'>>)[];groups?:string[][];academies?:{id:string;parent:string;name:string}[]}
 const datedOpenings:Record<string,RegistryOpening>={
@@ -97,7 +103,7 @@ function registryAvailable(code:string,start?:Start){
   if(code==='JOR.Cup'||code==='MAS.Cup'||code==='MAS.Supercup'||code.startsWith('SGP.'))return start!=='2026-07-01'
   if(code==='TUN.Supercup')return start==='2026-07-01'
   if(code==='UAE.Cup'||code==='QAT.Cup')return start!=='2026-07-01'
-  if(Object.hasOwn(stateEntries,code))return code==='GER.StateCups.BER'||start==='2026-07-01'
+  if(Object.hasOwn(stateEntries,code))return stateAvailable(code,start)
   if(code==='AUS.Cup')return start==='2026-07-01'
   if(code==='BRA.Cup'||code.startsWith('CHN.'))return start!=='2026-01-01'
   return true
@@ -117,6 +123,7 @@ export function registryEntries(start:Start){
 // No date is reserved for a draw where only pairings or groups were published.
 export function registryReservations(start:Start,packs:Pack[],nativeNorway=false){
   return [
+    ...stateDates(start,packs.map(p=>p.competition)),
     ...finnishDates(start,packs.some(p=>p.competition==='FIN.RootsCup')),
     ...australiaDates(start,packs.some(p=>p.competition==='AUS.Cup')),
     ...juniorDates(start,packs.some(p=>p.competition==='NIR.JuniorCup')),

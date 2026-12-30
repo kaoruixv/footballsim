@@ -12,7 +12,7 @@ The original 37 now include 36 entries with a dedicated builder. [Northern Irela
 
 | Registry ID and evidence | Outstanding evidence |
 |---|---|
-| [GER.StateCups](https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/modus) | [Berlin and the 21 title records](runIn.md) now feed the July DFB field. Full prior rounds and new regional draws are still open. |
+| [GER.StateCups](https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/modus) | [Three January brackets and the 21 title records](runIn.md) now feed the July DFB field. Full prior rounds and new regional draws are still open. |
 
 ## Regional evidence
 

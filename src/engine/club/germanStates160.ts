@@ -30,31 +30,75 @@ const finals:Record<string,StateFinal>={
 }
 
 const berlin='GER.StateCups.BER'
-const january=[
-  {home:'r3-GER.5-SV%20Sparta%20Lichtenberg%201911',away:'82df7b112851aae81d52'},
-  {home:'3d5b6cd073fa20faa891',away:'a442179aca2ab52ef280'}
-]
+// The Niedersachsen entry follows the amateur bracket. The separate
+// 3. Liga and Regionalliga draw awards an independent national slot.
+type StateDraw={pairs:[string,string][];days:[string,string];fixed:boolean}
+const january:Record<string,StateDraw>={
+  [berlin]:{
+    pairs:[
+      ['r3-GER.5-SV%20Sparta%20Lichtenberg%201911','82df7b112851aae81d52'],
+      ['3d5b6cd073fa20faa891','a442179aca2ab52ef280']
+    ],
+    days:['2026-03-28','2026-03-29'],fixed:false
+  },
+  'GER.StateCups.BAD':{
+    pairs:[
+      ['ba71b7f5d086f4fc94de','r3-GER.5-VfR%20Mannheim'],
+      ['d435b57cc02689304858',finals['GER.StateCups.BAD'].away]
+    ],
+    days:['2026-03-18','2026-03-18'],fixed:false
+  },
+  'GER.StateCups.NDS':{
+    pairs:[
+      ['r3-GER.5-SV%20Wilhelmshaven',finals['GER.StateCups.NDS'].away],
+      [finals['GER.StateCups.NDS'].home,'r3-GER.5-1.FC%20Germania%20Egestorf-Langreder']
+    ],
+    days:['2026-04-06','2026-04-06'],fixed:true
+  }
+}
+
+export function stateAvailable(code:string,start?:Start){
+  return start==='2026-07-01'||Object.hasOwn(january,code)
+}
+
+export function stateDates(start:Start,codes:string[]){
+  if(start!=='2026-01-01')return []
+  return codes.flatMap(code=>{
+    const draw=january[code]
+    if(!draw?.fixed)return []
+    return draw.pairs.map(([home,away],i)=>({home,away,date:draw.days[i]}))
+  })
+}
+
 const guests:Record<string,string>={
   '6e7386cb06996ecfc50e':'SV Pastow',
 }
 
 export const stateEntries=Object.fromEntries(Object.entries(finals).map(([code,f])=>[code,{
-  title:'Landespokal · '+f.region,calendar:'winter' as const,category:'specialist' as const,
-  from:code===berlin?['GER.4.nord','GER.4.nordost']:['GER.3','GER.4.bayern','GER.4.nord','GER.4.nordost','GER.4.sudwest','GER.4.west']
+  title:code==='GER.StateCups.NDS'?'Niedersachsenpokal · Amateure':'Landespokal · '+f.region,calendar:'winter' as const,category:'specialist' as const,
+  from:code==='GER.StateCups.NDS'?['GER.4.nord']:
+    code==='GER.StateCups.BAD'?['GER.3','GER.4.nord','GER.4.sudwest']:
+    code===berlin?['GER.4.nord','GER.4.nordost']:['GER.3','GER.4.bayern','GER.4.nord','GER.4.nordost','GER.4.sudwest','GER.4.west']
 }]))
 
 export function stateGuests(code:string,start:Start):Record<string,Club>{
-  if(start!=='2026-07-01')return {}
+  if(start==='2026-01-01'){
+    if(code!=='GER.StateCups.BAD')return {}
+    // Standalone guest prior, drawn from the January southwest field floor.
+    const id='d435b57cc02689304858'
+    return {[id]:{id,name:'1. FC Bruchsal',association:'GER',elo:null,estimate:1154}}
+  }
   return Object.fromEntries([finals[code].home,finals[code].away].filter(id=>guests[id]).map(id=>
     [id,{id,name:guests[id],association:'GER',elo:null,estimate:1168}]))
 }
 
 export function stateFallback(code:string,start:Start):Club[]{
   const ids=code==='GER.Cup'?nationalDraw.map(t=>t.home):
-    start==='2026-01-01'?january.flatMap(t=>[t.home,t.away]):[finals[code].home,finals[code].away]
+    start==='2026-01-01'?january[code]?.pairs.flat()??[]:[finals[code].home,finals[code].away]
   const prefix='r3-GER.5-'
+  const estimate=start==='2026-07-01'?1168:code==='GER.StateCups.BAD'?1154:1129
   return ids.filter(id=>id.startsWith(prefix)).map(id=>({
-    id,name:decodeURIComponent(id.slice(prefix.length)),association:'GER',elo:null,estimate:start==='2026-01-01'?1129:1168
+    id,name:decodeURIComponent(id.slice(prefix.length)),association:'GER',elo:null,estimate
   }))
 }
 
@@ -77,16 +121,18 @@ export function stateCup(cal:Calendar,e:Edition,year:number){
     warning(e,'Final only. Association winner recorded for the following DFB-Pokal. Replacements and additional state nominations require separate admission decisions.')
     return e
   }
-  const ids=january.flatMap(t=>[t.home,t.away])
-  if(e.competition!==berlin||ids.some(id=>cal.clubs[id]?.association!=='GER'||cal.clubs[id].placeholder)){
+  const draw=january[e.competition]
+  const ids=draw?.pairs.flat()??[]
+  if(!draw||new Set(ids).size!==4||ids.some(id=>cal.clubs[id]?.association!=='GER'||cal.clubs[id].placeholder)){
     e.deferred=true
-    warning(e,'Berlin requires four registered semifinalists including the Oberliga roster.')
+    warning(e,'The association draw requires all four registered semifinalists.')
     return e
   }
   for(const id of ids)cal.add(e,id)
-  warning(e,'Published Berlin semifinal pairings. March weekend and May final projected. Extra time then penalties. DFB-Pokal qualification subject to eligibility.')
-  const matches=january.map((pair,i)=>cal.game(e,{...pair,stage:'SF',date:'2026-03-'+(28+i),leg:1,
-    tie:'SF.'+(i+1),deciding:true,publishedPairing:true}))
+  const timing=draw.fixed?'Announced Easter Monday ties.':'March dates projected inside the association window.'
+  warning(e,'Published semifinal draw. '+timing+' Extra time then penalties. DFB-Pokal entry subject to annual eligibility.')
+  const matches=draw.pairs.map(([home,away],i)=>cal.game(e,{home,away,stage:'SF',date:draw.days[i],leg:1,
+    tie:'SF.'+(i+1),deciding:true,publishedPairing:true,...(draw.fixed?{publishedDate:true as const}:{})},undefined,draw.fixed))
   if(matches.some(g=>!g.winner))return e
   const winner=cal.round(e,'final',[{home:matches[0].winner!,away:matches[1].winner!}],'2026-05-23',1,true)?.[0]
   if(winner){e.complete=true;e.champion=winner}
