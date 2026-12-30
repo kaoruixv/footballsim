@@ -16,6 +16,7 @@ try{
   const {create,apply,clubEngine}=await server.ssrLoadModule('/src/engine/club/index.ts')
   const {newResultPolicy}=await server.ssrLoadModule('/src/engine/club/leagueResults.ts')
   const {cupRecord,cupPairings,europeanCupResultCount}=await server.ssrLoadModule('/src/engine/club/europeanCupHistory.ts')
+  const {nationalDraw}=await server.ssrLoadModule('/src/engine/club/germanStates160.ts')
   let rows=0
   for(const [key,games] of Object.entries(combined)){
     const [code,season]=key.split('/')
@@ -55,9 +56,24 @@ try{
     const next=apply(state,{type:'advance',through})
     clubEngine.validate(JSON.parse(JSON.stringify(next)),anchor,settings)
     const edition=next.editions.find(e=>e.competition===code)
+    const dfb=code==='GER.Cup'&&anchor==='2026-07-01'&&packs.find(p=>p.competition===code)?.rules?.dfbJuneDraw===true
+    if(dfb){
+      const first=edition.fixtures.filter(f=>f.stage==='R64')
+      const pairs=games=>games.map(({date,home,away})=>date+'/'+home+'/'+away).sort()
+      assert.deepEqual(pairs(first),pairs(nationalDraw),'DFB published June draw remains complete')
+      const unknown=nationalDraw.filter(g=>g.date<cutoff&&!cupRecord(code,edition.season,'R64',g.home,g.away,policy)?.score)
+      assert.deepEqual(pairs(first.filter(f=>f.historicalUnknown)),pairs(unknown),'Only unsourced DFB first-round results remain unknown')
+      assert(first.every(f=>f.publishedPairing&&f.publishedDate))
+    }
     for(const f of edition.fixtures){
       if(f.date>=cutoff){
         assert(!f.score&&!f.winner,code+' future score '+f.date)
+        continue
+      }
+      if(dfb&&f.stage==='R64'&&f.historicalUnknown){
+        assert.equal(f.source,'scheduled')
+        assert(!cupRecord(code,edition.season,f.stage,f.home,f.away,policy)?.score)
+        assert(!f.score&&!f.winner)
         continue
       }
       if(policy==='europe-open-v2'&&f.historicalUnknown){
@@ -89,6 +105,14 @@ try{
     const edition=await replay(july,code,'2027-01-01')
     assert.equal(edition.fixtures.filter(f=>f.score).length,count,code)
   }
+  const julyDFB=await replay(july,'GER.Cup','2026-07-01')
+  assert.equal(julyDFB.fixtures.length,32)
+  assert(julyDFB.fixtures.every(f=>!f.score&&!f.winner&&!f.historicalUnknown))
+  const openingDFB=await replay(july,'GER.Cup','2026-09-03')
+  assert.equal(openingDFB.fixtures.length,32)
+  assert.equal(openingDFB.fixtures.filter(f=>f.score).length,25)
+  assert.equal(openingDFB.fixtures.filter(f=>f.historicalUnknown).length,7)
+  assert(!openingDFB.complete&&!openingDFB.champion)
   for(const [code,played] of [['ENG.FA',60],['ENG.EFL',88]]){
     const edition=await replay(jan,code,'2025-12-30')
     assert.equal(edition.fixtures.filter(f=>f.score).length,played)
@@ -106,7 +130,7 @@ try{
   assert(!sameDay.complete&&!sameDay.fixtures.at(-1).score)
   const legacy=await replay(jan,'ENG.FA','2026-01-01','results-2026-v1')
   assert(legacy.fixtures.every(f=>!f.score))
-  console.log('PASS',rows,'ledger scores, 40 cup editions, split two-leg tie, two 2025 starts, playable opening day and old-policy save replay')
+  console.log('PASS',rows,'ledger scores, 40 cup editions, DFB June draw and incomplete opening scores, split two-leg tie, two 2025 starts, playable opening day and old-policy save replay')
 }finally{
   globalThis.fetch=original
   await server.close()

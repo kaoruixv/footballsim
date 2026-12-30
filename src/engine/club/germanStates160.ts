@@ -1,5 +1,6 @@
 import type {Club,Edition,Start} from './types'
 import {shuffle} from './match'
+import {cupEntrants,cupPairings} from './europeanCupHistory'
 import {warning,editionKey,type Calendar} from './calendar'
 
 // One edition per Landesverband. Never draw teams across association
@@ -199,11 +200,27 @@ export function dfbCup(cal:Calendar,e:Edition,current:Map<string,Edition>){
   warning(e,'Official June 24 first round. Subsequent draws and dates projected. Association nominations and three extra places apply only to this edition.')
   const games=nationalDraw.map(({home,away,date},i)=>cal.game(e,{home,away,stage:'R64',date,tie:'R64.'+(i+1),leg:1,
     deciding:true,publishedPairing:true,publishedDate:true},undefined,true))
-  if(games.some(g=>!g.winner))return e
+  let alive:string[]
+  if(games.some(g=>!g.winner)){
+    // The June draw identifies every first-round pairing, while the score
+    // ledger is incomplete. A later, independently recorded complete R32
+    // draw can identify its entrants without manufacturing missing scores
+    // or filling in first-round winners. Only apply that evidence before a
+    // retrospective historical cutoff and when it agrees with every tie.
+    const cutoff=cal.cutoff
+    const policy=cal.input.options.resultPolicy
+    if(!cutoff||games.some(g=>g.date>=cutoff))return e
+    const next=cupEntrants(e.competition,e.season,'R32',cutoff,field,policy)?.slice(0,32)
+    if(!next||next.length!==32||!cupPairings(e.competition,e.season,'R32',cutoff,next,policy))return e
+    const confirmed=new Set(next)
+    if(confirmed.size!==32||games.some(g=>Number(confirmed.has(g.home))+Number(confirmed.has(g.away))!==1||
+      (g.winner&&!confirmed.has(g.winner))))return e
+    alive=next
+    warning(e,'Recorded second-round field retained; unsourced first-round scores and winners remain unknown.')
+  }else alive=games.map(g=>g.winner!)
   const pro=new Set(['GER.1','GER.2'].flatMap(c=>Object.keys(current.get(c)?.clubs??{})))
   // Only the July domestic field supplies professional status. The four
   // second-tier first-pot opponents are still licensed clubs in round two.
-  let alive=games.map(g=>g.winner!)
   for(const [stage,on] of [['R32','2026-10-27'],['R16','2026-12-01'],['QF','2027-02-03'],['SF','2027-04-14'],['final','2027-05-29']]){
     const draw=shuffle(alive.slice().sort(),cal.input.seed,editionKey(e)+'/'+stage)
     const field=stage==='R32'?[...draw.filter(id=>!pro.has(id)),...draw.filter(id=>pro.has(id))]:draw

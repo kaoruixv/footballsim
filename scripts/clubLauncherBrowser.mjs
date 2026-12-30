@@ -121,7 +121,8 @@ try {
       assert.equal(await p.locator('[aria-controls="competitions-ENG"] [title="England"]').count(),1)
       assert(await england.locator('.club-crest img').count()>0)
       assert.equal(await england.locator('.competition-pick .club-crest').count(),0)
-      const englishCups=['ENG.EFL','ENG.EFLTrophy','ENG.FA','ENG.FATrophy','ENG.Shield']
+      // FA Vase is now playable in January and archived in July; both catalogues expose it.
+      const englishCups=['ENG.EFL','ENG.EFLTrophy','ENG.FA','ENG.FATrophy','ENG.FAVase','ENG.Shield']
       if(date==='2026-01-01')englishCups.push('ENG.NationalLeagueCup')
       englishCups.sort()
       assert.deepEqual(order.slice(1,1+englishCups.length).sort(),englishCups)
