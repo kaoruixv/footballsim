@@ -20,10 +20,13 @@ export function formatVersionBadge(version: string): string {
 }
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
-  {version:CURRENT_APP_VERSION,date:'Dec 2026',title:'Flexible starts and expanded club competitions',highlights:[
+  {version:CURRENT_APP_VERSION,date:'Dec 2026',title:'Unified calendars, flexible starts and expanded competitions',highlights:[
+    {tag:'ENGINE',text:'National, club and combined timelines advance on dated calendars. Pre-simulated future results stay editable and do not affect live form or standings before their matchday.'},
     {tag:'ENGINE',text:'Choose a daily starting date between July 2025 and January 2027 for club or club + national timelines. Known scores before the starting day replay; unresolved scores remain unknown.'},
-    {tag:'ENGINE',text:'Expanded Russian third and fourth tiers, database-only regional feeders, and linked domestic promotion and cup paths.'},
-    {tag:'DATA',text:'Additional source-backed club crest and stadium records.'},
+    {tag:'ENGINE',text:'Expanded Russian third and fourth tiers, database-only regional feeders, domestic cups and linked promotion paths.'},
+    {tag:'DATA',text:'Dated global club reputation reference estimates, with confidence labels and no changes to simulation Elo.'},
+    {tag:'DATA',text:'Expanded sourced club crest and stadium records, distinguishing home grounds, historical references and reported match sites.'},
+    {tag:'FIX',text:'Reduced bulk startup and calendar projection work, and improved worker-side match updates and league movement displays.'},
   ]},
   {version:'1.5.3',date:'Dec 2026',title:'Pinned matchdays and timeline updates',highlights:[
     {tag:'ENGINE',text:'Warm shared-calendar updates transfer only changed data and reuse unchanged national calendar views. Preparation labels now identify the actual loading or worker stage.'},
