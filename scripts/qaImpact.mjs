@@ -12,7 +12,7 @@ export const coreChecks=[
   'elo-v8-replay-hash','elo-v9-selective-v9','combinedCalendarBrowser','combined-full',
   'international-browser','mobile','performance','full-save-browser'
 ];
-const clubCalendar=['temporal-club','temporal-club-effects','temporal-club-calendar','temporal-club-season','temporal-mixed-calendar'];
+const clubCalendar=['combined-date-parity','temporal-club','temporal-club-effects','temporal-club-calendar','temporal-club-season','temporal-mixed-calendar'];
 const impact={
   timeline:['temporal-readers','club-ui','clubLeagueBrowser','club-table-insights','entity-navigation','entity-navigation-browser','continental-views','playback-browser'],
   worker:['match-worker-protocol','match-worker-protocol-jan','temporal-engine','temporal-save',...clubCalendar,'temporal-readers','season-recovery','combined-feature-policies','national-replay','national-browser','timelines-browser','elo-save-archive','elo-v8-legacy-compat'],

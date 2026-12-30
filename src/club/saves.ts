@@ -72,6 +72,7 @@ export function validate(t:Timeline) {
     check(simulation.state.options.historicalCutoff===undefined||simulation.state.options.historicalCutoff===t.combinedStart,'Invalid club historical cutoff');
     const year=Number(t.date.slice(0,4));
     check(t.national.calendarYear===year && t.national.world?.currentYear===year,'National calendar is out of sync.');
+    check(t.national.world.nationalDate===undefined&&t.national.world.nationalCalendar===undefined,'Unexpected standalone national clock.');
     check(t.national.qualificationDrawPolicy===undefined||t.national.qualificationDrawPolicy==='seeded-v1','Unsupported national qualification policy.');
   } else check(!t.national,'Unexpected national calendar.');
   const keys = new Set(Object.keys(t.settings));

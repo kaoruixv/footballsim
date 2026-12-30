@@ -1,3 +1,4 @@
+import {selectEdition} from './calendarSelection';
 import type {SimSettings,TimelineState} from '../types';
 import {advanceCombinedNational,startCombinedNational,activeNationalFixtures} from './combinedNational';
 import {day} from './dateMath';
@@ -18,7 +19,8 @@ export function advanceDatedNational(world:TimelineState,to:string):TimelineStat
   if(!clock||!isCalendarDate(to)||to<clock.date||to>lastNationalDate)throw new Error('Choose a valid forward national calendar date.');
   if(to===clock.date)return world;
   const next=advanceCombinedNational({world,calendarYear:clock.calendarYear,qualificationDrawPolicy:'seeded-v1',historicalCutoff:clock.cutoff},clock.date,to);
-  return {...next.world,nationalCalendar:{...clock,date:to,calendarYear:next.calendarYear!}};
+  const selected=world.activeTournament?selectEdition(next.world,world.activeTournament.id,true):next.world;
+  return {...selected,nationalCalendar:{...clock,date:to,calendarYear:next.calendarYear!}};
 }
 // Stop before the next pending fixture. If today's fixture is already the
 // next one, move one day to realise it. Projected fixtures remain simulation.

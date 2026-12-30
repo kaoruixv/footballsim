@@ -37,6 +37,11 @@ try{
  assert.deepEqual(future.nations,active.nations);assert.equal(future.nationalCalendar.date,date);
  const historical=getAllTournamentMatches(t).find(m=>m.played);assert(historical);
  assert.throws(()=>simulateTimeline(active,{kind:'edit',id:historical.id,result:{score:[20,0]},regenerate:false}),/read-only/);
+ assert.throws(()=>simulateTimeline(active,{kind:'edit',id:historical.id,result:{score:[7,1]},regenerate:false,sharedCalendar:{date}}),/read-only/);
+ const early=clone(future);
+ const queued=getAllTournamentMatches(early.activeTournament).find(m=>m.id===fixture.id);
+ queued.fixtureDate=queued.predetermined.fixtureDate='2026-06-01';
+ assert.throws(()=>validateTimeline(early),/pre-start reservation/);
  const next='2026-07-03';const advanced=simulateTimeline(clone(future),{kind:'advance-date',date:next}).state;
  const scheduled=simulateTimeline(clone(future),{kind:'calendar',date:next}).state;
  assert.deepEqual(clone(scheduled),clone(advanced));
@@ -44,7 +49,8 @@ try{
  assert.throws(()=>validateTimeline({...advanced,nationalDate:next}),/calendar date/);
  validateTimeline(advanced);assert.equal(advanced.nationalCalendar.date,next);
  assert.deepEqual(clone(advanced),clone(advanceDatedNational(future,next)));
- const finished=[...advanced.ongoingTournaments,...advanced.tournaments].find(x=>x.id===t.id);
+ assert.equal(advanced.activeTournament?.id,t.id)
+ const finished=advanced.activeTournament;
  const realized=getAllTournamentMatches(finished).find(m=>m.id===fixture.id);
  assert(realized.played&&!realized.predetermined);assert.deepEqual([realized.homeScore,realized.awayScore],[reserved.predetermined.homeScore,reserved.predetermined.awayScore]);
  assert.throws(()=>simulateTimeline(advanced,{kind:'advance-date',date}),/valid forward/);

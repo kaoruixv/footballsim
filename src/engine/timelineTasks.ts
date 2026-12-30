@@ -30,11 +30,13 @@ export function simulateTimeline(input:TimelineState, job:Simulation):Outcome {
   let playedCount=0;
   let notice:string|undefined;
   let state:TimelineState;
+  // The worker may supply a shared cursor for an embedded national world.
+  // A standalone save already owns its date and protected opening cutoff.
   const clock:{date:string;cutoff?:string}|undefined=input.nationalCalendar??(input.nationalDate?{date:input.nationalDate}:undefined);
   if(job.kind==='advance-date'||input.nationalCalendar&&(job.kind==='advance'||job.kind==='skip')){
     state=advanceDatedNational(input,job.kind==='advance-date'?job.date:job.year+'-01-01');
   }else if(job.kind==='fixtures'){
-    const shared=job.sharedCalendar??clock;
+    const shared=clock??job.sharedCalendar;
     if(shared&&input.activeTournament?.historicalIncomplete)throw new Error('Incomplete historical fixtures are read-only.');
     const calendar:FixtureCommand['calendar']=shared?{
       through:'9998-12-31',
@@ -50,7 +52,7 @@ export function simulateTimeline(input:TimelineState, job:Simulation):Outcome {
       if(job.kind==='calendar')return advanceNationalCalendar(prev,job.date);
       if(job.kind==='edit'){
         const t=prev.activeTournament;
-        const shared=job.sharedCalendar??clock;
+        const shared=clock??job.sharedCalendar;
         if(shared&&t){
           const fixture=getAllTournamentMatches(t).find(m=>m.id===job.id);
           if(t.historicalIncomplete||fixture&&shared.cutoff&&nationalFixtureDate(t,fixture)<shared.cutoff)

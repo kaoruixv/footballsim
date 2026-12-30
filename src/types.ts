@@ -806,6 +806,8 @@ export interface TimelineState {
   currentYear: number;
   /** First unplayed day. Absent for independent tournaments and shared worlds. */
   nationalDate?: string;
+  // Position of the selected edition in a dated or combined calendar.
+  calendarSlot?: {id:string; index:number};
   lastDriftYear?: number;
   nations: Record<string, Nation>;
   events: GeopoliticalEvent[];

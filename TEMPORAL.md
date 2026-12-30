@@ -42,3 +42,9 @@ Use `simulateCompetition` for one league or cup, `simulateUefa` for the linked b
 For Current standings, trophies, coefficients and domestic awards, pass `effectiveClubState(state)` from `src/engine/club` to existing readers. For example, `domesticSeason(effectiveClubState(state), year)` returns live nominations and movements. The read model reuses recorded reports and applies the same format rules with future results withheld. It is cached per immutable snapshot and must never be saved or used as a command base. Form and squad history always follow the cursor. Only calendar advances and explicit season transitions move the date and open incoming fields.
 
 Run `npm run test:temporal` and `node scripts/clubSeason.mjs` for both boundary and rollover tests.
+
+## Dated national and combined replay
+
+A national world embedded in a combined save uses the outer club timeline's cursor. Standalone dated games use their own historical cutoff for both schedule and date controls. A command cannot replace that cutoff. Selecting a tournament on a dated or combined calendar records its original position in the optional `calendarSlot` field so that parking, saving and advancing preserve the order of simultaneous fixtures. Older saves without a slot keep the original append behavior.
+
+Run `node scripts/combinedDateParity.mjs` to compare standalone and combined national outcomes, direct and resumed advances, and a selected AFCON campaign. The check covers a November 2025 start before the January catalogue and a July 2026 start through July 2028.

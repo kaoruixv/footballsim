@@ -93,6 +93,7 @@ export const plan = [
   ["club-table-insights", "node", "scripts/clubTableInsights.mjs"],
   ["season-recovery", "node", "scripts/seasonRecovery.mjs"],
   ["combined-catalogue", "node", "scripts/combinedFullCatalogue.mjs"],
+  ["combined-date-parity", "node", "scripts/combinedDateParity.mjs"],
   ["calendar-integration", "node", "scripts/calendarIntegration.mjs"],
   ["national-calendar", "node", "scripts/nationalCalendar.mjs"],
   ["national-shared-session", "node", "scripts/combinedNationalSession.mjs"],

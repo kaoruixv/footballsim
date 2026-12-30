@@ -1,3 +1,4 @@
+import {parkSelection} from './calendarSelection';
 import {compareResults,isRealised} from './temporal';
 import {calendarProgress,type ReportProgress} from '../club/timelineProgress';
 import type {CompetitionType,Match,TimelineState,Tournament} from '../types';
@@ -173,8 +174,7 @@ export function advanceCombinedNational(state:CombinedNational,from:string,to:st
   const world=continueTimeline(state.world,initial=>withWorld(initial,()=>withLegacyQualificationDraws(state.qualificationDrawPolicy!=='seeded-v1',()=>{
     // The full national interface can leave a tournament selected. Park it
     // before the shared clock processes all pending competitions.
-    let next=initial.activeTournament?{...initial,activeTournament:null,
-      ongoingTournaments:[...initial.ongoingTournaments??[],initial.activeTournament]}:initial;
+    let next=parkSelection(initial);
     const expired=new WeakSet<Tournament>();
     let cursor=from;
     const targetYear=Number(to.slice(0,4));

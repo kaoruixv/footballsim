@@ -16,6 +16,7 @@ import {publishedPairing,publishedFixtureDate} from '../data/historical/combined
 export function changeNational(t:Timeline,world:TimelineState):Timeline {
   check(t.national,'Shared calendar unavailable.');
   check(world.currentYear===Number(t.date.slice(0,4)),'Advance the shared calendar rather than changing the national year independently.');
+  check(world.nationalDate===undefined&&world.nationalCalendar===undefined,'Unexpected standalone national clock.');
   validateTimeline(world);
   const editions=(s:TimelineState)=>[...s.tournaments,...s.ongoingTournaments??[],...s.activeTournament?[s.activeTournament]:[]];
   const before=new Map(editions(t.national.world).map(e=>[e.id,e]));

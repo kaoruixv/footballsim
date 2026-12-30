@@ -1,3 +1,4 @@
+import {parkSelection,selectEdition} from './engine/calendarSelection';
 import {NationalCalendar} from './components/NationalCalendar';
 import {nationalFixtureDate} from './engine/nationalFixtureDates';
 import {startDatedNational,nextDatedNationalEvent} from './engine/standaloneNational';
@@ -475,12 +476,7 @@ export default function App({useSession=useTimeline,shared}:AppProps={}) {
       const t = prev.activeTournament;
       if (!t) return prev;
       parkedName = t.name;
-      const others = (prev.ongoingTournaments ?? []).filter((o) => o.id !== t.id);
-      return {
-        ...prev,
-        activeTournament: null,
-        ongoingTournaments: [...others, t],
-      };
+      return parkSelection(prev);
     });
     if (parkedName) showToast(`Saved ${parkedName} progress to International Calendar`);
   };
@@ -491,15 +487,7 @@ export default function App({useSession=useTimeline,shared}:AppProps={}) {
       if (!target) return prev;
       if(prev.nationalCalendar&&target.historicalIncomplete){showToast('This historical competition has unresolved results and is read-only.');return prev;}
       showToast('Resumed '+target.name);
-      const remaining = (prev.ongoingTournaments ?? []).filter((o) => o.id !== tournamentId);
-      const parkedActive = prev.activeTournament
-        ? [...remaining.filter((o) => o.id !== prev.activeTournament!.id), prev.activeTournament]
-        : remaining;
-      return {
-        ...prev,
-        activeTournament: target,
-        ongoingTournaments: parkedActive,
-      };
+      return selectEdition(prev,target.id,!!(prev.nationalCalendar||shared));
     });
   };
 
@@ -514,12 +502,7 @@ export default function App({useSession=useTimeline,shared}:AppProps={}) {
       );
       if (existing) {
         if(prev.nationalCalendar&&existing.historicalIncomplete){showToast('This historical competition has unresolved results and is read-only.');return prev;}
-        const remaining = (prev.ongoingTournaments ?? []).filter((o) => o.id !== existing.id);
-        return {
-          ...prev,
-          activeTournament: existing,
-          ongoingTournaments: prev.activeTournament ? [...remaining, prev.activeTournament] : remaining,
-        };
+        return selectEdition(prev,existing.id,!!(prev.nationalCalendar||shared));
       }
       if(shared&&activity.type!=='CUSTOM'){
         showToast('Advance the shared calendar to open this competition.');

@@ -55,6 +55,7 @@ function drawMode(mode:string){
 
 export function validateTimeline(s:TimelineState,known:(t:Tournament)=>boolean=()=>false){
   check(object(s)&&text(s.scenarioId)&&text(s.scenarioName)&&year(s.currentYear),'scenario or year');
+  if(s.calendarSlot!==undefined)check(object(s.calendarSlot)&&text(s.calendarSlot.id)&&count(s.calendarSlot.index),'calendar selection');
   if(s.nationalDate!==undefined)check(s.nationalCalendar===undefined&&validNationalDate(s.nationalDate)&&s.nationalDate.startsWith(s.currentYear+'-'),'national calendar date');
   check((s.startYear==null||year(s.startYear))&&(s.lastDriftYear==null||year(s.lastDriftYear)),'start or drift year');
   if(s.nationalCalendar!==undefined){
@@ -150,6 +151,7 @@ export function validateTimeline(s:TimelineState,known:(t:Tournament)=>boolean=(
     if(m.predictionRevision!==undefined)check(queued&&count(m.predictionRevision)&&m.predictionRevision>0,'prediction revision '+m.id);
     if(queued!==undefined){
       const date=m.fixtureDate;
+      if(s.nationalCalendar&&date!==undefined)check(date>=s.nationalCalendar.cutoff,'pre-start reservation '+m.id);
       check(!m.played&&m.homeId&&m.awayId&&m.homeScore===null&&m.awayScore===null&&m.winnerId==null&&
         m.homePen==null&&m.awayPen==null&&m.tieWinnerId==null&&!m.stats&&!m.effects&&!m.workloadKey&&!m.replay&&!m.replayOf&&
         !m.goals?.length&&!m.cards?.length&&!m.eloDeltaHome&&!m.eloDeltaAway&&!m.ratingContext&&!m.kickoffDynamics&&
