@@ -76,6 +76,20 @@ try {
         const e=s.editions.find(e=>e.competition===code)
         assert(e,code)
         assert.equal(Boolean(e.deferred),holds[start].includes(code),code+' opening availability')
+        if(code==='BLR.Supercup'||code==='KAZ.Supercup'){
+          assert.equal(e.season,'2026')
+          assert.equal(e.fixtures.length,1)
+          const [tie]=e.fixtures
+          assert(tie.neutral&&tie.directKicks&&tie.publishedPairing)
+          assert.deepEqual([tie.home,tie.away],code==='BLR.Supercup'?
+            ['693c7f4a2efe13d7eadc','6def1fad34c7d101d5b6']:['f0d978648bc630d7c0b4','40e339f2d7fd7e09ea49'])
+          if(start==='2026-07-01'){
+            assert.equal(tie.source,'historical')
+            assert.equal(tie.date,'2026-02-28')
+            assert.deepEqual(tie.score,{hg:2,ag:2,kicks:[4,5]})
+            assert.equal(e.champion,tie.away)
+          }else assert(!tie.publishedDate&&!tie.score&&!e.complete)
+        }
         if(code==='KOS.Supercup'||code==='BIH.Supercup'){
           const bih=code==='BIH.Supercup'
           const past=s.editions.find(l=>l.competition===code&&l.season==='2025-26')
@@ -343,7 +357,7 @@ try {
       }catch(err){console.error('FAIL',start,code,err.stack?.split('\n').slice(0,4));process.exitCode=1}
     }
     const additions=start==='2026-01-01'?['CYP.LowerCup','VIE.Cup','VIE.Supercup']:['VIE.Supercup','FIJ.Supercup','VEN.SuperCup']
-    additions.push('BIH.Supercup','KOS.Supercup','ESP.FederacionCup','MLT.NationalCup','HUN.AmateurCup','QAT.QatarCup')
+    additions.push('BLR.Supercup','KAZ.Supercup','BIH.Supercup','KOS.Supercup','ESP.FederacionCup','MLT.NationalCup','HUN.AmateurCup','QAT.QatarCup')
     if(start==='2026-01-01')additions.push('HKG.LeagueCup','MAS.Supercup')
     const rolled=await resume(additions)
     for(const code of additions){
@@ -352,6 +366,16 @@ try {
       for(const cup of editions.slice(1)){
         assert(!cup.fixtures.some(f=>f.source==='historical'),code+' archive leakage')
         if(cup.deferred)assert(!cup.champion&&!cup.fixtures.length&&cup.warnings.length)
+      }
+    }
+    for(const host of ['BLR','KAZ']){
+      const champion=(id,label)=>rolled.editions.find(e=>e.competition===host+id&&e.season===label)?.champion
+      for(const cup of rolled.editions.filter(e=>e.competition===host+'.Supercup'&&e.season>'2026')){
+        const before=Number(cup.season)-1
+        const league=champion('.1',String(before))
+        const holder=champion('.Cup',host==='BLR'?(before-1)+'-'+String(before).slice(-2):String(before))
+        if(!league||!holder||league===holder)assert(cup.deferred)
+        else assert.deepEqual([cup.fixtures[0].home,cup.fixtures[0].away],[league,holder])
       }
     }
     const topFour=rolled.editions.find(e=>e.competition==='QAT.QatarCup'&&e.season==='2026-27')

@@ -2,7 +2,7 @@
 
 [Opening inventory](current.csv) · [Intake pins](README.md) · [CAF by stage](africa.md)
 
-The original 37 now include 30 implemented entries. [Spain](spain160.md), [Malta](northFollowup.md) and [Hungary](eastReview.md) close three of the last ten. [Bosnia and Kosovo](shieldFollowup.md) add two supercups outside that list. See the [western review](westReview.md), [Asian follow-up](regionalFollowup.md) and [Americas and CAF review](regionsReview.md). July still lacks Cyprus’s division packs and the English National League Cup invitations.
+The original 37 now include 30 implemented entries. [Spain](spain160.md), [Malta](northFollowup.md) and [Hungary](eastReview.md) close three of the last ten. [Bosnia, Kosovo, Belarus and Kazakhstan](shieldFollowup.md) add four supercups outside that list. See the [western review](westReview.md), [Asian follow-up](regionalFollowup.md) and [Americas and CAF review](regionsReview.md). July still lacks Cyprus’s division packs and the English National League Cup invitations.
 
 ## Cyprus
 

@@ -22,7 +22,9 @@ const shields:Record<string,Shield>={
   'AND.Supercup':{title:'Supercopa d’Andorra',on:'09-06',double:'defer',direct:true},
   'ARM.Supercup':{title:'Armenian Super Cup',on:'03-12',double:'cup-finalist',direct:true},
   'BEL.Supercup':{title:'Belgian Super Cup',on:'07-31',double:'cup-finalist',direct:true,home:true},
+  'BLR.Supercup':{title:'Суперкубок Беларуси',on:'02-28',double:'defer',direct:true,calendar:'summer'},
   'BIH.Supercup':{title:'Superkup Bosne i Hercegovine',on:'07-25',double:'defer',direct:true,home:true},
+  'KAZ.Supercup':{title:'Қазақстан Суперкубогы',on:'02-28',double:'defer',direct:true,calendar:'summer'},
   'KOS.Supercup':{title:'Superkupa e Kosovës',on:'01-24',double:'defer',direct:false},
   'BUL.Supercup':{title:'Supercup of Bulgaria',on:'02-03',double:'runner-up',direct:true},
   'CYP.Supercup':{title:'Cyprus Super Cup',on:'09-03',double:'cup-finalist',direct:true},
@@ -52,6 +54,8 @@ export const europeanShields=Object.fromEntries(Object.entries(shields).map(([co
 type Opening={start:Start,year:number,ids:string[],dates?:string[]}
 const jan='2026-01-01',jul='2026-07-01'
 const fields:Record<string,Opening[]>={
+  'BLR.Supercup':[{start:jan,year:2026,ids:['693c7f4a2efe13d7eadc','6def1fad34c7d101d5b6']}],
+  'KAZ.Supercup':[{start:jan,year:2026,ids:['f0d978648bc630d7c0b4','40e339f2d7fd7e09ea49']}],
   'BIH.Supercup':[
     {start:jan,year:2025,ids:['0e22e74bf8c66bdf4781', '28229599659b6ad2e7c4']},
     {start:jul,year:2026,ids:['94ea74269f3d5b8474fb', '0e22e74bf8c66bdf4781']}
@@ -193,6 +197,23 @@ export function europeanShield(cal:Calendar,p:Pack,year:number,_current:Editions
     warning(e,'Zrinjski and Sarajevo qualified. Postponement unresolved at the opening. Await a federation replacement date.')
     return e
   }
+  const eastern=code==='BLR.Supercup'||code==='KAZ.Supercup'
+  if(eastern&&year===2026&&cal.input.start===jul){
+    // Both 28 February finals ended 2–2. The cup holders won 5–4 on kicks.
+    const [home,away]=fields[code][0].ids
+    if([home,away].some(id=>!cal.clubs[id]||cal.clubs[id].placeholder)){
+      e.deferred=true
+      warning(e,'Prior Super Cup identities unresolved at this start.')
+      return e
+    }
+    cal.add(e,home)
+    cal.add(e,away)
+    cal.game(e,{home,away,stage:'final',leg:1,tie:'final.1',deciding:true,neutral:true,directKicks:true,
+      date:'2026-02-28',score:{hg:2,ag:2,kicks:[4,5]},winner:away,source:'historical',publishedDate:true,publishedPairing:true},undefined,true)
+    e.champion=away
+    e.complete=true
+    return e
+  }
   if(date<cal.input.start){
     e.deferred=true
     warning(e,'Earlier edition closed at this start. No historical trophy inferred.')
@@ -201,9 +222,9 @@ export function europeanShield(cal:Calendar,p:Pack,year:number,_current:Editions
   let field=opening?.ids
   if(!field){
     const league=prior.get(leagueCode)
-    // Estonia's spring opener draws from the last finished winter cup,
+    // Spring openers in Estonia and Belarus draw from the last finished winter cup,
     // not the later final of the edition in progress.
-    const cup=code==='EST.Supercup'
+    const cup=code==='EST.Supercup'||code==='BLR.Supercup'
       ? cal.editions.find(c=>c.competition===cupCode&&c.season===season(year-2))
       : prior.get(cupCode)
     if(league?.complete&&league.champion&&cup?.complete&&cup.champion){
@@ -224,6 +245,7 @@ export function europeanShield(cal:Calendar,p:Pack,year:number,_current:Editions
     warning(e,'Requires verified titleholders, eligible replacement and stable entrant IDs. No substitute selected.')
     return e
   }
+  if(eastern)warning(e,'Provisional neutral ground and direct penalties. A double awaits an approved replacement rule.')
   if(kosovo)warning(e,'January 2026 notice specified Antalya for that edition only. Single neutral match. Prior FFK extra-time procedure, penalties projected if still level.')
   if(bosnia)warning(e,'League champion hosting. Direct penalties after 90 under the previous played format. A double awaits federation approval.')
   if(!opening?.dates)warning(e,opening?'Verified qualifiers. Match dates projected.':'Provisional edition. Prior league and cup outcomes determine entrants. Dates projected.')
