@@ -10,6 +10,7 @@ export const southeastEntries={
   'THA.Cup':{title:'Chang FA Cup',calendar:'winter' as const,from:['THA.1','THA.2'],category:'national' as const},
   'THA.LeagueCup':{title:'Muang Thai Cup',calendar:'winter' as const,from:['THA.1','THA.2'],category:'league-cup' as const},
   'HKG.Cup':{title:'Hong Kong FA Cup',calendar:'winter' as const,from:['HKG.1'],category:'national' as const},
+  'HKG.LeagueCup':{title:'Hong Kong League Cup',calendar:'winter' as const,from:['HKG.1'],category:'league-cup' as const},
   'HKG.SeniorShield':{title:'Hong Kong Senior Shield',calendar:'winter' as const,from:['HKG.1'],category:'specialist' as const}
 }
 
@@ -144,6 +145,56 @@ const hongKongQuarters=[
 ]
 const unresolved=['cc355022df7c80e3adc1','f5e9c48915c62d60896e','a9fc116eace823a52706','106d0e0f68eba26775dd']
 
+// HKFA Articles 5 and 9–10. All ten entrants, no reserve substitutions.
+const leagueCupClubs=[
+  'a9fc116eace823a52706', // Tai Po FC
+  'cc355022df7c80e3adc1', // Eastern
+  '6ff80b730316f9f22f45', // Southern
+  'f5e9c48915c62d60896e', // Eastern District
+  '106d0e0f68eba26775dd', // Kitchee
+  '4f6f16d3d1d732427451', // Rangers
+  '38ed3190c507ed42931d', // Kowloon City
+  '618dfb1208b13473a3fa', // HKFC
+  'b2e2e7cdd18fc15991c7', // North District
+  '6924c1fe7072496477a7', // Lee Man
+]
+function hongKongLeagueCup(cal:Calendar,e:Edition,year:number,current:Editions){
+  const first=year===2025
+  const field=Object.keys(current.get('HKG.1')?.clubs??{})
+  if(!eligible(cal,field,'HKG',10)||first&&leagueCupClubs.some(id=>!field.includes(id)))
+    return defer(e,'Requires the ten admitted Premier League clubs. Invitation or membership change needs a verified field.')
+  for(const id of field)cal.add(e,id)
+  let four:string[]
+  if(first){
+    const games=[
+      ['2025-09-06',0,1,3,1],['2025-10-04',2,3,1,4],
+      ['2025-10-11',4,5,3,0],['2025-10-12',6,3,2,1],
+      ['2025-11-15',7,0,0,3],['2025-11-16',8,9,1,2]
+    ] as const
+    const winners=games.map(([date,a,b,hg,ag],i)=>{
+      const home=leagueCupClubs[a],away=leagueCupClubs[b],stage=i<2?'R1':'QF'
+      return cal.game(e,{home,away,stage,date,tie:stage+'.'+(i<2?i+1:i-1),leg:1,deciding:true,
+        source:'historical',publishedDate:true,publishedPairing:true,winner:hg>ag?home:away,
+        score:{hg,ag,...(i===5?{regulation:[1,1] as [number,number]}:{})}},undefined,true).winner!
+    })
+    four=winners.slice(2)
+    warning(e,'Six HKFA results through November. Semifinal paths fixed by the opening draw. Match days and venues projected.')
+  }else{
+    warning(e,'Provisional single knockout for current Premier League members. Six projected byes. New invitations and field sizes require confirmation.')
+    const entrants=draw(cal,e,field,'R1')
+    const winners=cal.round(e,'R1',pairs(entrants.slice(0,4)),year+'-09-06',1,true)
+    if(!winners)return e
+    const quarters=cal.round(e,'QF',pairs(draw(cal,e,[...winners,...entrants.slice(4)],'QF')),year+'-11-12',1,true)
+    if(!quarters)return e
+    four=quarters
+  }
+  const ties=first?[{home:four[3],away:four[2]},{home:four[0],away:four[1]}]:pairs(draw(cal,e,four,'SF'))
+  const next=year+1
+  const finalists=first?published(cal,e,ties,'SF',[next+'-03-11',next+'-03-18'],false):
+    cal.round(e,'SF',ties,next+'-03-11',1,true)
+  return finalists?final(cal,e,finalists,next+'-04-08'):e
+}
+
 function hongKongKnockout(cal:Calendar,e:Edition,year:number,current:Editions,prior:Editions){
   const league=Object.keys(current.get('HKG.1')?.clubs??{})
   const opening=year===2025
@@ -189,5 +240,6 @@ function hongKongKnockout(cal:Calendar,e:Edition,year:number,current:Editions,pr
 export function southeastCup(cal:Calendar,e:Edition,year:number,current:Editions,prior:Editions,declared?:RegistryField):Edition{
   if(cal.input.start!=='2026-01-01')return defer(e,'January competition packet required.')
   if(e.competition.startsWith('THA.'))return thailand(cal,e,year,current,declared)
+  if(e.competition==='HKG.LeagueCup')return hongKongLeagueCup(cal,e,year,current)
   return hongKongKnockout(cal,e,year,current,prior)
 }

@@ -15,6 +15,8 @@ import {cupEntries} from '../engine/club'
 import {afcCupEntries} from '../engine/club/cups'
 import {cafCupEntries} from '../engine/club/specialCups'
 import {malaysiaEntrants} from '../engine/club/malaysiaCup'
+import {federationGuests} from '../engine/club/spanishFederation160'
+import {amateurArchiveClubs} from '../engine/club/amateurFinals160'
 import {thaiCupEntrants} from '../engine/club/southeast160'
 import {registryEntries} from '../engine/club/registryRules'
 import {cups,season,continental} from '../engine/club/global/catalogue'
@@ -64,11 +66,12 @@ function generatedCup(start:Start, code:string):Pack | undefined {
   if (!entry) return;
   const {competition,season,title,tier,status}=entry;
   const clubs:Record<string,Club>=isCafNational160(code,start)?cafNational160Clubs(code,start):
+    code==='ESP.FederacionCup'?federationGuests(start):
     code===ghanaCupCode?structuredClone(ghanaCupAmateurs):
     code===algeriaCupCode?structuredClone(algeriaCupClubs):
     code==='KOR.Cup'?koreanCupAmateurs():
     code==='MAS.Cup'?malaysiaEntrants():
-    code==='THA.Cup'||code==='THA.LeagueCup'?thaiCupEntrants(code==='THA.LeagueCup'):{};
+    code==='THA.Cup'||code==='THA.LeagueCup'?thaiCupEntrants(code==='THA.LeagueCup'):amateurArchiveClubs(code,start);
   return {competition,season,title,tier,status,start,releaseReady:false,
     source:'simulation',rules:{},clubs,results:[],estimates:Object.fromEntries(Object.values(clubs).filter(c=>c.estimate!==undefined).map(c=>[c.id,c.estimate!])),details:[]};
 }
@@ -133,7 +136,7 @@ export function validatePack(p:Pack, start:Start, code:string) {
     const expected=generatedCup(start,code);
     check(expected?.season===p.season && p.source==='simulation' && !p.results.length && !p.ties?.length && !p.standings &&
       Object.keys(p.clubs).length===Object.keys(expected.clubs).length &&
-      (code!==ghanaCupCode&&code!==algeriaCupCode&&code!=='MAS.Cup'&&code!=='THA.Cup'&&code!=='THA.LeagueCup'||JSON.stringify(p.clubs)===JSON.stringify(expected.clubs)) &&
+      (code!=='HUN.AmateurCup'&&code!=='MLT.NationalCup'&&code!=='ESP.FederacionCup'&&code!==ghanaCupCode&&code!==algeriaCupCode&&code!=='MAS.Cup'&&code!=='THA.Cup'&&code!=='THA.LeagueCup'||JSON.stringify(p.clubs)===JSON.stringify(expected.clubs)) &&
       Object.entries(p.clubs).every(([id,c])=>expected.clubs[id]?.name===c.name&&expected.clubs[id]?.association===c.association&&c.elo===null&&p.estimates[id]===expected.estimates[id]));
   }
   if(isGlobal(code)){

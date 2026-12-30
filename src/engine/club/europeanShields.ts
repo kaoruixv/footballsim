@@ -22,6 +22,8 @@ const shields:Record<string,Shield>={
   'AND.Supercup':{title:'Supercopa d’Andorra',on:'09-06',double:'defer',direct:true},
   'ARM.Supercup':{title:'Armenian Super Cup',on:'03-12',double:'cup-finalist',direct:true},
   'BEL.Supercup':{title:'Belgian Super Cup',on:'07-31',double:'cup-finalist',direct:true,home:true},
+  'BIH.Supercup':{title:'Superkup Bosne i Hercegovine',on:'07-25',double:'defer',direct:true,home:true},
+  'KOS.Supercup':{title:'Superkupa e Kosovës',on:'01-24',double:'defer',direct:false},
   'BUL.Supercup':{title:'Supercup of Bulgaria',on:'02-03',double:'runner-up',direct:true},
   'CYP.Supercup':{title:'Cyprus Super Cup',on:'09-03',double:'cup-finalist',direct:true},
   'EST.Supercup':{title:'Eesti Superkarikas',on:'02-21',double:'defer',direct:true,calendar:'summer'},
@@ -50,6 +52,14 @@ export const europeanShields=Object.fromEntries(Object.entries(shields).map(([co
 type Opening={start:Start,year:number,ids:string[],dates?:string[]}
 const jan='2026-01-01',jul='2026-07-01'
 const fields:Record<string,Opening[]>={
+  'BIH.Supercup':[
+    {start:jan,year:2025,ids:['0e22e74bf8c66bdf4781', '28229599659b6ad2e7c4']},
+    {start:jul,year:2026,ids:['94ea74269f3d5b8474fb', '0e22e74bf8c66bdf4781']}
+  ],
+  'KOS.Supercup':[
+    {start:jan,year:2025,ids:['276907df3b764d35853f', '905d3f27cc2ddfca0b77'],dates:['2026-01-25']},
+    {start:jul,year:2026,ids:['276907df3b764d35853f', '71426a54db5073beb655']}
+  ],
   'ALB.Supercup':[{start:jul,year:2026,ids:['b07bf07138f8c5fdbfcb','6ce2c2f186c6ccf01298']}],
   'AND.Supercup':[{start:jul,year:2026,ids:['82544556c9d4fd297149','b09dff4436d4cddef7fd']}],
   'ARM.Supercup':[
@@ -153,6 +163,23 @@ function georgianShield(cal:Calendar,e:Edition,year:number,prior:Editions){
 
 export function europeanShield(cal:Calendar,p:Pack,year:number,_current:Editions,prior:Editions,_entries:Set<string>){
   const code=p.competition,rule=shields[code]
+  const bosnia=code==='BIH.Supercup',kosovo=code==='KOS.Supercup'
+  if((bosnia||kosovo)&&cal.input.start===jul&&year===2026){
+    const archived=cal.open(code,p.title,season(2025),[])
+    const [home,away]=fields[code].find(f=>f.start===jan)!.ids
+    if([home,away].every(id=>cal.clubs[id]&&!cal.clubs[id].placeholder)){
+      cal.add(archived,home)
+      cal.add(archived,away)
+      cal.game(archived,{home,away,stage:'final',leg:1,tie:'final.1',deciding:true,neutral:kosovo,directKicks:bosnia,
+        date:bosnia?'2026-03-18':'2026-01-25',score:bosnia?{hg:0,ag:0,kicks:[4,1]}:{hg:2,ag:1},
+        winner:home,source:'historical',publishedDate:true,publishedPairing:true},undefined,true)
+      archived.champion=home
+      archived.complete=true
+    }else{
+      archived.deferred=true
+      warning(archived,'Prior Super Cup identities unresolved at this start.')
+    }
+  }
   const e=cal.open(code,p.title,rule.calendar?String(year):season(year),[])
   if(code==='GEO.Supercup')return georgianShield(cal,e,year,prior)
   const [leagueCode,cupCode]=europeanShields[code].from
@@ -160,6 +187,12 @@ export function europeanShield(cal:Calendar,p:Pack,year:number,_current:Editions
   const four=code==='TUR.Supercup'&&year<=2026
   const date=opening?.dates?.[0]??(code==='MLT.Supercup'&&year===2025?'2026-02-10':
     four?(year+1)+'-01-05':(rule.calendar||rule.on>='07-01'?year:year+1)+'-'+rule.on)
+  if(bosnia&&opening?.start===jan){
+    for(const id of opening.ids)if(cal.clubs[id])cal.add(e,id)
+    e.deferred=true
+    warning(e,'Zrinjski and Sarajevo qualified. Postponement unresolved at the opening. Await a federation replacement date.')
+    return e
+  }
   if(date<cal.input.start){
     e.deferred=true
     warning(e,'Earlier edition closed at this start. No historical trophy inferred.')
@@ -175,6 +208,13 @@ export function europeanShield(cal:Calendar,p:Pack,year:number,_current:Editions
       : prior.get(cupCode)
     if(league?.complete&&league.champion&&cup?.complete&&cup.champion){
       const ranked=[league.champion,...(league.table??[]).map(r=>r.club).filter(id=>id!==league.champion)]
+      if(kosovo&&league.champion===cup.champion){
+        cal.add(e,league.champion)
+        e.complete=true
+        e.champion=league.champion
+        warning(e,'Provisional Article 74 double. Champion receives the title without a replacement opponent or fixture.')
+        return e
+      }
       field=four?turkishSemis(ranked,cup.champion,finalOpponent(cup)??''):
         supercupField(ranked,cup.champion,rule.double,finalOpponent(cup))
     }
@@ -184,6 +224,8 @@ export function europeanShield(cal:Calendar,p:Pack,year:number,_current:Editions
     warning(e,'Requires verified titleholders, eligible replacement and stable entrant IDs. No substitute selected.')
     return e
   }
+  if(kosovo)warning(e,'January 2026 notice specified Antalya for that edition only. Single neutral match. Prior FFK extra-time procedure, penalties projected if still level.')
+  if(bosnia)warning(e,'League champion hosting. Direct penalties after 90 under the previous played format. A double awaits federation approval.')
   if(!opening?.dates)warning(e,opening?'Verified qualifiers. Match dates projected.':'Provisional edition. Prior league and cup outcomes determine entrants. Dates projected.')
   for(const id of field)cal.add(e,id)
   function play(home:string,away:string,stage:string,index:number,projected:string){

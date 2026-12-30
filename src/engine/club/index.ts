@@ -264,6 +264,10 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
     return rule && override ? {...rule,...override} : rule
   }
   const domestic = packs.filter(p => p.competition==='NZL.Cup' || cupRule(p.competition) || ['ENG.FA', 'ENG.EFL'].includes(p.competition))
+  // Build the Federation Cup before its same-season first-round recipient.
+  const feeder=domestic.findIndex(p=>p.competition==='ESP.FederacionCup')
+  const recipient=domestic.findIndex(p=>p.competition==='ESP.Cup')
+  if(recipient>=0&&feeder>recipient)domestic.splice(recipient,0,...domestic.splice(feeder,1))
   const opening = rulesFor(initialWinter)
   for(const p of packs)check(!opening[p.competition]?.feederOnly||settings[p.competition]==='database-only','CAF regional tiers are feeder only')
   const fields = new Map<string, string[]>()

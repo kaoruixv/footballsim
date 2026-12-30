@@ -1,5 +1,6 @@
 import {southRules,southEntries,southPack,names} from './southData'
 import data from './domesticExpansion.json'
+import rfef from './spanishFederation160.json'
 import nz from './newZealand.json'
 import russianB from './russianDivisionB.json'
 import brazil from './brazilFeeder.json'
@@ -81,7 +82,9 @@ export function expansionNote(code:string,start:Start){return fields[start][code
 
 // Only stable non-legacy IDs actually present in reviewed fields are admitted.
 const reviewedIds=new Set(Object.values(fields).flatMap(anchor=>Object.values(anchor).flatMap(f=>f.clubs.map(c=>c.id))))
-export function isExpansionClubId(id:string){return reviewedIds.has(id)}
+// The national Copa Federación ledger also contains exact regional IDs.
+// Only those reviewed keys are valid. No blanket prefix or league activation.
+export function isExpansionClubId(id:string){return reviewedIds.has(id)||Object.hasOwn(rfef.clubs,id)}
 
 export function mexicoOpening(start:Start){
   const f=fields[start]['MEX.1']

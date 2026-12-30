@@ -4,6 +4,37 @@ import {seniorEntrant} from './reserveRules'
 import type {Club,Edition} from './types'
 import type {RegistryField} from './registryRules'
 
+// LS01 simultaneously awarded the 2025/26 shield. The January league
+// pack starts with the return slate. Keep exactly one record of the opener.
+export function malaysiaShield(cal:Calendar,e:Edition,year:number,current:Map<string,Edition>){
+  const league=current.get('MAS.1')
+  const [home,,away]=seeded
+  if(year!==2025||cal.input.start!=='2026-01-01'||!league?.clubs[home]||!league.clubs[away]){
+    e.deferred=true
+    warning(e,'Requires the officially designated shared league opener and its tie procedure. Do not schedule a second meeting for the shield.')
+    return e
+  }
+  const date='2025-08-08'
+  const existing=league.fixtures.find(f=>f.home===home&&f.away===away&&f.date===date)
+  if(existing&&(existing.source!=='historical'||existing.score?.hg!==3||existing.score.ag!==0)){
+    e.deferred=true
+    warning(e,'The historical opening score requires reconciliation with Liga Super LS01.')
+    return e
+  }
+  if(existing){
+    cal.add(e,home)
+    cal.add(e,away)
+    warning(e,'Title settled by Liga Super LS01. See the league record for the shared match.')
+  }else{
+    cal.game(e,{home,away,stage:'final',date,leg:1,tie:'LS01',deciding:true,
+      score:{hg:3,ag:0},source:'historical',winner:home,publishedDate:true,publishedPairing:true},undefined,true)
+    warning(e,'MFL league opener LS01 also settled this title. The archive contains the only record of this match. The full opening table remains unresolved.')
+  }
+  e.complete=true
+  e.champion=home
+  return e
+}
+
 // MFL announced both pots on December 31. The January 2 draw is outside the opening.
 const seeded=[
   '536d77c19985f4c629e3', // Johor Darul Ta’zim FC

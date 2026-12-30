@@ -2,7 +2,7 @@
 
 [Opening inventory](current.csv) · [Intake pins](README.md) · [CAF by stage](africa.md)
 
-The four regional packets remain the base. The UEFA field ledger has no entrant rows for the eleven candidates below. The Cyprus draw and score archive supplied an independent match to all 25 January club IDs. The other ten remain outside both catalogues. July also lacks Cyprus’s division packs and the English National League Cup invitations.
+The original 37 now include 30 implemented entries. [Spain](spain160.md), [Malta](northFollowup.md) and [Hungary](eastReview.md) close three of the last ten. [Bosnia and Kosovo](shieldFollowup.md) add two supercups outside that list. See the [western review](westReview.md), [Asian follow-up](regionalFollowup.md) and [Americas and CAF review](regionsReview.md). July still lacks Cyprus’s division packs and the English National League Cup invitations.
 
 ## Cyprus
 
@@ -13,13 +13,10 @@ The four regional packets remain the base. The UEFA field ledger has no entrant 
 | Registry ID and evidence | Outstanding evidence |
 |---|---|
 | [ENG.FAVase](https://www.thefa.com/competitions/fa-vase/more/round-dates) | Separate Step 5–6 and exempt entrant IDs required. FA Trophy admissions exclude the Vase. English Tier 10 stays closed. |
-| [ESP.FederacionCup](https://rfef.es/sites/default/files/2025-12/5._Torneos_Federacion.pdf#page=23) | Missing territorial survivors, reserve exclusions and four Copa del Rey nominations with pass-down. |
 | [EST.SmallCup](https://jalgpall.ee/voistlused/uudised/kes-lahevad-vastamisi-vaikeste-karikavoistluste-veerandfinaalis-n26147?siteacc=events) | Incomplete lower-division entrants and opening tie ledger. A quarterfinal announcement is insufficient for the whole field. |
 | [FIN.RegionsCup](https://www-assets.palloliitto.fi/62562/1768387037-miesten-suomen-cup-ja-regions-cup-roots-saannot-2026.pdf#page=1) | The qualifying Suomen Cup losses need dated lower-division IDs and eligibility checks. |
 | [FIN.RootsCup](https://www-assets.palloliitto.fi/62562/1768387037-miesten-suomen-cup-ja-regions-cup-roots-saannot-2026.pdf#page=1) | The separate Roots admissions and elimination path need their own dated crosswalk. |
 | [GER.StateCups](https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/modus) | Require 21 state draws, association keys and the extra DFB-Pokal nominations. A national draw would change qualification. |
-| [HUN.AmateurCup](https://budapest.mlsz.hu/hir/a-mezoors-legyozte-a-kelent-az-amator-kupa-dontojeben) | No verified pair of qualifying amateur sides linked to Magyar Kupa progression. Avoid duplicating parent fixtures. |
-| [MLT.NationalCup](https://www.mfa.com.mt/news/competitions/teams-discover-road-to-the-final-for-202627-edition-of-bov-national-cup/) | The 2026–27 draw postdates July. Gozo Second Division entrants and the bye still need the cup-only ledger. |
 | [NIR.IntermediateCup](https://www.irishfa.com/news/2025/november/mccombs-coach-travel-intermediate-cup-round-three-draw) | January round of 32 lacks IDs for Lisburn Rangers and Sirocco Works. Coleraine Reserves and Cliftonville Olympic need separate squad records. |
 | [NIR.JuniorCup](https://www.irishfa.com/news/2025/november/fonacab-craig-stanfield-junior-cup-fourth-round-draw) | January round of 32 lacks Belfast United, Connor and FC Antrim IDs. Dergview Reserves, Limavady United U21 and Crumlin Star II need distinct records. |
 

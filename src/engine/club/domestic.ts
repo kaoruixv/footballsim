@@ -11,6 +11,7 @@ import {startCupHistory,cupEntrants,englishOpening} from './europeanCupHistory'
 import maltaOpening from "./qualification-malta-opening.json"
 import {playoffPolicy,revisedFederations} from './federations'
 import { regionalPairs,italianRound } from './cupDraw'
+import {reyField} from './spanishFederation160'
 import { spanishSeeds } from './specialCups'
 import { international } from './windows'
 import {reserveTeam,seniorEntrant} from './reserveRules'
@@ -989,8 +990,20 @@ export function definedCup(cal: Calendar, p: Pack, year: number, leagues: Map<st
   }
   if(cal.c45) ids=ids.filter(id=>!excluded?.includes(id) && cal.clubs[id].name!=='Deportivo Fabril' &&
     !(policy && host==='SMR' && cal.clubs[id].name==='San Marino Academy U-22'))
+  const federacion=p.competition==='ESP.Cup'&&rule.generated&&!published?leagues.get('ESP.FederacionCup'):undefined
+  if(federacion){
+    const national=reyField(federacion,ids)
+    if(!national){
+      const pending=cal.open(p.competition,p.title,season(year),[])
+      pending.deferred=true
+      warning(pending,'Copa del Rey is awaiting four verified Copa Federación quarterfinal places. Vacancies require an RFEF decision.')
+      return pending
+    }
+    ids=national
+  }
   if(published)ids=published.flatMap(g=>[g.home,g.away])
   const e = cal.open(p.competition, p.title, summer ? String(year) : season(year), ids)
+  if(federacion)warning(e,'Four Copa Federación quarterfinal winners enter the first draw. Other available senior entrants and draws are provisional.')
   if(published)warning(e,'Published opening draw. Earlier rounds not imported. Later draws depend on simulated results.')
   else if (rule.generated) {
     warning(e, 'Partial cup. Generated draw, byes and dates from available senior divisions. Regional and preliminary qualifying omitted.')
@@ -1037,7 +1050,7 @@ export function definedCup(cal: Calendar, p: Pack, year: number, leagues: Map<st
   let field = ids.filter(id=>!late.includes(id))
   let earliest = year + (summer ? '-01-01' : '-07-01')
   for (const [index, round] of rounds.entries()) {
-    const date = published && index===0 ? published[0].date : opening ? day(cal.input.start,14+index*18) : (!summer && round.on < '07-01' ? year + 1 : year) + '-' + round.on
+    const date = published && index===0 ? published[0].date : federacion&&year>=2026&&index===0 ? year+'-10-28' : opening ? day(cal.input.start,14+index*18) : (!summer && round.on < '07-01' ? year + 1 : year) + '-' + round.on
     validDate(date)
     check(cal.modern || date >= earliest, 'Cup rounds overlap')
     if (first && date < cal.input.start) {

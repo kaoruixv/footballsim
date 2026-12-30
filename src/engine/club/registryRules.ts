@@ -32,6 +32,10 @@ export const originalRegistry:Record<string,Candidate>={
 export const registryCompetitions:Record<string,Candidate>={
   ...originalRegistry,
   'CYP.LowerCup':{title:'Cyprus Third Division and STOK Cup',calendar:'winter',from:['CYP.3','CYP.4'],category:'specialist'},
+  'ESP.FederacionCup':{title:'Copa Federación',calendar:'winter',from:['ESP.1','ESP.2','ESP.3.1','ESP.3.2','ESP.4.1','ESP.4.2','ESP.4.3','ESP.4.4','ESP.4.5','ESP.Cup'],category:'specialist'},
+  'HUN.AmateurCup':{title:'Amatőr Kupa',calendar:'winter',from:['HUN.1'],category:'specialist'},
+  'MLT.NationalCup':{title:'BOV Amateur Cup',calendar:'winter',from:['MLT.1'],category:'specialist'},
+  'QAT.QatarCup':{title:'Qatar Cup',calendar:'winter',from:['QAT.1'],category:'specialist'},
   'VIE.Cup':{title:'Cúp Quốc gia',calendar:'winter',from:['VIE.1','VIE.2'],category:'national'},
   'VIE.Supercup':{title:'Siêu cúp Quốc gia',calendar:'winter',from:['VIE.1','VIE.Cup'],category:'supercup'},
   'FIJ.Supercup':{title:'Champion vs Champion',calendar:'summer',from:['FIJ.1'],category:'supercup'},
@@ -43,6 +47,7 @@ export const registryCompetitions:Record<string,Candidate>={
   ...welshEntries,
   ...singaporeEntries,
   ...westAsiaEntries,
+  'MAS.Supercup':{title:'Piala Sumbangsih',calendar:'winter',from:['MAS.1'],category:'supercup'},
   'MAS.Cup':{title:'Piala Malaysia',calendar:'winter',from:['MAS.1'],category:'national'},
   'BRA.Cup':{title:'Copa do Brasil',calendar:'summer',from:['BRA.1','BRA.2'],category:'national'},
   'CHN.Cup':{title:'Chinese FA Cup',calendar:'summer',from:['CHN.1','CHN.2','CHN.3'],category:'national'},
@@ -75,7 +80,7 @@ function registryAvailable(code:string,start?:Start){
   if(code==='WAL.SecondTierCup')return start!=='2026-07-01'
   if(code==='CYP.LowerCup'||code==='VIE.Cup')return start!=='2026-07-01'
   if(code==='VEN.SuperCup'||code==='FIJ.Supercup')return start==='2026-07-01'
-  if(code==='JOR.Cup'||code==='MAS.Cup'||code.startsWith('SGP.'))return start!=='2026-07-01'
+  if(code==='JOR.Cup'||code==='MAS.Cup'||code==='MAS.Supercup'||code.startsWith('SGP.'))return start!=='2026-07-01'
   if(code==='TUN.Supercup')return start==='2026-07-01'
   if(code==='UAE.Cup'||code==='QAT.Cup')return start!=='2026-07-01'
   if(code==='BRA.Cup'||code.startsWith('CHN.'))return start!=='2026-01-01'
@@ -84,7 +89,8 @@ function registryAvailable(code:string,start?:Start){
 export function registryRule(code:string,start?:Start):CupRule|undefined{
   if(!registryAvailable(code,start))return
   const row=registryCompetitions[code]
-  return row?{special:true,generated:true,from:row.from,calendar:row.calendar,rounds:[]}:undefined
+  const from=code==='MLT.NationalCup'&&start==='2026-01-01'?['MLT.3','MLT.4']:row?.from
+  return row?{special:true,generated:true,from,calendar:row.calendar,rounds:[]}:undefined
 }
 export function registryEntries(start:Start){
   const year=start==='2026-01-01'?2025:2026

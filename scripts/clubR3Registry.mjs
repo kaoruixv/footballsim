@@ -117,6 +117,79 @@ try {
     }
     console.log('PASS',host,'declared field; bad/late/incomplete packets refused')
   }
+  // Structural only. No regional nominations are inferred for the real July draw.
+  {
+    const {reyField}=await server.ssrLoadModule('/src/engine/club/spanishFederation160.ts')
+    const {rights}=JSON.parse(await readFile(new URL('../src/engine/club/spanishFederation160.json',import.meta.url)))
+    const host='ESP',code='ESP.FederacionCup',start='2026-07-01',label='2026-27'
+    const ids=[...rights,...Array.from({length:21},(_,i)=>(i+91).toString(16).padStart(20,'0'))]
+    const cs=ids.map((id,i)=>({id,name:'QA Spanish entrant '+i,association:host,elo:null,estimate:1450}))
+    const groups=Array.from({length:4},(_,i)=>ids.slice(i*8,(i+1)*8))
+    const p={competition:code,season:label,title:host+' cup',start,releaseReady:false,status:'generated',source:'simulation',rules:{},clubs:{},results:[],estimates:{},details:[]}
+    const pack=(packet)=>new Calendar({start,date:'2027-06-30',seed:61,packs:[p],options:{domesticVersion:7,registryPolicy:'registry-v2',reserve:cs,regulations:{[code+'/'+label]:{registryField:packet}}},settings:{[code]:'background'},played:[],edits:{}})
+    const packet={source:'QA simulated regional notifications',knownBy:start,groups}
+    const play=packet=>registryCup(pack(packet),p,2026,new Map(),new Map(),new Set())
+    const cup=play(packet)
+    assert(cup.complete&&cup.champion,JSON.stringify(cup.warnings))
+    assert.equal(cup.fixtures.length,31)
+    for(const f of cup.fixtures.filter(f=>['R32','R16','QF'].includes(f.stage)))
+      assert(groups.some(g=>g.includes(f.home)&&g.includes(f.away)))
+    const four=cup.fixtures.filter(f=>f.stage==='QF').map(f=>f.winner)
+    const routes=reyField(cup,ids)
+    assert.deepEqual(routes.slice().sort(),[...four,ids[32]].sort())
+    assert.equal(reyField({...cup,movements:cup.movements.slice(1)},ids),undefined)
+    assert.deepEqual(reyField(undefined,ids),ids)
+    for(const invalid of [{...packet,knownBy:'2026-07-02'},{...packet,groups:groups.slice(1)},
+      {...packet,groups:groups.map(g=>g.map(id=>id===ids[0]?ids[32]:id))},
+      {...packet,groups:groups.map(g=>g.map(id=>id===ids[0]?ids[1]:id))}]){
+      const held=play(invalid)
+      assert(held.deferred&&!held.fixtures.length&&!held.champion&&!held.movements.length)
+    }
+  }
+  for(const [code,required] of [['HUN.AmateurCup',2],['MLT.NationalCup',4]]){
+    const host=code.slice(0,3),start='2026-07-01',label='2026-27'
+    const cs=Array.from({length:required},(_,i)=>({id:(i+1).toString(16).padStart(20,'0'),name:'QA entrant '+i,association:host,elo:null,estimate:1110}))
+    const p={competition:code,season:label,title:host+' cup',start,releaseReady:false,status:'generated',source:'simulation',rules:{},clubs:{},results:[],estimates:{},details:[]}
+    const pack=(packet)=>new Calendar({start,date:'2027-06-30',seed:61,packs:[p],options:{domesticVersion:7,registryPolicy:'registry-v2',reserve:cs,regulations:{[code+'/'+label]:{registryField:packet}}},settings:{[code]:'background'},played:[],edits:{}})
+    const ids=cs.map(c=>c.id)
+    const play=(list,knownBy=start,current=new Map())=>registryCup(pack({source:'QA admissions',knownBy,groups:[list]}),p,2026,current,new Map(),new Set())
+    assert.equal(play(ids).fixtures.length,required-1)
+    const top=new Map([[host+'.1',{season:label,clubs:{[ids[0]]:cs[0]}}]])
+    assert(play(ids,start,top).deferred,code+' top-flight nomination rejected')
+    assert(play(ids,start,new Map([[host+'.2',{season:label,clubs:{[ids[1]]:cs[1]}}]])).deferred)
+    for(const blocked of [play(ids,'2026-07-02'),play(ids.slice(1)),play(ids.map(()=>ids[0]))]){
+      assert(blocked.deferred&&!blocked.champion&&!blocked.fixtures.length)
+    }
+  }
+  // These synthetic declarations exercise membership changes without
+  // treating a later acceptance list as historical evidence.
+  for(const [code,divisions,max] of [['CYP.LowerCup',['CYP.3','CYP.4'],32],['VIE.Cup',['VIE.1','VIE.2'],16]]){
+    const association=code.slice(0,3)
+    const entrants=Array.from({length:max+1},(_,i)=>({id:(i+1).toString(16).padStart(20,'0'),name:'QA entrant '+i,association,elo:null,estimate:1450}))
+    const active=entrants.slice(0,max)
+    const start='2026-01-01',label='2026-27'
+    const p={competition:code,season:label,title:code,start,releaseReady:false,status:'generated',tier:null,source:'simulation',rules:{},clubs:{},results:[],estimates:{},details:[]}
+    const current=new Map(divisions.map((id,i)=>[id,{season:label,clubs:Object.fromEntries(active.filter((_,k)=>k%2===i).map(c=>[c.id,c]))}]))
+    const groups=ids=>association==='CYP'?[ids]:Array.from({length:8},(_,i)=>ids.slice(i*2,i*2+2))
+    const play=(ids,knownBy=start)=>{
+      const field={source:'QA declared admissions',knownBy,groups:groups(ids)}
+      const cal=new Calendar({start,date:'2027-06-30',seed:61,packs:[p],options:{domesticVersion:7,registryPolicy:'registry-v2',reserve:entrants,
+        regulations:{[code+'/'+label]:{registryField:field}}},settings:{[code]:'background'},played:[],edits:{}})
+      return registryCup(cal,p,2026,current,new Map(),new Set())
+    }
+    const ids=active.map(c=>c.id)
+    const projected=play(ids)
+    assert(projected.complete&&projected.champion,code+JSON.stringify(projected.warnings))
+    assert.equal(projected.fixtures.length,max-1+(association==='CYP'?2:0))
+    assert(projected.fixtures.every(f=>!f.publishedDate&&!f.publishedPairing&&f.source==='simulated'))
+    for(const bad of [play(ids,'2026-01-02'),play(ids,'2025-02-29'),play(ids.slice(1,15)),play([ids[1],...ids.slice(1)]),play([...ids.slice(1),entrants[max].id])])
+      assert(bad.deferred&&!bad.fixtures.length&&!bad.champion,code+' invalid declaration')
+    if(association==='CYP'){
+      assert.equal(play(ids.slice(0,25)).fixtures.length,26)
+      assert.equal(play(ids.slice(0,16)).fixtures.length,17)
+    }
+    console.log('PASS',code,'live membership and dated projected admissions')
+  }
   // A projected one-match edition reads previous settled outcomes, rather
   // than live table position or a future historical announcement.
   for(const [host,code,expected] of [['NED','NED.Supercup',true],['ITA','ITA.Supercup',false]]){

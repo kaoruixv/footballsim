@@ -150,6 +150,7 @@ export function resolveSelection(requested:Settings,start:Start,policy:Selection
   // These cup fields require the linked league memberships, not an invented
   // pool ranking. Selecting the competition pins its minimum league depth.
   for(const [code,depth] of [
+    ['MLT.NationalCup',4],['CYP.LowerCup',4],['VIE.Cup',2],
     ['THA.LeagueCup',2],['THA.Cup',2],['CHN.Cup',3],['BRA.Cup',2],
     ['UAE.Cup',2],['QAT.Cup',2],['ISL.LeagueCupA',2],['SCO.ChallengeCup',4],
     ['WAL.SecondTierCup',2],['ITA.SerieCCup',3],['ENG.NationalLeagueCup',5],['ENG.FATrophy',8],

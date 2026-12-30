@@ -6,7 +6,7 @@ import {vietnamCup,vietnamSupercup} from './vietnamCups'
 import {fijiChampionSeries} from './fijiShield'
 import {venezuelaShield} from './venezuelaShield'
 import {worldShield} from './worldShields'
-import {malaysiaCup} from './malaysiaCup'
+import {malaysiaCup,malaysiaShield} from './malaysiaCup'
 import {chinaCup} from './chinaCup'
 import {westAsiaEntries,westAsiaCup} from './westAsia160'
 import {southeastCup,southeastEntries} from './southeast160'
@@ -16,7 +16,9 @@ import {singaporeCup} from './singapore160'
 import {africa160} from './africa160'
 import {brazilCup} from './brazilCup'
 import {emiratesCup} from './emiratesCup'
-import {qatarCup} from './qatarCup'
+import {federationCup} from './spanishFederation160'
+import {amateurFinals} from './amateurFinals160'
+import {qatarCup,qatarTopFour} from './qatarCup'
 import {nationalLeagueCup} from './nationalLeagueCup'
 import {faTrophy} from './faTrophy'
 import {roundRobin,standings} from './formats'
@@ -240,7 +242,17 @@ function trophy(cal:Calendar,e:Edition,year:number,current:Editions){
 export function registryCup(cal:Calendar,p:Pack,year:number,current:Editions,prior:Editions,entries:Set<string>){
   const row=registryCompetitions[p.competition],label=row.calendar==='summer'?String(year):season(year)
   if(Object.hasOwn(europeanShields,p.competition))return europeanShield(cal,p,year,current,prior,entries)
+  if(p.competition==='MLT.NationalCup'||p.competition==='HUN.AmateurCup'){
+    if(year===2026&&cal.input.start==='2026-07-01'){
+      const archive=cal.open(p.competition,p.title,'2025-26',[])
+      amateurFinals(cal,archive,2025,current)
+    }
+    const e=cal.open(p.competition,p.title,label,[])
+    return amateurFinals(cal,e,year,current,fieldInput(cal,e))
+  }
   const e=cal.open(p.competition,p.title,label,[])
+  if(p.competition==='ESP.FederacionCup')return federationCup(cal,e,year,fieldInput(cal,e))
+  if(p.competition==='QAT.QatarCup')return qatarTopFour(cal,e,year,current)
   if(['BRA.Supercup','MEX.Supercup','KOR.Supercup','CHN.Supercup'].includes(p.competition))return worldShield(cal,e,year,prior)
   if(Object.hasOwn(europeanLeagueCups,p.competition))return europeanLeagueCup(cal,e,year,current,prior,fieldInput(cal,e))
   if(p.competition==='CYP.LowerCup')return cyprusLowerCup(cal,e,year,current,fieldInput(cal,e))
@@ -248,6 +260,7 @@ export function registryCup(cal:Calendar,p:Pack,year:number,current:Editions,pri
   if(p.competition==='VIE.Supercup')return vietnamSupercup(cal,e,year,current,prior)
   if(p.competition==='FIJ.Supercup')return fijiChampionSeries(cal,e,year,current)
   if(p.competition==='VEN.SuperCup')return venezuelaShield(cal,e,year,current,prior)
+  if(p.competition==='MAS.Supercup')return malaysiaShield(cal,e,year,current)
   if(p.competition==='MAS.Cup')return malaysiaCup(cal,e,year,current,fieldInput(cal,e))
   if(p.competition==='CHN.Cup')return chinaCup(cal,e,year,current,fieldInput(cal,e))
   if(Object.hasOwn(westAsiaEntries,p.competition))return westAsiaCup(cal,e,year,current,prior,fieldInput(cal,e))
