@@ -271,6 +271,22 @@ try {
         return option && option.getBoundingClientRect().bottom<=button.getBoundingClientRect().top;
       }),'Long Russia opt-in label must not overlap the launch button')
       await pickDate(kickoff)
+      const requests=[]
+      p.on('request',req=>{if(req.url().includes('/club-profiles/reputation/'))requests.push(req.url())})
+      await search.fill('Arsenal')
+      await hit(england.getByRole('button',{name:/^View profile for Arsenal\b/}).first())
+      const profile=p.getByRole('dialog',{name:/^Club profile:/})
+      const reference=profile.getByRole('region',{name:'Opening reputation estimate'})
+      if(kickoff<'2026-01-01'){
+        await reference.getByText('No dated estimate for this opening.').waitFor()
+        assert.equal(requests.length,0)
+      }else{
+        await reference.getByText('Research snapshot · '+date).waitFor()
+        assert.equal(requests.length,1)
+      }
+      await p.keyboard.press('Escape')
+      await profile.waitFor({state:'hidden'})
+      await search.fill('UECL')
       if(kickoff<'2026-01-01'){
         await p.locator('.setup-dates').getByText(/2025.26 .* January 2026 squads and ratings/).waitFor()
         await count(0)

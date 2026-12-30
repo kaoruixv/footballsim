@@ -1,10 +1,12 @@
+import {isCalendarDate} from '../../engine/nationalCalendarDate';
+
 // A dated, read-only research estimate; intentionally independent of simulation strengths.
 export const reputationAnchors=['2026-01-01','2026-07-01'] as const;
 export type ReputationAnchor=typeof reputationAnchors[number];
 export type ReputationEstimate=readonly [domestic:number,worldwide:number,confidence:'high'|'medium'|'low',membershipStatus:'current'|'carry'|'historical'|'unknown',priorOnly:boolean];
 
 export function reputationAnchor(start?:string):ReputationAnchor|undefined{
-  if(!start||!/^\d{4}-\d{2}-\d{2}$/.test(start))return;
+  if(!isCalendarDate(start))return;
   return [...reputationAnchors].reverse().find(anchor=>anchor<=start);
 }
 export function reputationShard(id:string){

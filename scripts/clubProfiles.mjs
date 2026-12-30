@@ -150,6 +150,7 @@ try{
  const {reputationAnchor,loadReputation}=await server.ssrLoadModule('/src/club/profiles/reputation.ts');
  const {ReputationReference}=await server.ssrLoadModule('/src/club/profiles/ClubReputation.tsx');
  assert.equal(reputationAnchor(undefined),undefined);
+ assert.equal(reputationAnchor('2026-02-31'),undefined);
  assert.equal(reputationAnchor('2025-12-31'),undefined);
  assert.equal(reputationAnchor('2026-06-30'),'2026-01-01');
  assert.equal(reputationAnchor('2026-07-01'),'2026-07-01');

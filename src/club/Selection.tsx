@@ -351,7 +351,7 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
     review?.focus({preventScroll:true});
     review?.scrollIntoView({block:'start'});
   }
-  return <ClubProfileProvider db={db} start={anchor} catalogue={data}><div className="club-setup">
+  return <ClubProfileProvider db={db} start={anchor} openingDate={date} catalogue={data}><div className="club-setup">
     <header className="setup-intro">
       <div>
         <h1>{combined?'Club + National timelines':'Club timelines'}</h1>

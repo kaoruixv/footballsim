@@ -34,7 +34,7 @@ function GroundInfo({ground}:{ground:Ground}){
 export function ClubProfile({club,scope,data}:{club:ProfileClub;scope:ProfileScope;data?:{data?:ProfileData;error?:boolean}}){
   const {timeline,db}=scope;
   const start=timeline?.start??scope.start;
-  const reputationStart=timeline?.combinedStart??timeline?.snapshot.simulation?.state.options.historicalCutoff??start;
+  const reputationStart=timeline?.combinedStart??timeline?.snapshot.simulation?.state.options.historicalCutoff??scope.openingDate??start;
   const record=useMemo(()=>clubProfileRecord(timeline,club.id),[timeline,club.id]);
   const profile=data?.data?.profile;
   const side=(!timeline||timeline.database===databaseVersion)?reserveIdentity(club.id):undefined;

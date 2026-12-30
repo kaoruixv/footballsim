@@ -11,7 +11,7 @@ import type {ClubDatabase} from '../database';
 import type {ClubView} from '../calendarView';
 
 export type ProfileClub=Club|ClubPreview;
-export type ProfileScope={busy?:boolean;act?:(command:Parameters<typeof import('../saves').change>[1])=>void;db?:ClubDatabase;timeline?:ClubView;start?:Start;competition?:string;competitionTitle?:string;association?:string;catalogue?:Catalogue};
+export type ProfileScope={busy?:boolean;act?:(command:Parameters<typeof import('../saves').change>[1])=>void;db?:ClubDatabase;timeline?:ClubView;start?:Start;openingDate?:string;competition?:string;competitionTitle?:string;association?:string;catalogue?:Catalogue};
 export type EntityTarget=
   | {kind:'club';club:ProfileClub}
   | {kind:'competition';code:string;season?:string;label:string}
