@@ -1,0 +1,62 @@
+[
+  {
+    "id": "3358dbc318ff3d7ef05c",
+    "name": "Belgrano",
+    "source": "https://www.ligaprofesional.ar/wp-content/uploads/2024/06/belgrano-1.png",
+    "sourcePage": "https://www.ligaprofesional.ar/clubes/belgrano/",
+    "author": "Liga Profesional de Fútbol de AFA (club mark)",
+    "rights": "Official league display; rights unresolved advisory.",
+    "identityEvidence": "Named official club profile crest with dated 2024 upload. Club decision 23 July 2026 confirms official crest itself unchanged (temporary champion star is separate): https://belgrano.com.ar/2026/07/23/escudocab/.",
+    "path": "research/artwork160-world-americas/world/3358dbc318ff3d7ef05c.png",
+    "sha256": "42ac926232511e2034993054db59cef8588a72a8221d1a79ce5b2c4e64c71e96",
+    "stageSnapshot": "26ebe877"
+  },
+  {
+    "id": "c0a7459444371eae1d10",
+    "name": "Independiente",
+    "source": "https://www.ligaprofesional.ar/wp-content/uploads/2024/06/IND-escudo.png",
+    "sourcePage": "https://www.ligaprofesional.ar/clubes/independiente/",
+    "author": "Liga Profesional de Fútbol de AFA (club mark)",
+    "rights": "Official league display; rights unresolved advisory.",
+    "identityEvidence": "Named club crest on official club profile; dated June 2024 source path, red-and-white diagonal C.A.I. badge.",
+    "path": "research/artwork160-world-americas/world/c0a7459444371eae1d10.png",
+    "sha256": "e13f42d187abcdda4f11b35b6c1d0b713f5edcfbef2f63b10e320303a8783f02",
+    "stageSnapshot": "26ebe877"
+  },
+  {
+    "id": "73de811eb271f94f60e7",
+    "name": "Tigre",
+    "source": "https://www.ligaprofesional.ar/wp-content/uploads/2024/06/TIG-escudo.png",
+    "sourcePage": "https://www.ligaprofesional.ar/clubes/tigre/",
+    "author": "Liga Profesional de Fútbol de AFA (club mark)",
+    "rights": "Official league display; rights unresolved advisory.",
+    "identityEvidence": "Official dated June 2024 association image, red-blue T with TIGRE and gold star. Independently dated 2019 club-sourced star version at https://commons.wikimedia.org/wiki/File:Escudo_del_Club_Atl%C3%A9tico_Tigre_-_2019.svg.",
+    "path": "research/artwork160-world-americas/world/73de811eb271f94f60e7.png",
+    "sha256": "2ef239bb6ed18ed616d43f3f4060c7860311b4333914857a97422939450e52de",
+    "stageSnapshot": "26ebe877"
+  },
+  {
+    "id": "c1c13e7ec97e13d69360",
+    "name": "Lanús",
+    "source": "https://qhnw0weq5lwa8hw5.public.blob.vercel-storage.com/2025%20%281%29-kVylYZD9ualTtWWmArMmJJvC5nnGsf.png",
+    "sourcePage": "https://museogranate.clublanus.com/institucion/escudos",
+    "author": "Club Atlético Lanús / Museo Granate (club mark)",
+    "rights": "Official club display; rights unresolved advisory.",
+    "identityEvidence": "Official club museum explicitly labels this exact regular crest 2025–2026, both anchors; alternate special and stars editions separately catalogued. Replaces held 2022 archive design.",
+    "path": "research/artwork160-world-americas/world/c1c13e7ec97e13d69360.png",
+    "sha256": "c47a079b091c3d9c44b09448287496da296504bc2755ac751b37e24afb77f1cf",
+    "stageSnapshot": "26ebe877"
+  },
+  {
+    "id": "f4904f53dcbe970209fa",
+    "name": "Barcelona SC",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Escudo_oficial_del_Barcelona_Sporting_Club.png/250px-Escudo_oficial_del_Barcelona_Sporting_Club.png",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Escudo_oficial_del_Barcelona_Sporting_Club.png",
+    "author": "Barcelona Sporting Club",
+    "rights": "Commons PD-textlogo assessment; trademark review advisory.",
+    "identityEvidence": "Club-source crest dated 2016, current Commons revision May 17 2026, exact visual design independently corroborated by 2022 CONMEBOL annuary https://cdn.conmebol.com/wp-content/uploads/2023/04/Anuario-Conmebol-Libertadores-2022-PT.pdf#page=39 and dated 1 May 2025 newspaper crest description https://services.extra.ec/PDF/ESPECIAL_BARCELONA_CENTENARIO.pdf#page=2 plus club 2014 statutes https://www.barcelonasc.com.ec/wp-content/uploads/2022/03/Estatutos-BSC-2014.pdf#page=3. This is the Ecuador club, not FC Barcelona. Source raster is visually complete; one opaque edge pixel at point.",
+    "path": "research/artwork160-world-americas/world/f4904f53dcbe970209fa.png",
+    "sha256": "ff7befada40184272315cd1bc3a17099f998a8d4fc591cb7b20a2b7e66247b01",
+    "stageSnapshot": "26ebe877"
+  }
+]

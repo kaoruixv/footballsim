@@ -1,0 +1,50 @@
+[
+  {
+    "id": "eccdf5daac5014671657",
+    "name": "Calgary Blizzard SC",
+    "source": "https://canadasoccer.com/wp-content/uploads/canada-soccer-files/TEAM_png_Calgary_Blizzard_SC.png",
+    "sourcePage": "https://canadasoccer.com/championship/canchamp/2026/",
+    "author": "Canada Soccer (club mark)",
+    "rights": "Official national association competition display; rights unresolved advisory.",
+    "identityEvidence": "Named Canada Soccer fixture May 6, 2026 in 2026 Canadian Championship; club's October 2023 strategic plan presents same circular black, blue, white and orange 1967 crest (https://static1.squarespace.com/static/699731a013530e33ed71d3c4/t/69cd1d9f23565512db4a5723/1775050145955/2023-25-CBSC-Strategic-Plan-final.pdf#page=3); earned 2026 cup entry by 2025 League1 Alberta title.",
+    "path": "research/artwork160-world-americas3/world/eccdf5daac5014671657.png",
+    "sha256": "055d1b95674d620f9468193f98bfcd30a3a0becff6cd80462e4d2132894f7c1f",
+    "stageSnapshot": "26ebe877",
+    "kind": "club",
+    "target": "club-data/c0-18/crests/eccdf5daac5014671657.png",
+    "dimensions": [
+      265,
+      250
+    ],
+    "publicationCleared": false,
+    "reviewAdvisory": true,
+    "datedScopes": [
+      "2026-01-01:CAN.Cup",
+      "2026-07-01:CAN.Cup"
+    ]
+  },
+  {
+    "id": "cc62c88075783637dbaf",
+    "name": "Woodbridge Strikers",
+    "source": "https://canadasoccer.com/wp-content/uploads/canada-soccer-files/TEAM_png_Woodbridge_SC.png",
+    "sourcePage": "https://canadasoccer.com/championship/canchamp/2026/",
+    "author": "Canada Soccer (club mark)",
+    "rights": "Official national association competition display; rights unresolved advisory.",
+    "identityEvidence": "Named Woodbridge SC in Canada Soccer May 8, 2026 Canadian Championship fixture; official Woodbridge 2023–25 strategic plan page 2 shows the same 4-star shield, red maple leaf and 1976 (https://woodbridgesoccer.ca/wp-content/uploads/2024/02/WSC-Strategic-Operational-Plan-2023-2025-2.pdf#page=2), also corroborated in club 2023 code of conduct (https://woodbridgesoccer.ca/wp-content/uploads/2023/11/Protect-Child-in-Sport.pdf#page=1).",
+    "path": "research/artwork160-world-americas3/world/cc62c88075783637dbaf.png",
+    "sha256": "52ae05fc33d6018c384bf1b2d30a6e3accb29e7f79154d2b756ec66df8aea9d4",
+    "stageSnapshot": "26ebe877",
+    "kind": "club",
+    "target": "club-data/c0-18/crests/cc62c88075783637dbaf.png",
+    "dimensions": [
+      256,
+      256
+    ],
+    "publicationCleared": false,
+    "reviewAdvisory": true,
+    "datedScopes": [
+      "2026-01-01:CAN.Cup",
+      "2026-07-01:CAN.Cup"
+    ]
+  }
+]

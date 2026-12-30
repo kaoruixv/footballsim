@@ -1,0 +1,13 @@
+1ce587a4cc2e5b051641 80 80 clear 3241 opaque 2938 partial 221 edge clear 309 edge opaque 0 edge total 316
+2851109080074228b907 444 444 clear 92958 opaque 101290 partial 2888 edge clear 1766 edge opaque 0 edge total 1772
+383716ec26954a48bad1 80 80 clear 1460 opaque 4647 partial 293 edge clear 230 edge opaque 0 edge total 316
+3cd3bc4ad807f1177017 80 80 clear 2408 opaque 3655 partial 337 edge clear 286 edge opaque 0 edge total 316
+65c439a98146761c839c 80 80 clear 1386 opaque 4712 partial 302 edge clear 257 edge opaque 0 edge total 316
+84cf9586c9b545b36701 80 80 clear 1861 opaque 4242 partial 297 edge clear 258 edge opaque 0 edge total 316
+a19a4e1d2ae12edbefa8 80 80 clear 2438 opaque 3627 partial 335 edge clear 256 edge opaque 0 edge total 316
+a8eeca957e82bdef3e38 80 80 clear 2324 opaque 3888 partial 188 edge clear 308 edge opaque 0 edge total 316
+ba92bf468db53218ea93 80 80 clear 2657 opaque 3467 partial 276 edge clear 308 edge opaque 0 edge total 316
+bd7a377b633d4433355c 80 80 clear 1916 opaque 3903 partial 581 edge clear 316 edge opaque 0 edge total 316
+d708d56adb9c31626bc9 80 80 clear 3079 opaque 3077 partial 244 edge clear 316 edge opaque 0 edge total 316
+f78a368da0753aad440f 80 80 clear 2608 opaque 3532 partial 260 edge clear 316 edge opaque 0 edge total 316
+f954ace5aed1d0ba1337 80 80 clear 1828 opaque 4264 partial 308 edge clear 301 edge opaque 0 edge total 316

@@ -1,0 +1,280 @@
+[
+  {
+    "id": "842b66b46533ff5b0a06",
+    "name": "Nam Dinh FC",
+    "path": "research/artwork160-world-afc-ofc/world/842b66b46533ff5b0a06.png",
+    "sha256": "94a78208b57a6dee2696c7e8a2a8d3f9b913f5d0326508b5479dfa28c9c64eb1",
+    "source": "https://drive.google.com/file/d/1mGGxtEZS8b1jy-3hhnABqJ4-BduStMlO/view",
+    "sourcePage": "https://vpf.vn/tai-lieu-vleague/download-v-league/logo-giai-va-logo-14-clb-tham-du-giai-vdqg-lpbank-2025-26/",
+    "author": "Nam Dinh FC via Vietnam Professional Football (VPF)",
+    "rights": "Official VPF club identification artwork published in a dated media download collection; no explicit private-only restriction identified; trademark/publication review remains advisory; no redistribution permission claimed.",
+    "identityEvidence": "VPF league operator 2025–26 V.League 1 14-club official logo pack published September 11 2025; directly named club folder and art file Logo-TXND-3-sao.png; original Drive file modified 2025-07-15T06:21:06.000Z (before both 2026 scenario anchor dates). Exact stable ID/name matched opening VIE.1 roster; source crest imagery and alpha inspected; no identityReview flag. Source pack https://drive.google.com/drive/folders/1PrzoAKZv1PJ400Se7wyghlqAy0tmgp-t.",
+    "sourcePath": "research/artwork160-world-afc-ofc/originals/842b66b46533ff5b0a06.png",
+    "sourceSha256": "495b7c116bd12efc95021fa20066f2ffe1584787d7c6f2733cabfd24b5ad395a",
+    "sourceDimensions": [
+      3150,
+      3150
+    ],
+    "sourceBytes": 211407,
+    "dimensions": [
+      1024,
+      1024
+    ],
+    "bytes": 287236,
+    "transformation": "sips -Z 1024 research/artwork160-world-afc-ofc/originals/842b66b46533ff5b0a06.png --out research/artwork160-world-afc-ofc/world/842b66b46533ff5b0a06.png"
+  },
+  {
+    "id": "3a97e6d34d591d2d72c5",
+    "name": "Hanoi FC",
+    "path": "research/artwork160-world-afc-ofc/world/3a97e6d34d591d2d72c5.png",
+    "sha256": "ace5f4040708770bfaa9ed6c685981f6e78d714ce6c8533f26c95d975349dbd9",
+    "source": "https://drive.google.com/file/d/1y3epRds49aruc4e0RcPhVmqeLhxv6lDa/view",
+    "sourcePage": "https://vpf.vn/tai-lieu-vleague/download-v-league/logo-giai-va-logo-14-clb-tham-du-giai-vdqg-lpbank-2025-26/",
+    "author": "Hanoi FC via Vietnam Professional Football (VPF)",
+    "rights": "Official VPF club identification artwork published in a dated media download collection; no explicit private-only restriction identified; trademark/publication review remains advisory; no redistribution permission claimed.",
+    "identityEvidence": "VPF league operator 2025–26 V.League 1 14-club official logo pack published September 11 2025; directly named club folder and art file HNFC-6-sao.png; original Drive file modified 2025-07-21T05:24:45.000Z (before both 2026 scenario anchor dates). Exact stable ID/name matched opening VIE.1 roster; source crest imagery and alpha inspected; no identityReview flag. Source pack https://drive.google.com/drive/folders/1PrzoAKZv1PJ400Se7wyghlqAy0tmgp-t.",
+    "sourcePath": "research/artwork160-world-afc-ofc/world/3a97e6d34d591d2d72c5.png",
+    "sourceSha256": "ace5f4040708770bfaa9ed6c685981f6e78d714ce6c8533f26c95d975349dbd9",
+    "sourceDimensions": [
+      500,
+      500
+    ],
+    "sourceBytes": 48188,
+    "dimensions": [
+      500,
+      500
+    ],
+    "bytes": 48188,
+    "transformation": "Original PNG unchanged",
+    "supersedesSha256": "14a69b746a66da9ccfc3ea367edf81eacd2ed5e6bd00ba7e97ea3e39862c0717",
+    "supersedesSource": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/vietnam/H%C3%A0_N%E1%BB%99i.svg"
+  },
+  {
+    "id": "f0fb32193b46d753d9d4",
+    "name": "Hong Linh Ha Tinh",
+    "path": "research/artwork160-world-afc-ofc/world/f0fb32193b46d753d9d4.png",
+    "sha256": "c31c9e1832ace8c885db1f833eec0adf91465715937ad4c5774bdfbbd74a2559",
+    "source": "https://drive.google.com/file/d/1Vq6ztuN2ItLdXhaAk0ML1Y9OHjbx1ep7/view",
+    "sourcePage": "https://vpf.vn/tai-lieu-vleague/download-v-league/logo-giai-va-logo-14-clb-tham-du-giai-vdqg-lpbank-2025-26/",
+    "author": "Hong Linh Ha Tinh via Vietnam Professional Football (VPF)",
+    "rights": "Official VPF club identification artwork published in a dated media download collection; no explicit private-only restriction identified; trademark/publication review remains advisory; no redistribution permission claimed.",
+    "identityEvidence": "VPF league operator 2025–26 V.League 1 14-club official logo pack published September 11 2025; directly named club folder and art file Logo Ha Tinh update.png; original Drive file modified 2025-07-21T05:24:45.000Z (before both 2026 scenario anchor dates). Exact stable ID/name matched opening VIE.1 roster; source crest imagery and alpha inspected; no identityReview flag. Source pack https://drive.google.com/drive/folders/1PrzoAKZv1PJ400Se7wyghlqAy0tmgp-t.",
+    "sourcePath": "research/artwork160-world-afc-ofc/world/f0fb32193b46d753d9d4.png",
+    "sourceSha256": "c31c9e1832ace8c885db1f833eec0adf91465715937ad4c5774bdfbbd74a2559",
+    "sourceDimensions": [
+      227,
+      250
+    ],
+    "sourceBytes": 26698,
+    "dimensions": [
+      227,
+      250
+    ],
+    "bytes": 26698,
+    "transformation": "Original PNG unchanged",
+    "supersedesSha256": "f8aa2379a2d41f87c3a50041cab302885007998ad81c30645996087e4180c04a",
+    "supersedesSource": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/vietnam/H%E1%BB%93ng_L%C4%A9nh_H%C3%A0_T%C4%A9nh.svg"
+  },
+  {
+    "id": "48f724234fdf48014d7d",
+    "name": "SHB Da Nang",
+    "path": "research/artwork160-world-afc-ofc/world/48f724234fdf48014d7d.png",
+    "sha256": "b0c96074d9649a98a49ff9547315a5f8cd93e3f7d28488173296c8d11ee12272",
+    "source": "https://drive.google.com/file/d/1lqVIdEg_Kf906bpk7KVy1mpy4YB0NQC-/view",
+    "sourcePage": "https://vpf.vn/tai-lieu-vleague/download-v-league/logo-giai-va-logo-14-clb-tham-du-giai-vdqg-lpbank-2025-26/",
+    "author": "SHB Da Nang via Vietnam Professional Football (VPF)",
+    "rights": "Official VPF club identification artwork published in a dated media download collection; no explicit private-only restriction identified; trademark/publication review remains advisory; no redistribution permission claimed.",
+    "identityEvidence": "VPF league operator 2025–26 V.League 1 14-club official logo pack published September 11 2025; directly named club folder and art file LOGO SHB DN.png; original Drive file modified 2025-07-21T05:24:45.000Z (before both 2026 scenario anchor dates). Exact stable ID/name matched opening VIE.1 roster; source crest imagery and alpha inspected; no identityReview flag. Source pack https://drive.google.com/drive/folders/1PrzoAKZv1PJ400Se7wyghlqAy0tmgp-t.",
+    "sourcePath": "research/artwork160-world-afc-ofc/originals/48f724234fdf48014d7d.png",
+    "sourceSha256": "54bfce7d87994896c0ef82da3e5c11669f7e75d0e9cc04100adc690032593db2",
+    "sourceDimensions": [
+      2270,
+      2764
+    ],
+    "sourceBytes": 414859,
+    "dimensions": [
+      841,
+      1024
+    ],
+    "bytes": 218513,
+    "transformation": "sips -Z 1024 research/artwork160-world-afc-ofc/originals/48f724234fdf48014d7d.png --out research/artwork160-world-afc-ofc/world/48f724234fdf48014d7d.png",
+    "supersedesSha256": "5638a87d30cb6288fcac343aeeab1317c4bbdbcd7c7370b758f705e6e6233bc3",
+    "supersedesSource": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/vietnam/SHB_%C4%90%C3%A0_N%E1%BA%B5ng.svg"
+  },
+  {
+    "id": "823e778ac2c4ec777085",
+    "name": "Song Lam Nghe An",
+    "path": "research/artwork160-world-afc-ofc/world/823e778ac2c4ec777085.png",
+    "sha256": "ff562e901accd0e57f77af6bc33ebf5929c51ce7b2f5d87ab6d608da3a12e403",
+    "source": "https://drive.google.com/file/d/1OwVbzx0FKCanP1VOgzsv-AkjrCnCh2C9/view",
+    "sourcePage": "https://vpf.vn/tai-lieu-vleague/download-v-league/logo-giai-va-logo-14-clb-tham-du-giai-vdqg-lpbank-2025-26/",
+    "author": "Song Lam Nghe An via Vietnam Professional Football (VPF)",
+    "rights": "Official VPF club identification artwork published in a dated media download collection; no explicit private-only restriction identified; trademark/publication review remains advisory; no redistribution permission claimed.",
+    "identityEvidence": "VPF league operator 2025–26 V.League 1 14-club official logo pack published September 11 2025; directly named club folder and art file OFFICIAL SLNA LOGO FINAL.png; original Drive file modified 2025-07-21T05:24:45.000Z (before both 2026 scenario anchor dates). Exact stable ID/name matched opening VIE.1 roster; source crest imagery and alpha inspected; no identityReview flag. Source pack https://drive.google.com/drive/folders/1PrzoAKZv1PJ400Se7wyghlqAy0tmgp-t.",
+    "sourcePath": "research/artwork160-world-afc-ofc/originals/823e778ac2c4ec777085.png",
+    "sourceSha256": "f73a23e6dfdf76290345f59b1196579f468eb7236e0298c6e4af4b9b9202e43a",
+    "sourceDimensions": [
+      2422,
+      3123
+    ],
+    "sourceBytes": 147386,
+    "dimensions": [
+      794,
+      1024
+    ],
+    "bytes": 108831,
+    "transformation": "sips -Z 1024 research/artwork160-world-afc-ofc/originals/823e778ac2c4ec777085.png --out research/artwork160-world-afc-ofc/world/823e778ac2c4ec777085.png",
+    "supersedesSha256": "2e8ed2f69f238ebf610d4736b692f3e5974fad1d5a368d68f94a35a886fab7ca",
+    "supersedesSource": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/vietnam/S%C3%B4ng_Lam_Ngh%E1%BB%87_An.svg"
+  },
+  {
+    "id": "13551f26a779af36ed54",
+    "name": "Becamex Ho Chi Minh City",
+    "path": "research/artwork160-world-afc-ofc/world/13551f26a779af36ed54.png",
+    "sha256": "45725e81f42a32439b31fe89b64d3b4d54373963bdc40835ad985ebb6ae456c3",
+    "source": "https://drive.google.com/file/d/1HJ3QhMtDW-udzAQMrNzj2SeABZ0jw_Lr/view",
+    "sourcePage": "https://vpf.vn/tai-lieu-vleague/download-v-league/logo-giai-va-logo-14-clb-tham-du-giai-vdqg-lpbank-2025-26/",
+    "author": "Becamex Ho Chi Minh City via Vietnam Professional Football (VPF)",
+    "rights": "Official VPF club identification artwork published in a dated media download collection; no explicit private-only restriction identified; trademark/publication review remains advisory; no redistribution permission claimed.",
+    "identityEvidence": "VPF league operator 2025–26 V.League 1 14-club official logo pack published September 11 2025; directly named club folder and art file LOGO BECAMEX TP HCM FC NEW-01.png; original Drive file modified 2025-08-14T03:21:25.000Z (before both 2026 scenario anchor dates). Exact stable ID/name matched opening VIE.1 roster; source crest imagery and alpha inspected; no identityReview flag. Source pack https://drive.google.com/drive/folders/1PrzoAKZv1PJ400Se7wyghlqAy0tmgp-t.",
+    "sourcePath": "research/artwork160-world-afc-ofc/originals/13551f26a779af36ed54.png",
+    "sourceSha256": "f57566fa94cd28c10c59bbd6f857f783c5d7ac23288780b73231ae7f609dc289",
+    "sourceDimensions": [
+      2914,
+      2914
+    ],
+    "sourceBytes": 289180,
+    "dimensions": [
+      1024,
+      1024
+    ],
+    "bytes": 192077,
+    "transformation": "sips -Z 1024 research/artwork160-world-afc-ofc/originals/13551f26a779af36ed54.png --out research/artwork160-world-afc-ofc/world/13551f26a779af36ed54.png"
+  },
+  {
+    "id": "e58346e0620bf8df8b01",
+    "name": "Cong An Ho Chi Minh City",
+    "path": "research/artwork160-world-afc-ofc/world/e58346e0620bf8df8b01.png",
+    "sha256": "6b8321170e3847e1c41ba62cff3a0b3858e54eb6c7a3ee3d8f259c5a90806d6a",
+    "source": "https://drive.google.com/file/d/1QlwkAHPaTQ161ZCSrBV5Bm1jy8_h7yR-/view",
+    "sourcePage": "https://vpf.vn/tai-lieu-vleague/download-v-league/logo-giai-va-logo-14-clb-tham-du-giai-vdqg-lpbank-2025-26/",
+    "author": "Cong An Ho Chi Minh City via Vietnam Professional Football (VPF)",
+    "rights": "Official VPF club identification artwork published in a dated media download collection; no explicit private-only restriction identified; trademark/publication review remains advisory; no redistribution permission claimed.",
+    "identityEvidence": "VPF league operator 2025–26 V.League 1 14-club official logo pack published September 11 2025; directly named club folder and art file Logo CAHCM.png; original Drive file modified 2025-08-12T04:54:49.000Z (before both 2026 scenario anchor dates). Exact stable ID/name matched opening VIE.1 roster; source crest imagery and alpha inspected; no identityReview flag. Source pack https://drive.google.com/drive/folders/1PrzoAKZv1PJ400Se7wyghlqAy0tmgp-t.",
+    "sourcePath": "research/artwork160-world-afc-ofc/world/e58346e0620bf8df8b01.png",
+    "sourceSha256": "6b8321170e3847e1c41ba62cff3a0b3858e54eb6c7a3ee3d8f259c5a90806d6a",
+    "sourceDimensions": [
+      1035,
+      1036
+    ],
+    "sourceBytes": 186038,
+    "dimensions": [
+      1035,
+      1036
+    ],
+    "bytes": 186038,
+    "transformation": "Original PNG unchanged"
+  },
+  {
+    "id": "05cd4b414ea487d117b7",
+    "name": "Haiphong",
+    "path": "research/artwork160-world-afc-ofc/world/05cd4b414ea487d117b7.png",
+    "sha256": "0b077fca110f538ae859f1af78d250667a407182cc3dfd3d181b3841501bee1c",
+    "source": "https://drive.google.com/file/d/1hPgzu69rZDqNspqEYKkxBuvMNozgGUWQ/view",
+    "sourcePage": "https://vpf.vn/tai-lieu-vleague/download-v-league/logo-giai-va-logo-14-clb-tham-du-giai-vdqg-lpbank-2025-26/",
+    "author": "Haiphong via Vietnam Professional Football (VPF)",
+    "rights": "Official VPF club identification artwork published in a dated media download collection; no explicit private-only restriction identified; trademark/publication review remains advisory; no redistribution permission claimed.",
+    "identityEvidence": "VPF league operator 2025–26 V.League 1 14-club official logo pack published September 11 2025; directly named club folder and art file HPFC_logo2.png; original Drive file modified 2025-07-21T05:24:45.000Z (before both 2026 scenario anchor dates). Exact stable ID/name matched opening VIE.1 roster; source crest imagery and alpha inspected; no identityReview flag. Source pack https://drive.google.com/drive/folders/1PrzoAKZv1PJ400Se7wyghlqAy0tmgp-t.",
+    "sourcePath": "research/artwork160-world-afc-ofc/originals/05cd4b414ea487d117b7.png",
+    "sourceSha256": "c7ec3dd43339edebf1e9f0337f253b2f08ea785a9c3f650294ba0301d397022f",
+    "sourceDimensions": [
+      3750,
+      3750
+    ],
+    "sourceBytes": 391713,
+    "dimensions": [
+      1024,
+      1024
+    ],
+    "bytes": 163174,
+    "transformation": "sips -Z 1024 research/artwork160-world-afc-ofc/originals/05cd4b414ea487d117b7.png --out research/artwork160-world-afc-ofc/world/05cd4b414ea487d117b7.png",
+    "supersedesSha256": "20b4fc136250cf1056ea213a0121dd7bd0dbd5a3325c11e4b410de4b1c83c9d8",
+    "supersedesSource": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/vietnam/H%E1%BA%A3i_Ph%C3%B2ng.svg"
+  },
+  {
+    "id": "316201701ed076c6925f",
+    "name": "Hoang Anh Gia Lai",
+    "path": "research/artwork160-world-afc-ofc/world/316201701ed076c6925f.png",
+    "sha256": "58c97a564c93981db668dcc33e8307f88bfdf287af40f49a94ab9083542ef63c",
+    "source": "https://drive.google.com/file/d/1cZAoF94Yv_x7AkpjJZzembnqVrz1bQUl/view",
+    "sourcePage": "https://vpf.vn/tai-lieu-vleague/download-v-league/logo-giai-va-logo-14-clb-tham-du-giai-vdqg-lpbank-2025-26/",
+    "author": "Hoang Anh Gia Lai via Vietnam Professional Football (VPF)",
+    "rights": "Official VPF club identification artwork published in a dated media download collection; no explicit private-only restriction identified; trademark/publication review remains advisory; no redistribution permission claimed.",
+    "identityEvidence": "VPF league operator 2025–26 V.League 1 14-club official logo pack published September 11 2025; directly named club folder and art file Logo LPBHAGL_update 1_4.png; original Drive file modified 2025-07-21T05:24:45.000Z (before both 2026 scenario anchor dates). Exact stable ID/name matched opening VIE.1 roster; source crest imagery and alpha inspected; no identityReview flag. Source pack https://drive.google.com/drive/folders/1PrzoAKZv1PJ400Se7wyghlqAy0tmgp-t.",
+    "sourcePath": "research/artwork160-world-afc-ofc/world/316201701ed076c6925f.png",
+    "sourceSha256": "58c97a564c93981db668dcc33e8307f88bfdf287af40f49a94ab9083542ef63c",
+    "sourceDimensions": [
+      1921,
+      1921
+    ],
+    "sourceBytes": 205546,
+    "dimensions": [
+      1921,
+      1921
+    ],
+    "bytes": 205546,
+    "transformation": "Original PNG unchanged",
+    "supersedesSha256": "fc75d15d0f4c23ee11b03bf6faf7fe0b18ddbd88723c87e646c666c9e8993078",
+    "supersedesSource": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/vietnam/Ho%C3%A0ng_Anh_Gia_Lai.svg"
+  },
+  {
+    "id": "6f9a3bbed4ca3e9daab0",
+    "name": "PVF-CAND",
+    "path": "research/artwork160-world-afc-ofc/world/6f9a3bbed4ca3e9daab0.png",
+    "sha256": "273b30c99e34bb18bfe53377a755868009f39ffbaf24efedb18b421087817ec9",
+    "source": "https://drive.google.com/file/d/1NNcqAl2Fz3Dugvpt3mcdINxihdtQc68Y/view",
+    "sourcePage": "https://vpf.vn/tai-lieu-vleague/download-v-league/logo-giai-va-logo-14-clb-tham-du-giai-vdqg-lpbank-2025-26/",
+    "author": "PVF-CAND via Vietnam Professional Football (VPF)",
+    "rights": "Official VPF club identification artwork published in a dated media download collection; no explicit private-only restriction identified; trademark/publication review remains advisory; no redistribution permission claimed.",
+    "identityEvidence": "VPF league operator 2025–26 V.League 1 14-club official logo pack published September 11 2025; directly named club folder and art file PVF-CAND-logo.png; original Drive file modified 2025-08-08T06:58:39.000Z (before both 2026 scenario anchor dates). Exact stable ID/name matched opening VIE.1 roster; source crest imagery and alpha inspected; no identityReview flag. Source pack https://drive.google.com/drive/folders/1PrzoAKZv1PJ400Se7wyghlqAy0tmgp-t.",
+    "sourcePath": "research/artwork160-world-afc-ofc/originals/6f9a3bbed4ca3e9daab0.png",
+    "sourceSha256": "b8dd52b6dcb22442cbcfba4b9e6cff93df7bafc314b884851769fa8f41f5a3f1",
+    "sourceDimensions": [
+      2551,
+      2551
+    ],
+    "sourceBytes": 304963,
+    "dimensions": [
+      1024,
+      1024
+    ],
+    "bytes": 298198,
+    "transformation": "sips -Z 1024 research/artwork160-world-afc-ofc/originals/6f9a3bbed4ca3e9daab0.png --out research/artwork160-world-afc-ofc/world/6f9a3bbed4ca3e9daab0.png"
+  },
+  {
+    "id": "d029ddf6cb49ddc467db",
+    "name": "Ninh Binh",
+    "path": "research/artwork160-world-afc-ofc/world/d029ddf6cb49ddc467db.png",
+    "sha256": "b0018bf29680f4b0caf3c9fb282b906cce3704e93779b55df8d23a7760042cc1",
+    "source": "https://drive.google.com/file/d/1d5xTShuHU6-B-Dl-_3hBmEuhDXNxPLvC/view",
+    "sourcePage": "https://vpf.vn/tai-lieu-vleague/download-v-league/logo-giai-va-logo-14-clb-tham-du-giai-vdqg-lpbank-2025-26/",
+    "author": "Ninh Binh via Vietnam Professional Football (VPF)",
+    "rights": "Official VPF club identification artwork published in a dated media download collection; no explicit private-only restriction identified; trademark/publication review remains advisory; no redistribution permission claimed.",
+    "identityEvidence": "VPF league operator 2025–26 V.League 1 14-club official logo pack published September 11 2025; directly named club folder and art file Logo_BG_Transparency.png; original Drive file modified 2025-07-09T01:33:55.000Z (before both 2026 scenario anchor dates). Exact stable ID/name matched opening VIE.1 roster; source crest imagery and alpha inspected; no identityReview flag. Source pack https://drive.google.com/drive/folders/1PrzoAKZv1PJ400Se7wyghlqAy0tmgp-t.",
+    "sourcePath": "research/artwork160-world-afc-ofc/world/d029ddf6cb49ddc467db.png",
+    "sourceSha256": "b0018bf29680f4b0caf3c9fb282b906cce3704e93779b55df8d23a7760042cc1",
+    "sourceDimensions": [
+      1050,
+      1050
+    ],
+    "sourceBytes": 130999,
+    "dimensions": [
+      1050,
+      1050
+    ],
+    "bytes": 130999,
+    "transformation": "Original PNG unchanged",
+    "supersedesSha256": "e20770bfe033fbd3c8115b475b4863c7d8db17dbfa1e3b2cb9806e2641acb062",
+    "supersedesSource": "https://raw.githubusercontent.com/JoseArroyave/football-logos/5ab11fed47427b3003f4b276554491fe683387b1/logos/vietnam/Ninh_B%C3%ACnh.svg"
+  }
+]

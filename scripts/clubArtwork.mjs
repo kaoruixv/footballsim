@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {readFileSync,existsSync} from 'node:fs';
+import {readFileSync,existsSync,readdirSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {createServer} from 'vite';
 import React from 'react';
@@ -10,7 +10,24 @@ import pending from '../src/data/competitionArtworkPending.json' with {type:'jso
 import organizers from '../src/data/competitionOrganizerAliases.json' with {type:'json'};
 import aliases from '../research/artwork151/competition-aliases.json' with {type:'json'};
 import preview from '../research/artwork152/local-preview-manifest.json' with {type:'json'};
-const quarantinedHashes=new Set(preview.filter(row=>row.publicationCleared!==true&&row.reviewAdvisory!==true).map(row=>row.sha256));
+import supersededQuarantine from '../research/artwork152/superseded-club-crest-quarantine.json' with {type:'json'};
+const quarantinedHashes=new Set(preview.filter(row=>row.publicationCleared!==true&&row.reviewAdvisory!==true).map(row=>row.sha256).concat(supersededQuarantine.map(row=>row.old.sha256)));
+// An independent official replacement may supersede only a source-specific
+// noncommercial artifact, never its restriction or hash.
+for(const {old,replacementSha256,replacementSource,replacementSourcePage} of supersededQuarantine){
+ assert.equal(old.kind,'club');assert(!old.publicationCleared&&!old.reviewAdvisory);
+ assert(old.rights.includes('football-logos.cc')&&old.rights.includes('Noncommercial research only'));
+ assert(replacementSourcePage.startsWith('https://vpf.vn/')&&replacementSource.startsWith('https://drive.google.com/'));
+ assert.notEqual(old.sha256,replacementSha256);
+ const matches=preview.filter(row=>row.kind==='club'&&row.id===old.id);
+ assert.equal(matches.length,1);assert.equal(matches[0].sha256,replacementSha256);
+ assert.equal(matches[0].source,replacementSource);assert(matches[0].reviewAdvisory);
+ assert(quarantinedHashes.has(old.sha256));
+}
+if(supersededQuarantine.length)for(const file of readdirSync('club-data/c0-18/crests')){
+ const digest=createHash('sha256').update(readFileSync('club-data/c0-18/crests/'+file)).digest('hex');
+ assert(!supersededQuarantine.some(r=>r.old.sha256===digest),'Superseded restricted crest bytes still bundled: '+file);
+}
 for(const row of preview){
  const file=row.target.split('/').at(-1);
  const map=row.kind==='club'?crests:logos;

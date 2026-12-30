@@ -1,0 +1,67 @@
+[
+  {
+    "id": "68b7b52888c62e4603b1",
+    "name": "ZED FC",
+    "path": "research/artwork160-world-caf2/world/68b7b52888c62e4603b1.png",
+    "source": "https://semedia.filgoal.com/photos/team/medium/1683.png",
+    "sourcePage": "https://www.egyptianproleague.com/team/29/detials/1683",
+    "author": "Club emblem; author not disclosed",
+    "rights": "Unknown; official league identification artwork; publication rights unresolved",
+    "sha256": "aff717491a3a172c9e12a6134f3dae33405ac47f0cabfd15d01522ad9743a84a",
+    "identityEvidence": "2023-06-09 Ahram Online published club-supplied Facebook logo as file photo. Identical green ray quadrants, black ZED FC uppercase and underscore, white shield edge and black lower chevron. Article confirms FC Masr renamed in 2020. Visual corroboration: https://english.ahram.org.eg/Media/News/2023/6/9/41_2023-638219389323296341-329.jpg",
+    "datedEvidence": "https://english.ahram.org.eg/UI/Front/Inner.aspx?NewsContentID=502692",
+    "byteProvenance": "Exact PNG response bytes of indexed web image link; upstream network bytes not independently fetched."
+  },
+  {
+    "id": "b47c4c21669aff4f39be",
+    "name": "National Bank of Egypt",
+    "path": "research/artwork160-world-caf2/world/b47c4c21669aff4f39be.png",
+    "source": "https://semedia.filgoal.com/photos/team/medium/2188.png",
+    "sourcePage": "https://www.egyptianproleague.com/team/21/detials/2188",
+    "author": "Club emblem; author not disclosed",
+    "rights": "Unknown; official league identification artwork; publication rights unresolved",
+    "sha256": "67660f986e3eb615c0ee1b0075625d01cac65769ad60eb7f605351cc7c5cd9b7",
+    "identityEvidence": "2020-10-14 FilGoal promotion report photograph of team holding a banner bearing the green circular crest with matching Arabic top arc, white central field and abstract orange/green athlete. Same design and colours as the contemporary official league team profile. Visual corroboration: https://media.filgoal.com/news/verylarge/259243_0.jpg",
+    "datedEvidence": "https://www.filgoal.com/articles/396198",
+    "byteProvenance": "Exact PNG response bytes of indexed web image link; upstream network bytes not independently fetched."
+  },
+  {
+    "id": "13a34163a72538f4f005",
+    "name": "Modern Sport",
+    "path": "research/artwork160-world-caf2/world/13a34163a72538f4f005.png",
+    "source": "https://semedia.filgoal.com/photos/team/medium/12724.png",
+    "sourcePage": "https://www.egyptianproleague.com/team/34/detials/12724",
+    "author": "Club emblem; author not disclosed",
+    "rights": "Unknown; official league identification artwork; publication rights unresolved",
+    "sha256": "5bb2154b3787366cce3bd49bfade121f4e1239360268b11f806ec279e97be4d2",
+    "identityEvidence": "2024-07-02 Senego published the club announcement of its changed name and green lion logo, which visually matches the green ring, white MODERN SPORT CLUB wording, green lion and two round dots. Announcement image: https://senego.com/wp-content/uploads/2024/07/Photo-Modern-Future-FC-devient-Modern-Sport-Club.-Une-transformation-radicale_0.jpg",
+    "datedEvidence": "https://senego.com/photo-modern-future-fc-devient-modern-sport-club-une-transformation-radicale_1718123.html",
+    "byteProvenance": "Exact PNG response bytes of indexed web image link; upstream network bytes not independently fetched."
+  },
+  {
+    "id": "0b6f1cd68693d62fb4ec",
+    "name": "Ghazl El Mahalla",
+    "path": "research/artwork160-world-caf2/world/0b6f1cd68693d62fb4ec.png",
+    "source": "https://semedia.filgoal.com/photos/team/medium/7.png",
+    "sourcePage": "https://www.egyptianproleague.com/team/38/detials/7",
+    "author": "Club emblem; author not disclosed",
+    "rights": "Unknown; official league identification artwork; publication rights unresolved",
+    "sha256": "7907a56409f59b62f6fb59bba19d0f5762e37a6e3243d5e4b6fac77bde3cafa5",
+    "identityEvidence": "2024-09-08 FilGoal published official crest change: the logo graphic exactly matches sky-blue pointed shield with white Arabic title, gold star, Egyptian profile and GHAZL ELMAHALLA FC 1936. Not the older red logo. Visual corroboration: https://media.filgoal.com/news/verylarge/350532_0.jpg",
+    "datedEvidence": "https://www.filgoal.com/articles/489852",
+    "byteProvenance": "Exact PNG response bytes of indexed web image link; upstream network bytes not independently fetched."
+  },
+  {
+    "id": "48b2a47e36122c99051b",
+    "name": "Wadi Degla",
+    "path": "research/artwork160-world-caf2/world/48b2a47e36122c99051b.png",
+    "source": "https://semedia.filgoal.com/photos/team/medium/1016.png",
+    "sourcePage": "https://www.egyptianproleague.com/team/42/detials/1016",
+    "author": "Club emblem; author not disclosed",
+    "rights": "Unknown; official league identification artwork; publication rights unresolved",
+    "sha256": "e4afff91ef16d1e79b45a75cbf1d16dca83dbe60fabf9fb89377a5b44ddd72ed",
+    "identityEvidence": "2021-03-14 FilGoal club expansion report prominently displays matching yellow outlined shield on black with leaping gazelle, WADI DEGLA text and yellow checkerboard lower portion. Dated graphic: https://media.filgoal.com/news/verylarge/251237_0.PNG",
+    "datedEvidence": "https://www.filgoal.com/articles/406328",
+    "byteProvenance": "Exact PNG response bytes of indexed web image link; upstream network bytes not independently fetched."
+  }
+]

@@ -1,0 +1,1 @@
+7e14dd0feb569e2b38be 300 300 clear 21372 opaque 67154 partial 1474 edge clear 1066 edge opaque 0 edge total 1196

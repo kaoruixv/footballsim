@@ -1,0 +1,26 @@
+[
+  {
+    "id": "7e14dd0feb569e2b38be",
+    "name": "Colo-Colo",
+    "source": "https://www.anfp.cl/wp-content/uploads/2024/11/colo-colo-2019-logo-295F85E3FE-seeklogo.com_.png",
+    "sourcePage": "https://www.anfp.cl/clubes/",
+    "author": "Club Social y Deportivo Colo-Colo; official ANFP display (filename identifies Seeklogo upstream; corresponding listing credits Sergio Gonzalez | CRGDESIGN)",
+    "rights": "Official national association display; possible Seeklogo derivative upstream disclosed and rights unresolved advisory. No explicit restriction found on accessed resource; not a redistribution grant.",
+    "identityEvidence": "Named Colo-Colo in ANFP official bulk directory, November 2024 asset path, navy shield and Mapuche profile with red COLO-COLO banner. Official 2025 November league match refereeing report corroborates regular crest (https://www.campeonatochileno.cl/wp-content/uploads/2025/11/Informe-Arbitro-UNION-ESPANOLA-COLO-COLO.pdf#page=4), as does official May 2026 Copa de la Liga minutes table (https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Tabla-Oficial-Minutos-Copa-de-la-liga-2026.pptx.pdf#page=2) and FIFA Collect club profile (https://collect.fifa.com/clubs/colo-colo).",
+    "path": "research/artwork160-world-americas2/world/7e14dd0feb569e2b38be.png",
+    "sha256": "717a26f29a7ee3da83f8249675f9f6fdb0a684ef57a569edbe44179079d55938",
+    "stageSnapshot": "26ebe877",
+    "kind": "club",
+    "target": "club-data/c0-18/crests/7e14dd0feb569e2b38be.png",
+    "dimensions": [
+      300,
+      300
+    ],
+    "publicationCleared": false,
+    "reviewAdvisory": true,
+    "datedScopes": [
+      "2026-01-01:CHI.1",
+      "2026-07-01:CHI.1"
+    ]
+  }
+]

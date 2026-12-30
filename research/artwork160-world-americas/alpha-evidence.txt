@@ -1,0 +1,5 @@
+c0a7459444371eae1d10 138 142 clear 5432 opaque 12719 partial 1445 edge clear 483 edge opaque 0 edge total 556
+73de811eb271f94f60e7 592 592 clear 199883 opaque 148530 partial 2051 edge clear 2364 edge opaque 0 edge total 2364
+3358dbc318ff3d7ef05c 532 601 clear 148306 opaque 169998 partial 1428 edge clear 2262 edge opaque 0 edge total 2262
+c1c13e7ec97e13d69360 1000 992 clear 339268 opaque 641131 partial 11601 edge clear 3980 edge opaque 0 edge total 3980
+f4904f53dcbe970209fa 250 256 clear 13120 opaque 47851 partial 3029 edge clear 914 edge opaque 1 edge total 1008

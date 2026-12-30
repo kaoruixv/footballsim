@@ -1,0 +1,50 @@
+[
+  {
+    "id": "5524cde2ab797706a25a",
+    "name": "Miami FC",
+    "source": "https://cdn1.sportngin.com/attachments/document/5ad7-2128253/800X800px.png",
+    "sourcePage": "https://www.uslchampionship.com/miami-fc-roster",
+    "author": "USL Championship league image CDN (club mark)",
+    "rights": "Official league display; rights unresolved advisory.",
+    "identityEvidence": "Prior named USL roster page recorded this exact origin URL in CONCACAF review inventory (newly retrieved full-size image bytes, not the held 120px opaque archive). The club's official 2015 badge reveal describes orange, blue and aqua (https://www.miamifc.com/news/2015/08/10/miami-fc-unveils-official-badge-and-seal/); March 2026 kit reveal explicitly identifies the same world-map crest (https://www.miamifc.com/news/2026/03/06/elegance-and-identity-macron-and-miami-fc-unveil-the-new-home-kit-2026/).",
+    "path": "research/artwork160-world-americas4/world/5524cde2ab797706a25a.png",
+    "sha256": "144cb38ecf88c3f3a0ced1ed9dfb944e155395e681609e62a9a98c6311d11d24",
+    "stageSnapshot": "26ebe877"
+  },
+  {
+    "id": "d5232c0927b3aa817f8f",
+    "name": "Louisville City FC",
+    "source": "https://cdn1.sportngin.com/attachments/document/5560-2305725/LOU___Web_Logo_200x200.png",
+    "sourcePage": "https://www.uslchampionship.com/espn",
+    "author": "USL Championship league image CDN; original crest design Matthew Wolff Design",
+    "rights": "Official league display; rights unresolved advisory.",
+    "identityEvidence": "Prior official league source URL in CONCACAF review inventory; new transparent response, not held opaque thumbnail. Official Nov 17, 2020 rebrand describes purple shield, three fleur-de-lis and two stars (https://www.uslchampionship.com/news_article/show/1133228). Club 2025 printable schedule verifies structure (https://www.loucity.com/wp-content/uploads/sites/22/2025/03/LouCity-printable-schedule.pdf#page=1), and June 2026 match notes show same purple shield and two stars (https://www.detcityfc.com/wp-content/uploads/sites/56/2026/06/2026_0620_DCFCM_V_LOU.pdf#page=1).",
+    "path": "research/artwork160-world-americas4/world/d5232c0927b3aa817f8f.png",
+    "sha256": "81bb339024c43310114853808e00559ac0fc9a25df7752c8d983e88bcf11ed10",
+    "stageSnapshot": "26ebe877"
+  },
+  {
+    "id": "ce0966a7d0ac1221cdb7",
+    "name": "Detroit City FC",
+    "source": "https://cdn1.sportngin.com/attachments/document/d116-2893492/DCFC-Primary_Square.png",
+    "sourcePage": "https://www.uslchampionship.com/detroit-city-fc",
+    "author": "USL Championship league image CDN (club mark)",
+    "rights": "Official league display; rights unresolved advisory.",
+    "identityEvidence": "Prior named official USL club page records source URL; transparent independent response is not archive thumbnail. Official club 2021 document describes maroon shield, gold fleur-de-lis and golden figure holding radiant starburst (https://www.detcityfc.com/wp-content/uploads/sites/56/2022/01/DCFC_2021_Operations_Internships.pdf#page=1); April 30, 2026 SEC Form C-AR submitted by DCFC Holdings corroborates burgundy/gold crest (https://www.sec.gov/Archives/edgar/data/1630745/000163074526000001/formcardcfc2025.pdf#page=3).",
+    "path": "research/artwork160-world-americas4/world/ce0966a7d0ac1221cdb7.png",
+    "sha256": "0352a3eb1803a5e99c98e2561c8c9d0fbf0142055a75e64dc2048230e095402b",
+    "stageSnapshot": "26ebe877"
+  },
+  {
+    "id": "9249ff5536fa4cb07265",
+    "name": "Indy Eleven",
+    "source": "https://a.espncdn.com/i/teamlogos/soccer/500/17360.png",
+    "sourcePage": "https://www.espn.com/soccer/match/_/gameId/401842096/indy-eleven-sporting-jax",
+    "author": "ESPN team artwork CDN (club mark)",
+    "rights": "Third-party sports media display; rights unresolved advisory.",
+    "identityEvidence": "Original-size ESPN source URL recorded by CONCACAF review inventory, independently retrieved transparent 500px bytes (not held opaque thumbnail). Official 2025 September match programme's 2026 season ticket announcement depicts matching navy shield, red checkerboard, blue figure, red circular white star (https://www.indyeleven.com/wp-content/uploads/sites/18/2025/09/9-27-v-TUL.pdf#page=20). Official club network directory corroborates identity (https://www.indyeleven.com/).",
+    "path": "research/artwork160-world-americas4/world/9249ff5536fa4cb07265.png",
+    "sha256": "efb2373d75560e146b668aecdeb54f9c1bac0577156709f791f52ee5634fed09",
+    "stageSnapshot": "26ebe877"
+  }
+]

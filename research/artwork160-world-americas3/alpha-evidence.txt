@@ -1,0 +1,2 @@
+eccdf5daac5014671657 265 250 clear 17147 opaque 47233 partial 1870 edge clear 998 edge opaque 0 edge total 1026
+cc62c88075783637dbaf 256 256 clear 45344 opaque 19073 partial 1119 edge clear 1020 edge opaque 0 edge total 1020

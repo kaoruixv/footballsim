@@ -1,0 +1,40 @@
+[
+  {
+    "id": "07da2f6312391ad9dd44",
+    "source": "https://drive.google.com/file/d/1BsACselsmaSFvN0_44IvTakGP7ztB7Ip/view",
+    "filename": "logo clb Khatoco Khanh Hoa.pdf",
+    "sha256": "0f4f9be530540c5c362f8424f041b9657d5acff2c553f8e870c40be4bbfd1cb4",
+    "sourceBytes": 250067,
+    "reason": "Original official PDF has fully opaque blue rectangular surround, no transparent margins. Need official transparent variant."
+  },
+  {
+    "id": "a661b4bf76a66c8c0bf6",
+    "source": "https://drive.google.com/file/d/1nKWDkaG6x1_f4WcYqJphgg2a2U-6VN1d/view",
+    "filename": "LOGO_THE_CONG_VIETTEL_DO.pdf",
+    "sha256": "712b45ca28b5c4f630d40b0a4d2fbd9ab575b02dce49ac78bcbec543da02e685",
+    "sourceBytes": 326594,
+    "reason": "Both official positive AI and PDF contain a fully opaque rectangular white surround. Need official transparent variant."
+  },
+  {
+    "id": "25ffaa99fe7e1ad0b9de",
+    "source": "https://drive.google.com/file/d/1smfW5i3G66POCvIMfTVZzv2C2EvO6_1y/view",
+    "filename": "DATH_Logo Final Artwork_20250811.pdf",
+    "sha256": "2137874fb9c1a7426c831a103e987803ee3e063d4ce2891e50dba8d8e568778d",
+    "sourceBytes": 425064,
+    "reason": "Official four-page presentation PDF has opaque backgrounds. Separate official AI selected instead."
+  },
+  {
+    "id": "a661b4bf76a66c8c0bf6",
+    "source": "https://drive.google.com/file/d/1Ntz62yv8p9Jf9kRskQr4emmbnauCIT-o/view",
+    "filename": "LOGO_THE_CONG_VIETTEL_DO.ai.ps",
+    "sha256": "5f19b33199ee4849e7c90fbae7f35f31b4863e3ca2817ddb804ea430fc95da5b",
+    "sourceBytes": 1178454,
+    "reason": "Both official positive AI and PDF contain a fully opaque rectangular white surround. Need official transparent variant."
+  },
+  {
+    "id": "fdd319bb07b742ae5c1d",
+    "name": "Gia Dinh",
+    "source": "https://drive.google.com/drive/folders/1ZhraEE3_XJtIODT5uAYjGL-KAa7si8nF",
+    "reason": "VPF 2025/26 second-tier pack folder explicitly labels Xuân Thiện Phú Thọ (Tên mới của Gia Định). Runtime stable club name remains Gia Dinh; rebrand and identity anchor need independent resolution, no artwork acquired."
+  }
+]

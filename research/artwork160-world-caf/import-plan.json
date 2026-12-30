@@ -1,0 +1,148 @@
+[
+  {
+    "id": "caadf2b19fddc931f230",
+    "name": "EGS Gafsa",
+    "path": "research/artwork160-world-caf/world/caadf2b19fddc931f230.png",
+    "source": "https://www.ftf.org.tn/fr/wp-content/uploads/2015/02/1888834x4.png",
+    "sourcePage": "https://www.ftf.org.tn/fr/club/egs-gafsa/",
+    "author": "Club emblem; author not disclosed",
+    "rights": "Unknown; official identification artwork; publication rights unresolved",
+    "sha256": "b9cd35691c9c970dfdc4b5cb534dcb13e8ce35a3f784fb22dbe6ccab836da227",
+    "identityEvidence": "2023-06-01: Dated Al Chourouk fixture graphic visually matches the green/yellow shield, Arabic cursive header, 1967 on green banner and EGSG white lettering on horizontal green bands. Article: https://www.alchourouk.com/article/الرابطة-الثانية-موعد-تحديد-البطل-بين-مستقبل-المرسى-وقوافل-قفصة ; corroborating image (view only): https://www.alchourouk.com/sites/default/files/article/a_3975.jpg",
+    "stageSnapshot": "0b1bc548371467b67eabe1e5306e64dbd6971dfa CAF cups artwork receipt",
+    "datedEvidence": "https://www.alchourouk.com/article/الرابطة-الثانية-موعد-تحديد-البطل-بين-مستقبل-المرسى-وقوافل-قفصة",
+    "kind": "club",
+    "target": "club-data/c0-18/crests/caadf2b19fddc931f230.png",
+    "dimensions": [
+      80,
+      80
+    ],
+    "publicationCleared": false,
+    "reviewAdvisory": true,
+    "datedScopes": [
+      "2026-01-01:TUN.2.b"
+    ]
+  },
+  {
+    "id": "bfd73aa4f58f25952f55",
+    "name": "ES Zarzis",
+    "path": "research/artwork160-world-caf/world/bfd73aa4f58f25952f55.png",
+    "source": "https://www.ftf.org.tn/fr/wp-content/uploads/2015/02/2147482335x4_bbbe9ad5f57a258be588930a62e35858.png",
+    "sourcePage": "https://www.ftf.org.tn/fr/club/es-zarzis",
+    "author": "Club emblem; author not disclosed",
+    "rights": "Unknown; official identification artwork; publication rights unresolved",
+    "sha256": "2f973868aa947b214082362f9da7c0f537677032ed90e18df7828b9e47b50bdd",
+    "identityEvidence": "2023-08-14: Dated Al Chourouk graphic visually matches yellow/red roundel, black tree, 1934, Arabic red-band lettering and ESZ initials. Article: https://www.alchourouk.com/article/الرابطة-الثانية-الترجي-الجرجيسي-يعزز-صفوفه-بإنتدابات-جديدة-ويجدد-عقود-بعض-لاعبيه ; corroborating image (view only): https://www.alchourouk.com/sites/default/files/article/a.a_191.jpeg",
+    "stageSnapshot": "0b1bc548371467b67eabe1e5306e64dbd6971dfa CAF cups artwork receipt",
+    "datedEvidence": "https://www.alchourouk.com/article/الرابطة-الثانية-الترجي-الجرجيسي-يعزز-صفوفه-بإنتدابات-جديدة-ويجدد-عقود-بعض-لاعبيه",
+    "kind": "club",
+    "target": "club-data/c0-18/crests/bfd73aa4f58f25952f55.png",
+    "dimensions": [
+      80,
+      80
+    ],
+    "publicationCleared": false,
+    "reviewAdvisory": true,
+    "datedScopes": [
+      "2026-01-01:TUN.1",
+      "2026-07-01:TUN.1"
+    ]
+  },
+  {
+    "id": "99d205678202d4a67579",
+    "name": "EO Sidi Bouzid",
+    "path": "research/artwork160-world-caf/world/99d205678202d4a67579.png",
+    "source": "https://www.ftf.org.tn/fr/wp-content/uploads/2015/03/logo_eosb.png",
+    "sourcePage": "https://www.ftf.org.tn/fr/club/o-sidi-bouzid",
+    "author": "Club emblem; author not disclosed",
+    "rights": "Unknown; official identification artwork; publication rights unresolved",
+    "sha256": "cc09d73db0a6ac212f8cfdc0597cd82c762c838d1f2e91403ac0b38be5891e7c",
+    "identityEvidence": "2022-12-16: Dated Al Chourouk graphic visually matches green roundel, two footballs, five rings, OSB initials, 1959 vertically, white/green stripes and Arabic/Latin lettering. Article: https://www.alchourouk.com/article/الرابطة-الأولى-أولمبيك-سيدي-بوزيد-يستأنف-التحضيرات-إستعدادا-لمواجهة-النادي-الإفريقي ; corroborating image (view only): https://www.alchourouk.com/sites/default/files/article/a_2050.jpg",
+    "stageSnapshot": "0b1bc548371467b67eabe1e5306e64dbd6971dfa CAF cups artwork receipt",
+    "datedEvidence": "https://www.alchourouk.com/article/الرابطة-الأولى-أولمبيك-سيدي-بوزيد-يستأنف-التحضيرات-إستعدادا-لمواجهة-النادي-الإفريقي",
+    "kind": "club",
+    "target": "club-data/c0-18/crests/99d205678202d4a67579.png",
+    "dimensions": [
+      80,
+      80
+    ],
+    "publicationCleared": false,
+    "reviewAdvisory": true,
+    "datedScopes": [
+      "2026-01-01:TUN.2.b"
+    ]
+  },
+  {
+    "id": "e8c3d0647b88d19b93cb",
+    "name": "AS Ariana",
+    "path": "research/artwork160-world-caf/world/e8c3d0647b88d19b93cb.png",
+    "source": "https://www.ftf.org.tn/fr/wp-content/uploads/2015/03/as_ariana.png",
+    "sourcePage": "https://www.ftf.org.tn/fr/club/association-s-ariana",
+    "author": "Club emblem; author not disclosed",
+    "rights": "Unknown; official identification artwork; publication rights unresolved",
+    "sha256": "2a13fe11a1dc68af575dc008156e9421b56e63483511553df3f1cb736c9204e2",
+    "identityEvidence": "2018-03-29: Dated Mosaique FM report image visually matches downward black triangular shield, white vertical stripes, Arabic top line, 1938 and vertical ASA letters. Article: https://www.mosaiquefm.net/fr/football/315706/foot-l-association-sportive-de-l-ariana-gele-l-activite-des-mineurs ; corroborating image (view only): https://content.mosaiquefm.net/uploads/content/thumbnails/asa_1522332333.jpg",
+    "stageSnapshot": "0b1bc548371467b67eabe1e5306e64dbd6971dfa CAF cups artwork receipt",
+    "datedEvidence": "https://www.mosaiquefm.net/fr/football/315706/foot-l-association-sportive-de-l-ariana-gele-l-activite-des-mineurs",
+    "kind": "club",
+    "target": "club-data/c0-18/crests/e8c3d0647b88d19b93cb.png",
+    "dimensions": [
+      180,
+      201
+    ],
+    "publicationCleared": false,
+    "reviewAdvisory": true,
+    "datedScopes": [
+      "2026-01-01:TUN.2.b"
+    ]
+  },
+  {
+    "id": "6470c411c285d265fdac",
+    "name": "CS Redaief",
+    "path": "research/artwork160-world-caf/world/6470c411c285d265fdac.png",
+    "source": "https://www.ftf.org.tn/fr/wp-content/uploads/2019/09/logo_cs_redayef.png",
+    "sourcePage": "https://www.ftf.org.tn/fr/club/cs-redayef",
+    "author": "Club emblem; author not disclosed",
+    "rights": "Unknown; official identification artwork; publication rights unresolved",
+    "sha256": "d84ba96cb592deb06c4c601060662eb6fcd9f93cd0220549d3a26ecdf082d004",
+    "identityEvidence": "2025-10-09: Dated Al Chourouk report image visually matches blue shield, FTF header, Arabic/French curved text, crescent ball with 1919 and CSR. Indexed palette with tRNS has transparent boundary and large clear area; exact source bytes. Article: https://www.alchourouk.com/article/الرابطة-الثانية-هلال-الرديف-يكشف-عن-هوية-مدربه-الجديد ; corroborating image (view only): https://www.alchourouk.com/sites/default/files/article/333400674_693735322504285_4403706249573936226_n_1702.jpg",
+    "stageSnapshot": "0b1bc548371467b67eabe1e5306e64dbd6971dfa CAF cups artwork receipt",
+    "datedEvidence": "https://www.alchourouk.com/article/الرابطة-الثانية-هلال-الرديف-يكشف-عن-هوية-مدربه-الجديد",
+    "kind": "club",
+    "target": "club-data/c0-18/crests/6470c411c285d265fdac.png",
+    "dimensions": [
+      65,
+      65
+    ],
+    "publicationCleared": false,
+    "reviewAdvisory": true,
+    "datedScopes": [
+      "2026-01-01:TUN.2.b"
+    ]
+  },
+  {
+    "id": "8137661247f5d3ff84bd",
+    "name": "CS Korba",
+    "path": "research/artwork160-world-caf/world/8137661247f5d3ff84bd.png",
+    "source": "https://www.ftf.org.tn/fr/wp-content/uploads/2019/09/logo_csk.png",
+    "sourcePage": "https://www.ftf.org.tn/fr/club/club-sportif-de-korba",
+    "author": "Club emblem; author not disclosed",
+    "rights": "Unknown; official identification artwork; publication rights unresolved",
+    "sha256": "6d8d399b0868688b143e7ff2ffb01cdc5fd051e3e1220e1aeafab85dd169544b",
+    "identityEvidence": "2025-12-06: Dated Mosaique FM report image visually matches green/yellow striped shield, diagonal Arabic banner, football in upper left, 1960 and CSK letters. Indexed palette tRNS; 312/316 boundary pixels clear, four near-white opaque bottom-tip pixels are minor source artifact; retained exact source bytes. Article: https://www.mosaiquefm.net/ar/كرة-القدم/1485321/النادي-القربي-جلسة-انتخابية-يوم-22ديسمبر-ورياح-التغيير-قادمة ; corroborating image (view only): https://content.mosaiquefm.net/uploads/content/large/1765006516.webp",
+    "stageSnapshot": "0b1bc548371467b67eabe1e5306e64dbd6971dfa CAF cups artwork receipt",
+    "datedEvidence": "https://www.mosaiquefm.net/ar/كرة-القدم/1485321/النادي-القربي-جلسة-انتخابية-يوم-22ديسمبر-ورياح-التغيير-قادمة",
+    "kind": "club",
+    "target": "club-data/c0-18/crests/8137661247f5d3ff84bd.png",
+    "dimensions": [
+      80,
+      80
+    ],
+    "publicationCleared": false,
+    "reviewAdvisory": true,
+    "datedScopes": [
+      "2026-01-01:TUN.2.b",
+      "2026-07-01:TUN.Cup"
+    ]
+  }
+]

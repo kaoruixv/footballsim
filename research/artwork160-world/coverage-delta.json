@@ -1,0 +1,111 @@
+{
+  "baseline": "26ebe877",
+  "scope": {
+    "CAF": {
+      "playableBefore": 438,
+      "playableAfter": 427,
+      "topFlightBefore": 138,
+      "topFlightAfter": 132
+    },
+    "AFC": {
+      "playableBefore": 547,
+      "playableAfter": 524,
+      "topFlightBefore": 219,
+      "topFlightAfter": 204
+    },
+    "OFC": {
+      "playableBefore": 127,
+      "playableAfter": 123,
+      "topFlightBefore": 68,
+      "topFlightAfter": 68
+    },
+    "CONCACAF": {
+      "playableBefore": 156,
+      "playableAfter": 150,
+      "topFlightBefore": 28,
+      "topFlightAfter": 28
+    },
+    "CONMEBOL": {
+      "playableBefore": 149,
+      "playableAfter": 143,
+      "topFlightBefore": 133,
+      "topFlightAfter": 127
+    },
+    "UEFA/other": {
+      "playableBefore": 663,
+      "playableAfter": 663,
+      "topFlightBefore": 2,
+      "topFlightAfter": 2
+    },
+    "global": {
+      "playableBefore": 2080,
+      "playableAfter": 2030,
+      "topFlightBefore": 588,
+      "topFlightAfter": 561
+    },
+    "nonUEFA": {
+      "playableBefore": 1417,
+      "playableAfter": 1367,
+      "topFlightBefore": 586,
+      "topFlightAfter": 559
+    }
+  },
+  "knownMissingRowsBefore": 4670,
+  "knownMissingRowsAfter": 4559,
+  "removedRows": 111,
+  "newRows": 0,
+  "acceptedIds": [
+    "012bcc01f6b2c8187b7f",
+    "05cd4b414ea487d117b7",
+    "0b6f1cd68693d62fb4ec",
+    "13551f26a779af36ed54",
+    "13a34163a72538f4f005",
+    "174cec1d5d09a20923bd",
+    "25ffaa99fe7e1ad0b9de",
+    "316201701ed076c6925f",
+    "3358dbc318ff3d7ef05c",
+    "354bcb16ec5ad9cbb65b",
+    "3a97e6d34d591d2d72c5",
+    "48b2a47e36122c99051b",
+    "48f724234fdf48014d7d",
+    "4cf7f2847636cc65d37c",
+    "5112dae6624a3051cf31",
+    "5524cde2ab797706a25a",
+    "6470c411c285d265fdac",
+    "68b7b52888c62e4603b1",
+    "6be485027746ec56d9df",
+    "6f9a3bbed4ca3e9daab0",
+    "7294748504f66ab17f75",
+    "73de811eb271f94f60e7",
+    "7e14dd0feb569e2b38be",
+    "8137661247f5d3ff84bd",
+    "823e778ac2c4ec777085",
+    "842b66b46533ff5b0a06",
+    "8ae488dab0c78870376e",
+    "9249ff5536fa4cb07265",
+    "99d205678202d4a67579",
+    "9b7123b671d7e7fa5019",
+    "9c92ec086d34de600aba",
+    "a608cdec39c90cf2a807",
+    "ac0bb94f051ec0174973",
+    "b47c4c21669aff4f39be",
+    "bfd73aa4f58f25952f55",
+    "c0a7459444371eae1d10",
+    "c1c13e7ec97e13d69360",
+    "c2be32a8e60db01efe27",
+    "c53106a4ece0e22e3cd0",
+    "caadf2b19fddc931f230",
+    "cc62c88075783637dbaf",
+    "ce0966a7d0ac1221cdb7",
+    "d029ddf6cb49ddc467db",
+    "d5232c0927b3aa817f8f",
+    "e58346e0620bf8df8b01",
+    "e81a486ab03b1dcc5761",
+    "e8c3d0647b88d19b93cb",
+    "eccdf5daac5014671657",
+    "f0fb32193b46d753d9d4",
+    "f4904f53dcbe970209fa"
+  ],
+  "feederDistinctBefore": 783,
+  "feederDistinctAfter": 783
+}

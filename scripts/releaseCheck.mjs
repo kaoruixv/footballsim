@@ -11,6 +11,7 @@ import {loadPrivateArtwork,markerName} from './privateCompetitionArtwork.mjs';
 import {gzipSync} from 'node:zlib';
 import baseLogos from '../src/data/competitionLogos.json' with {type:'json'};
 import previewArtwork from '../research/artwork152/local-preview-manifest.json' with {type:'json'};
+import supersededQuarantine from '../research/artwork152/superseded-club-crest-quarantine.json' with {type:'json'};
 
 const args=process.argv.slice(2);
 const localPreview=args.includes('--local-artwork-preview');
@@ -31,7 +32,7 @@ if(privateArt){
 }
 assert.deepEqual(readdirSync(dir).sort(),top,'Unexpected public package contents');
 // A withheld image must not leak into a public build under a different filename.
-const heldHashes=new Set(previewArtwork.filter(row=>row.publicationCleared!==true&&row.reviewAdvisory!==true).map(row=>row.sha256));
+const heldHashes=new Set(previewArtwork.filter(row=>row.publicationCleared!==true&&row.reviewAdvisory!==true).map(row=>row.sha256).concat(supersededQuarantine.map(row=>row.old.sha256)));
 let files=0,bytes=0;
 function walk(path){
   for(const item of readdirSync(path,{withFileTypes:true})){

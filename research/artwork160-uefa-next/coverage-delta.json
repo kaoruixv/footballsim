@@ -1,0 +1,22 @@
+{
+  "playable": {
+    "beforeUnique": 2080,
+    "afterUnique": 1852,
+    "beforeRows": 3751,
+    "afterRows": 3387
+  },
+  "feederOnly": {
+    "beforeUnique": 783,
+    "afterUnique": 770,
+    "beforeRows": 919,
+    "afterRows": 906
+  },
+  "UEFAPlayable": {
+    "beforeUnique": 663,
+    "afterUnique": 435
+  },
+  "UEFATopFlight": {
+    "beforeUnique": 2,
+    "afterUnique": 2
+  }
+}

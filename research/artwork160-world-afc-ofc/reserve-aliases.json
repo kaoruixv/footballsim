@@ -1,0 +1,62 @@
+[
+  {
+    "id": "012bcc01f6b2c8187b7f",
+    "name": "Ferrymead Bays U20",
+    "path": "club-data/c0-18/crests/b8ecde5eb117cbb8255a.png",
+    "sha256": "4687ea72289862a2f95096bbdb496ea9087a6b27088dfb70fb93609b78cb2042",
+    "source": "https://sportsgroundproduction.blob.core.windows.net/cms/9637/logo.png?ts=637721972819470000",
+    "sourcePage": "https://www.ferrymeadbaysfootball.co.nz/",
+    "author": "Ferrymead Bays football club (underlying artist not independently established)",
+    "rights": "Official club identification artwork or regional association source; no redistribution grant documented, publication/mark review remains advisory; no explicit private-only restriction recorded for this provenance.",
+    "identityEvidence": "2023 Christchurch United official match programme identifies Ferrymead Bays Football circular blue football crest (matching staged 128px blue circular wave/ball mark): https://static1.squarespace.com/static/59b99a8a80bd5effe1ed62de/t/6455916ad3f01d20c8b8e82f/1683329391956/07_Programme_CUFC_DIGITAL_compressed.pdf#page=4. Mainland Football federation 2024 Weekend Review explicitly identifies Ferrymead Bays Reserves: https://www.mainlandfootball.co.nz/newsarticle/139823?newsfeedId=1329617. I1 crest.owner/club records establish the reserve-parent relation (no separately verified reserve badge). Prior I1 artwork research/db150/logos/new/b8ecde5eb117cbb8255a.png (owner b8ecde5eb117cbb8255a, method parent); exact staged bytes, not a new original download; visual comparison to dated descriptions (not pixel-identical PDF check).",
+    "owner": "b8ecde5eb117cbb8255a",
+    "method": "parent",
+    "parentStableId": "b8ecde5eb117cbb8255a",
+    "parentFilename": "b8ecde5eb117cbb8255a.png"
+  },
+  {
+    "id": "5112dae6624a3051cf31",
+    "name": "Dunedin City Royals Reserves",
+    "path": "club-data/c0-18/crests/700ddc308b7f0829a32a.png",
+    "sha256": "0dd070e52817eb78f08593f16282602a22f52757355d2b17cf4763038f8ed33f",
+    "source": "https://prodcdn.sporty.co.nz/cms/27552/208773/menulogo_wo.png?v=639064497915130000",
+    "sourcePage": "https://www.sporty.co.nz/dunedincityroyalsfc",
+    "author": "Dunedin City Royals football club (underlying artist not independently established)",
+    "rights": "Official club identification artwork or regional association source; no redistribution grant documented, publication/mark review remains advisory; no explicit private-only restriction recorded for this provenance.",
+    "identityEvidence": "Club’s official crest explanation explicitly dates the albatross/hills/sea/four-prong crown emblem to 2023 onward and describes use on playing shirts and off-field clothing: https://dunedincityroyalsfc.squarespace.com/who-are-we. Official 2025 academy handbook depicts circular light-blue Dunedin City Royals crest, crown, bird, waves and EST. 2021: https://static1.squarespace.com/static/61bbd92a9da7c7253ef80199/t/691cf81e2b9602344cb71ec9/1763506206861/Royals%2BAcademy%2BHandbook%2B2025.pdf#page=3. I1 crest.owner records the reserve-parent relationship. Prior I1 artwork research/db150/logos/new/700ddc308b7f0829a32a.png (owner 700ddc308b7f0829a32a, method parent); exact staged bytes, not a new original download; visual comparison to dated descriptions (not pixel-identical PDF check).",
+    "owner": "700ddc308b7f0829a32a",
+    "method": "parent",
+    "parentStableId": "700ddc308b7f0829a32a",
+    "parentFilename": "700ddc308b7f0829a32a.png"
+  },
+  {
+    "id": "8ae488dab0c78870376e",
+    "name": "Cashmere Technical Reserves",
+    "path": "club-data/c0-18/crests/d656919cc005bdd134c7.png",
+    "sha256": "187ca7dc053bb38a61393ae5c9ef2be1af5cb599a7eb5a3215fdac4c3bf2bf1d",
+    "source": "https://prodcdn.sporty.co.nz/cms/8789/61436/61437/1973c0d6-2890-49cd-920c-c807c08b7bfc_wo.png?t=637582308457770000",
+    "sourcePage": "https://www.mainlandfootball.co.nz/community-1/our-clubs-1",
+    "author": "Cashmere Technical football club (underlying artist not independently established)",
+    "rights": "Official club identification artwork or regional association source; no redistribution grant documented, publication/mark review remains advisory; no explicit private-only restriction recorded for this provenance.",
+    "identityEvidence": "2023 official CUFC match programme identifies Cashmere Technical red green yellow shield matching staged design: https://static1.squarespace.com/static/59b99a8a80bd5effe1ed62de/t/6455916ad3f01d20c8b8e82f/1683329391956/07_Programme_CUFC_DIGITAL_compressed.pdf#page=4. Mainland Football federation 2024 Weekend Review explicitly identifies Cashmere Technical Reserves: https://www.mainlandfootball.co.nz/newsarticle/139823?newsfeedId=1329617. Club confirms the men’s reserve side is its own development squad at https://www.ctfc.co.nz/premier-men. I1 crest.owner records the reserve-parent relationship. Prior I1 artwork research/db150/logos/new/d656919cc005bdd134c7.png (owner d656919cc005bdd134c7, method parent); exact staged bytes, not a new original download; visual comparison to dated descriptions (not pixel-identical PDF check).",
+    "owner": "d656919cc005bdd134c7",
+    "method": "parent",
+    "parentStableId": "d656919cc005bdd134c7",
+    "parentFilename": "d656919cc005bdd134c7.png"
+  },
+  {
+    "id": "9b7123b671d7e7fa5019",
+    "name": "Christchurch United U20",
+    "path": "club-data/c0-18/crests/65dbcfb74d0d24de25c1.png",
+    "sha256": "96798619d272d6b678d46f2ac53c722f7188e417ce095a4e6ef3e3083476374a",
+    "source": "https://static.tildacdn.one/tild3633-6263-4435-b730-383239336232/CUFC_LOGO_FN_BYRpdf.png",
+    "sourcePage": "https://cufc.co.nz/",
+    "author": "Christchurch United football club (underlying artist not independently established)",
+    "rights": "Official club identification artwork or regional association source; no redistribution grant documented, publication/mark review remains advisory; no explicit private-only restriction recorded for this provenance.",
+    "identityEvidence": "Christchurch United 2023 official match programme identifies club crest with two stars over circular 1970 emblem, matching staged blue/yellow ram mark: https://static1.squarespace.com/static/59b99a8a80bd5effe1ed62de/t/6455916ad3f01d20c8b8e82f/1683329391956/07_Programme_CUFC_DIGITAL_compressed.pdf#page=4. Mainland Football federation 2024 Weekend Review explicitly identifies Christchurch United Under 20 Academy: https://www.mainlandfootball.co.nz/newsarticle/139823?newsfeedId=1329617. I1 crest.owner records the reserve-parent relationship. Prior I1 artwork research/db150/logos/new/65dbcfb74d0d24de25c1.png (owner 65dbcfb74d0d24de25c1, method parent); exact staged bytes, not a new original download; visual comparison to dated descriptions (not pixel-identical PDF check).",
+    "owner": "65dbcfb74d0d24de25c1",
+    "method": "parent",
+    "parentStableId": "65dbcfb74d0d24de25c1",
+    "parentFilename": "65dbcfb74d0d24de25c1.png"
+  }
+]

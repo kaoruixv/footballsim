@@ -1,0 +1,33 @@
+{
+  "baseline": "1c1aaadf",
+  "before": {
+    "missingRows": 4736,
+    "playableDistinctIds": 2109,
+    "feederDistinctIds": 783
+  },
+  "after": {
+    "missingRows": 4697,
+    "playableDistinctIds": 2093,
+    "feederDistinctIds": 783
+  },
+  "removedRows": 39,
+  "acceptedIds": [
+    "046577ece3a1047cab1a",
+    "0eab446a062698ecc4fe",
+    "145408e1eaedfa267be9",
+    "21c3f1c918bca56693ce",
+    "6abf85772e00b624ef6c",
+    "8b801db59d6cb3b15280",
+    "8dd7acf7ef4791c3ea84",
+    "9c88de6a3f0aeab5def9",
+    "b01e3769da49c4baa18b",
+    "b73721ea866c99a816ae",
+    "c700873a84d031fb12e2",
+    "caf8193d743102db89a7",
+    "d4740a4f86583fffcf67",
+    "d7d02e6903f9773bc5be",
+    "e514c5b9e55b11ac5e98",
+    "ec752e92af61e2ff42b9"
+  ],
+  "newMissingRows": 0
+}

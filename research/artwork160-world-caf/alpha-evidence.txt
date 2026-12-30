@@ -1,0 +1,6 @@
+6470c411c285d265fdac 65 65 clear 1906 opaque 2091 partial 228 edge clear 256 edge opaque 0 edge total 256
+8137661247f5d3ff84bd 80 80 clear 1668 opaque 4732 partial 0 edge clear 312 edge opaque 4 edge total 316
+99d205678202d4a67579 80 80 clear 1588 opaque 4564 partial 248 edge clear 300 edge opaque 0 edge total 316
+bfd73aa4f58f25952f55 80 80 clear 1371 opaque 4730 partial 299 edge clear 253 edge opaque 0 edge total 316
+caadf2b19fddc931f230 80 80 clear 2434 opaque 3688 partial 278 edge clear 284 edge opaque 0 edge total 316
+e8c3d0647b88d19b93cb 180 201 clear 18022 opaque 15818 partial 2340 edge clear 758 edge opaque 0 edge total 758

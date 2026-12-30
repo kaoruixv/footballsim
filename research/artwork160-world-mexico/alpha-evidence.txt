@@ -1,0 +1,5 @@
+c404e0df7809681cbe1b 60 60 clear 0 opaque 3600 partial 0 edge clear 0 edge opaque 236 edge total 236
+5b80e3feaf685cdc0f63 60 60 clear 0 opaque 3600 partial 0 edge clear 0 edge opaque 236 edge total 236
+fe8c7889e5ddafc18b11 60 60 clear 0 opaque 3600 partial 0 edge clear 0 edge opaque 236 edge total 236
+f533eedd19fde3c99f4e 60 60 clear 0 opaque 3600 partial 0 edge clear 0 edge opaque 236 edge total 236
+cd916494e41dac162efc 60 60 clear 0 opaque 3600 partial 0 edge clear 0 edge opaque 236 edge total 236

@@ -1,0 +1,16 @@
+fresh 842b66b46533ff5b0a06 (1024, 1024) clear 326733 opaque 717709 partial 4134 edge clear 4092 edge opaque 0 edge total 4092
+fresh 3a97e6d34d591d2d72c5 (500, 500) clear 111025 opaque 136488 partial 2487 edge clear 1945 edge opaque 29 edge total 1996
+fresh f0fb32193b46d753d9d4 (227, 250) clear 16260 opaque 39688 partial 802 edge clear 924 edge opaque 7 edge total 950
+fresh 48f724234fdf48014d7d (841, 1024) clear 286561 opaque 568767 partial 5856 edge clear 3576 edge opaque 1 edge total 3726
+fresh 823e778ac2c4ec777085 (794, 1024) clear 360325 opaque 448027 partial 4704 edge clear 3632 edge opaque 0 edge total 3632
+fresh 13551f26a779af36ed54 (1024, 1024) clear 572834 opaque 472544 partial 3198 edge clear 4092 edge opaque 0 edge total 4092
+fresh e58346e0620bf8df8b01 (1035, 1036) clear 192549 opaque 876402 partial 3309 edge clear 3945 edge opaque 32 edge total 4138
+fresh 05cd4b414ea487d117b7 (1024, 1024) clear 806402 opaque 239129 partial 3045 edge clear 4092 edge opaque 0 edge total 4092
+fresh 316201701ed076c6925f (1921, 1921) clear 2025066 opaque 1658478 partial 6697 edge clear 7680 edge opaque 0 edge total 7680
+fresh 6f9a3bbed4ca3e9daab0 (1024, 1024) clear 672297 opaque 353547 partial 22732 edge clear 4092 edge opaque 0 edge total 4092
+fresh d029ddf6cb49ddc467db (1050, 1050) clear 641468 opaque 458164 partial 2868 edge clear 4196 edge opaque 0 edge total 4196
+parent 012bcc01f6b2c8187b7f (128, 128) clear 0 opaque 16384 partial 0 edge clear 0 edge opaque 508 edge total 508
+parent 5112dae6624a3051cf31 (128, 127) clear 0 opaque 16256 partial 0 edge clear 0 edge opaque 506 edge total 506
+parent 8ae488dab0c78870376e (98, 128) clear 0 opaque 12544 partial 0 edge clear 0 edge opaque 448 edge total 448
+parent 9b7123b671d7e7fa5019 (114, 128) clear 0 opaque 14592 partial 0 edge clear 0 edge opaque 480 edge total 480
+held 81f1c4805d37ccd59f8d (96, 128) clear 0 opaque 12288 partial 0 edge clear 0 edge opaque 444 edge total 444

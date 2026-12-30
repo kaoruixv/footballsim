@@ -1,0 +1,29 @@
+[
+  {
+    "id": "c2be32a8e60db01efe27",
+    "name": "PVF-CAND B",
+    "path": "club-data/c0-18/crests/6f9a3bbed4ca3e9daab0.png",
+    "sha256": "273b30c99e34bb18bfe53377a755868009f39ffbaf24efedb18b421087817ec9",
+    "source": "https://drive.google.com/file/d/1HgC-8BQNP-NiTCrDT-k12yO6CS3njcnI/view",
+    "sourcePage": "https://vpf.vn/hang-nhat-tai-lieu/download-hang-nhat/logo-giai-va-logo-12-clb-tham-du-giai-hnqg-bia-sao-vang-2025-26/",
+    "author": "PVF-CAND via Vietnam Professional Football (VPF)",
+    "rights": "Official VPF club identification artwork published in a dated media download collection; no explicit private-only restriction identified; trademark/publication review remains advisory; no redistribution permission claimed.",
+    "identityEvidence": "VPF 2025/26 second-tier media archive, published September 11 2025, explicitly named folder Trẻ PVF CAND (youth/reserve PVF CAND) subfolder Logo PVF CAND moi. Its official source PNG is byte-identical to senior team official V.League 1 source PNG, independent proof both sides use the same crest. Source bytes modified August 8 2025. Current database only; exact previously bundled senior derivative reused without file duplication. The I1 DB lacked both mappings, so source evidence rather than prior owner relation establishes the alias.",
+    "parentStableId": "6f9a3bbed4ca3e9daab0",
+    "parentFilename": "6f9a3bbed4ca3e9daab0.png",
+    "parentSource": "https://drive.google.com/file/d/1NNcqAl2Fz3Dugvpt3mcdINxihdtQc68Y/view",
+    "parentSourcePage": "https://vpf.vn/tai-lieu-vleague/download-v-league/logo-giai-va-logo-14-clb-tham-du-giai-vdqg-lpbank-2025-26/",
+    "parentOriginalPath": "research/artwork160-world-afc-ofc/originals/6f9a3bbed4ca3e9daab0.png",
+    "parentOriginalSha256": "b8dd52b6dcb22442cbcfba4b9e6cff93df7bafc314b884851769fa8f41f5a3f1",
+    "reserveSource": "https://drive.google.com/file/d/1HgC-8BQNP-NiTCrDT-k12yO6CS3njcnI/view",
+    "reserveSourcePath": "research/artwork160-world-afc-ofc2/originals/c2be32a8e60db01efe27-alt.png",
+    "reserveSourceSha256": "b8dd52b6dcb22442cbcfba4b9e6cff93df7bafc314b884851769fa8f41f5a3f1",
+    "reserveSourceBytes": 304963,
+    "reserveFolder": "https://drive.google.com/drive/folders/1mMvqqGD4dYo5nibdHs-h5_Gkc8W6CQtv",
+    "reserveArtworkFolder": "https://drive.google.com/drive/folders/11AbGJ7jHIPoksd54eWWjCa41mG-s014N",
+    "sourcePath": "research/artwork160-world-afc-ofc2/originals/c2be32a8e60db01efe27-alt.png",
+    "sourceSha256": "b8dd52b6dcb22442cbcfba4b9e6cff93df7bafc314b884851769fa8f41f5a3f1",
+    "sourceBytes": 304963,
+    "sourceFormat": "PNG"
+  }
+]

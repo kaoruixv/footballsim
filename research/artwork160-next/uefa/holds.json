@@ -1,0 +1,19 @@
+[
+  {
+    "id": "48dd1f64a6094174f110",
+    "name": "Moravia Morawica",
+    "path": "research/artwork160-next/uefa/48dd1f64a6094174f110.png",
+    "source": "https://aks1947.busko.pl/wp-content/uploads/2026/08/moravia-logo-128x128.png",
+    "sourcePage": "https://aks1947.busko.pl/team/ks-moravia-kopalnia-morawica/",
+    "author": "Club emblem; author not disclosed",
+    "rights": "Unknown; publication rights unresolved",
+    "sha256": "03e56b70b64b8d74435fa51e5307865b12223098def51aff545a43ca764c61c5",
+    "identityEvidence": "Official AKS 1947 Busko-Zdrój league opponent profile titled with the club name and linked image crest; inspected visually.",
+    "stageSnapshot": "861d0aab pending uefa batch",
+    "holdReason": "Opponent image uploaded August 2026, after both openings. July 2025 Moravia Kopalnia sponsorship announcement corroborates club continuity, but not exact pre-anchor drawing. Municipal club crest page lacks date/graphic equivalence. Retain private candidate pending dated visual corroboration.",
+    "holdSources": [
+      "https://ksmoravia.pl/nowy-etap-w-historii-ks-moravia-zmiany-rozwoj-i-nowi-sponsorzy/",
+      "https://www.morawica.pl/asp/?menu=182&strona=1&sub=2&subsub=85&subsubsub=181&typ=14"
+    ]
+  }
+]
