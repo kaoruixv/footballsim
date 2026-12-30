@@ -36,7 +36,7 @@ COL,2026-01-01,1,COL.Cup,,COL.SuperCup,,
 COL,2026-07-01,1,COL.Cup,,COL.SuperCup,,
 CRO,2026-01-01,3,CRO.Cup,,,,
 CRO,2026-07-01,3,CRO.Cup,,,,
-CYP,2026-01-01,4,CYP.Cup,,CYP.Supercup,,CYP.LowerCup
+CYP,2026-01-01,4,CYP.Cup,,CYP.Supercup,CYP.LowerCup,
 CYP,2026-07-01,2,CYP.Cup,,CYP.Supercup,,CYP.LowerCup
 CZE,2026-01-01,5,CZE.Cup,,,,
 CZE,2026-07-01,11,CZE.Cup,,,,
@@ -52,7 +52,7 @@ ESP,2026-01-01,9,ESP.Cup,,ESP.Supercup,ESP.FederacionCup,
 ESP,2026-07-01,9,ESP.Cup,,ESP.Supercup,ESP.FederacionCup,
 EST,2026-01-01,6,EST.Cup,,EST.Supercup,,EST.SmallCup
 EST,2026-07-01,6,EST.Cup,,EST.Supercup,,EST.SmallCup
-FIJ,2026-07-01,1,,,,,
+FIJ,2026-07-01,1,,,FIJ.Supercup,,
 FIN,2026-01-01,6,FIN.Cup,FIN.LeagueCup,,,FIN.RegionsCup FIN.RootsCup
 FIN,2026-07-01,6,FIN.Cup,FIN.LeagueCup,,,FIN.RegionsCup FIN.RootsCup
 FRA,2026-01-01,6,FRA.Cup,,FRA.Supercup,,
@@ -178,8 +178,8 @@ URU,2026-07-01,1,URU.Cup,,URU.SuperCup,,
 USA,2026-01-01,4,USA.Cup,,,USA.USLCup,
 USA,2026-07-01,4,USA.Cup,,,USA.USLCup,
 VEN,2026-01-01,1,VEN.Cup,,,,
-VEN,2026-07-01,1,VEN.Cup,,,,
-VIE,2026-01-01,2,,,,,
-VIE,2026-07-01,1,,,,,
+VEN,2026-07-01,1,VEN.Cup,,VEN.SuperCup,,
+VIE,2026-01-01,2,VIE.Cup,,VIE.Supercup,,
+VIE,2026-07-01,1,,,VIE.Supercup,,
 WAL,2026-01-01,3,WAL.Cup,WAL.SecondTierCup,,,
 WAL,2026-07-01,3,WAL.Cup,,,,
