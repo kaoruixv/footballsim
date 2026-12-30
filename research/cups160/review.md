@@ -2,7 +2,7 @@
 
 [Opening inventory](current.csv) · [Intake pins](README.md) · [CAF by stage](africa.md)
 
-The original 37 now include 30 implemented entries. [Spain](spain160.md), [Malta](northFollowup.md) and [Hungary](eastReview.md) close three of the last ten. [Bosnia, Kosovo, Belarus, Kazakhstan, Northern Ireland and Luxembourg](shieldFollowup.md) add six supercups outside that list. See the [western review](westReview.md), [Asian follow-up](regionalFollowup.md) and [Americas and CAF review](regionsReview.md). July still lacks Cyprus’s division packs and the English National League Cup invitations.
+The original 37 now include 31 implemented entries. [Estonia](estonia.md) joins the July start from the last 16. [Spain](spain160.md), [Malta](northFollowup.md) and [Hungary](eastReview.md) close three of the last ten. [Bosnia, Kosovo, Belarus, Kazakhstan, Northern Ireland and Luxembourg](shieldFollowup.md) add six supercups outside that list. See the [western review](westReview.md), [Asian follow-up](regionalFollowup.md) and [Americas and CAF review](regionsReview.md). July still lacks Cyprus’s division packs and the English National League Cup invitations.
 
 ## Cyprus
 
@@ -13,7 +13,6 @@ The original 37 now include 30 implemented entries. [Spain](spain160.md), [Malta
 | Registry ID and evidence | Outstanding evidence |
 |---|---|
 | [ENG.FAVase](https://www.thefa.com/competitions/fa-vase/more/round-dates) | Separate Step 5–6 and exempt entrant IDs required. FA Trophy admissions exclude the Vase. English Tier 10 stays closed. |
-| [EST.SmallCup](https://jalgpall.ee/voistlused/uudised/kes-lahevad-vastamisi-vaikeste-karikavoistluste-veerandfinaalis-n26147?siteacc=events) | Incomplete lower-division entrants and opening tie ledger. A quarterfinal announcement is insufficient for the whole field. |
 | [FIN.RegionsCup](https://www-assets.palloliitto.fi/62562/1768387037-miesten-suomen-cup-ja-regions-cup-roots-saannot-2026.pdf#page=1) | The qualifying Suomen Cup losses need dated lower-division IDs and eligibility checks. |
 | [FIN.RootsCup](https://www-assets.palloliitto.fi/62562/1768387037-miesten-suomen-cup-ja-regions-cup-roots-saannot-2026.pdf#page=1) | The separate Roots admissions and elimination path need their own dated crosswalk. |
 | [GER.StateCups](https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/modus) | Require 21 state draws, association keys and the extra DFB-Pokal nominations. A national draw would change qualification. |

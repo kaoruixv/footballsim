@@ -23,14 +23,14 @@ The [EJL match ledger](https://jalgpall.ee/voistlused/62/liigad/calendar?season=
 | 4046 | Paide Linnameeskond III | 7a67fc44ef3d54a4d6c3 | 18 June 4–1 over Põhja-Tallinna JK Volta |
 | 6363 | Tallinna FC Tamper | de7cff9aa533886ca6b9 | 18 June 1–0 at Saku Sporting |
 | 5578 | Harju JK Laagri U21 | eeb2ee27dbb79553dc5f | 18 June 4–0 over Tallinna FC Zapoos |
-| 7040 | FC Elva III | Cup-only mapping needed | 25 June walkover against FC Raasiku Valla, no invented score |
+| 7040 | FC Elva III | 7ad43f365c025675be36 | 25 June walkover against FC Raasiku Valla, no invented score |
 | 3134 | Pärnu JK Poseidon | dbc7fe0ecb63e336ce78 | 28 June 3–1 at Rae Spordikool |
-| 5501 | Tartu Team Helm | Cup-only mapping needed | Hosts Keila |
+| 5501 | Tartu Team Helm | 26acca8f94b96c298820 | Hosts Keila |
 | 44 | Keila JK | c818f8650808a76795f8 | Visits Team Helm |
-| 5081 | RL. FC Kohvile | Cup-only mapping needed | Hosts Tabasalu |
+| 5081 | RL. FC Kohvile | c59acad171bd7d987bfd | Hosts Tabasalu |
 | 5909 | Tabasalu Ulasabat C.F. | 795c25c2b0178f173295 | Visits Kohvile |
 
-Seven existing IDs, three unresolved, nine remaining matches including the final. EJL IDs use [competition 62 team links](https://jalgpall.ee/voistlused/62/team/5081). No alias from Elva III to Elva U21. [EJL regulations index](https://jalgpall.ee/ejl/dokumendid) dates the small-cup rules to 23 March. The linked PDF failed to open. Confirm each stage’s tiebreak before running. January predates that approval and the draw. The field includes regional and recreational sides and explicitly allows the registered youth and third teams above. Do not blanket-exclude all reserves.
+[Opening ledger and signed knockout rules](estonia.md). The seven existing survivor-field IDs join three dedicated registrations. A fourth guest preserves FC Raasiku Valla’s withdrawal. The two outstanding ties are playable in July. January predates approval and entry confirmation.
 
 ## Finland — both cups start with eight, outside loaded divisions
 

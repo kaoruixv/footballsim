@@ -33,6 +33,7 @@ export const registryCompetitions:Record<string,Candidate>={
   ...originalRegistry,
   'CYP.LowerCup':{title:'Cyprus Third Division and STOK Cup',calendar:'winter',from:['CYP.3','CYP.4'],category:'specialist'},
   'ESP.FederacionCup':{title:'Copa Federación',calendar:'winter',from:['ESP.1','ESP.2','ESP.3.1','ESP.3.2','ESP.4.1','ESP.4.2','ESP.4.3','ESP.4.4','ESP.4.5','ESP.Cup'],category:'specialist'},
+  'EST.SmallCup':{title:'Väikesed karikavõistlused',calendar:'summer',from:['EST.4','EST.5.se','EST.5.nw'],category:'specialist'},
   'HUN.AmateurCup':{title:'Amatőr Kupa',calendar:'winter',from:['HUN.1'],category:'specialist'},
   'MLT.NationalCup':{title:'BOV Amateur Cup',calendar:'winter',from:['MLT.1'],category:'specialist'},
   'QAT.QatarCup':{title:'Qatar Cup',calendar:'winter',from:['QAT.1'],category:'specialist'},
@@ -79,7 +80,7 @@ function registryAvailable(code:string,start?:Start){
   if(code==='ENG.NationalLeagueCup')return start!=='2026-07-01'
   if(code==='WAL.SecondTierCup')return start!=='2026-07-01'
   if(code==='CYP.LowerCup'||code==='VIE.Cup')return start!=='2026-07-01'
-  if(code==='LUX.Supercup'||code==='VEN.SuperCup'||code==='FIJ.Supercup')return start==='2026-07-01'
+  if(code==='EST.SmallCup'||code==='LUX.Supercup'||code==='VEN.SuperCup'||code==='FIJ.Supercup')return start==='2026-07-01'
   if(code==='JOR.Cup'||code==='MAS.Cup'||code==='MAS.Supercup'||code.startsWith('SGP.'))return start!=='2026-07-01'
   if(code==='TUN.Supercup')return start==='2026-07-01'
   if(code==='UAE.Cup'||code==='QAT.Cup')return start!=='2026-07-01'

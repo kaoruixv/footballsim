@@ -136,7 +136,7 @@ export function validatePack(p:Pack, start:Start, code:string) {
     const expected=generatedCup(start,code);
     check(expected?.season===p.season && p.source==='simulation' && !p.results.length && !p.ties?.length && !p.standings &&
       Object.keys(p.clubs).length===Object.keys(expected.clubs).length &&
-      (code!=='HUN.AmateurCup'&&code!=='MLT.NationalCup'&&code!=='ESP.FederacionCup'&&code!==ghanaCupCode&&code!==algeriaCupCode&&code!=='MAS.Cup'&&code!=='THA.Cup'&&code!=='THA.LeagueCup'||JSON.stringify(p.clubs)===JSON.stringify(expected.clubs)) &&
+      (code!=='EST.SmallCup'&&code!=='HUN.AmateurCup'&&code!=='MLT.NationalCup'&&code!=='ESP.FederacionCup'&&code!==ghanaCupCode&&code!==algeriaCupCode&&code!=='MAS.Cup'&&code!=='THA.Cup'&&code!=='THA.LeagueCup'||JSON.stringify(p.clubs)===JSON.stringify(expected.clubs)) &&
       Object.entries(p.clubs).every(([id,c])=>expected.clubs[id]?.name===c.name&&expected.clubs[id]?.association===c.association&&c.elo===null&&p.estimates[id]===expected.estimates[id]));
   }
   if(isGlobal(code)){

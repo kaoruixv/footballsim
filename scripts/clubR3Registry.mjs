@@ -146,6 +146,25 @@ try {
       assert(held.deferred&&!held.fixtures.length&&!held.champion&&!held.movements.length)
     }
   }
+  {
+    const code='EST.SmallCup',start='2026-07-01'
+    const clubs=Array.from({length:16},(_,i)=>({id:(i+21).toString(16).padStart(20,'0'),name:'QA Estonia '+i,association:'EST',elo:null,estimate:808}))
+    const ids=clubs.map(c=>c.id)
+    const p={competition:code,season:'2026',title:code,start,releaseReady:false,status:'generated',source:'simulation',rules:{},clubs:{},results:[],estimates:{},details:[]}
+    const play=(field,knownBy=start,leagues=new Map())=>{
+      const packet={source:'QA only EJL entries',knownBy,groups:[field]}
+      const cal=new Calendar({start,date:'2027-12-01',seed:61,packs:[p],options:{...options,registryPolicy:'registry-v2',reserve:clubs,
+        regulations:{[code+'/2027']:{registryField:packet}}},settings:{[code]:'background'},played:[],edits:{}})
+      return registryCup(cal,p,2027,leagues,new Map(),new Set())
+    }
+    const team={clubs:{[ids[0]]:clubs[0]}}
+    const done=play(ids,start,new Map([['EST.4',team]]))
+    assert(done.complete&&done.champion&&done.fixtures.length===15)
+    assert(done.fixtures.every(f=>f.date.startsWith('2027-')&&f.directKicks&&!f.publishedPairing))
+    for(const bad of [play(ids.slice(1)),play(ids.slice(1).concat(ids[1])),play(ids,'2026-07-02'),play(ids,start,new Map([['EST.3',team]]))]){
+      assert(bad.deferred&&!bad.fixtures.length&&!bad.champion)
+    }
+  }
   for(const [code,required] of [['HUN.AmateurCup',2],['MLT.NationalCup',4]]){
     const host=code.slice(0,3),start='2026-07-01',label='2026-27'
     const cs=Array.from({length:required},(_,i)=>({id:(i+1).toString(16).padStart(20,'0'),name:'QA entrant '+i,association:host,elo:null,estimate:1110}))

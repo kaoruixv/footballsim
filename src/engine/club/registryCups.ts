@@ -1,3 +1,4 @@
+import {estoniaSmallCup} from './estoniaSmallCup'
 import {type Calendar,season,warning,editionKey,day} from './calendar'
 import {europeanLeagueCups,europeanLeagueCup} from './europeanLeagueCups'
 import {europeanShields,europeanShield} from './europeanShields'
@@ -251,6 +252,7 @@ export function registryCup(cal:Calendar,p:Pack,year:number,current:Editions,pri
     return amateurFinals(cal,e,year,current,fieldInput(cal,e))
   }
   const e=cal.open(p.competition,p.title,label,[])
+  if(p.competition==='EST.SmallCup')return estoniaSmallCup(cal,e,year,current,fieldInput(cal,e))
   if(p.competition==='ESP.FederacionCup')return federationCup(cal,e,year,fieldInput(cal,e))
   if(p.competition==='QAT.QatarCup')return qatarTopFour(cal,e,year,current)
   if(['BRA.Supercup','MEX.Supercup','KOR.Supercup','CHN.Supercup'].includes(p.competition))return worldShield(cal,e,year,prior)

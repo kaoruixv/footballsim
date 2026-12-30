@@ -76,10 +76,10 @@ try{
       const legacy=new Set(original.flatMap(row=>row.slice(3,7).join(' ').split(' ').filter(Boolean)))
       const missing=confirmed.map(c=>c.proposalId).filter(id=>!legacy.has(id))
       assert.equal(missing.length,37)
-      assert.equal(missing.filter(id=>!codes.has(id)).length,start===starts[0]?7:9)
+      assert.equal(missing.filter(id=>!codes.has(id)).length,start===starts[0]?7:8)
       assert.deepEqual(original.flatMap(row=>row.at(-1).split(' ').filter(Boolean)).sort(),missing.slice().sort())
       assert.deepEqual(missing.filter(id=>!codes.has(id)&&!['CYP.LowerCup','ENG.NationalLeagueCup'].includes(id)).sort(),
-        ['ENG.FAVase','EST.SmallCup','FIN.RegionsCup','FIN.RootsCup','GER.StateCups','NIR.IntermediateCup','NIR.JuniorCup'])
+        ['ENG.FAVase',...(start===starts[0]?['EST.SmallCup']:[]),'FIN.RegionsCup','FIN.RootsCup','GER.StateCups','NIR.IntermediateCup','NIR.JuniorCup'])
       assert.equal(legacy.size,start===starts[0]?105:101)
       assert.equal(original.filter(row=>uefa.has(row[0])).length,55)
       for(const [association,,leagues] of original){
