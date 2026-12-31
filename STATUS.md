@@ -1,5 +1,10 @@
 # Current project status (short handoff)
 
+## 1.6.1 integration checkpoint · 2026-12-31
+
+- Dedicated `codex/161-integration` initialized from verified picker handoff `fceca7b6` (app payload `eb8644d2`, current local main baseline `cf74d881`). Picker fixes are integrated with identical application and test sources. Other 1.6.1 regional workstreams remain independent pending their handoffs; no version freeze or deployment.
+- Picker build, package and both-anchor UI/catalogue regression PASS on identical sources in its source worktree. Browser checks blocked there at localhost EPERM; integration release receipt still required. Use the full gate on the eventual frozen integration candidate.
+
 ## 1.6.1 competition picker cleanup · 2026-12-31
 
 - Dedicated `codex/161-competition-picker`, code `eb8644d2` on `cf74d881`. German Landespokale are an expandable picker group (including Niedersachsen amateur cup; 21 July entries), retaining independent IDs and individual/group controls. Czech groups use 3. liga (ČFL / MSFL) and 4. liga (Divize); remove repeated Generated draw label. No gameplay/data/save changes. FAČR's July 2026 competition regulations §11 confirm tier terminology; RSSSF Super Cup finals records confirm the Czech Supercup ended after 2015, so no 2026 entry was added.
