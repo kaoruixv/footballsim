@@ -25,6 +25,9 @@ def runtime_clubs():
         for anchor in fields.values():
             for field in anchor.values():
                 for c in field['clubs']:add(c['id'],c['name'],c['association'])
+    for anchor in read(base/'turkeyFeederEvidence.json').values():
+        for group in anchor['groups']:
+            for c in group:add(c['id'],c['name'],c['association'])
     for code,field in read(base/'south.json').items():
         for id,c in field['clubs'].items():add(id,c['name'],code.split('.')[0])
     for c in read(base/'global/database.json')['clubs']:add(c['club_id'],c['canonical_name'],c['association_code'])

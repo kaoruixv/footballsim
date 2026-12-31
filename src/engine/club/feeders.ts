@@ -91,6 +91,40 @@ export function settleFeeders(cal:Calendar,leagues:Map<string,Edition>,fields:Ma
       for(const club of relegated)e.movements.push({club,kind:'relegation',target:e.feederDecision!.from})
     }
   }
+  const turkey=cal.feeders['TUR.4']
+  const turkish=['TUR.3.red','TUR.3.white'].map(code=>leagues.get(code))
+  if(turkey&&turkish.every(e=>played(e))&&played(leagues.get('TUR.2'))){
+    const batch=turkish as Edition[]
+    const occupied=new Set([...fields.values()].flat())
+    const excluded=cal.regulation('TUR.4',batch[0].season)?.excluded??[]
+    const candidates=turkey.flat().filter(id=>!occupied.has(id)&&!excluded.includes(id)&&!reserveTeam(cal.clubs[id],cal.input.options))
+    const ordered=poolOrder(cal,batch[0],candidates,rating,'TUR.4')
+    // Six sporting places are available nationally. At the July cutoff the
+    // next regional draw is not yet published. Retain one candidate from
+    // each prior region before filling the remaining places from the same
+    // seeded order; this projects admissions, not actual group results.
+    const representatives=turkey.flatMap(group=>ordered.find(id=>group.includes(id))??[])
+    const selected=[...new Set([...representatives,...ordered])].slice(0,6)
+    let offset=0
+    const changes=batch.map(e=>{
+      const count=year===2025?(e.competition.endsWith('.red')?2:4):3
+      const current=fields.get(e.competition)!
+      const relegated=e.table!.map(r=>r.club).reverse().filter(id=>current.includes(id)).slice(0,count)
+      const admitted=selected.slice(offset,offset+count);offset+=count
+      e.feederDecision={from:'TUR.4',relegated,admitted:[]}
+      return {e,current,relegated,admitted,count}
+    })
+    if(changes.every(c=>c.relegated.length===c.count&&c.admitted.length===c.count))for(const {e,current,relegated,admitted} of changes){
+      e.feederDecision!.admitted=admitted
+      fields.set(e.competition,[...current.filter(id=>!relegated.includes(id)),...admitted])
+      admitted.forEach((id,i)=>{
+        const group=turkey.find(g=>g.includes(id))!
+        group.splice(group.indexOf(id),1,relegated[i])
+        e.movements.push({club:relegated[i],kind:'relegation',target:'TUR.4'})
+      })
+      warning(e,'Six TFF 3. Lig promotion places projected from dated eligible feeder candidates; future licensing and regional draw provisional.')
+    }else for(const e of batch)warning(e,'Complete eligible Turkish feeder admissions unavailable. Sporting exits recorded without exchange.')
+  }
   const liga=leagues.get('ROU.2')
   if(liga?.feederDecision&&played(liga)){
     const groups=cal.feeders['ROU.3']

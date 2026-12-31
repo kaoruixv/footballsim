@@ -22,6 +22,48 @@ export function federationDraw(cal:Calendar,mode:Promotion['combined'],groups:Ed
   const date=(offset:number)=>day(start,offset)
   const missing=()=>{warning(e,'Insufficient eligible clubs for the shared draw. Remaining places retained.');return true}
   const leaders=rows.map(r=>r[0]?.club)
+  if(mode==='ukraine'){
+    // PFL 2025/26 art. 9(4–8): both group champions qualify directly;
+    // neutral medal matches do not themselves grant a promotion. The
+    // bronze winner meets 14th in the First League, loser meets 13th.
+    if(groups.length!==2||groups.some(g=>g.table!.length<2))return missing()
+    const [a,b]=groups.map(g=>g.table!.slice(0,2).map(r=>r.club))
+    const title=draw([a[0],b[0]],'ukraine-title')
+    const bronze=draw([a[1],b[1]],'ukraine-bronze')
+    const final=cal.tie(e,'national-final',title[0],title[1],start,1,true)
+    const third=cal.tie(e,'national-third',bronze[0],bronze[1],start,1,true)
+    if(!final||!third)return false
+    e.poolWinner=final.winner
+    // Administrative or reserve restrictions do not erase sporting
+    // medals. Never create a survival entrant by substituting an
+    // unverified third-place club for an ineligible runner-up.
+    for(const g of groups){
+      delete g.challenger
+      const winner=g.table![0].club
+      g.promoted=eligible(g,winner)?[winner]:[]
+      if(!g.promoted.length)warning(g,'Group winner not eligible for First League admission; no pass-down assumed.')
+    }
+    const direct=groups.reduce((n,g)=>n+(g.promoted?.length??0),0)
+    if(direct!==2||upper.table!.length!==16||bottom.length<4){
+      warning(e,'First League admission vacancies require a separately verified PFL ruling. Survival ties held.')
+      return true
+    }
+    const incumbents=new Map([[third.winner,bottom[2]],[third.loser,bottom[3]]])
+    const ordered:string[]=[]
+    for(const g of groups){
+      const id=g.table![1].club
+      if(!eligible(g,id)||g.promoted!.includes(id)){
+        warning(g,'Runner-up not eligible for First League admission. Survival place retained pending PFL ruling.')
+        continue
+      }
+      challenge(id)
+      ordered.push(incumbents.get(id)!)
+    }
+    // Generic progression iterates feeders in this order after the two
+    // direct exchanges. Preserve the order even with just one challenger.
+    bottom.splice(2,2,...ordered,...bottom.slice(2,4).filter(id=>!ordered.includes(id)))
+    return true
+  }
   if(mode==='bulgaria'){
     const north=groups.filter(g=>g.competition.startsWith('BUL.3.n'))
     const [a,b]=draw(north.map(g=>rows[groups.indexOf(g)][0]?.club),'north')

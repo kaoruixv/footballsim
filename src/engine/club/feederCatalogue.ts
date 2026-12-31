@@ -3,6 +3,7 @@ import {regionalPolicy,membershipPolicy} from './federations'
 import gamma from './gammaMembers.json'
 import german from './oberligaMembers.json'
 import members from './feederMembers.json'
+import turkey from './turkeyFeederEvidence.json'
 import type {Club,Inputs} from './types'
 
 // Frozen lists and eligibility filters documented in R3-ADMISSIONS.md.
@@ -31,6 +32,11 @@ export function feederCatalogue(input:Inputs) {
     }else if(!january)add('GRE.3','GRE.2',gamma.july)
   }
   add('ROU.3','ROU.2',members.romania[january?0:1])
+  if(input.options.domesticPolicy==='selective-v9'&&['TUR.3.red','TUR.3.white'].every(code=>input.packs.some(p=>p.competition===code)&&input.settings[code]!=='database-only')){
+    const occupied=new Set(input.packs.filter(p=>p.tier!==null).flatMap(p=>Object.keys(p.clubs)))
+    const staged=turkey[input.start].groups as (Omit<Club,'elo'> & {estimate?:number})[][]
+    result['TUR.4']=staged.map(group=>group.filter(c=>!occupied.has(c.id)).map(c=>({...c,elo:null})))
+  }
   if(january){
     // Ten surviving PIL members depend on the simulated expansion draw.
     add('NIR.3','NIR.3',[members.conference.filter(n=>n==='Rosario YC'||n==='St James Swifts')])

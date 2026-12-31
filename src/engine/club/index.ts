@@ -43,7 +43,7 @@ import {intermediateParents} from './irishIntermediate160'
 import {europeanShields} from './europeanShields'
 import {newDomesticCup,registryAcademies,registryRule} from './registryRules'
 import { unique,standings } from './formats'
-import { check, playMatch, strength, validateScore, supportedScoringPolicy } from './match'
+import { check, playMatch, strength, validateScore, supportedScoringPolicy, shuffle } from './match'
 import type { Command, Edition, Fixture, Inputs, Options, Pack, Settings, Start, State } from './types'
 
 import {conferenceRule,refillWales,settleFeeders} from './feeders'
@@ -394,7 +394,7 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
           rule.size=ids.length
           if(rule.split)rule.split.sizes=[6,ids.length-6]
         }
-        const format=vacant||rule.feederOnly||czechRegional?{...rule,size:ids.length}:rule
+        const format=vacant||rule.feederOnly||czechRegional||!first&&code.startsWith('TUR.3.')?{...rule,size:ids.length}:rule
         const unified=code==='GRE.2.a'&&regionalPolicy(options.domesticPolicy)&&fields.get('GRE.2.b')?.length===0
         const e=settings[code]==='database-only'
           ? openPool(cal,p,ids,y,format,first,rating)
@@ -437,6 +437,17 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
       if(feederPolicy(options.domesticPolicy)&&!summer)settleFeeders(cal,leagues,fields,y,rating)
       if(options.domesticPolicy==='selective-v9'&&!summer){settleCafPools(cal,leagues,fields,y,rating);settleTunisiaPools(cal,leagues,fields);settleAlgeriaPools(cal,leagues,fields,rating);settleTanzaniaPool(cal,leagues,fields,y,rating);settleSouthAfricaPools(cal,leagues,fields,rating)}
       if(auditedPolicy(options.domesticPolicy)&&!summer&&y===2027)transitionRegions(cal,leagues,fields)
+      if(!summer&&y===2025&&options.domesticPolicy==='selective-v9'){
+        const red=fields.get('TUR.3.red'),white=fields.get('TUR.3.white')
+        // The sourced 2025/26 field has 17 active red and 19 white clubs.
+        // Next season uses 18/18; the federation's future actual draw is
+        // unknown in a January save, so move only the surplus slot by seed.
+        if(red?.length===17&&white?.length===19){
+          const id=shuffle(white.slice().sort(),input.seed,'TUR.3/2026/rebalance')[0]
+          fields.set('TUR.3.red',[...red,id]);fields.set('TUR.3.white',white.filter(c=>c!==id))
+          warning(leagues.get('TUR.3.red')!,'Projected 18/18 group allocation for the next season; official draw not inferred.')
+        }
+      }
       if(!summer)redraw(cal,leagues,fields,y)
       if(!summer)recycleOberliga(cal,leagues)
       if(playoffPolicy(options.domesticPolicy)&&!summer&&y===2025){

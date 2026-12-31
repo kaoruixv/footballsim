@@ -211,7 +211,7 @@ try {
       await p.getByText('League presets (1)',{exact:true}).waitFor()
       await p.reload()
       const other=date==='2026-07-01'?'2026-01-01':'2026-07-01'
-      const loaded=anchor=>p.getByText(anchor==='2026-01-01'?'560 of 560 competitions':'486 of 486 competitions',{exact:true}).waitFor()
+      const loaded=anchor=>p.getByText(anchor==='2026-01-01'?'564 of 564 competitions':'490 of 490 competitions',{exact:true}).waitFor()
       await pickDate(other)
       await loaded(other)
       await p.getByText('League presets (0)',{exact:true}).waitFor()

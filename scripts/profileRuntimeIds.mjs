@@ -9,6 +9,8 @@ export function profileRuntimeIds(){
  }
  for(const input of [read('src/engine/club/domesticExpansion.json'),read('src/engine/club/newZealand.json').fields])
   for(const anchor of Object.values(input))for(const field of Object.values(anchor))for(const c of field.clubs)ids.add(c.id);
+ for(const anchor of Object.values(read('src/engine/club/turkeyFeederEvidence.json')))
+  for(const group of anchor.groups)for(const club of group)ids.add(club.id);
  for(const field of Object.values(read('src/engine/club/south.json')))for(const id of Object.keys(field.clubs))ids.add(id);
  for(const club of read('src/engine/club/global/database.json').clubs)ids.add(club.club_id);
  const handoff='research/stadium152/verified-observation-handoff.json';

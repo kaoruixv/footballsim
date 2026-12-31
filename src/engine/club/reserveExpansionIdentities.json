@@ -1,0 +1,44 @@
+{
+  "460937b5053844a43b09": {
+    "association": "UKR",
+    "kind": "B",
+    "level": 2,
+    "name": "Bukovyna-2 Chernivtsi",
+    "parent": "5c882267b62b09b63c68"
+  },
+  "7b3d6e33f193e1e02a6c": {
+    "association": "UKR",
+    "kind": "B",
+    "level": 2,
+    "name": "Oleksandriya-2",
+    "parent": "1b57248f50246b7cc502"
+  },
+  "7d5b28013446f1391cb2": {
+    "association": "UKR",
+    "kind": "B",
+    "level": 2,
+    "name": "Chornomorets-2 Odesa",
+    "parent": "7f4691920a4fc1dcaf25"
+  },
+  "9394dfecb9b64a4b8dc8": {
+    "association": "UKR",
+    "kind": "B",
+    "level": 2,
+    "name": "Livyi Bereh-2 Kyiv",
+    "parent": "aaae5e5b8cfbe6413560"
+  },
+  "c122a7d0e922c0d11c44": {
+    "association": "UKR",
+    "kind": "B",
+    "level": 2,
+    "name": "Sambir-Nyva-2 Ternopil",
+    "parent": "9863a39afcc57a6ea380"
+  },
+  "c7ab9439ffe12af4974c": {
+    "association": "UKR",
+    "kind": "B",
+    "level": 2,
+    "name": "Poltava-2",
+    "parent": "f1c47e7aa76bfef803f7"
+  }
+}
