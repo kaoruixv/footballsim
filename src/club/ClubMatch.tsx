@@ -79,7 +79,7 @@ export function ClubMatchCentre({fixture:f,edition,state,close,edit,regenerate,p
   const year=Number(f.date?.slice(0,4)??edition.season.slice(0,4));
   const first=edition.fixtures.find(x=>x.id===f.firstLeg)?.score;
   const derbyCity=localDerby(f.home,f.away);
-  const established=namedRivalry(f.home,f.away);
+  const established=namedRivalry(f.home,f.away,state?.options.rivalryPolicy);
   const rivalry=isRivalry(f.home,f.away,state?.options.rivalryPolicy);
   const derbyLabel=established?.label??(derbyCity?'Local derby · '+derbyCity:rivalry?'Rivalry':undefined);
   const status=f.historicalUnknown?'Historical result unknown':f.score&&!realisedScore(f,state?.date)?'Predetermined':f.score?.regulation?'After extra time':f.score?'Full time':blocked?'Play the first leg first':f.date?'Scheduled':'Date unknown';
@@ -109,7 +109,7 @@ export function ClubMatchCentre({fixture:f,edition,state,close,edit,regenerate,p
         <div ref={body} className="p-3">
           {editing&&edit&&<div className="px-3"><ScoreEditor key={f.id+'/'+(f.regeneration??0)} fixture={f} first={first} save={score=>{edit(score);setEditing(false)}} cancel={()=>setEditing(false)} regenerate={regenerate} busy={busy}/></div>}
           {tab==='Overview'&&f.kickoff&&<section className="px-3 pt-3 text-xs">
-            <strong>Kickoff tactics and morale{rivalry?established?.kind==='regional-derby'?' · Regional derby':' · Rivalry':derbyCity&&state?.options.rivalryPolicy==='city-derby-v1'?' · Local derby':''}</strong>
+            <strong>Kickoff tactics and morale{rivalry?established?.kind==='regional-derby'?' · Regional derby':' · Rivalry':derbyCity&&state?.options.rivalryPolicy?' · Local derby':''}</strong>
             <div className="grid grid-cols-2 gap-2">{[f.home,f.away].map((id,i)=>{
               const t=f.kickoff!.plans[i].tactics??{},m=f.kickoff!.morale[i],fatigue=f.kickoff!.fatigue?.[i]
               return <p key={id}><ClubLink club={edition.clubs[id]} crest={false}/> · {styleName(t)} · Morale {m>=.05?'+':''}{m.toFixed(1)}{fatigue!==undefined&&<> · Congestion {(100*fatigue).toFixed(1)}%</>}</p>

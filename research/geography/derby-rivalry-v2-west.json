@@ -1,0 +1,64 @@
+{
+  "pairs": [
+    {
+      "clubs": [
+        "4c439c8242df8f29eaae",
+        "86a9ae95ecb537448aa5"
+      ],
+      "association": "ENG",
+      "label": "Arsenal–Chelsea rivalry",
+      "kind": "rivalry",
+      "source": "https://www.chelseafc.com/en/news/article/120-memorable-meetings-with-arsenal"
+    },
+    {
+      "clubs": [
+        "4c439c8242df8f29eaae",
+        "7675657a08058bfbef22"
+      ],
+      "association": "ENG",
+      "label": "Tottenham–Chelsea rivalry",
+      "kind": "rivalry",
+      "source": "https://www.chelseafc.com/en/news/article/chelsea-vs-tottenham-key-statistics-and-facts-26-27"
+    },
+    {
+      "clubs": [
+        "0aed9b97f5d194016111",
+        "8f2b05acf5a18a0cc8d3"
+      ],
+      "association": "GER",
+      "label": "Munich derby",
+      "kind": "rivalry",
+      "source": "https://fcbayern.com/en/news/matchreports/2008/01/honours-even-in-low-key-munich-derby"
+    },
+    {
+      "clubs": [
+        "0aed9b97f5d194016111",
+        "8d0ca8006c9e726e1aa0"
+      ],
+      "association": "GER",
+      "label": "Der Klassiker",
+      "kind": "rivalry",
+      "source": "https://www.bundesliga.com/en/bundesliga/news/what-is-der-klassiker-why-bayern-munich-vs-borussia-dortmund-is-important-7942"
+    },
+    {
+      "clubs": [
+        "46d7d20b77a55571276f",
+        "eb9354657a02fc205b6a"
+      ],
+      "association": "ESP",
+      "label": "Barcelona derby",
+      "kind": "rivalry",
+      "source": "https://www.laliga.com/en-US/news/all-you-need-to-know-about-elderbi-de-barcelona"
+    },
+    {
+      "clubs": [
+        "7695299d3f517dbfecfe",
+        "8d1c3ee898562cf9951f"
+      ],
+      "association": "ITA",
+      "label": "Derby della Mole",
+      "kind": "rivalry",
+      "source": "https://www.juventus.com/en/news/articles/bianconeri-top-scorers-versus-torino"
+    }
+  ]
+}

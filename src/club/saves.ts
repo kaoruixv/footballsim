@@ -31,7 +31,7 @@ export function create(name:string, start:Start, packs:Pack[], settings:Settings
     settings:{...settings}, snapshot:{packs,edits:{}}, ...(compactReports&&playableClubSave({eloPolicy})?{compactReports:true as const}:{}), ...(eloPolicy?{eloPolicy}:{}), ...(russiaAccess?{russiaAccess}:{}), ...(qualificationPolicy?{qualificationPolicy}:{}),
     // Pin once at creation. Branch, begin, restore and replay never infer a model.
     ...(!eloPolicy||playableClubSave({eloPolicy})?{domesticPolicy:'selective-v9' as const}:{}),
-    ...(eloPolicy===currentEloPolicy?{geographyPolicy:'geography-v2' as const,rivalryPolicy:'city-derby-v1' as const}:{}),
+    ...(eloPolicy===currentEloPolicy?{geographyPolicy:'geography-v2' as const,rivalryPolicy:'city-derby-v2' as const}:{}),
     ...((eloPolicy===currentEloPolicy||eloPolicy==='half-year-v8')?{reservePolicy:'reserves-v2' as const}:{}),
     ...(playableClubSave({eloPolicy})?{scoringPolicy:experimental?experimentalScoringPolicy:currentScoringPolicy}:{})};
   validate(timeline);
@@ -59,7 +59,7 @@ export function validate(t:Timeline) {
   check(t.compactReports===undefined||t.compactReports===true&&usesMatchDynamics(t.scoringPolicy),'Invalid lightweight policy');
   check(t.scoringPolicy===undefined||supportedScoringPolicy(t.scoringPolicy),'Unsupported club scoring policy.');
   check(t.domesticPolicy===undefined||t.domesticPolicy==='selective-v9','Unsupported domestic save policy.');
-  check(t.rivalryPolicy===undefined||t.rivalryPolicy==='city-derby-v1'&&usesMatchDynamics(t.scoringPolicy),'Invalid city derby policy');
+  check(t.rivalryPolicy===undefined||['city-derby-v1','city-derby-v2'].includes(t.rivalryPolicy)&&usesMatchDynamics(t.scoringPolicy),'Invalid city derby policy');
   check(t.geographyPolicy===undefined||['geography-v1','geography-v2'].includes(t.geographyPolicy)&&t.domesticPolicy==='selective-v9','Invalid geography policy');
   check(t.reservePolicy===undefined||['reserves-v1','reserves-v2'].includes(t.reservePolicy)&&t.domesticPolicy==='selective-v9'&&
     (t.eloPolicy==='half-year-v8'||t.eloPolicy==='half-year-v9')&&t.database===databaseVersion,'Unsupported club reserve policy.');

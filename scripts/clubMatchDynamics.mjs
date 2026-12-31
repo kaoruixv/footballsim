@@ -88,6 +88,16 @@ try{
   assert.equal(rivalryWeight(london[0],london[2]),1)
   assert.equal(rivalryWeight(london[0],london[2],'city-derby-v1'),1.2)
   assert.equal(rivalryWeight(london[0],london[1],'city-derby-v1'),1.5)
+  for(let i=0;i<london.length;i++)for(let j=i+1;j<london.length;j++)
+    assert.equal(rivalryWeight(london[i],london[j],'city-derby-v2'),1.5)
+  const fulham='3b4a851e7ac0b110625f'
+  assert.equal(localDerby(london[2],fulham),'London')
+  assert.equal(rivalryWeight(london[2],fulham,'city-derby-v2'),1.3)
+  assert.equal(rivalryWeight('6029254832ad22dcaefd','e12c35213950dcf6b6f1','city-derby-v2'),1.2)
+  assert.equal(rivalryWeight('0aed9b97f5d194016111','8f2b05acf5a18a0cc8d3','city-derby-v2'),1.5)
+  assert.equal(namedRivalry(london[0],london[2],'city-derby-v1'),undefined)
+  assert.equal(namedRivalry(london[0],london[2],'city-derby-v2')?.kind,'rivalry')
+
   assert(Math.abs(confidenceAfter(0,1,.5,1,0,1.2).value-7.2)<1e-9)
   for(const [a,b,weight] of [
     ['8d0ca8006c9e726e1aa0','fe95931df8baa37c6ee1',1.5], // Dortmund–Schalke
@@ -100,9 +110,11 @@ try{
     assert.equal(rivalryWeight(b,a,'city-derby-v1'),weight)
   }
   // The new policy is also replay deterministic across advances.
-  const derbyInitial=create(packs,1404,settings,{...options,rivalryPolicy:'city-derby-v1'})
-  const derbyEnd=apply(derbyInitial,{type:'advance',through:'2026-10-31'})
-  assert.deepEqual(derbyEnd,apply(JSON.parse(JSON.stringify(apply(derbyInitial,{type:'advance',through:'2026-09-18'}))),{type:'advance',through:'2026-10-31'}))
+  for(const rivalryPolicy of ['city-derby-v1','city-derby-v2']){
+    const derbyInitial=create(packs,1404,settings,{...options,rivalryPolicy})
+    const derbyEnd=apply(derbyInitial,{type:'advance',through:'2026-10-31'})
+    assert.deepEqual(derbyEnd,apply(JSON.parse(JSON.stringify(apply(derbyInitial,{type:'advance',through:'2026-09-18'}))),{type:'advance',through:'2026-10-31'}))
+  }
 
   const first=confidenceAfter(0,1,.5,1)
   assert.equal(moraleAt(first,15),3)
@@ -128,9 +140,9 @@ try{
   const {projectionJob}=await server.ssrLoadModule('/src/club/projectionJob.ts')
   const preview=saves.create('Roster upgrade',start,packs.filter(p=>p.competition==='ENG.1'),
     {'ENG.1':'background'},1404,saves.currentEloPolicy,undefined,undefined,experimental)
-  assert.equal(preview.rivalryPolicy,'city-derby-v1')
+  assert.equal(preview.rivalryPolicy,'city-derby-v2')
   const begun=saves.change(preview,{type:'begin',realRosters:{}})
-  assert.equal(begun.snapshot.simulation.state.options.rivalryPolicy,'city-derby-v1')
+  assert.equal(begun.snapshot.simulation.state.options.rivalryPolicy,'city-derby-v2')
   const teamOnly=saves.change(begun,command)
   const snapshot=t=>t.snapshot.simulation.state
   const upgraded=saves.change(teamOnly,{type:'level',competition:'ENG.1',level:'detailed',rosters})

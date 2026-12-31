@@ -1,5 +1,7 @@
 import {localDerby} from './locality'
 import named from './rivalriesV1.json'
+import additional from './rivalriesV2.json'
+import type {Options} from './types'
 
 export type Confidence={day:number;value:number}
 
@@ -28,17 +30,19 @@ pair('82e42107d39bc29bed9c','954ba60632d0430aabb2') // Rangers FC vs Celtic FC
 type NamedRivalry={clubs:string[];label:string;kind:'rivalry'|'regional-derby'}
 const pairKey=(a:string,b:string)=>a<b?a+'/'+b:b+'/'+a
 const namedPairs=new Map((named as NamedRivalry[]).map(r=>[pairKey(r.clubs[0],r.clubs[1]),r]))
-export function namedRivalry(home:string,away:string){
-  return namedPairs.get(pairKey(home,away))
+const expandedPairs=new Map([...namedPairs,...(additional as NamedRivalry[]).map(r=>[pairKey(r.clubs[0],r.clubs[1]),r] as const)])
+type RivalryPolicy=Options['rivalryPolicy']
+export function namedRivalry(home:string,away:string,policy:RivalryPolicy='city-derby-v2'){
+  return (policy==='city-derby-v1'?namedPairs:expandedPairs).get(pairKey(home,away))
 }
-export const isRivalry=(home:string,away:string,policy?:'city-derby-v1')=>rivals.get(home)===away||
-  policy==='city-derby-v1'&&!!namedRivalry(home,away)
+export const isRivalry=(home:string,away:string,policy?:RivalryPolicy)=>rivals.get(home)===away||
+  !!policy&&!!namedRivalry(home,away,policy)
 
-// City inference is pinned to new saves and does not change base Elo.
-export function rivalryWeight(home:string,away:string,policy?:'city-derby-v1'){
-  if(isRivalry(home,away))return 1.5 // original six pairs, unchanged
-  if(policy!=='city-derby-v1')return 1
-  const established=namedRivalry(home,away)
-  if(established)return established.kind==='rivalry'?1.5:1.3
-  return localDerby(home,away)?1.2:1
+// Frozen policy weights: older saves retain their original confidence effects.
+export function rivalryWeight(home:string,away:string,policy?:RivalryPolicy){
+  if(isRivalry(home,away))return 1.5
+  if(!policy)return 1
+  const established=namedRivalry(home,away,policy)
+  if(established)return established.kind==='rivalry'?1.5:policy==='city-derby-v2'?1.2:1.3
+  return localDerby(home,away)?policy==='city-derby-v2'?1.3:1.2:1
 }

@@ -70,7 +70,7 @@ Rebuild/check with `python3 research/geography/build_east.py --check`,
 
 ## City derbies and named rivalries
 
-New current-Elo saves pin `city-derby-v1` alongside geography. The
+The original city-derby policy (`city-derby-v1`) was pinned alongside geography. The
 stable-ID locality index separates club city from venue location,
 administrative regions, regional federations and approximate travel areas.
 Only reviewed city aliases and district labels are merged. Same-city first
@@ -90,3 +90,16 @@ See `derby-city-evidence.json` and `derby-rivalry-evidence.json` for sources.
 Rebuild/check using `python3 research/geography/build_localities.py --check`,
 `python3 research/geography/build_rivalries.py --check` and
 `node scripts/clubMatchDynamics.mjs` (also `--experimental`).
+
+
+### Rivalry v2 (current)
+
+New current-Elo saves pin `city-derby-v2`. The original V1 index and
+weights are frozen for replay. V2 adds 26 sourced pairs across major
+UEFA systems (58 total, including the original six), with Arsenal–Chelsea,
+Tottenham–Chelsea and TSV 1860–Bayern explicitly established. Ordinary
+regional derbies now use 1.2× and automatic city derbies 1.3×; established
+rivalries remain 1.5× regardless of distance. Only one modifier applies.
+See `derby-rivalry-v2-west.json` and `derby-rivalry-v2-other.json`;
+`build_rivalries.py --check` verifies both frozen versions and no duplicate
+pair across them or the legacy six.
