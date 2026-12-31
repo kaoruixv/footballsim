@@ -274,7 +274,7 @@ try {
     await p.getByText('Saved · Revision 6').waitFor();
     await click('Club timelines');
     await p.getByLabel('Start date').fill('2026-07-01');
-    await p.getByText(/486 of 486/).waitFor();
+    await p.getByText(/490 of 490/).waitFor();
     await p.getByLabel('Search competitions').fill('SWE.1');
     await click(/^Add SWE\.1 /);
     await click('Create club timeline');
@@ -282,7 +282,7 @@ try {
     await fits();
     await click('Club timelines');
     await p.getByLabel('Start date').fill('2026-07-01');
-    await p.getByText(/486 of 486/).waitFor();
+    await p.getByText(/490 of 490/).waitFor();
     await click('Filters');
     await p.getByLabel('Association',{exact:true}).selectOption('GER');
     await click(/^Add GER\.Cup /);
@@ -307,7 +307,7 @@ try {
     const mode=p.getByRole('navigation',{name:'Game mode'});
     await p.getByRole('heading',{name:'Club timelines',exact:true}).waitFor();
     assert.equal(await mode.getByRole('button',{name:'Clubs',exact:true}).getAttribute('aria-pressed'),'true');
-    await p.getByText(/^560 of 560 competitions/).waitFor();
+    await p.getByText(/^570 of 570 competitions/).waitFor();
     assert(!requests.some(r=>/\/(core|detail|squad|slices|real-rosters)\//.test(r)),'Reopening the club launcher must not fetch competition or roster packs');
     await mode.getByRole('button',{name:'National teams',exact:true}).click();
     await p.getByTitle('Save and recovery').waitFor();
