@@ -455,12 +455,23 @@ export function tableMarks(e:Edition,pack:Pack|undefined,packs:Pack[],history:Se
       down=e.table.length-transitionQuotas[regionalliga.indexOf(e.competition)]-promoted
     }else if(e.table.length===20)down=4
   }
+  // Serie D's 18-club format has two direct relegations and two
+  // one-leg play-outs involving ranks 13–16. Eight points waive a tie.
+  const serieD=e.competition.startsWith('ITA.4.')&&e.table.length===18&&(!state||state.options.domesticPolicy==='selective-v9')
+  if(serieD){down=2;playouts=4}
   if(down>0&&down+playouts<e.table.length&&!settled('relegation')){
     const ties=e.fixtures.filter(f=>f.stage?.startsWith('oberliga-bayern-'))
     const participants=new Set(ties.flatMap(f=>[f.home,f.away]))
     const cut=ties.length?e.table.reduce((last,r,i)=>participants.has(r.club)?i+1:last,0)||e.table.length:e.table.length-down
     e.table.forEach(({club},i)=>{
       if(outcomes.has(club)||marks.get(club)?.some(m=>m.kind==='up'))return
+      if(serieD&&native?.complete&&i>=12&&i<=15){
+        const hi=Math.min(i,27-i),lo=Math.max(i,27-i)
+        if(e.table![hi].points-e.table![lo].points>=8){
+          if(i===lo)put(club,{label:'R',title:'Sporting relegation: eight-point play-out waiver',kind:'down',provisional:true})
+          return
+        }
+      }
       if(!ties.length&&i>=cut-playouts&&i<cut)
         put(club,{label:'Pl',title:'Relegation playoff',kind:'survival',provisional:!ties.length})
       else if(i>=cut)put(club,{label:'R',title:downTitle,kind:'down',provisional:true})

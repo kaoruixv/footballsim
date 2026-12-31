@@ -29,11 +29,11 @@ def runtime_clubs():
                    read(base/'depthWestBeneluxPortugal.json'),
                    read(base/'depthWestBelgium.json'),
                    read(base/'depthWestPortugal.json'),
-                   read(base/'depthWestNetherlandsFeeders.json'),read(base/'depthWestAustriaPools.json'),read(base/'depthWestSpainFeeders.json'),read(base/'depthWestPortugalFeeders.json')]:
+                   read(base/'depthWestNetherlandsFeeders.json'),read(base/'depthWestAustriaPools.json'),read(base/'depthWestSpainFeeders.json'),read(base/'depthWestPortugalFeeders.json'),read(base/'depthWestItalyFeeders.json')]:
         for anchor in fields.values():
             for field in anchor.values():
                 for c in field['clubs']:add(c['id'],c['name'],c['association'])
-    for anchor in read(base/'spainFeederDirectory161.json').values():
+    for anchor in [*read(base/'spainFeederDirectory161.json').values(),*read(base/'italyFeederDirectory161.json').values()]:
         for group in anchor.values():
             for c in group:add(c['id'],c['name'],c['association'])
     for code,field in read(base/'south.json').items():

@@ -8,6 +8,8 @@ import depthWestPortugal from './depthWestPortugal.json'
 import depthWestPortugalFeeders from './depthWestPortugalFeeders.json'
 import depthWestSpainFeeders from './depthWestSpainFeeders.json'
 import spainFeederDirectory from './spainFeederDirectory161.json'
+import depthWestItalyFeeders from './depthWestItalyFeeders.json'
+import italyFeederDirectory from './italyFeederDirectory161.json'
 import depthWestAustria from './depthWestAustria.json'
 import depthWestAustriaPools from './depthWestAustriaPools.json'
 import depthWestBelgium from './depthWestBelgium.json'
@@ -25,7 +27,7 @@ const baseline=data as unknown as Record<Start,Record<string,Field>>
 const nzFields=nz.fields as unknown as Record<Start,Record<string,Field>>
 const russianFields=russianB as unknown as Record<Start,Record<string,Field>>
 const fields=Object.fromEntries(Object.keys(baseline).map(start=>[start,{...baseline[start as Start],...nzFields[start as Start],...russianFields[start as Start],[brazil.code]:brazil as Field,
-  ...depthWestFranceSpain[start as Start],...depthWestFranceFeeders[start as Start],...depthWestNetherlandsFeeders[start as Start],...depthWestPortugal[start as Start],...depthWestPortugalFeeders[start as Start],...depthWestSpainFeeders[start as Start],...depthWestAustria[start as Start],...depthWestAustriaPools[start as Start],...depthWestBelgium[start as Start],...depthWestItalyAustria[start as Start],...depthWestBeneluxPortugal[start as Start]}])) as unknown as Record<Start,Record<string,Field>>
+  ...depthWestFranceSpain[start as Start],...depthWestFranceFeeders[start as Start],...depthWestNetherlandsFeeders[start as Start],...depthWestPortugal[start as Start],...depthWestPortugalFeeders[start as Start],...depthWestSpainFeeders[start as Start],...depthWestItalyFeeders[start as Start],...depthWestAustria[start as Start],...depthWestAustriaPools[start as Start],...depthWestBelgium[start as Start],...depthWestItalyAustria[start as Start],...depthWestBeneluxPortugal[start as Start]}])) as unknown as Record<Start,Record<string,Field>>
 // Egypt is shrinking from 21 to 20 to 19. A missing opening table or
 // unselected lower division cannot manufacture relegations. Use the actual
 // rollover fields at runtime, and a projected size for standalone rule views.
@@ -100,7 +102,8 @@ const reviewedIds=new Set(Object.values(fields).flatMap(anchor=>Object.values(an
 // The national Copa Federación ledger also contains exact regional IDs.
 // Only those reviewed keys are valid. No blanket prefix or league activation.
 const spanishDirectoryIds=new Set(Object.values(spainFeederDirectory).flatMap(anchor=>Object.values(anchor).flatMap(group=>group.map(c=>c.id))))
-export function isExpansionClubId(id:string){return reviewedIds.has(id)||spanishDirectoryIds.has(id)||Object.hasOwn(rfef.clubs,id)}
+const italianDirectoryIds=new Set(Object.values(italyFeederDirectory).flatMap(anchor=>Object.values(anchor).flatMap(group=>group.map(c=>c.id))))
+export function isExpansionClubId(id:string){return reviewedIds.has(id)||spanishDirectoryIds.has(id)||italianDirectoryIds.has(id)||Object.hasOwn(rfef.clubs,id)}
 
 export function mexicoOpening(start:Start){
   const f=fields[start]['MEX.1']

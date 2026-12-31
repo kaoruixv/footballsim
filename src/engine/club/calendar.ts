@@ -1,4 +1,5 @@
 import {spanishFeederCodes,spanishFeederDirectory} from './spainFeederData161'
+import {italianFeederCodes,italianFeederDirectory} from './italyFeederData161'
 import openingAccess from './uefaAccess2025.json'
 import {expandedHistory,recordedCutoff,europeanStage,europeanPairs,europeanReservations} from './europeResults'
 import {cupRecord,cupPairings} from './europeanCupHistory'
@@ -376,6 +377,8 @@ export class Calendar {
     }
     if(spanishFeederCodes.every(code=>input.packs.some(p=>p.competition===code)))
       for(const club of spanishFeederDirectory(input.start))if(!this.clubs[club.id])register(club)
+    if(italianFeederCodes.every(code=>input.packs.some(p=>p.competition===code)))
+      for(const club of italianFeederDirectory(input.start))if(!this.clubs[club.id])register(club)
     for (const c of input.options.reserve ?? []) register(c)
     for(const [code,groups] of Object.entries(feederCatalogue(input))){
       const pools=code==='ROU.3'?[0,2,4,6].map(i=>[...groups[i],...groups[i+1]]):groups

@@ -15,9 +15,9 @@ export function profileRuntimeIds(){
   read('src/engine/club/depthWestBeneluxPortugal.json'),
   read('src/engine/club/depthWestBelgium.json'),
   read('src/engine/club/depthWestPortugal.json'),
-  read('src/engine/club/depthWestNetherlandsFeeders.json'),read('src/engine/club/depthWestAustriaPools.json'),read('src/engine/club/depthWestSpainFeeders.json'),read('src/engine/club/depthWestPortugalFeeders.json')])
+  read('src/engine/club/depthWestNetherlandsFeeders.json'),read('src/engine/club/depthWestAustriaPools.json'),read('src/engine/club/depthWestSpainFeeders.json'),read('src/engine/club/depthWestPortugalFeeders.json'),read('src/engine/club/depthWestItalyFeeders.json')])
   for(const anchor of Object.values(input))for(const field of Object.values(anchor))for(const c of field.clubs)ids.add(c.id);
- for(const anchor of Object.values(read('src/engine/club/spainFeederDirectory161.json')))for(const group of Object.values(anchor))for(const c of group)ids.add(c.id);
+ for(const anchor of [...Object.values(read('src/engine/club/spainFeederDirectory161.json')),...Object.values(read('src/engine/club/italyFeederDirectory161.json'))])for(const group of Object.values(anchor))for(const c of group)ids.add(c.id);
  for(const field of Object.values(read('src/engine/club/south.json')))for(const id of Object.keys(field.clubs))ids.add(id);
  for(const club of read('src/engine/club/global/database.json').clubs)ids.add(club.club_id);
  const handoff='research/stadium152/verified-observation-handoff.json';

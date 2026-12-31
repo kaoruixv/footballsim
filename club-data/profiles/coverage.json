@@ -1,5 +1,5 @@
 {
-  "clubs": 7573,
+  "clubs": 7767,
   "identityFields": 1416,
   "foundingYear": 665,
   "city": 1389,
@@ -10,7 +10,7 @@
   "reviewedVenues": 29,
   "existingCrests": 3570,
   "clubsWithAnySquadEvidence": 3146,
-  "anyStadiumEvidence": 6468,
+  "anyStadiumEvidence": 6537,
   "historicalLeagueFinishes": 30,
   "matchVenues": 19,
   "coordinateClubs": 670,
@@ -28,9 +28,9 @@
     "anyCapacity": 786
   },
   "coreClubs": 4152,
-  "locationClubs": 5046,
-  "regionalGroundClubs": 4455,
-  "regionalLocationClubs": 3987,
+  "locationClubs": 5102,
+  "regionalGroundClubs": 4524,
+  "regionalLocationClubs": 4043,
   "coreCoverage": {
     "clubs": 4152,
     "foundingYear": 665,
