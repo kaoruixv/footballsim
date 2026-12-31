@@ -29,10 +29,13 @@ def runtime_clubs():
                    read(base/'depthWestBeneluxPortugal.json'),
                    read(base/'depthWestBelgium.json'),
                    read(base/'depthWestPortugal.json'),
-                   read(base/'depthWestNetherlandsFeeders.json')]:
+                   read(base/'depthWestNetherlandsFeeders.json'),read(base/'depthWestAustriaPools.json'),read(base/'depthWestSpainFeeders.json'),read(base/'depthWestPortugalFeeders.json')]:
         for anchor in fields.values():
             for field in anchor.values():
                 for c in field['clubs']:add(c['id'],c['name'],c['association'])
+    for anchor in read(base/'spainFeederDirectory161.json').values():
+        for group in anchor.values():
+            for c in group:add(c['id'],c['name'],c['association'])
     for code,field in read(base/'south.json').items():
         for id,c in field['clubs'].items():add(id,c['name'],code.split('.')[0])
     for c in read(base/'global/database.json')['clubs']:add(c['club_id'],c['canonical_name'],c['association_code'])
@@ -241,13 +244,16 @@ def add_stadium160_residual(clubs, review):
     for source, keys in read(directory/'cup-profile-ids.json').items():
         roster = cup_profile_roster(source)
         for key in keys:
-            assert key not in clubs and key in roster, (key, source)
+            assert key in roster, (key, source)
             club = roster[key]
             if isinstance(club, list):
                 association, name = club
                 club = dict(id=key, association=association, name=name)
             assert club['id'] == key
-            clubs[key] = {field: club[field] for field in ('id', 'name', 'association')}
+            identity = {field: club[field] for field in ('id', 'name', 'association')}
+            if key in clubs:
+                assert source == 'spanishFederation160.json#clubs' and all(clubs[key][field] == value for field,value in identity.items()), (key, source)
+            else: clubs[key] = identity
             cup_ids.add(key)
     # The cup lead reconciled the provisional SSU M17 registration to its existing senior club ID.
     # Keep the original source row unchanged and attach its fixture-only observation to that exact ID.

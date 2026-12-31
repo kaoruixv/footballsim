@@ -42,7 +42,7 @@ try {
   // R3 owns eight cups. The expanded catalogue also includes regional cups and leagues.
   const registryCodes=Object.keys(originalRegistry)
   assert.equal(registryCodes.length,8)
-  for(const [start,baselineCount,expandedCount] of [['2026-01-01',318,520],['2026-07-01',262,462]]){
+  for(const [start,baselineCount,expandedCount] of [['2026-01-01',318,567],['2026-07-01',262,500]]){
     const index=await db.index(start)
     const baseline=[...index.competitions,...generatedEntries(start)].map(e=>e.competition)
     const catalogue=new Set(baseline)

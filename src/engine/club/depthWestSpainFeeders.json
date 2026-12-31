@@ -1,0 +1,1770 @@
+{
+  "2026-01-01": {
+    "ESP.5.1": {
+      "code": "ESP.5.1",
+      "title": "Tercera Federación — feeder group 1",
+      "associationName": "Spain",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 5,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ESP.4.1",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "063ff8eb39faaafd0cd0",
+          "name": "Arosa",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-d127a22324cf01f0fa4d",
+          "name": "Racing Villalbés",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-99c6d4bce4fe9fc1347e",
+          "name": "Estradense",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-5f17cc18555c7b2cd714",
+          "name": "Boiro",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-f70e00508f80cba764bc",
+          "name": "Alondras",
+          "association": "ESP"
+        }
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/2025%E2%80%9326_Tercera_Federaci%C3%B3n",
+        "https://rfef.es/sites/default/files/2025-06/4._CNL_Tercera_Federacion.pdf",
+        "https://rfef.es/sites/default/files/2026-06/4._CNL_Tercera_Federacion.pdf"
+      ],
+      "note": "Five database-only eligible first-team candidates of the verified retrospective territorial membership; not a historical ranking. 18 winners and nine national playoff winners projected via the actual playoff bracket; same-region reserves replenish the shortlist only when needed. January historic opening held."
+    },
+    "ESP.5.2": {
+      "code": "ESP.5.2",
+      "title": "Tercera Federación — feeder group 2",
+      "associationName": "Spain",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 5,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ESP.4.1",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ESP-a8165b92564e93fb8a7e",
+          "name": "Caudal",
+          "association": "ESP"
+        },
+        {
+          "id": "0f380dfefcc053ded6f6",
+          "name": "Llanera",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-568bd7d167635295b7df",
+          "name": "Covadonga",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-fd286a602419b666d9a1",
+          "name": "L'Entregu",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-2ea21d68e1545fee0bc6",
+          "name": "Mosconia",
+          "association": "ESP"
+        }
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/2025%E2%80%9326_Tercera_Federaci%C3%B3n",
+        "https://rfef.es/sites/default/files/2025-06/4._CNL_Tercera_Federacion.pdf",
+        "https://rfef.es/sites/default/files/2026-06/4._CNL_Tercera_Federacion.pdf"
+      ],
+      "note": "Five database-only eligible first-team candidates of the verified retrospective territorial membership; not a historical ranking. 18 winners and nine national playoff winners projected via the actual playoff bracket; same-region reserves replenish the shortlist only when needed. January historic opening held."
+    },
+    "ESP.5.3": {
+      "code": "ESP.5.3",
+      "title": "Tercera Federación — feeder group 3",
+      "associationName": "Spain",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 5,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ESP.4.1",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ESP-396288b6c9f23d6c7b0f",
+          "name": "Laredo",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-562b7137cc049630c211",
+          "name": "Tropezón",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-9ea2dd6ed679ef779002",
+          "name": "Escobedo",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-8743ccdc95ffbce98c3f",
+          "name": "Cayón",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-c07668a85eab1fee655c",
+          "name": "Castro",
+          "association": "ESP"
+        }
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/2025%E2%80%9326_Tercera_Federaci%C3%B3n",
+        "https://rfef.es/sites/default/files/2025-06/4._CNL_Tercera_Federacion.pdf",
+        "https://rfef.es/sites/default/files/2026-06/4._CNL_Tercera_Federacion.pdf"
+      ],
+      "note": "Five database-only eligible first-team candidates of the verified retrospective territorial membership; not a historical ranking. 18 winners and nine national playoff winners projected via the actual playoff bracket; same-region reserves replenish the shortlist only when needed. January historic opening held."
+    },
+    "ESP.5.4": {
+      "code": "ESP.5.4",
+      "title": "Tercera Federación — feeder group 4",
+      "associationName": "Spain",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 5,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ESP.4.1",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "3f02aed68adede30105c",
+          "name": "Portugalete",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-910ff81c08d4ca8ca549",
+          "name": "Leioa",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-b7b4b2465a808747aacf",
+          "name": "Deusto",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-2dc3ac4e2ded7ceb69f6",
+          "name": "Cultural Durango",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-8ae7593eaadfbc8d76cb",
+          "name": "Santurtzi",
+          "association": "ESP"
+        }
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/2025%E2%80%9326_Tercera_Federaci%C3%B3n",
+        "https://rfef.es/sites/default/files/2025-06/4._CNL_Tercera_Federacion.pdf",
+        "https://rfef.es/sites/default/files/2026-06/4._CNL_Tercera_Federacion.pdf"
+      ],
+      "note": "Five database-only eligible first-team candidates of the verified retrospective territorial membership; not a historical ranking. 18 winners and nine national playoff winners projected via the actual playoff bracket; same-region reserves replenish the shortlist only when needed. January historic opening held."
+    },
+    "ESP.5.5": {
+      "code": "ESP.5.5",
+      "title": "Tercera Federación — feeder group 5",
+      "associationName": "Spain",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 5,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ESP.4.1",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ESP-02512767dfdce6a0a550",
+          "name": "Badalona",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-59e2e7e4d87d5df58d42",
+          "name": "L'Hospitalet",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-6f007d76209dc4f52a47",
+          "name": "Cornellà",
+          "association": "ESP"
+        },
+        {
+          "id": "29483c51153de1084e91",
+          "name": "Manresa",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-d6893698b17640a1660c",
+          "name": "Peralada",
+          "association": "ESP"
+        }
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/2025%E2%80%9326_Tercera_Federaci%C3%B3n",
+        "https://rfef.es/sites/default/files/2025-06/4._CNL_Tercera_Federacion.pdf",
+        "https://rfef.es/sites/default/files/2026-06/4._CNL_Tercera_Federacion.pdf"
+      ],
+      "note": "Five database-only eligible first-team candidates of the verified retrospective territorial membership; not a historical ranking. 18 winners and nine national playoff winners projected via the actual playoff bracket; same-region reserves replenish the shortlist only when needed. January historic opening held."
+    },
+    "ESP.5.6": {
+      "code": "ESP.5.6",
+      "title": "Tercera Federación — feeder group 6",
+      "associationName": "Spain",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 5,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ESP.4.1",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ESP-6ada6f179e0a6a1684b7",
+          "name": "Alzira",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-dd658f8722d1221fbead",
+          "name": "Atlético Saguntino",
+          "association": "ESP"
+        },
+        {
+          "id": "07d3ec1c473a29b47748",
+          "name": "La Nucía",
+          "association": "ESP"
+        },
+        {
+          "id": "0b4863424a330ec28708",
+          "name": "Castellonense",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-4f6b8aef287e77a66bb5",
+          "name": "Ontinyent 1931",
+          "association": "ESP"
+        }
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/2025%E2%80%9326_Tercera_Federaci%C3%B3n",
+        "https://rfef.es/sites/default/files/2025-06/4._CNL_Tercera_Federacion.pdf",
+        "https://rfef.es/sites/default/files/2026-06/4._CNL_Tercera_Federacion.pdf"
+      ],
+      "note": "Five database-only eligible first-team candidates of the verified retrospective territorial membership; not a historical ranking. 18 winners and nine national playoff winners projected via the actual playoff bracket; same-region reserves replenish the shortlist only when needed. January historic opening held."
+    },
+    "ESP.5.7": {
+      "code": "ESP.5.7",
+      "title": "Tercera Federación — feeder group 7",
+      "associationName": "Spain",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 5,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ESP.4.1",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ESP-fa421be582a1a54cf330",
+          "name": "Las Rozas",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-51ed8a1338145b386013",
+          "name": "Móstoles URJC",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-245d7c4516cd78cd1124",
+          "name": "Unión Adarve",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-204823b74865ac8eaaf6",
+          "name": "Torrejón",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-f46428375ddff4543e74",
+          "name": "Carabanchel",
+          "association": "ESP"
+        }
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/2025%E2%80%9326_Tercera_Federaci%C3%B3n",
+        "https://rfef.es/sites/default/files/2025-06/4._CNL_Tercera_Federacion.pdf",
+        "https://rfef.es/sites/default/files/2026-06/4._CNL_Tercera_Federacion.pdf"
+      ],
+      "note": "Five database-only eligible first-team candidates of the verified retrospective territorial membership; not a historical ranking. 18 winners and nine national playoff winners projected via the actual playoff bracket; same-region reserves replenish the shortlist only when needed. January historic opening held."
+    },
+    "ESP.5.8": {
+      "code": "ESP.5.8",
+      "title": "Tercera Federación — feeder group 8",
+      "associationName": "Spain",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 5,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ESP.4.1",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ESP-abb464a38eefb79171e8",
+          "name": "Guijuelo",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-4c0d0528bddd8843d80e",
+          "name": "Arandina",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-3a129ec8560d18427953",
+          "name": "Palencia",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-4a2d7e0970b246633ec8",
+          "name": "Cristo Atlético",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-bc14c5ecb504159fa68a",
+          "name": "Atlético Tordesillas",
+          "association": "ESP"
+        }
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/2025%E2%80%9326_Tercera_Federaci%C3%B3n",
+        "https://rfef.es/sites/default/files/2025-06/4._CNL_Tercera_Federacion.pdf",
+        "https://rfef.es/sites/default/files/2026-06/4._CNL_Tercera_Federacion.pdf"
+      ],
+      "note": "Five database-only eligible first-team candidates of the verified retrospective territorial membership; not a historical ranking. 18 winners and nine national playoff winners projected via the actual playoff bracket; same-region reserves replenish the shortlist only when needed. January historic opening held."
+    },
+    "ESP.5.9": {
+      "code": "ESP.5.9",
+      "title": "Tercera Federación — feeder group 9",
+      "associationName": "Spain",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 5,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ESP.4.1",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ESP-e95a20592894a224556e",
+          "name": "El Palo",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-51a47ad1ed780b029799",
+          "name": "Atlético Mancha Real",
+          "association": "ESP"
+        },
+        {
+          "id": "531429ed7db51df341ea",
+          "name": "Mijas-Las Lagunas",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-0d24c0221416784de63f",
+          "name": "Motril",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-991457446094672bbd3b",
+          "name": "Torre del Mar",
+          "association": "ESP"
+        }
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/2025%E2%80%9326_Tercera_Federaci%C3%B3n",
+        "https://rfef.es/sites/default/files/2025-06/4._CNL_Tercera_Federacion.pdf",
+        "https://rfef.es/sites/default/files/2026-06/4._CNL_Tercera_Federacion.pdf"
+      ],
+      "note": "Five database-only eligible first-team candidates of the verified retrospective territorial membership; not a historical ranking. 18 winners and nine national playoff winners projected via the actual playoff bracket; same-region reserves replenish the shortlist only when needed. January historic opening held."
+    },
+    "ESP.5.10": {
+      "code": "ESP.5.10",
+      "title": "Tercera Federación — feeder group 10",
+      "associationName": "Spain",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 5,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ESP.4.1",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ESP-c5ce3db4b3977c3fa9e4",
+          "name": "Linense",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-223744af65372c6b2326",
+          "name": "San Roque Lepe",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-9413d6cb794821750465",
+          "name": "Ciudad de Lucena",
+          "association": "ESP"
+        },
+        {
+          "id": "bf36caeb1cbff8079c97",
+          "name": "Atlético Central",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-6d8ab1019cfe35be18f6",
+          "name": "Utrera",
+          "association": "ESP"
+        }
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/2025%E2%80%9326_Tercera_Federaci%C3%B3n",
+        "https://rfef.es/sites/default/files/2025-06/4._CNL_Tercera_Federacion.pdf",
+        "https://rfef.es/sites/default/files/2026-06/4._CNL_Tercera_Federacion.pdf"
+      ],
+      "note": "Five database-only eligible first-team candidates of the verified retrospective territorial membership; not a historical ranking. 18 winners and nine national playoff winners projected via the actual playoff bracket; same-region reserves replenish the shortlist only when needed. January historic opening held."
+    },
+    "ESP.5.11": {
+      "code": "ESP.5.11",
+      "title": "Tercera Federación — feeder group 11",
+      "associationName": "Spain",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 5,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ESP.4.1",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "096e6c27ead84eada9c7",
+          "name": "Peña Deportiva",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-725178fb812dd410f18d",
+          "name": "Formentera",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-afa1081aac8d3290de29",
+          "name": "Constància",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-9d048124d6270a37b926",
+          "name": "Manacor",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-e84ec3e36d0644f993a9",
+          "name": "Binissalem",
+          "association": "ESP"
+        }
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/2025%E2%80%9326_Tercera_Federaci%C3%B3n",
+        "https://rfef.es/sites/default/files/2025-06/4._CNL_Tercera_Federacion.pdf",
+        "https://rfef.es/sites/default/files/2026-06/4._CNL_Tercera_Federacion.pdf"
+      ],
+      "note": "Five database-only eligible first-team candidates of the verified retrospective territorial membership; not a historical ranking. 18 winners and nine national playoff winners projected via the actual playoff bracket; same-region reserves replenish the shortlist only when needed. January historic opening held."
+    },
+    "ESP.5.12": {
+      "code": "ESP.5.12",
+      "title": "Tercera Federación — feeder group 12",
+      "associationName": "Spain",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 5,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ESP.4.1",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ESP-37d7e55d32aef258f9df",
+          "name": "Mensajero",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-7687819040dba9114350",
+          "name": "Lanzarote",
+          "association": "ESP"
+        },
+        {
+          "id": "f6f7f8cfacef23af4d5f",
+          "name": "Atlético Paso",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-11ae12d4561f4996b262",
+          "name": "Marino",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-4c777345d99f52ffd115",
+          "name": "Tenisca",
+          "association": "ESP"
+        }
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/2025%E2%80%9326_Tercera_Federaci%C3%B3n",
+        "https://rfef.es/sites/default/files/2025-06/4._CNL_Tercera_Federacion.pdf",
+        "https://rfef.es/sites/default/files/2026-06/4._CNL_Tercera_Federacion.pdf"
+      ],
+      "note": "Five database-only eligible first-team candidates of the verified retrospective territorial membership; not a historical ranking. 18 winners and nine national playoff winners projected via the actual playoff bracket; same-region reserves replenish the shortlist only when needed. January historic opening held."
+    },
+    "ESP.5.13": {
+      "code": "ESP.5.13",
+      "title": "Tercera Federación — feeder group 13",
+      "associationName": "Spain",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 5,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ESP.4.1",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "5171c650137b25c39493",
+          "name": "Cieza",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-42bc4eeff2bab262ccfe",
+          "name": "Mazarrón",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-0a7ede2a17c59907d15b",
+          "name": "Olímpico Totana",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-555b5a9367b3003c79c7",
+          "name": "Caravaca",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-23f46dec3ddacc868588",
+          "name": "Unión Molinense",
+          "association": "ESP"
+        }
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/2025%E2%80%9326_Tercera_Federaci%C3%B3n",
+        "https://rfef.es/sites/default/files/2025-06/4._CNL_Tercera_Federacion.pdf",
+        "https://rfef.es/sites/default/files/2026-06/4._CNL_Tercera_Federacion.pdf"
+      ],
+      "note": "Five database-only eligible first-team candidates of the verified retrospective territorial membership; not a historical ranking. 18 winners and nine national playoff winners projected via the actual playoff bracket; same-region reserves replenish the shortlist only when needed. January historic opening held."
+    },
+    "ESP.5.14": {
+      "code": "ESP.5.14",
+      "title": "Tercera Federación — feeder group 14",
+      "associationName": "Spain",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 5,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ESP.4.1",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "01686a3d4c1e152ef426",
+          "name": "Badajoz",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-0f33511b567df79523e1",
+          "name": "Villanovense",
+          "association": "ESP"
+        },
+        {
+          "id": "a7ce6d45df3916214628",
+          "name": "Don Benito",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-b75de94b1443a02d926c",
+          "name": "Montijo",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-3a71f3a2b33a02ef93a5",
+          "name": "Moralo",
+          "association": "ESP"
+        }
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/2025%E2%80%9326_Tercera_Federaci%C3%B3n",
+        "https://rfef.es/sites/default/files/2025-06/4._CNL_Tercera_Federacion.pdf",
+        "https://rfef.es/sites/default/files/2026-06/4._CNL_Tercera_Federacion.pdf"
+      ],
+      "note": "Five database-only eligible first-team candidates of the verified retrospective territorial membership; not a historical ranking. 18 winners and nine national playoff winners projected via the actual playoff bracket; same-region reserves replenish the shortlist only when needed. January historic opening held."
+    },
+    "ESP.5.15": {
+      "code": "ESP.5.15",
+      "title": "Tercera Federación — feeder group 15",
+      "associationName": "Spain",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 5,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ESP.4.1",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ESP-9157e77e81d7a9a66447",
+          "name": "Izarra",
+          "association": "ESP"
+        },
+        {
+          "id": "6eaddb127a9ebd737d0c",
+          "name": "Peña Sport",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-d81b2216fd258981a956",
+          "name": "San Juan",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-9ba0118a1d89e7bbab01",
+          "name": "Cirbonero",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-02eb82c2fd95af45e9b2",
+          "name": "Ardoi",
+          "association": "ESP"
+        }
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/2025%E2%80%9326_Tercera_Federaci%C3%B3n",
+        "https://rfef.es/sites/default/files/2025-06/4._CNL_Tercera_Federacion.pdf",
+        "https://rfef.es/sites/default/files/2026-06/4._CNL_Tercera_Federacion.pdf"
+      ],
+      "note": "Five database-only eligible first-team candidates of the verified retrospective territorial membership; not a historical ranking. 18 winners and nine national playoff winners projected via the actual playoff bracket; same-region reserves replenish the shortlist only when needed. January historic opening held."
+    },
+    "ESP.5.16": {
+      "code": "ESP.5.16",
+      "title": "Tercera Federación — feeder group 16",
+      "associationName": "Spain",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 5,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ESP.4.1",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ESP-37fffafd035949153780",
+          "name": "Calahorra",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-db882b260c52ef4ff7a5",
+          "name": "Haro",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-d86a6fe987e6d6dae494",
+          "name": "Anguiano",
+          "association": "ESP"
+        },
+        {
+          "id": "ee65284943882945f8ac",
+          "name": "Arnedo",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-38a4711ac832c0d2e889",
+          "name": "Varea",
+          "association": "ESP"
+        }
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/2025%E2%80%9326_Tercera_Federaci%C3%B3n",
+        "https://rfef.es/sites/default/files/2025-06/4._CNL_Tercera_Federacion.pdf",
+        "https://rfef.es/sites/default/files/2026-06/4._CNL_Tercera_Federacion.pdf"
+      ],
+      "note": "Five database-only eligible first-team candidates of the verified retrospective territorial membership; not a historical ranking. 18 winners and nine national playoff winners projected via the actual playoff bracket; same-region reserves replenish the shortlist only when needed. January historic opening held."
+    },
+    "ESP.5.17": {
+      "code": "ESP.5.17",
+      "title": "Tercera Federación — feeder group 17",
+      "associationName": "Spain",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 5,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ESP.4.1",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ESP-d77b1890db16915777c0",
+          "name": "Binéfar",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-dd179dd8925b7b25ffe1",
+          "name": "Atlético Monzón",
+          "association": "ESP"
+        },
+        {
+          "id": "ae27f74e4edf175bdcd8",
+          "name": "Calamocha",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-1077db6e295f71fffcd7",
+          "name": "Cuarte",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-93616e9adf6913b0f6c0",
+          "name": "Caspe",
+          "association": "ESP"
+        }
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/2025%E2%80%9326_Tercera_Federaci%C3%B3n",
+        "https://rfef.es/sites/default/files/2025-06/4._CNL_Tercera_Federacion.pdf",
+        "https://rfef.es/sites/default/files/2026-06/4._CNL_Tercera_Federacion.pdf"
+      ],
+      "note": "Five database-only eligible first-team candidates of the verified retrospective territorial membership; not a historical ranking. 18 winners and nine national playoff winners projected via the actual playoff bracket; same-region reserves replenish the shortlist only when needed. January historic opening held."
+    },
+    "ESP.5.18": {
+      "code": "ESP.5.18",
+      "title": "Tercera Federación — feeder group 18",
+      "associationName": "Spain",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 5,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ESP.4.1",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ESP-c76437ac8048bb430983",
+          "name": "Toledo",
+          "association": "ESP"
+        },
+        {
+          "id": "a02699bec67c863ec252",
+          "name": "Calvo Sotelo",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-b3f62e9c1976e290b2e1",
+          "name": "Villarrobledo",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-f2c5103f3482f1305484",
+          "name": "Manchego",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-961961635d4ecd8a30c6",
+          "name": "Illescas",
+          "association": "ESP"
+        }
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/2025%E2%80%9326_Tercera_Federaci%C3%B3n",
+        "https://rfef.es/sites/default/files/2025-06/4._CNL_Tercera_Federacion.pdf",
+        "https://rfef.es/sites/default/files/2026-06/4._CNL_Tercera_Federacion.pdf"
+      ],
+      "note": "Five database-only eligible first-team candidates of the verified retrospective territorial membership; not a historical ranking. 18 winners and nine national playoff winners projected via the actual playoff bracket; same-region reserves replenish the shortlist only when needed. January historic opening held."
+    }
+  },
+  "2026-07-01": {
+    "ESP.5.1": {
+      "code": "ESP.5.1",
+      "title": "Tercera Federación — feeder group 1",
+      "associationName": "Spain",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 5,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ESP.4.1",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "ec00b01c8adcd199c01c",
+          "name": "Arenteiro",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-d127a22324cf01f0fa4d",
+          "name": "Racing Villalbés",
+          "association": "ESP"
+        },
+        {
+          "id": "ed5626f9c7bf0abd5070",
+          "name": "Sarriana",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-f70e00508f80cba764bc",
+          "name": "Alondras",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-5f17cc18555c7b2cd714",
+          "name": "Boiro",
+          "association": "ESP"
+        }
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Tercera_Federaci%C3%B3n",
+        "https://rfef.es/sites/default/files/2025-06/4._CNL_Tercera_Federacion.pdf",
+        "https://rfef.es/sites/default/files/2026-06/4._CNL_Tercera_Federacion.pdf"
+      ],
+      "note": "Five database-only eligible first-team candidates of the verified retrospective territorial membership; not a historical ranking. 18 winners and nine national playoff winners projected via the actual playoff bracket; same-region reserves replenish the shortlist only when needed. January historic opening held."
+    },
+    "ESP.5.2": {
+      "code": "ESP.5.2",
+      "title": "Tercera Federación — feeder group 2",
+      "associationName": "Spain",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 5,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ESP.4.1",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ESP-a8165b92564e93fb8a7e",
+          "name": "Caudal",
+          "association": "ESP"
+        },
+        {
+          "id": "a54653768e70fbab2567",
+          "name": "Langreo",
+          "association": "ESP"
+        },
+        {
+          "id": "bf19adc4a8363f9e593f",
+          "name": "Lealtad",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-568bd7d167635295b7df",
+          "name": "Covadonga",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-fd286a602419b666d9a1",
+          "name": "L'Entregu",
+          "association": "ESP"
+        }
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Tercera_Federaci%C3%B3n",
+        "https://rfef.es/sites/default/files/2025-06/4._CNL_Tercera_Federacion.pdf",
+        "https://rfef.es/sites/default/files/2026-06/4._CNL_Tercera_Federacion.pdf"
+      ],
+      "note": "Five database-only eligible first-team candidates of the verified retrospective territorial membership; not a historical ranking. 18 winners and nine national playoff winners projected via the actual playoff bracket; same-region reserves replenish the shortlist only when needed. January historic opening held."
+    },
+    "ESP.5.3": {
+      "code": "ESP.5.3",
+      "title": "Tercera Federación — feeder group 3",
+      "associationName": "Spain",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 5,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ESP.4.1",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ESP-396288b6c9f23d6c7b0f",
+          "name": "Laredo",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-562b7137cc049630c211",
+          "name": "Tropezón",
+          "association": "ESP"
+        },
+        {
+          "id": "73649d188b37f0aefd2b",
+          "name": "Sámano",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-9ea2dd6ed679ef779002",
+          "name": "Escobedo",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-8743ccdc95ffbce98c3f",
+          "name": "Cayón",
+          "association": "ESP"
+        }
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Tercera_Federaci%C3%B3n",
+        "https://rfef.es/sites/default/files/2025-06/4._CNL_Tercera_Federacion.pdf",
+        "https://rfef.es/sites/default/files/2026-06/4._CNL_Tercera_Federacion.pdf"
+      ],
+      "note": "Five database-only eligible first-team candidates of the verified retrospective territorial membership; not a historical ranking. 18 winners and nine national playoff winners projected via the actual playoff bracket; same-region reserves replenish the shortlist only when needed. January historic opening held."
+    },
+    "ESP.5.4": {
+      "code": "ESP.5.4",
+      "title": "Tercera Federación — feeder group 4",
+      "associationName": "Spain",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 5,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ESP.4.1",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "4a51ee278cd25d99acf7",
+          "name": "Beasain",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-910ff81c08d4ca8ca549",
+          "name": "Leioa",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-2dc3ac4e2ded7ceb69f6",
+          "name": "Cultural Durango",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-2b26894ee22abe8da02f",
+          "name": "Lagun Onak",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-49a37cb144aed871e217",
+          "name": "Aurrerá Vitoria",
+          "association": "ESP"
+        }
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Tercera_Federaci%C3%B3n",
+        "https://rfef.es/sites/default/files/2025-06/4._CNL_Tercera_Federacion.pdf",
+        "https://rfef.es/sites/default/files/2026-06/4._CNL_Tercera_Federacion.pdf"
+      ],
+      "note": "Five database-only eligible first-team candidates of the verified retrospective territorial membership; not a historical ranking. 18 winners and nine national playoff winners projected via the actual playoff bracket; same-region reserves replenish the shortlist only when needed. January historic opening held."
+    },
+    "ESP.5.5": {
+      "code": "ESP.5.5",
+      "title": "Tercera Federación — feeder group 5",
+      "associationName": "Spain",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 5,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ESP.4.1",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ESP-02512767dfdce6a0a550",
+          "name": "Badalona",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-6f007d76209dc4f52a47",
+          "name": "Cornellà",
+          "association": "ESP"
+        },
+        {
+          "id": "af028d3cf7d7b9bf5b72",
+          "name": "Atlètic Lleida",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-59e2e7e4d87d5df58d42",
+          "name": "L'Hospitalet",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-d6893698b17640a1660c",
+          "name": "Peralada",
+          "association": "ESP"
+        }
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Tercera_Federaci%C3%B3n",
+        "https://rfef.es/sites/default/files/2025-06/4._CNL_Tercera_Federacion.pdf",
+        "https://rfef.es/sites/default/files/2026-06/4._CNL_Tercera_Federacion.pdf"
+      ],
+      "note": "Five database-only eligible first-team candidates of the verified retrospective territorial membership; not a historical ranking. 18 winners and nine national playoff winners projected via the actual playoff bracket; same-region reserves replenish the shortlist only when needed. January historic opening held."
+    },
+    "ESP.5.6": {
+      "code": "ESP.5.6",
+      "title": "Tercera Federación — feeder group 6",
+      "associationName": "Spain",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 5,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ESP.4.1",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "b1ef820ee8b226899e8f",
+          "name": "Torrent",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-dd658f8722d1221fbead",
+          "name": "Atlético Saguntino",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-4f6b8aef287e77a66bb5",
+          "name": "Ontinyent 1931",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-eed557684a97f5fbbad2",
+          "name": "Atzeneta",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-e4702ef4ee284e88ea39",
+          "name": "Roda",
+          "association": "ESP"
+        }
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Tercera_Federaci%C3%B3n",
+        "https://rfef.es/sites/default/files/2025-06/4._CNL_Tercera_Federacion.pdf",
+        "https://rfef.es/sites/default/files/2026-06/4._CNL_Tercera_Federacion.pdf"
+      ],
+      "note": "Five database-only eligible first-team candidates of the verified retrospective territorial membership; not a historical ranking. 18 winners and nine national playoff winners projected via the actual playoff bracket; same-region reserves replenish the shortlist only when needed. January historic opening held."
+    },
+    "ESP.5.7": {
+      "code": "ESP.5.7",
+      "title": "Tercera Federación — feeder group 7",
+      "associationName": "Spain",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 5,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ESP.4.1",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "bec4b23abb0166a86b8b",
+          "name": "Fuenlabrada",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-51ed8a1338145b386013",
+          "name": "Móstoles URJC",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-245d7c4516cd78cd1124",
+          "name": "Unión Adarve",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-fa421be582a1a54cf330",
+          "name": "Las Rozas",
+          "association": "ESP"
+        },
+        {
+          "id": "93b3bf47da179c719c48",
+          "name": "Moscardó",
+          "association": "ESP"
+        }
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Tercera_Federaci%C3%B3n",
+        "https://rfef.es/sites/default/files/2025-06/4._CNL_Tercera_Federacion.pdf",
+        "https://rfef.es/sites/default/files/2026-06/4._CNL_Tercera_Federacion.pdf"
+      ],
+      "note": "Five database-only eligible first-team candidates of the verified retrospective territorial membership; not a historical ranking. 18 winners and nine national playoff winners projected via the actual playoff bracket; same-region reserves replenish the shortlist only when needed. January historic opening held."
+    },
+    "ESP.5.8": {
+      "code": "ESP.5.8",
+      "title": "Tercera Federación — feeder group 8",
+      "associationName": "Spain",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 5,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ESP.4.1",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ESP-abb464a38eefb79171e8",
+          "name": "Guijuelo",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-4c0d0528bddd8843d80e",
+          "name": "Arandina",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-3a129ec8560d18427953",
+          "name": "Palencia",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-4a2d7e0970b246633ec8",
+          "name": "Cristo Atlético",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-58875e43fe52d34b1030",
+          "name": "Atlético Bembibre",
+          "association": "ESP"
+        }
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Tercera_Federaci%C3%B3n",
+        "https://rfef.es/sites/default/files/2025-06/4._CNL_Tercera_Federacion.pdf",
+        "https://rfef.es/sites/default/files/2026-06/4._CNL_Tercera_Federacion.pdf"
+      ],
+      "note": "Five database-only eligible first-team candidates of the verified retrospective territorial membership; not a historical ranking. 18 winners and nine national playoff winners projected via the actual playoff bracket; same-region reserves replenish the shortlist only when needed. January historic opening held."
+    },
+    "ESP.5.9": {
+      "code": "ESP.5.9",
+      "title": "Tercera Federación — feeder group 9",
+      "associationName": "Spain",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 5,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ESP.4.1",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "ab34460b73c456e26d29",
+          "name": "Melilla",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-51a47ad1ed780b029799",
+          "name": "Atlético Mancha Real",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-0d24c0221416784de63f",
+          "name": "Motril",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-991457446094672bbd3b",
+          "name": "Torre del Mar",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-4a597bdeb341051f5d6b",
+          "name": "Arenas",
+          "association": "ESP"
+        }
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Tercera_Federaci%C3%B3n",
+        "https://rfef.es/sites/default/files/2025-06/4._CNL_Tercera_Federacion.pdf",
+        "https://rfef.es/sites/default/files/2026-06/4._CNL_Tercera_Federacion.pdf"
+      ],
+      "note": "Five database-only eligible first-team candidates of the verified retrospective territorial membership; not a historical ranking. 18 winners and nine national playoff winners projected via the actual playoff bracket; same-region reserves replenish the shortlist only when needed. January historic opening held."
+    },
+    "ESP.5.10": {
+      "code": "ESP.5.10",
+      "title": "Tercera Federación — feeder group 10",
+      "associationName": "Spain",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 5,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ESP.4.1",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ESP-c5ce3db4b3977c3fa9e4",
+          "name": "Linense",
+          "association": "ESP"
+        },
+        {
+          "id": "9e62c1e68e7c269aea92",
+          "name": "Xerez Deportivo",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-223744af65372c6b2326",
+          "name": "San Roque Lepe",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-6d8ab1019cfe35be18f6",
+          "name": "Utrera",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-af1ebdf2dfc273108064",
+          "name": "Pozoblanco",
+          "association": "ESP"
+        }
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Tercera_Federaci%C3%B3n",
+        "https://rfef.es/sites/default/files/2025-06/4._CNL_Tercera_Federacion.pdf",
+        "https://rfef.es/sites/default/files/2026-06/4._CNL_Tercera_Federacion.pdf"
+      ],
+      "note": "Five database-only eligible first-team candidates of the verified retrospective territorial membership; not a historical ranking. 18 winners and nine national playoff winners projected via the actual playoff bracket; same-region reserves replenish the shortlist only when needed. January historic opening held."
+    },
+    "ESP.5.11": {
+      "code": "ESP.5.11",
+      "title": "Tercera Federación — feeder group 11",
+      "associationName": "Spain",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 5,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ESP.4.1",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "4096618260b793d8f39b",
+          "name": "Andratx",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-725178fb812dd410f18d",
+          "name": "Formentera",
+          "association": "ESP"
+        },
+        {
+          "id": "b09dc8ab2a2c716544ae",
+          "name": "Ibiza Islas Pitiusas",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-9d048124d6270a37b926",
+          "name": "Manacor",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-afa1081aac8d3290de29",
+          "name": "Constància",
+          "association": "ESP"
+        }
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Tercera_Federaci%C3%B3n",
+        "https://rfef.es/sites/default/files/2025-06/4._CNL_Tercera_Federacion.pdf",
+        "https://rfef.es/sites/default/files/2026-06/4._CNL_Tercera_Federacion.pdf"
+      ],
+      "note": "Five database-only eligible first-team candidates of the verified retrospective territorial membership; not a historical ranking. 18 winners and nine national playoff winners projected via the actual playoff bracket; same-region reserves replenish the shortlist only when needed. January historic opening held."
+    },
+    "ESP.5.12": {
+      "code": "ESP.5.12",
+      "title": "Tercera Federación — feeder group 12",
+      "associationName": "Spain",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 5,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ESP.4.1",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ESP-37d7e55d32aef258f9df",
+          "name": "Mensajero",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-7687819040dba9114350",
+          "name": "Lanzarote",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-11ae12d4561f4996b262",
+          "name": "Marino",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-f86ff54e0445e59631a8",
+          "name": "San Fernando",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-75246bd44a18f0e52840",
+          "name": "Unión Sur Yaiza",
+          "association": "ESP"
+        }
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Tercera_Federaci%C3%B3n",
+        "https://rfef.es/sites/default/files/2025-06/4._CNL_Tercera_Federacion.pdf",
+        "https://rfef.es/sites/default/files/2026-06/4._CNL_Tercera_Federacion.pdf"
+      ],
+      "note": "Five database-only eligible first-team candidates of the verified retrospective territorial membership; not a historical ranking. 18 winners and nine national playoff winners projected via the actual playoff bracket; same-region reserves replenish the shortlist only when needed. January historic opening held."
+    },
+    "ESP.5.13": {
+      "code": "ESP.5.13",
+      "title": "Tercera Federación — feeder group 13",
+      "associationName": "Spain",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 5,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ESP.4.1",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ESP-42bc4eeff2bab262ccfe",
+          "name": "Mazarrón",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-0a7ede2a17c59907d15b",
+          "name": "Olímpico Totana",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-23f46dec3ddacc868588",
+          "name": "Unión Molinense",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-073e89575cb8088d1a7a",
+          "name": "Alcantarilla",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-0aa449260e5cdc158a9f",
+          "name": "Bala Azul",
+          "association": "ESP"
+        }
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Tercera_Federaci%C3%B3n",
+        "https://rfef.es/sites/default/files/2025-06/4._CNL_Tercera_Federacion.pdf",
+        "https://rfef.es/sites/default/files/2026-06/4._CNL_Tercera_Federacion.pdf"
+      ],
+      "note": "Five database-only eligible first-team candidates of the verified retrospective territorial membership; not a historical ranking. 18 winners and nine national playoff winners projected via the actual playoff bracket; same-region reserves replenish the shortlist only when needed. January historic opening held."
+    },
+    "ESP.5.14": {
+      "code": "ESP.5.14",
+      "title": "Tercera Federación — feeder group 14",
+      "associationName": "Spain",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 5,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ESP.4.1",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ESP-0f33511b567df79523e1",
+          "name": "Villanovense",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-b75de94b1443a02d926c",
+          "name": "Montijo",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-3a71f3a2b33a02ef93a5",
+          "name": "Moralo",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-b34912d1ecba6a8358f5",
+          "name": "Azuaga",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-6276378722d0ff5ec757",
+          "name": "Jerez",
+          "association": "ESP"
+        }
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Tercera_Federaci%C3%B3n",
+        "https://rfef.es/sites/default/files/2025-06/4._CNL_Tercera_Federacion.pdf",
+        "https://rfef.es/sites/default/files/2026-06/4._CNL_Tercera_Federacion.pdf"
+      ],
+      "note": "Five database-only eligible first-team candidates of the verified retrospective territorial membership; not a historical ranking. 18 winners and nine national playoff winners projected via the actual playoff bracket; same-region reserves replenish the shortlist only when needed. January historic opening held."
+    },
+    "ESP.5.15": {
+      "code": "ESP.5.15",
+      "title": "Tercera Federación — feeder group 15",
+      "associationName": "Spain",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 5,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ESP.4.1",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ESP-9157e77e81d7a9a66447",
+          "name": "Izarra",
+          "association": "ESP"
+        },
+        {
+          "id": "cb1b013dac9fe7c16026",
+          "name": "Mutilvera",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-d81b2216fd258981a956",
+          "name": "San Juan",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-9ba0118a1d89e7bbab01",
+          "name": "Cirbonero",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-e44f8b00dd1b7985305e",
+          "name": "Pamplona",
+          "association": "ESP"
+        }
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Tercera_Federaci%C3%B3n",
+        "https://rfef.es/sites/default/files/2025-06/4._CNL_Tercera_Federacion.pdf",
+        "https://rfef.es/sites/default/files/2026-06/4._CNL_Tercera_Federacion.pdf"
+      ],
+      "note": "Five database-only eligible first-team candidates of the verified retrospective territorial membership; not a historical ranking. 18 winners and nine national playoff winners projected via the actual playoff bracket; same-region reserves replenish the shortlist only when needed. January historic opening held."
+    },
+    "ESP.5.16": {
+      "code": "ESP.5.16",
+      "title": "Tercera Federación — feeder group 16",
+      "associationName": "Spain",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 5,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ESP.4.1",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ESP-37fffafd035949153780",
+          "name": "Calahorra",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-db882b260c52ef4ff7a5",
+          "name": "Haro",
+          "association": "ESP"
+        },
+        {
+          "id": "fe6ddb7cffdabe21be39",
+          "name": "Alfaro",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-d86a6fe987e6d6dae494",
+          "name": "Anguiano",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-38a4711ac832c0d2e889",
+          "name": "Varea",
+          "association": "ESP"
+        }
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Tercera_Federaci%C3%B3n",
+        "https://rfef.es/sites/default/files/2025-06/4._CNL_Tercera_Federacion.pdf",
+        "https://rfef.es/sites/default/files/2026-06/4._CNL_Tercera_Federacion.pdf"
+      ],
+      "note": "Five database-only eligible first-team candidates of the verified retrospective territorial membership; not a historical ranking. 18 winners and nine national playoff winners projected via the actual playoff bracket; same-region reserves replenish the shortlist only when needed. January historic opening held."
+    },
+    "ESP.5.17": {
+      "code": "ESP.5.17",
+      "title": "Tercera Federación — feeder group 17",
+      "associationName": "Spain",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 5,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ESP.4.1",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "8bfaa364d911d2b6973c",
+          "name": "Ejea",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-dd179dd8925b7b25ffe1",
+          "name": "Atlético Monzón",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-d77b1890db16915777c0",
+          "name": "Binéfar",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-1077db6e295f71fffcd7",
+          "name": "Cuarte",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-93616e9adf6913b0f6c0",
+          "name": "Caspe",
+          "association": "ESP"
+        }
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Tercera_Federaci%C3%B3n",
+        "https://rfef.es/sites/default/files/2025-06/4._CNL_Tercera_Federacion.pdf",
+        "https://rfef.es/sites/default/files/2026-06/4._CNL_Tercera_Federacion.pdf"
+      ],
+      "note": "Five database-only eligible first-team candidates of the verified retrospective territorial membership; not a historical ranking. 18 winners and nine national playoff winners projected via the actual playoff bracket; same-region reserves replenish the shortlist only when needed. January historic opening held."
+    },
+    "ESP.5.18": {
+      "code": "ESP.5.18",
+      "title": "Tercera Federación — feeder group 18",
+      "associationName": "Spain",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 5,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ESP.4.1",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ESP-c76437ac8048bb430983",
+          "name": "Toledo",
+          "association": "ESP"
+        },
+        {
+          "id": "495d6dd342cb22b9b2ad",
+          "name": "Socuéllamos",
+          "association": "ESP"
+        },
+        {
+          "id": "d1dffcc5f75a0cc79cbc",
+          "name": "Quintanar del Rey",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-b3f62e9c1976e290b2e1",
+          "name": "Villarrobledo",
+          "association": "ESP"
+        },
+        {
+          "id": "west-ESP-f2c5103f3482f1305484",
+          "name": "Manchego",
+          "association": "ESP"
+        }
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Tercera_Federaci%C3%B3n",
+        "https://rfef.es/sites/default/files/2025-06/4._CNL_Tercera_Federacion.pdf",
+        "https://rfef.es/sites/default/files/2026-06/4._CNL_Tercera_Federacion.pdf"
+      ],
+      "note": "Five database-only eligible first-team candidates of the verified retrospective territorial membership; not a historical ranking. 18 winners and nine national playoff winners projected via the actual playoff bracket; same-region reserves replenish the shortlist only when needed. January historic opening held."
+    }
+  }
+}

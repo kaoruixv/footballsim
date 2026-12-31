@@ -15,13 +15,24 @@ const regionStates:Record<string,string[]> = {
 }
 const regionOf=(id:string)=>Object.keys(regionStates).find(region=>regionStates[region].includes(stateByClub[id]))
 const division=(state:string)=>'AUT.4.'+state
+const poolDivision=(state:string)=>'AUT.4.pool.'+state
+const hasPools=(fields:Map<string,string[]>)=>fields.has(poolDivision('karnten'))
+const legacyRegionStates:Record<string,string[]>={
+  'AUT.3.ost':['burgenland','noe','wien'],
+  'AUT.3.mitte':['ooe','karnten','steiermark'],
+  'AUT.3.west':['salzburg','tirol','vorarlberg'],
+}
+const legacyRegionOf=(id:string)=>Object.keys(legacyRegionStates).find(code=>legacyRegionStates[code].includes(stateByClub[id]))
 const combined=(rows:Row[][])=>rows.flat().map((r,i)=>({...r,rank:i+1}))
 
 // The July 2026 membership pack is the migration boundary. Do not change
 // older selective-v9 saves (including January 2026's three-region pyramid).
 export function austriaFields(rules:Record<string,LeagueRule>,fields:Map<string,string[]>) {
-  if(!fields.has('AUT.3.sud'))return
-  for(const [code,ids] of fields)if(/^AUT\.[34]\./.test(code)&&rules[code])rules[code].size=ids.length
+  if(!fields.has('AUT.3.sud')&&!hasPools(fields))return
+  for(const [code,ids] of fields)if(/^AUT\.[34]\./.test(code)&&rules[code]){
+    rules[code].size=ids.length
+    if(hasPools(fields)&&code.startsWith('AUT.3.'))delete rules[code].promotion
+  }
 }
 
 export function austriaSouthLeague(cal:Calendar,code:string,title:string,ids:string[],year:number,rule:LeagueRule,p?:Pack) {
@@ -75,7 +86,9 @@ function apply(fields:Map<string,string[]>,leagues:Map<string,Edition>,transfers
 }
 const full=(e:Edition|undefined)=>!!e?.complete&&!e.deferred&&!!e.table?.length
 export function austriaExchange(cal:Calendar,leagues:Map<string,Edition>,fields:Map<string,string[]>,_rules:Record<string,LeagueRule>,year:number) {
+  if(cal.input.start==='2026-01-01'&&hasPools(fields))return legacyPoolExchange(cal,leagues,fields,year)
   if(cal.input.start!=='2026-07-01'||!cal.input.packs.some(p=>p.competition==='AUT.3.sud'))return
+  const poolMode=hasPools(fields),lowerDivision=poolMode?poolDivision:division
   const regions=Object.keys(regionStates)
   const upper=leagues.get('AUT.2')
   if(!full(upper)||!regions.every(code=>full(leagues.get(code))&&cal.input.settings[code]!=='database-only'))return
@@ -137,7 +150,7 @@ export function austriaExchange(cal:Calendar,leagues:Map<string,Edition>,fields:
   }
   const southTable=leagues.get(south)!.phaseTables?.retention
   for(const state of southStates) {
-    const lower=division(state)
+    const lower=lowerDivision(state)
     const field=regionField(south).filter(id=>stateByClub[id]===state)
     const losers=southTable?.slice().reverse().map(r=>r.club).filter(id=>field.includes(id))??[]
     const candidates=eligible(lower,south)
@@ -159,7 +172,28 @@ export function austriaExchange(cal:Calendar,leagues:Map<string,Edition>,fields:
   }
   for(const code of regions.filter(code=>code!==south)) {
     const e=leagues.get(code)!
-    const lowerCodes=regionStates[code].map(division)
+    if(poolMode&&code!=='AUT.3.ost') {
+      // Opening reform quotas are known; annual demotion rules are not.
+      // Project one eligible state return, balancing eight per state.
+      const stateMoves:Transfer[]=[]
+      let viable=true
+      for(const state of regionStates[code]) {
+        const lower=lowerDivision(state)
+        const members=fields.get(code)!.filter(id=>stateByClub[id]===state)
+        const losers=e.table!.slice().reverse().map(r=>r.club).filter(id=>members.includes(id))
+        const candidates=eligible(lower,code)
+        const nDown=Math.max(1,members.length-7)
+        const nUp=8-members.length+nDown
+        if(losers.length<nDown||candidates.length<nUp){viable=false;break}
+        stateMoves.push(...losers.slice(0,nDown).map(club=>({club,from:code,to:lower})),...candidates.slice(0,nUp).map(club=>({club,from:lower,to:code})))
+      }
+      if(viable){
+        apply(fields,leagues,stateMoves)
+        warning(e,'Projected annual state quota exchange (8+8): exact post-reform admission regulations unavailable.')
+      }else warning(e,'State feeder admissions insufficient; no cross-state replacement inferred.')
+      continue
+    }
+    const lowerCodes=regionStates[code].map(lowerDivision)
     if(!lowerCodes.every(lower=>full(leagues.get(lower))))continue
     // East regulation establishes a Landesliga champion pathway for each
     // of the three participating states; subsequent-year use is provisional.
@@ -175,12 +209,63 @@ export function austriaExchange(cal:Calendar,leagues:Map<string,Edition>,fields:
       continue
     }
     const field=fields.get(code)!
-    const nDown=Math.max(0,field.length+candidates.length-16)
-    const relegated=e.table!.slice().reverse().map(r=>r.club).filter(id=>field.includes(id)).slice(0,nDown)
-    if(relegated.length!==nDown||relegated.some(id=>!lowerCodes.includes(division(stateByClub[id])))) {
+    let nDown=Math.max(0,field.length+candidates.length-16)
+    const bottom=e.table!.slice().reverse().map(r=>r.club).filter(id=>field.includes(id))
+    let relegated=bottom.slice(0,nDown)
+    if(poolMode){
+      // Do not exhaust a state pool without a same-state returning club.
+      for(let i=candidates.length-1;i>=0;i--){
+        const src=candidates[i].from
+        if(fields.get(src)!.length===1&&!relegated.some(id=>lowerDivision(stateByClub[id])===src)){
+          candidates.splice(i,1);nDown=Math.max(0,field.length+candidates.length-16);relegated=bottom.slice(0,nDown);i=candidates.length
+          warning(e,'State candidate pool would be exhausted; one provisional admission held.')
+        }
+      }
+    }
+    if(relegated.length!==nDown||relegated.some(id=>!lowerCodes.includes(lowerDivision(stateByClub[id])))) {
       warning(e,'State destinations unresolved; lower-tier exchange retained.')
       continue
     }
-    apply(fields,leagues,[...candidates,...relegated.map(club=>({club,from:code,to:division(stateByClub[club])}))])
+    apply(fields,leagues,[...candidates,...relegated.map(club=>({club,from:code,to:lowerDivision(stateByClub[club])}))])
+  }
+}
+
+// Opening T3 and feeder scores are absent in January. Hold the first
+// exchange; later seasons project the old three regions but respect states.
+function legacyPoolExchange(cal:Calendar,leagues:Map<string,Edition>,fields:Map<string,string[]>,year:number){
+  const codes=Object.keys(legacyRegionStates),upper=leagues.get('AUT.2')
+  if(!full(upper)||!codes.every(code=>full(leagues.get(code))&&cal.input.settings[code]!=='database-only'))return
+  if(year===2025)return
+  const top=upper!,topField=fields.get('AUT.2')!
+  const winners:Transfer[]=codes.flatMap(code=>{
+    const e=leagues.get(code)!,licence=cal.regulation(code,e.season)?.promotionLicensed
+    const id=e.table!.slice(0,2).map(r=>r.club).find(id=>fields.get(code)?.includes(id)&&
+      promotable(cal,e,id,'AUT.2',fields)&&(!reserveTeam(cal.clubs[id],cal.input.options)||!!licence?.includes(id)))
+    return id?[{club:id,from:code,to:'AUT.2'}]:[]
+  })
+  const forced=top.pendingReserveAdmissions??[]
+  const bottom=top.table!.slice().reverse().filter(r=>topField.includes(r.club)||forced.includes(r.club))
+    .sort((a,b)=>Number(forced.includes(b.club))-Number(forced.includes(a.club)))
+  const down=bottom.slice(0,winners.length)
+  if(down.length!==winners.length||down.some(row=>!legacyRegionOf(row.club))){warning(top,'Legacy regional allocation unresolved; exchange held.');return}
+  const reserveCount=topField.filter(id=>reserveTeam(cal.clubs[id],cal.input.options)&&!down.some(r=>r.club===id)).length+winners.filter(m=>reserveTeam(cal.clubs[m.club],cal.input.options)).length
+  if(reserveCount>3){warning(top,'Legacy regional admission would exceed reserve limit; exchange held.');return}
+  const professionalDown=down.map(r=>({club:r.club,from:'AUT.2',to:legacyRegionOf(r.club)!}))
+  apply(fields,leagues,[...winners,...professionalDown])
+  if(top.pendingReserveAdmissions){top.pendingReserveAdmissions=top.pendingReserveAdmissions.filter(id=>!professionalDown.some(move=>move.club===id));if(!top.pendingReserveAdmissions.length)delete top.pendingReserveAdmissions}
+  for(const code of codes){
+    const e=leagues.get(code)!
+    warning(e,'January timeline excludes unverified 2026 reform opening outcomes; legacy three-region format projected.')
+    const members=fields.get(code)!
+    const stateMoves:Transfer[]=[]
+    for(const state of legacyRegionStates[code]){
+      const lower=poolDivision(state),g=leagues.get(lower)
+      if(!full(g))continue
+      const candidate=g!.table!.map(r=>r.club).find(id=>fields.get(lower)?.includes(id)&&promotable(cal,g!,id,code,fields))
+      const loser=e.table!.slice().reverse().map(r=>r.club).find(id=>members.includes(id)&&stateByClub[id]===state)
+      if(candidate&&loser)stateMoves.push({club:candidate,from:lower,to:code},{club:loser,from:code,to:lower})
+    }
+    apply(fields,leagues,stateMoves)
+    warning(e,'Provisional one-per-state reciprocal feeder exchange; no pre-anchor sporting outcome inferred.')
   }
 }

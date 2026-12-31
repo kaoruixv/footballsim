@@ -5,7 +5,11 @@ import depthWestFranceSpain from './depthWestFranceSpain.json'
 import depthWestFranceFeeders from './depthWestFranceFeeders.json'
 import depthWestNetherlandsFeeders from './depthWestNetherlandsFeeders.json'
 import depthWestPortugal from './depthWestPortugal.json'
+import depthWestPortugalFeeders from './depthWestPortugalFeeders.json'
+import depthWestSpainFeeders from './depthWestSpainFeeders.json'
+import spainFeederDirectory from './spainFeederDirectory161.json'
 import depthWestAustria from './depthWestAustria.json'
+import depthWestAustriaPools from './depthWestAustriaPools.json'
 import depthWestBelgium from './depthWestBelgium.json'
 import depthWestItalyAustria from './depthWestItalyAustria.json'
 import depthWestBeneluxPortugal from './depthWestBeneluxPortugal.json'
@@ -21,7 +25,7 @@ const baseline=data as unknown as Record<Start,Record<string,Field>>
 const nzFields=nz.fields as unknown as Record<Start,Record<string,Field>>
 const russianFields=russianB as unknown as Record<Start,Record<string,Field>>
 const fields=Object.fromEntries(Object.keys(baseline).map(start=>[start,{...baseline[start as Start],...nzFields[start as Start],...russianFields[start as Start],[brazil.code]:brazil as Field,
-  ...depthWestFranceSpain[start as Start],...depthWestFranceFeeders[start as Start],...depthWestNetherlandsFeeders[start as Start],...depthWestPortugal[start as Start],...depthWestAustria[start as Start],...depthWestBelgium[start as Start],...depthWestItalyAustria[start as Start],...depthWestBeneluxPortugal[start as Start]}])) as unknown as Record<Start,Record<string,Field>>
+  ...depthWestFranceSpain[start as Start],...depthWestFranceFeeders[start as Start],...depthWestNetherlandsFeeders[start as Start],...depthWestPortugal[start as Start],...depthWestPortugalFeeders[start as Start],...depthWestSpainFeeders[start as Start],...depthWestAustria[start as Start],...depthWestAustriaPools[start as Start],...depthWestBelgium[start as Start],...depthWestItalyAustria[start as Start],...depthWestBeneluxPortugal[start as Start]}])) as unknown as Record<Start,Record<string,Field>>
 // Egypt is shrinking from 21 to 20 to 19. A missing opening table or
 // unselected lower division cannot manufacture relegations. Use the actual
 // rollover fields at runtime, and a projected size for standalone rule views.
@@ -66,8 +70,10 @@ export function expansionRules(start:Start,year?:number):Record<string,LeagueRul
   if(year!==undefined&&year>=2027&&rules['NZL.1'])Object.assign(rules['NZL.1'],{size:12,legs:2,opens:'03-27',closes:'09-25'})
   return Object.assign(rules,structuredClone(southRules))
 }
+// Former full Austrian state divisions remain readable for existing snapshots only.
+export const legacyAustriaState=(code:string)=>/^AUT\.4\.[^.]+$/.test(code)
 export function expansionEntries(start:Start):Catalogue['competitions']{
-  return [...southEntries(start),...Object.values(fields[start]).map<Catalogue['competitions'][number]>(f=>({competition:f.code,title:f.title,season:f.season,tier:f.tier,
+  return [...southEntries(start),...Object.values(fields[start]).filter(f=>!legacyAustriaState(f.code)).map<Catalogue['competitions'][number]>(f=>({competition:f.code,title:f.title,season:f.season,tier:f.tier,
     status:f.results?.length?'provisional_results':'retrospective_membership_only',teams:f.clubs.length,results:f.results?.length??0,elo:0,ties:0,members:f.clubs.map(({id,name})=>({id,name}))}))]
 }
 export function expansionAssociations(start:Start){
@@ -93,7 +99,8 @@ export function expansionNote(code:string,start:Start){return fields[start][code
 const reviewedIds=new Set(Object.values(fields).flatMap(anchor=>Object.values(anchor).flatMap(f=>f.clubs.map(c=>c.id))))
 // The national Copa Federación ledger also contains exact regional IDs.
 // Only those reviewed keys are valid. No blanket prefix or league activation.
-export function isExpansionClubId(id:string){return reviewedIds.has(id)||Object.hasOwn(rfef.clubs,id)}
+const spanishDirectoryIds=new Set(Object.values(spainFeederDirectory).flatMap(anchor=>Object.values(anchor).flatMap(group=>group.map(c=>c.id))))
+export function isExpansionClubId(id:string){return reviewedIds.has(id)||spanishDirectoryIds.has(id)||Object.hasOwn(rfef.clubs,id)}
 
 export function mexicoOpening(start:Start){
   const f=fields[start]['MEX.1']

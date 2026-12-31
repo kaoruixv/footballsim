@@ -1,5 +1,5 @@
 import {southCups,south} from '../engine/club/southData'
-import {isExpansionLeague,expansionRules} from '../engine/club/domesticExpansion'
+import {isExpansionLeague,expansionRules,legacyAustriaState} from '../engine/club/domesticExpansion'
 import {registryOpening} from '../engine/club/registryRules'
 import {upstream,continental} from '../engine/club/global/catalogue'
 import {isGlobal} from '../engine/club/global/qualification'
@@ -107,7 +107,9 @@ export function fullBackground(settings:Settings,start:Start,federations=false,p
   // settings twice adds Swiss feeders on the second pass. Other confederations
   // still require explicit local selection.
   const europeanHosts=new Set(Object.keys(leagues).filter(c=>!isExpansionLeague(c,start)).map(c=>c.split('.')[0]))
+  const legacyAustria=Object.keys(settings).some(legacyAustriaState)
   for(const code of Object.keys(leagues)){
+    if(legacyAustriaState(code)&&!legacyAustria||legacyAustria&&code.startsWith('AUT.4.pool.'))continue
     const host=code.split('.')[0]
     if(host==='USA'&&!settings[code])continue // independent closed competitions
     if(!hosts.has(host)&&(!all||!europeanHosts.has(host)))continue

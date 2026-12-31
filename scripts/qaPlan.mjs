@@ -42,6 +42,8 @@ export const plan = [
   ["club-domestic-regional", "node", "scripts/clubDomesticRegional.mjs"],
   ["club-afc-i5-more", "node", "scripts/clubAfcI5More.mjs"],
   ["club-depth-west-161", "node", "scripts/clubDepthWest161.mjs"],
+  ["club-portugal-districts-161", "node", "scripts/clubPortugalDistricts161.mjs"],
+  ["club-spain-feeders-161", "node", "scripts/clubSpainFeeders161.mjs"],
   ["club-austria-161", "node", "scripts/clubAustria161.mjs"],
   ["club-belgium-161", "node", "scripts/clubBelgium161.mjs"],
   ["club-portugal-161", "node", "scripts/clubDepthWestPortugal161.mjs"],

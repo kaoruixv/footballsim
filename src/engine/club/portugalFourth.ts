@@ -2,6 +2,7 @@ import {day,editionKey,warning,type Calendar} from './calendar'
 import {promotable} from './eligibility'
 import {roundRobin,standings} from './formats'
 import {reserveMinimumTier} from './reserveRules'
+import {portugalDistrict,portugalDistrictCodes} from './portugalDistrict161'
 import type {Edition,Ranking} from './types'
 
 const lowerCodes=['POR.4.a','POR.4.b','POR.4.c','POR.4.d']
@@ -18,6 +19,10 @@ export function portugalFourthExchange(cal:Calendar,leagues:Map<string,Edition>,
   // create a fictional historical promotion pool.
   if(!lowerCodes.every(code=>cal.input.packs.some(p=>p.competition===code)))return
   const lower=lowerCodes.map(code=>leagues.get(code)),upper=upperCodes.map(code=>leagues.get(code))
+  if(lower.every(g=>g?.table?.length===16)&&portugalDistrictCodes.every(code=>cal.input.packs.some(p=>p.competition===code))){
+    for(const g of lower)if(g)warning(g,'2027/28 regular schedule projected for 16-team series; promotion and relegation format unverified, no new exchange inferred.')
+    return
+  }
   if(lower.some(g=>!g||!g.complete||g.deferred||g.table?.length!==14||cal.input.settings[g.competition]==='database-only'))return
   const groups=lower as Edition[]
   const start=day(groups.flatMap(g=>g.fixtures.filter(f=>f.stage==='league').map(f=>f.date)).sort().at(-1)!,7)
@@ -72,6 +77,7 @@ export function portugalFourthExchange(cal:Calendar,leagues:Map<string,Edition>,
   }
 
   const high=upper as Edition[]
+  const geo=portugalDistrictCodes.every(code=>cal.input.packs.some(p=>p.competition===code))
   for(const [i,pair] of pairs.entries()){
     const destination=high[i],pool=pair[0].finalPool!
     const eligible=pool.slice(0,2).map(r=>r.club)
@@ -86,6 +92,7 @@ export function portugalFourthExchange(cal:Calendar,leagues:Map<string,Edition>,
       const replace=down.findIndex(other=>!forced.includes(other))
       if(replace>=0)down[replace]=id
     }
+    if(geo&&down.some(id=>!portugalDistrict(id))){warning(destination,'Relegation district unavailable. No guessed series placement.');continue}
     if(eligible.some(id=>!promotable(cal,owners.get(id)!,id,target,fields))||
       down.some(id=>!fields.get(target)!.includes(id))){
       warning(pair[0],'The two eligible promotion places and two available Liga 3 relegations could not be matched. No invented pass-down.')
@@ -103,14 +110,22 @@ export function portugalFourthExchange(cal:Calendar,leagues:Map<string,Edition>,
       owner.movements.push({club:id,kind:'promotion',target})
     }
     const preferred=(id:string)=>cal.input.options.regions?.[id]??cal.input.packs.find(p=>lowerCodes.includes(p.competition)&&p.clubs[id])?.competition
+    const districtOrder=['viana','braga','vila-real','braganca','porto','aveiro','viseu','guarda','coimbra','castelo-branco','leiria','santarem','portalegre','lisboa','evora','setubal','beja','algarve']
+    const distance=(id:string,g:Edition)=>{
+      const district=portugalDistrict(id)
+      if(district==='madeira'||district==='acores')return Number(!g.table!.some(r=>portugalDistrict(r.club)===district))*100
+      const pos=districtOrder.indexOf(district),members=g.table!.map(r=>districtOrder.indexOf(portugalDistrict(r.club))).filter(p=>p>=0)
+      return pos<0||!members.length?Infinity:Math.min(...members.map(p=>Math.abs(p-pos)))
+    }
     down.sort((a,b)=>Number(!!preferred(b))-Number(!!preferred(a)))
     for(const id of down){
-      const found=vacancies.findIndex(g=>g.competition===preferred(id))
+      let found=vacancies.findIndex(g=>g.competition===preferred(id))
+      if(found<0&&geo)found=vacancies.map((g,j)=>({j,c:distance(id,g)})).sort((a,b)=>a.c-b.c||a.j-b.j)[0].j
       const [dest]=vacancies.splice(Math.max(0,found),1)
       fields.set(target,fields.get(target)!.filter(c=>c!==id))
       fields.get(dest.competition)!.push(id)
       destination.movements.push({club:id,kind:'relegation',target:dest.competition})
-      if(found<0)warning(destination,'Regional series assignment projected from vacancies within the geographic pathway.')
+      if(found<0||geo&&!preferred(id))warning(destination,'Regional series assignment projected from geographic district preferences within the available pathway.')
     }
   }
 }
