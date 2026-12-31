@@ -101,6 +101,7 @@ export interface PenaltyKick {
   keeperId?:string;
   outcome: 'scored' | 'saved' | 'missed';
   minute?: number;
+  xg?: number;
 }
 
 export interface GoalEvent {
@@ -115,6 +116,7 @@ export interface GoalEvent {
   isReal?: boolean;
   isPenalty?: boolean;
   isOwnGoal?: boolean;
+  xg?: number;
 }
 
 export interface CardEvent {
@@ -148,12 +150,13 @@ export interface MatchIncident {
   kind:'substitution'|'corner'|'wide'|'injury';
   player:string;
   replacement?:string;
+  xg?:number;
 }
 export interface MatchStats {
   // At least one team lacks a starting XI. A recorded opponent can still
   // have a complete lineup and attributed events.
   teamOnly?:true;
-  savedShots?: {keeper?:string;keeperId?:string;playerId?:string;minute: number; teamId: string; player?:string}[];
+  savedShots?: {keeper?:string;keeperId?:string;playerId?:string;minute: number; teamId: string; player?:string; xg?:number}[];
   incidents?: MatchIncident[];
   possessionSequence?: string;
   lineups?: Record<string,Appearance[]>;
@@ -165,6 +168,8 @@ export interface MatchStats {
   awayShotsOnTarget: number;
   homeXg: number;
   awayXg: number;
+  homeChanceXg?: number;
+  awayChanceXg?: number;
   homeCorners: number;
   awayCorners: number;
   homeYellows: number;

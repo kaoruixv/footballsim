@@ -6,6 +6,7 @@ import {onPitch, buildLineup, addExtra, outfieldPlayers, type MatchLineup} from 
 export {onPitch,changeRules,type MatchLineup} from './lineups'
 import {simulationRandom,simulationRules} from './simulationContext';
 import {chanceEvents,possessionSequence,shotStats} from './matchStats';
+import {attachMatchChanceXg,matchChanceXgPlans} from './matchAnalytics';
 import {possession as possessionShare} from './metrics';
 import {
   ActivePlayer,
@@ -260,6 +261,9 @@ export function generateMatchStats(
   const baseAttendance = year < 1930 ? 18000 : year < 1960 ? 36000 : 54000;
   const attendance = Math.round(baseAttendance + simulationRandom() * 28000);
   const award=matchAward(sides,goals,kicks);
+  const chanceSalt=`${year}/${home.id}/${away.id}/${homeScore}-${awayScore}/${homeShots}-${awayShots}`;
+  const chanceXg=complete?matchChanceXgPlans(chanceSalt,home.id,away.id,lambdaHome,lambdaAway,shots,goals,kicks):undefined;
+  if(chanceXg)attachMatchChanceXg(home.id,away.id,chanceXg,goals,kicks,savedShots,incidents);
   return {
     possessionSequence:possessionSequence(homePossession,simulationRandom),
     teamOnly:!complete||undefined,
@@ -273,6 +277,7 @@ export function generateMatchStats(
     awayShotsOnTarget,
     homeXg,
     awayXg,
+    ...(chanceXg?{homeChanceXg:chanceXg[0].total,awayChanceXg:chanceXg[1].total}:{}),
     homeCorners,
     awayCorners,
     homeYellows,

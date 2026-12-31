@@ -692,7 +692,7 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
     // Apply only the net contraction at an unmodelled boundary. Where
     // KOS.3 is loaded the regular exchange already sends four down, two up.
     for(const [code,destination,limit] of [['KOS.2','KOS.3',16],['KOS.3','KOS.4',year===2026?18:16],['BUL.2','BUL.3',16],['SRB.2','SRB.3',year===2026?16:14]] as const){
-      if(code==='SRB.2'&&!playoffPolicy(cal.input.options.domesticPolicy))continue
+      if(code==='SRB.2'&&(!playoffPolicy(cal.input.options.domesticPolicy)||leagues.has('SRB.3.srpska-liga-beograd')))continue
       if(code==='BUL.2'&&(!playoffPolicy(cal.input.options.domesticPolicy)||leagues.has('BUL.3.ne')))continue
       const e=leagues.get(code)
       if(!e?.complete||year<2026||year>2027||sizes.get(code)!<=limit)continue

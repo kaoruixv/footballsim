@@ -15,14 +15,14 @@ const ranking:Ranking={order:['headPoints','headGd','gd','gf','won','awayGoals',
 // Reuse pack IDs for the seven clubs listed under Greek names by EPO.
 function regroup(cal:Calendar,fields:Map<string,string[]>,down:string[]){
   const occupied=new Set([...fields.values()].flat())
-  const registered=new Map([...cal.feeders[from],...cal.feeders['GRE.3.next']].flat().map(id=>[cal.clubs[id].name,id]))
+  const registered=new Map([...(cal.feeders[from]??[]),...(cal.feeders['GRE.3.next']??[])].flat().map(id=>[cal.clubs[id].name,id]))
   const aliases:Record<string,string>=members.aliases
   for(const p of cal.input.packs)if(p.competition.startsWith('GRE.2'))
     for(const club of Object.values(p.clubs))registered.set(club.name,club.id)
   const groups=members.july.map(group=>group.map(n=>registered.get(aliases[n]??n))
     .filter((id):id is string=>!!id&&!occupied.has(id)))
   const used=new Set(groups.flat())
-  const candidates=[...down,...cal.feeders[from].flat()].filter(id=>!occupied.has(id)&&!used.has(id)&&
+  const candidates=[...down,...(cal.feeders[from]??[]).flat()].filter(id=>!occupied.has(id)&&!used.has(id)&&
     !reserveTeam(cal.clubs[id],cal.input.options))
   for(const [i,g] of groups.entries())while(g.length<members.july[i].length&&candidates.length)g.push(candidates.shift()!)
   unique(groups.flat(),from)
@@ -49,7 +49,7 @@ export function gammaExchange(cal:Calendar,leagues:Map<string,Edition>,fields:Ma
   if(!first||opening&&!second||!opening&&second)return
   const hosts=opening?[first,second!]:[first]
   if(hosts.some(e=>cal.input.settings[e.competition]==='database-only'||e.deferred))return
-  const pools=cal.feeders[from]
+  const pools=cal.feeders[from]??[1,2,3,4,5,6].map(i=>Object.keys(leagues.get(from+'.'+i)?.clubs??{}))
   const rules=cal.regulation(from,first.season)
   const barred=new Set(hosts.flatMap(e=>{
     const rule=cal.regulation(e.competition,e.season)
@@ -57,14 +57,25 @@ export function gammaExchange(cal:Calendar,leagues:Map<string,Edition>,fields:Ma
   }))
   const eligible=(id:string)=>!barred.has(id)&&!cal.clubs[id].placeholder&&!reserveTeam(cal.clubs[id],cal.input.options)&&
     !rules?.excluded?.includes(id)&&!rules?.forceDown?.includes(id)
+  const explicitJan=opening&&[1,2,3,4,5,6].every(i=>leagues.has(from+'.'+i))
   if(!opening&&pools.length!==10)return
-  const regions=opening?[]:pools.map((ids,i)=>league(cal,from+'.'+(i+1),'Gamma Ethniki '+(i+1),ids,year,{
+  const regions=opening?(explicitJan?[1,2,3,4,5,6].map(i=>leagues.get(from+'.'+i)!):[]):pools.map((ids,i)=>league(cal,from+'.'+(i+1),'Gamma Ethniki '+(i+1),ids,year,{
     ...ranking,calendar:'winter',size:ids.length,legs:2,opens:'09-13',splitOn:'03-01',closes:'04-02',
     split:{sizes:[6,ids.length-6],legs:1,carry:'full'}
   }))
-  if(regions.some(e=>!e.complete))return
-  const qualifiers=regions.map(e=>e.table!.slice(0,6).find(r=>eligible(r.club))?.club)
-  const groups=opening?openingDraw(cal,first,pools.map(g=>g.filter(eligible)),rating):
+  const explicitJanDeferred=explicitJan&&regions.some(e=>e.deferred)
+  if(!explicitJanDeferred&&regions.some(e=>!e.complete))return
+  const explicitJanGroups=():string[][]=>{
+    const picked=regions.map(e=>e.table!.filter(r=>eligible(r.club)))
+    if(picked.some(rows=>rows.length<2))return []
+    return [0,3].map(offset=>{
+      const half=picked.slice(offset,offset+3)
+      const bestRunner=half.map(rows=>rows[1]).sort((a,b)=>(b.points/Math.max(1,b.played))-(a.points/Math.max(1,a.played))||b.gd-a.gd||b.gf-a.gf)[0]
+      return [...half.map(rows=>rows[0].club),bestRunner.club]
+    })
+  }
+  const qualifiers=opening?[]:regions.map(e=>e.table!.slice(0,6).find(r=>eligible(r.club))?.club)
+  const groups=opening?(explicitJan?(explicitJanDeferred?openingDraw(cal,first,regions.map(e=>Object.keys(e.clubs).filter(eligible)),rating):explicitJanGroups()):openingDraw(cal,first,pools.map(g=>g.filter(eligible)),rating)):
     qualifiers.every((id):id is string=>!!id)?[qualifiers.slice(0,5),qualifiers.slice(5)]:[]
   if(groups.length!==2){
     for(const e of hosts)warning(e,'Incomplete Gamma Ethniki playoff field. No automatic replacement.')
@@ -83,7 +94,7 @@ export function gammaExchange(cal:Calendar,leagues:Map<string,Edition>,fields:Ma
     const table=standings(ids,games,{},ranking,seed,key)
     rememberTable(host,stage,table)
     if(games.some(f=>!f.score))host.complete=false
-    if(opening)warning(host,'Gamma Ethniki regional places projected from dated membership. Only the promotion groups are simulated.')
+    if(opening&&(!explicitJan||explicitJanDeferred))warning(host,'Gamma Ethniki regional places projected from dated membership. Only the promotion groups are simulated.')
     return table.slice(0,2).map(r=>r.club)
   })
   if(!leagues.get('GRE.1')?.complete||hosts.some(e=>!e.complete))return
@@ -106,7 +117,9 @@ export function gammaExchange(cal:Calendar,leagues:Map<string,Edition>,fields:Ma
   if(opening){
     fields.set(first.competition,unique(hosts.flatMap(e=>fields.get(e.competition)!),first.competition))
     fields.set(second!.competition,[])
+    if(explicitJan)for(let i=1;i<=6;i++)fields.set(from+'.'+i,[])
     for(const m of leagues.get('GRE.1')!.movements)if(m.target===second!.competition)m.target=first.competition
+    if(!cal.feeders[from])cal.feeders[from]=pools.map(g=>[...g])
     regroup(cal,fields,drops)
     return
   }

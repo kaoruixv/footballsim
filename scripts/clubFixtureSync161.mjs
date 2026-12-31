@@ -1,0 +1,121 @@
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {createServer} from 'vite'
+
+const server = await createServer({
+  optimizeDeps: {noDiscovery: true},
+  server: {middlewareMode: true, hmr: false, ws: false},
+  appType: 'custom',
+})
+
+try {
+  const {create, apply, clubEngine} = await server.ssrLoadModule('/src/engine/club/index.ts')
+  const {leagueResults} = await server.ssrLoadModule('/src/engine/club/leagueResults.ts')
+  const start = '2026-07-01'
+  const cutoff = '2026-12-31'
+  const loadPack = code => JSON.parse(readFileSync(`club-data/c0-18/${start}/core/${code}.json`, 'utf8'))
+
+  // 1. Premier League 2026-12-31 start under both europe-open-v3 (60 verified) and europe-v3 (170 verified)
+  for (const policy of ['europe-open-v3', 'europe-v3']) {
+    const pack = loadPack('ENG.1')
+    const verifiedRows = leagueResults('ENG.1', '2026-27', policy).filter(r => r[0] >= start && r[0] < cutoff)
+    const options = {
+      domesticVersion: 7,
+      domesticPolicy: 'selective-v9',
+      eloPolicy: 'half-year-v8',
+      fixturePolicy: 'future-template-v1',
+      historicalCutoff: cutoff,
+      resultPolicy: policy,
+      gapFillPolicy: 'deterministic-v1',
+    }
+    const initial = create([pack], 19, {'ENG.1': 'detailed'}, options)
+    const atDec31 = apply(initial, {type: 'advance', through: '2026-12-30'})
+    const e = atDec31.editions.find(x => x.competition === 'ENG.1' && x.season === '2026-27')
+    assert(e, `Missing ENG.1 2026-27 under ${policy}`)
+
+    // Total fixture count & zero duplicates
+    assert.equal(e.fixtures.length, 380, `${policy}: expected 380 ENG.1 fixtures`)
+    const pairSet = new Set(e.fixtures.map(f => `${f.home}/${f.away}`))
+    assert.equal(pairSet.size, 380, `${policy}: duplicate home/away pairings detected`)
+
+    // Verified historical results preserved verbatim
+    const historical = e.fixtures.filter(f => f.source === 'historical')
+    assert.equal(historical.length, verifiedRows.length, `${policy}: verified count mismatch`)
+    for (const [d, home, away, hg, ag] of verifiedRows) {
+      const f = historical.find(x => x.date === d && x.home === home && x.away === away)
+      assert(f, `${policy}: missing verified match ${d} ${home} vs ${away}`)
+      assert.deepEqual(f.score, {hg, ag})
+      assert(!f.gapFallback, `${policy}: verified match must not be marked gapFallback`)
+    }
+
+    // No missing-date gap between 2026-09-20 and 2026-12-30
+    const gapWindow = e.fixtures.filter(f => f.date >= '2026-09-20' && f.date <= '2026-12-30')
+    assert(gapWindow.length >= 100, `${policy}: expected >= 100 fixtures in 2026-09-20..2026-12-30, got ${gapWindow.length}`)
+    assert(gapWindow.every(f => !!f.score), `${policy}: unplayed fixture in pre-cutoff gap window`)
+
+    // Generated gap matches explicitly labeled as simulated + gapFallback (never historical)
+    const simulatedPre = e.fixtures.filter(f => f.date < cutoff && f.source === 'simulated')
+    if (policy === 'europe-open-v3') {
+      assert(simulatedPre.length >= 90, `europe-open-v3: expected >= 90 deterministic gap matches, got ${simulatedPre.length}`)
+      assert(simulatedPre.every(f => f.gapFallback === true), 'europe-open-v3: simulated gap matches must carry gapFallback=true')
+    }
+
+    // Zero future-data leakage: no fixture on/after 2026-12-31 is scored
+    const future = e.fixtures.filter(f => f.date >= cutoff)
+    assert(future.length > 0, `${policy}: expected future scheduled fixtures`)
+    assert(future.every(f => !f.score && f.source === 'scheduled'), `${policy}: future fixture prematurely simulated`)
+
+    // Standings reconstructed consistently from all completed matches
+    const completed = e.fixtures.filter(f => !!f.score)
+    const totalPlayedInTable = e.table.reduce((sum, r) => sum + r.played, 0)
+    assert.equal(totalPlayedInTable, completed.length * 2, `${policy}: table played count mismatch`)
+    assert(e.table.every(r => r.played >= 15), `${policy}: expected >= 15 matches played per club by 2026-12-31`)
+
+    // Save/reload determinism & full season rollover to 2027-28
+    const serialized = JSON.parse(JSON.stringify(atDec31))
+    clubEngine.validate(serialized, start, {'ENG.1': 'detailed'})
+    const endA = apply(atDec31, {type: 'advance', through: '2027-07-01'})
+    const endB = apply(serialized, {type: 'advance', through: '2027-07-01'})
+    assert.deepEqual(endA.editions, endB.editions, `${policy}: save/reload determinism failed`)
+    const e26 = endA.editions.find(x => x.competition === 'ENG.1' && x.season === '2026-27')
+    const e27 = endA.editions.find(x => x.competition === 'ENG.1' && x.season === '2027-28')
+    assert(e26?.complete && e26.table.every(r => r.played === 38), `${policy}: 2026-27 incomplete after rollover`)
+    assert(e27 && e27.fixtures.length === 380, `${policy}: 2027-28 rollover failed`)
+    // Historical scores remained untouched after full-season advance
+    for (const [d, home, away, hg, ag] of verifiedRows) {
+      const f = e26.fixtures.find(x => x.date === d && x.home === home && x.away === away)
+      assert(f && f.source === 'historical' && f.score.hg === hg && f.score.ag === ag)
+    }
+    console.log(`PASS ENG.1 ${policy}: verified=${historical.length}, simulatedGap=${simulatedPre.length}, future=${future.length}, rollover=2027-28`)
+  }
+
+  // 2. Audit all other open-archive 2026-27 leagues + CZE.1 + unverified AUT.1
+  const auditCodes = ['ENG.2', 'ESP.1', 'FRA.1', 'GER.1', 'ITA.1', 'NED.1', 'POR.1', 'CZE.1', 'AUT.1']
+  for (const code of auditCodes) {
+    const policy = code === 'CZE.1' ? 'europe-v3' : 'europe-open-v3'
+    const pack = loadPack(code)
+    const options = {
+      domesticVersion: 7,
+      domesticPolicy: 'selective-v9',
+      eloPolicy: 'half-year-v8',
+      fixturePolicy: 'future-template-v1',
+      historicalCutoff: cutoff,
+      resultPolicy: policy,
+      gapFillPolicy: 'deterministic-v1',
+    }
+    const init = create([pack], 42, {[code]: 'background'}, options)
+    const atDec31 = apply(init, {type: 'advance', through: '2026-12-30'})
+    const e = atDec31.editions.find(x => x.competition === code && x.season === '2026-27')
+    assert(e, `Missing ${code}`)
+    const pre = e.fixtures.filter(f => f.date < cutoff)
+    const post = e.fixtures.filter(f => f.date >= cutoff)
+    assert(pre.length > 0 && pre.every(f => !!f.score), `${code}: expected played fixtures before 2026-12-31`)
+    assert(post.length > 0 && post.every(f => !f.score && f.source === 'scheduled'), `${code}: future leakage`)
+    assert(!e.fixtures.some(f => f.historicalUnknown), `${code}: unexpected historicalUnknown under gapFillPolicy`)
+    const totalPlayed = e.table.reduce((sum, r) => sum + r.played, 0)
+    assert.equal(totalPlayed, pre.length * 2, `${code}: standings played mismatch`)
+    console.log(`PASS ${code} (${policy}): pre=${pre.length} (hist=${pre.filter(f=>f.source==='historical').length}, simGap=${pre.filter(f=>f.source==='simulated').length}), post=${post.length}`)
+  }
+} finally {
+  await server.close()
+}

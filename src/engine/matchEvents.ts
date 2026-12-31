@@ -1,4 +1,5 @@
 import type {Match} from '../types';
+import {liveChanceXg} from './matchAnalytics';
 
 export type MatchHighlight={
   minute:number; teamId?:string; label:string; player?:string; detail?:string;
@@ -45,5 +46,9 @@ export function liveMatchStats(match:Match,minute:number,end:number) {
   const homeShare=complete ? stats.homePossession : elapsed?.length
     ? Math.round(100*[...elapsed].filter(s=>s==='H').length/elapsed.length) : null;
   const possession={label:'Possession %',home:homeShare,away:homeShare==null?null:100-homeShare};
-  return [possession,...['Shots','On target','Corners','Yellow cards','Red cards'].map((label,i)=>({label,home:rows[0][i],away:rows[1][i]}))];
+  const hasChanceXg=stats.homeChanceXg!==undefined&&stats.awayChanceXg!==undefined;
+  const xgRow=hasChanceXg
+    ? [{label:'xG',home:complete?stats.homeChanceXg!:liveChanceXg(match,match.homeId!,minute),away:complete?stats.awayChanceXg!:liveChanceXg(match,match.awayId!,minute)}]
+    : [];
+  return [possession,...xgRow,...['Shots','On target','Corners','Yellow cards','Red cards'].map((label,i)=>({label,home:rows[0][i],away:rows[1][i]}))];
 }

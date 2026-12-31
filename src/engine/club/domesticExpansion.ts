@@ -4,6 +4,8 @@ import rfef from './spanishFederation160.json'
 import nz from './newZealand.json'
 import russianB from './russianDivisionB.json'
 import brazil from './brazilFeeder.json'
+import serbiaThird from './serbiaThird.json'
+import greeceThirdJan from './greeceThirdJan.json'
 import uefaPriors from './uefaOpeningPriors.json'
 import type {LeagueRule,Start,Row} from './types'
 import type {Pack, Catalogue} from '../../club/contract'
@@ -12,7 +14,9 @@ type Field={candidatesOnly?:boolean;autumn?:Partial<Row>[];fixtures?:{date:strin
 const baseline=data as unknown as Record<Start,Record<string,Field>>
 const nzFields=nz.fields as unknown as Record<Start,Record<string,Field>>
 const russianFields=russianB as unknown as Record<Start,Record<string,Field>>
-const fields=Object.fromEntries(Object.keys(baseline).map(start=>[start,{...baseline[start as Start],...nzFields[start as Start],...russianFields[start as Start],[brazil.code]:brazil as Field}])) as Record<Start,Record<string,Field>>
+const serbiaFields=serbiaThird as unknown as Record<Start,Record<string,Field>>
+const greeceJanFields=greeceThirdJan as unknown as Record<Start,Record<string,Field>>
+const fields=Object.fromEntries(Object.keys(baseline).map(start=>[start,{...baseline[start as Start],...nzFields[start as Start],...russianFields[start as Start],...serbiaFields[start as Start],...greeceJanFields[start as Start],[brazil.code]:brazil as Field}])) as Record<Start,Record<string,Field>>
 // Egypt is shrinking from 21 to 20 to 19. A missing opening table or
 // unselected lower division cannot manufacture relegations. Use the actual
 // rollover fields at runtime, and a projected size for standalone rule views.
@@ -54,6 +58,17 @@ export function expansionRules(start:Start,year?:number):Record<string,LeagueRul
   if(year!==undefined&&year>=2026&&rules['VIE.2']?.promotion)rules['VIE.2'].promotion={to:'VIE.1',automatic:2}
   if(year!==undefined&&year>=2027&&rules['USA.1'])rules['USA.1']={...rules['USA.1'],calendar:'winter',opens:'07-17',closes:'04-30'}
   if(year!==undefined&&year>=2027&&rules['CRO.3']?.promotion)rules['CRO.3'].promotion.challenge=true
+  if(year!==undefined){
+    for(const zone of ['beograd','istok','vojvodina','zapad']){
+      const code='SRB.3.srpska-liga-'+zone
+      if(rules[code]){
+        const shrink=(year===2026&&(zone==='beograd'||zone==='vojvodina'))||(year===2027&&(zone==='beograd'||zone==='zapad'))
+        rules[code].promotion={to:'SRB.2',automatic:1,...(shrink?{expansion:-1}:{})}
+        if(year===2027&&(zone==='beograd'||zone==='vojvodina'))rules[code].size=zone==='beograd'?15:17
+        else if(year>=2028&&(zone==='beograd'||zone==='vojvodina'||zone==='zapad'))rules[code].size=zone==='beograd'?16:17
+      }
+    }
+  }
   if(year!==undefined&&year>=2027&&rules['NZL.1'])Object.assign(rules['NZL.1'],{size:12,legs:2,opens:'03-27',closes:'09-25'})
   return Object.assign(rules,structuredClone(southRules))
 }

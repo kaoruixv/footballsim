@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "association": "GER",
+  "scope": "Sourced club localities for remaining unlocated GER runtime profiles; keeps club city, stadium locality, and regional FA affiliation distinct.",
+  "clubs": [
+    {
+      "id": "0cbaa552b1c3c714bc46",
+      "name": "Kaiserslautern B",
+      "association": "GER",
+      "clubLocality": "Kaiserslautern",
+      "stadiumLocality": "Kaiserslautern",
+      "sportingAffiliation": "SWFV (1. FC Kaiserslautern II)",
+      "source": "https://en.wikipedia.org/wiki/1._FC_Kaiserslautern_II"
+    },
+    {
+      "id": "113e0b3bbb1a494b8bb5",
+      "name": "1. FC Heidenheim",
+      "association": "GER",
+      "clubLocality": "Heidenheim an der Brenz",
+      "stadiumLocality": "Heidenheim an der Brenz",
+      "sportingAffiliation": "WFV (Württemberg)",
+      "source": "https://en.wikipedia.org/wiki/1._FC_Heidenheim"
+    },
+    {
+      "id": "300730b5479b6b3c7234",
+      "name": "RSV Eintracht",
+      "association": "GER",
+      "clubLocality": "Stahnsdorf",
+      "stadiumLocality": "Stahnsdorf",
+      "sportingAffiliation": "FLB (Brandenburg)",
+      "source": "https://en.wikipedia.org/wiki/RSV_Eintracht_1949"
+    },
+    {
+      "id": "4ba15ccc1fb9f66f6de6",
+      "name": "1. FC Köln",
+      "association": "GER",
+      "clubLocality": "Köln",
+      "stadiumLocality": "Köln (Müngersdorf)",
+      "sportingAffiliation": "FVM (Mittelrhein)",
+      "source": "https://en.wikipedia.org/wiki/1._FC_K%C3%B6ln"
+    },
+    {
+      "id": "beeb42affc35ca900be3",
+      "name": "Nurnberg B",
+      "association": "GER",
+      "clubLocality": "Nürnberg",
+      "stadiumLocality": "Nürnberg",
+      "sportingAffiliation": "BFV (1. FC Nürnberg II)",
+      "source": "https://en.wikipedia.org/wiki/1._FC_N%C3%BCrnberg_II"
+    },
+    {
+      "id": "c3f74915f5026b4ac007",
+      "name": "1. FSV Mainz 05",
+      "association": "GER",
+      "clubLocality": "Mainz",
+      "stadiumLocality": "Mainz",
+      "sportingAffiliation": "SWFV (Südwest)",
+      "source": "https://en.wikipedia.org/wiki/1._FSV_Mainz_05"
+    },
+    {
+      "id": "cab2e7f401ffd83047b1",
+      "name": "1. FC Union Berlin",
+      "association": "GER",
+      "clubLocality": "Berlin",
+      "stadiumLocality": "Berlin (Köpenick)",
+      "sportingAffiliation": "BFV (Berlin)",
+      "source": "https://en.wikipedia.org/wiki/1._FC_Union_Berlin"
+    }
+  ]
+}

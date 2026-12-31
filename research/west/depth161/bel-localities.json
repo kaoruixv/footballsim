@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "association": "BEL",
+  "scope": "Sourced club localities and cross-snapshot reserve identity reconciliation for remaining unlocated BEL runtime profiles.",
+  "clubs": [
+    {
+      "id": "3d4676f2272e12509cc4",
+      "name": "R. Olympic Club Charleroi",
+      "association": "BEL",
+      "clubLocality": "Charleroi",
+      "stadiumLocality": "Montignies-sur-Sambre",
+      "sportingAffiliation": "ACFF / RBFA",
+      "source": "https://en.wikipedia.org/wiki/R.O.C._de_Charleroi"
+    },
+    {
+      "id": "582f5a7583b8d9d8f0b0",
+      "name": "RAAL La Louvière",
+      "association": "BEL",
+      "clubLocality": "La Louvière",
+      "stadiumLocality": "La Louvière",
+      "sportingAffiliation": "ACFF / RBFA",
+      "source": "https://en.wikipedia.org/wiki/RAAL_La_Louvi%C3%A8re"
+    },
+    {
+      "id": "b00481faad4bb87353bd",
+      "name": "Jong KRC Genk",
+      "association": "BEL",
+      "clubLocality": "Genk",
+      "stadiumLocality": "Beringen",
+      "sportingAffiliation": "Voetbal Vlaanderen / RBFA (KRC Genk U23)",
+      "source": "https://en.wikipedia.org/wiki/Jong_Genk"
+    },
+    {
+      "id": "cf9e5f68e527d67b5fc3",
+      "name": "Jong Genk",
+      "association": "BEL",
+      "clubLocality": "Genk",
+      "stadiumLocality": "Beringen",
+      "sportingAffiliation": "Voetbal Vlaanderen / RBFA (KRC Genk U23)",
+      "source": "https://en.wikipedia.org/wiki/Jong_Genk"
+    }
+  ],
+  "identityLinks": [
+    {
+      "canonicalId": "cf9e5f68e527d67b5fc3",
+      "aliasId": "b00481faad4bb87353bd",
+      "canonicalName": "Jong Genk",
+      "aliasName": "Jong KRC Genk",
+      "kind": "cross-snapshot-reserve-alias",
+      "preserveBothIds": true,
+      "source": "https://en.wikipedia.org/wiki/Jong_Genk"
+    }
+  ]
+}

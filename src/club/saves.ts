@@ -190,7 +190,7 @@ export async function prepareLevel(t:Timeline,action:LevelChange,db:Pick<ClubDat
   return {...action,rosters:Object.fromEntries(Object.entries(source).filter(([id])=>Object.hasOwn(clubs,id)))};
 }
 
-export function change(t:Timeline, action:Command | {type:'begin';reserve?:Club[];realRosters?:RealRosters;historicalCutoff?:string;startDate?:string} | LevelChange,report?:ReportProgress):Timeline {
+export function change(t:Timeline, action:Command | {type:'begin';reserve?:Club[];realRosters?:RealRosters;historicalCutoff?:string;startDate?:string;gapFillPolicy?:import('../engine/club/types').Options['gapFillPolicy']} | LevelChange,report?:ReportProgress):Timeline {
   let {snapshot,settings,date}=t;
   if ('competition' in action) check(Object.hasOwn(settings,action.competition));
   if (action.type==='level') {
@@ -238,7 +238,7 @@ export function change(t:Timeline, action:Command | {type:'begin';reserve?:Club[
     snapshot=begin(snapshot,t.seed,settings,action.reserve,t.eloPolicy,action.realRosters,
       adaptive&&action.realRosters!==undefined?'starter-first-v1':undefined,
       adaptive?'final-parent-v1':undefined,t.database===databaseVersion?'played-fixture-v1':undefined,cutoff??action.historicalCutoff,
-      previewDomesticPolicy(t),t.scoringPolicy,t.russiaAccess,t.qualificationPolicy,t.reservePolicy,t.geographyPolicy,t.compactReports,cutoff?newResultPolicy:undefined);
+      previewDomesticPolicy(t),t.scoringPolicy,t.russiaAccess,t.qualificationPolicy,t.reservePolicy,t.geographyPolicy,t.compactReports,cutoff?newResultPolicy:undefined,action.gapFillPolicy);
     if(cutoff&&cutoff<t.start)date=engine.date(snapshot.simulation!.state);
     if(cutoff&&cutoff>t.start)return change({...t,snapshot},{type:'advance',through:day(cutoff,-1)},report);
   } else if (snapshot.simulation) {

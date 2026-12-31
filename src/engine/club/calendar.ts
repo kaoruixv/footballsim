@@ -515,12 +515,15 @@ export class Calendar {
     if(ground) this.grounds.add(date+'/'+ground)
     for (const c of [home, away]) this.occupied.add(date,c)
     const cutoff=this.input.options.historicalCutoff
-    const unknown=!!cutoff&&!plan.score&&(date<cutoff||!recorded&&plan.date<cutoff)
+    const rawUnknown=!!cutoff&&!plan.score&&(date<cutoff||!recorded&&plan.date<cutoff)
+    const gapFill=rawUnknown&&this.input.options.gapFillPolicy==='deterministic-v1'&&date>=this.origin&&date<cutoff!
+    const unknown=rawUnknown&&!gapFill
     const f: Fixture = { source: 'scheduled', counts: true, ...plan, id, date,
       ...(seedSide?{seededClub:(seedSide==='first')===(plan.leg===1)?home:away}:{}),
       ...(publication||publishedTie?{publishedPairing:true as const}:{}),
       ...((publication?publication.exact:cutoff&&recorded)?{publishedDate:true as const}:{}),
-      ...(unknown?{historicalUnknown:true as const}:{}) }
+      ...(unknown?{historicalUnknown:true as const}:{}),
+      ...(gapFill?{gapFallback:true as const}:{}) }
     if(f.deciding&&f.source==='historical'&&f.score&&!f.winner){
       const margin=f.score.hg-f.score.ag+(first?.score?first.score.ag-first.score.hg:0)
       const diff=margin|| (f.score.kicks?f.score.kicks[0]-f.score.kicks[1]:0)
@@ -528,6 +531,7 @@ export class Calendar {
       f.winner=diff>0?home:away
     }
     if(unknown)warning(e,'Historical fixtures/results are incomplete; unsourced matches are not simulated.')
+    if(gapFill)warning(e,'Unverified pre-start gap fixtures were deterministically simulated and labeled as simulated.')
     if(this.c45 && recorded && e.competition.startsWith('UEFA.')) for(const id of [home,away]) {
       if(date>(this.europeanDates.get(id)??'')) this.europeanDates.set(id,date)
     }

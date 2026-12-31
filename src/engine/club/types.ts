@@ -31,7 +31,8 @@ export type Fixture = Pairing & {
   regeneration?:number
   seededClub?:string
   publishedPairing?:true
-  historicalUnknown?: true; publishedDate?: true; score?: Score; winner?: string; source: 'historical' | 'scheduled' | 'simulated' | 'edited'
+  historicalUnknown?: true;
+  gapFallback?: true; publishedDate?: true; score?: Score; winner?: string; source: 'historical' | 'scheduled' | 'simulated' | 'edited'
   kickoff?:{morale:[number,number];fatigue?:[number,number]; plans:Pick<import('../management').TeamPlan,'formation'|'grid'|'switchAt'|'late'|'tactics'>[]; rates:[number,number];extraRates?:[number,number]}
   compact?:import('./lightweight').CompactReport
   players?:import('../management').PlayerReport
@@ -126,6 +127,7 @@ export type Options = MatchOptions & {
   domesticPolicy?: 'background-v1' | 'selective-v1' | 'selective-v2' | 'selective-v3' | 'selective-v4' | 'selective-v5' | 'selective-v6' | 'selective-v7' | 'selective-v8' | 'selective-v9'
   historicalCutoff?: string;
   resultPolicy?: 'results-2026-v1'|'europe-v2'|'europe-open-v2'|'europe-v3'|'europe-open-v3';
+  gapFillPolicy?: 'deterministic-v1';
   // New saves serve existing suspensions on recorded played matches even when no individual report is available.
   suspensionPolicy?:'played-fixture-v1'
   // Detail upgrades cannot introduce an XI into a completed team-only match.

@@ -10,6 +10,8 @@ import {MatchReport,MatchFeed,MatchNumbers,MatchPlayback,playbackEvents} from '.
 import {ScoreEditor} from './ScoreEditor';
 import {MatchSheets} from '../components/TeamEditor';
 import {clubMatchReport} from '../engine/club/report';
+import {clubPreMatchPreview} from '../engine/matchAnalytics';
+import {MatchPreview} from '../components/MatchPreview';
 import type {State} from '../engine/club/types';
 import type {Match} from '../types';
 import type {Club,Edition,Fixture,Score} from './contract';
@@ -70,6 +72,7 @@ export function ClubMatchCentre({fixture:f,edition,state,close,edit,regenerate,p
   const [watch,setWatch]=useState(initialWatch);
   const lightweight=!!f.compact||!!state?.options?.compactReports&&state.settings[edition.competition]==='background';
   const match=useMemo(()=>replayMatch(f,edition,state),[f,edition,state]);
+  const preview=useMemo(()=>clubPreMatchPreview(f,edition,state),[f,edition,state]);
   const playerReport=useMemo(()=>match&&f.players?{...f.players,goals:match.goals,award:match.stats?.manOfTheMatch?.playerId}:undefined,[match,f.players]);
   const teams=useMemo(()=>Object.fromEntries([f.home,f.away].flatMap(id=>edition.clubs[id]?[ [id,{id,name:edition.clubs[id].name,code:edition.clubs[id].name.slice(0,3).toUpperCase()}] ]:[])),[edition.clubs,f.home,f.away]);
   const badge=(t:{id:string}|undefined,size:'xs'|'xl')=>size==='xl'?<ClubLink club={t?edition.clubs[t.id]:undefined} size={44} iconOnly/>:<Crest club={t?edition.clubs[t.id]:undefined} size={20}/>;
@@ -124,6 +127,7 @@ export function ClubMatchCentre({fixture:f,edition,state,close,edit,regenerate,p
           {tab==='Overview'&&!f.compact&&<div className="p-3 text-sm text-muted">{f.historicalUnknown?status:f.score?(match?.stats?(f.players?'Simulated match · Individual report available.':'Team simulation · No individual match report available.'):'Team-level result · No individual match report available.'):status}{f.score?.regulation&&<p>90 minutes · {f.score.regulation.join(' – ')}</p>}{match?.stats&&<p>Events and statistics are simulated from the result.</p>}<p className="mt-2">{f.neutral?'Neutral site · ':''}Match venue: {recorded?<a className="underline" href={recorded.source} target="_blank" rel="noreferrer">{recorded.name} ↗</a>:'not recorded.'}</p>
             {!recorded&&reference&&<p>{ground?'Home ground reference':'Undated home ground observation'} (not a confirmed match venue): <GroundLink ground={reference}/> · {[reference.city,reference.capacity&&reference.capacity.toLocaleString()+' seats',reference.coordinates?.join(', ')].filter(Boolean).join(' · ')} · <a className="underline" href={reference.source} target="_blank" rel="noreferrer">Source ↗</a></p>}
             {f.originalDate&&<p>Moved from {f.originalDate}</p>}{f.winner&&<p>Tie winner · <ClubLink club={edition.clubs[f.winner]}/></p>}</div>}
+          {tab==='Overview'&&preview&&!f.compact&&<div className="px-3 pb-2"><MatchPreview preview={preview} compact={!!f.score}/></div>}
           {tab==='Overview'&&match&&<div className="space-y-3">
             <MatchReport match={match} nations={teams} year={year} renderBadge={badge} events={events} playerReport={playerReport}/></div>}
           {tab==='Lineups'&&(playerReport?<MatchSheets report={playerReport} names={edition.clubs}/>:<p className="p-3 text-sm text-muted">Lineups unavailable.</p>)}

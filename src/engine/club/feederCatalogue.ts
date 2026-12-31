@@ -26,7 +26,7 @@ export function feederCatalogue(input:Inputs) {
   if(input.options.domesticPolicy==='selective-v9'){
     if(january&&input.packs.some(p=>p.competition==='GRE.2.b')){
       const known=new Set([...gamma.january.flat(),...Object.keys(gamma.aliases)])
-      add('GRE.3','GRE.2.a',gamma.january)
+      if(!input.packs.some(p=>p.competition==='GRE.3.1'))add('GRE.3','GRE.2.a',gamma.january)
       add('GRE.3.next','GRE.2.a',gamma.july.map(g=>g.filter(n=>!known.has(n))))
     }else if(!january)add('GRE.3','GRE.2',gamma.july)
   }

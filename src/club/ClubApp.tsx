@@ -5,6 +5,7 @@ import {calendarView,type ClubView} from './calendarView';
 import type {CombinedJob} from './combined.worker';
 import {restoreCombinedTransfer} from './combinedTransfer';
 import {projectionJob} from './projectionJob';
+import {SingleFlightCoordinator,canonicalActionKey} from './singleFlight';
 import {useEffect, useLayoutEffect, useRef, useState} from 'react';
 import {clearEditResume,readEditResume} from './editResume';
 import {ClubDatabase} from './database';
@@ -31,6 +32,8 @@ export function ClubApp({modes,national,timelineId,combined=false}:{modes:React.
   const [slowJob,setSlowJob]=useState<AbortController>();
   const locked=useRef(false);
   const [session]=useState(()=>new FixtureSession());
+  const [singleFlight]=useState(()=>new SingleFlightCoordinator());
+  const activeRef=useRef<ClubView|undefined>(undefined);
   const cancelProjection=useRef<(()=>void)|undefined>(undefined);
   useEffect(()=>{
     const database=new ClubDatabase();
@@ -198,6 +201,7 @@ export function ClubApp({modes,national,timelineId,combined=false}:{modes:React.
   }
 
   const active=timeline??nationalSession;
+  activeRef.current=active;
   const closeNational=()=>{
     if(!nationalSession||locked.current)return;
     // The full session is already the committed, validated revision. Convert
@@ -253,27 +257,31 @@ export function ClubApp({modes,national,timelineId,combined=false}:{modes:React.
       }}
       fork={name=>run(()=>active.combinedStart?
         shared({kind:'fork',id:active.id,revision:active.revision,name,destination:crypto.randomUUID()}):commit(branch(active,name)))}
-      act={action=>run(async()=>{
-        if(action.type==='edit')editScroll.current=window.scrollY;
-        const timeline=active;
-        if(action.type==='level'){setProgress({label:'Preparing competition settings'});action=await prepareLevel(timeline,action,db);}
-        if(timeline.combinedStart)return shared({kind:'change',id:timeline.id,revision:timeline.revision,action});
-        // Fetch and validate the immutable opening packs on the caller, then
-        // build the new edition in the same worker used for later projections.
-        // Keep the preview save untouched until the completed result commits.
-        if(action.type==='begin'){
-          setProgress({label:'Loading linked competitions and rosters'});
-          const prepared=await prepareSimulation(timeline,db,true);
-          const next=await project(prepared.timeline,{type:'begin',reserve:prepared.reserve,realRosters:prepared.realRosters});
+      act={action=>{
+        const current=activeRef.current??active;
+        const key=current.id+':'+current.revision+':'+canonicalActionKey(action as unknown as Record<string,unknown>);
+        return singleFlight.run(key,'ui:ClubApp',()=>run(async()=>{
+          if(action.type==='edit')editScroll.current=window.scrollY;
+          const timeline=activeRef.current??active;
+          if(action.type==='level'){setProgress({label:'Preparing competition settings'});action=await prepareLevel(timeline,action,db);}
+          if(timeline.combinedStart)return shared({kind:'change',id:timeline.id,revision:timeline.revision,action});
+          // Fetch and validate the immutable opening packs on the caller, then
+          // build the new edition in the same worker used for later projections.
+          // Keep the preview save untouched until the completed result commits.
+          if(action.type==='begin'){
+            setProgress({label:'Loading linked competitions and rosters'});
+            const prepared=await prepareSimulation(timeline,db,true);
+            const next=await project(prepared.timeline,{type:'begin',reserve:prepared.reserve,realRosters:prepared.realRosters});
+            setProgress({label:"Saving timeline"});
+            return commit(next);
+          }
+          const next=timeline.snapshot.simulation && action.type!=='level' && action.type!=='manage'?await project(timeline,action):
+            change(timeline,action);
+          if(timeline.snapshot.simulation&&matchAction(action))return next; // already committed in projection worker
           setProgress({label:"Saving timeline"});
           return commit(next);
-        }
-        const next=timeline.snapshot.simulation && action.type!=='level' && action.type!=='manage'?await project(timeline,action):
-          change(timeline,action);
-        if(timeline.snapshot.simulation&&matchAction(action))return next; // already committed in projection worker
-        setProgress({label:"Saving timeline"});
-        return commit(next);
-      })}/>:
+        }));
+      }}/>:
       <Selection db={db} saves={saves} busy={busy} open={id=>{clearEditResume(combined);setEditResume(undefined);return run(()=>combined?shared({kind:'open',id}):background({id}))}} combined={combined}
         backup={async(id)=>{try{
           const raw=await readClubBackup(id);
@@ -290,10 +298,10 @@ export function ClubApp({modes,national,timelineId,combined=false}:{modes:React.
           setProgress({label:'Loading linked competitions and rosters'});
           const {timeline,reserve,realRosters}=await prepareSimulation(initial,db,true);
           if(!combined){
-            const ready=await project(timeline,{type:'begin',reserve,realRosters,startDate:date});
+            const ready=await project(timeline,{type:'begin',reserve,realRosters,startDate:date,gapFillPolicy:date>start?'deterministic-v1':undefined});
             return commit(ready);
           }
-          return shared({kind:'create',timeline,action:{type:'beginCombined',date,reserve,realRosters,enableCnl}});
+          return shared({kind:'create',timeline,action:{type:'beginCombined',date,reserve,realRosters,enableCnl,gapFillPolicy:date>start?'deterministic-v1':undefined}});
         })}/>}
   </main></>;
 }

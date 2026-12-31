@@ -1,5 +1,5 @@
 {
-  "clubs": 6971,
+  "clubs": 7048,
   "identityFields": 1416,
   "foundingYear": 665,
   "city": 1389,
@@ -28,9 +28,9 @@
     "anyCapacity": 786
   },
   "coreClubs": 4152,
-  "locationClubs": 4813,
+  "locationClubs": 4917,
   "regionalGroundClubs": 4219,
-  "regionalLocationClubs": 3754,
+  "regionalLocationClubs": 3864,
   "coreCoverage": {
     "clubs": 4152,
     "foundingYear": 665,

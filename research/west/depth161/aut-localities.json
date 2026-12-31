@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "association": "AUT",
+  "scope": "Sourced club localities for remaining unlocated AUT runtime profiles; keeps club city, stadium locality, and sporting affiliation distinct.",
+  "clubs": [
+    {
+      "id": "44d41781f30cee1f11da",
+      "name": "SK Kufstein",
+      "association": "AUT",
+      "clubLocality": "Kufstein",
+      "stadiumLocality": "Kufstein",
+      "sportingAffiliation": "TFV (Tyrol)",
+      "source": "https://en.wikipedia.org/wiki/FC_Kufstein"
+    },
+    {
+      "id": "ac703e76566476b14e93",
+      "name": "SV Neusiedl/See",
+      "association": "AUT",
+      "clubLocality": "Neusiedl am See",
+      "stadiumLocality": "Neusiedl am See",
+      "sportingAffiliation": "BFV (Burgenland)",
+      "source": "https://en.wikipedia.org/wiki/SC_Neusiedl_am_See_1919"
+    },
+    {
+      "id": "ce3da65812629177501d",
+      "name": "Sportunion Mauer Wien",
+      "association": "AUT",
+      "clubLocality": "Wien",
+      "stadiumLocality": "Wien (Liesing)",
+      "sportingAffiliation": "WFV (Vienna)",
+      "source": "https://en.wikipedia.org/wiki/Regionalliga_Ost"
+    },
+    {
+      "id": "ec2c84404aa3517c99c3",
+      "name": "SC Retz",
+      "association": "AUT",
+      "clubLocality": "Retz",
+      "stadiumLocality": "Retz",
+      "sportingAffiliation": "NÖFV (Lower Austria)",
+      "source": "https://en.wikipedia.org/wiki/Regionalliga_Ost"
+    }
+  ]
+}

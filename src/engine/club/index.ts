@@ -12,7 +12,9 @@ import {validRoles} from '../roleAssignment'
 import {clubResultPhase} from '../temporal'
 import {nextRatingBoundary,ratingLookup,ratedBuilder,settleRatings} from './seasonalElo'
 import {usesMatchDynamics} from './match'
-import {managedProjection,configure,leagueContext,playLeagueFixtures} from './coaching'
+import {managedProjection,configure,leagueContext,playLeagueFixtures,editLeagueFixture} from './coaching'
+import {compareResults} from '../temporal'
+import {beginReplayTransaction,beginReplayPass,endReplayTransaction,setReplayMode,recordProgressEvent} from './replayTelemetry'
 import { interzone,latvianFinals } from './regional'
 import { specialCup } from './specialCups'
 import { julyEntries, julySeeding } from './july'
@@ -44,7 +46,7 @@ import {europeanShields} from './europeanShields'
 import {newDomesticCup,registryAcademies,registryRule} from './registryRules'
 import { unique,standings } from './formats'
 import { check, playMatch, strength, validateScore, supportedScoringPolicy } from './match'
-import type { Command, Edition, Fixture, Inputs, Options, Pack, Settings, Start, State } from './types'
+import type { Command, Edition, Fixture, Inputs, Options, Pack, Settings, Start, State , Score} from './types'
 
 import {conferenceRule,refillWales,settleFeeders} from './feeders'
 import {settleCafPools,settleTunisiaPools,settleAlgeriaPools,settleTanzaniaPool,settleSouthAfricaPools} from './cafPools'
@@ -149,13 +151,33 @@ function checkSettings(packs: Pack[], settings: Settings) {
     (['background', 'detailed'].includes(settings[p.competition]) || settings[p.competition]==='database-only' && (p.tier??0)>1)), 'Settings must cover exactly the selected competitions')
 }
 
+function seedPrediction(previous:State|undefined,input:Inputs):Map<string,Fixture>|undefined {
+  if(!previous||!usesMatchDynamics(input.options.scoringPolicy))return undefined
+  const changed=new Set<string>()
+  for(const key of Object.keys(input.edits))if(JSON.stringify(input.edits[key])!==JSON.stringify(previous.edits[key]))changed.add(key)
+  for(const key of Object.keys(previous.edits))if(!Object.hasOwn(input.edits,key))changed.add(key)
+  for(const key of Object.keys(input.regenerations??{}))if((input.regenerations?.[key]??0)!==(previous.regenerations?.[key]??0))changed.add(key)
+  const map=new Map<string,Fixture>()
+  for(const e of previous.editions)for(const f of e.fixtures){
+    if(!f.score||f.source==='historical')continue
+    const key=matchKey(e,f.id)
+    if(!changed.has(key))map.set(key,f)
+  }
+  return map.size?map:undefined
+}
+
 function project(input:Inputs,previous?:State,verify?:State['ratingHistory'],finish?:ReadonlySet<string>,report?:ReportProgress):State {
+  const trackedReport:ReportProgress|undefined=report?(progress=>{recordProgressEvent();report(progress)}):undefined
   let detailedProgress=false,buildPass=0
   const build=(data:Inputs,play=playMatch,rating?:RatingAt)=>{
-    const notify=report&&detailedProgress?{report,pass:++buildPass}:undefined
-    return buildEditions(data,play,finish,rating,notify)
+    const pass=++buildPass
+    const endBuild=beginReplayPass('buildEditions',pass)
+    try{
+      const notify=trackedReport&&detailedProgress?{report:trackedReport,pass}:undefined
+      return buildEditions(data,play,finish,rating,notify)
+    }finally{endBuild?.()}
   }
-  const run=(builder:typeof build)=>input.options.coaching||usesMatchDynamics(input.options.scoringPolicy)?managedProjection(input,previous,builder,!input.options.eloPolicy,undefined,report):builder(input)
+  const run=(builder:typeof build,seed?:Map<string,Fixture>)=>input.options.coaching||usesMatchDynamics(input.options.scoringPolicy)?managedProjection(input,previous,builder,!input.options.eloPolicy,seed,trackedReport):builder(input)
   check(input.options.eloPolicy===undefined||['half-year-v1','half-year-v2','half-year-v3','half-year-v4','half-year-v5','half-year-v6','half-year-v7','half-year-v8','half-year-v9'].includes(input.options.eloPolicy),'Unsupported club Elo policy')
   if(!input.options.eloPolicy){detailedProgress=true;return run(build)}
   // Competitions are projected in dependency order (not date order).
@@ -180,14 +202,16 @@ function project(input:Inputs,previous?:State,verify?:State['ratingHistory'],fin
         const partial={...input,date:boundary}
         const builder=ratedBuilder(build,history)
         history=settleRatings(usesMatchDynamics(input.options.scoringPolicy)?managedProjection(partial,previous,builder,true,prediction??=new Map()):builder(partial))
-        report?.(calendarProgress("Projecting club calendar",previous.date,boundary,input.date))
+        trackedReport?.(calendarProgress("Projecting club calendar",previous.date,boundary,input.date))
         continue
       }
     }
+    const seeded=verify?undefined:(prediction??seedPrediction(previous,input))
     prediction=undefined
     detailedProgress=true
-    report?.({label:"Finalising club results"})
-    const next=run(ratedBuilder(build,history))
+    trackedReport?.({label:"Finalising club results"})
+    const endEloPass=beginReplayPass('project',pass)
+    const next=(()=>{try{return run(ratedBuilder(build,history),seeded)}finally{endEloPass?.()}})()
     const settled=settleRatings(next)
     // A settlement on the first unplayed day cannot affect any earlier match.
     const applied=settled.at(-1)?.date===input.date?settled.slice(0,-1):settled
@@ -203,6 +227,7 @@ function project(input:Inputs,previous?:State,verify?:State['ratingHistory'],fin
       return {...next,ratingHistory:settled}
     }
     check(!verify,'Invalid seasonal club Elo history')
+    prediction=seedPrediction(next,input)
     history=settled
   }
   throw new Error('Seasonal club Elo replay did not converge')
@@ -225,6 +250,7 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
   // corrects downstream brackets after edits without trusting cached tables.
   const { start, seed, date, options, settings } = input
   check(options.resultPolicy===undefined||['results-2026-v1','europe-v2','europe-open-v2','europe-v3','europe-open-v3'].includes(options.resultPolicy)&&!!options.historicalCutoff,'Invalid recorded results policy')
+  check(options.gapFillPolicy===undefined||options.gapFillPolicy==='deterministic-v1','Invalid gap fill policy')
   if(options.resultPolicy && !options.resultPolicy.startsWith('europe-open-') && options.historicalCutoff!==start){
     check(privateCoverage,'Open this save in the private edition to replay its recorded scores.')
   }
@@ -807,6 +833,48 @@ function playRegular(state:State,input:Inputs,e:Edition,games:Fixture[]){
   return leagueUpdate(state,editions,{date,played:input.played,kickoffWindows,ratingAsOf})
 }
 
+// Incremental fast path for editing a single completed regular-season league
+// match with zero downstream dependencies (no settled rating boundary after
+// the match, no subsequent played serviceable fixture for either club, and no
+// splits/periods/playoffs/cup progression affected). Executes with 0 playMatch calls.
+function editRegularLeague(state:State,input:Inputs,e:Edition,f:Fixture,score:Score):State|undefined {
+  const {options,settings}=input
+  const code=e.competition
+  if(options.coaching||options.leagues||options.cups||options.regulations||state.invalidated.length||
+    Object.keys(settings).length!==state.packs.length||Object.keys(state.settings).some(c=>settings[c]!==state.settings[c])||
+    !e.table||e.complete||e.deferred||e.phaseTables||e.splits||e.periods||
+    !input.packs.some(p=>p.competition===code&&p.tier)||
+    e.fixtures.some(g=>g.stage!=='league'||g.tie||g.leg)||
+    !f.score||!f.counts||f.historicalUnknown||f.stage!=='league'||f.tie||f.leg||f.deciding)return
+  if(options.eloPolicy){
+    const settledDate=state.ratingHistory?.at(-1)?.date
+    if(settledDate&&f.date<settledDate)return
+  }
+  const key=matchKey(e,f.id)
+  const origin=calendarOrigin(state.start,options)
+  if((usesMatchDynamics(options.scoringPolicy)||options.suspensionPolicy==='played-fixture-v1')&&f.date>=origin){
+    for(const ed of state.editions){
+      if(!Object.hasOwn(ed.clubs,f.home)&&!Object.hasOwn(ed.clubs,f.away))continue
+      for(const g of ed.fixtures){
+        if(!g.score||!g.counts||g.date<origin||g.source==='historical')continue
+        if(g.home!==f.home&&g.away!==f.home&&g.home!==f.away&&g.away!==f.away)continue
+        const gKey=matchKey(ed,g.id)
+        if(compareResults(f.date,key,g.date,gKey)<0)return
+      }
+    }
+  }
+  const year=Number(e.season.slice(0,4))
+  const rule=leagueRulesFor(input.start,year,options)[code]
+  if(!rule||rule.championship==='periods')return
+  const updatedFixture=editLeagueFixture(state,e,f,score)
+  const fixtures=e.fixtures.map(g=>g===f?updatedFixture:g)
+  const adjustments=Object.fromEntries(e.table.map(r=>[r.club,r.adjustment]))
+  const table=standings(e.table.map(r=>r.club),fixtures,adjustments,{...rule,...options.rankings?.[code]},input.seed,editionKey(e))
+  const updatedEdition={...e,fixtures,table}
+  const editions=state.editions.map(old=>old===e?updatedEdition:old)
+  return leagueUpdate(state,editions,{date:state.date,played:state.played,kickoffWindows:state.kickoffWindows,ratingAsOf:state.ratingAsOf,edits:input.edits})
+}
+
 // Only independent, non-final league games on a single date can share
 // the pre-day ledger. Draws, multiple days and settlements need full replay.
 function playCalendarDay(state:State,input:Inputs):State|undefined {
@@ -853,6 +921,12 @@ function playCalendarDay(state:State,input:Inputs):State|undefined {
 }
 
 export function apply(state: State, command: Command, settings: Settings = state.settings,report?:ReportProgress): State {
+  const tx=beginReplayTransaction('apply:'+command.type)
+  try{
+    return applyTracked(state,command,settings,report)
+  }finally{endReplayTransaction(tx)}
+}
+function applyTracked(state: State, command: Command, settings: Settings = state.settings,report?:ReportProgress): State {
   check(state.version === versionFor(state.options), 'Unsupported engine version')
   const { packs, seed, start, date, options, played, edits } = state
   checkPools(state,settings)
@@ -872,7 +946,7 @@ export function apply(state: State, command: Command, settings: Settings = state
     input.date = day(command.through, 1)
     check(input.date >= date, 'Cannot reverse the calendar')
     const next=playCalendarDay(state,input)
-    if(next)return next
+    if(next){setReplayMode('incremental-day');return next}
   } else {
     const e = (command.type === 'edit'||command.type==='regenerate') && command.season ?
       state.editions.find(x => x.competition === command.competition && x.season === command.season) :
@@ -944,7 +1018,9 @@ export function apply(state: State, command: Command, settings: Settings = state
       const group=ready.filter(f=>sameRound(f,command.group))
       if(!group.length)return state
       input.played=[...played,...group.map(f=>matchKey(e,f.id))]
-      return playRegular(state,input,e,group)??project(input,state,undefined,undefined,report)
+      const fast=playRegular(state,input,e,group)
+      if(fast){setReplayMode('incremental-play',group.length);return fast}
+      return project(input,state,undefined,undefined,report)
     }
     const f = e.fixtures.find(g => g.id === command.match)
     check(f?.counts&&!f.historicalUnknown, 'Unknown, unresolved historical or annulled match')
@@ -968,6 +1044,10 @@ export function apply(state: State, command: Command, settings: Settings = state
     if (command.type === 'edit'||command.type==='regenerate'&&command.score) {
       const score=command.score!
       validateScore(score)
+      if(command.type==='edit'&&f.score&&f.source==='edited'&&JSON.stringify(f.score)===JSON.stringify(score)){
+        setReplayMode('noop',0)
+        return state
+      }
       input.edits = { ...edits, [key]: structuredClone(score) }
       // An upstream edit can invalidate a previously supplied extra-time
       // split or shootout. Keep the return score and re-resolve its decider.
@@ -979,11 +1059,20 @@ export function apply(state: State, command: Command, settings: Settings = state
           if (fixed) input.edits[returnKey] = { hg: fixed.hg, ag: fixed.ag }
         }
       }
+      if(command.type==='edit'){
+        const incremental=editRegularLeague(state,input,e,f,score)
+        if(incremental){
+          setReplayMode('incremental-edit',1)
+          return incremental
+        }
+      }
     } else if(command.type!=='regenerate'){
       check(command.type==='simulate','Expected a match command')
-      if(f.score)return state
+      if(f.score){setReplayMode('noop',0);return state}
       input.played = [...played, key]
-      return playRegular(state,input,e,[f])??project(input,state,undefined,undefined,report)
+      const fast=playRegular(state,input,e,[f])
+      if(fast){setReplayMode('incremental-play',1);return fast}
+      return project(input,state,undefined,undefined,report)
     }
   }
   return project(input,state,undefined,undefined,report)

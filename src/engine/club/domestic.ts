@@ -319,9 +319,17 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
   else warning(e, 'Generated league dates. Ties still level after the configured criteria use seeded lots.')
   // With no published template, schedule the remaining pairings after the
   // imported standings. Never project a second game over a recorded score.
-  const floor=recorded&&!p?.scheduled?.length
-    ?cal.input.options.historicalCutoff??cal.input.start
+  const cutoffOpt=cal.input.options.historicalCutoff
+  let floor=recorded&&!p?.scheduled?.length
+    ?cutoffOpt??cal.input.start
     :cal.input.start
+  if(cal.input.options.gapFillPolicy==='deterministic-v1'&&recorded&&!p?.scheduled?.length&&cutoffOpt&&cutoffOpt>cal.input.start){
+    const lastRecorded=e.fixtures.filter(f=>f.counts&&f.stage==='league'&&f.source==='historical').reduce((max,f)=>f.date>max?f.date:max,'')
+    if(lastRecorded&&day(lastRecorded,7)<cutoffOpt){
+      const nextSlot=day(lastRecorded,4)
+      floor=nextSlot<cal.input.start?cal.input.start:nextSlot<cutoffOpt?nextSlot:cutoffOpt
+    }
+  }
   const start = opening < floor ? floor : opening
   if (rule.championship === 'periods') {
     return periodLeague(cal, e, ids, rule, opening, closed, adjustments)

@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {useEffect,useRef,useState} from 'react';
 import type {Fixture,Score} from './contract';
 import {reachableShootout} from '../engine/shootout';
 
@@ -11,7 +11,10 @@ export function ScoreEditor({fixture:f,first,save,cancel,regenerate,busy}:{fixtu
   const allowExtra=f.deciding&&!f.directKicks&&!f.noExtraTime;
   const [extra,setExtra]=useState(!!score.regulation);
   const [error,setError]=useState('');
+  const submitting=useRef(false);
+  useEffect(()=>{if(!busy)submitting.current=false;},[busy]);
   return <form className="flex flex-wrap justify-center gap-2 py-2" onSubmit={e=>{
+    if(busy||submitting.current){e.preventDefault();return;}
     e.preventDefault();
     const data=new FormData(e.currentTarget);
     const next:Score={hg:Number(hg),ag:Number(ag)};
@@ -38,8 +41,9 @@ export function ScoreEditor({fixture:f,first,save,cancel,regenerate,busy}:{fixtu
         }
       }
     }
-    if(regenerate&&(e.nativeEvent as SubmitEvent).submitter?.getAttribute('value')==='regenerate'){regenerate(next);return;}
+    if(regenerate&&(e.nativeEvent as SubmitEvent).submitter?.getAttribute('value')==='regenerate'){submitting.current=true;regenerate(next);return;}
     if (f.score && unchanged && String(next.regulation)===String(score.regulation) && String(next.kicks)===String(score.kicks)) return cancel();
+    submitting.current=true;
     save(next);
   }}>
     <input type="number" inputMode="numeric" name="hg" aria-label="Home goals" className="fm-control w-20"

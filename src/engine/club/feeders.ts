@@ -111,7 +111,7 @@ export function settleFeeders(cal:Calendar,leagues:Map<string,Edition>,fields:Ma
   }
   if(regionalPolicy(cal.input.options.domesticPolicy)){
     const a=leagues.get('GRE.2.a'),b=leagues.get('GRE.2.b')
-    if(cal.feeders['GRE.3'])gammaExchange(cal,leagues,fields,year,rating)
+    if(cal.feeders['GRE.3']||leagues.has('GRE.3.1'))gammaExchange(cal,leagues,fields,year,rating)
     else if(year===2025&&a?.complete&&b?.complete&&leagues.get('GRE.1')?.complete){
       const unified=[a,b].flatMap(e=>{
         const ids=fields.get(e.competition)!

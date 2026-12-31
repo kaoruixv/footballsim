@@ -2,17 +2,20 @@ import {progressReporter} from './timelineProgress';
 import {change,commit,resume,type Timeline} from './saves';
 import {projectionReply} from './projectionJob';
 import {fixtureUpdate,matchAction} from './fixtureSession';
+import {canonicalActionKey} from './singleFlight';
+import {recordDedupTransaction,nextRequestId} from '../engine/club/replayTelemetry';
 
 import {combinedTransfer,shareMatchEditions} from './combinedTransfer';
 
 type Projection={forget:true}|{id:string}|{timeline:Timeline;action:Parameters<typeof change>[1]}|
   {base:Pick<Timeline,'id'|'saved'|'revision'>;action:Parameters<typeof change>[1]};
 let previous:Timeline|undefined;
+let lastActionKey:string|undefined;
 
 self.onmessage=async({data}:MessageEvent<Projection>)=>{
   const report=progressReporter(progress=>self.postMessage({progress}));
   try {
-    if('forget' in data){previous=undefined;return;}
+    if('forget' in data){previous=undefined;lastActionKey=undefined;return;}
     // Read directly in the worker so the UI never holds an unverified copy.
     if('id' in data){
       report({label:'Reading and validating save'});
@@ -35,6 +38,16 @@ self.onmessage=async({data}:MessageEvent<Projection>)=>{
       if(!previous||previous.id!==data.base.id)throw new Error('Missing club projection.');
       source={...previous,...data.base};
     }else source=data.timeline;
+    const reqKey=source.id+':'+source.revision+':'+canonicalActionKey(data.action as unknown as Record<string,unknown>);
+    if(lastActionKey===reqKey&&previous&&previous.id===source.id&&previous.revision===source.revision+Number(mutation)){
+      recordDedupTransaction('worker:projection',nextRequestId('dedup'));
+      if('base' in data){
+        const update=fixtureUpdate(source,previous);
+        if(update){self.postMessage({update});return;}
+      }
+      self.postMessage({timeline:projectionReply(previous,data.action)});
+      return;
+    }
     let next=change(source,data.action,report);
     if(mutation){
       if('base' in data)next=shareMatchEditions(source,next);
@@ -43,6 +56,7 @@ self.onmessage=async({data}:MessageEvent<Projection>)=>{
       self.postMessage({committed:true});
     }
     previous=next;
+    lastActionKey=reqKey;
     if('base' in data){
       const update=fixtureUpdate(source,next);
       if(update){self.postMessage({update});return;}
@@ -56,6 +70,7 @@ self.onmessage=async({data}:MessageEvent<Projection>)=>{
     self.postMessage({timeline:projectionReply(next,data.action)});
   } catch (error) {
     previous=undefined;
+    lastActionKey=undefined;
     self.postMessage({error:error instanceof Error?error.message:'Club simulation failed.'});
   }
 };

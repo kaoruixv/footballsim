@@ -2,6 +2,8 @@ import {getAllTournamentMatches} from '../engine/simulator';
 import {restoreNationalArchive} from './nationalUpdate';
 import {progressReporter,type ReportProgress} from './timelineProgress';
 import {sessionAction,fixtureUpdate,matchAction} from './fixtureSession';
+import {canonicalActionKey} from './singleFlight';
+import {recordDedupTransaction,nextRequestId} from '../engine/club/replayTelemetry';
 import {extractReports} from '../engine/archiveStats';
 import {calendarView,sameCalendarSource} from './calendarView';
 import {combinedTransfer,shareMatchEditions} from './combinedTransfer';
@@ -47,6 +49,7 @@ async function execute(job:CombinedJob,report:ReportProgress) {
 }
 
 let previous:Timeline|undefined;
+let lastActionKey:string|undefined;
 self.onmessage=async({data}:MessageEvent<CombinedJob>)=>{
   const report=progressReporter(progress=>self.postMessage({progress}));
   try {
@@ -71,6 +74,13 @@ self.onmessage=async({data}:MessageEvent<CombinedJob>)=>{
       self.postMessage({nationalSaved:{id,revision,saved}});
       return;
     }
+    const reqKey=data.kind==='change'?data.id+':'+data.revision+':'+canonicalActionKey(data.action as unknown as Record<string,unknown>):undefined;
+    if(data.kind==='change'&&reqKey&&lastActionKey===reqKey&&base&&base.id===data.id&&base.revision===data.revision+1){
+      recordDedupTransaction('worker:combined',nextRequestId('dedup'));
+      previous=base;
+      self.postMessage({timeline:base});
+      return;
+    }
     if(base&&data.kind==='nationalAdvance'&&base.id===data.id&&base.revision===data.revision){
       report({label:'Simulating fixtures'});
       timeline=await save(changeCombined(base,{type:'advance',through:data.through},report));
@@ -79,7 +89,7 @@ self.onmessage=async({data}:MessageEvent<CombinedJob>)=>{
       const next=changeCombined(base,data.action,report);
       timeline=await save(matchAction(data.action)?shareMatchEditions(base,next):next);
       const update=fixtureUpdate(base,timeline);
-      if(update){previous=timeline;self.postMessage({update});return;}
+      if(update){previous=timeline;lastActionKey=reqKey;self.postMessage({update});return;}
     }else timeline=await execute(data,report);
     // Each message decodes in its own browser task. Keep the exact validated
     // base intact for following national or club commands.
@@ -115,6 +125,7 @@ self.onmessage=async({data}:MessageEvent<CombinedJob>)=>{
       self.postMessage({editions:editions.slice(i,i+20)});transferred();
     }
     previous=timeline;
+    lastActionKey=reqKey;
     self.postMessage({timeline:view,competitionCount:competitionCount+(data.kind!=='workshop'&&data.kind!=='nationalChange'&&data.kind!=='nationalAdvance'&&national.world.activeTournament?1:0),editionCount:state.editions.length,...reuse?{reuse}:{},...reuseCalendar?{reuseCalendar:true}:{} });
   } catch(error) {
     self.postMessage({error:error instanceof Error?error.message:'Shared calendar simulation failed.'});

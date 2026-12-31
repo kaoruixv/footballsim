@@ -1,0 +1,322 @@
+{
+  "schema": 1,
+  "associations": [
+    "POR",
+    "NED"
+  ],
+  "scope": "Resolves CD Trofense corrupt 'Tulipa' city entry, cross-snapshot POR/NED feeder and tier identity duplicates, and missing POR club localities while keeping club city, stadium locality, and sporting affiliation distinct.",
+  "cityCorrections": [
+    {
+      "id": "69a07647007e0a06716f",
+      "name": "CD Trofense",
+      "association": "POR",
+      "badCity": "Tulipa",
+      "correctedCity": "Trofa",
+      "stadiumLocality": "Trofa",
+      "sportingAffiliation": "AF Porto",
+      "reason": "OpenFootball catalogue erroneously recorded manager nickname 'Tulipa' in the city slot; CD Trofense is based in Trofa.",
+      "source": "https://en.wikipedia.org/wiki/C.D._Trofense"
+    }
+  ],
+  "identityLinks": [
+    {
+      "association": "POR",
+      "canonicalId": "b397a545d816a74c13e0",
+      "aliasId": "9405661507026a8da869",
+      "canonicalName": "Atlético CP",
+      "aliasName": "Atlético CP (Lisboa)",
+      "clubLocality": "Lisboa",
+      "sportingAffiliation": "AF Lisboa",
+      "kind": "cross-snapshot-tier-duplicate",
+      "preserveBothIds": true,
+      "source": "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Clube_de_Portugal"
+    },
+    {
+      "association": "POR",
+      "canonicalId": "1d7d18d99607889d7cec",
+      "aliasId": "43d8e13a964a0753e845",
+      "canonicalName": "Caldas",
+      "aliasName": "Caldas SC",
+      "clubLocality": "Caldas da Rainha",
+      "sportingAffiliation": "AF Leiria",
+      "kind": "cross-snapshot-tier-duplicate",
+      "preserveBothIds": true,
+      "source": "https://en.wikipedia.org/wiki/Caldas_S.C."
+    },
+    {
+      "association": "POR",
+      "canonicalId": "326508c9d6f89892fb6a",
+      "aliasId": "08e8ecbcd9d3ce9a38b9",
+      "canonicalName": "Fafe",
+      "aliasName": "AD Fafe",
+      "clubLocality": "Fafe",
+      "sportingAffiliation": "AF Braga",
+      "kind": "cross-snapshot-tier-duplicate",
+      "preserveBothIds": true,
+      "source": "https://en.wikipedia.org/wiki/A.D._Fafe"
+    },
+    {
+      "association": "POR",
+      "canonicalId": "239887f88569875c422f",
+      "aliasId": "6b6c17592596feddf55b",
+      "canonicalName": "Marco 09",
+      "aliasName": "AD Marco 09",
+      "clubLocality": "Marco de Canaveses",
+      "sportingAffiliation": "AF Porto",
+      "kind": "cross-snapshot-tier-duplicate",
+      "preserveBothIds": true,
+      "source": "https://en.wikipedia.org/wiki/A.D._Marco_09"
+    },
+    {
+      "association": "POR",
+      "canonicalId": "dfa0a2443309942ea7f4",
+      "aliasId": "25d38460edb5d3b1aa56",
+      "canonicalName": "São João de Ver",
+      "aliasName": "SC São João de Ver",
+      "clubLocality": "São João de Ver",
+      "sportingAffiliation": "AF Aveiro",
+      "kind": "cross-snapshot-tier-duplicate",
+      "preserveBothIds": true,
+      "source": "https://en.wikipedia.org/wiki/S.C._S%C3%A3o_Jo%C3%A3o_de_Ver"
+    },
+    {
+      "association": "POR",
+      "canonicalId": "b13220bbd02b7f286512",
+      "aliasId": "d17422d565553159aeb3",
+      "canonicalName": "Vitória S.C. B",
+      "aliasName": "Vitória SC (Guimarães) B",
+      "clubLocality": "Guimarães",
+      "sportingAffiliation": "AF Braga",
+      "kind": "cross-snapshot-reserve-duplicate",
+      "preserveBothIds": true,
+      "source": "https://en.wikipedia.org/wiki/Vit%C3%B3ria_S.C._B"
+    },
+    {
+      "association": "NED",
+      "canonicalId": "6f2cdab7a6bd11e24530",
+      "aliasId": "bc5261bf7425b21aaeae",
+      "canonicalName": "Almere City B",
+      "aliasName": "Jong Almere City FC",
+      "clubLocality": "Almere",
+      "sportingAffiliation": "KNVB",
+      "kind": "cross-snapshot-reserve-duplicate",
+      "preserveBothIds": true,
+      "source": "https://en.wikipedia.org/wiki/Jong_Almere_City"
+    },
+    {
+      "association": "NED",
+      "canonicalId": "67ce491295ee6b5c5321",
+      "aliasId": "63e44e14d0c02e04dc22",
+      "canonicalName": "Jong Sparta",
+      "aliasName": "Jong Sparta Rotterdam",
+      "clubLocality": "Rotterdam",
+      "sportingAffiliation": "KNVB",
+      "kind": "cross-snapshot-reserve-duplicate",
+      "preserveBothIds": true,
+      "source": "https://en.wikipedia.org/wiki/Jong_Sparta_Rotterdam"
+    },
+    {
+      "association": "NED",
+      "canonicalId": "190900170b88d076dabd",
+      "aliasId": "2ea24ccc5e2e7a88cfbe",
+      "canonicalName": "GVVV",
+      "aliasName": "GVVV (Veenendaal)",
+      "clubLocality": "Veenendaal",
+      "sportingAffiliation": "KNVB",
+      "kind": "cross-snapshot-tier-duplicate",
+      "preserveBothIds": true,
+      "source": "https://en.wikipedia.org/wiki/G.V.V.V."
+    },
+    {
+      "association": "NED",
+      "canonicalId": "1eecddecdda1b1be29f8",
+      "aliasId": "c35a90b434b668658d4a",
+      "canonicalName": "HSV Hoek",
+      "aliasName": "Hoek",
+      "clubLocality": "Hoek",
+      "sportingAffiliation": "KNVB",
+      "kind": "cross-snapshot-tier-duplicate",
+      "preserveBothIds": true,
+      "source": "https://en.wikipedia.org/wiki/HSV_Hoek"
+    },
+    {
+      "association": "NED",
+      "canonicalId": "4c5920744dc984cb3581",
+      "aliasId": "544f6130f8c1bfabc13a",
+      "canonicalName": "VV IJsselmeervogels",
+      "aliasName": "Ĳsselmeervogels (Spakenburg)",
+      "clubLocality": "Bunschoten-Spakenburg",
+      "sportingAffiliation": "KNVB",
+      "kind": "cross-snapshot-tier-duplicate",
+      "preserveBothIds": true,
+      "source": "https://en.wikipedia.org/wiki/IJsselmeervogels"
+    },
+    {
+      "association": "NED",
+      "canonicalId": "6fc63aae00025ca914fc",
+      "aliasId": "deae753524f8864e7322",
+      "canonicalName": "Koninklijke HFC",
+      "aliasName": "Koninklĳke HFC (Haarlem)",
+      "clubLocality": "Haarlem",
+      "sportingAffiliation": "KNVB",
+      "kind": "cross-snapshot-tier-duplicate",
+      "preserveBothIds": true,
+      "source": "https://en.wikipedia.org/wiki/Koninklijke_HFC"
+    },
+    {
+      "association": "NED",
+      "canonicalId": "e1a199cc739442dd3904",
+      "aliasId": "4eb0155954b8701704fa",
+      "canonicalName": "Kozakken Boys",
+      "aliasName": "Kozakken Boys (Werkendam)",
+      "clubLocality": "Werkendam",
+      "sportingAffiliation": "KNVB",
+      "kind": "cross-snapshot-tier-duplicate",
+      "preserveBothIds": true,
+      "source": "https://en.wikipedia.org/wiki/Kozakken_Boys"
+    },
+    {
+      "association": "NED",
+      "canonicalId": "0ed200db2fb0d06701c7",
+      "aliasId": "b875af8a6d2323b5364e",
+      "canonicalName": "Quick Boys",
+      "aliasName": "Quick Boys (Katwĳk)",
+      "clubLocality": "Katwijk aan Zee",
+      "sportingAffiliation": "KNVB",
+      "kind": "cross-snapshot-tier-duplicate",
+      "preserveBothIds": true,
+      "source": "https://en.wikipedia.org/wiki/K.v.v._Quick_Boys"
+    },
+    {
+      "association": "NED",
+      "canonicalId": "69ae1e5df13f24adba70",
+      "aliasId": "48ae6b3d0f45712434e0",
+      "canonicalName": "De Treffers",
+      "aliasName": "De Treffers (Groesbeek)",
+      "clubLocality": "Groesbeek",
+      "sportingAffiliation": "KNVB",
+      "kind": "cross-snapshot-tier-duplicate",
+      "preserveBothIds": true,
+      "source": "https://en.wikipedia.org/wiki/De_Treffers"
+    }
+  ],
+  "clubs": [
+    {
+      "id": "053eb0afbd899ac6f9a6",
+      "name": "FC do Porto B",
+      "association": "POR",
+      "clubLocality": "Porto",
+      "stadiumLocality": "Vila Nova de Gaia (Pedroso)",
+      "sportingAffiliation": "AF Porto",
+      "source": "https://en.wikipedia.org/wiki/FC_Porto_B"
+    },
+    {
+      "id": "09de180eb807f3063752",
+      "name": "Lusitano Évora",
+      "association": "POR",
+      "clubLocality": "Évora",
+      "stadiumLocality": "Évora",
+      "sportingAffiliation": "AF Évora",
+      "source": "https://en.wikipedia.org/wiki/Lusitano_G.C."
+    },
+    {
+      "id": "244621461c0d6a44dd5f",
+      "name": "USC Paredes",
+      "association": "POR",
+      "clubLocality": "Paredes",
+      "stadiumLocality": "Paredes",
+      "sportingAffiliation": "AF Porto",
+      "source": "https://en.wikipedia.org/wiki/U.S.C._Paredes"
+    },
+    {
+      "id": "45c8a930ced779cb6e04",
+      "name": "Amora FC",
+      "association": "POR",
+      "clubLocality": "Amora (Seixal)",
+      "stadiumLocality": "Amora",
+      "sportingAffiliation": "AF Setúbal",
+      "source": "https://en.wikipedia.org/wiki/Amora_F.C."
+    },
+    {
+      "id": "63c275774e8722071f11",
+      "name": "Lusitânia FC Lourosa",
+      "association": "POR",
+      "clubLocality": "Lourosa (Santa Maria da Feira)",
+      "stadiumLocality": "Lourosa",
+      "sportingAffiliation": "AF Aveiro",
+      "source": "https://en.wikipedia.org/wiki/Lusit%C3%A2nia_F.C."
+    },
+    {
+      "id": "80d49ff4affe7a430a65",
+      "name": "FC Felgueiras 1932",
+      "association": "POR",
+      "clubLocality": "Felgueiras",
+      "stadiumLocality": "Felgueiras",
+      "sportingAffiliation": "AF Porto",
+      "source": "https://en.wikipedia.org/wiki/F.C._Felgueiras_1932"
+    },
+    {
+      "id": "8803903b29bf60afd68f",
+      "name": "AD Sanjoanense",
+      "association": "POR",
+      "clubLocality": "São João da Madeira",
+      "stadiumLocality": "São João da Madeira",
+      "sportingAffiliation": "AF Aveiro",
+      "source": "https://en.wikipedia.org/wiki/A.D._Sanjoanense"
+    },
+    {
+      "id": "b72a6676c37de8a5149e",
+      "name": "SU 1º Dezembro (Sintra)",
+      "association": "POR",
+      "clubLocality": "Sintra",
+      "stadiumLocality": "São Pedro de Penaferrim (Sintra)",
+      "sportingAffiliation": "AF Lisboa",
+      "source": "https://en.wikipedia.org/wiki/S.U._1%C2%BA_Dezembro"
+    },
+    {
+      "id": "d17422d565553159aeb3",
+      "name": "Vitória SC (Guimarães) B",
+      "association": "POR",
+      "clubLocality": "Guimarães",
+      "stadiumLocality": "Guimarães",
+      "sportingAffiliation": "AF Braga",
+      "source": "https://en.wikipedia.org/wiki/Vit%C3%B3ria_S.C._B"
+    },
+    {
+      "id": "df2510f7677ad64be9f8",
+      "name": "Sporting de Braga B",
+      "association": "POR",
+      "clubLocality": "Braga",
+      "stadiumLocality": "Braga",
+      "sportingAffiliation": "AF Braga",
+      "source": "https://en.wikipedia.org/wiki/S.C._Braga_B"
+    },
+    {
+      "id": "dfdfe10963d1f20a0eda",
+      "name": "Sporting CP B",
+      "association": "POR",
+      "clubLocality": "Lisboa",
+      "stadiumLocality": "Alcochete",
+      "sportingAffiliation": "AF Lisboa",
+      "source": "https://en.wikipedia.org/wiki/Sporting_CP_B"
+    },
+    {
+      "id": "f2b52a381557f007c283",
+      "name": "União de Santarém",
+      "association": "POR",
+      "clubLocality": "Santarém",
+      "stadiumLocality": "Santarém",
+      "sportingAffiliation": "AF Santarém",
+      "source": "https://en.wikipedia.org/wiki/U.D._Santar%C3%A9m"
+    },
+    {
+      "id": "f959b34679f7e5c20f24",
+      "name": "SL Benfica B",
+      "association": "POR",
+      "clubLocality": "Lisboa",
+      "stadiumLocality": "Seixal",
+      "sportingAffiliation": "AF Lisboa",
+      "source": "https://en.wikipedia.org/wiki/S.L._Benfica_B"
+    }
+  ]
+}

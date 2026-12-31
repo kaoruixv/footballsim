@@ -6,9 +6,10 @@ import {congestionContribution} from '../matchDynamics'
 import {Availability,openingGames} from './availability'
 import {moraleAt,confidenceAfter,isRivalry,type Confidence} from './confidence'
 import {fixtureRating,ratingExpectation,ratingLookup,ratedClubs} from './seasonalElo'
-import {playedMinutes,strength,homeEdge,competitionRates,usesMatchDynamics,experimentalScoringPolicy,check,playMatch} from './match'
+import {playedMinutes,strength,homeEdge,competitionRates,usesMatchDynamics,experimentalScoringPolicy,check,playMatch,applyEditedLeagueScore} from './match'
+import {beginReplayPass,recordProgressEvent,recordReusedFixture} from './replayTelemetry'
 import {matchKey} from './calendar'
-import type {Command,Inputs,State,Fixture,Edition} from './types'
+import type {Command,Inputs,State,Fixture,Edition,Score} from './types'
 import type {Coaching,ClubPlan} from './players'
 import {applyLoad,dateDay,validPlan,workload,type Form} from '../management'
 
@@ -217,6 +218,100 @@ export function playLeagueFixtures(state:State,edition:Edition,fixtures:Fixture[
   return results
 }
 
+// Apply a score edit to a single completed regular-season league fixture
+// without invoking playMatch or touching any other fixture in the world.
+export function editLeagueFixture(state:State,edition:Edition,fixture:Fixture,score:Score):Fixture {
+  const origin=calendarOrigin(state.start,state.options)
+  const modern=usesMatchDynamics(state.options.scoringPolicy)
+  const refined=state.options.scoringPolicy===experimentalScoringPolicy
+  const key=matchKey(edition,fixture.id)
+  const rates=competitionRates(state.options,state.packs)
+  const opts=rates?.get(edition.competition)??state.options
+  const detailed=state.settings[edition.competition]==='detailed'&&(state.options.realRosters===undefined||fixture.date>=origin)
+  const compact=modern&&shouldCompact(state,key,fixture)
+  if(!detailed&&!fixture.players&&!fixture.compact&&!compact&&(!modern||fixture.kickoff)&&fixture.source!=='historical'){
+    return applyEditedLeagueScore(fixture,edition.clubs,state.seed,key,opts,false,score,undefined,false)
+  }
+  const history=state.ratingHistory
+  const lookup=history?.length?ratingLookup(history):undefined
+  const pair=lookup?ratedClubs(fixture,edition.clubs,state.ratingAsOf?.[key]??fixture.date,history![0].date,lookup):edition.clubs
+  if((modern||state.options.suspensionPolicy==='played-fixture-v1')&&!serviceable(fixture,origin)){
+    const updated=applyEditedLeagueScore(fixture,pair,state.seed,key,opts,compact?false:detailed,score,undefined,compact)
+    return compact?compactFixture(updated,key):updated
+  }
+  const opening=modern?openingGames(state.packs,origin):undefined
+  const clubs=new Set([fixture.home,fixture.away])
+  const priorFixtures:{key:string;day:number;fixture:Fixture;clubs:Edition['clubs']}[]=[]
+  for(const e of state.editions){
+    if(!Object.keys(e.clubs).some(id=>clubs.has(id)))continue
+    for(const g of e.fixtures){
+      if(!g.score||!serviceable(g,origin))continue
+      if(g.home!==fixture.home&&g.away!==fixture.home&&g.home!==fixture.away&&g.away!==fixture.away)continue
+      const gKey=matchKey(e,g.id)
+      if(compareResults(g.date,gKey,fixture.date,key)>=0)continue
+      const gClubs=lookup?ratedClubs(g,e.clubs,state.ratingAsOf?.[gKey]??g.date,history![0].date,lookup):e.clubs
+      priorFixtures.push({key:gKey,day:dateDay(g.date),fixture:g,clubs:gClubs})
+    }
+  }
+  priorFixtures.sort((a,b)=>compareResults(a.fixture.date,a.key,b.fixture.date,b.key))
+  const windows=state.kickoffWindows??[]
+  const recorded=new Map<string,number>()
+  if(modern)windows.forEach((batch,i)=>{for(const k of batch.matches)recorded.set(k,i)})
+  const targetBatch=recorded.get(key)
+  const targetAsOf=targetBatch!==undefined?windows[targetBatch].date:undefined
+  const availability=new Map<string,Availability>()
+  const confidence=new Map<string,Confidence>()
+  const recent=new Map<string,{day:number;duration:number}[]>()
+  const forms:Record<string,Form>=Object.create(null)
+  const days:Record<string,number>=Object.create(null)
+  const banService=state.options.suspensionPolicy==='played-fixture-v1'
+  for(const {key:gKey,day:gDay,fixture:g,clubs:gClubs} of priorFixtures){
+    if(targetAsOf!==undefined&&g.date>=targetAsOf&&(recorded.get(gKey)??Infinity)>targetBatch!)continue
+    if(modern){
+      const expected=ratingExpectation(strength(gClubs[g.home]),strength(gClubs[g.away]),g.neutral?0:homeEdge(opts))
+      const derby=isRivalry(g.home,g.away)
+      for(const [side,id] of [g.home,g.away].entries()){
+        if(!clubs.has(id))continue
+        const prediction=side===0?expected:1-expected
+        if(refined){
+          const list=(recent.get(id)??[]).filter(r=>gDay-r.day<6)
+          list.push({day:gDay,duration:playedMinutes(g)})
+          recent.set(id,list)
+        }
+        confidence.set(id,afterResult(confidence.get(id),gDay,id,g,prediction,derby,refined))
+        if(g.players||g.compact?.load||opts.realRosters?.[id]?.length||availability.has(id)){
+          let book=availability.get(id)
+          if(!book){book=new Availability(opening);availability.set(id,book)}
+          book.record(gKey,gDay,id,g)
+        }
+      }
+    }else{
+      for(const id of [g.home,g.away])if(clubs.has(id)){
+        days[id]=Math.max(gDay,days[id]??0)
+        if(g.players||banService&&g.score)loadFixture(forms[id]??=Object.create(null),gKey,days[id],id,g,banService)
+      }
+    }
+  }
+  const matchDay=dateDay(fixture.date)
+  const morale:[number,number]=[0,0],fatigue:[number,number]=[0,0]
+  if(modern)for(const [side,id] of [fixture.home,fixture.away].entries()){
+    morale[side]=moraleAt(confidence.get(id),matchDay)
+    fatigue[side]=refined?Math.min(.045,(recent.get(id)??[]).reduce((n,r)=>n+congestionContribution(r.day,matchDay,r.duration),0)):0
+    const book=availability.get(id)
+    if(book)forms[id]=book.prepare(edition.competition,edition.season)
+  }
+  const named=opts.realRosters!==undefined
+  const preparation={
+    teams:{},
+    forms,
+    day:matchDay,
+    days,
+    ...modern?{morale,...(refined?{fatigue}:{}),teamOnly:!named||state.options.teamLevelResults?.[key]===1}:{}
+  }
+  const updated=applyEditedLeagueScore(fixture,pair,state.seed,key,opts,compact?false:detailed,score,preparation,compact)
+  return compact?compactFixture(updated,key):updated
+}
+
 // The live reader and kickoff replay use the same event, even when a
 // lightweight fixture carries no visible report or kickoff snapshot.
 function afterResult(last:Confidence|undefined,day:number,id:string,f:Fixture,expected:number,derby:boolean,refined:boolean){
@@ -262,10 +357,21 @@ function resolveGames(input:Inputs,pending:Map<string,Entry>,keys:string[],cache
     const days:Record<string,number>=Object.create(null)
     const latest=new Map<string,number>()
     const disordered=new Set<string>()
-    const progress=(completed:number)=>report?.({label:'Replaying club fixtures',completed,total:keys.length,unit:'fixtures'})
+    const toReplay=keys.reduce((n,k)=>n+(pending.get(k)!.settled?0:1),0)
+    const endResolvePass=beginReplayPass('resolveGames',0,toReplay)
+    let replayed=0
+    const progress=(completed:number)=>{
+      if(!report||toReplay===0)return
+      recordProgressEvent()
+      report({label:'Replaying club fixtures',completed,total:toReplay,unit:'fixtures'})
+    }
+    try{
     for(const [index,key] of keys.entries()){
-      if(report&&index%32===0)progress(index)
-      const {args,plans,settled}=pending.get(key)!
+      const entry=pending.get(key)!
+      if(report&&toReplay>0&&!entry.settled&&replayed%32===0)progress(replayed)
+      const {args,plans,settled}=entry
+      if(settled)recordReusedFixture()
+      else replayed++
       const [f,clubs,seed,,options={},detailed,first,fixed]=args
       const teams:Record<string,ClubPlan>={}
       for(const id of [f.home,f.away])if(plans[id]){
@@ -336,7 +442,8 @@ function resolveGames(input:Inputs,pending:Map<string,Entry>,keys:string[],cache
         if(result.players||banService&&result.score)loadFixture(forms[id]??=Object.create(null),key,days[id],id,result,banService)
       }
     }
-    if(keys.length)progress(keys.length)
+    if(toReplay>0)progress(toReplay)
+    }finally{endResolvePass?.()}
 }
 
 // Projected fixtures remain editable and can seed later rounds. Reconstruct the

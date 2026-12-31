@@ -21,7 +21,7 @@ def runtime_clubs():
             if pack['tier']==1 and pack['competition'].endswith('.1'):top.add(id)
             if c.get('profile',{}).get('identityReview'):review.add(id)
     base=ROOT/'src/engine/club'
-    for fields in [read(base/'domesticExpansion.json'),read(base/'newZealand.json')['fields']]:
+    for fields in [read(base/'domesticExpansion.json'),read(base/'newZealand.json')['fields'],read(base/'serbiaThird.json')]:
         for anchor in fields.values():
             for field in anchor.values():
                 for c in field['clubs']:add(c['id'],c['name'],c['association'])
@@ -302,6 +302,91 @@ def add_stadium160_residual(clubs, review):
     assert all(key in seen and (clubs[key].get('regionalGrounds') or clubs[key].get('reportedGrounds'))
                for key in scoped | cup_ids)
 
+
+def add_west_depth161(clubs, review):
+    """Integrate sourced AUT/BEL/GER/POR/NED localities and identity/city fixes without dropping legacy IDs."""
+    directory = ROOT/'research/west/depth161'
+    if not directory.is_dir():
+        return
+    manifests = ('aut-localities.json', 'bel-localities.json', 'ger-localities.json', 'por-ned-identity.json')
+    for name in manifests:
+        path = directory/name
+        assert path.is_file(), path
+        rel = str(path.relative_to(ROOT))
+        data = read(path)
+        default_assoc = data.get('association')
+        for idx, row in enumerate(data.get('cityCorrections', [])):
+            key = row['id']
+            assert key in clubs and key not in review, (rel, key)
+            club = clubs[key]
+            assert (club['name'], club['association']) == (row['name'], row['association']), (rel, key)
+            assert label(row['correctedCity']) and row['source'].startswith('https://'), (rel, key)
+            assert club.get('city') in (row['badCity'], row['correctedCity']), (rel, key, club.get('city'))
+            club['city'] = row['correctedCity']
+            obs = {
+                'location': row['correctedCity'],
+                'source': row['source'],
+                'referenceLocator': f'{rel}#cityCorrections/{idx}',
+            }
+            existing_obs = club.setdefault('locationObservations', [])
+            if obs not in existing_obs:
+                existing_obs.append(obs)
+        for idx, row in enumerate(data.get('clubs', [])):
+            key = row['id']
+            assert key in clubs and key not in review, (rel, key)
+            club = clubs[key]
+            assert (club['name'], club['association']) == (row['name'], row['association']), (rel, key)
+            assert label(row['clubLocality']) and row['source'].startswith('https://'), (rel, key)
+            obs = {
+                'location': row['clubLocality'],
+                'source': row['source'],
+                'referenceLocator': f'{rel}#clubs/{idx}',
+            }
+            existing_obs = club.setdefault('locationObservations', [])
+            if obs not in existing_obs:
+                existing_obs.append(obs)
+        for idx, row in enumerate(data.get('identityLinks', [])):
+            assert row.get('preserveBothIds') is True, (rel, idx)
+            assoc = row.get('association') or default_assoc
+            canon_id, alias_id = row['canonicalId'], row['aliasId']
+            assert canon_id != alias_id and canon_id in clubs and alias_id in clubs, (rel, idx)
+            assert canon_id not in review and alias_id not in review, (rel, idx)
+            assert (clubs[canon_id]['name'], clubs[canon_id]['association']) == (row['canonicalName'], assoc), (rel, idx)
+            assert (clubs[alias_id]['name'], clubs[alias_id]['association']) == (row['aliasName'], assoc), (rel, idx)
+            assert row['source'].startswith('https://'), (rel, idx)
+            loc = row.get('clubLocality')
+            if loc:
+                assert label(loc), (rel, idx)
+                for role, key in (('canonical', canon_id), ('alias', alias_id)):
+                    existing_obs = clubs[key].setdefault('locationObservations', [])
+                    if not any(o['location'].casefold() == loc.casefold() for o in existing_obs):
+                        existing_obs.append({
+                            'location': loc,
+                            'source': row['source'],
+                            'referenceLocator': f'{rel}#identityLinks/{idx}/{role}',
+                        })
+def add_east_depth161(clubs, review):
+    """Attach sourced regional federation localities for activated SRB.3 clubs."""
+    path = ROOT/'research/east/depth161/srb3-localities.json'
+    if not path.is_file():
+        return
+    rel = str(path.relative_to(ROOT))
+    data = read(path)
+    for idx, row in enumerate(data.get('clubs', [])):
+        key = row['id']
+        assert key in clubs and key not in review, (rel, key)
+        club = clubs[key]
+        assert club['association'] == row['association'], (rel, key)
+        assert label(row['clubLocality']) and row['source'].startswith('https://'), (rel, key)
+        obs = {
+            'location': row['clubLocality'],
+            'source': row['source'],
+            'referenceLocator': f'{rel}#clubs/{idx}',
+        }
+        existing_obs = club.setdefault('locationObservations', [])
+        if obs not in existing_obs:
+            existing_obs.append(obs)
+
 def main():
     check=sys.argv[1:]==['--check'];assert check or len(sys.argv)==1
     clubs,core,top,review=runtime_clubs()
@@ -325,6 +410,8 @@ def main():
     add_stadium160(clubs,review)
     add_stadium160_next(clubs,review)
     add_stadium160_residual(clubs, review)
+    add_west_depth161(clubs, review)
+    add_east_depth161(clubs, review)
     groups=collections.defaultdict(dict)
     for id,c in sorted(clubs.items()):groups[shard(id)][id]=c
     report=coverage(clubs,core,top,read(PROFILE/'coverage.json'))

@@ -80,10 +80,18 @@ export function federationRules(rules:Record<string,LeagueRule>,start:Start,year
       add('SRB.2',lower,{...serbian,split:{sizes:[6,lower-6],legs:1,carry:'full',regularRank:true}})
       if(year===2026)link('SRB.2','SRB.1',2,{expansion:-2})
       else link('SRB.2','SRB.1',1,{challenge:true})
+      for(const zone of ['beograd','istok','vojvodina','zapad']){
+        const shrink=(year===2026&&(zone==='beograd'||zone==='vojvodina'))||(year===2027&&(zone==='beograd'||zone==='zapad'))
+        link('SRB.3.srpska-liga-'+zone,'SRB.2',1,shrink?{expansion:-1}:{})
+      }
     }else{
       link('MKD.2','MKD.1',1,{challenges:2,expansion:-2,challengeLegs:1,challengeKicks:true})
       rules['SRB.2'].split={sizes:[6,10],legs:1,carry:'full'}
       link('SRB.2','SRB.1',2,{expansion:-2})
+      for(const zone of ['beograd','istok','vojvodina','zapad']){
+        const shrink=zone==='beograd'||zone==='istok'
+        link('SRB.3.srpska-liga-'+zone,'SRB.2',1,shrink?{expansion:-1}:{})
+      }
     }
     if(year>=2026){
       add('BUL.1',14,{split:{sizes:[4,4,6],legs:[2,2,1],carry:'full'}})

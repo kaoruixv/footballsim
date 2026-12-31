@@ -2,6 +2,7 @@ import type {Appearance,CardEvent,GoalEvent,Match,MatchStats,PenaltyKick} from '
 import {matchId,seasonId,type Fixture,type Edition} from '../../club/contract'
 import type {State} from './types'
 import {chanceEvents,possessionSequence,shotStats} from '../matchStats'
+import {attachMatchChanceXg,matchChanceXgPlans} from '../matchAnalytics'
 import {shootoutPlan} from '../shootout'
 import {extraFactor,playedMinutes,competitionRates,experimentalScoringPolicy,fixtureDetail,matchRates,randomFor,shootout} from './match'
 import {fixtureRating} from './seasonalElo'
@@ -117,15 +118,18 @@ function reportData(f:Fixture,e:Scope,state:Context){
     detail.possession,goals,penalties,roll)
   const yellows=ids.map(id=>cards.filter(c=>c.teamId===id&&(c.type==='YELLOW'||c.secondYellow)).length)
   const reds=ids.map(id=>cards.filter(c=>c.teamId===id&&c.type==='RED').length)
+  const chanceXg=matchChanceXgPlans(`${seed}/${key}`,f.home,f.away,shotRates[0],shotRates[1],shots,goals,penalties)
   const stats:MatchStats={
     homePossession:detail.possession,awayPossession:100-detail.possession,
-    homeXg:detail.xg[0],awayXg:detail.xg[1],homeShots:shots.homeShots,awayShots:shots.awayShots,
+    homeXg:detail.xg[0],awayXg:detail.xg[1],
+    homeChanceXg:chanceXg[0].total,awayChanceXg:chanceXg[1].total,
+    homeShots:shots.homeShots,awayShots:shots.awayShots,
     homeShotsOnTarget:shots.homeShotsOnTarget,awayShotsOnTarget:shots.awayShotsOnTarget,
     homeCorners:shots.homeCorners,awayCorners:shots.awayCorners,
     homeYellows:yellows[0],awayYellows:yellows[1],homeReds:reds[0],awayReds:reds[1],
     lineups:p?.lineups,teamOnly:p?undefined:true,attendance:0
   }
-  return {s,p,key,ids,duration,goals,cards,penalties,shots,stats,roll}
+  return {s,p,key,ids,duration,goals,cards,penalties,shots,stats,roll,chanceXg}
 }
 
 // The competition table needs the same numbers without allocating a live feed.
@@ -136,9 +140,9 @@ export function clubMatchStats(f:Fixture,e:Scope,state:Context){
 export function clubMatchReport(f:Fixture,e:Scope,state:Context):Match|undefined{
   const data=reportData(f,e,state)
   if(!data)return
-  const {s,p,key,ids,duration,goals,cards,penalties,shots,stats,roll}=data
+  const {s,p,key,ids,duration,goals,cards,penalties,shots,stats,roll,chanceXg}=data
   const savedShots:NonNullable<MatchStats['savedShots']>=[]
-  const incidents=p?.incidents?.slice()??[]
+  const incidents=p?.incidents?.map(e=>({...e}))??[]
   for(const [i,teamId] of ids.entries()){
     chanceEvents(shots,i,duration,roll,(minute,kind)=>{
         const a=choose(active(p?.lineups[teamId],minute).filter(a=>!keeper(a,minute)),roll)
@@ -150,6 +154,7 @@ export function clubMatchReport(f:Fixture,e:Scope,state:Context):Match|undefined
         }
       })
   }
+  attachMatchChanceXg(f.home,f.away,chanceXg,goals,penalties,savedShots,incidents)
   stats.incidents=incidents
   stats.savedShots=savedShots
   stats.possessionSequence=possessionSequence(stats.homePossession,roll)

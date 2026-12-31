@@ -1,3 +1,4 @@
+import {recordPlayMatchCall} from './replayTelemetry'
 import {startingPlan} from './styles'
 import {preparationMultiplier} from '../matchDynamics'
 import {manpowerPossessionShift} from '../matchStats'
@@ -65,7 +66,7 @@ export function validateScore(score: Score) {
 export const currentScoringPolicy='club-goals-v5' as const
 export const experimentalScoringPolicy='club-goals-v6' as const
 export const usesMatchDynamics=(policy:unknown)=>policy===currentScoringPolicy||policy===experimentalScoringPolicy
-function usesWinterRates(policy:unknown){
+export function usesWinterRates(policy:unknown){
   return policy==='club-goals-v3'||policy==='club-goals-v4'||usesMatchDynamics(policy)
 }
 function usesRefinedRates(policy:unknown){
@@ -170,6 +171,7 @@ export function fixtureDetail(f:Sides,score:Score,seed:number,key:string,gap:num
 
 export function playMatch(f: Fixture, clubs: Record<string, Club>, seed: number, key: string,
   options: FixtureOptions = {}, detailed = false, first?: Fixture, fixed?: Score, preparation?:Preparation, compact=false): Fixture {
+  recordPlayMatchCall()
   if(f.regeneration)key+='/regeneration/'+f.regeneration
   const { chaos = 35, goalRate = 1 } = options
   check(Number.isFinite(homeEdge(options)) && chaos >= 0 && chaos <= 100 && goalRate > 0 && goalRate <= 5, 'Invalid match settings')
@@ -255,6 +257,74 @@ export function playMatch(f: Fixture, clubs: Record<string, Club>, seed: number,
     const detail=fixtureDetail(f,score,seed,key,gap,total[0],total[1],players,plans,refined,compact)
     if(players)result.players=players.finish(detail.goals,playedMinutes(f,score),compact)
     if(!compact)result.detail=detail
+  }
+  return result
+}
+
+// Apply a user-edited score to a completed regular-season league fixture
+// without invoking playMatch or sampling any match outcomes.
+export function applyEditedLeagueScore(
+  f: Fixture,
+  clubs: Record<string, Club>,
+  seed: number,
+  key: string,
+  options: FixtureOptions = {},
+  detailed = false,
+  fixed: Score,
+  preparation?: Preparation,
+  compact = false
+): Fixture {
+  validateScore(fixed)
+  check(!f.deciding && fixed.regulation === undefined && fixed.kicks === undefined, 'Expected regular league score edit')
+  const score: Score = structuredClone(fixed)
+  const modern = usesMatchDynamics(options.scoringPolicy)
+  const refined = options.scoringPolicy === experimentalScoringPolicy
+  const { detail: _detail, players: _players, kickoff: _kickoff, compact: _compact, ...baseFixture } = f
+  if (!detailed && !f.players && !f.compact && !compact && (!modern || f.kickoff) && f.source !== 'historical') {
+    return { ...baseFixture, score, source: 'edited', ...(f.kickoff ? { kickoff: f.kickoff } : {}) }
+  }
+  const effectiveKey = f.regeneration ? key + '/regeneration/' + f.regeneration : key
+  const { chaos = 35, goalRate = 1 } = options
+  check(Number.isFinite(homeEdge(options)) && chaos >= 0 && chaos <= 100 && goalRate > 0 && goalRate <= 5, 'Invalid match settings')
+  check(f.home !== f.away && clubs[f.home] && clubs[f.away], 'Invalid pairing')
+  const { gap, base } = matchRates(f, strength(clubs[f.home]), strength(clubs[f.away]), seed, effectiveKey, options)
+  let prepared = options.realRosters !== undefined
+    ? ((modern || detailed || preparation) && f.date ? { ...(preparation ?? { teams: {}, day: dateDay(f.date), forms: {} }), extended: options.extendedShapes === true, adaptive: options.gridPolicy === 'adaptive-v1', naturalOnly: options.naturalPositions === true, realRosters: options.realRosters } : undefined)
+    : preparation
+  const ids = [f.home, f.away]
+  const automatic = modern && !prepared?.teams[f.home] && !prepared?.teams[f.away]
+  const morale = preparation?.morale ?? [0, 0]
+  const fatigue = preparation?.fatigue ?? [0, 0]
+  const plans = modern ? ids.map((id, i) => {
+    const explicit = prepared?.teams[id]?.plan
+    const plan = startingPlan(id, explicit)
+    if (!refined || explicit?.tactics || explicit?.switchAt || fatigue[i] < .015 || (plan.tactics.pressing ?? 0) <= 0) return plan
+    return { ...plan, switchAt: 60, late: { pressing: 0, tempo: 0 } }
+  }) : undefined
+  if (plans) {
+    for (const i of [0, 1]) base[i] *= refined ? preparationMultiplier(morale[i], fatigue[i]) : 1 + morale[i] / 1000
+    if (prepared) {
+      const teams = { ...prepared.teams }
+      for (const [i, id] of ids.entries()) teams[id] = { plan: plans[i], roster: teams[id]?.roster ?? [] }
+      prepared = { ...prepared, teams }
+    }
+  }
+  const emptySide = prepared?.realRosters && ids.some(id => !prepared!.realRosters![id]?.length)
+  const players = prepared && !prepared.teamOnly && !emptySide ? clubPlayers(f, prepared, base, randomFor(seed, effectiveKey + '/players'), options.substitutionPolicy, refined) : undefined
+  const legacyAutomatic = !modern && options.realRosters !== undefined && !preparation
+  const exposure = players?.exposure ?? (plans ? scoringExposure([], base, randomFor(seed, effectiveKey + '/players'), plans, refined) : undefined)
+  const [h, a] = legacyAutomatic ? base : exposure?.regulation ?? base
+  const result: Fixture = { ...baseFixture, score, source: 'edited' }
+  if (plans) {
+    const sheets = automatic ? plans : plans.map(({ tactics, switchAt, late, formation, grid }) => ({
+      tactics, ...switchAt && late ? { switchAt, late } : {}, ...formation ? { formation } : {}, ...grid ? { grid } : {}
+    }))
+    result.kickoff = { morale, plans: sheets, rates: [h, a], ...(refined ? { fatigue } : {}) }
+  }
+  if (detailed || players) {
+    const detail = fixtureDetail(f, score, seed, effectiveKey, gap, h, a, players, plans, refined, compact)
+    if (players) result.players = players.finish(detail.goals, playedMinutes(f, score), compact)
+    if (!compact) result.detail = detail
   }
   return result
 }

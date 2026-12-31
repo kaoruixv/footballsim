@@ -1,0 +1,679 @@
+{
+  "schema": 1,
+  "association": "SRB",
+  "scope": "Regional federation localities for activated SRB.3 (Srpska Liga Beograd/Istok/Vojvodina/Zapad) clubs.",
+  "clubs": [
+    {
+      "id": "0ab233893ff4ab05d731",
+      "name": "GFK Sloven Ruma",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-vojvodina",
+      "clubLocality": "Vojvodina (FSV)",
+      "source": "https://srbijasport.net/league/8061-srpska-liga-vojvodina"
+    },
+    {
+      "id": "0bd095fdaaf4cbc2954c",
+      "name": "BSK 1926 Baćevac",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-beograd",
+      "clubLocality": "Beograd",
+      "source": "https://srbijasport.net/league/8682-srpska-liga-beograd"
+    },
+    {
+      "id": "101ee499aae6dee9a337",
+      "name": "Zvezdara Beograd",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-beograd",
+      "clubLocality": "Beograd",
+      "source": "https://srbijasport.net/league/8152-srpska-liga-beograd"
+    },
+    {
+      "id": "119e8804bf6b84e95bfa",
+      "name": "Rembas Resavica",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-istok",
+      "clubLocality": "Eastern Serbia (FSRIS)",
+      "source": "https://srbijasport.net/league/8093-srpska-liga-istok"
+    },
+    {
+      "id": "1385e6e53bd52cf39e2d",
+      "name": "Mladost (BJ) Bački Jarak",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-vojvodina",
+      "clubLocality": "Vojvodina (FSV)",
+      "source": "https://srbijasport.net/league/8061-srpska-liga-vojvodina"
+    },
+    {
+      "id": "163284c7adff7e92a568",
+      "name": "Prva iskra Barič",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-beograd",
+      "clubLocality": "Beograd",
+      "source": "https://srbijasport.net/league/8152-srpska-liga-beograd"
+    },
+    {
+      "id": "1a8e953ac2a891b409eb",
+      "name": "OFK Kikinda Kikinda",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-vojvodina",
+      "clubLocality": "Vojvodina (FSV)",
+      "source": "https://srbijasport.net/league/8061-srpska-liga-vojvodina"
+    },
+    {
+      "id": "2052b04d068c6fd43e0c",
+      "name": "Vujan Prislonica",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-zapad",
+      "clubLocality": "Western Serbia (FSRZS)",
+      "source": "https://srbijasport.net/league/8650-srpska-liga-zapad"
+    },
+    {
+      "id": "21ea27a205f7bc88a403",
+      "name": "Hajduk (D) Divoš",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-vojvodina",
+      "clubLocality": "Vojvodina (FSV)",
+      "source": "https://srbijasport.net/league/8061-srpska-liga-vojvodina"
+    },
+    {
+      "id": "23c6b26a7f546b706b5d",
+      "name": "Jedinstvo 1936 Kruševac",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-istok",
+      "clubLocality": "Eastern Serbia (FSRIS)",
+      "source": "https://srbijasport.net/league/8093-srpska-liga-istok"
+    },
+    {
+      "id": "248f1ef18614de2ed348",
+      "name": "Jedinstvo Putevi Užice",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-zapad",
+      "clubLocality": "Western Serbia (FSRZS)",
+      "source": "https://srbijasport.net/league/8053-srpska-liga-zapad"
+    },
+    {
+      "id": "25caaa05715da7befc47",
+      "name": "BASK Beograd",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-beograd",
+      "clubLocality": "Beograd",
+      "source": "https://srbijasport.net/league/8152-srpska-liga-beograd"
+    },
+    {
+      "id": "274063a0563975b9813b",
+      "name": "OFK Vrbas Vrbas",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-vojvodina",
+      "clubLocality": "Vojvodina (FSV)",
+      "source": "https://srbijasport.net/league/8061-srpska-liga-vojvodina"
+    },
+    {
+      "id": "2bab20f78663489b21cd",
+      "name": "Radnički (NB) Novi Beograd",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-beograd",
+      "clubLocality": "Beograd",
+      "source": "https://srbijasport.net/league/8152-srpska-liga-beograd"
+    },
+    {
+      "id": "2c9526da985a0004aee5",
+      "name": "Sloboda Donji Tovarnik",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-vojvodina",
+      "clubLocality": "Vojvodina (FSV)",
+      "source": "https://srbijasport.net/league/8669-srpska-liga-vojvodina"
+    },
+    {
+      "id": "2e397b7ea428420ed2d6",
+      "name": "Jedinstvo Surčin",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-beograd",
+      "clubLocality": "Beograd",
+      "source": "https://srbijasport.net/league/8152-srpska-liga-beograd"
+    },
+    {
+      "id": "2edfe8f037157e9449ee",
+      "name": "Teleoptik Zemun",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-beograd",
+      "clubLocality": "Beograd",
+      "source": "https://srbijasport.net/league/8152-srpska-liga-beograd"
+    },
+    {
+      "id": "30bcac0aeec8bd6d8746",
+      "name": "Šumadija 1903 Kragujevac",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-zapad",
+      "clubLocality": "Western Serbia (FSRZS)",
+      "source": "https://srbijasport.net/league/8053-srpska-liga-zapad"
+    },
+    {
+      "id": "3b269a046535b77dbc69",
+      "name": "Tekstilac Odžaci",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-vojvodina",
+      "clubLocality": "Vojvodina (FSV)",
+      "source": "https://srbijasport.net/league/8669-srpska-liga-vojvodina"
+    },
+    {
+      "id": "41ad9b918fbd7cf4b599",
+      "name": "Sloboda (DT) Donji Tovarnik",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-vojvodina",
+      "clubLocality": "Vojvodina (FSV)",
+      "source": "https://srbijasport.net/league/8061-srpska-liga-vojvodina"
+    },
+    {
+      "id": "434089766a1f90b19b16",
+      "name": "Vlasina Vlasotince",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-istok",
+      "clubLocality": "Eastern Serbia (FSRIS)",
+      "source": "https://srbijasport.net/league/8093-srpska-liga-istok"
+    },
+    {
+      "id": "4474541b4c45b8b2b867",
+      "name": "Sloga (L) Leskovac",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-istok",
+      "clubLocality": "Eastern Serbia (FSRIS)",
+      "source": "https://srbijasport.net/league/8093-srpska-liga-istok"
+    },
+    {
+      "id": "4524b4354d2ca40796f7",
+      "name": "Hajduk Divoš",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-vojvodina",
+      "clubLocality": "Vojvodina (FSV)",
+      "source": "https://srbijasport.net/league/8669-srpska-liga-vojvodina"
+    },
+    {
+      "id": "48c1d5a5aff61f903944",
+      "name": "Đerdap Kladovo",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-istok",
+      "clubLocality": "Eastern Serbia (FSRIS)",
+      "source": "https://srbijasport.net/league/8093-srpska-liga-istok"
+    },
+    {
+      "id": "4948d1e2af55930aeb52",
+      "name": "Sloga (P) Požega",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-zapad",
+      "clubLocality": "Western Serbia (FSRZS)",
+      "source": "https://srbijasport.net/league/8053-srpska-liga-zapad"
+    },
+    {
+      "id": "4d3d422d991cae9cac6f",
+      "name": "PKB 1950 Dudovica",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-beograd",
+      "clubLocality": "Beograd",
+      "source": "https://srbijasport.net/league/8152-srpska-liga-beograd"
+    },
+    {
+      "id": "4f126953f62132aa1b31",
+      "name": "Radnički (V) Valjevo",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-zapad",
+      "clubLocality": "Western Serbia (FSRZS)",
+      "source": "https://srbijasport.net/league/8053-srpska-liga-zapad"
+    },
+    {
+      "id": "4fb8ecf19591c87522f0",
+      "name": "Kabel Novi Sad",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-vojvodina",
+      "clubLocality": "Vojvodina (FSV)",
+      "source": "https://srbijasport.net/league/8669-srpska-liga-vojvodina"
+    },
+    {
+      "id": "50776fde354cccf32912",
+      "name": "Budućnost Dobanovci",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-beograd",
+      "clubLocality": "Beograd",
+      "source": "https://srbijasport.net/league/8152-srpska-liga-beograd"
+    },
+    {
+      "id": "5083b3bab0bda1730086",
+      "name": "Real Podunavci",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-zapad",
+      "clubLocality": "Western Serbia (FSRZS)",
+      "source": "https://srbijasport.net/league/8053-srpska-liga-zapad"
+    },
+    {
+      "id": "54ed28016d224a4e5f59",
+      "name": "FAP Priboj",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-zapad",
+      "clubLocality": "Western Serbia (FSRZS)",
+      "source": "https://srbijasport.net/league/8650-srpska-liga-zapad"
+    },
+    {
+      "id": "5519a0da8591d0736367",
+      "name": "Radnički (S) Svilajnac",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-istok",
+      "clubLocality": "Eastern Serbia (FSRIS)",
+      "source": "https://srbijasport.net/league/8659-srpska-liga-istok"
+    },
+    {
+      "id": "5b970c83b26858afcfdc",
+      "name": "OFK Gradnulica Zrenjanin",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-vojvodina",
+      "clubLocality": "Vojvodina (FSV)",
+      "source": "https://srbijasport.net/league/8669-srpska-liga-vojvodina"
+    },
+    {
+      "id": "5e55cadbdbc326368e80",
+      "name": "T6 NIKA Glogonjski rit",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-beograd",
+      "clubLocality": "Beograd",
+      "source": "https://srbijasport.net/league/8152-srpska-liga-beograd"
+    },
+    {
+      "id": "5fd9b02c822a309229ba",
+      "name": "OFK Napredak Markovac",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-zapad",
+      "clubLocality": "Western Serbia (FSRZS)",
+      "source": "https://srbijasport.net/league/8053-srpska-liga-zapad"
+    },
+    {
+      "id": "622bd924d4f23a032025",
+      "name": "Pčinja Trgovište",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-istok",
+      "clubLocality": "Eastern Serbia (FSRIS)",
+      "source": "https://srbijasport.net/league/8659-srpska-liga-istok"
+    },
+    {
+      "id": "63a53ea7e2b279daa570",
+      "name": "OFK Brzi Brod Brzi Brod",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-istok",
+      "clubLocality": "Eastern Serbia (FSRIS)",
+      "source": "https://srbijasport.net/league/8093-srpska-liga-istok"
+    },
+    {
+      "id": "63b5ec473cd23eb65dd6",
+      "name": "Jedinstvo (SP) Stara Pazova",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-vojvodina",
+      "clubLocality": "Vojvodina (FSV)",
+      "source": "https://srbijasport.net/league/8061-srpska-liga-vojvodina"
+    },
+    {
+      "id": "6a438be522ad3ef68645",
+      "name": "Timok 1919 Zaječar",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-istok",
+      "clubLocality": "Eastern Serbia (FSRIS)",
+      "source": "https://srbijasport.net/league/8093-srpska-liga-istok"
+    },
+    {
+      "id": "6e9a5c329152e3336097",
+      "name": "Kolubara Lazarevac",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-beograd",
+      "clubLocality": "Beograd",
+      "source": "https://srbijasport.net/league/8152-srpska-liga-beograd"
+    },
+    {
+      "id": "73f15532308dd2f55820",
+      "name": "Morava 1918 Ćuprija",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-istok",
+      "clubLocality": "Eastern Serbia (FSRIS)",
+      "source": "https://srbijasport.net/league/8093-srpska-liga-istok"
+    },
+    {
+      "id": "78ebc883e185fee82943",
+      "name": "Torlak Beograd",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-beograd",
+      "clubLocality": "Beograd",
+      "source": "https://srbijasport.net/league/8152-srpska-liga-beograd"
+    },
+    {
+      "id": "79ce49b0851d346cfc97",
+      "name": "Rađevac Krupanj",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-zapad",
+      "clubLocality": "Western Serbia (FSRZS)",
+      "source": "https://srbijasport.net/league/8650-srpska-liga-zapad"
+    },
+    {
+      "id": "843e15b072cd2bdb3c23",
+      "name": "Dinamo 1945 Pančevo",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-vojvodina",
+      "clubLocality": "Vojvodina (FSV)",
+      "source": "https://srbijasport.net/league/8061-srpska-liga-vojvodina"
+    },
+    {
+      "id": "882e5fd49f09a740ad74",
+      "name": "Jošanica Novi Pazar",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-zapad",
+      "clubLocality": "Western Serbia (FSRZS)",
+      "source": "https://srbijasport.net/league/8053-srpska-liga-zapad"
+    },
+    {
+      "id": "8ec72902d02d735cccc4",
+      "name": "Timočanin Knjaževac",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-istok",
+      "clubLocality": "Eastern Serbia (FSRIS)",
+      "source": "https://srbijasport.net/league/8659-srpska-liga-istok"
+    },
+    {
+      "id": "905d99c6ff80069cc293",
+      "name": "Bežanija Beograd",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-beograd",
+      "clubLocality": "Beograd",
+      "source": "https://srbijasport.net/league/8682-srpska-liga-beograd"
+    },
+    {
+      "id": "96f660a413055a3e965d",
+      "name": "Index Novi Sad",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-vojvodina",
+      "clubLocality": "Vojvodina (FSV)",
+      "source": "https://srbijasport.net/league/8669-srpska-liga-vojvodina"
+    },
+    {
+      "id": "97daf158a407191bba61",
+      "name": "Rudar 2016 Aleksinački Rudnik",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-istok",
+      "clubLocality": "Eastern Serbia (FSRIS)",
+      "source": "https://srbijasport.net/league/8093-srpska-liga-istok"
+    },
+    {
+      "id": "99835ad32f6b65916a1d",
+      "name": "Malošište Malošište",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-istok",
+      "clubLocality": "Eastern Serbia (FSRIS)",
+      "source": "https://srbijasport.net/league/8659-srpska-liga-istok"
+    },
+    {
+      "id": "9efae45367fb1d725b02",
+      "name": "Inđija Inđija",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-vojvodina",
+      "clubLocality": "Vojvodina (FSV)",
+      "source": "https://srbijasport.net/league/8061-srpska-liga-vojvodina"
+    },
+    {
+      "id": "9f09d44ca7143f57a0a0",
+      "name": "Dunav Prahovo",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-istok",
+      "clubLocality": "Eastern Serbia (FSRIS)",
+      "source": "https://srbijasport.net/league/8093-srpska-liga-istok"
+    },
+    {
+      "id": "a130af6095e6babac289",
+      "name": "Takovo Gornji Milanovac",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-zapad",
+      "clubLocality": "Western Serbia (FSRZS)",
+      "source": "https://srbijasport.net/league/8053-srpska-liga-zapad"
+    },
+    {
+      "id": "a7106e334cefc804898c",
+      "name": "Metalac Gornji Milanovac",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-zapad",
+      "clubLocality": "Western Serbia (FSRZS)",
+      "source": "https://srbijasport.net/league/8053-srpska-liga-zapad"
+    },
+    {
+      "id": "a7ad96574d0a00e090c4",
+      "name": "Zlatibor Čajetina",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-zapad",
+      "clubLocality": "Western Serbia (FSRZS)",
+      "source": "https://srbijasport.net/league/8053-srpska-liga-zapad"
+    },
+    {
+      "id": "abb21bc69bd6612ed676",
+      "name": "Đerdap Golubac",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-zapad",
+      "clubLocality": "Western Serbia (FSRZS)",
+      "source": "https://srbijasport.net/league/8650-srpska-liga-zapad"
+    },
+    {
+      "id": "b2013f61b759aff8002b",
+      "name": "Radnički Obrenovac",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-beograd",
+      "clubLocality": "Beograd",
+      "source": "https://srbijasport.net/league/8682-srpska-liga-beograd"
+    },
+    {
+      "id": "b59dd2e17446d0c16ae9",
+      "name": "Omladinac (NB) Novi Banovci",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-vojvodina",
+      "clubLocality": "Vojvodina (FSV)",
+      "source": "https://srbijasport.net/league/8061-srpska-liga-vojvodina"
+    },
+    {
+      "id": "b60ebf00fdc4c3b87127",
+      "name": "Mladi radnik 1940 Radinac",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-zapad",
+      "clubLocality": "Western Serbia (FSRZS)",
+      "source": "https://srbijasport.net/league/8053-srpska-liga-zapad"
+    },
+    {
+      "id": "bd2e1a8a845d740361e8",
+      "name": "Železničar Lajkovac",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-zapad",
+      "clubLocality": "Western Serbia (FSRZS)",
+      "source": "https://srbijasport.net/league/8650-srpska-liga-zapad"
+    },
+    {
+      "id": "bdd5fd3d4fd9a7799e67",
+      "name": "Brodarac Novi Beograd",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-beograd",
+      "clubLocality": "Beograd",
+      "source": "https://srbijasport.net/league/8152-srpska-liga-beograd"
+    },
+    {
+      "id": "bef8c49ad8619a9b119d",
+      "name": "Železničar Inđija",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-vojvodina",
+      "clubLocality": "Vojvodina (FSV)",
+      "source": "https://srbijasport.net/league/8061-srpska-liga-vojvodina"
+    },
+    {
+      "id": "c13eab177aea8f77dfa2",
+      "name": "OFK Bačka Bačka Palanka",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-vojvodina",
+      "clubLocality": "Vojvodina (FSV)",
+      "source": "https://srbijasport.net/league/8061-srpska-liga-vojvodina"
+    },
+    {
+      "id": "c3265a18573c2566c4f6",
+      "name": "Veternik Veternik",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-vojvodina",
+      "clubLocality": "Vojvodina (FSV)",
+      "source": "https://srbijasport.net/league/8061-srpska-liga-vojvodina"
+    },
+    {
+      "id": "c454546f85cfbd18cc6d",
+      "name": "GFK Jagodina Jagodina",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-istok",
+      "clubLocality": "Eastern Serbia (FSRIS)",
+      "source": "https://srbijasport.net/league/8093-srpska-liga-istok"
+    },
+    {
+      "id": "c60f2ff0db7d8c5b6558",
+      "name": "OFK Sinđelić Niš",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-istok",
+      "clubLocality": "Eastern Serbia (FSRIS)",
+      "source": "https://srbijasport.net/league/8093-srpska-liga-istok"
+    },
+    {
+      "id": "c71fff4e77d6026cd594",
+      "name": "Bor 1919 Bor",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-istok",
+      "clubLocality": "Eastern Serbia (FSRIS)",
+      "source": "https://srbijasport.net/league/8093-srpska-liga-istok"
+    },
+    {
+      "id": "c8a23de9d18ecfc9286a",
+      "name": "OFK Mladost APA Apatin",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-vojvodina",
+      "clubLocality": "Vojvodina (FSV)",
+      "source": "https://srbijasport.net/league/8669-srpska-liga-vojvodina"
+    },
+    {
+      "id": "cde95f1c2efbc8701356",
+      "name": "Polimlje Prijepolje",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-zapad",
+      "clubLocality": "Western Serbia (FSRZS)",
+      "source": "https://srbijasport.net/league/8053-srpska-liga-zapad"
+    },
+    {
+      "id": "d0381ede326b2512e0cd",
+      "name": "Sloga Čonoplja",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-vojvodina",
+      "clubLocality": "Vojvodina (FSV)",
+      "source": "https://srbijasport.net/league/8669-srpska-liga-vojvodina"
+    },
+    {
+      "id": "de2db3ced1aba8b3fc79",
+      "name": "Ušće Novi Beograd Novi Beograd",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-beograd",
+      "clubLocality": "Beograd",
+      "source": "https://srbijasport.net/league/8682-srpska-liga-beograd"
+    },
+    {
+      "id": "df2512fd1dcd3c1e9143",
+      "name": "Trayal Kruševac",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-istok",
+      "clubLocality": "Eastern Serbia (FSRIS)",
+      "source": "https://srbijasport.net/league/8659-srpska-liga-istok"
+    },
+    {
+      "id": "e2bd6df3a3a8690fd3c1",
+      "name": "Trstenik PPT Trstenik",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-istok",
+      "clubLocality": "Eastern Serbia (FSRIS)",
+      "source": "https://srbijasport.net/league/8093-srpska-liga-istok"
+    },
+    {
+      "id": "e31c3f776b500abfdbee",
+      "name": "Omladinac (Z) Zablaće",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-zapad",
+      "clubLocality": "Western Serbia (FSRZS)",
+      "source": "https://srbijasport.net/league/8053-srpska-liga-zapad"
+    },
+    {
+      "id": "e54887cff4c26f08ea02",
+      "name": "Radnički (O) Obrenovac",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-beograd",
+      "clubLocality": "Beograd",
+      "source": "https://srbijasport.net/league/8152-srpska-liga-beograd"
+    },
+    {
+      "id": "e713928ace41beafd6c3",
+      "name": "Sloga (Č) Čonoplja",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-vojvodina",
+      "clubLocality": "Vojvodina (FSV)",
+      "source": "https://srbijasport.net/league/8061-srpska-liga-vojvodina"
+    },
+    {
+      "id": "e75ebed781331b297ffc",
+      "name": "Budućnost Krušik 2014 Valjevo",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-zapad",
+      "clubLocality": "Western Serbia (FSRZS)",
+      "source": "https://srbijasport.net/league/8053-srpska-liga-zapad"
+    },
+    {
+      "id": "e9a658a46cc70e75e3f4",
+      "name": "Železničar (L) Lajkovac",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-zapad",
+      "clubLocality": "Western Serbia (FSRZS)",
+      "source": "https://srbijasport.net/league/8053-srpska-liga-zapad"
+    },
+    {
+      "id": "eb5a1a83cf90cd58f29c",
+      "name": "Mladost (O) Omoljica",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-vojvodina",
+      "clubLocality": "Vojvodina (FSV)",
+      "source": "https://srbijasport.net/league/8061-srpska-liga-vojvodina"
+    },
+    {
+      "id": "ed233e22fdfc2e305f08",
+      "name": "GSP Polet Dorćol Beograd",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-beograd",
+      "clubLocality": "Beograd",
+      "source": "https://srbijasport.net/league/8152-srpska-liga-beograd"
+    },
+    {
+      "id": "f75b05600c1ff799e168",
+      "name": "GFK Sloboda Užice",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-zapad",
+      "clubLocality": "Western Serbia (FSRZS)",
+      "source": "https://srbijasport.net/league/8053-srpska-liga-zapad"
+    },
+    {
+      "id": "f92da7a691df29347d47",
+      "name": "Jedinstvo (P) Paraćin",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-istok",
+      "clubLocality": "Eastern Serbia (FSRIS)",
+      "source": "https://srbijasport.net/league/8093-srpska-liga-istok"
+    },
+    {
+      "id": "fb10f2eb2ccb472725c4",
+      "name": "Naftagas Elemir",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-vojvodina",
+      "clubLocality": "Vojvodina (FSV)",
+      "source": "https://srbijasport.net/league/8061-srpska-liga-vojvodina"
+    },
+    {
+      "id": "ff48053ea85f65a0e2d8",
+      "name": "Radnički (P) Pirot",
+      "association": "SRB",
+      "region": "SRB.3.srpska-liga-istok",
+      "clubLocality": "Eastern Serbia (FSRIS)",
+      "source": "https://srbijasport.net/league/8093-srpska-liga-istok"
+    }
+  ]
+}
