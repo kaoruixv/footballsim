@@ -69,9 +69,16 @@ function professional(cal:Calendar,leagues:Map<string,Edition>,fields:Map<string
   const candidates=groups.map((e,i)=>e.table!.slice(0,i===0?-2:5).filter(r=>licensed[i]!.includes(r.club)&&eligible(cal,e,r.club,'BEL.2',fields)&&fields.get(e.competition)!.includes(r.club)).map(r=>r.club))
   const up:Move[]=[]
   for(let i=0;i<2;i++)if(candidates[i].length)up.push({club:candidates[i].shift()!,from:wings[i],to:'BEL.2',kind:'promotion'})
-  // A missed wing can offer the other licensed candidate, subject to its
-  // own ranking limit; if fewer than two are licensed retain the field.
-  if(up.length===1){const available=candidates.findIndex(ids=>ids.length>0);if(available>=0)up.push({club:candidates[available][0],from:wings[available],to:'BEL.2',kind:'promotion'})}
+  // A missed wing may offer a second eligible entrant, but that optional
+  // allocation is an administrative decision, not an automatic sporting right.
+  if(up.length===1){
+    const available=candidates.findIndex(ids=>ids.length>0)
+    if(available>=0){
+      const club=candidates[available][0],e=groups[available]
+      if(cal.regulation(e.competition,e.season)?.promotionAdmissions?.includes(club))
+        up.push({club,from:wings[available],to:'BEL.2',kind:'promotion'})
+    }
+  }
   const down=upper.table.slice(-2).map(r=>r.club)
   if(up.length!==2||down.some(id=>!fields.get('BEL.2')?.includes(id)||!wingOf(cal,id)))return
   return [...up,...down.map(club=>({club,from:'BEL.2',to:wingOf(cal,club)!,kind:'relegation' as const}))]
@@ -117,6 +124,13 @@ export function belgiumExchange(cal:Calendar,leagues:Map<string,Edition>,fields:
   const groups=wings.map(code=>leagues.get(code))
   if(groups.some(e=>!e?.complete||!e.table||cal.input.settings[e.competition]==='database-only'))return
   if(groups.some(e=>e!.season<'2026-27'))return
+  // The administrative refusal/non-registration paths may change the number
+  // and order of relegations. Neither sporting exchange can decide them.
+  const boundary=['BEL.2',...wings,...Object.values(poolsByWing).flat()]
+  if(boundary.some(code=>cal.regulation(code,groups[0]!.season)?.forceDown?.length)){
+    for(const e of groups)warning(e!,'Belgian boundary exchange held: administrative relegation requires a confirmed allocation.')
+    return
+  }
   const pro=professional(cal,leagues,fields)
   const projected=pro&&wings.map(wing=>lower(cal,leagues,fields,wing,pro))
   if(pro&&projected?.every(moves=>moves!==undefined)&&applyMoves(leagues,fields,sizes,[...pro,...projected.flatMap(m=>m!)])){

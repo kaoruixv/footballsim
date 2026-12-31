@@ -55,7 +55,25 @@ try {
       for(const code of wings)for(const move of at(licensed,code,2026).movements)assert(memberships(at(licensed,move.target,2027)).includes(move.club))
       const next=Object.keys(settings).flatMap(code=>memberships(at(licensed,code,2027)));assert.equal(new Set(next).size,next.length)
       clubEngine.validate(JSON.parse(JSON.stringify(licensed)),start,settings)
+      // The cross-wing second place is discretionary, even when a ranked
+      // candidate holds a professional licence; require an explicit nomination.
+      const singleWing={...regulations,[wings[1]+'/2026-27']:{promotionLicensed:[]}}
+      const ffaRanked=memberships(ffa).slice(0,-2).filter(id=>singleWing[wings[0]+'/2026-27'].promotionLicensed.includes(id))
+      assert(ffaRanked.length>=2)
+      const scenario=regulations=>apply(create(packs,17,settings,{...options,regulations,regions}),{type:'advance',through:'2027-07-01'})
+      const proMoves=state=>wings.flatMap(c=>at(state,c,2026).movements.filter(m=>m.kind==='promotion'&&m.target==='BEL.2'))
+      assert.equal(proMoves(scenario(singleWing)).length,0)
+      const extra=scenario({...singleWing,[wings[0]+'/2026-27']:{...singleWing[wings[0]+'/2026-27'],promotionAdmissions:[ffaRanked[1]]}})
+      assert.deepEqual(proMoves(extra).map(m=>m.club),ffaRanked.slice(0,2))
+      // An unrelated nomination cannot authorize the actual next candidate.
+      assert.equal(proMoves(scenario({...singleWing,[wings[0]+'/2026-27']:{...singleWing[wings[0]+'/2026-27'],promotionAdmissions:[ffaRanked[0]]}})).length,0)
+      // Administrative relegation needs a different allocation, and must
+      // never be silently treated as the ordinary bottom-of-table exchange.
+      const forced=scenario({...regulations,[wings[0]+'/2026-27']:{...regulations[wings[0]+'/2026-27'],forceDown:[ffaRanked[0]]}})
+      assert.equal(proMoves(forced).length,0)
+      for(const c of [...wings,...pool])assert.equal(at(forced,c,2026).movements.length,0)
+      assert(at(forced,wings[0],2026).warnings?.some(w=>w.includes('administrative relegation')))
     }
-    console.log('PASS Belgium',start,'FFA split, VV schedule, candidate-only pools, default licence hold, deterministic replay'+(start==='2026-07-01'?', explicit reciprocal admission':' and historical opening deferral'))
+    console.log('PASS Belgium',start,'FFA split, VV schedule, candidate-only pools, default licence hold, deterministic replay'+(start==='2026-07-01'?', explicit reciprocal admission, discretionary nomination and administrative hold':' and historical opening deferral'))
   }
 } finally { await server.close() }
