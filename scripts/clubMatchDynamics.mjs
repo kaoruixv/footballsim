@@ -9,7 +9,7 @@ try{
   const {currentScoringPolicy,experimentalScoringPolicy}=await load('match')
   const experimental=process.argv.includes('--experimental')
   const {Availability,cautionBan,openingGames}=await load('availability')
-  const {confidenceAfter,moraleAt,isRivalry}=await load('confidence')
+  const {confidenceAfter,moraleAt,isRivalry,rivalryWeight,namedRivalry}=await load('confidence')
   const {startingPlan,clubStyle,styles}=await load('styles')
   const {clubHistory}=await load('coaching')
   const {ClubDatabase}=await server.ssrLoadModule('/src/club/database.ts')
@@ -77,6 +77,33 @@ try{
   assert(Object.hasOwn(styles,clubStyle(f.home)))
   assert(isRivalry('86a9ae95ecb537448aa5','7675657a08058bfbef22'))
   assert(!isRivalry(f.home,'unknown'))
+  const {localDerby,clubLocality}=await load('locality')
+  const london=['86a9ae95ecb537448aa5','7675657a08058bfbef22','4c439c8242df8f29eaae']
+  for(const id of london)assert.deepEqual(clubLocality(id),{association:'ENG',city:'London',region:'Greater London',regionKind:'administrative'})
+  for(let i=0;i<london.length;i++)for(let j=i+1;j<london.length;j++)assert.equal(localDerby(london[i],london[j]),'London')
+  assert.equal(localDerby(london[0],london[0]),undefined)
+  assert.equal(localDerby(london[0],'6423c1eec3495378ca02'),undefined)
+  assert.equal(localDerby('b1f24496de7bb39c9391','caeec4f670606fbedc86'),undefined) // Madrid and Leganés: same region, separate cities
+  assert.equal(rivalryWeight(london[0],london[1]),1.5)
+  assert.equal(rivalryWeight(london[0],london[2]),1)
+  assert.equal(rivalryWeight(london[0],london[2],'city-derby-v1'),1.2)
+  assert.equal(rivalryWeight(london[0],london[1],'city-derby-v1'),1.5)
+  assert(Math.abs(confidenceAfter(0,1,.5,1,0,1.2).value-7.2)<1e-9)
+  for(const [a,b,weight] of [
+    ['8d0ca8006c9e726e1aa0','fe95931df8baa37c6ee1',1.5], // Dortmund–Schalke
+    ['6029254832ad22dcaefd','e12c35213950dcf6b6f1',1.3], // Stuttgart–Freiburg
+    ['7b0b7343f1da7bd215fd','81ad3af242bfb23d4505',1.5], // AFC Wimbledon–MK Dons
+  ]){
+    assert(namedRivalry(a,b)?.label)
+    assert.equal(rivalryWeight(a,b),1) // legacy save unaffected
+    assert.equal(rivalryWeight(a,b,'city-derby-v1'),weight)
+    assert.equal(rivalryWeight(b,a,'city-derby-v1'),weight)
+  }
+  // The new policy is also replay deterministic across advances.
+  const derbyInitial=create(packs,1404,settings,{...options,rivalryPolicy:'city-derby-v1'})
+  const derbyEnd=apply(derbyInitial,{type:'advance',through:'2026-10-31'})
+  assert.deepEqual(derbyEnd,apply(JSON.parse(JSON.stringify(apply(derbyInitial,{type:'advance',through:'2026-09-18'}))),{type:'advance',through:'2026-10-31'}))
+
   const first=confidenceAfter(0,1,.5,1)
   assert.equal(moraleAt(first,15),3)
   assert.equal(confidenceAfter(0,1,.5,1,0,true).value,9)
@@ -101,7 +128,9 @@ try{
   const {projectionJob}=await server.ssrLoadModule('/src/club/projectionJob.ts')
   const preview=saves.create('Roster upgrade',start,packs.filter(p=>p.competition==='ENG.1'),
     {'ENG.1':'background'},1404,saves.currentEloPolicy,undefined,undefined,experimental)
+  assert.equal(preview.rivalryPolicy,'city-derby-v1')
   const begun=saves.change(preview,{type:'begin',realRosters:{}})
+  assert.equal(begun.snapshot.simulation.state.options.rivalryPolicy,'city-derby-v1')
   const teamOnly=saves.change(begun,command)
   const snapshot=t=>t.snapshot.simulation.state
   const upgraded=saves.change(teamOnly,{type:'level',competition:'ENG.1',level:'detailed',rosters})

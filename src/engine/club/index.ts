@@ -95,7 +95,8 @@ export function versionFor(options: Options) {
     (options.eloPolicy==='half-year-v8'||options.eloPolicy==='half-year-v9'),'Unsupported reserve policy')
   check(options.registryPolicy===undefined||['registry-v1','registry-v2'].includes(options.registryPolicy)&&options.domesticVersion===defaultDomesticVersion,'Invalid competition registry policy')
   check(options.geographyPolicy===undefined||['geography-v1','geography-v2'].includes(options.geographyPolicy)&&options.domesticPolicy==='selective-v9','Invalid geography policy')
-  const suffix=[options.russianCupDraw,options.geographyPolicy,options.globalPolicy,options.russiaAccess,options.scoringPolicy,options.domesticPolicy,options.reservePolicy,options.uefaPolicy,options.qualificationPolicy,options.substitutionPolicy,options.eligibilityPolicy,formationPolicy,options.suspensionPolicy,options.registryPolicy].filter(Boolean).map(s=>'-'+s).join('')
+  check(options.rivalryPolicy===undefined||options.rivalryPolicy==='city-derby-v1'&&usesMatchDynamics(options.scoringPolicy),'Invalid city derby policy')
+  const suffix=[options.russianCupDraw,options.geographyPolicy,options.rivalryPolicy,options.globalPolicy,options.russiaAccess,options.scoringPolicy,options.domesticPolicy,options.reservePolicy,options.uefaPolicy,options.qualificationPolicy,options.substitutionPolicy,options.eligibilityPolicy,formationPolicy,options.suspensionPolicy,options.registryPolicy].filter(Boolean).map(s=>'-'+s).join('')
   if(options.substitutionPolicy)check(options.domesticVersion===defaultDomesticVersion&&options.realRosters!==undefined&&options.naturalPositions===true,'Substitution policy requires strict real rosters')
   if(options.realRosters!==undefined){
     check(options.domesticVersion===defaultDomesticVersion,'Real rosters require the current domestic engine')

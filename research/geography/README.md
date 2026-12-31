@@ -67,3 +67,26 @@ Rebuild/check with `python3 research/geography/build_east.py --check`,
 `python3 scripts/importRegionalProfiles.py --check`, and
 `python3 research/geography/uefa_coverage.py --check`. Run
 `node scripts/clubGeography.mjs` and `node scripts/clubEast161.mjs`.
+
+## City derbies and named rivalries
+
+New current-Elo saves pin `city-derby-v1` alongside geography. The
+stable-ID locality index separates club city from venue location,
+administrative regions, regional federations and approximate travel areas.
+Only reviewed city aliases and district labels are merged. Same-city first
+teams in the same UEFA association automatically qualify as local derbies;
+a common region alone does not establish rivalry. Reserve/academy sides
+and displaced clubs with unresolved current bases are excluded from automatic
+inference.
+
+The original six explicit pairs retain their 1.5× post-result morale
+response. New saves use 1.2× for inferred city derbies, 1.3× for sourced
+regional derbies, and 1.5× for established named rivalries, once per match.
+26 additional named pairs are sourced separately, supporting multiple
+rivals per club. No base Elo, historical result or legacy-save changes.
+See `derby-city-evidence.json` and `derby-rivalry-evidence.json` for sources.
+1,575 UEFA club cities and 1,243 region/area records; missing cities stay unknown.
+
+Rebuild/check using `python3 research/geography/build_localities.py --check`,
+`python3 research/geography/build_rivalries.py --check` and
+`node scripts/clubMatchDynamics.mjs` (also `--experimental`).

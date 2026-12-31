@@ -120,6 +120,7 @@ export type Options = MatchOptions & {
   globalPolicy?: 'global-v1'
   fixturePolicy?: 'future-template-v1'
   geographyPolicy?: 'geography-v1'|'geography-v2'
+  rivalryPolicy?: 'city-derby-v1'
   reservePolicy?: 'reserves-v1' | 'reserves-v2'
   russianCupDraw?: 'opening-field-v1'
   russiaAccess?: 'from-2027-v1'

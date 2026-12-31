@@ -1,0 +1,264 @@
+{
+  "pairs": [
+    {
+      "clubs": [
+        "b77bf985714e67d08fb4",
+        "ceff73f466a65f331460"
+      ],
+      "association": "ENG",
+      "label": "Crystal Palace–Brighton rivalry",
+      "kind": "rivalry",
+      "source": "https://www.premierleague.com/en/news/4457468/the-crystal-palace-v-brighton-rivalry-explained"
+    },
+    {
+      "clubs": [
+        "19cc87c0bc9845cab77b",
+        "97b559a0a85f9d8dce76"
+      ],
+      "association": "ENG",
+      "label": "East Anglian derby",
+      "kind": "rivalry",
+      "source": "https://www.efl.com/news/2025/october/05/ipswich-town-claim-first-east-anglian-derby-win-in-16-years/"
+    },
+    {
+      "clubs": [
+        "7b0b7343f1da7bd215fd",
+        "81ad3af242bfb23d4505"
+      ],
+      "association": "ENG",
+      "label": "MK Dons–AFC Wimbledon rivalry",
+      "kind": "rivalry",
+      "source": "https://www.fourfourtwo.com/features/why-is-mk-dons-vs-afc-wimbledon-a-rivalry"
+    },
+    {
+      "clubs": [
+        "43490ce67075bb9ba7c0",
+        "ec6ca3cc8846aba293c5"
+      ],
+      "association": "ENG",
+      "label": "North-West derby",
+      "kind": "rivalry",
+      "source": "https://www.premierleague.com/en/news/3092740"
+    },
+    {
+      "clubs": [
+        "43490ce67075bb9ba7c0",
+        "9136b1e2feacc7ad4298"
+      ],
+      "association": "ENG",
+      "label": "Roses rivalry",
+      "kind": "rivalry",
+      "source": "https://www.premierleague.com/en/news/4526127/how-to-watch-and-follow-leeds-v-united"
+    },
+    {
+      "clubs": [
+        "d0af147ea82d9a5f9442",
+        "a961ae49e9d0857ad238"
+      ],
+      "association": "ENG",
+      "label": "Second City derby",
+      "kind": "rivalry",
+      "source": "https://www.avfc.co.uk/news/2025/december/12/feature-aston-villa-advent-calendar--hitzlsperger-s-stunner-in-second-city-derby/"
+    },
+    {
+      "clubs": [
+        "53b843b279e3dd2207cd",
+        "94ba13589eaefe7957f6"
+      ],
+      "association": "ENG",
+      "label": "South Coast derby",
+      "kind": "rivalry",
+      "source": "https://www.southamptonfc.com/en/news/article/ticket-and-travel-information-portsmouth-a"
+    },
+    {
+      "clubs": [
+        "357d49f61aea78290e30",
+        "68d17c4fe6a9b8a3d3a0"
+      ],
+      "association": "ENG",
+      "label": "Tyne-Wear derby",
+      "kind": "rivalry",
+      "source": "https://www.premierleague.com/en/news/637518"
+    },
+    {
+      "clubs": [
+        "3440edbc8bfa201e1d17",
+        "3684f39506774935461a"
+      ],
+      "association": "ESP",
+      "label": "Basque derby",
+      "kind": "rivalry",
+      "source": "https://www.laliga.com/en-ES/partidazos/el-derbi-vasco"
+    },
+    {
+      "clubs": [
+        "366e1f7e040a459e874c",
+        "528751c4aefa7f152fbf"
+      ],
+      "association": "ESP",
+      "label": "El Gran Derbi",
+      "kind": "rivalry",
+      "source": "https://www.laliga.com/en-US/partidazos/el-gran-derbi"
+    },
+    {
+      "clubs": [
+        "6a675cadeaa74c5b9d8f",
+        "b1f24496de7bb39c9391"
+      ],
+      "association": "ESP",
+      "label": "Madrid derby",
+      "kind": "rivalry",
+      "source": "https://www.laliga.com/en-ES/partidazos/el-derbi-de-madrid"
+    },
+    {
+      "clubs": [
+        "389636ac4c7a980f31c9",
+        "67a5e6f196071719a0c3"
+      ],
+      "association": "FRA",
+      "label": "Derby du Nord",
+      "kind": "rivalry",
+      "source": "https://ligue1.com/en/articles/l1_article_1159-"
+    },
+    {
+      "clubs": [
+        "0b5ed03770a7f7891730",
+        "d05bc3d47faf1b4ec2a8"
+      ],
+      "association": "FRA",
+      "label": "Le Classique",
+      "kind": "rivalry",
+      "source": "https://ligue1.com/en/articles/l1_article_3282-"
+    },
+    {
+      "clubs": [
+        "c6f91c1aca9f0c87453e",
+        "e425c0011f16a0b04e7b"
+      ],
+      "association": "FRA",
+      "label": "Rhône derby",
+      "kind": "rivalry",
+      "source": "https://ligue1.com/en/articles/l1_article_1216-history-lyon-vs-saint-etienne-le-derby"
+    },
+    {
+      "clubs": [
+        "6029254832ad22dcaefd",
+        "e12c35213950dcf6b6f1"
+      ],
+      "association": "GER",
+      "label": "Baden-Württemberg derby",
+      "kind": "regional-derby",
+      "source": "https://www.bundesliga.com/en/bundesliga/matchday/2024-2025/18/vfb-stuttgart-vs-sport-club-freiburg/liveticker"
+    },
+    {
+      "clubs": [
+        "51b9a4912ab370462d1e",
+        "b23b818032e4ca0e2d58"
+      ],
+      "association": "GER",
+      "label": "Nordderby",
+      "kind": "rivalry",
+      "source": "https://www.bundesliga.com/en/bundesliga/news/hamburg-werder-bremen-a-history-of-the-nordderby-north-germany-19024/"
+    },
+    {
+      "clubs": [
+        "8d0ca8006c9e726e1aa0",
+        "fe95931df8baa37c6ee1"
+      ],
+      "association": "GER",
+      "label": "Revierderby",
+      "kind": "rivalry",
+      "source": "https://www.bundesliga.com/en/bundesliga/news/biggest-soccer-derbies-in-germany-klassiker-revierderby-oldest-rivalries-7578"
+    },
+    {
+      "clubs": [
+        "4ba15ccc1fb9f66f6de6",
+        "dad44d4f652343a6c27a"
+      ],
+      "association": "GER",
+      "label": "Rhine derby",
+      "kind": "rivalry",
+      "source": "https://www.bundesliga.com/en/bundesliga/news/biggest-soccer-derbies-in-germany-klassiker-revierderby-oldest-rivalries-7578"
+    },
+    {
+      "clubs": [
+        "074db183ea3f352bdc58",
+        "bfbd1dde8e9b89dbe4e9"
+      ],
+      "association": "ITA",
+      "label": "Derby della Madonnina",
+      "kind": "rivalry",
+      "source": "https://www.uefa.com/uefachampionsleague/news/0281-17fb55ee71c2-acd455bd50a8-1000--milan-0-2-inter-early-goals-from-dzeko-and-mkhitaryan-give-i/"
+    },
+    {
+      "clubs": [
+        "8d1c3ee898562cf9951f",
+        "bfbd1dde8e9b89dbe4e9"
+      ],
+      "association": "ITA",
+      "label": "Derby d’Italia",
+      "kind": "rivalry",
+      "source": "https://www.legaseriea.it/serie-a/news/inter-juventus-2025-2026-formazioni-risultato"
+    },
+    {
+      "clubs": [
+        "ae05faf07addc09aacc0",
+        "ea852021eb9961f0e8ae"
+      ],
+      "association": "NED",
+      "label": "De Klassieker",
+      "kind": "rivalry",
+      "source": "https://vereniging.ajax.nl/nieuwsupdate-vereniging/erfgoed-de-klassieker"
+    },
+    {
+      "clubs": [
+        "0ecd25967084797ed0a1",
+        "b6c32cbf4dc3c3f78ded"
+      ],
+      "association": "POR",
+      "label": "Minho derby",
+      "kind": "regional-derby",
+      "source": "https://www.ligaportugal.pt/noticias/23979/derbi-do-minho-termina-em-igualdade"
+    },
+    {
+      "clubs": [
+        "20f8b685d257fc58bcc5",
+        "f35c785288b0e331cbf2"
+      ],
+      "association": "POR",
+      "label": "O Clássico",
+      "kind": "rivalry",
+      "source": "https://www.uefa.com/news-media/news/0220-0e906b50025d-46c52645001b-1000--snap-shot-when-benfica-beat-mourinho-s-porto/"
+    },
+    {
+      "clubs": [
+        "ae9a80fdf57f07cdcbce",
+        "e795571cd7529da64387"
+      ],
+      "association": "SRB",
+      "label": "Eternal derby",
+      "kind": "rivalry",
+      "source": "https://www.uefa.com/news-media/news/01ca-0f84cfb12767-885c448d8974-1000--new-backdrop-for-belgrade-derby/"
+    },
+    {
+      "clubs": [
+        "e68b95fd7e80cb4e49f9",
+        "fd70402c70bd593edf39"
+      ],
+      "association": "TUR",
+      "label": "Intercontinental derby",
+      "kind": "rivalry",
+      "source": "https://www.uefa.com/uefaeuropaleague/news/01d7-0e711c3aaef3-62b222190006-1000--football-in-istanbul/"
+    },
+    {
+      "clubs": [
+        "0d978681194cf1812f53",
+        "1cf30e23161dd70a4047"
+      ],
+      "association": "WAL",
+      "label": "South Wales derby",
+      "kind": "rivalry",
+      "source": "https://www.efl.com/news/2026/november/29/sky-bet-championship--convincing-derby-day-victory-for-swans/"
+    }
+  ]
+}

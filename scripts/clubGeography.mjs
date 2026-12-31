@@ -3,6 +3,8 @@ import {readFileSync} from 'node:fs'
 import {execFileSync} from 'node:child_process'
 execFileSync('python3',['research/geography/build_east.py','--check'],{stdio:'inherit'})
 execFileSync('python3',['research/geography/uefa_coverage.py','--check'],{stdio:'inherit'})
+execFileSync('python3',['research/geography/build_localities.py','--check'],{stdio:'inherit'})
+execFileSync('python3',['research/geography/build_rivalries.py','--check'],{stdio:'inherit'})
 import {createServer} from 'vite'
 const server=await createServer({optimizeDeps:{noDiscovery:true},server:{middlewareMode:true,hmr:false,ws:false},appType:'custom'})
 try{

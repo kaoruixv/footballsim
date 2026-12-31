@@ -2,11 +2,11 @@
   "scope": "UEFA runtime profiles; ground references do not establish federation affiliation",
   "totals": {
     "clubs": 4561,
-    "clubLocality": 1559,
+    "clubLocality": 1575,
     "groundLocationReference": 2568,
-    "anyLocationEvidence": 3428,
+    "anyLocationEvidence": 3431,
     "allocationAreaOrPoint": 1446,
-    "missingLocationEvidence": 1133
+    "missingLocationEvidence": 1130
   },
   "associations": {
     "ALB": {
@@ -51,11 +51,11 @@
     },
     "BEL": {
       "clubs": 41,
-      "clubLocality": 27,
+      "clubLocality": 28,
       "groundLocationReference": 13,
-      "anyLocationEvidence": 37,
+      "anyLocationEvidence": 38,
       "allocationAreaOrPoint": 0,
-      "missingLocationEvidence": 4
+      "missingLocationEvidence": 3
     },
     "BIH": {
       "clubs": 127,
@@ -123,11 +123,11 @@
     },
     "ESP": {
       "clubs": 237,
-      "clubLocality": 61,
+      "clubLocality": 66,
       "groundLocationReference": 150,
-      "anyLocationEvidence": 169,
+      "anyLocationEvidence": 170,
       "allocationAreaOrPoint": 0,
-      "missingLocationEvidence": 68
+      "missingLocationEvidence": 67
     },
     "EST": {
       "clubs": 73,
@@ -147,7 +147,7 @@
     },
     "FRA": {
       "clubs": 102,
-      "clubLocality": 57,
+      "clubLocality": 58,
       "groundLocationReference": 46,
       "anyLocationEvidence": 66,
       "allocationAreaOrPoint": 0,
@@ -171,7 +171,7 @@
     },
     "GER": {
       "clubs": 195,
-      "clubLocality": 86,
+      "clubLocality": 93,
       "groundLocationReference": 190,
       "anyLocationEvidence": 192,
       "allocationAreaOrPoint": 195,
@@ -227,7 +227,7 @@
     },
     "ITA": {
       "clubs": 262,
-      "clubLocality": 113,
+      "clubLocality": 114,
       "groundLocationReference": 134,
       "anyLocationEvidence": 146,
       "allocationAreaOrPoint": 262,
@@ -371,11 +371,11 @@
     },
     "SCO": {
       "clubs": 94,
-      "clubLocality": 46,
+      "clubLocality": 47,
       "groundLocationReference": 10,
-      "anyLocationEvidence": 56,
+      "anyLocationEvidence": 57,
       "allocationAreaOrPoint": 0,
-      "missingLocationEvidence": 38
+      "missingLocationEvidence": 37
     },
     "SMR": {
       "clubs": 16,

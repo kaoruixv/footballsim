@@ -4,7 +4,7 @@ import {compactFixture,shouldCompact} from './lightweight'
 import type {ReportProgress} from '../../club/timelineProgress'
 import {congestionContribution} from '../matchDynamics'
 import {Availability,openingGames} from './availability'
-import {moraleAt,confidenceAfter,isRivalry,type Confidence} from './confidence'
+import {moraleAt,confidenceAfter,rivalryWeight,type Confidence} from './confidence'
 import {fixtureRating,ratingExpectation,ratingLookup,ratedClubs} from './seasonalElo'
 import {playedMinutes,strength,homeEdge,competitionRates,usesMatchDynamics,experimentalScoringPolicy,check,playMatch} from './match'
 import {matchKey} from './calendar'
@@ -219,7 +219,7 @@ export function playLeagueFixtures(state:State,edition:Edition,fixtures:Fixture[
 
 // The live reader and kickoff replay use the same event, even when a
 // lightweight fixture carries no visible report or kickoff snapshot.
-function afterResult(last:Confidence|undefined,day:number,id:string,f:Fixture,expected:number,derby:boolean,refined:boolean){
+function afterResult(last:Confidence|undefined,day:number,id:string,f:Fixture,expected:number,derby:number,refined:boolean){
   const {hg,ag,kicks}=f.score!
   const sign=f.home===id?1:-1
   return confidenceAfter(moraleAt(last,day),day,expected,sign*(hg-ag),kicks?sign*(kicks[0]-kicks[1]):0,
@@ -241,7 +241,7 @@ function resolveGames(input:Inputs,pending:Map<string,Entry>,keys:string[],cache
     // Explicitly played future fixtures have a smaller set of prior results
     // than a later calendar advance. Rebuild their kickoff context from IDs,
     // never from trusted scores or copied condition snapshots.
-    type Event={key:string;day:number;fixture:Fixture;expected:number;derby:boolean}
+    type Event={key:string;day:number;fixture:Fixture;expected:number;derby:number}
     const events=new Map<string,Event[]>()
     function atKickoff(id:string,key:string,day:number){
       const batch=recorded?.get(key)
@@ -309,7 +309,7 @@ function resolveGames(input:Inputs,pending:Map<string,Entry>,keys:string[],cache
       if(modern&&result.score){
         const expected=ratingExpectation(strength(clubs[f.home]),strength(clubs[f.away]),f.neutral?0:homeEdge(options))
         const score=result.score
-        const derby=isRivalry(f.home,f.away)
+        const derby=rivalryWeight(f.home,f.away,input.options.rivalryPolicy)
         for(const [side,id] of ids.entries()){
           const prediction=side===0?expected:1-expected
           if(refined){
@@ -368,7 +368,7 @@ export function clubHistory(state:State,id:string){
       const home=fixtureRating(state,clubs[f.home],key,f.date)
       const away=fixtureRating(state,clubs[f.away],key,f.date)
       const expected=ratingExpectation(home,away,f.neutral?0:homeEdge(state.options))
-      confidence=afterResult(confidence,day,id,f,id===f.home?expected:1-expected,isRivalry(f.home,f.away),
+      confidence=afterResult(confidence,day,id,f,id===f.home?expected:1-expected,rivalryWeight(f.home,f.away,state.options.rivalryPolicy),
         state.options.scoringPolicy===experimentalScoringPolicy)
     }else if(state.options.coaching?.log[key])loadFixture(form,key,dateDay(f.date),id,f,banService)
     else if(state.options.realRosters===undefined)return

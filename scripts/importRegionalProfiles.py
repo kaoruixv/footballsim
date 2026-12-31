@@ -323,6 +323,16 @@ def add_geography_localities(clubs):
             records.append(dict(location=loc,source=source,referenceLocator=f'research/geography/{filename}#clubs/{id}',
                                 referenceScope='Club locality reference; not a confirmed match venue or licence.'))
 
+def add_derby_city_localities(clubs):
+    for id,row in read(ROOT/'research/geography/derby-city-evidence.json')['clubs'].items():
+        c=clubs[id]
+        assert c['association']==row['association'] and row['source'].startswith('https://')
+        assert label(row['city'])
+        observations=c.setdefault('locationObservations',[])
+        if not any(x['location'].casefold()==row['city'].casefold() for x in observations):
+            observations.append(dict(location=row['city'],source=row['source'],referenceLocator=f'research/geography/derby-city-evidence.json#clubs/{id}',
+                                     referenceScope='Club locality, not a match venue or licence.'))
+
 def main():
     check=sys.argv[1:]==['--check'];assert check or len(sys.argv)==1
     clubs,core,top,review=runtime_clubs()
@@ -347,6 +357,7 @@ def main():
     add_stadium160_next(clubs,review)
     add_stadium160_residual(clubs, review)
     add_geography_localities(clubs)
+    add_derby_city_localities(clubs)
     groups=collections.defaultdict(dict)
     for id,c in sorted(clubs.items()):groups[shard(id)][id]=c
     report=coverage(clubs,core,top,read(PROFILE/'coverage.json'))
