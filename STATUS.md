@@ -1,6 +1,12 @@
 # Current project status (short handoff)
 
-## 1.6.1 American league activation · 2026-12-31
+## 1.6.1 Americas projected openings · 2026-12-31
+
+- Verified payload `04da2a76` on `codex/161-depth-americas`: user-approved rating-based July opening classifications for ARG.2, BRA.3, CHI.2, URU.2 and PER.2; BRA.2 included only as a linked dependency when Série C is playable. Missing pre-anchor scores are used transiently for standings, never saved as historical fixtures, and do not drive player stats or rating/form settlements. New-save pack marker preserves strict replay of older packs. Explicit setup and edition warnings; existing verified COL and ECU data retained.
+- Eligible feeder admissions use existing seeded rating-based ordering, with disclosure. Argentina exchanges and Brazilian 20→24→28 Série C expansion now settle from both anchors. Structural/eligibility gaps (Argentina T3 playable, Peru withdrawn club and Copa Perú route, Mexico/Colombia closed routes) remain unchanged.
+- PASS build/public package, all 16 Americas division-anchor simulations through 2028 incl deterministic split replay and strict old-pack behavior, detailed ARG/BRA projected and strict movement replay, legacy Brazil pool, domestic expansion, movement coverage, South I5, table insights, flexible start dates and temporal calendar. Logs `/tmp/fs161-projection-final/` and `/tmp/fs161-projection-qa/arg-bra-expanded.log`. Integration/full release QA pending; no deployment or merge.
+
+## 1.6.1 American league activation (original strict opening baseline) · 2026-12-31
 
 - Branch `codex/161-depth-americas`, verified code/data `db0a349e` from latest locally verified release repair `cf74d881` (no independent 1.6.1 baseline was available at creation; version bump reserved for integration). Eight playable additions: ARG.2 36/36, BRA.3 20/20, MEX.2 15/16, COL.2 16/16, CHI.2 16/16, URU.2 14/14, ECU.2 12/12, PER.2 17/17. Opening counts use staged IDs; Peru is the explicitly provisional active field after the known withdrawal. No unrelated association expansion.
 - Seven database-only feeder fields, 113 candidates at each anchor: Argentina metro/Federal 15+15, Brazil D 30, Chile 10, Uruguay 16, Ecuador 9, Peru 18. Actual affiliation and sporting winners drive reciprocal movement; legacy pool-only selections unchanged. Brazil January replay C 20→24→28. Mexico has no sporting promotion under verified suspension; Colombia T3 has no professional automatic access. Argentina T3 full play is deferred; two feeder streams are operational.
