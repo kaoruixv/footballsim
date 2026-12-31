@@ -16,7 +16,7 @@ try{
   const {resolveSelection}=await server.ssrLoadModule('/src/club/bridge.ts')
   const {create,apply,clubEngine,defaultDomesticVersion}=await server.ssrLoadModule('/src/engine/club/index.ts')
   const {feederCatalogue}=await server.ssrLoadModule('/src/engine/club/feederCatalogue.ts')
-  const options={domesticVersion:defaultDomesticVersion,domesticPolicy:'selective-v9',eloPolicy:'half-year-v8',eligibilityPolicy:'final-parent-v1',fixturePolicy:'future-template-v1'}
+  const options={domesticVersion:defaultDomesticVersion,domesticPolicy:'selective-v9',eloPolicy:'half-year-v8',eligibilityPolicy:'final-parent-v1',geographyPolicy:'geography-v2',fixturePolicy:'future-template-v1'}
   const db=new ClubDatabase()
   const codes={UKR:['UKR.3.a','UKR.3.b'],TUR:['TUR.3.red','TUR.3.white']}
   for(const start of ['2026-01-01','2026-07-01'])for(const [host,groups] of Object.entries(codes)){

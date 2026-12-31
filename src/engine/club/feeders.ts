@@ -1,5 +1,6 @@
 import {regionalPolicy,membershipPolicy,regionalliga} from './federations'
 import {gammaExchange} from './gamma'
+import {recycleTurkeyRegions} from './geography'
 import {oberliga} from './oberliga'
 import {warning,type Calendar} from './calendar'
 import {reserveTeam} from './reserveRules'
@@ -114,15 +115,20 @@ export function settleFeeders(cal:Calendar,leagues:Map<string,Edition>,fields:Ma
       e.feederDecision={from:'TUR.4',relegated,admitted:[]}
       return {e,current,relegated,admitted,count}
     })
-    if(changes.every(c=>c.relegated.length===c.count&&c.admitted.length===c.count))for(const {e,current,relegated,admitted} of changes){
-      e.feederDecision!.admitted=admitted
-      fields.set(e.competition,[...current.filter(id=>!relegated.includes(id)),...admitted])
-      admitted.forEach((id,i)=>{
-        const group=turkey.find(g=>g.includes(id))!
-        group.splice(group.indexOf(id),1,relegated[i])
-        e.movements.push({club:relegated[i],kind:'relegation',target:'TUR.4'})
-      })
-      warning(e,'Six TFF 3. Lig promotion places projected from dated eligible feeder candidates; future licensing and regional draw provisional.')
+    if(changes.every(c=>c.relegated.length===c.count&&c.admitted.length===c.count)){
+      const regional=cal.input.options.geographyPolicy==='geography-v2'&&recycleTurkeyRegions(cal,turkey,changes.flatMap(c=>c.admitted),changes.flatMap(c=>c.relegated))
+      for(const {e,current,relegated,admitted} of changes){
+        e.feederDecision!.admitted=admitted
+        fields.set(e.competition,[...current.filter(id=>!relegated.includes(id)),...admitted])
+        admitted.forEach((id,i)=>{
+          if(!regional){
+            const group=turkey.find(g=>g.includes(id))!
+            group.splice(group.indexOf(id),1,relegated[i])
+          }
+          e.movements.push({club:relegated[i],kind:'relegation',target:'TUR.4'})
+        })
+        warning(e,'Six TFF 3. Lig promotion places projected from dated eligible feeder candidates; future licensing and regional draw provisional.')
+      }
     }else for(const e of batch)warning(e,'Complete eligible Turkish feeder admissions unavailable. Sporting exits recorded without exchange.')
   }
   const liga=leagues.get('ROU.2')

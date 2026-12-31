@@ -305,6 +305,24 @@ def add_stadium160_residual(clubs, review):
     assert all(key in seen and (clubs[key].get('regionalGrounds') or clubs[key].get('reportedGrounds'))
                for key in scoped | cup_ids)
 
+def add_geography_localities(clubs):
+    # Supplemental location references only: do not replace verified cities,
+    # infer stadium tenure, create identities, or assign memberships.
+    for filename,source_key in [('serbia-territories.json','localitySource'),('east-travel.json','source')]:
+        path=ROOT/'research/geography'/filename
+        if not path.exists():continue
+        for id,row in read(path)['clubs'].items():
+            c=clubs.get(id)
+            loc=label(row.get('locality'))
+            source=row.get(source_key)
+            if not c or not loc or not isinstance(source,str) or not source.startswith('https://'):continue
+            assert c['association'] in ('SRB','UKR','TUR')
+            if c.get('city','').casefold()==loc.casefold():continue
+            records=c.setdefault('locationObservations',[])
+            if any(x['location'].casefold()==loc.casefold() for x in records):continue
+            records.append(dict(location=loc,source=source,referenceLocator=f'research/geography/{filename}#clubs/{id}',
+                                referenceScope='Club locality reference; not a confirmed match venue or licence.'))
+
 def main():
     check=sys.argv[1:]==['--check'];assert check or len(sys.argv)==1
     clubs,core,top,review=runtime_clubs()
@@ -328,6 +346,7 @@ def main():
     add_stadium160(clubs,review)
     add_stadium160_next(clubs,review)
     add_stadium160_residual(clubs, review)
+    add_geography_localities(clubs)
     groups=collections.defaultdict(dict)
     for id,c in sorted(clubs.items()):groups[shard(id)][id]=c
     report=coverage(clubs,core,top,read(PROFILE/'coverage.json'))

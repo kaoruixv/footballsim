@@ -28,3 +28,42 @@ For each dated membership supply the stable club ID, association, division and g
 | OFC | Keep context.json listed grounds distinct from professional tournament hosts. Cross-check delta and associate IDs. |
 
 Run `node scripts/clubGeography.mjs` for allocation, both-start membership, reserve limits, exclusion, movement destinations and deterministic replay. The simulator retains the existing regional exchange when geography is absent.
+
+## Geography v2 — UEFA only (1.6.1 Eastern branch)
+
+New current-Elo club saves pin `geography-v2`. Existing saves keep their
+original geography flag, areas, ground points and seeded replay. Opening
+fields are never redrawn. Non-UEFA regional movements and historical data
+remain unchanged.
+
+- `serbia-territories.json`: 305 real staged T1–T4 identities and four FSS
+  catchments, including all 46 distinct upper-tier runtime IDs. This is
+  geographic evidence, not new membership, licence or promotion eligibility.
+  Serbian T3 activation and territorial lower exchange remain separate work.
+- `east-travel.json`: 169 Ukrainian and Turkish stable-ID club localities,
+  166 approximate travel anchors. Three displaced Ukrainian clubs have no
+  verified current travel anchor. PFL groups are flexibly geographic; TFF
+  T3 red/white are drawn groups, while T4 is geographically grouped.
+- `uefa-regional-affiliations.json`: 412 January / 266 July dated exact-ID
+  regional observations for seven associations. 340 upper-tier affiliation
+  observations remain unresolved. The runtime index pins known fixed
+  jurisdictions in Bosnia (entity and FBiH subgroups), Bulgaria, Slovakia
+  and Slovenia by opening anchor. The Austrian reform, Czech A/B flexible
+  subgroups and Welsh geographic redraw are not newly modelled by this
+  index. An unknown entrant's existing provisional placement is flagged
+  rather than asserted to be verified.
+- TSV 1860 München (Bayern) regression protects fixed German boundaries
+  before the DFB transition; flexible geography after the reform is
+  unchanged. Fixed borders can produce uneven group sizes. Ukrainian
+  future draws and Turkish feeder replenishment use approximate travel,
+  not fabricated stadium coordinates or official future draws.
+- `uefa-coverage.json`: 3,428/4,561 UEFA runtime profiles with sourced
+  location evidence (club locality, ground location or coordinates),
+  1,133 without. This is coverage of profiles, not proof of club
+  registration or home venue. Allocation area/point/affiliation coverage
+  is separately counted: 1,446 profiles.
+
+Rebuild/check with `python3 research/geography/build_east.py --check`,
+`python3 scripts/importRegionalProfiles.py --check`, and
+`python3 research/geography/uefa_coverage.py --check`. Run
+`node scripts/clubGeography.mjs` and `node scripts/clubEast161.mjs`.

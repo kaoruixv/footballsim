@@ -94,7 +94,7 @@ export function versionFor(options: Options) {
   check(options.reservePolicy===undefined||['reserves-v1','reserves-v2'].includes(options.reservePolicy)&&options.domesticPolicy==='selective-v9'&&
     (options.eloPolicy==='half-year-v8'||options.eloPolicy==='half-year-v9'),'Unsupported reserve policy')
   check(options.registryPolicy===undefined||['registry-v1','registry-v2'].includes(options.registryPolicy)&&options.domesticVersion===defaultDomesticVersion,'Invalid competition registry policy')
-  check(options.geographyPolicy===undefined||options.geographyPolicy==='geography-v1'&&options.domesticPolicy==='selective-v9','Invalid geography policy')
+  check(options.geographyPolicy===undefined||['geography-v1','geography-v2'].includes(options.geographyPolicy)&&options.domesticPolicy==='selective-v9','Invalid geography policy')
   const suffix=[options.russianCupDraw,options.geographyPolicy,options.globalPolicy,options.russiaAccess,options.scoringPolicy,options.domesticPolicy,options.reservePolicy,options.uefaPolicy,options.qualificationPolicy,options.substitutionPolicy,options.eligibilityPolicy,formationPolicy,options.suspensionPolicy,options.registryPolicy].filter(Boolean).map(s=>'-'+s).join('')
   if(options.substitutionPolicy)check(options.domesticVersion===defaultDomesticVersion&&options.realRosters!==undefined&&options.naturalPositions===true,'Substitution policy requires strict real rosters')
   if(options.realRosters!==undefined){
@@ -394,7 +394,8 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
           rule.size=ids.length
           if(rule.split)rule.split.sizes=[6,ids.length-6]
         }
-        const format=vacant||rule.feederOnly||czechRegional||!first&&code.startsWith('TUR.3.')?{...rule,size:ids.length}:rule
+        const territorySize=!first&&options.geographyPolicy==='geography-v2'&&(code.startsWith('GER.4.')&&y<2028||/^(SRB\.3|BIH\.2|BIH\.3\.fbih-|BUL\.3|SVK\.3|SVN\.3)/.test(code))
+        const format=vacant||rule.feederOnly||czechRegional||territorySize||!first&&code.startsWith('TUR.3.')?{...rule,size:ids.length}:rule
         const unified=code==='GRE.2.a'&&regionalPolicy(options.domesticPolicy)&&fields.get('GRE.2.b')?.length===0
         const e=settings[code]==='database-only'
           ? openPool(cal,p,ids,y,format,first,rating)
