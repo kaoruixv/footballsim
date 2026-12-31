@@ -71,7 +71,7 @@ try{
     assert.equal(csv,await readFile('research/cups160/current.csv','utf8'),'Refresh the two-start audit after reviewing competition changes')
     assert.equal(confirmed.length,45)
     // The expanded catalogue also counts Brazil's database-only Série C feeder.
-    const extraLeagues=new Map([['RUS',17],['BRA',1],['FRA',8],['POR',4],['BEL',5]])
+    const extraLeagues=new Map([['RUS',17],['BRA',1],['FRA',8],['POR',4],['BEL',5],['NED',4]])
     // Restored July-only regional groups; January already includes them.
     const julyRestored=new Map([['FRA',3],['ITA',9],['NED',2],['AUT',13]])
     for(const [start,{rows,codes}] of byStart){

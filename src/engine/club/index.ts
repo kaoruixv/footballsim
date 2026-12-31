@@ -48,6 +48,7 @@ import type { Command, Edition, Fixture, Inputs, Options, Pack, Settings, Start,
 
 import {conferenceRule,refillWales,settleFeeders} from './feeders'
 import {settleFranceFeeders,frenchPools} from './franceFeeders161'
+import {settleNetherlandsFeeders} from './netherlandsFeeders161'
 import {austriaFields,austriaSouthLeague,austriaExchange} from './austria161'
 import {settleCafPools,settleTunisiaPools,settleAlgeriaPools,settleTanzaniaPool,settleSouthAfricaPools} from './cafPools'
 import {transitionRegions} from './regionalliga'
@@ -439,7 +440,7 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
       if(summer&&leagues.has('RUS.4.4'))regionalApplications(cal,leagues,fields)
       if(russianPhases)nextRussianAutumn(cal,leagues,fields,y)
       if(feederPolicy(options.domesticPolicy)&&!summer)settleFeeders(cal,leagues,fields,y,rating)
-      if(options.domesticPolicy==='selective-v9'&&!summer){austriaExchange(cal,leagues,fields,rules,y);settleFranceFeeders(cal,leagues,fields,y,rating)}
+      if(options.domesticPolicy==='selective-v9'&&!summer){austriaExchange(cal,leagues,fields,rules,y);settleFranceFeeders(cal,leagues,fields,y,rating);settleNetherlandsFeeders(cal,leagues,fields,y,rating)}
       if(options.domesticPolicy==='selective-v9'&&!summer){settleCafPools(cal,leagues,fields,y,rating);settleTunisiaPools(cal,leagues,fields);settleAlgeriaPools(cal,leagues,fields,rating);settleTanzaniaPool(cal,leagues,fields,y,rating);settleSouthAfricaPools(cal,leagues,fields,rating)}
       if(auditedPolicy(options.domesticPolicy)&&!summer&&y===2027)transitionRegions(cal,leagues,fields)
       if(!summer)redraw(cal,leagues,fields,y)

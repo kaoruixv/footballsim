@@ -21,7 +21,15 @@ def runtime_clubs():
             if pack['tier']==1 and pack['competition'].endswith('.1'):top.add(id)
             if c.get('profile',{}).get('identityReview'):review.add(id)
     base=ROOT/'src/engine/club'
-    for fields in [read(base/'domesticExpansion.json'),read(base/'newZealand.json')['fields']]:
+    for fields in [read(base/'domesticExpansion.json'),read(base/'newZealand.json')['fields'],
+                   read(base/'depthWestFranceSpain.json'),
+                   read(base/'depthWestFranceFeeders.json'),
+                   read(base/'depthWestItalyAustria.json'),
+                   read(base/'depthWestAustria.json'),
+                   read(base/'depthWestBeneluxPortugal.json'),
+                   read(base/'depthWestBelgium.json'),
+                   read(base/'depthWestPortugal.json'),
+                   read(base/'depthWestNetherlandsFeeders.json')]:
         for anchor in fields.values():
             for field in anchor.values():
                 for c in field['clubs']:add(c['id'],c['name'],c['association'])
