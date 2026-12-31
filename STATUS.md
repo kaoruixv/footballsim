@@ -1,5 +1,10 @@
 # Current project status (short handoff)
 
+## 1.6.1 competition picker cleanup · 2026-12-31
+
+- Dedicated `codex/161-competition-picker`, code `eb8644d2` on `cf74d881`. German Landespokale are an expandable picker group (including Niedersachsen amateur cup; 21 July entries), retaining independent IDs and individual/group controls. Czech groups use 3. liga (ČFL / MSFL) and 4. liga (Divize); remove repeated Generated draw label. No gameplay/data/save changes. FAČR's July 2026 competition regulations §11 confirm tier terminology; RSSSF Super Cup finals records confirm the Czech Supercup ended after 2015, so no 2026 entry was added.
+- PASS build, public package, club UI SSR and actual catalogue grouping regression at both anchors. Launcher browser assertions added, but localhost EPERM prevented running them. Logs `/tmp/fs161-picker-{build,package,ui,browser}.log`. Integrate with 1.6.1 and run affected browser/full release QA on host. No deployment.
+
 ## 1.6.0 CI-only edition audit repair · 2026-12-30
 
 - `8b7430a3` passed all 143 fresh host gates ([receipt](../qa-club-elo-table/browser-ucSssB/receipt.json)) and pushed to main. Pages run [52797070553](https://github.com/kaoruixv/footballsim/actions/runs/52797070553) failed at `auditInputs.mjs` in `test:editions`: Asian Cup 2023 finals are in 2024, so live-mode instant correctly reserves matches beyond the 2023 cursor. No Pages publication confirmed. Repair uses explicit completed-edition audit horizon (including AFF Cup 2020 final Jan 2022) and asserts live reservation/nation-state invariance separately. No application changes.
