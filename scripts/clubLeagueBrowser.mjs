@@ -31,7 +31,9 @@ try {
       await click(/^Add ENG\.1 /)
       const file=personal?'startResults':'publicLeagueScores'
       const {default:ledger}=await import('../src/engine/club/'+file+'.json',{with:{type:'json'}})
-      const imported=ledger['ENG.1/2026-27'].filter(g=>g[0]<'2026-12-25').length
+      const {default:ledgerV4}=personal?{default:{}}:(await import('../src/engine/club/publicLeagueScoresV4.json',{with:{type:'json'}}))
+      const rows=[...(ledger['ENG.1/2026-27']??[]),...(ledgerV4['ENG.1/2026-27']??[])]
+      const imported=rows.filter(g=>g[0]<'2026-12-25').length
       await p.getByText(imported+' new results since 1 July 2026',{exact:true}).waitFor()
       await fits()
       await click('Clear all')

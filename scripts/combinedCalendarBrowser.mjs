@@ -49,7 +49,7 @@ async function savedUefaFixtures(page,name) {
         start:timeline.start,
         nationalYear:timeline.national.world.currentYear,
         competitions:timeline.snapshot.packs.map(pack=>pack.competition).sort(),
-        fabricated:timeline.snapshot.simulation.state.editions.flatMap(e=>e.fixtures).filter(f=>f.date<timeline.combinedStart&&f.score&&f.source!=='historical'||f.historicalUnknown&&f.score).length,
+        fabricated:timeline.snapshot.simulation.state.editions.flatMap(e=>e.fixtures).filter(f=>f.date<timeline.combinedStart&&f.score&&f.source!=='historical'&&!f.gapFallback||f.historicalUnknown&&f.score).length,
         uefa:Object.fromEntries(editions.map(edition=>[edition.competition,{
           played:edition.fixtures.filter(fixture=>fixture.stage==='league'&&fixture.score).length,
           remaining:edition.fixtures.filter(fixture=>fixture.stage==='league'&&!fixture.score).length,

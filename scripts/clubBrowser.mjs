@@ -46,7 +46,7 @@ try {
     await p.waitForFunction(async()=> (await indexedDB.databases()).some(db=>db.name==='chronicle_pitch_timelines'));
     const national=await journal();
     await click('Clubs');
-    await p.getByText(/560 of 560/).waitFor();
+    await p.getByText(/570 of 570/).waitFor();
     await fits();
     assert(!requests.some(r=>r.includes('/core/')));
     if(width===360){
@@ -54,7 +54,7 @@ try {
       // Every rendered competition has either reviewed artwork or a labelled fallback.
       const expanded=['NIR.LeagueCup','POR.LeagueCup','FIN.LeagueCup','NED.Supercup','IRL.PresidentsCup','FRA.Supercup','ITA.Supercup','ENG.EFLTrophy','FIFA.ic','FIFA.cwc','AFC.elite','AFC.two','AFC.challenge','CAF.cl','CAF.cc','CCAF.cc','CCAF.central','CCAF.caribbean','CONM.lib','CONM.sud','CONM.rec','OFC.pro','OFC.cl'];
       const collapsed=p.locator('.country-heading[aria-expanded=false]');
-      for(const [start,count] of [['2026-07-01',486],['2026-01-01',560]]){
+      for(const [start,count] of [['2026-07-01',486],['2026-01-01',570]]){
         await p.getByLabel('Start date').fill(start);
         await p.getByText(new RegExp('^'+count+' of '+count+' competitions')).waitFor();
         await collapsed.evaluateAll(rows=>rows.forEach(row=>row.click()));

@@ -448,7 +448,7 @@ export function clubPreMatchPreview(
   const homeRating = state ? fixtureRating(state, homeClub, identity, f.date ?? state.start) : strength(homeClub)
   const awayRating = state ? fixtureRating(state, awayClub, identity, f.date ?? state.start) : strength(awayClub)
 
-  const rateMap = state?.options.scoringPolicy
+  const rateMap = state?.options?.scoringPolicy
     ? competitionRates(state.options, state.packs as Pick<Pack, 'competition' | 'tier' | 'results' | 'start' | 'season'>[])
     : undefined
   const opts = rateMap?.get(e.competition) ?? state?.options ?? {}
@@ -464,14 +464,14 @@ export function clubPreMatchPreview(
       name: homeClub.name,
       rating: homeRating,
       plan: homePlan,
-      roster: state?.options.realRosters?.[homeClub.id]
+      roster: state?.options?.realRosters?.[homeClub.id]
     },
     away: {
       id: awayClub.id,
       name: awayClub.name,
       rating: awayRating,
       plan: awayPlan,
-      roster: state?.options.realRosters?.[awayClub.id]
+      roster: state?.options?.realRosters?.[awayClub.id]
     },
     neutral: f.neutral,
     tie: !!f.tie,
