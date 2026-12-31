@@ -17,13 +17,13 @@ try{
       assert(hasFormat(h+'.1',start),h)
       assert(!opensLater(start,'2026',0,h+'.1'))
       assert.equal(settings[h+'.2'],'database-only')
-      assert.equal(resolveSelection({[h+'.2']:'detailed'},start)[h+'.2'],'database-only')
+      assert.equal(resolveSelection({[h+'.2']:'detailed'},start)[h+'.2'],['PAR','BOL','VEN'].includes(h)?'database-only':'detailed')
     }
     const packs=await new ClubDatabase().load(start,settings)
     for(const p of packs.filter(p=>p.tier===1))assert.equal(Object.keys(p.estimates).length,sizes[p.competition.split('.')[0]])
     assert.equal(packs.flatMap(p=>p.results).length,start==='2026-01-01'?0:337)
     assert.equal(packs.reduce((s,p)=>s+Object.keys(p.estimates).length,0),start==='2026-01-01'?284:353)
-    assert.throws(()=>create(packs,1234,{...settings,'COL.2':'detailed'},options),/feeder pools/)
+    assert.throws(()=>create(packs,1234,{...settings,'PAR.2':'detailed'},options),/feeder pools/)
     const initial=create(packs,1234,settings,options)
     const opening=initial.editions.filter(e=>e.season==='2026')
     if(start==='2026-07-01'){

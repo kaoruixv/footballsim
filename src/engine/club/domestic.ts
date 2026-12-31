@@ -5,6 +5,9 @@ import {northAmericanLeague} from './northAmerican'
 import {mlsLeague} from './mls'
 import {southTop} from './southData'
 import {southLeague} from './southLeague'
+import {americasChlUryPerCodes,americasChlUryPerLeague,americasChlUryPerRules} from './americasChlUryPer161'
+import {americasMexColEcu161,americasMexColEcuLeague} from './americasMexColEcu161'
+import {argentinaSecond161,brazilThird161} from './americasArgBra161'
 import {expansionNote,mexicoOpening} from './domesticExpansion'
 import {r5RecoveredCup} from './r5CupOpening'
 import {startCupHistory,cupEntrants,englishOpening} from './europeanCupHistory'
@@ -236,6 +239,10 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
   const wrongSize = rule.size && ids.length !== rule.size && !(rule.excludeAnnulled && !p)
   if(['uslc','usl1','nextpro'].includes(rule.championship??'')&&!wrongSize)return northAmericanLeague(cal,e,ids,year,rule,p)
   if(rule.championship==='mls'&&!wrongSize)return mlsLeague(cal,e,ids,year,rule,p)
+  if(!wrongSize&&code==='ARG.2')return argentinaSecond161(cal,e,ids,year,rule,schedule,p)
+  if(!wrongSize&&code==='BRA.3')return brazilThird161(cal,e,ids,year,rule,schedule,p)
+  if(!wrongSize&&americasChlUryPerCodes.some(c=>c===code))return americasChlUryPerLeague(cal,e,ids,year,{...rule,...americasChlUryPerRules[code]},schedule)
+  if(!wrongSize&&americasMexColEcu161(code))return americasMexColEcuLeague(cal,e,ids,year,rule,schedule)
   if(southTop(code)&&!wrongSize)return southLeague(cal,e,ids,year,rule,schedule)
   if(rule.championship==='mexican'&&!wrongSize)return mexicanLeague(cal,e,ids,year,rule)
   const recoverMalta=cal.input.options.qualificationPolicy==='annex-v3'&&cal.input.start===maltaOpening.cutoff&&code==='MLT.1'&&label===maltaOpening.season&&!!p&&!p.results.length

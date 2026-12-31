@@ -55,6 +55,7 @@ export const plan = [
   ["caf-tanzania-cup-160", "node", "scripts/clubTanzaniaCup160.mjs"],
   ["caf-tunisia-cup-160", "node", "scripts/clubTunisiaCup160.mjs"],
   ["club-domestic-south", "node", "scripts/clubSouth.mjs", "--i5"],
+  ["club-americas-161", "node", "scripts/clubAmericas161.mjs"],
   ["club-domestic-nz", "node", "scripts/clubDomesticNZ.mjs"],
   ["club-domestic-nz-i5", "node", "scripts/clubDomesticNZI5.mjs"],
   ["club-domestic-uefa-july", "node", "scripts/clubDomesticUefaJuly.mjs"],

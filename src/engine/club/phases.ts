@@ -1,4 +1,5 @@
 import {southTop} from './southData'
+import {playableAmericas161} from './americas161Codes'
 import type {CompletedQualRound} from '../../types'
 import type {Edition,Fixture,Row} from './types'
 
@@ -24,7 +25,7 @@ export function leaguePhases(e:Edition){
     rounds.push({round:rounds.length+1,label,groups})
   }
   const tables=e.phaseTables??{}
-  if(southTop(e.competition)){
+  if(southTop(e.competition)||playableAmericas161.has(e.competition)){
     for(const [key,rows] of Object.entries(tables))push(key,[group(key,rows,s=>s===key)])
   }else if(e.competition==='RUS.3.gold'||e.competition==='RUS.3.silver'){
     for(const phase of ['autumn','spring'])if(tables[phase])push(phase==='autumn'?'Autumn phase':'Spring phase',[group(phase,tables[phase],s=>s===phase)])

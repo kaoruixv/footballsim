@@ -4,6 +4,11 @@ import rfef from './spanishFederation160.json'
 import nz from './newZealand.json'
 import russianB from './russianDivisionB.json'
 import brazil from './brazilFeeder.json'
+import brazilD from './americasBrazilD161.json'
+import mexico from '../../../research/americas161/mex-col-ecu/mexico-fields.json'
+import southernPools from './americasChlUryPerPools161.json'
+import ecuadorPool from './americasMexColEcuPools161.json'
+import argentinaPools from './americasArgentinaFeeder161.json'
 import uefaPriors from './uefaOpeningPriors.json'
 import type {LeagueRule,Start,Row} from './types'
 import type {Pack, Catalogue} from '../../club/contract'
@@ -12,7 +17,7 @@ type Field={candidatesOnly?:boolean;autumn?:Partial<Row>[];fixtures?:{date:strin
 const baseline=data as unknown as Record<Start,Record<string,Field>>
 const nzFields=nz.fields as unknown as Record<Start,Record<string,Field>>
 const russianFields=russianB as unknown as Record<Start,Record<string,Field>>
-const fields=Object.fromEntries(Object.keys(baseline).map(start=>[start,{...baseline[start as Start],...nzFields[start as Start],...russianFields[start as Start],[brazil.code]:brazil as Field}])) as Record<Start,Record<string,Field>>
+const fields=Object.fromEntries(Object.keys(baseline).map(start=>[start,{...baseline[start as Start],...nzFields[start as Start],...russianFields[start as Start],...(mexico as unknown as Record<Start,Record<string,Field>>)[start as Start],...(southernPools as unknown as Record<Start,Record<string,Field>>)[start as Start],...(ecuadorPool as unknown as Record<Start,Record<string,Field>>)[start as Start],...(argentinaPools.fields as unknown as Record<string,Field>),[brazil.code]:{...brazil,rule:{...brazil.rule,feederOnly:false}} as Field,[brazilD.code]:brazilD as Field}])) as Record<Start,Record<string,Field>>
 // Egypt is shrinking from 21 to 20 to 19. A missing opening table or
 // unselected lower division cannot manufacture relegations. Use the actual
 // rollover fields at runtime, and a projected size for standalone rule views.
@@ -54,6 +59,7 @@ export function expansionRules(start:Start,year?:number):Record<string,LeagueRul
   if(year!==undefined&&year>=2026&&rules['VIE.2']?.promotion)rules['VIE.2'].promotion={to:'VIE.1',automatic:2}
   if(year!==undefined&&year>=2027&&rules['USA.1'])rules['USA.1']={...rules['USA.1'],calendar:'winter',opens:'07-17',closes:'04-30'}
   if(year!==undefined&&year>=2027&&rules['CRO.3']?.promotion)rules['CRO.3'].promotion.challenge=true
+  if(year!==undefined&&year>=2028&&rules['BRA.4']?.promotion)rules['BRA.4'].promotion.expansion=0
   if(year!==undefined&&year>=2027&&rules['NZL.1'])Object.assign(rules['NZL.1'],{size:12,legs:2,opens:'03-27',closes:'09-25'})
   return Object.assign(rules,structuredClone(southRules))
 }

@@ -1,0 +1,151 @@
+{
+  "2026-01-01": {
+    "ECU.3": {
+      "code": "ECU.3",
+      "title": "Segunda Categoría (representative feeder pool)",
+      "associationName": "Ecuador",
+      "season": "2026",
+      "tier": 3,
+      "clubs": [
+        {
+          "id": "c66906c7f79f86e22045",
+          "name": "Imbabura SC",
+          "association": "ECU"
+        },
+        {
+          "id": "f0ba1af707619f3e50ff",
+          "name": "Mineros SC",
+          "association": "ECU"
+        },
+        {
+          "id": "9a1da1faf7cb84eb25ee",
+          "name": "Astillero FC",
+          "association": "ECU"
+        },
+        {
+          "id": "515e6c8eca71dda1b7e4",
+          "name": "Juventud Italiana",
+          "association": "ECU"
+        },
+        {
+          "id": "8712052fe2ae6608f8e6",
+          "name": "Aviced FC",
+          "association": "ECU"
+        },
+        {
+          "id": "d8507584443cce499454",
+          "name": "Guaranda FC",
+          "association": "ECU"
+        },
+        {
+          "id": "ea4d49eb2ef3d5e2aa30",
+          "name": "Deportivo Quito",
+          "association": "ECU"
+        },
+        {
+          "id": "0609ae384ca7010a5c57",
+          "name": "Liga Deportiva de Cuenca",
+          "association": "ECU"
+        },
+        {
+          "id": "439c8125c6dbbe3e8ae1",
+          "name": "Río Aguarico FC",
+          "association": "ECU"
+        }
+      ],
+      "sources": [
+        "https://www.primicias.ec/deportes/ligapro/imbabura-descendio-segunda-categoria-serie-b-107339/",
+        "https://www.primicias.ec/deportes/futbol/cruces-cuartos-final-segunda-categoria-108692/",
+        "https://web.afna.ec/2025/wp-content/uploads/2025/09/Reglamento-del-Campeonato-Nacional-de-Segunda-Categoria-2025-Ascenso-Nacional-2025.pdf"
+      ],
+      "note": "Representative pool, not the full 2026 provincial/national field. Existing Tier 3 staged IDs with pre-anchor 2025 sporting evidence (recent relegation or national knockout qualification). Two sporting access slots under FEF/LigaPro rules; candidate licence validity and future sporting qualification not guaranteed. Recycle relegated Serie B clubs and use simulated eligible candidates only.",
+      "rule": {
+        "calendar": "summer",
+        "feederOnly": true,
+        "feederTarget": "ECU.2",
+        "opens": "09-01",
+        "closes": "12-20",
+        "provisional": true,
+        "promotion": {
+          "to": "ECU.2",
+          "automatic": 2
+        }
+      }
+    }
+  },
+  "2026-07-01": {
+    "ECU.3": {
+      "code": "ECU.3",
+      "title": "Segunda Categoría (representative feeder pool)",
+      "associationName": "Ecuador",
+      "season": "2026",
+      "tier": 3,
+      "clubs": [
+        {
+          "id": "c66906c7f79f86e22045",
+          "name": "Imbabura SC",
+          "association": "ECU"
+        },
+        {
+          "id": "f0ba1af707619f3e50ff",
+          "name": "Mineros SC",
+          "association": "ECU"
+        },
+        {
+          "id": "9a1da1faf7cb84eb25ee",
+          "name": "Astillero FC",
+          "association": "ECU"
+        },
+        {
+          "id": "515e6c8eca71dda1b7e4",
+          "name": "Juventud Italiana",
+          "association": "ECU"
+        },
+        {
+          "id": "8712052fe2ae6608f8e6",
+          "name": "Aviced FC",
+          "association": "ECU"
+        },
+        {
+          "id": "d8507584443cce499454",
+          "name": "Guaranda FC",
+          "association": "ECU"
+        },
+        {
+          "id": "ea4d49eb2ef3d5e2aa30",
+          "name": "Deportivo Quito",
+          "association": "ECU"
+        },
+        {
+          "id": "0609ae384ca7010a5c57",
+          "name": "Liga Deportiva de Cuenca",
+          "association": "ECU"
+        },
+        {
+          "id": "439c8125c6dbbe3e8ae1",
+          "name": "Río Aguarico FC",
+          "association": "ECU"
+        }
+      ],
+      "sources": [
+        "https://www.primicias.ec/deportes/ligapro/imbabura-descendio-segunda-categoria-serie-b-107339/",
+        "https://www.primicias.ec/deportes/futbol/cruces-cuartos-final-segunda-categoria-108692/",
+        "https://web.afna.ec/2025/wp-content/uploads/2025/09/Reglamento-del-Campeonato-Nacional-de-Segunda-Categoria-2025-Ascenso-Nacional-2025.pdf",
+        "https://web.afna.ec/2025/wp-content/uploads/2026/04/REGLAMENTO-ASCENSO-NACIONAL-2026.pdf"
+      ],
+      "note": "Representative pool, not the full 2026 provincial/national field. Existing Tier 3 staged IDs with pre-anchor 2025 sporting evidence (recent relegation or national knockout qualification). Two sporting access slots under FEF/LigaPro rules; candidate licence validity and future sporting qualification not guaranteed. Recycle relegated Serie B clubs and use simulated eligible candidates only.",
+      "rule": {
+        "calendar": "summer",
+        "feederOnly": true,
+        "feederTarget": "ECU.2",
+        "opens": "09-01",
+        "closes": "12-20",
+        "provisional": true,
+        "promotion": {
+          "to": "ECU.2",
+          "automatic": 2
+        }
+      }
+    }
+  }
+}

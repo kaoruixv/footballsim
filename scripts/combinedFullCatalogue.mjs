@@ -16,10 +16,15 @@ try {
     const all=[...competitions,...generatedEntries(start,true)];
     assert.equal(new Set(all.map(e=>e.competition)).size,all.length,'Unique catalogue IDs');
     assert.deepEqual(all.filter(e=>isGlobal(e.competition)).map(e=>e.competition).sort(),[...Object.keys(cups),'FIFA.ic','FIFA.cwc'].sort());
-    assert.equal(all.filter(e=>isExpansionLeague(e.competition,start)).length,start==='2026-01-01'?130:102);
+    assert.equal(all.filter(e=>isExpansionLeague(e.competition,start)).length,start==='2026-01-01'?144:116);
     assert.equal(all.filter(combinedCompetition).length,all.length);
     const active=all.filter(e=>hasFormat(e.competition,start));
     assert.equal(active.length,all.length);
+    const selected=Object.fromEntries(active.map(e=>[e.competition,'background']));
+    const resolved=resolveSelection(selected,start);
+    assert.deepEqual(resolveSelection(resolved,start),resolved,'All playable selection is idempotent');
+    for(const code of ['ARG.2','BRA.3','MEX.2','COL.2','CHI.2','URU.2','ECU.2','PER.2'])assert.equal(resolved[code],'background',code);
+    for(const code of ['ARG.3.metro','ARG.3.federal','BRA.4','CHI.3','URU.3','ECU.3','PER.3'])assert.equal(resolved[code],'database-only',code);
     for(const code of ['ENG.FA','GER.Cup','ESP.Cup','FRA.Cup','ITA.Cup']){
       assert(active.some(e=>e.competition===code),code+' playable');
     }

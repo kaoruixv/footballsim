@@ -1,0 +1,344 @@
+{
+  "affiliation": {
+    "046577ece3a1047cab1a": "ARG.3.federal",
+    "07d86053cf0d14c07d9a": "ARG.3.metro",
+    "0eab446a062698ecc4fe": "ARG.3.federal",
+    "145408e1eaedfa267be9": "ARG.3.metro",
+    "21c3f1c918bca56693ce": "ARG.3.federal",
+    "3358dbc318ff3d7ef05c": "ARG.3.federal",
+    "3cc4714ec4f8bb3bb02e": "ARG.3.metro",
+    "4b45651da490be68213a": "ARG.3.federal",
+    "5979cf57ce4b7180df39": "ARG.3.metro",
+    "6abf85772e00b624ef6c": "ARG.3.metro",
+    "73de811eb271f94f60e7": "ARG.3.metro",
+    "8b801db59d6cb3b15280": "ARG.3.metro",
+    "8dd7acf7ef4791c3ea84": "ARG.3.metro",
+    "9a16e2c5742ce6fd0fa5": "ARG.3.metro",
+    "9c88de6a3f0aeab5def9": "ARG.3.metro",
+    "a1e904077432cb8961ab": "ARG.3.metro",
+    "ab5fa8f90914515c75ab": "ARG.3.federal",
+    "b01e3769da49c4baa18b": "ARG.3.metro",
+    "b21912edc381db75be60": "ARG.3.metro",
+    "c0a7459444371eae1d10": "ARG.3.metro",
+    "c100eb4adb34e9ac1e2f": "ARG.3.metro",
+    "c1c13e7ec97e13d69360": "ARG.3.metro",
+    "c700873a84d031fb12e2": "ARG.3.federal",
+    "caf8193d743102db89a7": "ARG.3.metro",
+    "d4740a4f86583fffcf67": "ARG.3.federal",
+    "d7d02e6903f9773bc5be": "ARG.3.federal",
+    "e514c5b9e55b11ac5e98": "ARG.3.metro",
+    "e52deef55fafc8121910": "ARG.3.metro",
+    "ec752e92af61e2ff42b9": "ARG.3.metro",
+    "fe5dc00a4da05537d698": "ARG.3.metro",
+    "05184d117a6564a7bb3f": "ARG.3.metro",
+    "070c96e9b04c5b8a9994": "ARG.3.metro",
+    "2026e35e509f64996394": "ARG.3.federal",
+    "388e38b80578fdac4367": "ARG.3.metro",
+    "3f4438dc2f6795e2db3e": "ARG.3.federal",
+    "47cdfd91306b937f28a3": "ARG.3.metro",
+    "4f678129a0ec6cd302b8": "ARG.3.metro",
+    "4fdd997812fc1b04d893": "ARG.3.federal",
+    "53ccf7c538b042664a3a": "ARG.3.metro",
+    "56f191a118404dd74553": "ARG.3.metro",
+    "56f63b1fb5923d9b7718": "ARG.3.federal",
+    "778f9de0e3aa86a610cb": "ARG.3.metro",
+    "7a380a7957ebc391d3da": "ARG.3.federal",
+    "7ca48b43fcea797d8602": "ARG.3.metro",
+    "8e4a1f8264cc2de69685": "ARG.3.metro",
+    "938c5d423cd6716e1b70": "ARG.3.metro",
+    "a31f6190747703117be1": "ARG.3.federal",
+    "ac27c000c26aaf209a37": "ARG.3.federal",
+    "af2aff8009a746c87f42": "ARG.3.federal",
+    "b216d09e30c6046592c8": "ARG.3.metro",
+    "b48d7eaf7e9397a9db96": "ARG.3.metro",
+    "bbd7961e5c94548f2eb8": "ARG.3.federal",
+    "be9b32039f0fbe7f9248": "ARG.3.federal",
+    "c316c17c7518bcca011a": "ARG.3.federal",
+    "c47845309eaea17e862a": "ARG.3.metro",
+    "c4fb5b334883d0ac1206": "ARG.3.metro",
+    "cd7f79eb7309000ebf4c": "ARG.3.federal",
+    "ce4dd6978097fa02a529": "ARG.3.federal",
+    "d22916b4da13d12cc9f8": "ARG.3.metro",
+    "df891963358bf2d2d821": "ARG.3.metro",
+    "e1ce34d6082b8fb4877b": "ARG.3.metro",
+    "e9c136ce3cdffa7f23ec": "ARG.3.federal",
+    "ea6c106384725de31ad6": "ARG.3.metro",
+    "efd341109061a68aecb0": "ARG.3.metro",
+    "f3110a739957cd96525c": "ARG.3.federal",
+    "ff340d5b033a587f47c3": "ARG.3.federal",
+    "27bc8ef3d77e9b5dd5b3": "ARG.3.metro",
+    "e6f26ddabc96ba89e16e": "ARG.3.metro",
+    "14afd77ec11801d54a85": "ARG.3.metro",
+    "a647199fc427c883c535": "ARG.3.metro",
+    "77f95f05593494aa265e": "ARG.3.metro",
+    "b5e22daadac76bef7e37": "ARG.3.metro",
+    "6cc079ee0dec159c4b0d": "ARG.3.metro",
+    "8721f152a5decbdcddda": "ARG.3.metro",
+    "267f111c83166907cb4d": "ARG.3.metro",
+    "f7315face506d39958e0": "ARG.3.metro",
+    "f4165db7f5961553c850": "ARG.3.metro",
+    "ea6d0826b3f3c6c6c1fd": "ARG.3.metro",
+    "fc34148e4bc7c031a24d": "ARG.3.metro",
+    "6095cea387661989177f": "ARG.3.metro",
+    "5c547e7d5bfba3a59689": "ARG.3.metro",
+    "eb9fda5105f4fc4faa8b": "ARG.3.metro",
+    "35e7202221b0bcf7a30e": "ARG.3.metro",
+    "fb49971cf4987cb9777b": "ARG.3.metro",
+    "8c0c18a65b1dbf4153bf": "ARG.3.metro",
+    "ab6ba3876f4c1f4d2010": "ARG.3.metro",
+    "cdce5317062d44676847": "ARG.3.metro",
+    "e86abbafe6d61c47d414": "ARG.3.metro",
+    "4a381e95cf0fa7449a21": "ARG.3.federal",
+    "3052e291ae5d45d21715": "ARG.3.federal",
+    "f3b798e76d38380eae7f": "ARG.3.federal",
+    "35003df90c8b138e7136": "ARG.3.federal",
+    "379f8e59c1b5e259b782": "ARG.3.federal",
+    "82aa14c13cd62e1bfc0b": "ARG.3.federal",
+    "17f04757c1973e6de9cd": "ARG.3.federal",
+    "c394e2ec9eca766ce752": "ARG.3.federal",
+    "fff3239c96d3e1e9e056": "ARG.3.federal",
+    "11928a7afc3878f74eca": "ARG.3.federal",
+    "60015a1015ec06f98695": "ARG.3.federal",
+    "9c9af3838c269808d6c9": "ARG.3.federal",
+    "8bfe7ca0dac2d500cbc9": "ARG.3.federal",
+    "0d96c6e3dfc1ec552d7a": "ARG.3.federal",
+    "c4a729dfb2dca328e2f0": "ARG.3.federal",
+    "375598e43fab1da53f12": "ARG.3.federal",
+    "d6fdf8fb275324dc0a0b": "ARG.3.federal",
+    "4b00ed040c99d8df0f59": "ARG.3.federal",
+    "05cf5a5dec26070063f8": "ARG.3.federal",
+    "3b4ee744eaaafe212b4e": "ARG.3.federal",
+    "5abc9a180b76e0ba3ddf": "ARG.3.federal",
+    "98cb64838a5ea0ad98db": "ARG.3.federal",
+    "44c288578d8fe4fe5b13": "ARG.3.federal",
+    "92eda7a3a2d62746f2db": "ARG.3.federal",
+    "ec814e1c628f0bc09222": "ARG.3.federal",
+    "47c24933946003abb752": "ARG.3.federal",
+    "e326f78cc4c213b8149b": "ARG.3.federal",
+    "e5890b6d19612c47d85a": "ARG.3.federal",
+    "e8b96bfc3a5cd17082db": "ARG.3.federal",
+    "b2315142827938dac7cf": "ARG.3.federal",
+    "07a7fe09985a911f7ec8": "ARG.3.federal",
+    "0d480e8f47d6ed311518": "ARG.3.federal",
+    "f297664687a01e8c9510": "ARG.3.federal",
+    "013bef097b21ff1a2648": "ARG.3.federal",
+    "330611ee4bf0b5643d7a": "ARG.3.federal",
+    "513cebdf69d611884fa1": "ARG.3.federal",
+    "bb51d3a4bf9794105afc": "ARG.3.federal"
+  },
+  "sources": [
+    "https://assets1.afa.com.ar/2026/Lau/Boletin-Especial-6823---Reglamento-del-Campeonato-de-Primera-Nacional-2026.pdf",
+    "https://assets1.afa.com.ar/2025/GAIOLI---septoct/Estatuto----28.10.2025.pdf",
+    "https://www.futbolinterior.com.ar/escudos/ppal/afa.php?cod=a&id=1",
+    "https://www.futbolinterior.com.ar/escudos/ppal/afa.php?cod=a&id=1&pag=2"
+  ],
+  "fields": {
+    "ARG.3.metro": {
+      "code": "ARG.3.metro",
+      "title": "Primera B – representative feeder pool",
+      "associationName": "Argentina",
+      "season": "2026",
+      "tier": 3,
+      "rule": {
+        "calendar": "summer",
+        "feederOnly": true,
+        "opens": "02-14",
+        "closes": "12-12",
+        "promotion": {
+          "to": "ARG.2",
+          "automatic": 2
+        },
+        "provisional": true
+      },
+      "clubs": [
+        {
+          "id": "8721f152a5decbdcddda",
+          "name": "Arsenal (Sarandí)",
+          "association": "ARG"
+        },
+        {
+          "id": "ea6d0826b3f3c6c6c1fd",
+          "name": "Talleres (Remedios de Escalada)",
+          "association": "ARG"
+        },
+        {
+          "id": "6095cea387661989177f",
+          "name": "Defensores Unidos (Zárate)",
+          "association": "ARG"
+        },
+        {
+          "id": "f4165db7f5961553c850",
+          "name": "Brown (Adrogué)",
+          "association": "ARG"
+        },
+        {
+          "id": "a647199fc427c883c535",
+          "name": "Villa Dálmine (Campana)",
+          "association": "ARG"
+        },
+        {
+          "id": "6cc079ee0dec159c4b0d",
+          "name": "Flandria (Jáuregui)",
+          "association": "ARG"
+        },
+        {
+          "id": "f7315face506d39958e0",
+          "name": "Deportivo Armenio (Ingeniero Maschwitz)",
+          "association": "ARG"
+        },
+        {
+          "id": "5c547e7d5bfba3a59689",
+          "name": "Excursionistas (Buenos Aires)",
+          "association": "ARG"
+        },
+        {
+          "id": "14afd77ec11801d54a85",
+          "name": "Comunicaciones (Buenos Aires)",
+          "association": "ARG"
+        },
+        {
+          "id": "fb49971cf4987cb9777b",
+          "name": "Argentino de Quilmes (Quilmes)",
+          "association": "ARG"
+        },
+        {
+          "id": "27bc8ef3d77e9b5dd5b3",
+          "name": "Argentino de Merlo (Merlo)",
+          "association": "ARG"
+        },
+        {
+          "id": "cdce5317062d44676847",
+          "name": "Sportivo Italiano (Ciudad Evita)",
+          "association": "ARG"
+        },
+        {
+          "id": "e6f26ddabc96ba89e16e",
+          "name": "Deportivo Merlo (Parque San Martín)",
+          "association": "ARG"
+        },
+        {
+          "id": "eb9fda5105f4fc4faa8b",
+          "name": "Dock Sud (Dock Sud)",
+          "association": "ARG"
+        },
+        {
+          "id": "e86abbafe6d61c47d414",
+          "name": "Villa San Carlos (Berisso)",
+          "association": "ARG"
+        }
+      ],
+      "sources": [
+        "https://assets1.afa.com.ar/2026/Lau/Boletin-Especial-6823---Reglamento-del-Campeonato-de-Primera-Nacional-2026.pdf",
+        "https://assets1.afa.com.ar/2025/GAIOLI---septoct/Estatuto----28.10.2025.pdf",
+        "https://www.futbolinterior.com.ar/escudos/ppal/afa.php?cod=a&id=1",
+        "https://www.futbolinterior.com.ar/escudos/ppal/afa.php?cod=a&id=1&pag=2",
+        "https://www.afa.com.ar/reglamentos/posts/primera-b-se-realizo-el-sorteo-para-la-temporada-2026",
+        "https://assets1.afa.com.ar/2026/Lau/Boletin-Especial-6824---Reglamento-del-Campeonato-de-Primera-Division-B-2026.pdf"
+      ],
+      "note": "Representative 15-club pool, distinct AFA affiliation pathway. Includes recently relegated and established clubs known at both opening anchors; seeded two-place admission projections only, not a simulated Primera B league. July opening results unavailable; withhold 2026 decisions."
+    },
+    "ARG.3.federal": {
+      "code": "ARG.3.federal",
+      "title": "Federal A – representative feeder pool",
+      "associationName": "Argentina",
+      "season": "2026",
+      "tier": 3,
+      "rule": {
+        "calendar": "summer",
+        "feederOnly": true,
+        "opens": "03-15",
+        "closes": "12-12",
+        "promotion": {
+          "to": "ARG.2",
+          "automatic": 2
+        },
+        "provisional": true
+      },
+      "clubs": [
+        {
+          "id": "4b00ed040c99d8df0f59",
+          "name": "Alvarado (Mar del Plata)",
+          "association": "ARG"
+        },
+        {
+          "id": "07a7fe09985a911f7ec8",
+          "name": "Olimpo (Bahía Blanca)",
+          "association": "ARG"
+        },
+        {
+          "id": "ec814e1c628f0bc09222",
+          "name": "Guillermo Brown (Puerto Madryn)",
+          "association": "ARG"
+        },
+        {
+          "id": "4a381e95cf0fa7449a21",
+          "name": "Ramón Santamarina (Tandil)",
+          "association": "ARG"
+        },
+        {
+          "id": "60015a1015ec06f98695",
+          "name": "Villa Mitre (Bahía Blanca)",
+          "association": "ARG"
+        },
+        {
+          "id": "98cb64838a5ea0ad98db",
+          "name": "Douglas Haig (Pergamino)",
+          "association": "ARG"
+        },
+        {
+          "id": "3052e291ae5d45d21715",
+          "name": "Sportivo Belgrano (San Francisco)",
+          "association": "ARG"
+        },
+        {
+          "id": "d6fdf8fb275324dc0a0b",
+          "name": "Gimnasia y Esgrima (Concepción del Uruguay)",
+          "association": "ARG"
+        },
+        {
+          "id": "fff3239c96d3e1e9e056",
+          "name": "Defensores de Belgrano (Villa Ramallo)",
+          "association": "ARG"
+        },
+        {
+          "id": "8bfe7ca0dac2d500cbc9",
+          "name": "Boca Unidos (Corrientes)",
+          "association": "ARG"
+        },
+        {
+          "id": "44c288578d8fe4fe5b13",
+          "name": "Sarmiento (Resistencia)",
+          "association": "ARG"
+        },
+        {
+          "id": "9c9af3838c269808d6c9",
+          "name": "Juventud Antoniana (Salta)",
+          "association": "ARG"
+        },
+        {
+          "id": "82aa14c13cd62e1bfc0b",
+          "name": "San Martín (Formosa)",
+          "association": "ARG"
+        },
+        {
+          "id": "11928a7afc3878f74eca",
+          "name": "Cipolletti (Cipolletti)",
+          "association": "ARG"
+        },
+        {
+          "id": "e326f78cc4c213b8149b",
+          "name": "Huracán Las Heras (Las Heras)",
+          "association": "ARG"
+        }
+      ],
+      "sources": [
+        "https://assets1.afa.com.ar/2026/Lau/Boletin-Especial-6823---Reglamento-del-Campeonato-de-Primera-Nacional-2026.pdf",
+        "https://assets1.afa.com.ar/2025/GAIOLI---septoct/Estatuto----28.10.2025.pdf",
+        "https://www.futbolinterior.com.ar/escudos/ppal/afa.php?cod=a&id=1",
+        "https://www.futbolinterior.com.ar/escudos/ppal/afa.php?cod=a&id=1&pag=2",
+        "https://assets1.afa.com.ar/2025/LEA-2026/FEBRERO/14-REGLAMENTO-FEDERAL-A-2026-%281%29.pdf"
+      ],
+      "note": "Representative 15-club pool, distinct AFA affiliation pathway. Includes recently relegated and established clubs known at both opening anchors; seeded two-place admission projections only, not a simulated Federal A league. July opening results unavailable; withhold 2026 decisions."
+    }
+  }
+}

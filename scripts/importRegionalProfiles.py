@@ -25,6 +25,12 @@ def runtime_clubs():
         for anchor in fields.values():
             for field in anchor.values():
                 for c in field['clubs']:add(c['id'],c['name'],c['association'])
+    for path in [base/'americasChlUryPerPools161.json',base/'americasMexColEcuPools161.json',ROOT/'research/americas161/mex-col-ecu/mexico-fields.json']:
+        for anchor in read(path).values():
+            for field in anchor.values():
+                for c in field['clubs']:add(c['id'],c['name'],c['association'])
+    for field in [read(base/'americasBrazilD161.json'),*read(base/'americasArgentinaFeeder161.json')['fields'].values()]:
+        for c in field['clubs']:add(c['id'],c['name'],c['association'])
     for code,field in read(base/'south.json').items():
         for id,c in field['clubs'].items():add(id,c['name'],code.split('.')[0])
     for c in read(base/'global/database.json')['clubs']:add(c['club_id'],c['canonical_name'],c['association_code'])

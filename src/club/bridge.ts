@@ -1,4 +1,5 @@
 import {southCups,south} from '../engine/club/southData'
+import {playableSouthLower,playableAmericas161} from '../engine/club/americas161Codes'
 import {isExpansionLeague,expansionRules} from '../engine/club/domesticExpansion'
 import {registryOpening} from '../engine/club/registryRules'
 import {upstream,continental} from '../engine/club/global/catalogue'
@@ -43,7 +44,7 @@ export const hasFormat = (code:string,start?:Start,legacy:boolean|'c3b'|'c4'=fal
   (start ? !!current[start][code] : Object.values(current).some(rules=>!!rules[code])));
 
 export function opensLater(start:Start, season:string, results:number, code:string) {
-  if(south[code]||registryOpening(code,start,season)?.matches?.length)return false
+  if(south[code]&&!playableSouthLower.has(code)||registryOpening(code,start,season)?.matches?.length)return false
   return !results && (!!current[start][code] || !!cupDefinition(code,start)?.special) &&
     (season.length===4 ? start==='2026-07-01' : start==='2026-01-01')
 }
@@ -109,6 +110,9 @@ export function fullBackground(settings:Settings,start:Start,federations=false,p
   const europeanHosts=new Set(Object.keys(leagues).filter(c=>!isExpansionLeague(c,start)).map(c=>c.split('.')[0]))
   for(const code of Object.keys(leagues)){
     const host=code.split('.')[0]
+    if(code==='MEX.2'&&!settings[code])continue // closed, independent sporting boundary
+    if(code==='BRA.4'&&!settings[code]&&(!settings['BRA.3']||settings['BRA.3']==='database-only'))continue
+    if((['CHI.3','URU.3','ECU.3','PER.3'].includes(code)||code.startsWith('ARG.3.'))&&!settings[code]&&(!settings[host+'.2']||settings[host+'.2']==='database-only')&&!(host==='ARG'&&Object.keys(settings).some(c=>c.startsWith('ARG.3.'))))continue
     if(host==='USA'&&!settings[code])continue // independent closed competitions
     if(!hosts.has(host)&&(!all||!europeanHosts.has(host)))continue
     include(code)
@@ -175,7 +179,10 @@ export function resolveSelection(requested:Settings,start:Start,policy:Selection
     for(const code of divisions) {
       // The 2026 championship requires real regional tables, never pool ranks.
       if(host==='NZL'&&code.startsWith('NZL.2.')){if(settings[code]!=='detailed')settings[code]='background';continue}
-      if(rules[code].feederOnly||south[code]&&code.endsWith('.2')||Number(code.split('.')[1])>active) settings[code]='database-only'
+      // These newly playable tiers are opt-in: merely choosing a higher
+      // division retains its legacy lower-tier pool, including Brazil B/C.
+      const requestedDepth=Math.max(depth,(firstPool.get(host)??1)-1)
+      if(rules[code].feederOnly||playableAmericas161.has(code)&&Number(code.split('.')[1])>requestedDepth||south[code]&&code.endsWith('.2')&&!playableSouthLower.has(code)||Number(code.split('.')[1])>active) settings[code]='database-only'
       else if(settings[code]!=='detailed') settings[code]='background'
     }
   }

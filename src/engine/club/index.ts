@@ -1,3 +1,4 @@
+import {playableSouthLower} from './americas161Codes'
 import {regionalApplications} from './russianRegions'
 import {privateCoverage} from './leagueResults'
 import {calendarOrigin,firstStartDate} from './calendarOrigin'
@@ -143,7 +144,7 @@ export function leagueRulesFor(start: Start, year: number, options: Options) {
   return rules
 }
 function checkSettings(packs: Pack[], settings: Settings) {
-  for(const p of packs)if(south[p.competition]&&p.tier===2)
+  for(const p of packs)if(south[p.competition]&&p.tier===2&&!playableSouthLower.has(p.competition))
     check(settings[p.competition]==='database-only','South American second tiers are feeder pools')
   check(Object.keys(settings).length === packs.length && packs.every(p =>
     (['background', 'detailed'].includes(settings[p.competition]) || settings[p.competition]==='database-only' && (p.tier??0)>1)), 'Settings must cover exactly the selected competitions')
@@ -356,6 +357,10 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
       koreaFields(rules,fields.get('KOR.1')?.length??0,fields.get('KOR.2')?.length??0)
     afcFields(rules,fields,options)
     if(options.domesticPolicy==='selective-v9')nzRules(rules,fields,y)
+    // Série C expands through actual linked D admissions. Missing July
+    // results or nonselected pools cannot create four invented entrants.
+    if(fields.has('BRA.3')&&settings['BRA.3']!=='database-only'&&rules['BRA.3'])
+      rules['BRA.3'].size=fields.get('BRA.3')!.length
     for (const calendar of ['summer', 'winter'] as const) {
       const summer = calendar === 'summer'
       if (summer ? y < 2026 : date < y + '-07-01') continue
