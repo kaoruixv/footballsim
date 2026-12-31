@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import {createServer} from 'vite'
 import extrasV3 from '../src/engine/club/extraLeagueScoresV3.json' with {type:'json'}
+import extrasV4 from '../src/engine/club/extraLeagueScoresV4.json' with {type:'json'}
 import splits from '../src/engine/club/splitLeagueScoresV3.json' with {type:'json'}
 import extras from '../src/engine/club/extraLeagueScores.json' with {type:'json'}
 import scores from '../src/engine/club/startResults.json' with {type:'json'}
@@ -13,10 +14,12 @@ try{
   const load=path=>server.ssrLoadModule('/src/club/'+path+'.ts')
   const {ClubDatabase}=await load('database')
   const {default:shared}=await import('../src/engine/club/publicLeagueScores.json',{with:{type:'json'}})
+  const {default:sharedV4}=await import('../src/engine/club/publicLeagueScoresV4.json',{with:{type:'json'}})
   const {resultCount,leagueResults}=await server.ssrLoadModule('/src/engine/club/leagueResults.ts')
   assert.equal(resultCount('ENG.1','2026-27','2026-07-01','2026-12-25'),160)
   assert.equal(resultCount('ENG.1','2026-27','2026-07-01','2026-12-26'),160)
   assert.equal(resultCount('ENG.1','2026-27','2026-07-01','2026-12-27'),167)
+  assert.equal(resultCount('ENG.1','2026-27','2026-07-01','2026-12-31'),180)
   const {catalogueForDate,starts,lastStartDate}=await load('contract')
   const {create,change,validate,storageCopy,currentEloPolicy,prepareSimulation}=await load('saves')
   const {changeCombined}=await load('combinedSaves')
@@ -51,6 +54,19 @@ try{
   const withdrawn=olderUkraine.filter(r=>!ukrainian.some(game=>game[1]===r[1]&&game[2]===r[2]))
   assert.equal(withdrawn.length,1)
   assert.equal(withdrawn[0][0],'2026-11-21')
+  for(const [key,rows] of Object.entries(extrasV4)){
+    const [code,season]=key.split('/')
+    assert.deepEqual(leagueResults(code,season,'europe-v3'),records[key]??[],key+' v3 immutable')
+    const seen=new Set((records[key]??[]).map(r=>r[1]+'/'+r[2]))
+    records[key]=[...(records[key]??[]),...rows.filter(r=>!seen.has(r[1]+'/'+r[2]))].sort(([a],[b])=>a<b?-1:a>b?1:0)
+    assert.equal(new Set(records[key].map(r=>r.slice(0,3).join('/'))).size,records[key].length,key+' v4 repeated score')
+  }
+  for(const [key,rows] of Object.entries(sharedV4)){
+    const [code,season]=key.split('/')
+    assert.deepEqual(leagueResults(code,season,'europe-open-v3'),shared[key]??calendar[key]??[],key+' open-v3 immutable')
+    const openV4=leagueResults(code,season,'europe-open-v4')
+    assert.equal(openV4.length,(shared[key]??[]).length+rows.length,key+' open-v4 count')
+  }
   const russian=leagueResults('RUS.1','2026-27')
   assert.equal(russian.length,136)
   const spanish=leagueResults('ESP.1','2026-27')

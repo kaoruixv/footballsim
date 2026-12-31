@@ -1,5 +1,11 @@
 # Current project status (short handoff)
 
+## 1.6.1 verified 2026/27 historical results backfill · 2026-12-31
+
+- Branch `codex/161-fixture-results-backfill` (from `codex/161-all-integrated` `b94170c8`). Added versioned `europe-v4` / `europe-open-v4` result policies (`src/engine/club/extraLeagueScoresV4.json`, `src/engine/club/publicLeagueScoresV4.json`) so all legacy policies (`results-2026-v1`, `europe-v2`/`europe-open-v2`, `europe-v3`/`europe-open-v3`) remain immutable. Engine gap-fill logic in `domestic.ts` and `calendar.ts` is untouched (only policy-version checks widened for `europe-v4`).
+- Backfilled verified 2026/27 results through `2026-12-30` across all 9 target leagues (`ENG.1` 180, `ENG.2` 288, `ESP.1` 172, `FRA.1` 126, `GER.1` 126, `ITA.1` 160, `NED.1` 151, `POR.1` 141, `CZE.1` 142): +25 newly completed Dec 29–30 matches (`ENG.1` +10 MD18, `ENG.2` +12 MD24 cross-verified 24/24 against official EFL Dec 29 table, `POR.1` +3 MD16) plus full public-ledger parity (`1,023` rows in `publicLeagueScoresV4.json`). Winter-break leagues (`ESP.1`, `FRA.1`, `GER.1`, `ITA.1`, `NED.1`, `CZE.1`) had no new matches after Dec 13–21. Updated `vite.config.ts`, `scripts/releaseCheck.mjs`, `scripts/clubStartDates.mjs`, and `scripts/clubFixtureSync161.mjs`.
+- Verified in sandbox via Python schema/pack/pairing/table validator (9/9 leagues, zero duplicate pairings, zero same-day double-bookings, exact club IDs, 24/24 EFL table match). Sandbox runs Node 18 without `node_modules`, so `npm run build`, `scripts/clubFixtureSync161.mjs`, `scripts/clubStartDates.mjs`, `scripts/clubScoringSaves.mjs`, and `npm run test:release` must be run on host Mac (Node 20+). No push to `main`, no deployment.
+
 ## 1.6.0 CI-only edition audit repair · 2026-12-30
 
 - `8b7430a3` passed all 143 fresh host gates ([receipt](../qa-club-elo-table/browser-ucSssB/receipt.json)) and pushed to main. Pages run [52797070553](https://github.com/kaoruixv/footballsim/actions/runs/52797070553) failed at `auditInputs.mjs` in `test:editions`: Asian Cup 2023 finals are in 2024, so live-mode instant correctly reserves matches beyond the 2023 cursor. No Pages publication confirmed. Repair uses explicit completed-edition audit horizon (including AFF Cup 2020 final Jan 2022) and asserts live reservation/nation-state invariance separately. No application changes.
