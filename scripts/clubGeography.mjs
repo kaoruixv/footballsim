@@ -46,6 +46,11 @@ try{
   assert.deepEqual(reversed.get(divisions[1]),[south])
   const json=f=>JSON.parse(readFileSync(f))
   const areas=json('src/engine/club/areaByClub.json')
+  const restoredItalian=json('src/engine/club/depthWestItalyAustria.json')['2026-07-01']
+  const locationEvidence=json('research/depth161-italy-geography.json')
+  assert.equal(locationEvidence.length,43)
+  for(const r of locationEvidence)assert(areasByCode[areas[r.id]]&&areas[r.id]===r.area&&r.source,r.name)
+  for(const field of Object.values(restoredItalian))for(const c of field.clubs)assert(areasByCode[areas[c.id]],c.name)
   const points=json('src/engine/club/groundPoints.json')
   for(const [id,point] of Object.entries(points)){
     const c=json('club-data/profiles/records/'+id.slice(0,2)+'.json')[id]

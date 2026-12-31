@@ -43,6 +43,17 @@ try{
      assert.deepEqual(zones({...view,movements:[{club:view.table[3].club,kind:'relegation',target:'lower'}]},state),[[4,'R',false]])
    }
  }
+ const {expansionPack}=await server.ssrLoadModule('/src/engine/club/domesticExpansion.ts')
+ for(const start of ['2026-01-01','2026-07-01']){
+   const p=expansionPack(start,'ITA.4.a')??JSON.parse(await readFile('club-data/c0-18/'+start+'/core/ITA.4.a.json','utf8'))
+   const v=preview(p,{})
+   v.table??=Object.keys(p.clubs).map((club,i)=>({...e.table[0],club,rank:i+1,played:0,points:0}))
+   const zones=(view,state)=>[...tableMarks(view,p,[p],[],state)].flatMap(([id,ms])=>ms.filter(m=>['down','survival'].includes(m.kind)).map(m=>[view.table.findIndex(r=>r.club===id)+1,m.label])).sort((a,b)=>a[0]-b[0])
+   assert.deepEqual(zones(v),[[13,'Pl'],[14,'Pl'],[15,'Pl'],[16,'Pl'],[17,'R'],[18,'R']])
+   const completed={...v,complete:true,table:v.table.map((r,i)=>({...r,played:34,points:i<=12?40:i===13?40:i===14?33:i===15?32:25}))}
+   const state={start,packs:[p],editions:[completed],settings:{'ITA.4.a':'background'},options:{domesticVersion:7,domesticPolicy:'selective-v9'}}
+   assert.deepEqual(zones(completed,state),[[14,'Pl'],[15,'Pl'],[16,'R'],[17,'R'],[18,'R']])
+ }
  const {openingPacks}=await server.ssrLoadModule('/src/club/opening.ts')
  const {validatePack}=await server.ssrLoadModule('/src/club/database.ts')
  const {create,apply,current}=await server.ssrLoadModule('/src/engine/club/index.ts')

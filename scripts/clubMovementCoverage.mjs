@@ -6,6 +6,7 @@ import {createServer} from 'vite'
 // separately exercised by the named engine regressions.
 const special=[
  {codes:'ARG.2 COL.2 CHI.2 URU.2 ECU.2 PER.2',test:'clubAmericas161.mjs',reason:'Sporting phase and playoff outcomes plus top-flight annual/average relegation exchange'},
+ {codes:"AUT.3.ost AUT.3.west AUT.4.burgenland AUT.4.karnten AUT.4.noe AUT.4.ooe AUT.4.salzburg AUT.4.steiermark AUT.4.tirol AUT.4.vorarlberg AUT.4.wien",start:"2026-07-01",test:"clubAustria161.mjs",reason:"ÖFB regional/state reform: promotion licences, regional quotas and spring split"},
  {codes:'ENG.7.isthmian ENG.7.northern-premier-league ENG.7.southern-central ENG.7.southern-south ENG.8.isthmian-north ENG.8.isthmian-south-central ENG.8.isthmian-south-east ENG.8.northern-east ENG.8.northern-midlands ENG.8.northern-west ENG.8.southern-central ENG.8.southern-south',test:'clubDomesticRegional.mjs',reason:'English regional exchange uses all groups and geographical allocation'},
  {codes:'NZL.2.central NZL.2.north NZL.2.south NZL.3.canterbury NZL.3.central NZL.3.nelson NZL.3.north NZL.3.otago',test:'clubDomesticNZ.mjs',reason:'2026 championship qualification and provisional post-reform same-region exchange'},
  {codes:'RUS.3.gold RUS.3.silver RUS.4.1 RUS.4.2 RUS.4.3 RUS.4.4',test:'clubRussianPyramid.mjs',reason:'Russian phase exchange, regional licensing and summer/winter boundary'},

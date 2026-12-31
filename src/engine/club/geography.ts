@@ -111,6 +111,7 @@ export function redraw(cal:Calendar,leagues:Map<string,Edition>,fields:Map<strin
     if(tier==='GER.4'&&(year<2027||fields.get('GER.4.bayern')?.length!==0))continue
     const keys=Object.keys(layout),codes=keys.map(k=>tier+'.'+k)
     const groups=codes.map(code=>leagues.get(code)!)
+    if(tier==='ITA.4'&&groups.some(e=>e?.feederDecision?.from==='ITA.5'))continue
     if(groups.some((e,i)=>!e?.complete||!e.table||e.deferred||!fields.get(codes[i])?.length||
       cal.input.settings[codes[i]]==='database-only'||cal.regulation(codes[i],e.season)?.feederEntrants))continue
     const before=codes.map(c=>fields.get(c)!),ids=before.flat()

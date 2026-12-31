@@ -14,6 +14,8 @@ import {dutchReserveExchange} from './dutchReserves'
 import {reserveMinimumTier,reserveLevel,reserveRulesEnabled,reserveTeam,reserveTierAllowed,tierNumber} from './reserveRules'
 import {limitSecondTeams,reserveExits,holdConflictingAdmissions} from './reserveExchange'
 import {multiExchange} from './multiExchange'
+import {portugalFourthExchange} from './portugalFourth'
+import {belgiumExchange} from './belgium161'
 import {czechJulyRedraw} from './czechJuly'
 import { regionalPlayoffs,englishPyramid } from './regional'
 import {afcExchange} from './afcDomestic'
@@ -730,6 +732,10 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
     }
   }
   if(federationPolicy(cal.input.options.domesticPolicy))multiExchange(cal,leagues,fields,sizes)
+  if(cal.input.options.domesticPolicy==='selective-v9'){
+    portugalFourthExchange(cal,leagues,fields,sizes,year)
+    belgiumExchange(cal,leagues,fields,sizes)
+  }
   if(revisedFederations(cal.input.options.domesticPolicy)){
     // Apply only the net contraction at an unmodelled boundary. Where
     // KOS.3 is loaded the regular exchange already sends four down, two up.

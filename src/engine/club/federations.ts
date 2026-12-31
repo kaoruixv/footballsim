@@ -185,6 +185,9 @@ export function federationRules(rules:Record<string,LeagueRule>,start:Start,year
 export function sharedRoute(code:string){
   if(code.startsWith('ESP.4.'))return 'ESP.3'
   if(code.startsWith('ITA.4.'))return 'ITA.3'
+  if(code.startsWith('POR.4.'))return 'POR.3'
+  if(code.startsWith('BEL.3.'))return 'BEL.2'
+  if(['AUT.3.nord','AUT.3.sud'].includes(code))return 'AUT.2'
   if(code.startsWith('ALB.4.'))return 'ALB.3'
   if(code.startsWith('MDA.3.'))return 'MDA.2'
 }

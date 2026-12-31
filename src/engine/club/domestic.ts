@@ -9,7 +9,7 @@ import {southLeague} from './southLeague'
 import {americasChlUryPerCodes,americasChlUryPerLeague,americasChlUryPerRules} from './americasChlUryPer161'
 import {americasMexColEcu161,americasMexColEcuLeague} from './americasMexColEcu161'
 import {argentinaSecond161,brazilThird161} from './americasArgBra161'
-import {expansionNote,mexicoOpening} from './domesticExpansion'
+import {expansionNote,mexicoOpening,isFeederOnly} from './domesticExpansion'
 import {r5RecoveredCup} from './r5CupOpening'
 import {startCupHistory,cupEntrants,englishOpening} from './europeanCupHistory'
 import maltaOpening from "./qualification-malta-opening.json"
@@ -958,7 +958,9 @@ export function definedCup(cal: Calendar, p: Pack, year: number, leagues: Map<st
   // No pre-start bracket is implied. When a winter cup overlaps a missing
   // summer season or a deferred league, use only same-anchor membership.
   const membership=new Map<string,string[]>()
-  if(opening)for(const pack of cal.input.packs)if(pack.tier && (rule.from?.includes(pack.competition) ?? pack.competition.startsWith(host+'.')))
+  // Regional feeder shortlists are not registered national-cup entrants.
+  const candidateOnly=(code:string)=>/^(?:ESP|FRA|NED|POR|ITA)\.5\.|^BEL\.4\.|^AUT\.4\.pool\./.test(code)&&isFeederOnly(code)
+  if(opening)for(const pack of cal.input.packs)if(pack.tier && (rule.from?.includes(pack.competition) ?? (pack.competition.startsWith(host+'.')&&!candidateOnly(pack.competition))))
     membership.set(pack.competition,Object.keys(pack.clubs).sort())
   const eligible = (code: string, source: Map<string, Edition>) =>
     (source.get(code)?.table?.map(r => r.club) ?? (source===leagues?membership.get(code):undefined))?.filter(id => !rule.generated ||
@@ -970,7 +972,7 @@ export function definedCup(cal: Calendar, p: Pack, year: number, leagues: Map<st
   if(history)return history
   const recovered=rule.generated&&!published?r5RecoveredCup(cal,p,year,eligible(host+'.1',leagues),eligible(host+'.2',leagues),european??new Set()):undefined
   if(recovered)return recovered
-  const from = rule.generated && !rule.from ? [...new Set([...leagues.keys(),...membership.keys()])].filter(c => c.startsWith(host + '.') && /^\d/.test(c.split('.')[1])) : rule.from
+  const from = rule.generated && !rule.from ? [...new Set([...leagues.keys(),...membership.keys()])].filter(c => c.startsWith(host + '.') && /^\d/.test(c.split('.')[1])&&!candidateOnly(c)) : rule.from
   let ids = from?.flatMap(code => eligible(code, leagues)) ?? Object.keys(p.clubs)
   const excluded=cal.regulation(p.competition,summer?String(year):season(year))?.excluded
   if (rule.previousTop && from) {

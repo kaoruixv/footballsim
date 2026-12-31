@@ -1,0 +1,1501 @@
+{
+  "status": "research-only-not-runtime",
+  "groups": {
+    "2026-01-01": {
+      "BEL.3.ffa": {
+        "code": "BEL.3.ffa",
+        "title": "Nationale 1 – FFA",
+        "associationName": "Belgium",
+        "season": "2025-26",
+        "tier": 3,
+        "expected": 12,
+        "clubs": [
+          {
+            "id": "west-BEL-815ec8597a0e93523276",
+            "name": "Crossing Schaerbeek",
+            "association": "BEL"
+          },
+          {
+            "id": "west-BEL-a225026492dbff9e2347",
+            "name": "Habay-la-Neuve",
+            "association": "BEL"
+          },
+          {
+            "id": "west-BEL-38be81d975bf9315eb26",
+            "name": "Meux",
+            "association": "BEL"
+          },
+          {
+            "id": "west-BEL-3a6a145ce98a54bcf6cb",
+            "name": "Mons",
+            "association": "BEL"
+          },
+          {
+            "id": "west-BEL-f1baecbc79e52d205427",
+            "name": "Rochefort",
+            "association": "BEL"
+          },
+          {
+            "id": "west-BEL-fc5d038f25b8f08d434b",
+            "name": "SL16 FC",
+            "association": "BEL"
+          },
+          {
+            "id": "west-BEL-1aaba3c5ce766d02a739",
+            "name": "Stockay",
+            "association": "BEL"
+          },
+          {
+            "id": "west-BEL-65264f525f489fc6ff3a",
+            "name": "Tubize-Braine",
+            "association": "BEL"
+          },
+          {
+            "id": "west-BEL-557bdb9a8f170f2f9278",
+            "name": "Union Namur",
+            "association": "BEL"
+          },
+          {
+            "id": "west-BEL-6606b0a0bf5f6d742425",
+            "name": "Union SG B",
+            "association": "BEL"
+          },
+          {
+            "id": "west-BEL-591bcdc78b0ce2cebb09",
+            "name": "Virton",
+            "association": "BEL"
+          },
+          {
+            "id": "west-BEL-d51d8b0d32cce11e5e4c",
+            "name": "Zébra Élites",
+            "association": "BEL"
+          }
+        ],
+        "sourceCompetition": "BEL.3.ffa",
+        "sources": [
+          "https://en.wikipedia.org/wiki/2025%E2%80%9326_Belgian_National_Division_1",
+          "https://www.voetbalinbelgie.be/downloads/2025-2026-URBSFA_Reglement_Livre_A_ACFF.pdf#page=61",
+          "https://www.ffa.be/nouvelles/le-calendrier-de-la-d1-acff-2025-2026-est-disponible"
+        ],
+        "results": [],
+        "familyReview": {
+          "west-BEL-6606b0a0bf5f6d742425": {
+            "name": "Union SG B",
+            "kind": "B",
+            "parent": "e6387e79ccb4f43f501f",
+            "status": "matched"
+          }
+        },
+        "rawAliases": {},
+        "draftLeagueRule": {
+          "calendar": "winter",
+          "size": 12,
+          "legs": 2,
+          "order": [
+            "won",
+            "gd",
+            "gf",
+            "awayWins",
+            "awayGoals"
+          ],
+          "provisional": true,
+          "split": {
+            "sizes": [
+              6,
+              6
+            ],
+            "legs": 2,
+            "carry": "half"
+          }
+        },
+        "hold": "Club-level professional licences, Belgian stream-sensitive relegation and U23 family constraints require implementation; cannot treat conditional promotions as automatic."
+      },
+      "BEL.3.vv": {
+        "code": "BEL.3.vv",
+        "title": "Nationale 1 – VV",
+        "associationName": "Belgium",
+        "season": "2025-26",
+        "tier": 3,
+        "expected": 16,
+        "clubs": [
+          {
+            "id": "west-BEL-7a5cd9c231ff6962ce82",
+            "name": "Belisia",
+            "association": "BEL"
+          },
+          {
+            "id": "west-BEL-0784eb265f48e2fbb771",
+            "name": "Dessel",
+            "association": "BEL"
+          },
+          {
+            "id": "west-BEL-0fa3f2a215b07ee98277",
+            "name": "Diegem",
+            "association": "BEL"
+          },
+          {
+            "id": "e57146033ec686de022d",
+            "name": "Hasselt",
+            "association": "BEL"
+          },
+          {
+            "id": "west-BEL-30bcec76013d1f67000b",
+            "name": "Hoogstraten",
+            "association": "BEL"
+          },
+          {
+            "id": "west-BEL-0be953e84db10cd8e3fc",
+            "name": "Houtvenne",
+            "association": "BEL"
+          },
+          {
+            "id": "west-BEL-93e914a87d4bc59777b1",
+            "name": "Jong Cercle",
+            "association": "BEL"
+          },
+          {
+            "id": "west-BEL-f8333deeb34b6f7c406f",
+            "name": "Knokke",
+            "association": "BEL"
+          },
+          {
+            "id": "west-BEL-37768d84cf9471316bfc",
+            "name": "Lyra-Lierse",
+            "association": "BEL"
+          },
+          {
+            "id": "west-BEL-3ef9ca6a00751b223abd",
+            "name": "Merelbeke",
+            "association": "BEL"
+          },
+          {
+            "id": "west-BEL-590a225b54d6928c9a85",
+            "name": "Ninove",
+            "association": "BEL"
+          },
+          {
+            "id": "west-BEL-8b239271c69804096802",
+            "name": "OH Leuven U-23",
+            "association": "BEL"
+          },
+          {
+            "id": "west-BEL-35b91120290bc891d634",
+            "name": "Roeselare",
+            "association": "BEL"
+          },
+          {
+            "id": "west-BEL-acbfd278c9d9c8846a2c",
+            "name": "Thes",
+            "association": "BEL"
+          },
+          {
+            "id": "west-BEL-756f23637dc8cb13b13e",
+            "name": "Tienen",
+            "association": "BEL"
+          },
+          {
+            "id": "west-BEL-59c71a769ed5d8ad85e2",
+            "name": "Zelzate",
+            "association": "BEL"
+          }
+        ],
+        "sourceCompetition": "BEL.3.vv",
+        "sources": [
+          "https://en.wikipedia.org/wiki/2025%E2%80%9326_Belgian_National_Division_1",
+          "https://www.voetbalinbelgie.be/downloads/2025-2026-KBVB_bondsreglement_Boek_V_voetbalvlaanderen.pdf#page=73"
+        ],
+        "results": [],
+        "familyReview": {
+          "west-BEL-93e914a87d4bc59777b1": {
+            "name": "Jong Cercle",
+            "kind": "B",
+            "parent": "1a14ae36b2e13d104732",
+            "status": "matched"
+          },
+          "west-BEL-8b239271c69804096802": {
+            "name": "OH Leuven U-23",
+            "kind": "B",
+            "parent": "01748ee0d43a0ad1446b",
+            "status": "matched"
+          }
+        },
+        "rawAliases": {},
+        "draftLeagueRule": {
+          "calendar": "winter",
+          "size": 16,
+          "legs": 2,
+          "order": [
+            "won",
+            "gd",
+            "gf",
+            "awayWins",
+            "awayGoals"
+          ],
+          "provisional": true
+        },
+        "hold": "Club-level professional licences, Belgian stream-sensitive relegation and U23 family constraints require implementation; cannot treat conditional promotions as automatic."
+      },
+      "POR.4.a": {
+        "code": "POR.4.a",
+        "title": "Campeonato de Portugal – A",
+        "associationName": "Portugal",
+        "season": "2025-26",
+        "tier": 4,
+        "expected": 14,
+        "clubs": [
+          {
+            "id": "west-POR-73f60e1e1986dc17ea23",
+            "name": "Bragança",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-b9c3987e2ae53c886d89",
+            "name": "Brito",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-9a96cef91a56c4c0603f",
+            "name": "Camacha",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-0ce8832f6a3621cfea77",
+            "name": "Celoricense",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-a7954d384f3e8a3b1bf5",
+            "name": "Chaves B",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-127855d03e7c2c1940cc",
+            "name": "Limianos",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-da318fcf4e26110b86a7",
+            "name": "Machico",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-8b4c8b6e7ec538898db6",
+            "name": "Martinho",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-17ef80fdf490d0b2e0e4",
+            "name": "Mirandela",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-5d875dd35ff3a816256c",
+            "name": "Monção",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-1756da801f45f8d33175",
+            "name": "Ribeira Brava",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-517842fb38b619d31288",
+            "name": "Tirsense",
+            "association": "POR"
+          },
+          {
+            "id": "a7a73b6346851d26b829",
+            "name": "Vianense",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-fb4155a46e0c9d571399",
+            "name": "Vilaverdense",
+            "association": "POR"
+          }
+        ],
+        "sourceCompetition": "POR.4.a",
+        "sources": [
+          "https://en.wikipedia.org/wiki/2025%E2%80%9326_Campeonato_de_Portugal",
+          "https://www.fpf.pt/pt/DownloadDocument.ashx?id=30345#page=1"
+        ],
+        "results": [],
+        "familyReview": {
+          "west-POR-a7954d384f3e8a3b1bf5": {
+            "name": "Chaves B",
+            "kind": "B",
+            "parent": "1e85127d4ff407e2d0cf",
+            "status": "matched"
+          }
+        },
+        "rawAliases": {},
+        "hold": "Four geographic series of 14; cross-series geographic promotion pools and final, district admissions and relegation; 2026/27 survival playoff changes. No equivalent current engine format; retain research-only field."
+      },
+      "POR.4.b": {
+        "code": "POR.4.b",
+        "title": "Campeonato de Portugal – B",
+        "associationName": "Portugal",
+        "season": "2025-26",
+        "tier": 4,
+        "expected": 14,
+        "clubs": [
+          {
+            "id": "west-POR-3f221f83ecfe8ccd46d3",
+            "name": "Alpendorada",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-5b1f194f3f1fe546805f",
+            "name": "Anadia",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-295ad80085100b2f6e3e",
+            "name": "Aparecida",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-4a042433fe8381e9adbb",
+            "name": "Beira-Mar",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-87de380394ba2034b7ec",
+            "name": "Cinfães",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-05d09daf33fdebbedc09",
+            "name": "Florgrade",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-8e82b1a617bb5e2ea692",
+            "name": "Gouveia",
+            "association": "POR"
+          },
+          {
+            "id": "ee6e4ab7da4b1e89765e",
+            "name": "Leça",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-c22d9caa282199c1e92a",
+            "name": "Rebordosa",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-40d1995efe16572db2d7",
+            "name": "Resende",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-45fe7ef7c433ff731cb1",
+            "name": "Salgueiros",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-7a2b8aa5f1ba4e898c83",
+            "name": "União de Lamas",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-4282b6d6dbaa13f0c30f",
+            "name": "Vila Meã",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-b9b5d6ddf5294c11636c",
+            "name": "Vila Real",
+            "association": "POR"
+          }
+        ],
+        "sourceCompetition": "POR.4.b",
+        "sources": [
+          "https://en.wikipedia.org/wiki/2025%E2%80%9326_Campeonato_de_Portugal",
+          "https://www.fpf.pt/pt/DownloadDocument.ashx?id=30345#page=1"
+        ],
+        "results": [],
+        "familyReview": {},
+        "rawAliases": {},
+        "hold": "Four geographic series of 14; cross-series geographic promotion pools and final, district admissions and relegation; 2026/27 survival playoff changes. No equivalent current engine format; retain research-only field."
+      },
+      "POR.4.c": {
+        "code": "POR.4.c",
+        "title": "Campeonato de Portugal – C",
+        "associationName": "Portugal",
+        "season": "2025-26",
+        "tier": 4,
+        "expected": 14,
+        "clubs": [
+          {
+            "id": "west-POR-ad603d7fa0dbc988ff30",
+            "name": "Benfica Castelo Branco",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-036d9bb4858374d1b8d0",
+            "name": "Eléctrico",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-904086f9cc6ed5b32c53",
+            "name": "Fátima",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-2cae10051ff9a1e539da",
+            "name": "Lajense",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-074ed39de7054e88e8e4",
+            "name": "Marialvas",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-0f391e9faf1b6ddf9bcd",
+            "name": "Marinhense",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-b2d2f2c28e99a55adf0f",
+            "name": "Mortágua",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-3029a82b8fd55d76d28c",
+            "name": "Naval 1893",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-2589d07b0b489df4c0b1",
+            "name": "Oliveira do Hospital",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-18b1d884781c52c26936",
+            "name": "Peniche",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-1ca006515fd70c56edc9",
+            "name": "S.C. Lusitânia",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-c51c1e1b6a27ff091040",
+            "name": "Samora Correia",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-18e9dcaf1f522f5dbc9e",
+            "name": "Serra",
+            "association": "POR"
+          },
+          {
+            "id": "0b31ede864b404b70e09",
+            "name": "Vitória de Sernache",
+            "association": "POR"
+          }
+        ],
+        "sourceCompetition": "POR.4.c",
+        "sources": [
+          "https://en.wikipedia.org/wiki/2025%E2%80%9326_Campeonato_de_Portugal",
+          "https://www.fpf.pt/pt/DownloadDocument.ashx?id=30345#page=1"
+        ],
+        "results": [],
+        "familyReview": {},
+        "rawAliases": {},
+        "hold": "Four geographic series of 14; cross-series geographic promotion pools and final, district admissions and relegation; 2026/27 survival playoff changes. No equivalent current engine format; retain research-only field."
+      },
+      "POR.4.d": {
+        "code": "POR.4.d",
+        "title": "Campeonato de Portugal – D",
+        "associationName": "Portugal",
+        "season": "2025-26",
+        "tier": 4,
+        "expected": 14,
+        "clubs": [
+          {
+            "id": "west-POR-2b3e4d9d9ef5360ca931",
+            "name": "Alcochetense",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-50ae3ee6a636d7ae9df5",
+            "name": "Alverca B",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-45e6b59d1d724811c2a0",
+            "name": "Comércio e Indústria",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-8fcd6069ff6498b70d8b",
+            "name": "Juventude",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-b06df9445e4b5bf7cdc1",
+            "name": "Lagoa",
+            "association": "POR"
+          },
+          {
+            "id": "63d34ffc246edb12b071",
+            "name": "Louletano",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-c00a3b7ddf2e19717b92",
+            "name": "Malveira",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-c56c86ef37d433c8e943",
+            "name": "Moncarapachense",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-2fa05625ee9ebb6da9b8",
+            "name": "O Elvas",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-f1a506187eb8ef360035",
+            "name": "Oriental de Lisboa",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-917311e15221df85fdcd",
+            "name": "Portimonense B",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-29ca91e3544aa5c18663",
+            "name": "Serpa",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-86c6f94c682c4555b70a",
+            "name": "Sintrense",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-f173dec607b38a6a9f69",
+            "name": "Vasco da Gama",
+            "association": "POR"
+          }
+        ],
+        "sourceCompetition": "POR.4.d",
+        "sources": [
+          "https://en.wikipedia.org/wiki/2025%E2%80%9326_Campeonato_de_Portugal",
+          "https://www.fpf.pt/pt/DownloadDocument.ashx?id=30345#page=1"
+        ],
+        "results": [],
+        "familyReview": {
+          "west-POR-50ae3ee6a636d7ae9df5": {
+            "name": "Alverca B",
+            "kind": "B",
+            "parent": "787240797be8bd4ba54c",
+            "status": "matched"
+          },
+          "west-POR-917311e15221df85fdcd": {
+            "name": "Portimonense B",
+            "kind": "B",
+            "parent": "3a7b706b603d03fbc616",
+            "status": "matched"
+          }
+        },
+        "rawAliases": {},
+        "hold": "Four geographic series of 14; cross-series geographic promotion pools and final, district admissions and relegation; 2026/27 survival playoff changes. No equivalent current engine format; retain research-only field."
+      }
+    },
+    "2026-07-01": {
+      "BEL.3.ffa": {
+        "code": "BEL.3.ffa",
+        "title": "Nationale 1 – FFA",
+        "associationName": "Belgium",
+        "season": "2026-27",
+        "tier": 3,
+        "expected": 12,
+        "clubs": [
+          {
+            "id": "west-BEL-c16567a32c529e3c82ba",
+            "name": "Flénu",
+            "association": "BEL"
+          },
+          {
+            "id": "west-BEL-a225026492dbff9e2347",
+            "name": "Habay-la-Neuve",
+            "association": "BEL"
+          },
+          {
+            "id": "west-BEL-38be81d975bf9315eb26",
+            "name": "Meux",
+            "association": "BEL"
+          },
+          {
+            "id": "west-BEL-3a6a145ce98a54bcf6cb",
+            "name": "Mons",
+            "association": "BEL"
+          },
+          {
+            "id": "3d4676f2272e12509cc4",
+            "name": "Olympic Charleroi",
+            "association": "BEL"
+          },
+          {
+            "id": "west-BEL-4506d1a312b6ef207ace",
+            "name": "Onhaye",
+            "association": "BEL"
+          },
+          {
+            "id": "a0a690a0d4ba85aa53cb",
+            "name": "RWDM Brussels",
+            "association": "BEL"
+          },
+          {
+            "id": "west-BEL-f1baecbc79e52d205427",
+            "name": "Rochefort",
+            "association": "BEL"
+          },
+          {
+            "id": "west-BEL-fc5d038f25b8f08d434b",
+            "name": "SL16 FC",
+            "association": "BEL"
+          },
+          {
+            "id": "west-BEL-65264f525f489fc6ff3a",
+            "name": "Tubize-Braine",
+            "association": "BEL"
+          },
+          {
+            "id": "west-BEL-6606b0a0bf5f6d742425",
+            "name": "Union SG B",
+            "association": "BEL"
+          },
+          {
+            "id": "west-BEL-d51d8b0d32cce11e5e4c",
+            "name": "Zébra Élites",
+            "association": "BEL"
+          }
+        ],
+        "sourceCompetition": "BEL.3.ffa",
+        "sources": [
+          "https://en.wikipedia.org/wiki/2026%E2%80%9327_Belgian_Division_1",
+          "https://www.voetbalinbelgie.be/downloads/2025-2026-URBSFA_Reglement_Livre_A_ACFF.pdf#page=61",
+          "https://www.ffa.be/nouvelles/les-calendriers-d1-d2-et-d3-ffa-2026-2027-sont-disponibles"
+        ],
+        "results": [],
+        "familyReview": {
+          "west-BEL-6606b0a0bf5f6d742425": {
+            "name": "Union SG B",
+            "kind": "B",
+            "parent": "e6387e79ccb4f43f501f",
+            "status": "matched"
+          }
+        },
+        "rawAliases": {
+          "west-BEL-76fdfd1adc8fce971f70": "a0a690a0d4ba85aa53cb"
+        },
+        "draftLeagueRule": {
+          "calendar": "winter",
+          "size": 12,
+          "legs": 2,
+          "order": [
+            "won",
+            "gd",
+            "gf",
+            "awayWins",
+            "awayGoals"
+          ],
+          "provisional": true,
+          "split": {
+            "sizes": [
+              6,
+              6
+            ],
+            "legs": 2,
+            "carry": "half"
+          }
+        },
+        "hold": "Club-level professional licences, Belgian stream-sensitive relegation and U23 family constraints require implementation; cannot treat conditional promotions as automatic."
+      },
+      "BEL.3.vv": {
+        "code": "BEL.3.vv",
+        "title": "Nationale 1 – VV",
+        "associationName": "Belgium",
+        "season": "2026-27",
+        "tier": 3,
+        "expected": 16,
+        "clubs": [
+          {
+            "id": "west-BEL-7a5cd9c231ff6962ce82",
+            "name": "Belisia",
+            "association": "BEL"
+          },
+          {
+            "id": "west-BEL-0784eb265f48e2fbb771",
+            "name": "Dessel",
+            "association": "BEL"
+          },
+          {
+            "id": "west-BEL-d4ef87b772cf075e8fc9",
+            "name": "Harelbeke",
+            "association": "BEL"
+          },
+          {
+            "id": "west-BEL-646642ce6b859e7d4079",
+            "name": "Heist",
+            "association": "BEL"
+          },
+          {
+            "id": "west-BEL-30bcec76013d1f67000b",
+            "name": "Hoogstraten",
+            "association": "BEL"
+          },
+          {
+            "id": "west-BEL-0be953e84db10cd8e3fc",
+            "name": "Houtvenne",
+            "association": "BEL"
+          },
+          {
+            "id": "west-BEL-93e914a87d4bc59777b1",
+            "name": "Jong Cercle",
+            "association": "BEL"
+          },
+          {
+            "id": "west-BEL-f8333deeb34b6f7c406f",
+            "name": "Knokke",
+            "association": "BEL"
+          },
+          {
+            "id": "west-BEL-37768d84cf9471316bfc",
+            "name": "Lyra-Lierse",
+            "association": "BEL"
+          },
+          {
+            "id": "west-BEL-fc5d0f6fa3ab47953bed",
+            "name": "Mandel United",
+            "association": "BEL"
+          },
+          {
+            "id": "west-BEL-3ef9ca6a00751b223abd",
+            "name": "Merelbeke",
+            "association": "BEL"
+          },
+          {
+            "id": "west-BEL-8b239271c69804096802",
+            "name": "OH Leuven U-23",
+            "association": "BEL"
+          },
+          {
+            "id": "west-BEL-35b91120290bc891d634",
+            "name": "Roeselare",
+            "association": "BEL"
+          },
+          {
+            "id": "west-BEL-acbfd278c9d9c8846a2c",
+            "name": "Thes",
+            "association": "BEL"
+          },
+          {
+            "id": "west-BEL-756f23637dc8cb13b13e",
+            "name": "Tienen",
+            "association": "BEL"
+          },
+          {
+            "id": "west-BEL-59c71a769ed5d8ad85e2",
+            "name": "Zelzate",
+            "association": "BEL"
+          }
+        ],
+        "sourceCompetition": "BEL.3.vv",
+        "sources": [
+          "https://en.wikipedia.org/wiki/2026%E2%80%9327_Belgian_Division_1",
+          "https://www.voetbalinbelgie.be/downloads/2025-2026-KBVB_bondsreglement_Boek_V_voetbalvlaanderen.pdf#page=73"
+        ],
+        "results": [],
+        "familyReview": {
+          "west-BEL-93e914a87d4bc59777b1": {
+            "name": "Jong Cercle",
+            "kind": "B",
+            "parent": "1a14ae36b2e13d104732",
+            "status": "matched"
+          },
+          "west-BEL-8b239271c69804096802": {
+            "name": "OH Leuven U-23",
+            "kind": "B",
+            "parent": "01748ee0d43a0ad1446b",
+            "status": "matched"
+          }
+        },
+        "rawAliases": {},
+        "draftLeagueRule": {
+          "calendar": "winter",
+          "size": 16,
+          "legs": 2,
+          "order": [
+            "won",
+            "gd",
+            "gf",
+            "awayWins",
+            "awayGoals"
+          ],
+          "provisional": true
+        },
+        "hold": "Club-level professional licences, Belgian stream-sensitive relegation and U23 family constraints require implementation; cannot treat conditional promotions as automatic."
+      },
+      "POR.4.a": {
+        "code": "POR.4.a",
+        "title": "Campeonato de Portugal – A",
+        "associationName": "Portugal",
+        "season": "2026-27",
+        "tier": 4,
+        "expected": 14,
+        "clubs": [
+          {
+            "id": "df2510f7677ad64be9f8",
+            "name": "Braga B",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-73f60e1e1986dc17ea23",
+            "name": "Bragança",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-b9c3987e2ae53c886d89",
+            "name": "Brito",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-0ce8832f6a3621cfea77",
+            "name": "Celoricense",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-a7954d384f3e8a3b1bf5",
+            "name": "Chaves B",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-127855d03e7c2c1940cc",
+            "name": "Limianos",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-921ea601aa07e7d8c739",
+            "name": "Maia",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-09bc05f82754057fddef",
+            "name": "Maria da Fonte",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-ece3b692e663a50ee302",
+            "name": "Montalegre",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-2cbd3a59b114b31cd485",
+            "name": "Ponte da Barca",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-c22d9caa282199c1e92a",
+            "name": "Rebordosa",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-517842fb38b619d31288",
+            "name": "Tirsense",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-4282b6d6dbaa13f0c30f",
+            "name": "Vila Meã",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-a0d3c2f6afa00a62d64a",
+            "name": "Vinhais",
+            "association": "POR"
+          }
+        ],
+        "sourceCompetition": "POR.4.a",
+        "sources": [
+          "https://en.wikipedia.org/wiki/2026%E2%80%9327_Campeonato_de_Portugal",
+          "https://www.fpf.pt/DownloadDocument.ashx?id=32633#page=15"
+        ],
+        "results": [],
+        "familyReview": {
+          "df2510f7677ad64be9f8": {
+            "name": "Braga B",
+            "kind": "B",
+            "parent": "b6c32cbf4dc3c3f78ded",
+            "status": "registry"
+          },
+          "west-POR-a7954d384f3e8a3b1bf5": {
+            "name": "Chaves B",
+            "kind": "B",
+            "parent": "1e85127d4ff407e2d0cf",
+            "status": "matched"
+          }
+        },
+        "rawAliases": {},
+        "hold": "Four geographic series of 14; cross-series geographic promotion pools and final, district admissions and relegation; 2026/27 survival playoff changes. No equivalent current engine format; retain research-only field."
+      },
+      "POR.4.b": {
+        "code": "POR.4.b",
+        "title": "Campeonato de Portugal – B",
+        "associationName": "Portugal",
+        "season": "2026-27",
+        "tier": 4,
+        "expected": 14,
+        "clubs": [
+          {
+            "id": "west-POR-3f221f83ecfe8ccd46d3",
+            "name": "Alpendorada",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-4a042433fe8381e9adbb",
+            "name": "Beira-Mar",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-cb9ce70cedf757aa4093",
+            "name": "Calheta",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-9a96cef91a56c4c0603f",
+            "name": "Camacha",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-037a60a324e771b4b644",
+            "name": "Castro Daire",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-87de380394ba2034b7ec",
+            "name": "Cinfães",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-05d09daf33fdebbedc09",
+            "name": "Florgrade",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-8f81531332d0cb961205",
+            "name": "Guarda",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-da318fcf4e26110b86a7",
+            "name": "Machico",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-05596ad3953e19acfd42",
+            "name": "Ovarense",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-45fe7ef7c433ff731cb1",
+            "name": "Salgueiros",
+            "association": "POR"
+          },
+          {
+            "id": "8803903b29bf60afd68f",
+            "name": "Sanjoanense",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-076ff2ffc175be9c241e",
+            "name": "Sousense",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-7a2b8aa5f1ba4e898c83",
+            "name": "União de Lamas",
+            "association": "POR"
+          }
+        ],
+        "sourceCompetition": "POR.4.b",
+        "sources": [
+          "https://en.wikipedia.org/wiki/2026%E2%80%9327_Campeonato_de_Portugal",
+          "https://www.fpf.pt/DownloadDocument.ashx?id=32633#page=15"
+        ],
+        "results": [],
+        "familyReview": {},
+        "rawAliases": {},
+        "hold": "Four geographic series of 14; cross-series geographic promotion pools and final, district admissions and relegation; 2026/27 survival playoff changes. No equivalent current engine format; retain research-only field."
+      },
+      "POR.4.c": {
+        "code": "POR.4.c",
+        "title": "Campeonato de Portugal – C",
+        "associationName": "Portugal",
+        "season": "2026-27",
+        "tier": 4,
+        "expected": 14,
+        "clubs": [
+          {
+            "id": "west-POR-50ae3ee6a636d7ae9df5",
+            "name": "Alverca B",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-1caf9ec3523d172b425e",
+            "name": "Atlético da Malveira",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-ad603d7fa0dbc988ff30",
+            "name": "Benfica Castelo Branco",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-746027179c5499b66f70",
+            "name": "Fazendense",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-904086f9cc6ed5b32c53",
+            "name": "Fátima",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-074ed39de7054e88e8e4",
+            "name": "Marialvas",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-b2d2f2c28e99a55adf0f",
+            "name": "Mortágua",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-3029a82b8fd55d76d28c",
+            "name": "Naval 1893",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-2f494ec7f13cf4d999f3",
+            "name": "Nazarenos",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-233105221570440f254e",
+            "name": "Nogueirense",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-2fa05625ee9ebb6da9b8",
+            "name": "O Elvas",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-2589d07b0b489df4c0b1",
+            "name": "Oliveira do Hospital",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-f3856c29f1ce95bfad86",
+            "name": "Sertanense",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-5472f29067d94d36a8c5",
+            "name": "União da Serra",
+            "association": "POR"
+          }
+        ],
+        "sourceCompetition": "POR.4.c",
+        "sources": [
+          "https://en.wikipedia.org/wiki/2026%E2%80%9327_Campeonato_de_Portugal",
+          "https://www.fpf.pt/DownloadDocument.ashx?id=32633#page=15"
+        ],
+        "results": [],
+        "familyReview": {
+          "west-POR-50ae3ee6a636d7ae9df5": {
+            "name": "Alverca B",
+            "kind": "B",
+            "parent": "787240797be8bd4ba54c",
+            "status": "matched"
+          }
+        },
+        "rawAliases": {},
+        "hold": "Four geographic series of 14; cross-series geographic promotion pools and final, district admissions and relegation; 2026/27 survival playoff changes. No equivalent current engine format; retain research-only field."
+      },
+      "POR.4.d": {
+        "code": "POR.4.d",
+        "title": "Campeonato de Portugal – D",
+        "associationName": "Portugal",
+        "season": "2026-27",
+        "tier": 4,
+        "expected": 14,
+        "clubs": [
+          {
+            "id": "b72a6676c37de8a5149e",
+            "name": "1.º Dezembro",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-2b3e4d9d9ef5360ca931",
+            "name": "Alcochetense",
+            "association": "POR"
+          },
+          {
+            "id": "45c8a930ced779cb6e04",
+            "name": "Amora",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-52afd56b88124a21e1b8",
+            "name": "Imortal",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-8fcd6069ff6498b70d8b",
+            "name": "Juventude de Évora",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-b06df9445e4b5bf7cdc1",
+            "name": "Lagoa",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-2cae10051ff9a1e539da",
+            "name": "Lajense",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-b9b685c97ff54c6a743c",
+            "name": "Mineiro Aljustrelense",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-dabde28f9769b35f5b99",
+            "name": "Portel",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-e569546190ad48cf8890",
+            "name": "Real",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-91ac5167101b7830a357",
+            "name": "Santa Clara B",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-29ca91e3544aa5c18663",
+            "name": "Serpa",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-86c6f94c682c4555b70a",
+            "name": "Sintrense",
+            "association": "POR"
+          },
+          {
+            "id": "west-POR-5d7383d3535fab84a855",
+            "name": "Vitória de Setúbal",
+            "association": "POR"
+          }
+        ],
+        "sourceCompetition": "POR.4.d",
+        "sources": [
+          "https://en.wikipedia.org/wiki/2026%E2%80%9327_Campeonato_de_Portugal",
+          "https://www.fpf.pt/DownloadDocument.ashx?id=32633#page=15"
+        ],
+        "results": [],
+        "familyReview": {
+          "west-POR-91ac5167101b7830a357": {
+            "name": "Santa Clara B",
+            "kind": "B",
+            "parent": "18c6cd9e0c1d6e7efb4f",
+            "status": "matched"
+          }
+        },
+        "rawAliases": {},
+        "hold": "Four geographic series of 14; cross-series geographic promotion pools and final, district admissions and relegation; 2026/27 survival playoff changes. No equivalent current engine format; retain research-only field."
+      }
+    }
+  },
+  "candidateFeederPools": {
+    "status": "research-only, tier membership confirmed retrospectively, promotion admission/licensing not confirmed; not runtime",
+    "groups": {
+      "2026-01-01": {
+        "NED.5.a": [
+          {
+            "id": "west-NED-b18f11264f60feb4aadb",
+            "name": "HVV Hollandia",
+            "source": "https://nl.wikipedia.org/wiki/Vierde_divisie_2025/26"
+          },
+          {
+            "id": "west-NED-8369350daa1d30f9aa05",
+            "name": "RKVV DEM",
+            "source": "https://nl.wikipedia.org/wiki/Vierde_divisie_2025/26"
+          },
+          {
+            "id": "west-NED-e76fa0c20a79f646b8a7",
+            "name": "SJC",
+            "source": "https://nl.wikipedia.org/wiki/Vierde_divisie_2025/26"
+          },
+          {
+            "id": "west-NED-ee54ae5b627ca9430ae1",
+            "name": "Ter Leede",
+            "source": "https://nl.wikipedia.org/wiki/Vierde_divisie_2025/26"
+          },
+          {
+            "id": "west-NED-98f5bc8d855528edc39f",
+            "name": "VPV Purmersteijn",
+            "source": "https://nl.wikipedia.org/wiki/Vierde_divisie_2025/26"
+          },
+          {
+            "id": "west-NED-ba177365c954dffdf3a9",
+            "name": "SV Kampong",
+            "source": "https://nl.wikipedia.org/wiki/Vierde_divisie_2025/26"
+          }
+        ],
+        "NED.5.b": [
+          {
+            "id": "west-NED-615d514ea27c46854d2b",
+            "name": "HBS",
+            "source": "https://nl.wikipedia.org/wiki/Vierde_divisie_2025/26"
+          },
+          {
+            "id": "west-NED-13aa71191083e6069004",
+            "name": "Quick",
+            "source": "https://nl.wikipedia.org/wiki/Vierde_divisie_2025/26"
+          },
+          {
+            "id": "west-NED-ff8ed0595a38dba8cc8d",
+            "name": "SC Feyenoord",
+            "source": "https://nl.wikipedia.org/wiki/Vierde_divisie_2025/26"
+          },
+          {
+            "id": "west-NED-cf20d304d7db457e98ed",
+            "name": "VOC",
+            "source": "https://nl.wikipedia.org/wiki/Vierde_divisie_2025/26"
+          },
+          {
+            "id": "west-NED-b533d11d4d3f27a3d292",
+            "name": "XerxesDZB",
+            "source": "https://nl.wikipedia.org/wiki/Vierde_divisie_2025/26"
+          },
+          {
+            "id": "west-NED-62901613e300716ca6a5",
+            "name": "vv Capelle",
+            "source": "https://nl.wikipedia.org/wiki/Vierde_divisie_2025/26"
+          }
+        ],
+        "NED.5.c": [
+          {
+            "id": "west-NED-215e5ebd32a4aa5979f1",
+            "name": "Achilles Veen",
+            "source": "https://nl.wikipedia.org/wiki/Vierde_divisie_2025/26"
+          },
+          {
+            "id": "west-NED-2f22b213f39d3e27db66",
+            "name": "EVV",
+            "source": "https://nl.wikipedia.org/wiki/Vierde_divisie_2025/26"
+          },
+          {
+            "id": "west-NED-7af725cdcd4db7badb73",
+            "name": "OJC Rosmalen",
+            "source": "https://nl.wikipedia.org/wiki/Vierde_divisie_2025/26"
+          },
+          {
+            "id": "west-NED-f5b673879d8001762e58",
+            "name": "SV Venray",
+            "source": "https://nl.wikipedia.org/wiki/Vierde_divisie_2025/26"
+          },
+          {
+            "id": "west-NED-513533fc655eead796a9",
+            "name": "VV Baronie",
+            "source": "https://nl.wikipedia.org/wiki/Vierde_divisie_2025/26"
+          },
+          {
+            "id": "west-NED-a63e1467d2ce9891bbd4",
+            "name": "VV Dongen",
+            "source": "https://nl.wikipedia.org/wiki/Vierde_divisie_2025/26"
+          }
+        ],
+        "NED.5.d": [
+          {
+            "id": "west-NED-8af5f240514933b8d797",
+            "name": "DETO",
+            "source": "https://nl.wikipedia.org/wiki/Vierde_divisie_2025/26"
+          },
+          {
+            "id": "west-NED-ea0013777b68125232a9",
+            "name": "HZVV",
+            "source": "https://nl.wikipedia.org/wiki/Vierde_divisie_2025/26"
+          },
+          {
+            "id": "west-NED-46119aa8cbc2a7c034bf",
+            "name": "ONS Sneek",
+            "source": "https://nl.wikipedia.org/wiki/Vierde_divisie_2025/26"
+          },
+          {
+            "id": "west-NED-ba67abd8fbb66614506f",
+            "name": "Quick '20",
+            "source": "https://nl.wikipedia.org/wiki/Vierde_divisie_2025/26"
+          },
+          {
+            "id": "west-NED-b986d6836b7f4a17d8a9",
+            "name": "SVZW",
+            "source": "https://nl.wikipedia.org/wiki/Vierde_divisie_2025/26"
+          },
+          {
+            "id": "west-NED-2520b32cbdb7946196e3",
+            "name": "WHC",
+            "source": "https://nl.wikipedia.org/wiki/Vierde_divisie_2025/26"
+          }
+        ]
+      },
+      "2026-07-01": {
+        "NED.5.a": [
+          {
+            "id": "west-NED-f89d8305964307b6cfe1",
+            "name": "ARC",
+            "source": "https://www.knvb.nl/downloads/bestand/30115/vierde-divisie-a-2026-2027"
+          },
+          {
+            "id": "west-NED-4556da027c71775d1b2a",
+            "name": "DEM",
+            "source": "https://www.knvb.nl/downloads/bestand/30115/vierde-divisie-a-2026-2027"
+          },
+          {
+            "id": "west-NED-bdf4aac1ae0baa47af77",
+            "name": "HBC",
+            "source": "https://www.knvb.nl/downloads/bestand/30115/vierde-divisie-a-2026-2027"
+          },
+          {
+            "id": "f1c7f239059ae6d25651",
+            "name": "Huizen",
+            "source": "https://www.knvb.nl/downloads/bestand/30115/vierde-divisie-a-2026-2027"
+          },
+          {
+            "id": "west-NED-4b578d12ad3931b6781f",
+            "name": "JOS/Watergraafsmeer",
+            "source": "https://www.knvb.nl/downloads/bestand/30115/vierde-divisie-a-2026-2027"
+          },
+          {
+            "id": "west-NED-e76fa0c20a79f646b8a7",
+            "name": "SJC",
+            "source": "https://www.knvb.nl/downloads/bestand/30115/vierde-divisie-a-2026-2027"
+          }
+        ],
+        "NED.5.b": [
+          {
+            "id": "a0ec9826f5cf8c6ae34b",
+            "name": "ASWH",
+            "source": "https://www.knvb.nl/downloads/bestand/30116/vierde-divisie-b-2026-2027"
+          },
+          {
+            "id": "west-NED-62901613e300716ca6a5",
+            "name": "Capelle",
+            "source": "https://www.knvb.nl/downloads/bestand/30116/vierde-divisie-b-2026-2027"
+          },
+          {
+            "id": "west-NED-615d514ea27c46854d2b",
+            "name": "HBS",
+            "source": "https://www.knvb.nl/downloads/bestand/30116/vierde-divisie-b-2026-2027"
+          },
+          {
+            "id": "west-NED-ff8ed0595a38dba8cc8d",
+            "name": "SC Feyenoord",
+            "source": "https://www.knvb.nl/downloads/bestand/30116/vierde-divisie-b-2026-2027"
+          },
+          {
+            "id": "9bb3fea9304d21c5e0a7",
+            "name": "Scheveningen",
+            "source": "https://www.knvb.nl/downloads/bestand/30116/vierde-divisie-b-2026-2027"
+          },
+          {
+            "id": "west-NED-b533d11d4d3f27a3d292",
+            "name": "XerxesDZB",
+            "source": "https://www.knvb.nl/downloads/bestand/30116/vierde-divisie-b-2026-2027"
+          }
+        ],
+        "NED.5.c": [
+          {
+            "id": "west-NED-513533fc655eead796a9",
+            "name": "Baronie",
+            "source": "https://www.knvb.nl/downloads/bestand/30117/vierde-divisie-c-2026-2027"
+          },
+          {
+            "id": "west-NED-210581bed61a98757835",
+            "name": "LRC",
+            "source": "https://www.knvb.nl/downloads/bestand/30117/vierde-divisie-c-2026-2027"
+          },
+          {
+            "id": "cc837820190802103a1d",
+            "name": "SV Meerssen",
+            "source": "https://www.knvb.nl/downloads/bestand/30117/vierde-divisie-c-2026-2027"
+          },
+          {
+            "id": "west-NED-f5b673879d8001762e58",
+            "name": "SV Venray",
+            "source": "https://www.knvb.nl/downloads/bestand/30117/vierde-divisie-c-2026-2027"
+          },
+          {
+            "id": "822d747154de4e500e4a",
+            "name": "SteDoCo",
+            "source": "https://www.knvb.nl/downloads/bestand/30117/vierde-divisie-c-2026-2027"
+          },
+          {
+            "id": "west-NED-dc789d057ddc3902f289",
+            "name": "Wittenhorst",
+            "source": "https://www.knvb.nl/downloads/bestand/30117/vierde-divisie-c-2026-2027"
+          }
+        ],
+        "NED.5.d": [
+          {
+            "id": "west-NED-f4dfd5ab78bd572ca905",
+            "name": "Berkum",
+            "source": "https://www.knvb.nl/downloads/bestand/30118/vierde-divisie-d-2026-2027"
+          },
+          {
+            "id": "west-NED-8af5f240514933b8d797",
+            "name": "DETO",
+            "source": "https://www.knvb.nl/downloads/bestand/30118/vierde-divisie-d-2026-2027"
+          },
+          {
+            "id": "8e0094ee99bae72fe6db",
+            "name": "HSC '21",
+            "source": "https://www.knvb.nl/downloads/bestand/30118/vierde-divisie-d-2026-2027"
+          },
+          {
+            "id": "west-NED-46119aa8cbc2a7c034bf",
+            "name": "ONS Sneek",
+            "source": "https://www.knvb.nl/downloads/bestand/30118/vierde-divisie-d-2026-2027"
+          },
+          {
+            "id": "494c322595ece814f069",
+            "name": "SV Urk",
+            "source": "https://www.knvb.nl/downloads/bestand/30118/vierde-divisie-d-2026-2027"
+          },
+          {
+            "id": "west-NED-2520b32cbdb7946196e3",
+            "name": "WHC",
+            "source": "https://www.knvb.nl/downloads/bestand/30118/vierde-divisie-d-2026-2027"
+          }
+        ]
+      }
+    }
+  }
+}

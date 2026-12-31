@@ -1,0 +1,978 @@
+{
+  "2026-01-01": {
+    "ESP.5.1": [
+      {
+        "id": "west-ESP-3af53ba6036bd10d146a",
+        "name": "Montañeros",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-784e6c40d92728d8d1f9",
+        "name": "Somozas",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-c74529fb1bc7f1e17142",
+        "name": "Barco",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-57ec5db5d1600b38143c",
+        "name": "Viveiro",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-fa67b4c26fad6338206d",
+        "name": "Atlético Arteixo",
+        "association": "ESP"
+      }
+    ],
+    "ESP.5.2": [
+      {
+        "id": "west-ESP-d9e2c5817b1ed75ed927",
+        "name": "Gijón Industrial",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-b7a15007e4c845910236",
+        "name": "Ceares",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-7c3797cfab4503321aef",
+        "name": "Llanes",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-1d0452097dd02771bc16",
+        "name": "Praviano",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-65306857d5ff88fdfa84",
+        "name": "Tuilla",
+        "association": "ESP"
+      }
+    ],
+    "ESP.5.3": [
+      {
+        "id": "west-ESP-ddb827e5a8ba71a5fdd9",
+        "name": "Atlético Albericia",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-ee180ac986a2aa5ccce7",
+        "name": "Guarnizo",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-a9a5e4bde8c041e25dc5",
+        "name": "Vimenor",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-239646c9a272d330d588",
+        "name": "Barquereño",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-0b14409afd1740f1a110",
+        "name": "Bezana",
+        "association": "ESP"
+      }
+    ],
+    "ESP.5.4": [
+      {
+        "id": "west-ESP-2b26894ee22abe8da02f",
+        "name": "Lagun Onak",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-49a37cb144aed871e217",
+        "name": "Aurrerá Vitoria",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-c8230b616d412b1bca30",
+        "name": "Touring",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-599e81e22258821c70b2",
+        "name": "Zamudio",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-d6cad3b98db545f39583",
+        "name": "Derio",
+        "association": "ESP"
+      }
+    ],
+    "ESP.5.5": [
+      {
+        "id": "west-ESP-86dd1e27af77d540db44",
+        "name": "Tona",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-9686cbac5566c5a303f3",
+        "name": "Cerdanyola del Vallès",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-d26818c1a7d5bd127633",
+        "name": "Grama",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-49a45a9bb6f471b3c66c",
+        "name": "Mollerussa",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-b59fcfb208b693b08f25",
+        "name": "Vilanova",
+        "association": "ESP"
+      }
+    ],
+    "ESP.5.6": [
+      {
+        "id": "west-ESP-eed557684a97f5fbbad2",
+        "name": "Atzeneta",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-e4702ef4ee284e88ea39",
+        "name": "Roda",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-5cb2df23317b25748ef4",
+        "name": "Crevillente",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-8e37d975cc51d2ff1afb",
+        "name": "Utiel",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-d21fce45959795820bde",
+        "name": "Vall de Uxó",
+        "association": "ESP"
+      }
+    ],
+    "ESP.5.7": [
+      {
+        "id": "west-ESP-268bd265907b50882253",
+        "name": "Trival Valderas",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-012c36b612addac60670",
+        "name": "Galapagar",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-9dcef8fec22408c8f370",
+        "name": "Pozuelo de Alarcón",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-79f9062b5ae3c89a8ec6",
+        "name": "Villaverde San Andrés",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-63634a73710c3fb8e89b",
+        "name": "México FC",
+        "association": "ESP"
+      }
+    ],
+    "ESP.5.8": [
+      {
+        "id": "west-ESP-58875e43fe52d34b1030",
+        "name": "Atlético Bembibre",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-f00c5ff15399787e915c",
+        "name": "La Virgen del Camino",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-8bdcc9b4a1c445d62a9b",
+        "name": "Becerril",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-1afee7e8d7687cf9c8d9",
+        "name": "Almazán",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-52efc292b71a5a6fae2e",
+        "name": "Santa Marta",
+        "association": "ESP"
+      }
+    ],
+    "ESP.5.9": [
+      {
+        "id": "west-ESP-4f61d8159df05d6a1b38",
+        "name": "Huétor Tájar",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-f9fe8970c72a08eebba2",
+        "name": "Huétor Vega",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-4a597bdeb341051f5d6b",
+        "name": "Arenas",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-32bd408796b892487c09",
+        "name": "Ciudad de Torredonjimeno",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-1e5ba2a9a99f675e36c5",
+        "name": "San Pedro",
+        "association": "ESP"
+      }
+    ],
+    "ESP.5.10": [
+      {
+        "id": "west-ESP-af1ebdf2dfc273108064",
+        "name": "Pozoblanco",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-586a36db2a3be6d1344e",
+        "name": "Bollullos",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-5a9b76f655218ddabbcb",
+        "name": "Chiclana",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-fdbd6ef9ae769964f479",
+        "name": "Conil",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-f141417ddb9009edccd6",
+        "name": "Tomares",
+        "association": "ESP"
+      }
+    ],
+    "ESP.5.11": [
+      {
+        "id": "west-ESP-b75b335b068d979c9965",
+        "name": "Platges de Calvià",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-06d4fb355b2a1a0e03e9",
+        "name": "Portmany",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-1d2a82d5a4c89fb19243",
+        "name": "Llosetense",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-9ba67cab4892f9f58423",
+        "name": "Alcúdia",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-e6f00efea987f6f1dea7",
+        "name": "Santanyí",
+        "association": "ESP"
+      }
+    ],
+    "ESP.5.12": [
+      {
+        "id": "1ac42e90d148f318b27f",
+        "name": "Tamaraceite",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-f86ff54e0445e59631a8",
+        "name": "San Fernando",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-75246bd44a18f0e52840",
+        "name": "Unión Sur Yaiza",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-c22e167404a987db607a",
+        "name": "Telde",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-7ffbfc3eed5558fe7271",
+        "name": "Panadería Pulido",
+        "association": "ESP"
+      }
+    ],
+    "ESP.5.13": [
+      {
+        "id": "west-ESP-78594ec007d44447bdfc",
+        "name": "Muleño",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-52add9d3e859cb6f966f",
+        "name": "El Palmar",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-0aa449260e5cdc158a9f",
+        "name": "Bala Azul",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-e9a45c5b635423d64bd0",
+        "name": "Santomera",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-2696cd7b4ef2b08a46fa",
+        "name": "Minerva",
+        "association": "ESP"
+      }
+    ],
+    "ESP.5.14": [
+      {
+        "id": "west-ESP-b34912d1ecba6a8358f5",
+        "name": "Azuaga",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-6276378722d0ff5ec757",
+        "name": "Jerez",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-bc40dd8662b421c513dd",
+        "name": "Diocesano",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-076828e375ed86fb846c",
+        "name": "Villafranca",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-fc4b1e613dad504a345d",
+        "name": "Calamonte",
+        "association": "ESP"
+      }
+    ],
+    "ESP.5.15": [
+      {
+        "id": "west-ESP-e44f8b00dd1b7985305e",
+        "name": "Pamplona",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-5f8fcf49af289702989f",
+        "name": "Txantrea",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-799b873a98e36d48f05b",
+        "name": "Subiza",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-0f53842cb725edf45cfc",
+        "name": "Huarte",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-1efc8f6e55d505841a0e",
+        "name": "Cortes",
+        "association": "ESP"
+      }
+    ],
+    "ESP.5.16": [
+      {
+        "id": "west-ESP-3b1b1dae71310cd7c99e",
+        "name": "Oyonesa",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-5cc279bdcbc6a98287cb",
+        "name": "Berceo",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-479e9a3691d23d20a9bc",
+        "name": "Pradejón",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-b9ccc262483c40013dfd",
+        "name": "La Calzada",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-2f5dd9403190ef85072b",
+        "name": "Agoncillo",
+        "association": "ESP"
+      }
+    ],
+    "ESP.5.17": [
+      {
+        "id": "west-ESP-8381a7313691c24f27b4",
+        "name": "Illueca",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-1d283fcf521c7a7f40e5",
+        "name": "Utrillas",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-0c9c33f6125529e3831f",
+        "name": "Almudévar",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-e9acc70ff12b795a508a",
+        "name": "Épila",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-a286a90f2071cbd2632b",
+        "name": "Tamarite",
+        "association": "ESP"
+      }
+    ],
+    "ESP.5.18": [
+      {
+        "id": "west-ESP-db7ce016cb1f27607540",
+        "name": "Villarrubia",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-4a2f636f484ec5af3bd3",
+        "name": "Tarancón",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-ed5526880d08d7f04335",
+        "name": "Azuqueca",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-2cebaeec97eaa69d4892",
+        "name": "Villacañas",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-232d61908e8020a96a07",
+        "name": "Marchamalo",
+        "association": "ESP"
+      }
+    ]
+  },
+  "2026-07-01": {
+    "ESP.5.1": [
+      {
+        "id": "west-ESP-99c6d4bce4fe9fc1347e",
+        "name": "Estradense",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-784e6c40d92728d8d1f9",
+        "name": "Somozas",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-fa67b4c26fad6338206d",
+        "name": "Atlético Arteixo",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-3af53ba6036bd10d146a",
+        "name": "Montañeros",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-c74529fb1bc7f1e17142",
+        "name": "Barco",
+        "association": "ESP"
+      }
+    ],
+    "ESP.5.2": [
+      {
+        "id": "west-ESP-2ea21d68e1545fee0bc6",
+        "name": "Mosconia",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-b7a15007e4c845910236",
+        "name": "Ceares",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-1d0452097dd02771bc16",
+        "name": "Praviano",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-d9e2c5817b1ed75ed927",
+        "name": "Gijón Industrial",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-133fd88101ee105524e8",
+        "name": "San Martín",
+        "association": "ESP"
+      }
+    ],
+    "ESP.5.3": [
+      {
+        "id": "west-ESP-ddb827e5a8ba71a5fdd9",
+        "name": "Atlético Albericia",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-ee180ac986a2aa5ccce7",
+        "name": "Guarnizo",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-a9a5e4bde8c041e25dc5",
+        "name": "Vimenor",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-c07668a85eab1fee655c",
+        "name": "Castro",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-0b14409afd1740f1a110",
+        "name": "Bezana",
+        "association": "ESP"
+      }
+    ],
+    "ESP.5.4": [
+      {
+        "id": "west-ESP-d6cad3b98db545f39583",
+        "name": "Derio",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-c8230b616d412b1bca30",
+        "name": "Touring",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-8ae7593eaadfbc8d76cb",
+        "name": "Santurtzi",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-f1ed0a3051366cf0e7bc",
+        "name": "San Ignacio",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-8e17e61390f0a4b0637f",
+        "name": "Aretxabaleta",
+        "association": "ESP"
+      }
+    ],
+    "ESP.5.5": [
+      {
+        "id": "west-ESP-86dd1e27af77d540db44",
+        "name": "Tona",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-9686cbac5566c5a303f3",
+        "name": "Cerdanyola del Vallès",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-d26818c1a7d5bd127633",
+        "name": "Grama",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-b59fcfb208b693b08f25",
+        "name": "Vilanova",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-49a45a9bb6f471b3c66c",
+        "name": "Mollerussa",
+        "association": "ESP"
+      }
+    ],
+    "ESP.5.6": [
+      {
+        "id": "west-ESP-5cb2df23317b25748ef4",
+        "name": "Crevillente",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-d21fce45959795820bde",
+        "name": "Vall de Uxó",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-2d4fe5534788918ad393",
+        "name": "Buñol",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-1d9357d135456bf967fa",
+        "name": "Athletic Torrellano",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-8e37d975cc51d2ff1afb",
+        "name": "Utiel",
+        "association": "ESP"
+      }
+    ],
+    "ESP.5.7": [
+      {
+        "id": "west-ESP-204823b74865ac8eaaf6",
+        "name": "Torrejón",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-268bd265907b50882253",
+        "name": "Trival Valderas",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-9dcef8fec22408c8f370",
+        "name": "Pozuelo de Alarcón",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-012c36b612addac60670",
+        "name": "Galapagar",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-3855aa180bceed52f250",
+        "name": "Real Aranjuez",
+        "association": "ESP"
+      }
+    ],
+    "ESP.5.8": [
+      {
+        "id": "west-ESP-52efc292b71a5a6fae2e",
+        "name": "Santa Marta",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-f00c5ff15399787e915c",
+        "name": "La Virgen del Camino",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-050c386806c141091226",
+        "name": "Atlético Mansillés",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-1afee7e8d7687cf9c8d9",
+        "name": "Almazán",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-0b0d0c62bb205bd32fe7",
+        "name": "Villaralbo",
+        "association": "ESP"
+      }
+    ],
+    "ESP.5.9": [
+      {
+        "id": "west-ESP-1e5ba2a9a99f675e36c5",
+        "name": "San Pedro",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-2c1a110eb9c1ef3f3173",
+        "name": "Churriana",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-f9fe8970c72a08eebba2",
+        "name": "Huétor Vega",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-32bd408796b892487c09",
+        "name": "Ciudad de Torredonjimeno",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-be198469aba7f88dfa3e",
+        "name": "Atlético Porcuna",
+        "association": "ESP"
+      }
+    ],
+    "ESP.5.10": [
+      {
+        "id": "west-ESP-586a36db2a3be6d1344e",
+        "name": "Bollullos",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-5a9b76f655218ddabbcb",
+        "name": "Chiclana",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-972fd663ba60d0e88def",
+        "name": "Dos Hermanas",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-fdbd6ef9ae769964f479",
+        "name": "Conil",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-f141417ddb9009edccd6",
+        "name": "Tomares",
+        "association": "ESP"
+      }
+    ],
+    "ESP.5.11": [
+      {
+        "id": "west-ESP-e84ec3e36d0644f993a9",
+        "name": "Binissalem",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-b75b335b068d979c9965",
+        "name": "Platges de Calvià",
+        "association": "ESP"
+      },
+      {
+        "id": "e5f3e8118296c1cfa1b7",
+        "name": "Porreres",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-1d2a82d5a4c89fb19243",
+        "name": "Llosetense",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-9ba67cab4892f9f58423",
+        "name": "Alcúdia",
+        "association": "ESP"
+      }
+    ],
+    "ESP.5.12": [
+      {
+        "id": "west-ESP-7ffbfc3eed5558fe7271",
+        "name": "Panadería Pulido",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-d6bcf5adea51141ea33c",
+        "name": "Villa de Santa Brígida",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-941ddeb5aa896a7da1d6",
+        "name": "Estrella",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-445134af35a99c1b5099",
+        "name": "Real Unión Tenerife",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-6700455b714a4def2242",
+        "name": "San Bartolomé",
+        "association": "ESP"
+      }
+    ],
+    "ESP.5.13": [
+      {
+        "id": "west-ESP-50899613b1fe5b3d8e7d",
+        "name": "Bullas Deportivo",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-e9a45c5b635423d64bd0",
+        "name": "Santomera",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-2696cd7b4ef2b08a46fa",
+        "name": "Minerva",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-14c9b08717d90ef25d33",
+        "name": "Atlético Santa Cruz",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-d0253e58916094279491",
+        "name": "Atlético Pulpileño",
+        "association": "ESP"
+      }
+    ],
+    "ESP.5.14": [
+      {
+        "id": "west-ESP-076828e375ed86fb846c",
+        "name": "Villafranca",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-3ccd7ab49d93cdb6e755",
+        "name": "Jaraíz",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-ca19daa3352fadbef7b1",
+        "name": "Llerenense",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-e5f49192a8ab7b1c78a5",
+        "name": "Cabeza del Buey",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-3d4cdf9ae39b9f32c2df",
+        "name": "Santa Amalia",
+        "association": "ESP"
+      }
+    ],
+    "ESP.5.15": [
+      {
+        "id": "west-ESP-5f8fcf49af289702989f",
+        "name": "Txantrea",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-799b873a98e36d48f05b",
+        "name": "Subiza",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-0f53842cb725edf45cfc",
+        "name": "Huarte",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-1efc8f6e55d505841a0e",
+        "name": "Cortes",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-a510db1f115cc24aee02",
+        "name": "Beti Kozkor",
+        "association": "ESP"
+      }
+    ],
+    "ESP.5.16": [
+      {
+        "id": "west-ESP-3b1b1dae71310cd7c99e",
+        "name": "Oyonesa",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-5cc279bdcbc6a98287cb",
+        "name": "Berceo",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-479e9a3691d23d20a9bc",
+        "name": "Pradejón",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-b9ccc262483c40013dfd",
+        "name": "La Calzada",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-2f5dd9403190ef85072b",
+        "name": "Agoncillo",
+        "association": "ESP"
+      }
+    ],
+    "ESP.5.17": [
+      {
+        "id": "west-ESP-c84ead28e6d1d3b79223",
+        "name": "Andorra",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-8381a7313691c24f27b4",
+        "name": "Illueca",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-0c9c33f6125529e3831f",
+        "name": "Almudévar",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-e9acc70ff12b795a508a",
+        "name": "Épila",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-a286a90f2071cbd2632b",
+        "name": "Tamarite",
+        "association": "ESP"
+      }
+    ],
+    "ESP.5.18": [
+      {
+        "id": "west-ESP-961961635d4ecd8a30c6",
+        "name": "Illescas",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-db7ce016cb1f27607540",
+        "name": "Villarrubia",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-4a2f636f484ec5af3bd3",
+        "name": "Tarancón",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-2cebaeec97eaa69d4892",
+        "name": "Villacañas",
+        "association": "ESP"
+      },
+      {
+        "id": "west-ESP-232d61908e8020a96a07",
+        "name": "Marchamalo",
+        "association": "ESP"
+      }
+    ]
+  }
+}

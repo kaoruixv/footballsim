@@ -1,0 +1,1472 @@
+{
+  "2026-01-01": {},
+  "2026-07-01": {
+    "AUT.3.nord": {
+      "code": "AUT.3.nord",
+      "title": "Regionalliga Nord",
+      "associationName": "Austria",
+      "season": "2026-27",
+      "tier": 3,
+      "rule": {
+        "calendar": "winter",
+        "size": 15,
+        "legs": 2,
+        "provisional": true,
+        "opens": "08-01",
+        "closes": "05-23",
+        "order": [
+          "gd",
+          "gf",
+          "headPoints",
+          "headGd"
+        ]
+      },
+      "clubs": [
+        {
+          "id": "1b2561f4b39a89bd2d30",
+          "name": "SV Ried II",
+          "association": "AUT"
+        },
+        {
+          "id": "2ad36339f2dbbfdb3dff",
+          "name": "SV Wallern",
+          "association": "AUT"
+        },
+        {
+          "id": "2de6b59392abc4ba4cf9",
+          "name": "LASK Amateure OÖ",
+          "association": "AUT"
+        },
+        {
+          "id": "3c8202c1e343ce7ddf2c",
+          "name": "Union Gurten",
+          "association": "AUT"
+        },
+        {
+          "id": "7d6c946dc84883853347",
+          "name": "Union Dietach",
+          "association": "AUT"
+        },
+        {
+          "id": "c95ff0fcd1905ed3a029",
+          "name": "FC Pinzgau Saalfelden",
+          "association": "AUT"
+        },
+        {
+          "id": "d2f3bdd10d8aeff455dd",
+          "name": "SV Kuchl",
+          "association": "AUT"
+        },
+        {
+          "id": "e47d4a33bb51f2770afa",
+          "name": "TSV St. Johann",
+          "association": "AUT"
+        },
+        {
+          "id": "eca3a5bdd875199739fa",
+          "name": "SV Wals-Grünau",
+          "association": "AUT"
+        },
+        {
+          "id": "f8cbea1c6254fa518780",
+          "name": "SV Seekirchen",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-25e9b9f1463fa7fe71cc",
+          "name": "SK Vorwarts Steyr",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-3123972e3509b30b3547",
+          "name": "UFC Hallein",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-388400674023118c50e6",
+          "name": "Grödig",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-e501debdd2e81b5fccf2",
+          "name": "SU Bad Leonfelden",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-e9a71bac63f3988c25e1",
+          "name": "Bad Schallerbach",
+          "association": "AUT"
+        }
+      ],
+      "sources": [
+        "https://de.wikipedia.org/wiki/%C3%96sterreichische_Fu%C3%9Fballmeisterschaft_2026/27",
+        "https://www.oefb.at/oefb/Regionalliga-Richtlinien-ab-1-7-2025.pdf",
+        "https://www.ligaportal.at/regionalliga-west/allgemein/14534-regionalliga-play-off-fuer-2027-ausgelost",
+        "https://www.ligaportal.at/regionalliga-nord/allgemein/13818-breaking-askoe-oedt-spielt-in-der-saison-2026-27-nicht-in-der-regionalliga"
+      ],
+      "note": "Retrospective 2026/27 membership from verified existing staged database; no historical scores imported. Generated dates and future admission decisions are provisional. Confirmed 15-team field after ASKÖ Oedt withdrew; no extra entrant fabricated."
+    },
+    "AUT.3.ost": {
+      "code": "AUT.3.ost",
+      "title": "Regionalliga Ost",
+      "associationName": "Austria",
+      "season": "2026-27",
+      "tier": 3,
+      "rule": {
+        "calendar": "winter",
+        "size": 16,
+        "legs": 2,
+        "provisional": true,
+        "opens": "08-01",
+        "closes": "05-23",
+        "order": [
+          "gd",
+          "gf",
+          "headPoints",
+          "headGd"
+        ]
+      },
+      "clubs": [
+        {
+          "id": "0a6299fad9ef9782ab0a",
+          "name": "Favoritner AC",
+          "association": "AUT"
+        },
+        {
+          "id": "0c0cd4ddcd85295e74f1",
+          "name": "SV Leobendorf",
+          "association": "AUT"
+        },
+        {
+          "id": "1ef81e7c435dfd222ef4",
+          "name": "SV Gloggnitz",
+          "association": "AUT"
+        },
+        {
+          "id": "3e9f6ec655311a6c5920",
+          "name": "Wiener Viktoria",
+          "association": "AUT"
+        },
+        {
+          "id": "41a0785cf50c928394ee",
+          "name": "SV Donau Wien",
+          "association": "AUT"
+        },
+        {
+          "id": "440cd55d4971552e02a0",
+          "name": "SR Donaufeld",
+          "association": "AUT"
+        },
+        {
+          "id": "58e09075d32f43e12df8",
+          "name": "FC Marchfeld",
+          "association": "AUT"
+        },
+        {
+          "id": "6e5fa3915f34e6059c5b",
+          "name": "FCM Traiskirchen",
+          "association": "AUT"
+        },
+        {
+          "id": "7373c81ba6d1cda232f2",
+          "name": "SV Oberwart",
+          "association": "AUT"
+        },
+        {
+          "id": "b8a952a17788a040798e",
+          "name": "SC-ESV Parndorf",
+          "association": "AUT"
+        },
+        {
+          "id": "cdde48c2714b43019a0b",
+          "name": "SV Horn",
+          "association": "AUT"
+        },
+        {
+          "id": "ee804955a48d41314e57",
+          "name": "SG Kremser SC/Rehberg KM I",
+          "association": "AUT"
+        },
+        {
+          "id": "f7124907d24b506de461",
+          "name": "Wiener Sport-Club",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-59f9e4686f5d8eb265de",
+          "name": "USV Scheiblingkirchen-Warth",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-7349f30d7a7b71a2e89c",
+          "name": "SV Wienerberg",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-76dd03ced8e4aa0ca36a",
+          "name": "Mattersburger SV 2020",
+          "association": "AUT"
+        }
+      ],
+      "sources": [
+        "https://de.wikipedia.org/wiki/%C3%96sterreichische_Fu%C3%9Fballmeisterschaft_2026/27",
+        "https://www.oefb.at/oefb/Regionalliga-Richtlinien-ab-1-7-2025.pdf",
+        "https://www.ligaportal.at/regionalliga-west/allgemein/14534-regionalliga-play-off-fuer-2027-ausgelost"
+      ],
+      "note": "Retrospective 2026/27 membership from verified existing staged database; no historical scores imported. Generated dates and future admission decisions are provisional."
+    },
+    "AUT.3.sud": {
+      "code": "AUT.3.sud",
+      "title": "Regionalliga Süd",
+      "associationName": "Austria",
+      "season": "2026-27",
+      "tier": 3,
+      "rule": {
+        "calendar": "winter",
+        "size": 16,
+        "legs": 2,
+        "provisional": true,
+        "opens": "08-01",
+        "closes": "05-23",
+        "order": [
+          "gd",
+          "gf",
+          "headPoints",
+          "headGd"
+        ]
+      },
+      "clubs": [
+        {
+          "id": "2149f1bb65615e2563d1",
+          "name": "ATUS Velden",
+          "association": "AUT"
+        },
+        {
+          "id": "246b185b07ab64821aec",
+          "name": "SC Weiz",
+          "association": "AUT"
+        },
+        {
+          "id": "2dc9b258f5f0860161b3",
+          "name": "FC Gleisdorf 09",
+          "association": "AUT"
+        },
+        {
+          "id": "6f1b8cc5987edb6d19fd",
+          "name": "SV Lafnitz",
+          "association": "AUT"
+        },
+        {
+          "id": "7277de35c69dbdfa6c9e",
+          "name": "Wolfsberger AC Amateure",
+          "association": "AUT"
+        },
+        {
+          "id": "8c86447e0965962e414d",
+          "name": "SK Treibach",
+          "association": "AUT"
+        },
+        {
+          "id": "8fbbeb44ada85625fccf",
+          "name": "Austria Klagenfurt",
+          "association": "AUT"
+        },
+        {
+          "id": "a9907c6576a461437c1f",
+          "name": "SC Kalsdorf",
+          "association": "AUT"
+        },
+        {
+          "id": "ca31fa29434c9e26c9ff",
+          "name": "Deutschlandsberger SC",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-104b9b153a157483a45e",
+          "name": "TSV Hartberg II",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-1526cfbad3dac3511f64",
+          "name": "ATSV Wolfsberg",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-2798df6a031b22bb4f4e",
+          "name": "Allerheiligen",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-27e022caa02a798547a8",
+          "name": "VST Völkermarkt",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-bcc4d0c5551d0273cdbc",
+          "name": "SVG Bleiburg",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-e06d636c523f8a214452",
+          "name": "Donau Klagenfurt",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-fd1a227188fc22845021",
+          "name": "Tillmitsch",
+          "association": "AUT"
+        }
+      ],
+      "sources": [
+        "https://de.wikipedia.org/wiki/%C3%96sterreichische_Fu%C3%9Fballmeisterschaft_2026/27",
+        "https://www.oefb.at/oefb/Regionalliga-Richtlinien-ab-1-7-2025.pdf",
+        "https://www.ligaportal.at/regionalliga-west/allgemein/14534-regionalliga-play-off-fuer-2027-ausgelost",
+        "https://www.stfv.at/stfv/News/Regionalliga-Sued-Neu-ab-2026-2027/"
+      ],
+      "note": "Retrospective 2026/27 membership from verified existing staged database; no historical scores imported. Generated dates and future admission decisions are provisional. State-specific autumn 8+8 double round robin followed by shared championship and retention groups."
+    },
+    "AUT.3.west": {
+      "code": "AUT.3.west",
+      "title": "Regionalliga West",
+      "associationName": "Austria",
+      "season": "2026-27",
+      "tier": 3,
+      "rule": {
+        "calendar": "winter",
+        "size": 16,
+        "legs": 2,
+        "provisional": true,
+        "opens": "08-01",
+        "closes": "05-23",
+        "order": [
+          "gd",
+          "gf",
+          "headPoints",
+          "headGd"
+        ]
+      },
+      "clubs": [
+        {
+          "id": "14a91f845341a54a09cf",
+          "name": "FC Lauterach",
+          "association": "AUT"
+        },
+        {
+          "id": "214e5da5db7a17c08187",
+          "name": "SCR Altach Juniors",
+          "association": "AUT"
+        },
+        {
+          "id": "27b8b6dab50b35a7c091",
+          "name": "SC Imst",
+          "association": "AUT"
+        },
+        {
+          "id": "44d41781f30cee1f11da",
+          "name": "SK Kufstein",
+          "association": "AUT"
+        },
+        {
+          "id": "61fa586769ae6304f7ab",
+          "name": "SC Schwaz",
+          "association": "AUT"
+        },
+        {
+          "id": "63dfbdf6cd64d4cd4943",
+          "name": "VfB Hohenems",
+          "association": "AUT"
+        },
+        {
+          "id": "922fce52f479ac6966e4",
+          "name": "FC Dornbirn 1913",
+          "association": "AUT"
+        },
+        {
+          "id": "a4ec78b42bf89334b3e0",
+          "name": "SVG Reichenau",
+          "association": "AUT"
+        },
+        {
+          "id": "c4e64ca059f4e38a02a6",
+          "name": "FC Kitzbühel",
+          "association": "AUT"
+        },
+        {
+          "id": "cc03663ffdaa8e3f5811",
+          "name": "FC Lustenau 07",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-590b8245b2ba5b4df800",
+          "name": "SK St. Johann",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-80d7a6bca673183f4033",
+          "name": "Lochau",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-849d06f67af06493101f",
+          "name": "WSG Tirol II",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-b362a1dee195469bbc57",
+          "name": "Fügen",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-b4fb14aca55e4106eebf",
+          "name": "Röthis",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-f1f479a092b67d5eaf61",
+          "name": "Wolfurt",
+          "association": "AUT"
+        }
+      ],
+      "sources": [
+        "https://de.wikipedia.org/wiki/%C3%96sterreichische_Fu%C3%9Fballmeisterschaft_2026/27",
+        "https://www.oefb.at/oefb/Regionalliga-Richtlinien-ab-1-7-2025.pdf",
+        "https://www.ligaportal.at/regionalliga-west/allgemein/14534-regionalliga-play-off-fuer-2027-ausgelost"
+      ],
+      "note": "Retrospective 2026/27 membership from verified existing staged database; no historical scores imported. Generated dates and future admission decisions are provisional."
+    },
+    "AUT.4.burgenland": {
+      "code": "AUT.4.burgenland",
+      "title": "Burgenlandliga",
+      "associationName": "Austria",
+      "season": "2026-27",
+      "tier": 4,
+      "rule": {
+        "calendar": "winter",
+        "size": 16,
+        "legs": 2,
+        "provisional": true,
+        "opens": "08-01",
+        "closes": "05-23",
+        "order": [
+          "gd",
+          "gf",
+          "headPoints",
+          "headGd"
+        ]
+      },
+      "clubs": [
+        {
+          "id": "west-AUT-37bac205db5c1149b164",
+          "name": "ASKÖ Klingenbach",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-5b2d114787a8a7e21cf6",
+          "name": "ASK Kohfidisch",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-615462257fd07c4d57d7",
+          "name": "SpG Neudorf/Parndorf Juniors",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-66988f7723f2bd4fe35a",
+          "name": "SK Pama",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-6a34da44fc8b288b12ec",
+          "name": "USV Halbturn",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-6b1f0b077c2251e9048b",
+          "name": "Eberau",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-6c41d90f3c122dee3a4c",
+          "name": "Bad Sauerbrunn",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-71dc57a2b88178a350bf",
+          "name": "SpG Edelserpentin",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-73b546d8c328d6e5da4f",
+          "name": "SC Pinkafeld",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-8238fc479884f13a1be8",
+          "name": "Oberpullendorf",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-856ad12390d2bd815dd5",
+          "name": "SC Rust",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-866b456efad0f22e1177",
+          "name": "Leithaprodersdorf",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-90ed6422fb750b729e34",
+          "name": "SV Lackenbach",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-cad7035343cf603dcccb",
+          "name": "FC Blaufränkisch Deutschkreutz",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-e00f3d07ae11942e194b",
+          "name": "Neusiedl am See",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-fb5b9980a131be64f9e0",
+          "name": "St. Margarethen",
+          "association": "AUT"
+        }
+      ],
+      "sources": [
+        "https://www.ligaportal.at/bgld/burgenlandliga/tabelle",
+        "https://www.oefb.at/oefb/Regionalliga-Richtlinien-ab-1-7-2025.pdf"
+      ],
+      "note": "Retrospective 2026/27 membership from verified existing staged database; no historical scores imported. Generated dates and future admission decisions are provisional. 4 missing calibrated ratings use an explicit peer-v1 median estimate 1110, not historical Elo. State association-specific promotion entitlement and vacancy rules apply; no unconditional national pathway inferred.",
+      "priors": {
+        "west-AUT-73b546d8c328d6e5da4f": 1110,
+        "west-AUT-856ad12390d2bd815dd5": 1110,
+        "west-AUT-90ed6422fb750b729e34": 1110,
+        "west-AUT-e00f3d07ae11942e194b": 1110
+      }
+    },
+    "AUT.4.karnten": {
+      "code": "AUT.4.karnten",
+      "title": "Kärntner Liga",
+      "associationName": "Austria",
+      "season": "2026-27",
+      "tier": 4,
+      "rule": {
+        "calendar": "winter",
+        "size": 16,
+        "legs": 2,
+        "provisional": true,
+        "opens": "08-01",
+        "closes": "05-23",
+        "order": [
+          "gd",
+          "gf",
+          "headPoints",
+          "headGd"
+        ]
+      },
+      "clubs": [
+        {
+          "id": "west-AUT-1232c18a49d8eaba77a7",
+          "name": "Lendorf",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-435afdd708346354817d",
+          "name": "FC-WR Nußdorf",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-4e061c2ca1b962e46458",
+          "name": "SAK Klagenfurt",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-5305b454d824655f60f7",
+          "name": "ATUS Ferlach",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-6142d97ee2115a8505eb",
+          "name": "Köttmannsdorf",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-6cb0e9cf3f02996a1a75",
+          "name": "SV Dellach/Gail",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-6e849e98e5a0112853ce",
+          "name": "SC St. Veit",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-9d0da752d8698ae2b397",
+          "name": "SV Spittal/Drau",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-a1a4ea64f8a976f73573",
+          "name": "TSV Grafenstein",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-b18abba58734a3d310a5",
+          "name": "Sportunion Matrei in Osttirol",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-b37d32d964d8c15da7a8",
+          "name": "SC Launsdorf",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-c4a9bea3b5a1cf99ab1f",
+          "name": "KAC 1909",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-d120ff3ce9a28ba92206",
+          "name": "SC Landskron",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-dafbe392fc32036bddab",
+          "name": "FC St. Michael/Lav.",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-ecb87ebba68b44cca489",
+          "name": "SGA Sirnitz",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-f1a99e01898339075acb",
+          "name": "SV Seeboden",
+          "association": "AUT"
+        }
+      ],
+      "sources": [
+        "https://www.ligaportal.at/ktn/kaerntner-liga/tabelle",
+        "https://www.oefb.at/oefb/Regionalliga-Richtlinien-ab-1-7-2025.pdf"
+      ],
+      "note": "Retrospective 2026/27 membership from verified existing staged database; no historical scores imported. Generated dates and future admission decisions are provisional. 5 missing calibrated ratings use an explicit peer-v1 median estimate 1102, not historical Elo. State association-specific promotion entitlement and vacancy rules apply; no unconditional national pathway inferred.",
+      "priors": {
+        "west-AUT-b37d32d964d8c15da7a8": 1102,
+        "west-AUT-d120ff3ce9a28ba92206": 1102,
+        "west-AUT-dafbe392fc32036bddab": 1102,
+        "west-AUT-ecb87ebba68b44cca489": 1102,
+        "west-AUT-f1a99e01898339075acb": 1102
+      }
+    },
+    "AUT.4.noe": {
+      "code": "AUT.4.noe",
+      "title": "Niederösterreichische Landesliga",
+      "associationName": "Austria",
+      "season": "2026-27",
+      "tier": 4,
+      "rule": {
+        "calendar": "winter",
+        "size": 16,
+        "legs": 2,
+        "provisional": true,
+        "opens": "08-01",
+        "closes": "05-23",
+        "order": [
+          "gd",
+          "gf",
+          "headPoints",
+          "headGd"
+        ]
+      },
+      "clubs": [
+        {
+          "id": "ec2c84404aa3517c99c3",
+          "name": "SC Retz",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-0ed807b315a5ff9b0b7b",
+          "name": "Fortuna Wiener Neustadt",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-1ccb697c9918091b02a7",
+          "name": "ASK Ybbs",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-1e293522a33f268a942f",
+          "name": "SG Ardagger/Neustadtl",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-294fa51a51775b7b06fe",
+          "name": "Langenrohr",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-39c907074ffbc6e5b51d",
+          "name": "SG Korneuburg/Stetten",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-3e15fa73d144130f1c23",
+          "name": "Wieselburg",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-48e59afb59c5c0676ff7",
+          "name": "Admira Wacker Amateure",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-5b29b69c91aa7681f658",
+          "name": "UFC St. Peter/Au",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-a09616574176363ac2bc",
+          "name": "SG Ortmann/Oed-Waldegg",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-a325d57afdeeb5615d71",
+          "name": "SKN St. Pölten Amateure",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-a5be72a7a7ed5636c481",
+          "name": "SCU-GLD Kilb",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-a87e6073d67fb6203902",
+          "name": "Zwettl",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-c9802c6dc2d5558372f7",
+          "name": "ASK Ebreichsdorf",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-ccb056aa4625b759b5ac",
+          "name": "SG Hohenau/Hausbrunn",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-f43b8fe90265e5862fa1",
+          "name": "SKU Ertl Glas Amstetten Amateure",
+          "association": "AUT"
+        }
+      ],
+      "sources": [
+        "https://www.ligaportal.at/noe/1-landesliga/tabelle",
+        "https://www.oefb.at/oefb/Regionalliga-Richtlinien-ab-1-7-2025.pdf"
+      ],
+      "note": "Retrospective 2026/27 membership from verified existing staged database; no historical scores imported. Generated dates and future admission decisions are provisional. 5 missing calibrated ratings use an explicit peer-v1 median estimate 1102, not historical Elo. State association-specific promotion entitlement and vacancy rules apply; no unconditional national pathway inferred.",
+      "priors": {
+        "west-AUT-0ed807b315a5ff9b0b7b": 1102,
+        "west-AUT-39c907074ffbc6e5b51d": 1102,
+        "west-AUT-a09616574176363ac2bc": 1102,
+        "west-AUT-ccb056aa4625b759b5ac": 1102,
+        "west-AUT-f43b8fe90265e5862fa1": 1102
+      }
+    },
+    "AUT.4.ooe": {
+      "code": "AUT.4.ooe",
+      "title": "OÖ Liga",
+      "associationName": "Austria",
+      "season": "2026-27",
+      "tier": 4,
+      "rule": {
+        "calendar": "winter",
+        "size": 16,
+        "legs": 2,
+        "provisional": true,
+        "opens": "08-01",
+        "closes": "05-23",
+        "order": [
+          "gd",
+          "gf",
+          "headPoints",
+          "headGd"
+        ]
+      },
+      "clubs": [
+        {
+          "id": "west-AUT-01adaa6d001c5baab489",
+          "name": "SV Haidlmair Grün-Weiß Micheldorf",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-221941b079a0a4914310",
+          "name": "Union Stampfl-Bau Ostermiething",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-2614d39ef29fcc1066c9",
+          "name": "SV Garsten",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-2c369277456d99782b0d",
+          "name": "ASK Case IH Steyr St. Valentin",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-4c8cb61e15199d96bbcd",
+          "name": "SV Friedburg",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-571629a505527e3dff1e",
+          "name": "SPG FC Illumina Andorf / Sigharting",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-615ca517365d654e243f",
+          "name": "SU STRASSER Steine St. Martin/M.",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-7d6244d39bd909a6278a",
+          "name": "SPG Weißkirchen/Allhaming",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-7d637cbbae6d02a1c5d8",
+          "name": "SPG Pregarten",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-8ec5bbcebf496d121185",
+          "name": "Bad Ischl",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-8f3da9c46f7ec99688ec",
+          "name": "Union Gschwandt",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-9f8826c0d1cafb9a9276",
+          "name": "UVB Oberbank Vöcklamarkt",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-aba171674dd4db8c077b",
+          "name": "DSG Union Perg",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-be86ad15785e04c1899b",
+          "name": "SPG Edelweiss Linz/Neue Heimat",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-c81bdc16d22405690a04",
+          "name": "SV Gmundner Milch",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-e49d973ec0d4b5256d99",
+          "name": "Union Mondsee",
+          "association": "AUT"
+        }
+      ],
+      "sources": [
+        "https://www.ligaportal.at/ooe/ooe-liga/tabelle",
+        "https://www.oefb.at/oefb/Regionalliga-Richtlinien-ab-1-7-2025.pdf"
+      ],
+      "note": "Retrospective 2026/27 membership from verified existing staged database; no historical scores imported. Generated dates and future admission decisions are provisional. 7 missing calibrated ratings use an explicit peer-v1 median estimate 1102, not historical Elo. State association-specific promotion entitlement and vacancy rules apply; no unconditional national pathway inferred.",
+      "priors": {
+        "west-AUT-2614d39ef29fcc1066c9": 1102,
+        "west-AUT-2c369277456d99782b0d": 1102,
+        "west-AUT-4c8cb61e15199d96bbcd": 1102,
+        "west-AUT-571629a505527e3dff1e": 1102,
+        "west-AUT-9f8826c0d1cafb9a9276": 1102,
+        "west-AUT-be86ad15785e04c1899b": 1102,
+        "west-AUT-c81bdc16d22405690a04": 1102
+      }
+    },
+    "AUT.4.salzburg": {
+      "code": "AUT.4.salzburg",
+      "title": "Salzburger Liga",
+      "associationName": "Austria",
+      "season": "2026-27",
+      "tier": 4,
+      "rule": {
+        "calendar": "winter",
+        "size": 16,
+        "legs": 2,
+        "provisional": true,
+        "opens": "08-01",
+        "closes": "05-23",
+        "order": [
+          "gd",
+          "gf",
+          "headPoints",
+          "headGd"
+        ]
+      },
+      "clubs": [
+        {
+          "id": "west-AUT-186210ffa37983a53124",
+          "name": "SAK 1914",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-2c943b23e55f384cdd32",
+          "name": "UFV Thalgau",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-50c0c7073e2be3d7691a",
+          "name": "SV Schwarzach",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-62322944b4b484adadde",
+          "name": "SC Golling",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-6a3f2dda67a46d6cf01a",
+          "name": "USV Berndorf",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-7bbf6521f6001702c812",
+          "name": "USK Anif",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-810bfc545081c4946b7a",
+          "name": "Puch",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-a8b8cfdb2cc7c54dd4eb",
+          "name": "Union Henndorf",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-b440e80386d7179cdf07",
+          "name": "SV teampool Seekirchen Juniors",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-be98735916423690a565",
+          "name": "UFC Siezenheim",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-d710c94eed0feb3449b8",
+          "name": "TSU Bramberg",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-dd96bd430d8195ea9fcf",
+          "name": "Straßwalchen",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-e035a9a237b7d9c210ab",
+          "name": "ATSV Salzburg",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-e99f02b1bde8c585736f",
+          "name": "Bürmoos",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-f001a71b2b5b625b2055",
+          "name": "TSV Neumarkt",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-f9900b847f24c65ebc62",
+          "name": "USC Eugendorf",
+          "association": "AUT"
+        }
+      ],
+      "sources": [
+        "https://www.ligaportal.at/sbg/salzburger-liga/tabelle",
+        "https://www.oefb.at/oefb/Regionalliga-Richtlinien-ab-1-7-2025.pdf"
+      ],
+      "note": "Retrospective 2026/27 membership from verified existing staged database; no historical scores imported. Generated dates and future admission decisions are provisional. 4 missing calibrated ratings use an explicit peer-v1 median estimate 1102, not historical Elo. State association-specific promotion entitlement and vacancy rules apply; no unconditional national pathway inferred.",
+      "priors": {
+        "west-AUT-62322944b4b484adadde": 1102,
+        "west-AUT-6a3f2dda67a46d6cf01a": 1102,
+        "west-AUT-b440e80386d7179cdf07": 1102,
+        "west-AUT-e035a9a237b7d9c210ab": 1102
+      }
+    },
+    "AUT.4.steiermark": {
+      "code": "AUT.4.steiermark",
+      "title": "Steirische Landesliga",
+      "associationName": "Austria",
+      "season": "2026-27",
+      "tier": 4,
+      "rule": {
+        "calendar": "winter",
+        "size": 16,
+        "legs": 2,
+        "provisional": true,
+        "opens": "08-01",
+        "closes": "05-23",
+        "order": [
+          "gd",
+          "gf",
+          "headPoints",
+          "headGd"
+        ]
+      },
+      "clubs": [
+        {
+          "id": "1543477b4dd306ec0ac3",
+          "name": "USV Sankt Anna/Aigen",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-191666df8504e1a21b28",
+          "name": "SC Bruck/Mur",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-1e2bb2429f2475be0cc0",
+          "name": "UFC Fehring",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-25304e5c89696e438df0",
+          "name": "FC E-Werk Kindberg 1936",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-4239c4cb2521354cd64f",
+          "name": "USV Gnas",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-689313a6a287d57c3578",
+          "name": "HOFMANN PERSONAL Ilzer SV",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-77ad5696a3bdba574940",
+          "name": "Wildon",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-a18dd56e0a8d26f5bb75",
+          "name": "FC Hohenhaus Tenne Schladming",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-a67bb7be4f3b4fdc3a79",
+          "name": "ASK Köflach",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-a84f88528fa86e38b4ef",
+          "name": "Fürstenfeld",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-af85ca979493fc5d73bf",
+          "name": "FC Großklein",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-b07c548a5c3718d6342e",
+          "name": "DSV Leoben",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-dc1b8445b16b11252553",
+          "name": "Pachern",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-dda293a12abbb5c020f2",
+          "name": "Bad Waltersdorf",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-e1c6c41e750552f6a100",
+          "name": "SV Rohrbach",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-f353c0d6143d7afaa668",
+          "name": "Lebring",
+          "association": "AUT"
+        }
+      ],
+      "sources": [
+        "https://www.ligaportal.at/stmk/landesliga/tabelle",
+        "https://www.oefb.at/oefb/Regionalliga-Richtlinien-ab-1-7-2025.pdf"
+      ],
+      "note": "Retrospective 2026/27 membership from verified existing staged database; no historical scores imported. Generated dates and future admission decisions are provisional. 4 missing calibrated ratings use an explicit peer-v1 median estimate 1102, not historical Elo. State association-specific promotion entitlement and vacancy rules apply; no unconditional national pathway inferred.",
+      "priors": {
+        "west-AUT-25304e5c89696e438df0": 1102,
+        "west-AUT-a67bb7be4f3b4fdc3a79": 1102,
+        "west-AUT-af85ca979493fc5d73bf": 1102,
+        "west-AUT-e1c6c41e750552f6a100": 1102
+      }
+    },
+    "AUT.4.tirol": {
+      "code": "AUT.4.tirol",
+      "title": "Tiroler Liga",
+      "associationName": "Austria",
+      "season": "2026-27",
+      "tier": 4,
+      "rule": {
+        "calendar": "winter",
+        "size": 16,
+        "legs": 2,
+        "provisional": true,
+        "opens": "08-01",
+        "closes": "05-23",
+        "order": [
+          "gd",
+          "gf",
+          "headPoints",
+          "headGd"
+        ]
+      },
+      "clubs": [
+        {
+          "id": "west-AUT-137b94874e663c6eeec4",
+          "name": "Völser SV",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-2aa28b1e95d38ac8529a",
+          "name": "Kundl",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-2b18768749db8cdf91f0",
+          "name": "FC Natters",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-3d6b2726a704e5b02c81",
+          "name": "Ebbs",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-4faa1eb9007bdd0a1658",
+          "name": "SV Absam",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-573fabf9dc9d2ba3fa39",
+          "name": "Wörgl",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-642252a5134659b1117f",
+          "name": "FC Stubai",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-869a4ff39a90258e5bf8",
+          "name": "Oberperfuss",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-8f3a92de4971604cc26a",
+          "name": "Volders",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-9e9a998038f9285ded84",
+          "name": "SV Kolsass/Weer",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-9ede65e82cb87bedc1b6",
+          "name": "SV Haiming",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-b16bd5bc957f8e1fdd62",
+          "name": "SC Mils 05",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-b28ec96074994c1573ee",
+          "name": "Innsbrucker AC",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-b8503f6fb0d9ed9aeb83",
+          "name": "SC Münster",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-c33c4f4998124e88bc61",
+          "name": "Kematen",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-dc1fb638b44b46bd55ff",
+          "name": "Telfs",
+          "association": "AUT"
+        }
+      ],
+      "sources": [
+        "https://www.ligaportal.at/tir/tirol-liga/tabelle",
+        "https://www.oefb.at/oefb/Regionalliga-Richtlinien-ab-1-7-2025.pdf"
+      ],
+      "note": "Retrospective 2026/27 membership from verified existing staged database; no historical scores imported. Generated dates and future admission decisions are provisional. 6 missing calibrated ratings use an explicit peer-v1 median estimate 1101, not historical Elo. State association-specific promotion entitlement and vacancy rules apply; no unconditional national pathway inferred.",
+      "priors": {
+        "west-AUT-2b18768749db8cdf91f0": 1101,
+        "west-AUT-4faa1eb9007bdd0a1658": 1101,
+        "west-AUT-642252a5134659b1117f": 1101,
+        "west-AUT-9e9a998038f9285ded84": 1101,
+        "west-AUT-9ede65e82cb87bedc1b6": 1101,
+        "west-AUT-b8503f6fb0d9ed9aeb83": 1101
+      }
+    },
+    "AUT.4.vorarlberg": {
+      "code": "AUT.4.vorarlberg",
+      "title": "Vorarlberger Eliteliga",
+      "associationName": "Austria",
+      "season": "2026-27",
+      "tier": 4,
+      "rule": {
+        "calendar": "winter",
+        "size": 14,
+        "legs": 2,
+        "provisional": true,
+        "opens": "08-01",
+        "closes": "05-23",
+        "order": [
+          "gd",
+          "gf",
+          "headPoints",
+          "headGd"
+        ]
+      },
+      "clubs": [
+        {
+          "id": "west-AUT-01267bf8c34b9f32ff17",
+          "name": "FC O&S Bau Andelsbuch",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-0410ceb0c956b0447c7e",
+          "name": "Hard",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-438341146fb9ea153411",
+          "name": "SV frigo Ludesch",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-449c3b978efc34df8d5a",
+          "name": "Nenzing",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-45f2d6d3a6a55a8c01c4",
+          "name": "FC Brauerei Egg",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-5fc5fb32f7a76ed3118b",
+          "name": "EMMA & EUGEN DSV",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-758a05cc56b1dbc7e6fd",
+          "name": "Schliser Ofen - Manufaktur FC Schlins",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-847dd22c9ce74a82553f",
+          "name": "SPG Fliesen Jams FC Riefensberg",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-8d5651f92efd2e105ecb",
+          "name": "Sparkasse FC BW Feldkirch",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-94d530a30d6af4f05f9c",
+          "name": "SC Austria Lustenau II (Amateure)",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-aff71502c0bf00d68cb0",
+          "name": "SC Admira Dornbirn 1946",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-df9bae8833d921e611ec",
+          "name": "FC Sohm Alberschwende",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-fbeebebcdbd98c0c10f6",
+          "name": "Rotenberg",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-fe49d9fa6c04bb854c5c",
+          "name": "Kaufmann Bausysteme FC Bizau",
+          "association": "AUT"
+        }
+      ],
+      "sources": [
+        "https://slff.eu/table?t=at-v-eliteliga",
+        "https://www.oefb.at/oefb/Regionalliga-Richtlinien-ab-1-7-2025.pdf"
+      ],
+      "note": "Retrospective 2026/27 membership from verified existing staged database; no historical scores imported. Generated dates and future admission decisions are provisional. 5 missing calibrated ratings use an explicit peer-v1 median estimate 1102, not historical Elo. State association-specific promotion entitlement and vacancy rules apply; no unconditional national pathway inferred.",
+      "priors": {
+        "west-AUT-01267bf8c34b9f32ff17": 1102,
+        "west-AUT-438341146fb9ea153411": 1102,
+        "west-AUT-758a05cc56b1dbc7e6fd": 1102,
+        "west-AUT-847dd22c9ce74a82553f": 1102,
+        "west-AUT-df9bae8833d921e611ec": 1102
+      }
+    },
+    "AUT.4.wien": {
+      "code": "AUT.4.wien",
+      "title": "Wiener Stadtliga",
+      "associationName": "Austria",
+      "season": "2026-27",
+      "tier": 4,
+      "rule": {
+        "calendar": "winter",
+        "size": 16,
+        "legs": 2,
+        "provisional": true,
+        "opens": "08-01",
+        "closes": "05-23",
+        "order": [
+          "gd",
+          "gf",
+          "headPoints",
+          "headGd"
+        ]
+      },
+      "clubs": [
+        {
+          "id": "5adf7e122193627fab8c",
+          "name": "TWL Elektra",
+          "association": "AUT"
+        },
+        {
+          "id": "ce3da65812629177501d",
+          "name": "Sportunion Mauer Wien",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-10d1086bab94aff0daf1",
+          "name": "SV Gerasdorf/Stammersdorf",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-10e6c1e42294a0ee686f",
+          "name": "SV Schwechat",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-1348e9e4d73374ef8b80",
+          "name": "First Vienna FC II",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-273720eae044f1294924",
+          "name": "SC Red Star Penzing",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-40c158bbb4d73045fb58",
+          "name": "WAF pinova Telekom",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-693fad485a3d52d09f52",
+          "name": "1. Simmeringer SC",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-806f54c095d3884e11be",
+          "name": "SV Dinamo Helfort 15",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-a29f534b0407540e3ef0",
+          "name": "LAC-Inter",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-a6a71f40193f3d27a95d",
+          "name": "SK Slovan HAC",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-a90f135a52be73a58971",
+          "name": "FC 1980 Wien",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-ae6319a0be914b9972d3",
+          "name": "FC Hellas Kagran",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-b3c7e015861dd2bcb739",
+          "name": "FV Austria XIII",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-c4b1b3f2f916dad7d109",
+          "name": "Floridsdorfer AC II",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-e4fb60e8cea26c49d497",
+          "name": "Post SV",
+          "association": "AUT"
+        }
+      ],
+      "sources": [
+        "https://www.ligaportal.at/wien/wiener-liga/tabelle",
+        "https://www.oefb.at/oefb/Regionalliga-Richtlinien-ab-1-7-2025.pdf"
+      ],
+      "note": "Retrospective 2026/27 membership from verified existing staged database; no historical scores imported. Generated dates and future admission decisions are provisional. 14 missing calibrated ratings use an explicit peer-v1 median estimate 1262, not historical Elo. State association-specific promotion entitlement and vacancy rules apply; no unconditional national pathway inferred.",
+      "priors": {
+        "west-AUT-10d1086bab94aff0daf1": 1262,
+        "west-AUT-10e6c1e42294a0ee686f": 1262,
+        "west-AUT-1348e9e4d73374ef8b80": 1262,
+        "west-AUT-273720eae044f1294924": 1262,
+        "west-AUT-40c158bbb4d73045fb58": 1262,
+        "west-AUT-693fad485a3d52d09f52": 1262,
+        "west-AUT-806f54c095d3884e11be": 1262,
+        "west-AUT-a29f534b0407540e3ef0": 1262,
+        "west-AUT-a6a71f40193f3d27a95d": 1262,
+        "west-AUT-a90f135a52be73a58971": 1262,
+        "west-AUT-ae6319a0be914b9972d3": 1262,
+        "west-AUT-b3c7e015861dd2bcb739": 1262,
+        "west-AUT-c4b1b3f2f916dad7d109": 1262,
+        "west-AUT-e4fb60e8cea26c49d497": 1262
+      }
+    }
+  }
+}

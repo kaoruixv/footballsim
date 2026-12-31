@@ -1,0 +1,263 @@
+{
+  "2026-01-01": {},
+  "2026-07-01": {
+    "NED.4.a": {
+      "code": "NED.4.a",
+      "title": "Derde Divisie · A",
+      "associationName": "Netherlands",
+      "season": "2026-27",
+      "tier": 4,
+      "expected": 18,
+      "clubs": [
+        {
+          "id": "e6259853ee2f36ef0312",
+          "name": "ACV",
+          "association": "NED"
+        },
+        {
+          "id": "599ef85425c75b8ac7fa",
+          "name": "ADO '20",
+          "association": "NED"
+        },
+        {
+          "id": "42fa1e55969e0d11ad1f",
+          "name": "DOVO",
+          "association": "NED"
+        },
+        {
+          "id": "381280445a0f19d5506e",
+          "name": "DVS'33 Ermelo",
+          "association": "NED"
+        },
+        {
+          "id": "25cc925dcc9389ea4b33",
+          "name": "Eemdijk",
+          "association": "NED"
+        },
+        {
+          "id": "fae6dbd3ad22ceac4fad",
+          "name": "Excelsior'31",
+          "association": "NED"
+        },
+        {
+          "id": "c2e59a4bd2bf1819c14b",
+          "name": "Harkemase Boys",
+          "association": "NED"
+        },
+        {
+          "id": "f7c46f1e000b3fa89eee",
+          "name": "Hercules",
+          "association": "NED"
+        },
+        {
+          "id": "west-NED-b18f11264f60feb4aadb",
+          "name": "Hollandia",
+          "association": "NED"
+        },
+        {
+          "id": "20d478aa9a3b1ccf295e",
+          "name": "Hoogeveen",
+          "association": "NED"
+        },
+        {
+          "id": "west-NED-98f5bc8d855528edc39f",
+          "name": "Purmersteijn",
+          "association": "NED"
+        },
+        {
+          "id": "becb98d85d467e2cc01b",
+          "name": "SC Genemuiden",
+          "association": "NED"
+        },
+        {
+          "id": "west-NED-b986d6836b7f4a17d8a9",
+          "name": "SVZW",
+          "association": "NED"
+        },
+        {
+          "id": "4d20d004b692f958825e",
+          "name": "Scherpenzeel",
+          "association": "NED"
+        },
+        {
+          "id": "48e0c5d58803f25d0d07",
+          "name": "Sparta Nijkerk",
+          "association": "NED"
+        },
+        {
+          "id": "91774eb23a69ac13f631",
+          "name": "Sportlust'46",
+          "association": "NED"
+        },
+        {
+          "id": "bbec837029086eae5187",
+          "name": "Staphorst",
+          "association": "NED"
+        },
+        {
+          "id": "d1302e16bb4ef7961cd2",
+          "name": "TEC",
+          "association": "NED"
+        }
+      ],
+      "sourceCompetition": "NED.4.a",
+      "sources": [
+        "https://www.knvb.nl/downloads/bestand/30113/derde-divisie-a-2026-2027",
+        "https://www.knvb.nl/node/71973",
+        "https://www.knvb.nl/downloads/sites/bestand/knvb/28849/pd-regeling-landelijk-mannen-2025-26#page=7",
+        "https://www.knvb.nl/node/69483"
+      ],
+      "results": [],
+      "knownBy": "2026-07-03",
+      "rule": {
+        "calendar": "winter",
+        "size": 18,
+        "legs": 2,
+        "provisional": true,
+        "order": [
+          "gd",
+          "gf",
+          "headPoints",
+          "headGd"
+        ],
+        "opens": "08-15",
+        "closes": "05-22",
+        "promotion": {
+          "to": "NED.3",
+          "automatic": 1,
+          "combined": "dutch"
+        }
+      },
+      "note": "Retrospective 2026/27 KNVB group allocation and schedule published 3 July 2026, after July opening anchor; not known on 1 July. Reuse the existing Dutch senior promotion/playoff model provisionally, with reserve exchanges separate. No later results or placements are imported. Tier 5 admission and regional reallocation require separate verified pathway."
+    },
+    "NED.4.b": {
+      "code": "NED.4.b",
+      "title": "Derde Divisie · B",
+      "associationName": "Netherlands",
+      "season": "2026-27",
+      "tier": 4,
+      "expected": 18,
+      "clubs": [
+        {
+          "id": "west-NED-215e5ebd32a4aa5979f1",
+          "name": "Achilles Veen",
+          "association": "NED"
+        },
+        {
+          "id": "c7873d46c11ad183b292",
+          "name": "Blauw Geel'38/Jumbo",
+          "association": "NED"
+        },
+        {
+          "id": "west-NED-a63e1467d2ce9891bbd4",
+          "name": "Dongen",
+          "association": "NED"
+        },
+        {
+          "id": "west-NED-88652206877603203ab1",
+          "name": "EVV Echt",
+          "association": "NED"
+        },
+        {
+          "id": "80ae53061986b6864fb2",
+          "name": "Excelsior Maassluis",
+          "association": "NED"
+        },
+        {
+          "id": "aeb531579387c635ec67",
+          "name": "FC Lisse",
+          "association": "NED"
+        },
+        {
+          "id": "50aa5b04c16984cef4ef",
+          "name": "Gemert",
+          "association": "NED"
+        },
+        {
+          "id": "68808af5f9edca2c8885",
+          "name": "Goes",
+          "association": "NED"
+        },
+        {
+          "id": "9d1702e1b19ee4f78ce5",
+          "name": "Groene Ster",
+          "association": "NED"
+        },
+        {
+          "id": "e931b6cfcd4ea9713c41",
+          "name": "Noordwijk",
+          "association": "NED"
+        },
+        {
+          "id": "47713c3c728ba8423d7b",
+          "name": "RBC",
+          "association": "NED"
+        },
+        {
+          "id": "a2e3e0bd9434fc8399c1",
+          "name": "Rijnvogels",
+          "association": "NED"
+        },
+        {
+          "id": "7809638f98746b4afb5f",
+          "name": "TOGB",
+          "association": "NED"
+        },
+        {
+          "id": "b5baff153344c9a5faa0",
+          "name": "UDI'19",
+          "association": "NED"
+        },
+        {
+          "id": "305b124ebd887d9f705b",
+          "name": "UNA",
+          "association": "NED"
+        },
+        {
+          "id": "38b161dc873b4fad108c",
+          "name": "VVSB",
+          "association": "NED"
+        },
+        {
+          "id": "245ba186287e00c33489",
+          "name": "Zwaluwen",
+          "association": "NED"
+        },
+        {
+          "id": "west-NED-aa38b2c358090c17d943",
+          "name": "sv Poortugaal",
+          "association": "NED"
+        }
+      ],
+      "sourceCompetition": "NED.4.b",
+      "sources": [
+        "https://www.knvb.nl/downloads/bestand/30114/derde-divisie-b-2026-2027",
+        "https://www.knvb.nl/node/71973",
+        "https://www.knvb.nl/downloads/sites/bestand/knvb/28849/pd-regeling-landelijk-mannen-2025-26#page=7",
+        "https://www.knvb.nl/node/69483"
+      ],
+      "results": [],
+      "knownBy": "2026-07-03",
+      "rule": {
+        "calendar": "winter",
+        "size": 18,
+        "legs": 2,
+        "provisional": true,
+        "order": [
+          "gd",
+          "gf",
+          "headPoints",
+          "headGd"
+        ],
+        "opens": "08-15",
+        "closes": "05-22",
+        "promotion": {
+          "to": "NED.3",
+          "automatic": 1,
+          "combined": "dutch"
+        }
+      },
+      "note": "Retrospective 2026/27 KNVB group allocation and schedule published 3 July 2026, after July opening anchor; not known on 1 July. Reuse the existing Dutch senior promotion/playoff model provisionally, with reserve exchanges separate. No later results or placements are imported. Tier 5 admission and regional reallocation require separate verified pathway."
+    }
+  }
+}

@@ -1,0 +1,2195 @@
+{
+  "2026-01-01": {
+    "ITA.5.abruzzo": {
+      "code": "ITA.5.abruzzo",
+      "title": "Eccellenza Abruzzo — feeder pool",
+      "associationName": "Italy",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ITA.4.f",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ITA-bd244437d61a8ec28aa7",
+          "name": "Lanciano FC",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-75a70a6dcd740fb2e43e",
+          "name": "Pro Vasto",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-b6df26ba75a238829ce8",
+          "name": "R.C. Angolana",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://it.wikipedia.org/wiki/Eccellenza_Abruzzo_2025-2026",
+        "https://seried.lnd.it/it/comunicati-ufficiali/comunicati-ufficiali-seried/stagione-sportiva-2025-26/14794-cu-01-attivita-ufficiale-stagione-sportiva-2025-2026/file",
+        "https://abruzzo.lnd.it/wp-content/uploads/simple-file-list/LNDabruzzo2526CU1-.pdf#page=2"
+      ],
+      "note": "Senior candidate shortlist from dated-anchor staged Eccellenza membership group; retrospective membership, not historical table or actual licence/admission. Regional group champion and national runner-up playoff routes plus independent Cup admission projected when supported. No invented historical fixtures or missing entrants. Opening January exchange held absent pre-anchor results. Annual Serie D geographic draw and Eccellenza within-committee group assignment provisional. Three hidden same-group alternatives only for needed replenishment."
+    },
+    "ITA.5.basilicata": {
+      "code": "ITA.5.basilicata",
+      "title": "Eccellenza Basilicata — feeder pool",
+      "associationName": "Italy",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ITA.4.h",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ITA-ec4f747065c41eae1dc4",
+          "name": "Melfi",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-bf9d649bfe74d7659ae9",
+          "name": "Vultur Rionero",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-f4535e1c46405b0ac7fd",
+          "name": "Policoro",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://it.wikipedia.org/wiki/Eccellenza_Basilicata_2025-2026",
+        "https://seried.lnd.it/it/comunicati-ufficiali/comunicati-ufficiali-seried/stagione-sportiva-2025-26/14794-cu-01-attivita-ufficiale-stagione-sportiva-2025-2026/file",
+        "https://www.tuttocalciodilettanti.com/eccellenza-e-promozione-basilicata-2025-26-ufficializzati-i-gironi/"
+      ],
+      "note": "Senior candidate shortlist from dated-anchor staged Eccellenza membership group; retrospective membership, not historical table or actual licence/admission. Regional group champion and national runner-up playoff routes plus independent Cup admission projected when supported. No invented historical fixtures or missing entrants. Opening January exchange held absent pre-anchor results. Annual Serie D geographic draw and Eccellenza within-committee group assignment provisional. Three hidden same-group alternatives only for needed replenishment."
+    },
+    "ITA.5.calabria": {
+      "code": "ITA.5.calabria",
+      "title": "Eccellenza Calabria — feeder pool",
+      "associationName": "Italy",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ITA.4.i",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ITA-96cd410ad471ab27b6c0",
+          "name": "Castrovillari",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-0592ee054a2ce377ed22",
+          "name": "Gioiese",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-398f2d90f18d03c58ab8",
+          "name": "Palmese (Calabria)",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://it.wikipedia.org/wiki/Eccellenza_Calabria_2025-2026",
+        "https://seried.lnd.it/it/comunicati-ufficiali/comunicati-ufficiali-seried/stagione-sportiva-2025-26/14794-cu-01-attivita-ufficiale-stagione-sportiva-2025-2026/file",
+        "https://vibosport.it/lnd-calabria-tra-rinunce-e-ripescaggi-ecco-leccellenza-e-la-promozione-2025-2026/"
+      ],
+      "note": "Senior candidate shortlist from dated-anchor staged Eccellenza membership group; retrospective membership, not historical table or actual licence/admission. Regional group champion and national runner-up playoff routes plus independent Cup admission projected when supported. No invented historical fixtures or missing entrants. Opening January exchange held absent pre-anchor results. Annual Serie D geographic draw and Eccellenza within-committee group assignment provisional. Three hidden same-group alternatives only for needed replenishment."
+    },
+    "ITA.5.campania-a": {
+      "code": "ITA.5.campania-a",
+      "title": "Eccellenza Campania A — feeder pool",
+      "associationName": "Italy",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ITA.4.h",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ITA-6c9db0f658cd7ff9092d",
+          "name": "Puteolana",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-3e58d023a89015335bce",
+          "name": "Ercolanese",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-68852aea51d95de8869c",
+          "name": "Gladiator",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://it.wikipedia.org/wiki/Eccellenza_Campania_2025-2026",
+        "https://seried.lnd.it/it/comunicati-ufficiali/comunicati-ufficiali-seried/stagione-sportiva-2025-26/14794-cu-01-attivita-ufficiale-stagione-sportiva-2025-2026/file",
+        "https://campania.lnd.it/wp-content/uploads/2025/07/Gironi-Campionato-di-Eccellenza-2025.2026.pdf#page=1",
+        "https://www.calciodieccellenza.eu/phpBB3/viewtopic.php?start=165&t=8539"
+      ],
+      "note": "Senior candidate shortlist from dated-anchor staged Eccellenza membership group; retrospective membership, not historical table or actual licence/admission. Regional group champion and national runner-up playoff routes plus independent Cup admission projected when supported. No invented historical fixtures or missing entrants. Opening January exchange held absent pre-anchor results. Annual Serie D geographic draw and Eccellenza within-committee group assignment provisional. Three hidden same-group alternatives only for needed replenishment."
+    },
+    "ITA.5.campania-b": {
+      "code": "ITA.5.campania-b",
+      "title": "Eccellenza Campania B — feeder pool",
+      "associationName": "Italy",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ITA.4.h",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ITA-d3fc91738dae3dbf8f68",
+          "name": "Battipagliese",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-7de40d909480648642bf",
+          "name": "Angri",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-e6c9de3e2c1f8ec09617",
+          "name": "Ebolitana",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://it.wikipedia.org/wiki/Eccellenza_Campania_2025-2026",
+        "https://seried.lnd.it/it/comunicati-ufficiali/comunicati-ufficiali-seried/stagione-sportiva-2025-26/14794-cu-01-attivita-ufficiale-stagione-sportiva-2025-2026/file",
+        "https://campania.lnd.it/wp-content/uploads/2025/07/Gironi-Campionato-di-Eccellenza-2025.2026.pdf#page=1",
+        "https://www.calciodieccellenza.eu/phpBB3/viewtopic.php?start=165&t=8539"
+      ],
+      "note": "Senior candidate shortlist from dated-anchor staged Eccellenza membership group; retrospective membership, not historical table or actual licence/admission. Regional group champion and national runner-up playoff routes plus independent Cup admission projected when supported. No invented historical fixtures or missing entrants. Opening January exchange held absent pre-anchor results. Annual Serie D geographic draw and Eccellenza within-committee group assignment provisional. Three hidden same-group alternatives only for needed replenishment."
+    },
+    "ITA.5.emilia-romagna-a": {
+      "code": "ITA.5.emilia-romagna-a",
+      "title": "Eccellenza Emilia Romagna A — feeder pool",
+      "associationName": "Italy",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ITA.4.d",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ITA-c1b1afdd825e05859dfd",
+          "name": "Fiorenzuola",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-221275835155fbe3020b",
+          "name": "Salsomaggiore",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-f9e96dcdaa110d44ab27",
+          "name": "Corticella",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://it.wikipedia.org/wiki/Eccellenza_Emilia-Romagna_2025-2026",
+        "https://seried.lnd.it/it/comunicati-ufficiali/comunicati-ufficiali-seried/stagione-sportiva-2025-26/14794-cu-01-attivita-ufficiale-stagione-sportiva-2025-2026/file",
+        "https://figcreggioemilia.it/files/comunicati/2025/6207/CU113.pdf#page=4"
+      ],
+      "note": "Senior candidate shortlist from dated-anchor staged Eccellenza membership group; retrospective membership, not historical table or actual licence/admission. Regional group champion and national runner-up playoff routes plus independent Cup admission projected when supported. No invented historical fixtures or missing entrants. Opening January exchange held absent pre-anchor results. Annual Serie D geographic draw and Eccellenza within-committee group assignment provisional. Three hidden same-group alternatives only for needed replenishment."
+    },
+    "ITA.5.emilia-romagna-b": {
+      "code": "ITA.5.emilia-romagna-b",
+      "title": "Eccellenza Emilia Romagna B — feeder pool",
+      "associationName": "Italy",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ITA.4.d",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ITA-c29b897ad9e55c086ae8",
+          "name": "Ars et Labor Ferrara",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-b2aa85fec370bb358f0a",
+          "name": "Santarcangelo",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-c0c0653b430ab4d5ea2c",
+          "name": "Mezzolara",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://it.wikipedia.org/wiki/Eccellenza_Emilia-Romagna_2025-2026",
+        "https://seried.lnd.it/it/comunicati-ufficiali/comunicati-ufficiali-seried/stagione-sportiva-2025-26/14794-cu-01-attivita-ufficiale-stagione-sportiva-2025-2026/file",
+        "https://figcreggioemilia.it/files/comunicati/2025/6207/CU113.pdf#page=4"
+      ],
+      "note": "Senior candidate shortlist from dated-anchor staged Eccellenza membership group; retrospective membership, not historical table or actual licence/admission. Regional group champion and national runner-up playoff routes plus independent Cup admission projected when supported. No invented historical fixtures or missing entrants. Opening January exchange held absent pre-anchor results. Annual Serie D geographic draw and Eccellenza within-committee group assignment provisional. Three hidden same-group alternatives only for needed replenishment."
+    },
+    "ITA.5.friuli-venezia-giulia": {
+      "code": "ITA.5.friuli-venezia-giulia",
+      "title": "Eccellenza Friuli Venezia Giulia — feeder pool",
+      "associationName": "Italy",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ITA.4.c",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ITA-eb81909f74ebb0131527",
+          "name": "Pordenone",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-51ac057091d62f0ba04d",
+          "name": "Pro Gorizia",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-30b52026325ae7e66cd2",
+          "name": "UF Monfalcone",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://it.wikipedia.org/wiki/Eccellenza_Friuli-Venezia_Giulia_2025-2026",
+        "https://seried.lnd.it/it/comunicati-ufficiali/comunicati-ufficiali-seried/stagione-sportiva-2025-26/14794-cu-01-attivita-ufficiale-stagione-sportiva-2025-2026/file",
+        "https://friuliveneziagiulia.lnd.it/wp-content/uploads/2025/08/ts_cu_05_2025-2026.pdf#page=4"
+      ],
+      "note": "Senior candidate shortlist from dated-anchor staged Eccellenza membership group; retrospective membership, not historical table or actual licence/admission. Regional group champion and national runner-up playoff routes plus independent Cup admission projected when supported. No invented historical fixtures or missing entrants. Opening January exchange held absent pre-anchor results. Annual Serie D geographic draw and Eccellenza within-committee group assignment provisional. Three hidden same-group alternatives only for needed replenishment."
+    },
+    "ITA.5.lazio-a": {
+      "code": "ITA.5.lazio-a",
+      "title": "Eccellenza Lazio A — feeder pool",
+      "associationName": "Italy",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ITA.4.g",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ITA-3d90f87140a902859c70",
+          "name": "Viterbese",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-0a3e7106987816de76ae",
+          "name": "Rieti",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-2788e9d63a0cbc3327c4",
+          "name": "Roma City",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://it.wikipedia.org/wiki/Eccellenza_Lazio_2025-2026",
+        "https://seried.lnd.it/it/comunicati-ufficiali/comunicati-ufficiali-seried/stagione-sportiva-2025-26/14794-cu-01-attivita-ufficiale-stagione-sportiva-2025-2026/file",
+        "https://lazio.lnd.it/wp-content/uploads/2025/08/033_26_08_2025_gir-e-cale-ECC-PRO-JUN.pdf#page=2"
+      ],
+      "note": "Senior candidate shortlist from dated-anchor staged Eccellenza membership group; retrospective membership, not historical table or actual licence/admission. Regional group champion and national runner-up playoff routes plus independent Cup admission projected when supported. No invented historical fixtures or missing entrants. Opening January exchange held absent pre-anchor results. Annual Serie D geographic draw and Eccellenza within-committee group assignment provisional. Three hidden same-group alternatives only for needed replenishment."
+    },
+    "ITA.5.lazio-b": {
+      "code": "ITA.5.lazio-b",
+      "title": "Eccellenza Lazio B — feeder pool",
+      "associationName": "Italy",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ITA.4.g",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ITA-e98b04ae0928fa6d2635",
+          "name": "Lodigiani",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-4399d0d74b93f3df14e8",
+          "name": "Tivoli",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-ae5f76e6ad6b867fd0a8",
+          "name": "Città di Formia",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://it.wikipedia.org/wiki/Eccellenza_Lazio_2025-2026",
+        "https://seried.lnd.it/it/comunicati-ufficiali/comunicati-ufficiali-seried/stagione-sportiva-2025-26/14794-cu-01-attivita-ufficiale-stagione-sportiva-2025-2026/file",
+        "https://lazio.lnd.it/wp-content/uploads/2025/08/033_26_08_2025_gir-e-cale-ECC-PRO-JUN.pdf#page=2"
+      ],
+      "note": "Senior candidate shortlist from dated-anchor staged Eccellenza membership group; retrospective membership, not historical table or actual licence/admission. Regional group champion and national runner-up playoff routes plus independent Cup admission projected when supported. No invented historical fixtures or missing entrants. Opening January exchange held absent pre-anchor results. Annual Serie D geographic draw and Eccellenza within-committee group assignment provisional. Three hidden same-group alternatives only for needed replenishment."
+    },
+    "ITA.5.liguria": {
+      "code": "ITA.5.liguria",
+      "title": "Eccellenza Liguria — feeder pool",
+      "associationName": "Italy",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ITA.4.a",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ITA-ba9869e8bd4bc8c37c31",
+          "name": "Fezzanese",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-4cd43fd4b5dbcd10ca49",
+          "name": "Rivasamba",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-ca013353eadae9741f0e",
+          "name": "Genova Calcio",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://it.wikipedia.org/wiki/Eccellenza_Liguria_2025-2026",
+        "https://seried.lnd.it/it/comunicati-ufficiali/comunicati-ufficiali-seried/stagione-sportiva-2025-26/14794-cu-01-attivita-ufficiale-stagione-sportiva-2025-2026/file",
+        "https://www.lndliguria.it/wp-content/uploads/2026/09/CU-56-SP.pdf#page=3"
+      ],
+      "note": "Senior candidate shortlist from dated-anchor staged Eccellenza membership group; retrospective membership, not historical table or actual licence/admission. Regional group champion and national runner-up playoff routes plus independent Cup admission projected when supported. No invented historical fixtures or missing entrants. Opening January exchange held absent pre-anchor results. Annual Serie D geographic draw and Eccellenza within-committee group assignment provisional. Three hidden same-group alternatives only for needed replenishment."
+    },
+    "ITA.5.lombardia-a": {
+      "code": "ITA.5.lombardia-a",
+      "title": "Eccellenza Lombardia A — feeder pool",
+      "associationName": "Italy",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ITA.4.b",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ITA-6781ef19df98675d844e",
+          "name": "Legnano",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-eb3fe1ee2adcc0268141",
+          "name": "Vigevano",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-952339946a1418081fe0",
+          "name": "Saronno",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://it.wikipedia.org/wiki/Eccellenza_Lombardia_2025-2026",
+        "https://seried.lnd.it/it/comunicati-ufficiali/comunicati-ufficiali-seried/stagione-sportiva-2025-26/14794-cu-01-attivita-ufficiale-stagione-sportiva-2025-2026/file",
+        "https://www.crlombardia.it/news/31127"
+      ],
+      "note": "Senior candidate shortlist from dated-anchor staged Eccellenza membership group; retrospective membership, not historical table or actual licence/admission. Regional group champion and national runner-up playoff routes plus independent Cup admission projected when supported. No invented historical fixtures or missing entrants. Opening January exchange held absent pre-anchor results. Annual Serie D geographic draw and Eccellenza within-committee group assignment provisional. Three hidden same-group alternatives only for needed replenishment."
+    },
+    "ITA.5.lombardia-b": {
+      "code": "ITA.5.lombardia-b",
+      "title": "Eccellenza Lombardia B — feeder pool",
+      "associationName": "Italy",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ITA.4.b",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ITA-17a896c9f355e0854294",
+          "name": "Seregno",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-da682222a9704c758bec",
+          "name": "Fanfulla",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-09884de7b94db2397828",
+          "name": "Tritium",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://it.wikipedia.org/wiki/Eccellenza_Lombardia_2025-2026",
+        "https://seried.lnd.it/it/comunicati-ufficiali/comunicati-ufficiali-seried/stagione-sportiva-2025-26/14794-cu-01-attivita-ufficiale-stagione-sportiva-2025-2026/file",
+        "https://www.crlombardia.it/news/31127"
+      ],
+      "note": "Senior candidate shortlist from dated-anchor staged Eccellenza membership group; retrospective membership, not historical table or actual licence/admission. Regional group champion and national runner-up playoff routes plus independent Cup admission projected when supported. No invented historical fixtures or missing entrants. Opening January exchange held absent pre-anchor results. Annual Serie D geographic draw and Eccellenza within-committee group assignment provisional. Three hidden same-group alternatives only for needed replenishment."
+    },
+    "ITA.5.lombardia-c": {
+      "code": "ITA.5.lombardia-c",
+      "title": "Eccellenza Lombardia C — feeder pool",
+      "associationName": "Italy",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ITA.4.b",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ITA-284e16cfd7425e332fd2",
+          "name": "Darfo Boario",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-c9fe79d508eedadadbea",
+          "name": "Ciliverghe",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-a4cfd0061db40a3881d8",
+          "name": "Castiglione",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://it.wikipedia.org/wiki/Eccellenza_Lombardia_2025-2026",
+        "https://seried.lnd.it/it/comunicati-ufficiali/comunicati-ufficiali-seried/stagione-sportiva-2025-26/14794-cu-01-attivita-ufficiale-stagione-sportiva-2025-2026/file",
+        "https://www.crlombardia.it/news/31127"
+      ],
+      "note": "Senior candidate shortlist from dated-anchor staged Eccellenza membership group; retrospective membership, not historical table or actual licence/admission. Regional group champion and national runner-up playoff routes plus independent Cup admission projected when supported. No invented historical fixtures or missing entrants. Opening January exchange held absent pre-anchor results. Annual Serie D geographic draw and Eccellenza within-committee group assignment provisional. Three hidden same-group alternatives only for needed replenishment."
+    },
+    "ITA.5.marche": {
+      "code": "ITA.5.marche",
+      "title": "Eccellenza Marche — feeder pool",
+      "associationName": "Italy",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ITA.4.f",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ITA-3677627bbc25d4a2eadf",
+          "name": "Fermana",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-9af716efe9e910b605a3",
+          "name": "Civitanovese",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-5df0c61b0cda61ebf1c6",
+          "name": "Jesina",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://it.wikipedia.org/wiki/Eccellenza_Marche_2025-2026",
+        "https://seried.lnd.it/it/comunicati-ufficiali/comunicati-ufficiali-seried/stagione-sportiva-2025-26/14794-cu-01-attivita-ufficiale-stagione-sportiva-2025-2026/file",
+        "https://www.figcmarche.it/ancona/wp-content/uploads/sites/4/2025/08/Cu-n.9.pdf#page=3"
+      ],
+      "note": "Senior candidate shortlist from dated-anchor staged Eccellenza membership group; retrospective membership, not historical table or actual licence/admission. Regional group champion and national runner-up playoff routes plus independent Cup admission projected when supported. No invented historical fixtures or missing entrants. Opening January exchange held absent pre-anchor results. Annual Serie D geographic draw and Eccellenza within-committee group assignment provisional. Three hidden same-group alternatives only for needed replenishment."
+    },
+    "ITA.5.molise": {
+      "code": "ITA.5.molise",
+      "title": "Eccellenza Molise — feeder pool",
+      "associationName": "Italy",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ITA.4.f",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ITA-dd6056c83dc375c09fb1",
+          "name": "Castel di Sangro",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-16ae5d985f6e3024ece1",
+          "name": "Isernia",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-363be443afe6abe49fbc",
+          "name": "Olympia Agnonese",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://it.wikipedia.org/wiki/Eccellenza_Molise_2025-2026",
+        "https://seried.lnd.it/it/comunicati-ufficiali/comunicati-ufficiali-seried/stagione-sportiva-2025-26/14794-cu-01-attivita-ufficiale-stagione-sportiva-2025-2026/file",
+        "https://www.tuttocalciodilettanti.com/eccellenza-e-promozione-molise-2025-26-ufficiali-i-gironi/"
+      ],
+      "note": "Senior candidate shortlist from dated-anchor staged Eccellenza membership group; retrospective membership, not historical table or actual licence/admission. Regional group champion and national runner-up playoff routes plus independent Cup admission projected when supported. No invented historical fixtures or missing entrants. Opening January exchange held absent pre-anchor results. Annual Serie D geographic draw and Eccellenza within-committee group assignment provisional. Three hidden same-group alternatives only for needed replenishment."
+    },
+    "ITA.5.piemonte-valle-d-aosta-a": {
+      "code": "ITA.5.piemonte-valle-d-aosta-a",
+      "title": "Eccellenza Piemonte Valle D Aosta A — feeder pool",
+      "associationName": "Italy",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ITA.4.a",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ITA-bcef28eaaa215d1f5a25",
+          "name": "Borgosesia",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-874d73327f7a053e8cab",
+          "name": "Verbania",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-7703f274c3440083d78f",
+          "name": "Pro Settimo & Eureka",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://it.wikipedia.org/wiki/Eccellenza_Piemonte-Valle_d%27Aosta_2025-2026",
+        "https://seried.lnd.it/it/comunicati-ufficiali/comunicati-ufficiali-seried/stagione-sportiva-2025-26/14794-cu-01-attivita-ufficiale-stagione-sportiva-2025-2026/file",
+        "https://piemontevda.lnd.it/wp-content/uploads/2025/07/Cu_1_piemontevda_03_07_2025-6.pdf#page=1"
+      ],
+      "note": "Senior candidate shortlist from dated-anchor staged Eccellenza membership group; retrospective membership, not historical table or actual licence/admission. Regional group champion and national runner-up playoff routes plus independent Cup admission projected when supported. No invented historical fixtures or missing entrants. Opening January exchange held absent pre-anchor results. Annual Serie D geographic draw and Eccellenza within-committee group assignment provisional. Three hidden same-group alternatives only for needed replenishment."
+    },
+    "ITA.5.piemonte-valle-d-aosta-b": {
+      "code": "ITA.5.piemonte-valle-d-aosta-b",
+      "title": "Eccellenza Piemonte Valle D Aosta B — feeder pool",
+      "associationName": "Italy",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ITA.4.a",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ITA-075a4cb91e5c4b67ef03",
+          "name": "Alessandria",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-1ec5c6f2e8f8c96543d1",
+          "name": "Cuneo",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-8a7d19670bd8c3eadf55",
+          "name": "Acqui",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://it.wikipedia.org/wiki/Eccellenza_Piemonte-Valle_d%27Aosta_2025-2026",
+        "https://seried.lnd.it/it/comunicati-ufficiali/comunicati-ufficiali-seried/stagione-sportiva-2025-26/14794-cu-01-attivita-ufficiale-stagione-sportiva-2025-2026/file",
+        "https://piemontevda.lnd.it/wp-content/uploads/2025/07/Cu_1_piemontevda_03_07_2025-6.pdf#page=1"
+      ],
+      "note": "Senior candidate shortlist from dated-anchor staged Eccellenza membership group; retrospective membership, not historical table or actual licence/admission. Regional group champion and national runner-up playoff routes plus independent Cup admission projected when supported. No invented historical fixtures or missing entrants. Opening January exchange held absent pre-anchor results. Annual Serie D geographic draw and Eccellenza within-committee group assignment provisional. Three hidden same-group alternatives only for needed replenishment."
+    },
+    "ITA.5.puglia": {
+      "code": "ITA.5.puglia",
+      "title": "Eccellenza Puglia — feeder pool",
+      "associationName": "Italy",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ITA.4.h",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ITA-d4630abf40fa5ef91122",
+          "name": "Taranto",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-cdae0fe91c95d6faf749",
+          "name": "Brindisi",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-7213593747c829272a64",
+          "name": "Gallipoli",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://it.wikipedia.org/wiki/Eccellenza_Puglia_2025-2026",
+        "https://seried.lnd.it/it/comunicati-ufficiali/comunicati-ufficiali-seried/stagione-sportiva-2025-26/14794-cu-01-attivita-ufficiale-stagione-sportiva-2025-2026/file",
+        "https://www.lndpuglia.it/index.php/it/comunicati-ufficiali/comitato-regionale/stagione-2025-2026/calcio-a-11-10/cu-n-026-del-19-agosto-2025-organici-definitivi-campionati-regionali-eccellenza-e-promozione-s-s-2025-2026/15664-cu26cr-4/file#page=4"
+      ],
+      "note": "Senior candidate shortlist from dated-anchor staged Eccellenza membership group; retrospective membership, not historical table or actual licence/admission. Regional group champion and national runner-up playoff routes plus independent Cup admission projected when supported. No invented historical fixtures or missing entrants. Opening January exchange held absent pre-anchor results. Annual Serie D geographic draw and Eccellenza within-committee group assignment provisional. Three hidden same-group alternatives only for needed replenishment."
+    },
+    "ITA.5.sardegna": {
+      "code": "ITA.5.sardegna",
+      "title": "Eccellenza Sardegna — feeder pool",
+      "associationName": "Italy",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ITA.4.g",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ITA-22d5ce9a7644075f8dc4",
+          "name": "Nuorese",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-f4b9fee149ea0e3989a1",
+          "name": "Carbonia",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-c1a19faea230411ffc9c",
+          "name": "Tempio",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://it.wikipedia.org/wiki/Eccellenza_Sardegna_2025-2026",
+        "https://seried.lnd.it/it/comunicati-ufficiali/comunicati-ufficiali-seried/stagione-sportiva-2025-26/14794-cu-01-attivita-ufficiale-stagione-sportiva-2025-2026/file",
+        "https://www.figc-sardegna.it/nuovi-organici-campionati-regionali-cr-sardegna-stagione-2025-2026/"
+      ],
+      "note": "Senior candidate shortlist from dated-anchor staged Eccellenza membership group; retrospective membership, not historical table or actual licence/admission. Regional group champion and national runner-up playoff routes plus independent Cup admission projected when supported. No invented historical fixtures or missing entrants. Opening January exchange held absent pre-anchor results. Annual Serie D geographic draw and Eccellenza within-committee group assignment provisional. Three hidden same-group alternatives only for needed replenishment."
+    },
+    "ITA.5.sicilia-a": {
+      "code": "ITA.5.sicilia-a",
+      "title": "Eccellenza Sicilia A — feeder pool",
+      "associationName": "Italy",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ITA.4.i",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ITA-0c1f451e54555628c7f4",
+          "name": "Licata",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-5f02f5b599d9467a5e4d",
+          "name": "Marsala",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-ea4a98e8e1cc17e8cacb",
+          "name": "Sciacca",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://it.wikipedia.org/wiki/Eccellenza_Sicilia_2025-2026",
+        "https://seried.lnd.it/it/comunicati-ufficiali/comunicati-ufficiali-seried/stagione-sportiva-2025-26/14794-cu-01-attivita-ufficiale-stagione-sportiva-2025-2026/file",
+        "https://sicilia.lnd.it/index.php/archivio/news/2025/08/pubblicati-i-gironi-del-campionato-di-eccellenza-ss-202526"
+      ],
+      "note": "Senior candidate shortlist from dated-anchor staged Eccellenza membership group; retrospective membership, not historical table or actual licence/admission. Regional group champion and national runner-up playoff routes plus independent Cup admission projected when supported. No invented historical fixtures or missing entrants. Opening January exchange held absent pre-anchor results. Annual Serie D geographic draw and Eccellenza within-committee group assignment provisional. Three hidden same-group alternatives only for needed replenishment."
+    },
+    "ITA.5.sicilia-b": {
+      "code": "ITA.5.sicilia-b",
+      "title": "Eccellenza Sicilia B — feeder pool",
+      "associationName": "Italy",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ITA.4.i",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ITA-2adaaa34818b10d5cb33",
+          "name": "Leonzio",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-d56d28df086019d2db89",
+          "name": "Giarre",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-f3ce60002dc9a45c700a",
+          "name": "Vittoria",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://it.wikipedia.org/wiki/Eccellenza_Sicilia_2025-2026",
+        "https://seried.lnd.it/it/comunicati-ufficiali/comunicati-ufficiali-seried/stagione-sportiva-2025-26/14794-cu-01-attivita-ufficiale-stagione-sportiva-2025-2026/file",
+        "https://sicilia.lnd.it/index.php/archivio/news/2025/08/pubblicati-i-gironi-del-campionato-di-eccellenza-ss-202526"
+      ],
+      "note": "Senior candidate shortlist from dated-anchor staged Eccellenza membership group; retrospective membership, not historical table or actual licence/admission. Regional group champion and national runner-up playoff routes plus independent Cup admission projected when supported. No invented historical fixtures or missing entrants. Opening January exchange held absent pre-anchor results. Annual Serie D geographic draw and Eccellenza within-committee group assignment provisional. Three hidden same-group alternatives only for needed replenishment."
+    },
+    "ITA.5.toscana-a": {
+      "code": "ITA.5.toscana-a",
+      "title": "Eccellenza Toscana A — feeder pool",
+      "associationName": "Italy",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ITA.4.e",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ITA-74c8ad90195a2cabd71f",
+          "name": "Lucchese",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-92c71126a415d78edd6b",
+          "name": "Viareggio",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-c169879093ffccef7b22",
+          "name": "Massese",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://it.wikipedia.org/wiki/Eccellenza_Toscana_2025-2026",
+        "https://seried.lnd.it/it/comunicati-ufficiali/comunicati-ufficiali-seried/stagione-sportiva-2025-26/14794-cu-01-attivita-ufficiale-stagione-sportiva-2025-2026/file",
+        "https://www.toscanagol.it/2025/08/13/eccellenza-ecco-i-due-gironi-per-la-stagione-2025-2026-035414/"
+      ],
+      "note": "Senior candidate shortlist from dated-anchor staged Eccellenza membership group; retrospective membership, not historical table or actual licence/admission. Regional group champion and national runner-up playoff routes plus independent Cup admission projected when supported. No invented historical fixtures or missing entrants. Opening January exchange held absent pre-anchor results. Annual Serie D geographic draw and Eccellenza within-committee group assignment provisional. Three hidden same-group alternatives only for needed replenishment."
+    },
+    "ITA.5.toscana-b": {
+      "code": "ITA.5.toscana-b",
+      "title": "Eccellenza Toscana B — feeder pool",
+      "associationName": "Italy",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ITA.4.e",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ITA-37e01ffcbb985f4a6de4",
+          "name": "Sangiovannese",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-aad41f6428367c0d00ba",
+          "name": "Colligiana",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-375f689dd2895adb9a43",
+          "name": "Rondinella",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://it.wikipedia.org/wiki/Eccellenza_Toscana_2025-2026",
+        "https://seried.lnd.it/it/comunicati-ufficiali/comunicati-ufficiali-seried/stagione-sportiva-2025-26/14794-cu-01-attivita-ufficiale-stagione-sportiva-2025-2026/file",
+        "https://www.toscanagol.it/2025/08/13/eccellenza-ecco-i-due-gironi-per-la-stagione-2025-2026-035414/"
+      ],
+      "note": "Senior candidate shortlist from dated-anchor staged Eccellenza membership group; retrospective membership, not historical table or actual licence/admission. Regional group champion and national runner-up playoff routes plus independent Cup admission projected when supported. No invented historical fixtures or missing entrants. Opening January exchange held absent pre-anchor results. Annual Serie D geographic draw and Eccellenza within-committee group assignment provisional. Three hidden same-group alternatives only for needed replenishment."
+    },
+    "ITA.5.trentino-alto-adige": {
+      "code": "ITA.5.trentino-alto-adige",
+      "title": "Eccellenza Trentino Alto Adige — feeder pool",
+      "associationName": "Italy",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ITA.4.c",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ITA-e58cbbdb45b647680e85",
+          "name": "Virtus Bolzano",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-d99c17d8d2bbb7b14f14",
+          "name": "Levico Terme",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-4ff58ed1f0b24408a62b",
+          "name": "Rovereto",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://it.wikipedia.org/wiki/Eccellenza_Trentino-Alto_Adige_2025-2026",
+        "https://seried.lnd.it/it/comunicati-ufficiali/comunicati-ufficiali-seried/stagione-sportiva-2025-26/14794-cu-01-attivita-ufficiale-stagione-sportiva-2025-2026/file",
+        "https://www.sportrentino.it/camp_organici.asp?f=3552&pf=429"
+      ],
+      "note": "Senior candidate shortlist from dated-anchor staged Eccellenza membership group; retrospective membership, not historical table or actual licence/admission. Regional group champion and national runner-up playoff routes plus independent Cup admission projected when supported. No invented historical fixtures or missing entrants. Opening January exchange held absent pre-anchor results. Annual Serie D geographic draw and Eccellenza within-committee group assignment provisional. Three hidden same-group alternatives only for needed replenishment."
+    },
+    "ITA.5.umbria": {
+      "code": "ITA.5.umbria",
+      "title": "Eccellenza Umbria — feeder pool",
+      "associationName": "Italy",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ITA.4.e",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ITA-df9914852ea5b9ae9593",
+          "name": "Spoleto",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-416b65b7ff5876ca561a",
+          "name": "Narnese",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-012d41a94bfb1ba8683b",
+          "name": "Bastia",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://it.wikipedia.org/wiki/Eccellenza_Umbria_2025-2026",
+        "https://seried.lnd.it/it/comunicati-ufficiali/comunicati-ufficiali-seried/stagione-sportiva-2025-26/14794-cu-01-attivita-ufficiale-stagione-sportiva-2025-2026/file",
+        "https://www.figc-cru.com/comunicati_files/1bb30c258777b4dc0007bb41e22abf5b.pdf#page=10"
+      ],
+      "note": "Senior candidate shortlist from dated-anchor staged Eccellenza membership group; retrospective membership, not historical table or actual licence/admission. Regional group champion and national runner-up playoff routes plus independent Cup admission projected when supported. No invented historical fixtures or missing entrants. Opening January exchange held absent pre-anchor results. Annual Serie D geographic draw and Eccellenza within-committee group assignment provisional. Three hidden same-group alternatives only for needed replenishment."
+    },
+    "ITA.5.veneto-a": {
+      "code": "ITA.5.veneto-a",
+      "title": "Eccellenza Veneto A — feeder pool",
+      "associationName": "Italy",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ITA.4.c",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ITA-a1f7fcf8570f1bf0f6f4",
+          "name": "Montecchio",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-76a1a17d57e456683280",
+          "name": "Villafranca Veronese",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-3de0fa01df53dad3da67",
+          "name": "Schio",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://it.wikipedia.org/wiki/Eccellenza_Veneto_2025-2026",
+        "https://seried.lnd.it/it/comunicati-ufficiali/comunicati-ufficiali-seried/stagione-sportiva-2025-26/14794-cu-01-attivita-ufficiale-stagione-sportiva-2025-2026/file",
+        "https://www.uniongaia.it/component/jdownloads/?catid=16&id=112%3Acomitato-regionale-veneto-comunicato-ufficiale-n-14&task=download.send#page=3"
+      ],
+      "note": "Senior candidate shortlist from dated-anchor staged Eccellenza membership group; retrospective membership, not historical table or actual licence/admission. Regional group champion and national runner-up playoff routes plus independent Cup admission projected when supported. No invented historical fixtures or missing entrants. Opening January exchange held absent pre-anchor results. Annual Serie D geographic draw and Eccellenza within-committee group assignment provisional. Three hidden same-group alternatives only for needed replenishment."
+    },
+    "ITA.5.veneto-b": {
+      "code": "ITA.5.veneto-b",
+      "title": "Eccellenza Veneto B — feeder pool",
+      "associationName": "Italy",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ITA.4.c",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ITA-1011665e5346424f4a81",
+          "name": "Giorgione",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-85208405d14220453887",
+          "name": "Sandonà",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-f5dc06f93f268f23c884",
+          "name": "Vittorio SMC",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://it.wikipedia.org/wiki/Eccellenza_Veneto_2025-2026",
+        "https://seried.lnd.it/it/comunicati-ufficiali/comunicati-ufficiali-seried/stagione-sportiva-2025-26/14794-cu-01-attivita-ufficiale-stagione-sportiva-2025-2026/file",
+        "https://www.uniongaia.it/component/jdownloads/?catid=16&id=112%3Acomitato-regionale-veneto-comunicato-ufficiale-n-14&task=download.send#page=3"
+      ],
+      "note": "Senior candidate shortlist from dated-anchor staged Eccellenza membership group; retrospective membership, not historical table or actual licence/admission. Regional group champion and national runner-up playoff routes plus independent Cup admission projected when supported. No invented historical fixtures or missing entrants. Opening January exchange held absent pre-anchor results. Annual Serie D geographic draw and Eccellenza within-committee group assignment provisional. Three hidden same-group alternatives only for needed replenishment."
+    }
+  },
+  "2026-07-01": {
+    "ITA.5.abruzzo": {
+      "code": "ITA.5.abruzzo",
+      "title": "Eccellenza Abruzzo — feeder pool",
+      "associationName": "Italy",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ITA.4.f",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ITA-75a70a6dcd740fb2e43e",
+          "name": "Pro Vasto",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-361e87a4785948745071",
+          "name": "Francavilla (Abruzzo)",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-a1b61c81dd9053fd514c",
+          "name": "Forza e Coraggio Avezzano",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://it.wikipedia.org/wiki/Eccellenza_Abruzzo_2026-2027",
+        "https://comunicati.lnd.it/storage/comunicati/2026/2027/LND/1782910060_Attivit___ufficiale_della_Lega_Nazionale_Dilettanti_Stagione_Sportiva_2026_2027.pdf#page=5",
+        "https://www.calciodieccellenza.eu/phpBB3/viewtopic.php?p=582913"
+      ],
+      "note": "Senior candidate shortlist from dated-anchor staged Eccellenza membership group; retrospective membership, not historical table or actual licence/admission. Regional group champion and national runner-up playoff routes plus independent Cup admission projected when supported. No invented historical fixtures or missing entrants. Annual Serie D geographic draw and Eccellenza within-committee group assignment provisional. Three hidden same-group alternatives only for needed replenishment."
+    },
+    "ITA.5.basilicata": {
+      "code": "ITA.5.basilicata",
+      "title": "Eccellenza Basilicata — feeder pool",
+      "associationName": "Italy",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ITA.4.h",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ITA-0d9630f1f2dd1e9511ce",
+          "name": "Matera",
+          "association": "ITA"
+        },
+        {
+          "id": "2bc131847eff41b6aafb",
+          "name": "Ferrandina",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-bf9d649bfe74d7659ae9",
+          "name": "Vultur Rionero",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://it.wikipedia.org/wiki/Eccellenza_Basilicata_2026-2027",
+        "https://comunicati.lnd.it/storage/comunicati/2026/2027/LND/1782910060_Attivit___ufficiale_della_Lega_Nazionale_Dilettanti_Stagione_Sportiva_2026_2027.pdf#page=5",
+        "https://www.zonacalciofaidate.it/eccellenza/eccellenza-e-promozione-basilicata-2026-27-definiti-gli-organici-ufficiali-ce-un-ripescaggio-le-squadre-e-la-data-di-partenza/"
+      ],
+      "note": "Senior candidate shortlist from dated-anchor staged Eccellenza membership group; retrospective membership, not historical table or actual licence/admission. Regional group champion and national runner-up playoff routes plus independent Cup admission projected when supported. No invented historical fixtures or missing entrants. Annual Serie D geographic draw and Eccellenza within-committee group assignment provisional. Three hidden same-group alternatives only for needed replenishment."
+    },
+    "ITA.5.calabria": {
+      "code": "ITA.5.calabria",
+      "title": "Eccellenza Calabria — feeder pool",
+      "associationName": "Italy",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ITA.4.i",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ITA-398f2d90f18d03c58ab8",
+          "name": "Palmese (Calabria)",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-9f150bb81a10ab15001a",
+          "name": "Paolana",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-2b10cdfed6e71aec3ddb",
+          "name": "Virtus Rosarno",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://it.wikipedia.org/wiki/Eccellenza_Calabria_2026-2027",
+        "https://comunicati.lnd.it/storage/comunicati/2026/2027/LND/1782910060_Attivit___ufficiale_della_Lega_Nazionale_Dilettanti_Stagione_Sportiva_2026_2027.pdf#page=5",
+        "https://tuttodilettanti.it/2026/07/23/calabria-ufficiali-i-gironi-di-eccellenza-e-promozione-2026-27-si-parte-il-13-settembre-tutte-le-48-squadre/"
+      ],
+      "note": "Senior candidate shortlist from dated-anchor staged Eccellenza membership group; retrospective membership, not historical table or actual licence/admission. Regional group champion and national runner-up playoff routes plus independent Cup admission projected when supported. No invented historical fixtures or missing entrants. Annual Serie D geographic draw and Eccellenza within-committee group assignment provisional. Three hidden same-group alternatives only for needed replenishment."
+    },
+    "ITA.5.campania-a": {
+      "code": "ITA.5.campania-a",
+      "title": "Eccellenza Campania A — feeder pool",
+      "associationName": "Italy",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ITA.4.h",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ITA-6c9db0f658cd7ff9092d",
+          "name": "Puteolana",
+          "association": "ITA"
+        },
+        {
+          "id": "4b5619a087559d472fae",
+          "name": "Pompei",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-3e58d023a89015335bce",
+          "name": "Ercolanese",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://it.wikipedia.org/wiki/Eccellenza_Campania_2026-2027",
+        "https://comunicati.lnd.it/storage/comunicati/2026/2027/LND/1782910060_Attivit___ufficiale_della_Lega_Nazionale_Dilettanti_Stagione_Sportiva_2026_2027.pdf#page=5",
+        "https://www.zonacalciofaidate.it/eccellenza/eccellenza-campania-2026-2027-ufficiali-organico-e-gironi-ecco-le-36-squadre-ammesse/"
+      ],
+      "note": "Senior candidate shortlist from dated-anchor staged Eccellenza membership group; retrospective membership, not historical table or actual licence/admission. Regional group champion and national runner-up playoff routes plus independent Cup admission projected when supported. No invented historical fixtures or missing entrants. Annual Serie D geographic draw and Eccellenza within-committee group assignment provisional. Three hidden same-group alternatives only for needed replenishment."
+    },
+    "ITA.5.campania-b": {
+      "code": "ITA.5.campania-b",
+      "title": "Eccellenza Campania B — feeder pool",
+      "associationName": "Italy",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ITA.4.h",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ITA-d3fc91738dae3dbf8f68",
+          "name": "Battipagliese",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-7de40d909480648642bf",
+          "name": "Angri",
+          "association": "ITA"
+        },
+        {
+          "id": "c73a0f2a39c6a2e61389",
+          "name": "Heraclea Calcio",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://it.wikipedia.org/wiki/Eccellenza_Campania_2026-2027",
+        "https://comunicati.lnd.it/storage/comunicati/2026/2027/LND/1782910060_Attivit___ufficiale_della_Lega_Nazionale_Dilettanti_Stagione_Sportiva_2026_2027.pdf#page=5",
+        "https://www.zonacalciofaidate.it/eccellenza/eccellenza-campania-2026-2027-ufficiali-organico-e-gironi-ecco-le-36-squadre-ammesse/"
+      ],
+      "note": "Senior candidate shortlist from dated-anchor staged Eccellenza membership group; retrospective membership, not historical table or actual licence/admission. Regional group champion and national runner-up playoff routes plus independent Cup admission projected when supported. No invented historical fixtures or missing entrants. Annual Serie D geographic draw and Eccellenza within-committee group assignment provisional. Three hidden same-group alternatives only for needed replenishment."
+    },
+    "ITA.5.emilia-romagna-a": {
+      "code": "ITA.5.emilia-romagna-a",
+      "title": "Eccellenza Emilia Romagna A — feeder pool",
+      "associationName": "Italy",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ITA.4.d",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ITA-c29b897ad9e55c086ae8",
+          "name": "Ars et Labor Ferrara",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-28f44ce38a6bb72c1865",
+          "name": "Vianese",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-8334e6e95fde4b51d66a",
+          "name": "Fidentina Borgo San Donnino",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://it.wikipedia.org/wiki/Eccellenza_Emilia-Romagna_2026-2027",
+        "https://comunicati.lnd.it/storage/comunicati/2026/2027/LND/1782910060_Attivit___ufficiale_della_Lega_Nazionale_Dilettanti_Stagione_Sportiva_2026_2027.pdf#page=5",
+        "https://www.calcioreggiano.com/news/dettaglio.aspx?idnews=7962"
+      ],
+      "note": "Senior candidate shortlist from dated-anchor staged Eccellenza membership group; retrospective membership, not historical table or actual licence/admission. Regional group champion and national runner-up playoff routes plus independent Cup admission projected when supported. No invented historical fixtures or missing entrants. Annual Serie D geographic draw and Eccellenza within-committee group assignment provisional. Three hidden same-group alternatives only for needed replenishment."
+    },
+    "ITA.5.emilia-romagna-b": {
+      "code": "ITA.5.emilia-romagna-b",
+      "title": "Eccellenza Emilia Romagna B — feeder pool",
+      "associationName": "Italy",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ITA.4.d",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ITA-ee8a921a21758b51a1a7",
+          "name": "Rimini",
+          "association": "ITA"
+        },
+        {
+          "id": "0294cc5e5677670a82bd",
+          "name": "Imolese",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-b2aa85fec370bb358f0a",
+          "name": "Santarcangelo",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://it.wikipedia.org/wiki/Eccellenza_Emilia-Romagna_2026-2027",
+        "https://comunicati.lnd.it/storage/comunicati/2026/2027/LND/1782910060_Attivit___ufficiale_della_Lega_Nazionale_Dilettanti_Stagione_Sportiva_2026_2027.pdf#page=5",
+        "https://www.calcioreggiano.com/news/dettaglio.aspx?idnews=7962"
+      ],
+      "note": "Senior candidate shortlist from dated-anchor staged Eccellenza membership group; retrospective membership, not historical table or actual licence/admission. Regional group champion and national runner-up playoff routes plus independent Cup admission projected when supported. No invented historical fixtures or missing entrants. Annual Serie D geographic draw and Eccellenza within-committee group assignment provisional. Three hidden same-group alternatives only for needed replenishment.",
+      "priors": {
+        "west-ITA-ee8a921a21758b51a1a7": 1147
+      }
+    },
+    "ITA.5.friuli-venezia-giulia": {
+      "code": "ITA.5.friuli-venezia-giulia",
+      "title": "Eccellenza Friuli Venezia Giulia — feeder pool",
+      "associationName": "Italy",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ITA.4.c",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ITA-eb81909f74ebb0131527",
+          "name": "Pordenone",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-51ac057091d62f0ba04d",
+          "name": "Pro Gorizia",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-30b52026325ae7e66cd2",
+          "name": "UF Monfalcone",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://it.wikipedia.org/wiki/Eccellenza_Friuli-Venezia_Giulia_2026-2027",
+        "https://comunicati.lnd.it/storage/comunicati/2026/2027/LND/1782910060_Attivit___ufficiale_della_Lega_Nazionale_Dilettanti_Stagione_Sportiva_2026_2027.pdf#page=5",
+        "https://tuttelemaglie.it/campionati/eccellenza/friuli-venezia-giulia/2026-27/girone-unico/"
+      ],
+      "note": "Senior candidate shortlist from dated-anchor staged Eccellenza membership group; retrospective membership, not historical table or actual licence/admission. Regional group champion and national runner-up playoff routes plus independent Cup admission projected when supported. No invented historical fixtures or missing entrants. Annual Serie D geographic draw and Eccellenza within-committee group assignment provisional. Three hidden same-group alternatives only for needed replenishment."
+    },
+    "ITA.5.lazio-a": {
+      "code": "ITA.5.lazio-a",
+      "title": "Eccellenza Lazio A — feeder pool",
+      "associationName": "Italy",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ITA.4.g",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ITA-0a3e7106987816de76ae",
+          "name": "Rieti",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-4399d0d74b93f3df14e8",
+          "name": "Tivoli",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-fd6a1bed114a88b33508",
+          "name": "Civitavecchia",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://it.wikipedia.org/wiki/Eccellenza_Lazio_2026-2027",
+        "https://comunicati.lnd.it/storage/comunicati/2026/2027/LND/1782910060_Attivit___ufficiale_della_Lega_Nazionale_Dilettanti_Stagione_Sportiva_2026_2027.pdf#page=5",
+        "https://lazio.lnd.it/eccellenza/eccellenza-2026-2027-presentati-i-calendari/"
+      ],
+      "note": "Senior candidate shortlist from dated-anchor staged Eccellenza membership group; retrospective membership, not historical table or actual licence/admission. Regional group champion and national runner-up playoff routes plus independent Cup admission projected when supported. No invented historical fixtures or missing entrants. Annual Serie D geographic draw and Eccellenza within-committee group assignment provisional. Three hidden same-group alternatives only for needed replenishment."
+    },
+    "ITA.5.lazio-b": {
+      "code": "ITA.5.lazio-b",
+      "title": "Eccellenza Lazio B — feeder pool",
+      "associationName": "Italy",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ITA.4.g",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "4d3dc516406fe1d52331",
+          "name": "Cassino",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-e98b04ae0928fa6d2635",
+          "name": "Lodigiani",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-2788e9d63a0cbc3327c4",
+          "name": "Roma City",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://it.wikipedia.org/wiki/Eccellenza_Lazio_2026-2027",
+        "https://comunicati.lnd.it/storage/comunicati/2026/2027/LND/1782910060_Attivit___ufficiale_della_Lega_Nazionale_Dilettanti_Stagione_Sportiva_2026_2027.pdf#page=5",
+        "https://lazio.lnd.it/eccellenza/eccellenza-2026-2027-presentati-i-calendari/"
+      ],
+      "note": "Senior candidate shortlist from dated-anchor staged Eccellenza membership group; retrospective membership, not historical table or actual licence/admission. Regional group champion and national runner-up playoff routes plus independent Cup admission projected when supported. No invented historical fixtures or missing entrants. Annual Serie D geographic draw and Eccellenza within-committee group assignment provisional. Three hidden same-group alternatives only for needed replenishment."
+    },
+    "ITA.5.liguria": {
+      "code": "ITA.5.liguria",
+      "title": "Eccellenza Liguria — feeder pool",
+      "associationName": "Italy",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ITA.4.a",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ITA-a17f739b4329ab8ebd58",
+          "name": "Savona",
+          "association": "ITA"
+        },
+        {
+          "id": "0c2242fe3766de5be886",
+          "name": "Lavagnese",
+          "association": "ITA"
+        },
+        {
+          "id": "444cee68440d41a138b9",
+          "name": "Cairese",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://it.wikipedia.org/wiki/Eccellenza_Liguria_2026-2027",
+        "https://comunicati.lnd.it/storage/comunicati/2026/2027/LND/1782910060_Attivit___ufficiale_della_Lega_Nazionale_Dilettanti_Stagione_Sportiva_2026_2027.pdf#page=5",
+        "https://www.lndliguria.it/wp-content/uploads/2026/12/CU4327.pdf"
+      ],
+      "note": "Senior candidate shortlist from dated-anchor staged Eccellenza membership group; retrospective membership, not historical table or actual licence/admission. Regional group champion and national runner-up playoff routes plus independent Cup admission projected when supported. No invented historical fixtures or missing entrants. Annual Serie D geographic draw and Eccellenza within-committee group assignment provisional. Three hidden same-group alternatives only for needed replenishment."
+    },
+    "ITA.5.lombardia-a": {
+      "code": "ITA.5.lombardia-a",
+      "title": "Eccellenza Lombardia A — feeder pool",
+      "associationName": "Italy",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ITA.4.b",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ITA-6781ef19df98675d844e",
+          "name": "Legnano",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-952339946a1418081fe0",
+          "name": "Saronno",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-f495d5d128dd7f070de3",
+          "name": "Caronnese",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://it.wikipedia.org/wiki/Eccellenza_Lombardia_2026-2027",
+        "https://comunicati.lnd.it/storage/comunicati/2026/2027/LND/1782910060_Attivit___ufficiale_della_Lega_Nazionale_Dilettanti_Stagione_Sportiva_2026_2027.pdf#page=5",
+        "https://www.crlombardia.it/news/33285/campionato-eccellenza-20262027-i-gironi"
+      ],
+      "note": "Senior candidate shortlist from dated-anchor staged Eccellenza membership group; retrospective membership, not historical table or actual licence/admission. Regional group champion and national runner-up playoff routes plus independent Cup admission projected when supported. No invented historical fixtures or missing entrants. Annual Serie D geographic draw and Eccellenza within-committee group assignment provisional. Three hidden same-group alternatives only for needed replenishment."
+    },
+    "ITA.5.lombardia-b": {
+      "code": "ITA.5.lombardia-b",
+      "title": "Eccellenza Lombardia B — feeder pool",
+      "associationName": "Italy",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ITA.4.b",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ITA-17a896c9f355e0854294",
+          "name": "Seregno",
+          "association": "ITA"
+        },
+        {
+          "id": "37b22ab625b0b2c4b817",
+          "name": "Nuova Sondrio",
+          "association": "ITA"
+        },
+        {
+          "id": "9aac1943ffd03996c580",
+          "name": "Trevigliese",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://it.wikipedia.org/wiki/Eccellenza_Lombardia_2026-2027",
+        "https://comunicati.lnd.it/storage/comunicati/2026/2027/LND/1782910060_Attivit___ufficiale_della_Lega_Nazionale_Dilettanti_Stagione_Sportiva_2026_2027.pdf#page=5",
+        "https://www.crlombardia.it/news/33285/campionato-eccellenza-20262027-i-gironi"
+      ],
+      "note": "Senior candidate shortlist from dated-anchor staged Eccellenza membership group; retrospective membership, not historical table or actual licence/admission. Regional group champion and national runner-up playoff routes plus independent Cup admission projected when supported. No invented historical fixtures or missing entrants. Annual Serie D geographic draw and Eccellenza within-committee group assignment provisional. Three hidden same-group alternatives only for needed replenishment."
+    },
+    "ITA.5.lombardia-c": {
+      "code": "ITA.5.lombardia-c",
+      "title": "Eccellenza Lombardia C — feeder pool",
+      "associationName": "Italy",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ITA.4.b",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "60bd2d414370fdd499a6",
+          "name": "Breno",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-c9fe79d508eedadadbea",
+          "name": "Ciliverghe",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-a4cfd0061db40a3881d8",
+          "name": "Castiglione",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://it.wikipedia.org/wiki/Eccellenza_Lombardia_2026-2027",
+        "https://comunicati.lnd.it/storage/comunicati/2026/2027/LND/1782910060_Attivit___ufficiale_della_Lega_Nazionale_Dilettanti_Stagione_Sportiva_2026_2027.pdf#page=5",
+        "https://www.crlombardia.it/news/33285/campionato-eccellenza-20262027-i-gironi"
+      ],
+      "note": "Senior candidate shortlist from dated-anchor staged Eccellenza membership group; retrospective membership, not historical table or actual licence/admission. Regional group champion and national runner-up playoff routes plus independent Cup admission projected when supported. No invented historical fixtures or missing entrants. Annual Serie D geographic draw and Eccellenza within-committee group assignment provisional. Three hidden same-group alternatives only for needed replenishment."
+    },
+    "ITA.5.marche": {
+      "code": "ITA.5.marche",
+      "title": "Eccellenza Marche — feeder pool",
+      "associationName": "Italy",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ITA.4.f",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ITA-3677627bbc25d4a2eadf",
+          "name": "Fermana",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-e7bf704c3562a1c39ab5",
+          "name": "Fano",
+          "association": "ITA"
+        },
+        {
+          "id": "c0e11ab9b8662e382bec",
+          "name": "Castelfidardo",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://it.wikipedia.org/wiki/Eccellenza_Marche_2026-2027",
+        "https://comunicati.lnd.it/storage/comunicati/2026/2027/LND/1782910060_Attivit___ufficiale_della_Lega_Nazionale_Dilettanti_Stagione_Sportiva_2026_2027.pdf#page=5",
+        "https://www.figcmarche.it/news/coppa-italia-eccellenza-e-promozione-abbinamenti-e-date"
+      ],
+      "note": "Senior candidate shortlist from dated-anchor staged Eccellenza membership group; retrospective membership, not historical table or actual licence/admission. Regional group champion and national runner-up playoff routes plus independent Cup admission projected when supported. No invented historical fixtures or missing entrants. Annual Serie D geographic draw and Eccellenza within-committee group assignment provisional. Three hidden same-group alternatives only for needed replenishment."
+    },
+    "ITA.5.molise": {
+      "code": "ITA.5.molise",
+      "title": "Eccellenza Molise — feeder pool",
+      "associationName": "Italy",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ITA.4.f",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ITA-dd6056c83dc375c09fb1",
+          "name": "Castel di Sangro",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-16ae5d985f6e3024ece1",
+          "name": "Isernia",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-363be443afe6abe49fbc",
+          "name": "Olympia Agnonese",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://it.wikipedia.org/wiki/Eccellenza_Molise_2026-2027",
+        "https://comunicati.lnd.it/storage/comunicati/2026/2027/LND/1782910060_Attivit___ufficiale_della_Lega_Nazionale_Dilettanti_Stagione_Sportiva_2026_2027.pdf#page=5",
+        "https://molise.lnd.it/content/comunicati-ufficiali/comunicati-regionali/2026-2027/976/cu%201%202026%202027.pdf"
+      ],
+      "note": "Senior candidate shortlist from dated-anchor staged Eccellenza membership group; retrospective membership, not historical table or actual licence/admission. Regional group champion and national runner-up playoff routes plus independent Cup admission projected when supported. No invented historical fixtures or missing entrants. Annual Serie D geographic draw and Eccellenza within-committee group assignment provisional. Three hidden same-group alternatives only for needed replenishment."
+    },
+    "ITA.5.piemonte-valle-d-aosta-a": {
+      "code": "ITA.5.piemonte-valle-d-aosta-a",
+      "title": "Eccellenza Piemonte Valle D Aosta A — feeder pool",
+      "associationName": "Italy",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ITA.4.a",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ITA-d7911087165c46be4688",
+          "name": "Casale",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-7edfa0d7bd1a5ed106ac",
+          "name": "Borgomanero",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-82b80489c3f77e2ddc42",
+          "name": "Settimo",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://it.wikipedia.org/wiki/Eccellenza_Piemonte-Valle_d%27Aosta_2026-2027",
+        "https://comunicati.lnd.it/storage/comunicati/2026/2027/LND/1782910060_Attivit___ufficiale_della_Lega_Nazionale_Dilettanti_Stagione_Sportiva_2026_2027.pdf#page=5",
+        "https://www.zonacalciofaidate.it/eccellenza/eccellenza-piemonte-vda-2026-27-ufficiali-i-gironi-a-e-b-tutte-le-32-squadre-e-le-novita-del-consiglio-direttivo/"
+      ],
+      "note": "Senior candidate shortlist from dated-anchor staged Eccellenza membership group; retrospective membership, not historical table or actual licence/admission. Regional group champion and national runner-up playoff routes plus independent Cup admission projected when supported. No invented historical fixtures or missing entrants. Annual Serie D geographic draw and Eccellenza within-committee group assignment provisional. Three hidden same-group alternatives only for needed replenishment."
+    },
+    "ITA.5.piemonte-valle-d-aosta-b": {
+      "code": "ITA.5.piemonte-valle-d-aosta-b",
+      "title": "Eccellenza Piemonte Valle D Aosta B — feeder pool",
+      "associationName": "Italy",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ITA.4.a",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ITA-1ec5c6f2e8f8c96543d1",
+          "name": "Cuneo",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-978b8a32a55e34861ca6",
+          "name": "Fossano",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-8da5c1b5540d21aeb67f",
+          "name": "Chieri",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://it.wikipedia.org/wiki/Eccellenza_Piemonte-Valle_d%27Aosta_2026-2027",
+        "https://comunicati.lnd.it/storage/comunicati/2026/2027/LND/1782910060_Attivit___ufficiale_della_Lega_Nazionale_Dilettanti_Stagione_Sportiva_2026_2027.pdf#page=5",
+        "https://www.zonacalciofaidate.it/eccellenza/eccellenza-piemonte-vda-2026-27-ufficiali-i-gironi-a-e-b-tutte-le-32-squadre-e-le-novita-del-consiglio-direttivo/"
+      ],
+      "note": "Senior candidate shortlist from dated-anchor staged Eccellenza membership group; retrospective membership, not historical table or actual licence/admission. Regional group champion and national runner-up playoff routes plus independent Cup admission projected when supported. No invented historical fixtures or missing entrants. Annual Serie D geographic draw and Eccellenza within-committee group assignment provisional. Three hidden same-group alternatives only for needed replenishment."
+    },
+    "ITA.5.puglia": {
+      "code": "ITA.5.puglia",
+      "title": "Eccellenza Puglia — feeder pool",
+      "associationName": "Italy",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ITA.4.h",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ITA-d4630abf40fa5ef91122",
+          "name": "Taranto",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-74562710f1660c7d7a2d",
+          "name": "Bitonto",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-d77b48ea806fa2146d79",
+          "name": "UC Bisceglie",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://it.wikipedia.org/wiki/Eccellenza_Puglia_2026-2027",
+        "https://comunicati.lnd.it/storage/comunicati/2026/2027/LND/1782910060_Attivit___ufficiale_della_Lega_Nazionale_Dilettanti_Stagione_Sportiva_2026_2027.pdf#page=5",
+        "https://calciowebpuglia.it/2026/08/06/620030"
+      ],
+      "note": "Senior candidate shortlist from dated-anchor staged Eccellenza membership group; retrospective membership, not historical table or actual licence/admission. Regional group champion and national runner-up playoff routes plus independent Cup admission projected when supported. No invented historical fixtures or missing entrants. Annual Serie D geographic draw and Eccellenza within-committee group assignment provisional. Three hidden same-group alternatives only for needed replenishment."
+    },
+    "ITA.5.sardegna": {
+      "code": "ITA.5.sardegna",
+      "title": "Eccellenza Sardegna — feeder pool",
+      "associationName": "Italy",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ITA.4.g",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ITA-22d5ce9a7644075f8dc4",
+          "name": "Nuorese",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-955868b419acdb7d4c0d",
+          "name": "Ilvamaddalena",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-c1a19faea230411ffc9c",
+          "name": "Tempio",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://it.wikipedia.org/wiki/Eccellenza_Sardegna_2026-2027",
+        "https://comunicati.lnd.it/storage/comunicati/2026/2027/LND/1782910060_Attivit___ufficiale_della_Lega_Nazionale_Dilettanti_Stagione_Sportiva_2026_2027.pdf#page=5",
+        "https://www.figc-sardegna.it/comunicato-stampa-pubblicati-gli-organici-dei-campionati-di-eccellenza-e-promozione/"
+      ],
+      "note": "Senior candidate shortlist from dated-anchor staged Eccellenza membership group; retrospective membership, not historical table or actual licence/admission. Regional group champion and national runner-up playoff routes plus independent Cup admission projected when supported. No invented historical fixtures or missing entrants. Annual Serie D geographic draw and Eccellenza within-committee group assignment provisional. Three hidden same-group alternatives only for needed replenishment."
+    },
+    "ITA.5.sicilia-a": {
+      "code": "ITA.5.sicilia-a",
+      "title": "Eccellenza Sicilia A — feeder pool",
+      "associationName": "Italy",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ITA.4.i",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ITA-a7dd39f7a7bc8c85f1a7",
+          "name": "Akragas",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-5f02f5b599d9467a5e4d",
+          "name": "Marsala",
+          "association": "ITA"
+        },
+        {
+          "id": "fc3a6a633a726aa32848",
+          "name": "Sancataldese",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://it.wikipedia.org/wiki/Eccellenza_Sicilia_2026-2027",
+        "https://comunicati.lnd.it/storage/comunicati/2026/2027/LND/1782910060_Attivit___ufficiale_della_Lega_Nazionale_Dilettanti_Stagione_Sportiva_2026_2027.pdf#page=5",
+        "https://www.lasicilia.net/2026/08/05/lnd-sicilia-i-gironi-a-e-b-di-eccellenza-stagione-2026-2027-coppa-italia-programma-sedicesimi-di-finale/"
+      ],
+      "note": "Senior candidate shortlist from dated-anchor staged Eccellenza membership group; retrospective membership, not historical table or actual licence/admission. Regional group champion and national runner-up playoff routes plus independent Cup admission projected when supported. No invented historical fixtures or missing entrants. Annual Serie D geographic draw and Eccellenza within-committee group assignment provisional. Three hidden same-group alternatives only for needed replenishment."
+    },
+    "ITA.5.sicilia-b": {
+      "code": "ITA.5.sicilia-b",
+      "title": "Eccellenza Sicilia B — feeder pool",
+      "associationName": "Italy",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ITA.4.i",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ITA-adf638644b092e7cd3f8",
+          "name": "Messina",
+          "association": "ITA"
+        },
+        {
+          "id": "f9ecd25d3e53c9c87a9e",
+          "name": "Acireale",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-2adaaa34818b10d5cb33",
+          "name": "Leonzio",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://it.wikipedia.org/wiki/Eccellenza_Sicilia_2026-2027",
+        "https://comunicati.lnd.it/storage/comunicati/2026/2027/LND/1782910060_Attivit___ufficiale_della_Lega_Nazionale_Dilettanti_Stagione_Sportiva_2026_2027.pdf#page=5",
+        "https://www.lasicilia.net/2026/08/05/lnd-sicilia-i-gironi-a-e-b-di-eccellenza-stagione-2026-2027-coppa-italia-programma-sedicesimi-di-finale/"
+      ],
+      "note": "Senior candidate shortlist from dated-anchor staged Eccellenza membership group; retrospective membership, not historical table or actual licence/admission. Regional group champion and national runner-up playoff routes plus independent Cup admission projected when supported. No invented historical fixtures or missing entrants. Annual Serie D geographic draw and Eccellenza within-committee group assignment provisional. Three hidden same-group alternatives only for needed replenishment."
+    },
+    "ITA.5.toscana-a": {
+      "code": "ITA.5.toscana-a",
+      "title": "Eccellenza Toscana A — feeder pool",
+      "associationName": "Italy",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ITA.4.e",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ITA-92c71126a415d78edd6b",
+          "name": "Viareggio",
+          "association": "ITA"
+        },
+        {
+          "id": "ca6e42a00e3217e1dd7f",
+          "name": "Tuttocuoio",
+          "association": "ITA"
+        },
+        {
+          "id": "a12c5a4207aafed6acf9",
+          "name": "Camaiore",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://it.wikipedia.org/wiki/Eccellenza_Toscana_2026-2027",
+        "https://comunicati.lnd.it/storage/comunicati/2026/2027/LND/1782910060_Attivit___ufficiale_della_Lega_Nazionale_Dilettanti_Stagione_Sportiva_2026_2027.pdf#page=5",
+        "https://www.toscanagol.it/2026/08/13/i-due-gironi-di-eccellenza-per-la-stagione-2026-2027-038551/"
+      ],
+      "note": "Senior candidate shortlist from dated-anchor staged Eccellenza membership group; retrospective membership, not historical table or actual licence/admission. Regional group champion and national runner-up playoff routes plus independent Cup admission projected when supported. No invented historical fixtures or missing entrants. Annual Serie D geographic draw and Eccellenza within-committee group assignment provisional. Three hidden same-group alternatives only for needed replenishment."
+    },
+    "ITA.5.toscana-b": {
+      "code": "ITA.5.toscana-b",
+      "title": "Eccellenza Toscana B — feeder pool",
+      "associationName": "Italy",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ITA.4.e",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "f740188b1350926f7c72",
+          "name": "Poggibonsi",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-37e01ffcbb985f4a6de4",
+          "name": "Sangiovannese",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-aad41f6428367c0d00ba",
+          "name": "Colligiana",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://it.wikipedia.org/wiki/Eccellenza_Toscana_2026-2027",
+        "https://comunicati.lnd.it/storage/comunicati/2026/2027/LND/1782910060_Attivit___ufficiale_della_Lega_Nazionale_Dilettanti_Stagione_Sportiva_2026_2027.pdf#page=5",
+        "https://www.toscanagol.it/2026/08/13/i-due-gironi-di-eccellenza-per-la-stagione-2026-2027-038551/"
+      ],
+      "note": "Senior candidate shortlist from dated-anchor staged Eccellenza membership group; retrospective membership, not historical table or actual licence/admission. Regional group champion and national runner-up playoff routes plus independent Cup admission projected when supported. No invented historical fixtures or missing entrants. Annual Serie D geographic draw and Eccellenza within-committee group assignment provisional. Three hidden same-group alternatives only for needed replenishment."
+    },
+    "ITA.5.trentino-alto-adige": {
+      "code": "ITA.5.trentino-alto-adige",
+      "title": "Eccellenza Trentino Alto Adige — feeder pool",
+      "associationName": "Italy",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ITA.4.c",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ITA-d99c17d8d2bbb7b14f14",
+          "name": "Levico Terme",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-4ff58ed1f0b24408a62b",
+          "name": "Rovereto",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-1254564101b87c36c1dd",
+          "name": "Bozner",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://it.wikipedia.org/wiki/Eccellenza_Trentino-Alto_Adige_2026-2027",
+        "https://comunicati.lnd.it/storage/comunicati/2026/2027/LND/1782910060_Attivit___ufficiale_della_Lega_Nazionale_Dilettanti_Stagione_Sportiva_2026_2027.pdf#page=5",
+        "https://tuttelemaglie.it/campionati/eccellenza/trentino-alto-adige/2026-27/girone-unico/"
+      ],
+      "note": "Senior candidate shortlist from dated-anchor staged Eccellenza membership group; retrospective membership, not historical table or actual licence/admission. Regional group champion and national runner-up playoff routes plus independent Cup admission projected when supported. No invented historical fixtures or missing entrants. Annual Serie D geographic draw and Eccellenza within-committee group assignment provisional. Three hidden same-group alternatives only for needed replenishment."
+    },
+    "ITA.5.umbria": {
+      "code": "ITA.5.umbria",
+      "title": "Eccellenza Umbria — feeder pool",
+      "associationName": "Italy",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ITA.4.e",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "west-ITA-3a94b8fd9ac18cbf2ace",
+          "name": "Sansepolcro",
+          "association": "ITA"
+        },
+        {
+          "id": "d7a49eca4c1e04088cfa",
+          "name": "Cannara",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-df9914852ea5b9ae9593",
+          "name": "Spoleto",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://it.wikipedia.org/wiki/Eccellenza_Umbria_2026-2027",
+        "https://comunicati.lnd.it/storage/comunicati/2026/2027/LND/1782910060_Attivit___ufficiale_della_Lega_Nazionale_Dilettanti_Stagione_Sportiva_2026_2027.pdf#page=5",
+        "https://www.zonacalciofaidate.it/eccellenza/eccellenza-umbria-2026-2027-ufficiali-i-gironi-e-le-squadre-al-via/"
+      ],
+      "note": "Senior candidate shortlist from dated-anchor staged Eccellenza membership group; retrospective membership, not historical table or actual licence/admission. Regional group champion and national runner-up playoff routes plus independent Cup admission projected when supported. No invented historical fixtures or missing entrants. Annual Serie D geographic draw and Eccellenza within-committee group assignment provisional. Three hidden same-group alternatives only for needed replenishment."
+    },
+    "ITA.5.veneto-a": {
+      "code": "ITA.5.veneto-a",
+      "title": "Eccellenza Veneto A — feeder pool",
+      "associationName": "Italy",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ITA.4.c",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "8ca3f7ccf6f01ae16b34",
+          "name": "Adriese",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-4808f5378bd9883dbd6c",
+          "name": "Montecchio Maggiore",
+          "association": "ITA"
+        },
+        {
+          "id": "12c14686389877dc3ebb",
+          "name": "Vigasio",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://www.calcioveneto.live/i-gironi-del-campionato-di-eccellenza-2026-2027/",
+        "https://comunicati.lnd.it/storage/comunicati/2026/2027/LND/1782910060_Attivit___ufficiale_della_Lega_Nazionale_Dilettanti_Stagione_Sportiva_2026_2027.pdf#page=5",
+        "https://www.calcioveneto.live/i-gironi-del-campionato-di-eccellenza-2026-2027/"
+      ],
+      "note": "Senior candidate shortlist from dated-anchor staged Eccellenza membership group; retrospective membership, not historical table or actual licence/admission. Regional group champion and national runner-up playoff routes plus independent Cup admission projected when supported. No invented historical fixtures or missing entrants. Annual Serie D geographic draw and Eccellenza within-committee group assignment provisional. Three hidden same-group alternatives only for needed replenishment."
+    },
+    "ITA.5.veneto-b": {
+      "code": "ITA.5.veneto-b",
+      "title": "Eccellenza Veneto B — feeder pool",
+      "associationName": "Italy",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "ITA.4.c",
+        "provisional": true,
+        "opens": "09-07"
+      },
+      "clubs": [
+        {
+          "id": "d960d3234ad9cf9f8da3",
+          "name": "Portogruaro Calcio ASD",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-b35a516478e215bf65a9",
+          "name": "Thiene 1908",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-dd2b8423cf624c838a09",
+          "name": "Arcella Padova",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://www.calcioveneto.live/i-gironi-del-campionato-di-eccellenza-2026-2027/",
+        "https://comunicati.lnd.it/storage/comunicati/2026/2027/LND/1782910060_Attivit___ufficiale_della_Lega_Nazionale_Dilettanti_Stagione_Sportiva_2026_2027.pdf#page=5",
+        "https://www.calcioveneto.live/i-gironi-del-campionato-di-eccellenza-2026-2027/"
+      ],
+      "note": "Senior candidate shortlist from dated-anchor staged Eccellenza membership group; retrospective membership, not historical table or actual licence/admission. Regional group champion and national runner-up playoff routes plus independent Cup admission projected when supported. No invented historical fixtures or missing entrants. Annual Serie D geographic draw and Eccellenza within-committee group assignment provisional. Three hidden same-group alternatives only for needed replenishment."
+    }
+  }
+}

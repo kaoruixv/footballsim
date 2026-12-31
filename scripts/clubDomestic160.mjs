@@ -525,7 +525,11 @@ try {
           const national=s.editions.find(l=>l.competition==='ESP.Cup'&&l.season===done.season)
           assert(national&&slots.every(id=>national.clubs[id]))
           assert.deepEqual(Object.keys(national.clubs).filter(id=>done.clubs[id]).sort(),slots)
-          assert(!s.settings['ESP.5.1']&&!s.settings['ESP.6'])
+          // The approved Spanish expansion links tier-five feeder fields
+          // without making them playable; the historical Cup route is unchanged.
+          assert.equal(s.settings['ESP.5.1'],'database-only')
+          assert(Object.entries(s.settings).filter(([id])=>id.startsWith('ESP.5.')).every(([,level])=>level==='database-only'))
+          assert(!Object.keys(s.settings).some(id=>/^ESP\.6(?:\.|$)/.test(id)))
         }
         if(code==='QAT.QatarCup'){
           assert.equal(done.fixtures.length,3)

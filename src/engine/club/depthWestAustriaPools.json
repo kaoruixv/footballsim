@@ -1,0 +1,745 @@
+{
+  "2026-01-01": {
+    "AUT.4.pool.burgenland": {
+      "code": "AUT.4.pool.burgenland",
+      "title": "Burgenlandliga — feeder pool",
+      "associationName": "Austria",
+      "season": "2025-26",
+      "tier": 4,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "AUT.3.ost",
+        "provisional": true,
+        "opens": "08-01"
+      },
+      "clubs": [
+        {
+          "id": "west-AUT-22e2055244f5a95b02fd",
+          "name": "Mattersburg 2020",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-6c41d90f3c122dee3a4c",
+          "name": "Bad Sauerbrunn",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-b32b374b687692df91f4",
+          "name": "Siegendorf",
+          "association": "AUT"
+        }
+      ],
+      "sources": [
+        "https://socceryes.com/standings.php?league=224&season=2025",
+        "https://www.oefb.at/oefb/Regionalliga-Richtlinien-ab-1-7-2025.pdf"
+      ],
+      "note": "Shortlist of senior promotion candidates from the state league, selected from existing retrospective staged memberships; no actual licence, opening scores, or league ranking inferred. January opening exchange withheld without feeder results. Future seeded admissions and state quota balancing are provisional. Relegated clubs enter their own state pool.",
+      "priors": {
+        "west-AUT-b32b374b687692df91f4": 1166
+      }
+    },
+    "AUT.4.pool.karnten": {
+      "code": "AUT.4.pool.karnten",
+      "title": "Kärntner Liga — feeder pool",
+      "associationName": "Austria",
+      "season": "2025-26",
+      "tier": 4,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "AUT.3.mitte",
+        "provisional": true,
+        "opens": "08-01"
+      },
+      "clubs": [
+        {
+          "id": "west-AUT-4e061c2ca1b962e46458",
+          "name": "SAK Klagenfurt",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-9d0da752d8698ae2b397",
+          "name": "SV Spittal/Drau",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-c4a9bea3b5a1cf99ab1f",
+          "name": "KAC 1909",
+          "association": "AUT"
+        }
+      ],
+      "sources": [
+        "https://socceryes.com/standings.php?league=225&season=2025",
+        "https://www.oefb.at/oefb/Regionalliga-Richtlinien-ab-1-7-2025.pdf"
+      ],
+      "note": "Shortlist of senior promotion candidates from the state league, selected from existing retrospective staged memberships; no actual licence, opening scores, or league ranking inferred. January opening exchange withheld without feeder results. Future seeded admissions and state quota balancing are provisional. Relegated clubs enter their own state pool.",
+      "priors": {
+        "west-AUT-9d0da752d8698ae2b397": 1136,
+        "west-AUT-c4a9bea3b5a1cf99ab1f": 1136
+      }
+    },
+    "AUT.4.pool.noe": {
+      "code": "AUT.4.pool.noe",
+      "title": "Niederösterreichische Landesliga — feeder pool",
+      "associationName": "Austria",
+      "season": "2025-26",
+      "tier": 4,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "AUT.3.ost",
+        "provisional": true,
+        "opens": "08-01"
+      },
+      "clubs": [
+        {
+          "id": "west-AUT-1e293522a33f268a942f",
+          "name": "SG Ardagger/Neustadtl",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-5601025f3be9ad985136",
+          "name": "SC Wiener Neustadt",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-5e60eb86930ce76f5cfe",
+          "name": "Stockerau",
+          "association": "AUT"
+        }
+      ],
+      "sources": [
+        "https://socceryes.com/standings.php?league=226&season=2025",
+        "https://www.oefb.at/oefb/Regionalliga-Richtlinien-ab-1-7-2025.pdf"
+      ],
+      "note": "Shortlist of senior promotion candidates from the state league, selected from existing retrospective staged memberships; no actual licence, opening scores, or league ranking inferred. January opening exchange withheld without feeder results. Future seeded admissions and state quota balancing are provisional. Relegated clubs enter their own state pool.",
+      "priors": {
+        "west-AUT-1e293522a33f268a942f": 1128
+      }
+    },
+    "AUT.4.pool.ooe": {
+      "code": "AUT.4.pool.ooe",
+      "title": "OÖ Liga — feeder pool",
+      "associationName": "Austria",
+      "season": "2025-26",
+      "tier": 4,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "AUT.3.mitte",
+        "provisional": true,
+        "opens": "08-01"
+      },
+      "clubs": [
+        {
+          "id": "west-AUT-01adaa6d001c5baab489",
+          "name": "SV Haidlmair Grün-Weiß Micheldorf",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-230c1345c1dc37875a46",
+          "name": "Union Vöcklamarkt",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-25e9b9f1463fa7fe71cc",
+          "name": "SK Vorwarts Steyr",
+          "association": "AUT"
+        }
+      ],
+      "sources": [
+        "https://socceryes.com/standings.php?league=227&season=2025",
+        "https://www.oefb.at/oefb/Regionalliga-Richtlinien-ab-1-7-2025.pdf"
+      ],
+      "note": "Shortlist of senior promotion candidates from the state league, selected from existing retrospective staged memberships; no actual licence, opening scores, or league ranking inferred. January opening exchange withheld without feeder results. Future seeded admissions and state quota balancing are provisional. Relegated clubs enter their own state pool.",
+      "priors": {
+        "west-AUT-25e9b9f1463fa7fe71cc": 1170,
+        "west-AUT-230c1345c1dc37875a46": 1170,
+        "west-AUT-01adaa6d001c5baab489": 1170
+      }
+    },
+    "AUT.4.pool.salzburg": {
+      "code": "AUT.4.pool.salzburg",
+      "title": "Salzburger Liga — feeder pool",
+      "associationName": "Austria",
+      "season": "2025-26",
+      "tier": 4,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "AUT.3.west",
+        "provisional": true,
+        "opens": "08-01"
+      },
+      "clubs": [
+        {
+          "id": "west-AUT-186210ffa37983a53124",
+          "name": "SAK 1914",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-388400674023118c50e6",
+          "name": "Grödig",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-7bbf6521f6001702c812",
+          "name": "USK Anif",
+          "association": "AUT"
+        }
+      ],
+      "sources": [
+        "https://socceryes.com/standings.php?league=228&season=2025",
+        "https://www.oefb.at/oefb/Regionalliga-Richtlinien-ab-1-7-2025.pdf"
+      ],
+      "note": "Shortlist of senior promotion candidates from the state league, selected from existing retrospective staged memberships; no actual licence, opening scores, or league ranking inferred. January opening exchange withheld without feeder results. Future seeded admissions and state quota balancing are provisional. Relegated clubs enter their own state pool.",
+      "priors": {
+        "west-AUT-186210ffa37983a53124": 1172,
+        "west-AUT-7bbf6521f6001702c812": 1172
+      }
+    },
+    "AUT.4.pool.steiermark": {
+      "code": "AUT.4.pool.steiermark",
+      "title": "Steirische Landesliga — feeder pool",
+      "associationName": "Austria",
+      "season": "2025-26",
+      "tier": 4,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "AUT.3.mitte",
+        "provisional": true,
+        "opens": "08-01"
+      },
+      "clubs": [
+        {
+          "id": "west-AUT-2798df6a031b22bb4f4e",
+          "name": "Allerheiligen",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-77ad5696a3bdba574940",
+          "name": "Wildon",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-b07c548a5c3718d6342e",
+          "name": "DSV Leoben",
+          "association": "AUT"
+        }
+      ],
+      "sources": [
+        "https://socceryes.com/standings.php?league=229&season=2025",
+        "https://www.oefb.at/oefb/Regionalliga-Richtlinien-ab-1-7-2025.pdf"
+      ],
+      "note": "Shortlist of senior promotion candidates from the state league, selected from existing retrospective staged memberships; no actual licence, opening scores, or league ranking inferred. January opening exchange withheld without feeder results. Future seeded admissions and state quota balancing are provisional. Relegated clubs enter their own state pool.",
+      "priors": {
+        "west-AUT-b07c548a5c3718d6342e": 1153,
+        "west-AUT-77ad5696a3bdba574940": 1153
+      }
+    },
+    "AUT.4.pool.tirol": {
+      "code": "AUT.4.pool.tirol",
+      "title": "Tiroler Liga — feeder pool",
+      "associationName": "Austria",
+      "season": "2025-26",
+      "tier": 4,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "AUT.3.west",
+        "provisional": true,
+        "opens": "08-01"
+      },
+      "clubs": [
+        {
+          "id": "west-AUT-573fabf9dc9d2ba3fa39",
+          "name": "Wörgl",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-b28ec96074994c1573ee",
+          "name": "Innsbrucker AC",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-dc1fb638b44b46bd55ff",
+          "name": "Telfs",
+          "association": "AUT"
+        }
+      ],
+      "sources": [
+        "https://socceryes.com/standings.php?league=230&season=2025",
+        "https://www.oefb.at/oefb/Regionalliga-Richtlinien-ab-1-7-2025.pdf"
+      ],
+      "note": "Shortlist of senior promotion candidates from the state league, selected from existing retrospective staged memberships; no actual licence, opening scores, or league ranking inferred. January opening exchange withheld without feeder results. Future seeded admissions and state quota balancing are provisional. Relegated clubs enter their own state pool."
+    },
+    "AUT.4.pool.vorarlberg": {
+      "code": "AUT.4.pool.vorarlberg",
+      "title": "Vorarlberger Eliteliga — feeder pool",
+      "associationName": "Austria",
+      "season": "2025-26",
+      "tier": 4,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "AUT.3.west",
+        "provisional": true,
+        "opens": "08-01"
+      },
+      "clubs": [
+        {
+          "id": "west-AUT-0410ceb0c956b0447c7e",
+          "name": "Hard",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-aff71502c0bf00d68cb0",
+          "name": "SC Admira Dornbirn 1946",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-b4fb14aca55e4106eebf",
+          "name": "Röthis",
+          "association": "AUT"
+        }
+      ],
+      "sources": [
+        "https://socceryes.com/standings.php?league=231&season=2025",
+        "https://www.oefb.at/oefb/Regionalliga-Richtlinien-ab-1-7-2025.pdf"
+      ],
+      "note": "Shortlist of senior promotion candidates from the state league, selected from existing retrospective staged memberships; no actual licence, opening scores, or league ranking inferred. January opening exchange withheld without feeder results. Future seeded admissions and state quota balancing are provisional. Relegated clubs enter their own state pool.",
+      "priors": {
+        "west-AUT-b4fb14aca55e4106eebf": 1135,
+        "west-AUT-aff71502c0bf00d68cb0": 1135
+      }
+    },
+    "AUT.4.pool.wien": {
+      "code": "AUT.4.pool.wien",
+      "title": "Wiener Stadtliga — feeder pool",
+      "associationName": "Austria",
+      "season": "2025-26",
+      "tier": 4,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "AUT.3.ost",
+        "provisional": true,
+        "opens": "08-01"
+      },
+      "clubs": [
+        {
+          "id": "west-AUT-10e6c1e42294a0ee686f",
+          "name": "SV Schwechat",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-22b6380dacb312de4574",
+          "name": "SK Slovan-Hütteldorfer AC",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-693fad485a3d52d09f52",
+          "name": "1. Simmeringer SC",
+          "association": "AUT"
+        }
+      ],
+      "sources": [
+        "https://de.wikipedia.org/wiki/Wiener_Stadtliga",
+        "https://www.oefb.at/oefb/Regionalliga-Richtlinien-ab-1-7-2025.pdf"
+      ],
+      "note": "Shortlist of senior promotion candidates from the state league, selected from existing retrospective staged memberships; no actual licence, opening scores, or league ranking inferred. January opening exchange withheld without feeder results. Future seeded admissions and state quota balancing are provisional. Relegated clubs enter their own state pool.",
+      "priors": {
+        "west-AUT-10e6c1e42294a0ee686f": 1147,
+        "west-AUT-693fad485a3d52d09f52": 1147,
+        "west-AUT-22b6380dacb312de4574": 1147
+      }
+    }
+  },
+  "2026-07-01": {
+    "AUT.4.pool.burgenland": {
+      "code": "AUT.4.pool.burgenland",
+      "title": "Burgenlandliga — feeder pool",
+      "associationName": "Austria",
+      "season": "2026-27",
+      "tier": 4,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "AUT.3.ost",
+        "provisional": true,
+        "opens": "08-01"
+      },
+      "clubs": [
+        {
+          "id": "west-AUT-6c41d90f3c122dee3a4c",
+          "name": "Bad Sauerbrunn",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-73b546d8c328d6e5da4f",
+          "name": "SC Pinkafeld",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-e00f3d07ae11942e194b",
+          "name": "Neusiedl am See",
+          "association": "AUT"
+        }
+      ],
+      "sources": [
+        "https://www.ligaportal.at/bgld/burgenlandliga/tabelle",
+        "https://kurier.at/sport/fussball/burgenlandliga-spannung-mattersburg-sc-neusiedl-am-see-sc-pinkafeld-aufsteiger-absteiger/403184197",
+        "https://www.oefb.at/oefb/Regionalliga-Richtlinien-ab-1-7-2025.pdf"
+      ],
+      "note": "Shortlist of senior promotion candidates from the state league, selected from existing retrospective staged memberships; no actual licence, opening scores, or league ranking inferred. Future seeded admissions and state quota balancing are provisional. Relegated clubs enter their own state pool.",
+      "priors": {
+        "west-AUT-e00f3d07ae11942e194b": 1110,
+        "west-AUT-73b546d8c328d6e5da4f": 1110
+      }
+    },
+    "AUT.4.pool.karnten": {
+      "code": "AUT.4.pool.karnten",
+      "title": "Kärntner Liga — feeder pool",
+      "associationName": "Austria",
+      "season": "2026-27",
+      "tier": 4,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "AUT.3.sud",
+        "provisional": true,
+        "opens": "08-01"
+      },
+      "clubs": [
+        {
+          "id": "west-AUT-4e061c2ca1b962e46458",
+          "name": "SAK Klagenfurt",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-9d0da752d8698ae2b397",
+          "name": "SV Spittal/Drau",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-c4a9bea3b5a1cf99ab1f",
+          "name": "KAC 1909",
+          "association": "AUT"
+        }
+      ],
+      "sources": [
+        "https://www.ligaportal.at/ktn/kaerntner-liga/tabelle",
+        "https://vereine.oefb.at/Kac1909/Mannschaften/Saison-2026-27/KM/Tabellen",
+        "https://www.oefb.at/oefb/Regionalliga-Richtlinien-ab-1-7-2025.pdf"
+      ],
+      "note": "Shortlist of senior promotion candidates from the state league, selected from existing retrospective staged memberships; no actual licence, opening scores, or league ranking inferred. Future seeded admissions and state quota balancing are provisional. Relegated clubs enter their own state pool."
+    },
+    "AUT.4.pool.noe": {
+      "code": "AUT.4.pool.noe",
+      "title": "Niederösterreichische Landesliga — feeder pool",
+      "associationName": "Austria",
+      "season": "2026-27",
+      "tier": 4,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "AUT.3.ost",
+        "provisional": true,
+        "opens": "08-01"
+      },
+      "clubs": [
+        {
+          "id": "ec2c84404aa3517c99c3",
+          "name": "SC Retz",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-0ed807b315a5ff9b0b7b",
+          "name": "Fortuna Wiener Neustadt",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-1e293522a33f268a942f",
+          "name": "SG Ardagger/Neustadtl",
+          "association": "AUT"
+        }
+      ],
+      "sources": [
+        "https://www.ligaportal.at/noe/1-landesliga/tabelle",
+        "https://www.oefb.at/oefb/Regionalliga-Richtlinien-ab-1-7-2025.pdf"
+      ],
+      "note": "Shortlist of senior promotion candidates from the state league, selected from existing retrospective staged memberships; no actual licence, opening scores, or league ranking inferred. Future seeded admissions and state quota balancing are provisional. Relegated clubs enter their own state pool.",
+      "priors": {
+        "west-AUT-0ed807b315a5ff9b0b7b": 1102
+      }
+    },
+    "AUT.4.pool.ooe": {
+      "code": "AUT.4.pool.ooe",
+      "title": "OÖ Liga — feeder pool",
+      "associationName": "Austria",
+      "season": "2026-27",
+      "tier": 4,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "AUT.3.nord",
+        "provisional": true,
+        "opens": "08-01"
+      },
+      "clubs": [
+        {
+          "id": "west-AUT-8ec5bbcebf496d121185",
+          "name": "Bad Ischl",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-9f8826c0d1cafb9a9276",
+          "name": "UVB Oberbank Vöcklamarkt",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-c81bdc16d22405690a04",
+          "name": "SV Gmundner Milch",
+          "association": "AUT"
+        }
+      ],
+      "sources": [
+        "https://www.ligaportal.at/ooe/ooe-liga/tabelle",
+        "https://migration.ligaportal.at/ooe/news/125439-ooe-unterhaus-das-ist-die-klasseneinteilung-fuer-die-saison-2026-27",
+        "https://www.oefb.at/oefb/Regionalliga-Richtlinien-ab-1-7-2025.pdf"
+      ],
+      "note": "Shortlist of senior promotion candidates from the state league, selected from existing retrospective staged memberships; no actual licence, opening scores, or league ranking inferred. Future seeded admissions and state quota balancing are provisional. Relegated clubs enter their own state pool.",
+      "priors": {
+        "west-AUT-9f8826c0d1cafb9a9276": 1102,
+        "west-AUT-c81bdc16d22405690a04": 1102
+      }
+    },
+    "AUT.4.pool.salzburg": {
+      "code": "AUT.4.pool.salzburg",
+      "title": "Salzburger Liga — feeder pool",
+      "associationName": "Austria",
+      "season": "2026-27",
+      "tier": 4,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "AUT.3.nord",
+        "provisional": true,
+        "opens": "08-01"
+      },
+      "clubs": [
+        {
+          "id": "west-AUT-186210ffa37983a53124",
+          "name": "SAK 1914",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-7bbf6521f6001702c812",
+          "name": "USK Anif",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-810bfc545081c4946b7a",
+          "name": "Puch",
+          "association": "AUT"
+        }
+      ],
+      "sources": [
+        "https://www.ligaportal.at/sbg/salzburger-liga/tabelle",
+        "https://vereine.oefb.at/AtsvSalzburg/Mannschaften/Saison-2026-27/KM/Tabellen",
+        "https://www.oefb.at/oefb/Regionalliga-Richtlinien-ab-1-7-2025.pdf"
+      ],
+      "note": "Shortlist of senior promotion candidates from the state league, selected from existing retrospective staged memberships; no actual licence, opening scores, or league ranking inferred. Future seeded admissions and state quota balancing are provisional. Relegated clubs enter their own state pool."
+    },
+    "AUT.4.pool.steiermark": {
+      "code": "AUT.4.pool.steiermark",
+      "title": "Steirische Landesliga — feeder pool",
+      "associationName": "Austria",
+      "season": "2026-27",
+      "tier": 4,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "AUT.3.sud",
+        "provisional": true,
+        "opens": "08-01"
+      },
+      "clubs": [
+        {
+          "id": "1543477b4dd306ec0ac3",
+          "name": "USV Sankt Anna/Aigen",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-77ad5696a3bdba574940",
+          "name": "Wildon",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-b07c548a5c3718d6342e",
+          "name": "DSV Leoben",
+          "association": "AUT"
+        }
+      ],
+      "sources": [
+        "https://www.ligaportal.at/stmk/landesliga/tabelle",
+        "https://ticker.ligaportal.at/mannschaft/19/dsv-leoben/spielplan",
+        "https://www.oefb.at/oefb/Regionalliga-Richtlinien-ab-1-7-2025.pdf"
+      ],
+      "note": "Shortlist of senior promotion candidates from the state league, selected from existing retrospective staged memberships; no actual licence, opening scores, or league ranking inferred. Future seeded admissions and state quota balancing are provisional. Relegated clubs enter their own state pool."
+    },
+    "AUT.4.pool.tirol": {
+      "code": "AUT.4.pool.tirol",
+      "title": "Tiroler Liga — feeder pool",
+      "associationName": "Austria",
+      "season": "2026-27",
+      "tier": 4,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "AUT.3.west",
+        "provisional": true,
+        "opens": "08-01"
+      },
+      "clubs": [
+        {
+          "id": "west-AUT-573fabf9dc9d2ba3fa39",
+          "name": "Wörgl",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-b28ec96074994c1573ee",
+          "name": "Innsbrucker AC",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-dc1fb638b44b46bd55ff",
+          "name": "Telfs",
+          "association": "AUT"
+        }
+      ],
+      "sources": [
+        "https://www.ligaportal.at/tir/tirol-liga/tabelle",
+        "https://vereine.oefb.at/SvVoels/Mannschaften/Saison-2026-27/KM/Tabellen",
+        "https://www.oefb.at/oefb/Regionalliga-Richtlinien-ab-1-7-2025.pdf"
+      ],
+      "note": "Shortlist of senior promotion candidates from the state league, selected from existing retrospective staged memberships; no actual licence, opening scores, or league ranking inferred. Future seeded admissions and state quota balancing are provisional. Relegated clubs enter their own state pool."
+    },
+    "AUT.4.pool.vorarlberg": {
+      "code": "AUT.4.pool.vorarlberg",
+      "title": "Vorarlberger Eliteliga — feeder pool",
+      "associationName": "Austria",
+      "season": "2026-27",
+      "tier": 4,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "AUT.3.west",
+        "provisional": true,
+        "opens": "08-01"
+      },
+      "clubs": [
+        {
+          "id": "west-AUT-0410ceb0c956b0447c7e",
+          "name": "Hard",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-8d5651f92efd2e105ecb",
+          "name": "Sparkasse FC BW Feldkirch",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-aff71502c0bf00d68cb0",
+          "name": "SC Admira Dornbirn 1946",
+          "association": "AUT"
+        }
+      ],
+      "sources": [
+        "https://slff.eu/table?t=at-v-eliteliga",
+        "https://fcriefensberg.at/tabelle",
+        "https://www.oefb.at/oefb/Regionalliga-Richtlinien-ab-1-7-2025.pdf"
+      ],
+      "note": "Shortlist of senior promotion candidates from the state league, selected from existing retrospective staged memberships; no actual licence, opening scores, or league ranking inferred. Future seeded admissions and state quota balancing are provisional. Relegated clubs enter their own state pool."
+    },
+    "AUT.4.pool.wien": {
+      "code": "AUT.4.pool.wien",
+      "title": "Wiener Stadtliga — feeder pool",
+      "associationName": "Austria",
+      "season": "2026-27",
+      "tier": 4,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "AUT.3.ost",
+        "provisional": true,
+        "opens": "08-01"
+      },
+      "clubs": [
+        {
+          "id": "ce3da65812629177501d",
+          "name": "Sportunion Mauer Wien",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-10e6c1e42294a0ee686f",
+          "name": "SV Schwechat",
+          "association": "AUT"
+        },
+        {
+          "id": "west-AUT-693fad485a3d52d09f52",
+          "name": "1. Simmeringer SC",
+          "association": "AUT"
+        }
+      ],
+      "sources": [
+        "https://www.ligaportal.at/wien/wiener-liga/tabelle",
+        "https://www.union-mauer.at/SportunionMauer/Mannschaften/Saison-2026-27/KM/Tabellen",
+        "https://www.oefb.at/oefb/Regionalliga-Richtlinien-ab-1-7-2025.pdf"
+      ],
+      "note": "Shortlist of senior promotion candidates from the state league, selected from existing retrospective staged memberships; no actual licence, opening scores, or league ranking inferred. Future seeded admissions and state quota balancing are provisional. Relegated clubs enter their own state pool.",
+      "priors": {
+        "west-AUT-10e6c1e42294a0ee686f": 1262,
+        "west-AUT-693fad485a3d52d09f52": 1262
+      }
+    }
+  }
+}

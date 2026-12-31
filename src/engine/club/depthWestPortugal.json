@@ -1,0 +1,829 @@
+{
+  "2026-01-01": {
+    "POR.4.a": {
+      "code": "POR.4.a",
+      "title": "Campeonato de Portugal – A",
+      "associationName": "Portugal",
+      "season": "2025-26",
+      "tier": 4,
+      "rule": {
+        "calendar": "winter",
+        "size": 14,
+        "legs": 2,
+        "provisional": true,
+        "opens": "08-10",
+        "closes": "04-18",
+        "order": [
+          "headPoints",
+          "headGd",
+          "gd",
+          "gf",
+          "won"
+        ]
+      },
+      "clubs": [
+        {
+          "id": "west-POR-73f60e1e1986dc17ea23",
+          "name": "Bragança",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-b9c3987e2ae53c886d89",
+          "name": "Brito",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-9a96cef91a56c4c0603f",
+          "name": "Camacha",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-0ce8832f6a3621cfea77",
+          "name": "Celoricense",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-a7954d384f3e8a3b1bf5",
+          "name": "Chaves B",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-127855d03e7c2c1940cc",
+          "name": "Limianos",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-da318fcf4e26110b86a7",
+          "name": "Machico",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-8b4c8b6e7ec538898db6",
+          "name": "Martinho",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-17ef80fdf490d0b2e0e4",
+          "name": "Mirandela",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-5d875dd35ff3a816256c",
+          "name": "Monção",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-1756da801f45f8d33175",
+          "name": "Ribeira Brava",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-517842fb38b619d31288",
+          "name": "Tirsense",
+          "association": "POR"
+        },
+        {
+          "id": "a7a73b6346851d26b829",
+          "name": "Vianense",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-fb4155a46e0c9d571399",
+          "name": "Vilaverdense",
+          "association": "POR"
+        }
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/2025%E2%80%9326_Campeonato_de_Portugal",
+        "https://www.fpf.pt/pt/DownloadDocument.ashx?id=30345#page=1",
+        "https://www.fpf.pt/DownloadDocument.ashx?id=31065#page=1"
+      ],
+      "note": "Verified FPF 21 July 2025 series. Opening scores unavailable; no 2025/26 awards inferred before full results."
+    },
+    "POR.4.b": {
+      "code": "POR.4.b",
+      "title": "Campeonato de Portugal – B",
+      "associationName": "Portugal",
+      "season": "2025-26",
+      "tier": 4,
+      "rule": {
+        "calendar": "winter",
+        "size": 14,
+        "legs": 2,
+        "provisional": true,
+        "opens": "08-10",
+        "closes": "04-18",
+        "order": [
+          "headPoints",
+          "headGd",
+          "gd",
+          "gf",
+          "won"
+        ]
+      },
+      "clubs": [
+        {
+          "id": "west-POR-3f221f83ecfe8ccd46d3",
+          "name": "Alpendorada",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-5b1f194f3f1fe546805f",
+          "name": "Anadia",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-295ad80085100b2f6e3e",
+          "name": "Aparecida",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-4a042433fe8381e9adbb",
+          "name": "Beira-Mar",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-87de380394ba2034b7ec",
+          "name": "Cinfães",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-05d09daf33fdebbedc09",
+          "name": "Florgrade",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-8e82b1a617bb5e2ea692",
+          "name": "Gouveia",
+          "association": "POR"
+        },
+        {
+          "id": "ee6e4ab7da4b1e89765e",
+          "name": "Leça",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-c22d9caa282199c1e92a",
+          "name": "Rebordosa",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-40d1995efe16572db2d7",
+          "name": "Resende",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-45fe7ef7c433ff731cb1",
+          "name": "Salgueiros",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-7a2b8aa5f1ba4e898c83",
+          "name": "União de Lamas",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-4282b6d6dbaa13f0c30f",
+          "name": "Vila Meã",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-b9b5d6ddf5294c11636c",
+          "name": "Vila Real",
+          "association": "POR"
+        }
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/2025%E2%80%9326_Campeonato_de_Portugal",
+        "https://www.fpf.pt/pt/DownloadDocument.ashx?id=30345#page=1",
+        "https://www.fpf.pt/DownloadDocument.ashx?id=31065#page=1"
+      ],
+      "note": "Verified FPF 21 July 2025 series. Opening scores unavailable; no 2025/26 awards inferred before full results."
+    },
+    "POR.4.c": {
+      "code": "POR.4.c",
+      "title": "Campeonato de Portugal – C",
+      "associationName": "Portugal",
+      "season": "2025-26",
+      "tier": 4,
+      "rule": {
+        "calendar": "winter",
+        "size": 14,
+        "legs": 2,
+        "provisional": true,
+        "opens": "08-10",
+        "closes": "04-18",
+        "order": [
+          "headPoints",
+          "headGd",
+          "gd",
+          "gf",
+          "won"
+        ]
+      },
+      "clubs": [
+        {
+          "id": "west-POR-ad603d7fa0dbc988ff30",
+          "name": "Benfica Castelo Branco",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-036d9bb4858374d1b8d0",
+          "name": "Eléctrico",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-904086f9cc6ed5b32c53",
+          "name": "Fátima",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-2cae10051ff9a1e539da",
+          "name": "Lajense",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-074ed39de7054e88e8e4",
+          "name": "Marialvas",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-0f391e9faf1b6ddf9bcd",
+          "name": "Marinhense",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-b2d2f2c28e99a55adf0f",
+          "name": "Mortágua",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-3029a82b8fd55d76d28c",
+          "name": "Naval 1893",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-2589d07b0b489df4c0b1",
+          "name": "Oliveira do Hospital",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-18b1d884781c52c26936",
+          "name": "Peniche",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-1ca006515fd70c56edc9",
+          "name": "S.C. Lusitânia",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-c51c1e1b6a27ff091040",
+          "name": "Samora Correia",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-18e9dcaf1f522f5dbc9e",
+          "name": "Serra",
+          "association": "POR"
+        },
+        {
+          "id": "0b31ede864b404b70e09",
+          "name": "Vitória de Sernache",
+          "association": "POR"
+        }
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/2025%E2%80%9326_Campeonato_de_Portugal",
+        "https://www.fpf.pt/pt/DownloadDocument.ashx?id=30345#page=1",
+        "https://www.fpf.pt/DownloadDocument.ashx?id=31065#page=2"
+      ],
+      "note": "Verified FPF 21 July 2025 series. Opening scores unavailable; no 2025/26 awards inferred before full results."
+    },
+    "POR.4.d": {
+      "code": "POR.4.d",
+      "title": "Campeonato de Portugal – D",
+      "associationName": "Portugal",
+      "season": "2025-26",
+      "tier": 4,
+      "rule": {
+        "calendar": "winter",
+        "size": 14,
+        "legs": 2,
+        "provisional": true,
+        "opens": "08-10",
+        "closes": "04-18",
+        "order": [
+          "headPoints",
+          "headGd",
+          "gd",
+          "gf",
+          "won"
+        ]
+      },
+      "clubs": [
+        {
+          "id": "west-POR-2b3e4d9d9ef5360ca931",
+          "name": "Alcochetense",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-50ae3ee6a636d7ae9df5",
+          "name": "Alverca B",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-45e6b59d1d724811c2a0",
+          "name": "Comércio e Indústria",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-8fcd6069ff6498b70d8b",
+          "name": "Juventude",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-b06df9445e4b5bf7cdc1",
+          "name": "Lagoa",
+          "association": "POR"
+        },
+        {
+          "id": "63d34ffc246edb12b071",
+          "name": "Louletano",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-c00a3b7ddf2e19717b92",
+          "name": "Malveira",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-c56c86ef37d433c8e943",
+          "name": "Moncarapachense",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-2fa05625ee9ebb6da9b8",
+          "name": "O Elvas",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-f1a506187eb8ef360035",
+          "name": "Oriental de Lisboa",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-917311e15221df85fdcd",
+          "name": "Portimonense B",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-29ca91e3544aa5c18663",
+          "name": "Serpa",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-86c6f94c682c4555b70a",
+          "name": "Sintrense",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-f173dec607b38a6a9f69",
+          "name": "Vasco da Gama",
+          "association": "POR"
+        }
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/2025%E2%80%9326_Campeonato_de_Portugal",
+        "https://www.fpf.pt/pt/DownloadDocument.ashx?id=30345#page=1",
+        "https://www.fpf.pt/DownloadDocument.ashx?id=31065#page=2"
+      ],
+      "note": "Verified FPF 21 July 2025 series. Opening scores unavailable; no 2025/26 awards inferred before full results."
+    }
+  },
+  "2026-07-01": {
+    "POR.4.a": {
+      "code": "POR.4.a",
+      "title": "Campeonato de Portugal – A",
+      "associationName": "Portugal",
+      "season": "2026-27",
+      "tier": 4,
+      "rule": {
+        "calendar": "winter",
+        "size": 14,
+        "legs": 2,
+        "provisional": true,
+        "opens": "08-16",
+        "closes": "04-18",
+        "order": [
+          "headPoints",
+          "headGd",
+          "gd",
+          "gf",
+          "won"
+        ]
+      },
+      "clubs": [
+        {
+          "id": "df2510f7677ad64be9f8",
+          "name": "Braga B",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-73f60e1e1986dc17ea23",
+          "name": "Bragança",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-b9c3987e2ae53c886d89",
+          "name": "Brito",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-0ce8832f6a3621cfea77",
+          "name": "Celoricense",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-a7954d384f3e8a3b1bf5",
+          "name": "Chaves B",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-127855d03e7c2c1940cc",
+          "name": "Limianos",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-921ea601aa07e7d8c739",
+          "name": "Maia",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-09bc05f82754057fddef",
+          "name": "Maria da Fonte",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-ece3b692e663a50ee302",
+          "name": "Montalegre",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-2cbd3a59b114b31cd485",
+          "name": "Ponte da Barca",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-c22d9caa282199c1e92a",
+          "name": "Rebordosa",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-517842fb38b619d31288",
+          "name": "Tirsense",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-4282b6d6dbaa13f0c30f",
+          "name": "Vila Meã",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-a0d3c2f6afa00a62d64a",
+          "name": "Vinhais",
+          "association": "POR"
+        }
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Campeonato_de_Portugal",
+        "https://www.fpf.pt/DownloadDocument.ashx?id=32633#page=15",
+        "https://www.zerozero.pt/noticias/definidas-as-quatro-series-do-campeonato-de-portugal-2026-27-consulte-aqui/1161660"
+      ],
+      "note": "Retrospective 24 July 2026 series allocation. No results imported from after the July opening. District admission/certification and the 2027/28 expansion need verified feeder nominations. 3 clubs without calibrated opening Elo use the provisional series median (1244), not recorded ratings.",
+      "priors": {
+        "west-POR-921ea601aa07e7d8c739": 1244,
+        "west-POR-ece3b692e663a50ee302": 1244,
+        "west-POR-2cbd3a59b114b31cd485": 1244
+      }
+    },
+    "POR.4.b": {
+      "code": "POR.4.b",
+      "title": "Campeonato de Portugal – B",
+      "associationName": "Portugal",
+      "season": "2026-27",
+      "tier": 4,
+      "rule": {
+        "calendar": "winter",
+        "size": 14,
+        "legs": 2,
+        "provisional": true,
+        "opens": "08-16",
+        "closes": "04-18",
+        "order": [
+          "headPoints",
+          "headGd",
+          "gd",
+          "gf",
+          "won"
+        ]
+      },
+      "clubs": [
+        {
+          "id": "west-POR-3f221f83ecfe8ccd46d3",
+          "name": "Alpendorada",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-4a042433fe8381e9adbb",
+          "name": "Beira-Mar",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-cb9ce70cedf757aa4093",
+          "name": "Calheta",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-9a96cef91a56c4c0603f",
+          "name": "Camacha",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-037a60a324e771b4b644",
+          "name": "Castro Daire",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-87de380394ba2034b7ec",
+          "name": "Cinfães",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-05d09daf33fdebbedc09",
+          "name": "Florgrade",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-8f81531332d0cb961205",
+          "name": "Guarda",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-da318fcf4e26110b86a7",
+          "name": "Machico",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-05596ad3953e19acfd42",
+          "name": "Ovarense",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-45fe7ef7c433ff731cb1",
+          "name": "Salgueiros",
+          "association": "POR"
+        },
+        {
+          "id": "8803903b29bf60afd68f",
+          "name": "Sanjoanense",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-076ff2ffc175be9c241e",
+          "name": "Sousense",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-7a2b8aa5f1ba4e898c83",
+          "name": "União de Lamas",
+          "association": "POR"
+        }
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Campeonato_de_Portugal",
+        "https://www.fpf.pt/DownloadDocument.ashx?id=32633#page=15",
+        "https://www.zerozero.pt/noticias/definidas-as-quatro-series-do-campeonato-de-portugal-2026-27-consulte-aqui/1161660"
+      ],
+      "note": "Retrospective 24 July 2026 series allocation. No results imported from after the July opening. District admission/certification and the 2027/28 expansion need verified feeder nominations. 2 clubs without calibrated opening Elo use the provisional series median (1219), not recorded ratings.",
+      "priors": {
+        "west-POR-cb9ce70cedf757aa4093": 1219,
+        "west-POR-037a60a324e771b4b644": 1219
+      }
+    },
+    "POR.4.c": {
+      "code": "POR.4.c",
+      "title": "Campeonato de Portugal – C",
+      "associationName": "Portugal",
+      "season": "2026-27",
+      "tier": 4,
+      "rule": {
+        "calendar": "winter",
+        "size": 14,
+        "legs": 2,
+        "provisional": true,
+        "opens": "08-16",
+        "closes": "04-18",
+        "order": [
+          "headPoints",
+          "headGd",
+          "gd",
+          "gf",
+          "won"
+        ]
+      },
+      "clubs": [
+        {
+          "id": "west-POR-50ae3ee6a636d7ae9df5",
+          "name": "Alverca B",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-1caf9ec3523d172b425e",
+          "name": "Atlético da Malveira",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-ad603d7fa0dbc988ff30",
+          "name": "Benfica Castelo Branco",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-746027179c5499b66f70",
+          "name": "Fazendense",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-904086f9cc6ed5b32c53",
+          "name": "Fátima",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-074ed39de7054e88e8e4",
+          "name": "Marialvas",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-b2d2f2c28e99a55adf0f",
+          "name": "Mortágua",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-3029a82b8fd55d76d28c",
+          "name": "Naval 1893",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-2f494ec7f13cf4d999f3",
+          "name": "Nazarenos",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-233105221570440f254e",
+          "name": "Nogueirense",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-2fa05625ee9ebb6da9b8",
+          "name": "O Elvas",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-2589d07b0b489df4c0b1",
+          "name": "Oliveira do Hospital",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-f3856c29f1ce95bfad86",
+          "name": "Sertanense",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-5472f29067d94d36a8c5",
+          "name": "União da Serra",
+          "association": "POR"
+        }
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Campeonato_de_Portugal",
+        "https://www.fpf.pt/DownloadDocument.ashx?id=32633#page=15",
+        "https://www.zerozero.pt/noticias/definidas-as-quatro-series-do-campeonato-de-portugal-2026-27-consulte-aqui/1161660"
+      ],
+      "note": "Retrospective 24 July 2026 series allocation. No results imported from after the July opening. District admission/certification and the 2027/28 expansion need verified feeder nominations. 2 clubs without calibrated opening Elo use the provisional series median (1221), not recorded ratings.",
+      "priors": {
+        "west-POR-1caf9ec3523d172b425e": 1221,
+        "west-POR-5472f29067d94d36a8c5": 1221
+      }
+    },
+    "POR.4.d": {
+      "code": "POR.4.d",
+      "title": "Campeonato de Portugal – D",
+      "associationName": "Portugal",
+      "season": "2026-27",
+      "tier": 4,
+      "rule": {
+        "calendar": "winter",
+        "size": 14,
+        "legs": 2,
+        "provisional": true,
+        "opens": "08-16",
+        "closes": "04-18",
+        "order": [
+          "headPoints",
+          "headGd",
+          "gd",
+          "gf",
+          "won"
+        ]
+      },
+      "clubs": [
+        {
+          "id": "b72a6676c37de8a5149e",
+          "name": "1.º Dezembro",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-2b3e4d9d9ef5360ca931",
+          "name": "Alcochetense",
+          "association": "POR"
+        },
+        {
+          "id": "45c8a930ced779cb6e04",
+          "name": "Amora",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-52afd56b88124a21e1b8",
+          "name": "Imortal",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-8fcd6069ff6498b70d8b",
+          "name": "Juventude de Évora",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-b06df9445e4b5bf7cdc1",
+          "name": "Lagoa",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-2cae10051ff9a1e539da",
+          "name": "Lajense",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-b9b685c97ff54c6a743c",
+          "name": "Mineiro Aljustrelense",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-dabde28f9769b35f5b99",
+          "name": "Portel",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-e569546190ad48cf8890",
+          "name": "Real",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-91ac5167101b7830a357",
+          "name": "Santa Clara B",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-29ca91e3544aa5c18663",
+          "name": "Serpa",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-86c6f94c682c4555b70a",
+          "name": "Sintrense",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-5d7383d3535fab84a855",
+          "name": "Vitória de Setúbal",
+          "association": "POR"
+        }
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Campeonato_de_Portugal",
+        "https://www.fpf.pt/DownloadDocument.ashx?id=32633#page=15",
+        "https://www.zerozero.pt/noticias/definidas-as-quatro-series-do-campeonato-de-portugal-2026-27-consulte-aqui/1161660",
+        "https://www.abola.pt/noticias/oficial-sacavenense-ocupa-lugar-do-1o-de-dezembro-no-campeonato-de-portugal-2026081411471393659",
+        "https://www.zerozero.pt/equipa/1-dezembro/3543?edicao_id=220026",
+        "https://www.campeaoavista.pt/equipa/625-1o-dezembro"
+      ],
+      "note": "Retrospective 24 July 2026 series allocation. No results imported from after the July opening. District admission/certification and the 2027/28 expansion need verified feeder nominations. 1.º Dezembro was disputed in the August licensing process; subsequent game listings and season table show it as the actual participant. Retain the staged ID and treat the membership as retrospective, not a July 1 license finding. 5 clubs without calibrated opening Elo use the provisional series median (1236), not recorded ratings.",
+      "priors": {
+        "west-POR-52afd56b88124a21e1b8": 1236,
+        "west-POR-b9b685c97ff54c6a743c": 1236,
+        "west-POR-dabde28f9769b35f5b99": 1236,
+        "west-POR-e569546190ad48cf8890": 1236,
+        "west-POR-5d7383d3535fab84a855": 1236
+      }
+    }
+  }
+}
