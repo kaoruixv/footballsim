@@ -1,5 +1,10 @@
 # Current project status (short handoff)
 
+## 1.6.1 revised derby hierarchy · 2026-12-31
+
+- Payload `dbe2d9c1` adds 26 verified UEFA rivalries (58 total), including Arsenal–Chelsea, Spurs–Chelsea, TSV 1860–Bayern and headline pairs across major leagues. New saves pin `city-derby-v2`: established rivalry 1.5×, ordinary city derby 1.3×, ordinary regional derby 1.2× post-result morale. No double stacking or base Elo changes; V1 data and behavior remain frozen.
+- PASS both standard/experimental match dynamics with old/new policy and London/Munich regressions, shared national dynamics, combined integration, geography/source generation, build and public package. Logs `/tmp/fs161-derby-v2/`. Browser QA not rerun. No deployment/main merge.
+
 ## 1.6.1 UEFA city derbies and named rivalries · 2026-12-31
 
 - Payload `54599040` adds 1,575 sourced club city records and 1,243 region/area records, including 16 newly researched cities. Arsenal/Spurs/Chelsea all resolve to London; same region alone (Madrid/Leganés), temporary/shared grounds, reserves and unresolved displaced bases do not imply automatic rivalry. Profile location evidence 3,431/4,561 UEFA records (including ground references); direct club city coverage is narrower.
