@@ -6,7 +6,7 @@ import {onPitch, buildLineup, addExtra, outfieldPlayers, type MatchLineup} from 
 export {onPitch,changeRules,type MatchLineup} from './lineups'
 import {simulationRandom,simulationRules} from './simulationContext';
 import {chanceEvents,possessionSequence,shotStats} from './matchStats';
-import {attachMatchChanceXg,matchChanceXgPlans} from './matchAnalytics';
+import {attachMatchChanceXg,matchChanceXgPlans} from './chanceXg';
 import {possession as possessionShare} from './metrics';
 import {
   ActivePlayer,

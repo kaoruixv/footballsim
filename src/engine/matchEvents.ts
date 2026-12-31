@@ -1,5 +1,5 @@
 import type {Match} from '../types';
-import {liveChanceXg} from './matchAnalytics';
+import {liveChanceXg} from './chanceXg';
 
 export type MatchHighlight={
   minute:number; teamId?:string; label:string; player?:string; detail?:string;
