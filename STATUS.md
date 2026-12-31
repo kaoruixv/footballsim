@@ -1,5 +1,10 @@
 # Current project status (short handoff)
 
+## 1.6.1 late-season survival motivation · 2026-12-31
+
+- Payload `8c1b7185` pins `survival-race-v1` for new current-Elo saves only. Eligible clubs receive +4% own scoring intensity in the final quarter of verified ordinary domestic round-robin schedules, based on points known before kickoff. Mathematical safety/relegation and a six-point proximity cap prevent runaway bonuses. Direct relegation and standard incumbent playoffs are considered; complex, multi-route, provisional or deduction-affected formats remain excluded. No direct Elo/reputation changes, historical rewrites or changes to existing saves.
+- PASS standard/experimental club match dynamics (including 21 eligible England fixtures, deterministic replay, early simulation visibility, late manual simulation and survival rate tests), shared dynamics, both-anchor combined integration, temporal club effects/calendar, TypeScript production build and public package. Logs `/tmp/fs161-survival/`. Browser/full-release QA not rerun. No deployment or main merge.
+
 ## 1.6.1 revised derby hierarchy · 2026-12-31
 
 - Payload `dbe2d9c1` adds 26 verified UEFA rivalries (58 total), including Arsenal–Chelsea, Spurs–Chelsea, TSV 1860–Bayern and headline pairs across major leagues. New saves pin `city-derby-v2`: established rivalry 1.5×, ordinary city derby 1.3×, ordinary regional derby 1.2× post-result morale. No double stacking or base Elo changes; V1 data and behavior remain frozen.
