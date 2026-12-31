@@ -1,5 +1,10 @@
 # Current project status (short handoff)
 
+## 1.6.1 Western Europe integrated · 2026-12-31
+
+- `codex/161-integration` gameplay/data merge `e897f27f` (parents `c45e6024`, `785ac6aa`). Preserves Americas and picker updates; playable caps FRA/ESP/ITA/POR/NED 4, AUT/BEL 3, GER unchanged. Geographically constrained Spain, Portugal, Austria and Italian feeders; Italy 28 Eccellenza groups and projected 36-place exchange. Combined catalogue 670 January / 614 July entries including database-only pools; 7,897 runtime profiles, 6,657 stadium evidence, 525/486 competition artwork mappings. Source holds (licences, some opening transitions and enacted future formats) remain.
+- PASS build/public package, all ten Western-depth/feeder tests and Americas both-anchor/ARG-BRA replay, movement, geographic allocation, domestic inventory, R3, artwork, profile generation/runtime/assets, UEFA feeders/July, reserve framework/seasons/catalogue, league audit/engine/phases, opening fixtures, domestic/continental/association rules, table insights, UI SSR, legacy combined and date/temporal regression and QA impact. Spain Cup historical checks retained; outdated no-feeder assertion now verifies database-only T5 with no T6. Logs `/tmp/fs161-integrated-west/` and `/tmp/fs161-west-qa/`. Launcher browser blocked before assertions by localhost EPERM; other affected browser checks and full exact release QA remain pending. No deployment or main merge.
+
 ## 1.6.1 Americas integrated · 2026-12-31
 
 - `codex/161-integration` merge payload `7d6ea321` incorporates frozen Americas handoff `d7aedc85` and retains picker changes `fceca7b6`. Only STATUS.md needed conflict resolution; Americas engine, profiles and smoke sources identical to the verified branch. Eight playable divisions, seven eligible feeder pools, explicit rating-based July opening classifications, strict old-save replay. No other regional branch merged in this batch; package version bump reserved for eventual release freeze.
