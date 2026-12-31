@@ -1,5 +1,11 @@
 # Current project status (short handoff)
 
+## 1.6.1 Italian feeder activation · 2026-12-31
+
+- Payload `12fc8280` on `codex/161-depth-west`: Italy stays playable to T4; 28 database-only Eccellenza groups, 84 active plus 87 hidden replacements per opening. Catalogue 656 January / 600 July including pools. 7,767 profiles, 6,537 with stadium evidence. All 305 distinct T1–4 IDs mapped to exact organising committees. [Rules and runtime](docs/depth-west-italy-feeders.md), [geography and reform](docs/depth-west-italy-return-regions.md).
+- Normal 36-place exchange: 28 champions, seven two-round national runner playoff winners, one independent Cup place; four departures from each Serie D group, one-leg play-outs and >=8-point waiver. Preserve IDs and prior group/committee, enforce geographically constrained Serie D redraw. January 2025/26 opening exchange deferred; Cup vacancy, missing licence/forced administrative move or depleted eligible pool holds unsupported exchange. Eight-group 2027/28 reform awaiting final enacted regulation; carry nine-group projection. Exceptional tied-points rank-deciding fixture remains unmodelled. No historical results invented.
+- PASS both anchors three consecutive 36-place exchanges, separate Cup vacancy hold, geographic and deterministic replay; profile regeneration/check, table insights, movement coverage, geography, Spain feeders, western depth, R3, expansion, domestic inventory, artwork, UEFA July/pools, QA impact, production build/public package. Logs `/tmp/fs161-italy-qa/`, `/tmp/italy-feed-test.log`, `/tmp/fs161-italy-build-final2.log` and `/tmp/fs161-italy-package-final2.log`. Host affected browser checks and full integration QA remain due. No deploy/main merge.
+
 ## 1.6.1 Western depth final revision · 2026-12-31
 
 - Verified payload `d21e1ff1` on `d0c4a64b`, branch `codex/161-depth-west`. New playable caps FRA/ESP/ITA/POR/NED 4, AUT/BEL 3. Austria full T4 archived for save compatibility; new launches have 27 database-only state candidates per anchor. Both-anchor Spain adds 90 active and 90 hidden regional replacements (27 annual places); Portugal adds 25 candidates across 20 district pools. Catalogue 628 January / 572 July including pools. No German expansion.
