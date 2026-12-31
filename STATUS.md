@@ -1,5 +1,11 @@
 # Current project status (short handoff)
 
+## 1.6.1 UEFA city derbies and named rivalries · 2026-12-31
+
+- Payload `54599040` adds 1,575 sourced club city records and 1,243 region/area records, including 16 newly researched cities. Arsenal/Spurs/Chelsea all resolve to London; same region alone (Madrid/Leganés), temporary/shared grounds, reserves and unresolved displaced bases do not imply automatic rivalry. Profile location evidence 3,431/4,561 UEFA records (including ground references); direct club city coverage is narrower.
+- 26 additional sourced named rivalry/derby pairs (32 including original six), including Revierderby, Stuttgart–Freiburg, MK Dons–AFC Wimbledon. New current-Elo saves pin `city-derby-v1`: post-result morale weights 1.2 inferred city derby, 1.3 regional derby, 1.5 named rivalry. Old saves retain their historical six relationships and exact behavior. No base Elo change, new depth or non-UEFA inference. Match centre and club profile labels expose geographic context.
+- PASS standard/experimental club match dynamics with user-example regression and deterministic new/legacy replay, shared national dynamics, combined save integration, profile QA, geography, both source-generator checks, production build and package. Logs `/tmp/fs161-derby/`. Browser QA not rerun. No deployment/main merge.
+
 ## 1.6.1 UEFA-only geographic allocation · 2026-12-31
 
 - Payload `de56b52e` on `codex/161-depth-east` pins geography-v2 for new current-Elo saves (old geography-v1/unflagged saves unchanged). Fixed territory movement for Germany before reform, Serbia when activated, and known anchor-specific affiliations in BIH/BUL/SVK/SVN; unknown entrants explicitly provisional. Flexible PFL Ukrainian redraw and geographically sensible Turkish T4 feeder recycling; Turkish T3 drawn groups and all non-UEFA allocation rules unchanged.
