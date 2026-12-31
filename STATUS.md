@@ -1,5 +1,10 @@
 # Current project status (short handoff)
 
+## 1.6.1 Western European activation — feeder policy · 2026-12-31
+
+- Dedicated `codex/161-depth-west` from `cf74d881` (same baseline as East/Americas). [Feeder pool policy](docs/feeder-pool-policy-161.md) records initial pool budgets, candidate priorities, regional/eligibility constraints and identity-preserving exchange requirements. Existing research remains intact.
+- Regional audits in progress: France/Spain, Italy/Austria, Portugal/Netherlands/Belgium. No playable depth or runtime feeder changes in this policy-only commit; affected runtime QA awaits integration. No deployment or main merge.
+
 ## 1.6.0 CI-only edition audit repair · 2026-12-30
 
 - `8b7430a3` passed all 143 fresh host gates ([receipt](../qa-club-elo-table/browser-ucSssB/receipt.json)) and pushed to main. Pages run [52797070553](https://github.com/kaoruixv/footballsim/actions/runs/52797070553) failed at `auditInputs.mjs` in `test:editions`: Asian Cup 2023 finals are in 2024, so live-mode instant correctly reserves matches beyond the 2023 cursor. No Pages publication confirmed. Repair uses explicit completed-edition audit horizon (including AFF Cup 2020 final Jan 2022) and asserts live reservation/nation-state invariance separately. No application changes.
