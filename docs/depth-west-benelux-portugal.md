@@ -1,6 +1,6 @@
-# 1.6.1 Western depth: Netherlands, Belgium, Portugal
+# 1.6.1 Western depth: Netherlands, Belgium, Portugal (initial research handoff)
 
-Baseline `cf74d881`. Memberships derive from `research/west/west.json` and read-only `research/db150/FootballSim-1.5.0.sqlite` identity crosswalk. SQLite `staged_status` is the residual review list, not the complete season fields. All exported group counts match the source; no generated players, fixtures, results, ratings or identities.
+Baseline `cf74d881`. This file records the initial research stage. It has been superseded for runtime activation by [Dutch feeder pools](depth-west-netherlands-feeders.md), [Belgium](depth-west-belgium.md) and [Portugal](depth-west-portugal.md). The original held fields remain preserved for traceability. Memberships derive from `research/west/west.json` and read-only `research/db150/FootballSim-1.5.0.sqlite` identity crosswalk. SQLite `staged_status` is the residual review list, not the complete season fields. All exported group counts match the source; no generated players, fixtures, results, ratings or identities.
 
 ## Runtime-ready Netherlands
 
@@ -17,4 +17,4 @@ Baseline `cf74d881`. Memberships derive from `research/west/west.json` and read-
 
 ## Validation and follow-up
 
-Local data check validates registered/held field counts, identity mappings, uniqueness, existing V8/V9 coverage for all restored Dutch IDs, and no imported historical results. Parent integration owns runtime/catalogue registration, movement validation and QA. Belgium and Portugal remain explicit holds, not enabled leagues; no deployment.
+Local data check validates registered/held field counts, identity mappings, uniqueness, existing V8/V9 coverage for all restored Dutch IDs, and no imported historical results. Parent integration owns runtime/catalogue registration, movement validation and QA. Belgium T3 and Portugal T4 are now enabled at both anchors; Belgium T4 conditional feeder and Dutch T5 projected feeder implemented; Portuguese district admissions remain held. No deployment.
