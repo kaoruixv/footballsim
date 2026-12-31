@@ -2,6 +2,10 @@ import {southRules,southEntries,southPack,names} from './southData'
 import data from './domesticExpansion.json'
 import rfef from './spanishFederation160.json'
 import depthWestFranceSpain from './depthWestFranceSpain.json'
+import depthWestFranceFeeders from './depthWestFranceFeeders.json'
+import depthWestPortugal from './depthWestPortugal.json'
+import depthWestAustria from './depthWestAustria.json'
+import depthWestBelgium from './depthWestBelgium.json'
 import depthWestItalyAustria from './depthWestItalyAustria.json'
 import depthWestBeneluxPortugal from './depthWestBeneluxPortugal.json'
 import nz from './newZealand.json'
@@ -16,7 +20,7 @@ const baseline=data as unknown as Record<Start,Record<string,Field>>
 const nzFields=nz.fields as unknown as Record<Start,Record<string,Field>>
 const russianFields=russianB as unknown as Record<Start,Record<string,Field>>
 const fields=Object.fromEntries(Object.keys(baseline).map(start=>[start,{...baseline[start as Start],...nzFields[start as Start],...russianFields[start as Start],[brazil.code]:brazil as Field,
-  ...depthWestFranceSpain[start as Start],...depthWestItalyAustria[start as Start],...depthWestBeneluxPortugal[start as Start]}])) as Record<Start,Record<string,Field>>
+  ...depthWestFranceSpain[start as Start],...depthWestFranceFeeders[start as Start],...depthWestPortugal[start as Start],...depthWestAustria[start as Start],...depthWestBelgium[start as Start],...depthWestItalyAustria[start as Start],...depthWestBeneluxPortugal[start as Start]}])) as unknown as Record<Start,Record<string,Field>>
 // Egypt is shrinking from 21 to 20 to 19. A missing opening table or
 // unselected lower division cannot manufacture relegations. Use the actual
 // rollover fields at runtime, and a projected size for standalone rule views.

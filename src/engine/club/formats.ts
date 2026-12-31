@@ -135,6 +135,7 @@ export function standings(ids: string[], fixtures: Game[], adjustments: Record<s
           case 'headAwayGoals': return mini!.get(row.club)!.awayGoals
           case 'headGd': return mini!.get(row.club)!.gd
           case 'headWins': return mini!.get(row.club)!.won
+          case 'won': return row.won-(rules.phaseWinsOnly?carried.find(r=>r.club===row.club)?.won??0:0)
           case 'headGoals': return mini!.get(row.club)!.gf
           case 'rounding': return rules.rounding?.[row.club] ?? 0
           case 'discipline': return -(rules.discipline?.[row.club] ?? 0)

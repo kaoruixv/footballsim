@@ -45,7 +45,7 @@ export type Row = {
 export type Criterion = Exclude<keyof Row, 'club' | 'rank'> | 'headPoints' | 'headAwayGoals' | 'headGd' | 'headGoals' | 'headWins' | 'rounding' | 'discipline' | 'coefficient'
 export type Ranking = {
   twoClubOrder?: (Criterion|null)[]; points?: [number, number, number]; order?: Criterion[]
-  shootoutBonus?:boolean; priorHeadOnly?:boolean; headGames?: number; rounding?: Record<string, number>
+  shootoutBonus?:boolean; phaseWinsOnly?:boolean; priorHeadOnly?:boolean; headGames?: number; rounding?: Record<string, number>
   discipline?: Record<string, number>; coefficient?: Record<string, number>
 }
 export type Carry = 'full' | 'half' | 'floor' | 'reset' | 'meetings-half' | 'meetings-floor'

@@ -47,6 +47,8 @@ import { check, playMatch, strength, validateScore, supportedScoringPolicy } fro
 import type { Command, Edition, Fixture, Inputs, Options, Pack, Settings, Start, State } from './types'
 
 import {conferenceRule,refillWales,settleFeeders} from './feeders'
+import {settleFranceFeeders,frenchPools} from './franceFeeders161'
+import {austriaFields,austriaSouthLeague,austriaExchange} from './austria161'
 import {settleCafPools,settleTunisiaPools,settleAlgeriaPools,settleTanzaniaPool,settleSouthAfricaPools} from './cafPools'
 import {transitionRegions} from './regionalliga'
 import {promotable} from './eligibility'
@@ -355,7 +357,7 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
     if(options.domesticPolicy==='selective-v9'&&!options.leagues?.['KOR.1']&&!options.leagues?.['KOR.2'])
       koreaFields(rules,fields.get('KOR.1')?.length??0,fields.get('KOR.2')?.length??0)
     afcFields(rules,fields,options)
-    if(options.domesticPolicy==='selective-v9')nzRules(rules,fields,y)
+    if(options.domesticPolicy==='selective-v9'){nzRules(rules,fields,y);austriaFields(rules,fields)}
     for (const calendar of ['summer', 'winter'] as const) {
       const summer = calendar === 'summer'
       if (summer ? y < 2026 : date < y + '-07-01') continue
@@ -394,10 +396,12 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
           rule.size=ids.length
           if(rule.split)rule.split.sizes=[6,ids.length-6]
         }
-        const format=vacant||rule.feederOnly||czechRegional?{...rule,size:ids.length}:rule
+        const frenchContracted=!first&&code.startsWith('FRA.4.')&&frenchPools.every(c=>fields.has(c))&&ids.length===16
+        const format=vacant||rule.feederOnly||czechRegional||frenchContracted?{...rule,size:ids.length}:rule
         const unified=code==='GRE.2.a'&&regionalPolicy(options.domesticPolicy)&&fields.get('GRE.2.b')?.length===0
         const e=settings[code]==='database-only'
           ? openPool(cal,p,ids,y,format,first,rating)
+          : code==='AUT.3.sud'?austriaSouthLeague(cal,code,p.title,ids,y,format,first?p:undefined)
           : league(cal,code,code==='NIR.3'&&y>=2026&&membershipPolicy(options.domesticPolicy)&&ids.length===12?
             'National Conference Premier':unified?'Super League 2':p.title,ids,y,format,first?p:undefined)
         if(first&&p.rules?.candidatesOnly)warning(e,'Unconfirmed amateur candidate directory. No fixtures or professional applications.')
@@ -435,6 +439,7 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
       if(summer&&leagues.has('RUS.4.4'))regionalApplications(cal,leagues,fields)
       if(russianPhases)nextRussianAutumn(cal,leagues,fields,y)
       if(feederPolicy(options.domesticPolicy)&&!summer)settleFeeders(cal,leagues,fields,y,rating)
+      if(options.domesticPolicy==='selective-v9'&&!summer){austriaExchange(cal,leagues,fields,rules,y);settleFranceFeeders(cal,leagues,fields,y,rating)}
       if(options.domesticPolicy==='selective-v9'&&!summer){settleCafPools(cal,leagues,fields,y,rating);settleTunisiaPools(cal,leagues,fields);settleAlgeriaPools(cal,leagues,fields,rating);settleTanzaniaPool(cal,leagues,fields,y,rating);settleSouthAfricaPools(cal,leagues,fields,rating)}
       if(auditedPolicy(options.domesticPolicy)&&!summer&&y===2027)transitionRegions(cal,leagues,fields)
       if(!summer)redraw(cal,leagues,fields,y)

@@ -128,5 +128,10 @@
   "VEN.SuperCup": "cup",
   "VIE.Cup": "cup",
   "VIE.Supercup": "cup",
-  "WAL.SecondTierCup": "cup"
+  "WAL.SecondTierCup": "cup",
+  "AUT.3.nord": "league",
+  "AUT.3.sud": "league",
+  "AUT.4.burgenland": "league",
+  "AUT.4.karnten": "league",
+  "AUT.4.vorarlberg": "league"
 }

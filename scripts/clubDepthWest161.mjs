@@ -25,7 +25,7 @@ try{
       }
     }
     const requested=Object.fromEntries(added.map(e=>[e.competition,'detailed']))
-    const settings=Object.fromEntries(Object.entries(resolveSelection(requested,start)).filter(([c])=>c.startsWith(host+'.')&&/^\w{3}\.\d/.test(c)))
+    const settings=Object.fromEntries(Object.entries(resolveSelection(requested,start)).filter(([c])=>c.startsWith(host+'.')&&/^\w{3}\.[1-4](?:\.|$)/.test(c)))
     assert(added.every(e=>settings[e.competition]==='detailed'))
     const packs=Object.keys(settings).map(c=>validatePack(expansionPack(start,c)??JSON.parse(readFileSync(`club-data/c0-18/${start}/core/${c}.json`)),start,c))
     const all=packs.flatMap(p=>Object.keys(p.clubs))
