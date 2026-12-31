@@ -1,3 +1,4 @@
+import {projectedOpening161} from './americasOpening161'
 import {auditedPolicy} from './federations'
 import {editionKey, season, warning, type Calendar} from './calendar'
 import {emptyRow} from './formats'
@@ -36,9 +37,13 @@ export function openPool(cal:Calendar,p:Pack,ids:string[],year:number,rule:Leagu
   e.table=poolOrder(cal,e,ids,rating).map((id,i)=>emptyRow(id,0,i+1))
   e.complete=true
   if(first&&cal.input.start>year+'-'+(rule.opens??(summer?'04-01':'08-03'))&&!p.results.some(r=>r.counts)){
-    e.deferred=true
-    e.complete=false
-    warning(e,'Opening results unavailable. Membership retained without an award.')
+    if(projectedOpening161(p)){
+      warning(e,'Missing opening feeder results: eligible admissions use seeded rating-based projections, not historical awards.')
+    }else{
+      e.deferred=true
+      e.complete=false
+      warning(e,'Opening results unavailable. Membership retained without an award.')
+    }
   }
   return e
 }

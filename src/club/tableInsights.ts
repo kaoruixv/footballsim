@@ -1,3 +1,4 @@
+import {playableAmericas161} from '../engine/club/americas161Codes'
 import {southTop} from '../engine/club/southData'
 import {southRelegationCandidates} from '../engine/club/southLeague'
 import {playoffOutcomes} from './playoffOutcomes'
@@ -283,6 +284,13 @@ export function tableMarks(e:Edition,pack:Pack|undefined,packs:Pack[],history:Se
   if(!pack||!e.table?.length)return marks
   const native=state?.editions.find(g=>g.competition===e.competition&&g.season===e.season)
   if(e.deferred||native?.deferred||state?.settings?.[e.competition]==='database-only')return new Map<string,TableMark[]>()
+  // These formats determine admission by distinct phase/playoff outcomes.
+  // Do not mark a merged-table rank as an automatic sporting promotion.
+  if(playableAmericas161.has(e.competition)){
+    for(const id of native?.promoted??[])if(!marks.get(id)?.some(m=>m.kind==='up'))
+      put(id,{label:'P?',title:'Sporting qualifier · admission pending',kind:'up',provisional:true})
+    return marks
+  }
   const clinched=clinchedRanks(e,pack,state)
   if(e.competition.startsWith('UEFA.')){
     for(const [i,row] of e.table.slice(0,24).entries()){

@@ -1,3 +1,4 @@
+import {projectedOpeningCode161} from '../engine/club/americas161Codes'
 import {resultCount,privateCoverage} from '../engine/club/leagueResults'
 import {isFeederOnly} from '../engine/club/domesticExpansion'
 import {LeaguePresets} from './LeaguePresets'
@@ -151,6 +152,7 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
     return available.map(entry=>({
       ...entry,
       playable:hasFormat(entry.competition,anchor),
+      projectedOpening:anchor==='2026-07-01'&&!entry.results&&projectedOpeningCode161.has(entry.competition)&&!isFeederOnly(entry.competition),
       partial:!entry.ties&&opensLater(anchor,entry.season,entry.results,entry.competition),
     }));
   },[data,anchor,early]);
@@ -290,7 +292,7 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
     const title=bundle?'UEFA bundle · UCL, UEL and UECL including qualifying rounds':id+' '+items[0].title;
     const details=items.map(entry=>{
       const code=entry.competition;
-      const status=isFeederOnly(code)?'Feeder only':!entry.playable?'Records only':entry.partial?(entry.tier?'Projected fixtures':'Starts next season'):'';
+      const status=isFeederOnly(code)?'Feeder only':!entry.playable?'Records only':entry.projectedOpening?'Projected opening standings':entry.partial?(entry.tier?'Projected fixtures':'Starts next season'):'';
       const automatic=!active&&resolved[code];
       const state=active?'Selected · '+levelNames[resolved[code]]:
         automatic?(preview[code]?'Automatic':'At simulation start')+' · '+levelNames[automatic]:'';
@@ -533,7 +535,8 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
           </button>
         </div>
         <div className="setup-notes">
-          {selected.some(e=>e.partial&&e.tier) && <p className="text-xs text-amber-ink">Leagues with unknown opening standings can simulate future matches. Season awards require a complete table.</p>}
+          {selected.some(e=>e.projectedOpening) && <p className="text-xs text-amber-ink">Missing opening results in selected American leagues use rating-based projections, not historical scores. Season awards and promotion remain playable.</p>}
+          {selected.some(e=>e.partial&&e.tier&&!e.projectedOpening) && <p className="text-xs text-amber-ink">Leagues with unknown opening standings can simulate future matches. Season awards require a complete table.</p>}
           {!!selected.length&&!hasPlayable&&<p role="status" className="text-xs text-amber-ink">{needsSimulation?'Add a playable competition to continue.':'Records only · You can explore clubs and edit past results. Add a playable competition to simulate.'}</p>}
           {selected.some(e=>e.status==='generated' && e.competition!=='ENG.FA') && <p className="text-xs text-amber-ink">Generated cups use available divisions. Entry lists, byes and dates are approximate.</p>}
           {!!linked.length&&linked.length<=20&&<p>Starting simulation adds {linked.join(', ')} for cups and promotion.</p>}

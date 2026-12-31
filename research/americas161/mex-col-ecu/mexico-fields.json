@@ -1,0 +1,217 @@
+{
+  "2026-01-01": {
+    "MEX.2": {
+      "code": "MEX.2",
+      "title": "Liga de Expansión MX",
+      "associationName": "Mexico",
+      "season": "2025-26",
+      "tier": 2,
+      "clubs": [
+        {
+          "id": "1167f7bf8cc55cc39bd3",
+          "name": "Atlante",
+          "association": "MEX"
+        },
+        {
+          "id": "12c08fde1e53bd615911",
+          "name": "Atlético Morelia",
+          "association": "MEX"
+        },
+        {
+          "id": "30d2b9a073d393f82908",
+          "name": "Dorados de Sinaloa",
+          "association": "MEX"
+        },
+        {
+          "id": "350128673bc9732f01ce",
+          "name": "Alebrijes de Oaxaca",
+          "association": "MEX"
+        },
+        {
+          "id": "411e687e417bc5fea88c",
+          "name": "Correcaminos UAT",
+          "association": "MEX"
+        },
+        {
+          "id": "60a1d4f2f43c87cc29ca",
+          "name": "Leones Negros UdeG",
+          "association": "MEX"
+        },
+        {
+          "id": "60e606b908659f0b593c",
+          "name": "Atlético La Paz",
+          "association": "MEX"
+        },
+        {
+          "id": "7d3d7740af3fa2227eee",
+          "name": "Jaiba Brava",
+          "association": "MEX"
+        },
+        {
+          "id": "916c5bf00c1f7e6d5f42",
+          "name": "Cancún",
+          "association": "MEX"
+        },
+        {
+          "id": "b2ead90fa6efbc70a350",
+          "name": "Mineros de Zacatecas",
+          "association": "MEX"
+        },
+        {
+          "id": "b603fb72e68d9c2063d0",
+          "name": "Tapatío",
+          "association": "MEX"
+        },
+        {
+          "id": "dd9fc19e4d00e21ddd5c",
+          "name": "Irapuato",
+          "association": "MEX"
+        },
+        {
+          "id": "e53cc677738d477708f4",
+          "name": "Tepatitlán",
+          "association": "MEX"
+        },
+        {
+          "id": "e551a845051a156fadd5",
+          "name": "Tlaxcala",
+          "association": "MEX"
+        },
+        {
+          "id": "fa6ddb6155c5c3ef61f6",
+          "name": "Venados",
+          "association": "MEX"
+        }
+      ],
+      "sources": [
+        "https://es.wikipedia.org/wiki/Torneo_Apertura_2025_Liga_de_Expansi%C3%B3n",
+        "https://www.eleconomista.com.mx/deportes/doble-golpe-liga-mx-mundial-ascenso-multas-20260716-823673.html",
+        "https://www.elfinanciero.com.mx/deportes/2026/07/15/oficial-liga-mx-se-queda-sin-ascenso-ni-descenso-a-partir-de-esta-temporada/"
+      ],
+      "note": "Two short seasons and eight-club liguillas. No sporting movement: franchise changes are not merit promotion. Future membership projected with the available dated cohort.",
+      "rule": {
+        "calendar": "winter",
+        "size": 15,
+        "opens": "07-17",
+        "closes": "05-31",
+        "provisional": true,
+        "order": [
+          "gd",
+          "gf",
+          "headPoints",
+          "awayGoals"
+        ]
+      }
+    }
+  },
+  "2026-07-01": {
+    "MEX.2": {
+      "code": "MEX.2",
+      "title": "Liga de Expansión MX",
+      "associationName": "Mexico",
+      "season": "2026-27",
+      "tier": 2,
+      "clubs": [
+        {
+          "id": "12c08fde1e53bd615911",
+          "name": "Atlético Morelia",
+          "association": "MEX"
+        },
+        {
+          "id": "30d2b9a073d393f82908",
+          "name": "Dorados de Sinaloa",
+          "association": "MEX"
+        },
+        {
+          "id": "350128673bc9732f01ce",
+          "name": "Alebrijes de Oaxaca",
+          "association": "MEX"
+        },
+        {
+          "id": "411e687e417bc5fea88c",
+          "name": "Correcaminos UAT",
+          "association": "MEX"
+        },
+        {
+          "id": "58f1f3f4e5ec85ae77d3",
+          "name": "Cruz Azul Hidalgo",
+          "association": "MEX"
+        },
+        {
+          "id": "60a1d4f2f43c87cc29ca",
+          "name": "Leones Negros UdeG",
+          "association": "MEX"
+        },
+        {
+          "id": "60e606b908659f0b593c",
+          "name": "Atlético La Paz",
+          "association": "MEX"
+        },
+        {
+          "id": "7d3d7740af3fa2227eee",
+          "name": "Jaiba Brava",
+          "association": "MEX"
+        },
+        {
+          "id": "916c5bf00c1f7e6d5f42",
+          "name": "Cancún",
+          "association": "MEX"
+        },
+        {
+          "id": "ab58f2989148598f627c",
+          "name": "Piratas",
+          "association": "MEX"
+        },
+        {
+          "id": "b2ead90fa6efbc70a350",
+          "name": "Mineros de Zacatecas",
+          "association": "MEX"
+        },
+        {
+          "id": "b603fb72e68d9c2063d0",
+          "name": "Tapatío",
+          "association": "MEX"
+        },
+        {
+          "id": "e53cc677738d477708f4",
+          "name": "Tepatitlán",
+          "association": "MEX"
+        },
+        {
+          "id": "e551a845051a156fadd5",
+          "name": "Tlaxcala",
+          "association": "MEX"
+        },
+        {
+          "id": "f6103360e886337674e9",
+          "name": "Alacranes de Durango",
+          "association": "MEX"
+        },
+        {
+          "id": "fa6ddb6155c5c3ef61f6",
+          "name": "Venados",
+          "association": "MEX"
+        }
+      ],
+      "sources": [
+        "https://es.wikipedia.org/wiki/Torneo_Apertura_2025_Liga_de_Expansi%C3%B3n",
+        "https://www.eleconomista.com.mx/deportes/doble-golpe-liga-mx-mundial-ascenso-multas-20260716-823673.html",
+        "https://www.elfinanciero.com.mx/deportes/2026/07/15/oficial-liga-mx-se-queda-sin-ascenso-ni-descenso-a-partir-de-esta-temporada/"
+      ],
+      "note": "Two short seasons and eight-club liguillas. No sporting movement: franchise changes are not merit promotion. Future membership projected with the available dated cohort.",
+      "rule": {
+        "calendar": "winter",
+        "size": 16,
+        "opens": "07-17",
+        "closes": "05-31",
+        "provisional": true,
+        "order": [
+          "gd",
+          "gf",
+          "headPoints",
+          "awayGoals"
+        ]
+      }
+    }
+  }
+}

@@ -71,7 +71,7 @@ try{
     assert.equal(csv,await readFile('research/cups160/current.csv','utf8'),'Refresh the two-start audit after reviewing competition changes')
     assert.equal(confirmed.length,45)
     // The expanded catalogue also counts Brazil's database-only Série C feeder.
-    const extraLeagues=new Map([['RUS',17],['BRA',1]])
+    const extraLeagues=new Map([['RUS',17],['BRA',2],['ARG',3],['MEX',1],['COL',1],['CHI',2],['URU',2],['ECU',2],['PER',2]])
     for(const [start,{rows,codes}] of byStart){
       const original=baseline.filter(row=>row[1]===start)
       const legacy=new Set(original.flatMap(row=>row.slice(3,7).join(' ').split(' ').filter(Boolean)))

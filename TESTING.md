@@ -6,7 +6,7 @@ Every patch release runs **27 mandatory core gates**, plus checks for the exact 
 
 - `node scripts/qaImpact.mjs` — report scope, baseline and required gates without running them.
 - `bash scripts/clubIntegratedBrowserQa.sh` — resumable core + automatically selected impact gates; full fallback for a major/minor version change, missing baseline, unclassified/shared paths, changed dependencies/build configuration or new/changed registry.
-- `bash scripts/clubIntegratedBrowserQa.sh --full` — all 108 registered checks; use for 1.6.0 and explicit full regressions.
+- `bash scripts/clubIntegratedBrowserQa.sh --full` — all registered checks; use for 1.6.0 and explicit full regressions.
 - `bash scripts/clubIntegratedBrowserQa.sh --verify` — verify the exact release-scope receipt; add `--full` to require a full receipt.
 - `--only=...` and `--club-update` remain partial development runs and cannot deploy. A failed/interrupted out-of-scope check on the same candidate escalates to full; `--fresh` never hides it.
 - `--deploy` only with explicit approval: the wrapper verifies current remote ancestry, checks the latest successful published main baseline via GitHub CLI (otherwise requires full), and rechecks the baseline and exact candidate receipt before pushing. Its existing GitHub Pages safety checks stay intact. A divergent preview may calculate a scope but cannot deploy.
@@ -48,6 +48,10 @@ Check scripts against the checked-out branch's `package.json`. Commands below ar
 5. Follow explicit QA instructions even if they exceed this minimum. Never replace full requested regression with smoke tests, weaken assertions or report unchecked cases as passing.
 
 The Pages workflow always runs its build, release, browser and both-start club advance gates. On main pushes it compares against the last successful main deployment, not just the previous commit. Only allowlisted club/data/QA paths use the designated national audit (10 scenarios starting 2026–27, 48 annual seasons across five shards). National/shared/unclassified changes, missing/non-ancestor baselines, PRs and manual dispatches use the full 170-scenario, 9,379-season, 16-shard audit. Full history also runs nightly. On main, the full sweep may be reused from a successful scheduled run of the exact candidate SHA only when all 16 history shards and their full simulation steps passed; the designated 5-shard gate still runs. Missing or invalid evidence falls back to the full audit. Checkout steps time out after 10 minutes so a stalled runner can be retried without repeating successful jobs. Do not create a PR or push a deployment branch merely to test a small fix. Explicit approval is still required to deploy.
+
+## 1.6.1 Americas depth activation
+
+`node scripts/clubAmericas161.mjs` covers all eight newly playable divisions at both opening dates, through 2028, with save validation, opening-field counts and reciprocal movement checks. `node research/americas161/arg-bra/smoke.mjs` additionally checks the two distinct Argentine affiliation pools, CBF expansion, exact sporting qualifiers and split replay. July opening gaps defer the affected classification and exchanges. Representative feeders are database-only; closed Mexican/Colombian boundaries cannot generate promotion.
 
 ## 1.5.0 CONCACAF national competition
 

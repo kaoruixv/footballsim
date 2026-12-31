@@ -20,7 +20,6 @@
   "BIH.Supercup": "cup",
   "BLR.Supercup": "cup",
   "BOL.Cup": "cup",
-  "BRA.3": "league",
   "BRA.Supercup": "cup",
   "CAF.cc": "cup",
   "CAF.cl": "cup",
@@ -128,5 +127,9 @@
   "VEN.SuperCup": "cup",
   "VIE.Cup": "cup",
   "VIE.Supercup": "cup",
-  "WAL.SecondTierCup": "cup"
+  "WAL.SecondTierCup": "cup",
+  "CHI.3": "league",
+  "URU.3": "league",
+  "ECU.3": "league",
+  "PER.3": "league"
 }
