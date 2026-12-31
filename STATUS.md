@@ -1,5 +1,10 @@
 # Current project status (short handoff)
 
+## 1.6.1 Americas integrated · 2026-12-31
+
+- `codex/161-integration` merge payload `7d6ea321` incorporates frozen Americas handoff `d7aedc85` and retains picker changes `fceca7b6`. Only STATUS.md needed conflict resolution; Americas engine, profiles and smoke sources identical to the verified branch. Eight playable divisions, seven eligible feeder pools, explicit rating-based July opening classifications, strict old-save replay. No other regional branch merged in this batch; package version bump reserved for eventual release freeze.
+- PASS integrated build/package, 16 division–anchor scenarios, ARG/BRA strict and projected rollovers, legacy South/Brazil pools, movement coverage, dates/temporal calendar, profile generator/runtime, artwork, domestic160/inventory, R3, combined catalogue, league audit/engine, Mexico and continental checks, UI SSR, combined legacy save integration and impact classifier (25 local commands). Launcher browser blocked before assertions by localhost EPERM using configured Playwright; full exact-candidate release QA still required. Logs `/tmp/fs161-integrated-americas/`. No deployment or main merge.
+
 ## 1.6.1 integration checkpoint · 2026-12-31
 
 - Dedicated `codex/161-integration` initialized from verified picker handoff `fceca7b6` (app payload `eb8644d2`, current local main baseline `cf74d881`). Picker fixes are integrated with identical application and test sources. Americas source `d7aedc85` now merged; other regional workstreams remain independent pending their handoffs. No version freeze or deployment.
