@@ -15,7 +15,7 @@ try {
   assert.equal(expansionPack(jan,code),undefined)
   assert(!hasFormat(code,jan));assert(hasFormat(code,jul))
   assert.equal(expansionEntries(jul).find(e=>e.competition===code).teams,12)
-  assert.equal(expansionEntries(jul).length,102)
+  assert.equal(expansionEntries(jul).length,116)
   assert.deepEqual(generatedEntries(jul,true).filter(x=>['CHN.1','CHN.2','PNG.1'].includes(x.competition)).map(x=>x.competition).sort(),['CHN.1','CHN.2','PNG.1'])
   assert(!resolveSelection({'UEFA.cl':'background','UEFA.el':'background','UEFA.co':'background'},jul)[code])
   const settings=resolveSelection({[code]:'detailed'},jul)

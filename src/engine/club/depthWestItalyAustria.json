@@ -1,0 +1,1074 @@
+{
+  "2026-01-01": {},
+  "2026-07-01": {
+    "ITA.4.a": {
+      "code": "ITA.4.a",
+      "title": "Serie D - Girone A",
+      "associationName": "Italy",
+      "season": "2026-27",
+      "tier": 4,
+      "rule": {
+        "calendar": "winter",
+        "size": 18,
+        "legs": 2,
+        "provisional": true,
+        "opens": "09-06",
+        "order": [
+          "headPoints",
+          "headGd",
+          "gd",
+          "gf"
+        ]
+      },
+      "clubs": [
+        {
+          "id": "0826b7a72e77d05118e6",
+          "name": "Imperia",
+          "association": "ITA"
+        },
+        {
+          "id": "30f994138ee46f364188",
+          "name": "Sanremese",
+          "association": "ITA"
+        },
+        {
+          "id": "3ea07ceb84721fc7e09e",
+          "name": "Saluzzo",
+          "association": "ITA"
+        },
+        {
+          "id": "4f1de0ae7a373771614f",
+          "name": "Derthona",
+          "association": "ITA"
+        },
+        {
+          "id": "65b042aac79eb8a57505",
+          "name": "Asti",
+          "association": "ITA"
+        },
+        {
+          "id": "7ff53d1aadc63f430341",
+          "name": "Chisola",
+          "association": "ITA"
+        },
+        {
+          "id": "89eff0d8fa150a503b21",
+          "name": "Sestri Levante",
+          "association": "ITA"
+        },
+        {
+          "id": "b9dc9e8a0af79371196b",
+          "name": "Valenzana Mado",
+          "association": "ITA"
+        },
+        {
+          "id": "d0550f71eba1953a43ba",
+          "name": "Ligorna",
+          "association": "ITA"
+        },
+        {
+          "id": "d6bd8a21ba74b08b4d24",
+          "name": "Bra",
+          "association": "ITA"
+        },
+        {
+          "id": "dd8f83b722cdfdf23632",
+          "name": "Celle Varazze",
+          "association": "ITA"
+        },
+        {
+          "id": "e28d555872c34844dd45",
+          "name": "Gozzano",
+          "association": "ITA"
+        },
+        {
+          "id": "e87c19d47c4590835a9a",
+          "name": "Biellese",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-075a4cb91e5c4b67ef03",
+          "name": "Alessandria",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-6dbc1ed7b36906b5d535",
+          "name": "Lascaris",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-a8f7efab1f54ea76a41f",
+          "name": "Millesimo",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-ba9869e8bd4bc8c37c31",
+          "name": "Fezzanese",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-bcef28eaaa215d1f5a25",
+          "name": "Borgosesia",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://campaniafootball.com/serie-d/06/08/2026/serie-d-gironi-2026-2027-coppa-italia-abbinamenti/",
+        "https://www.pianetaseried.it/gironi-serie-d-2026-2027/",
+        "https://seried.lnd.it/it/comunicati-ufficiali/comunicati-ufficiali-seried/stagione-sportiva-2025-26/14986-cu-12-regolamento-play-out-serie-d/file"
+      ],
+      "note": "Retrospective membership only: groups officially announced 2026-08-06, not a July 1 admission claim. No fixtures, scores, player records or rating observations added. Group champions are eligible for Serie C subject to registration; regional exchange is handled by the existing Serie D pathway. Eccellenza admission and playout movement remain on hold pending verified pool/model."
+    },
+    "ITA.4.b": {
+      "code": "ITA.4.b",
+      "title": "Serie D - Girone B",
+      "associationName": "Italy",
+      "season": "2026-27",
+      "tier": 4,
+      "rule": {
+        "calendar": "winter",
+        "size": 18,
+        "legs": 2,
+        "provisional": true,
+        "opens": "09-06",
+        "order": [
+          "headPoints",
+          "headGd",
+          "gd",
+          "gf"
+        ]
+      },
+      "clubs": [
+        {
+          "id": "1bf89e5bb7d434a97bdf",
+          "name": "Piacenza Calcio",
+          "association": "ITA"
+        },
+        {
+          "id": "1e769e554809d156cd0a",
+          "name": "AC Chievo Verona",
+          "association": "ITA"
+        },
+        {
+          "id": "2c7882074f86c3d5d70a",
+          "name": "Villa Valle",
+          "association": "ITA"
+        },
+        {
+          "id": "4693a6f36da0d6ce8db4",
+          "name": "Virtus Verona",
+          "association": "ITA"
+        },
+        {
+          "id": "4833a6ca7e01bb9713dd",
+          "name": "Brusaporto",
+          "association": "ITA"
+        },
+        {
+          "id": "97949339a48e8aa6e09f",
+          "name": "Milan Futuro",
+          "association": "ITA"
+        },
+        {
+          "id": "99be92117cac8de2f303",
+          "name": "Real Calepina",
+          "association": "ITA"
+        },
+        {
+          "id": "99f6d99679d4063d465f",
+          "name": "Club Milano",
+          "association": "ITA"
+        },
+        {
+          "id": "9e866fab39677c379a77",
+          "name": "Caldiero Terme",
+          "association": "ITA"
+        },
+        {
+          "id": "ddd50884d915f53c9574",
+          "name": "Leon",
+          "association": "ITA"
+        },
+        {
+          "id": "e97742e2fcb0a442d726",
+          "name": "Scanzorosciate",
+          "association": "ITA"
+        },
+        {
+          "id": "f38d0acbbada152ec44a",
+          "name": "Virtus CiseranoBergamo",
+          "association": "ITA"
+        },
+        {
+          "id": "f8d70105162e3d9c2ae6",
+          "name": "Pro Palazzolo",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-09884de7b94db2397828",
+          "name": "Tritium",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-0cf47d0c596a9842adcd",
+          "name": "Nibbiano & Valtidone",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-1c78ef83d7e17097e1c5",
+          "name": "Rovato",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-c1b1afdd825e05859dfd",
+          "name": "Fiorenzuola",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-edc3e033ca68c03d4b50",
+          "name": "Pavonese",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://campaniafootball.com/serie-d/06/08/2026/serie-d-gironi-2026-2027-coppa-italia-abbinamenti/",
+        "https://www.pianetaseried.it/gironi-serie-d-2026-2027/",
+        "https://seried.lnd.it/it/comunicati-ufficiali/comunicati-ufficiali-seried/stagione-sportiva-2025-26/14986-cu-12-regolamento-play-out-serie-d/file"
+      ],
+      "note": "Retrospective membership only: groups officially announced 2026-08-06, not a July 1 admission claim. No fixtures, scores, player records or rating observations added. Group champions are eligible for Serie C subject to registration; regional exchange is handled by the existing Serie D pathway. Eccellenza admission and playout movement remain on hold pending verified pool/model."
+    },
+    "ITA.4.c": {
+      "code": "ITA.4.c",
+      "title": "Serie D - Girone C",
+      "associationName": "Italy",
+      "season": "2026-27",
+      "tier": 4,
+      "rule": {
+        "calendar": "winter",
+        "size": 18,
+        "legs": 2,
+        "provisional": true,
+        "opens": "09-06",
+        "order": [
+          "headPoints",
+          "headGd",
+          "gd",
+          "gf"
+        ]
+      },
+      "clubs": [
+        {
+          "id": "056fbc9f10d62723184b",
+          "name": "Cjarlins Muzane",
+          "association": "ITA"
+        },
+        {
+          "id": "0c2cae9d28bfe2abae07",
+          "name": "US Triestina Calcio",
+          "association": "ITA"
+        },
+        {
+          "id": "1d6e39e5760bc1b3fd6d",
+          "name": "Maia Alta Obermais",
+          "association": "ITA"
+        },
+        {
+          "id": "2ee1c4bdb13a61e63799",
+          "name": "Calvi Noale",
+          "association": "ITA"
+        },
+        {
+          "id": "5b75f06f775bd8a5c258",
+          "name": "Bassano",
+          "association": "ITA"
+        },
+        {
+          "id": "8104eb63e6faf56e7296",
+          "name": "Campodarsego",
+          "association": "ITA"
+        },
+        {
+          "id": "99210c12c3aaf55e0c9a",
+          "name": "Este",
+          "association": "ITA"
+        },
+        {
+          "id": "9e87b9b7a23f49eb5490",
+          "name": "Brian Lignano",
+          "association": "ITA"
+        },
+        {
+          "id": "b67923e93978b4f364b8",
+          "name": "Conegliano",
+          "association": "ITA"
+        },
+        {
+          "id": "bc0e74af0dc094ad23f0",
+          "name": "Mestre",
+          "association": "ITA"
+        },
+        {
+          "id": "c2fe9a00c4851ff31687",
+          "name": "Unione La Rocca Altavilla",
+          "association": "ITA"
+        },
+        {
+          "id": "d3972a401e8c40a73ba2",
+          "name": "Union Clodiense Chioggia",
+          "association": "ITA"
+        },
+        {
+          "id": "dd75758930936e4e0963",
+          "name": "Legnago Salus",
+          "association": "ITA"
+        },
+        {
+          "id": "fd838ab1511b21ddb70f",
+          "name": "Luparense",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-3de0fa01df53dad3da67",
+          "name": "Schio",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-85208405d14220453887",
+          "name": "Sandonà",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-e35b15ec77a70bfa75d8",
+          "name": "LME",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-e58cbbdb45b647680e85",
+          "name": "Virtus Bolzano",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://campaniafootball.com/serie-d/06/08/2026/serie-d-gironi-2026-2027-coppa-italia-abbinamenti/",
+        "https://www.pianetaseried.it/gironi-serie-d-2026-2027/",
+        "https://seried.lnd.it/it/comunicati-ufficiali/comunicati-ufficiali-seried/stagione-sportiva-2025-26/14986-cu-12-regolamento-play-out-serie-d/file"
+      ],
+      "note": "Retrospective membership only: groups officially announced 2026-08-06, not a July 1 admission claim. No fixtures, scores, player records or rating observations added. Group champions are eligible for Serie C subject to registration; regional exchange is handled by the existing Serie D pathway. Eccellenza admission and playout movement remain on hold pending verified pool/model."
+    },
+    "ITA.4.d": {
+      "code": "ITA.4.d",
+      "title": "Serie D - Girone D",
+      "associationName": "Italy",
+      "season": "2026-27",
+      "tier": 4,
+      "rule": {
+        "calendar": "winter",
+        "size": 18,
+        "legs": 2,
+        "provisional": true,
+        "opens": "09-06",
+        "order": [
+          "headPoints",
+          "headGd",
+          "gd",
+          "gf"
+        ]
+      },
+      "clubs": [
+        {
+          "id": "16f6ffc54655348a7d9b",
+          "name": "Oltrepò",
+          "association": "ITA"
+        },
+        {
+          "id": "18ffc89a7d3945e0d1a9",
+          "name": "Correggese",
+          "association": "ITA"
+        },
+        {
+          "id": "20b8c67ab39dd6ae50bc",
+          "name": "Sant'Angelo",
+          "association": "ITA"
+        },
+        {
+          "id": "2637116689567d1c9783",
+          "name": "Pro Sesto",
+          "association": "ITA"
+        },
+        {
+          "id": "393c1632a613784c64f0",
+          "name": "Cittadella Vis Modena",
+          "association": "ITA"
+        },
+        {
+          "id": "3c2d146617fea6226d09",
+          "name": "Pavia",
+          "association": "ITA"
+        },
+        {
+          "id": "4062dbf8bb0130ff94d0",
+          "name": "Varese Calcio",
+          "association": "ITA"
+        },
+        {
+          "id": "45252f838126935d6c50",
+          "name": "Casatese Merate",
+          "association": "ITA"
+        },
+        {
+          "id": "600328f0093d96e0b056",
+          "name": "Crema",
+          "association": "ITA"
+        },
+        {
+          "id": "751e196a724ec649e06e",
+          "name": "Pontedera",
+          "association": "ITA"
+        },
+        {
+          "id": "7b82894a091c5da12fdc",
+          "name": "Tropical Coriano",
+          "association": "ITA"
+        },
+        {
+          "id": "a1045d09c89053d865ea",
+          "name": "Lentigione",
+          "association": "ITA"
+        },
+        {
+          "id": "a7e8f6dc47d0d151f88c",
+          "name": "US Pistoiese",
+          "association": "ITA"
+        },
+        {
+          "id": "af5c8771e7af9ed94ffe",
+          "name": "Castellanzese",
+          "association": "ITA"
+        },
+        {
+          "id": "ccc6a250fe031f8e203d",
+          "name": "Pro Patria",
+          "association": "ITA"
+        },
+        {
+          "id": "ce9dfde0fe2b282556e1",
+          "name": "Varesina",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-94084fc0504bacbbd228",
+          "name": "Solbiatese",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-980191bf6f8349a6c3ed",
+          "name": "Arconatese",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://campaniafootball.com/serie-d/06/08/2026/serie-d-gironi-2026-2027-coppa-italia-abbinamenti/",
+        "https://www.pianetaseried.it/gironi-serie-d-2026-2027/",
+        "https://seried.lnd.it/it/comunicati-ufficiali/comunicati-ufficiali-seried/stagione-sportiva-2025-26/14986-cu-12-regolamento-play-out-serie-d/file"
+      ],
+      "note": "Retrospective membership only: groups officially announced 2026-08-06, not a July 1 admission claim. No fixtures, scores, player records or rating observations added. Group champions are eligible for Serie C subject to registration; regional exchange is handled by the existing Serie D pathway. Eccellenza admission and playout movement remain on hold pending verified pool/model."
+    },
+    "ITA.4.e": {
+      "code": "ITA.4.e",
+      "title": "Serie D - Girone E",
+      "associationName": "Italy",
+      "season": "2026-27",
+      "tier": 4,
+      "rule": {
+        "calendar": "winter",
+        "size": 18,
+        "legs": 2,
+        "provisional": true,
+        "opens": "09-06",
+        "order": [
+          "headPoints",
+          "headGd",
+          "gd",
+          "gf"
+        ]
+      },
+      "clubs": [
+        {
+          "id": "042294835122c756c201",
+          "name": "Aquila Montevarchi",
+          "association": "ITA"
+        },
+        {
+          "id": "14257ae88277609359b5",
+          "name": "Tau Calcio Altopascio",
+          "association": "ITA"
+        },
+        {
+          "id": "15f5f7c5c6d487546b8d",
+          "name": "Follonica Gavorrano",
+          "association": "ITA"
+        },
+        {
+          "id": "26f22094ecda002fc481",
+          "name": "Terranuova Traiana",
+          "association": "ITA"
+        },
+        {
+          "id": "408ee45f9aaff8ddc202",
+          "name": "Ghiviborgo",
+          "association": "ITA"
+        },
+        {
+          "id": "7a24f777a923355d5717",
+          "name": "Sasso Marconi",
+          "association": "ITA"
+        },
+        {
+          "id": "7b5ef9f3d2f1cf15cbe1",
+          "name": "Seravezza Pozzi",
+          "association": "ITA"
+        },
+        {
+          "id": "897a6f8e7e3889ceb081",
+          "name": "SS Robur Siena",
+          "association": "ITA"
+        },
+        {
+          "id": "ae8844a2035b7e411d49",
+          "name": "Scandicci",
+          "association": "ITA"
+        },
+        {
+          "id": "b74c391fa9642c67aa90",
+          "name": "Progresso",
+          "association": "ITA"
+        },
+        {
+          "id": "bb5b505c52317f82911a",
+          "name": "Flaminia Civitacastellana",
+          "association": "ITA"
+        },
+        {
+          "id": "de0c7d3bc936ca58f75a",
+          "name": "San Donato Tavarnelle",
+          "association": "ITA"
+        },
+        {
+          "id": "fa4f067ff6bbebab315b",
+          "name": "Prato",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-02df3dd2ef66974586ef",
+          "name": "Nuova Ternana",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-375f689dd2895adb9a43",
+          "name": "Rondinella",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-74c8ad90195a2cabd71f",
+          "name": "Lucchese",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-8177d995c7fd0df3f41f",
+          "name": "Grassina",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-c0c0653b430ab4d5ea2c",
+          "name": "Mezzolara",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://campaniafootball.com/serie-d/06/08/2026/serie-d-gironi-2026-2027-coppa-italia-abbinamenti/",
+        "https://www.pianetaseried.it/gironi-serie-d-2026-2027/",
+        "https://seried.lnd.it/it/comunicati-ufficiali/comunicati-ufficiali-seried/stagione-sportiva-2025-26/14986-cu-12-regolamento-play-out-serie-d/file"
+      ],
+      "note": "Retrospective membership only: groups officially announced 2026-08-06, not a July 1 admission claim. No fixtures, scores, player records or rating observations added. Group champions are eligible for Serie C subject to registration; regional exchange is handled by the existing Serie D pathway. Eccellenza admission and playout movement remain on hold pending verified pool/model."
+    },
+    "ITA.4.f": {
+      "code": "ITA.4.f",
+      "title": "Serie D - Girone F",
+      "associationName": "Italy",
+      "season": "2026-27",
+      "tier": 4,
+      "rule": {
+        "calendar": "winter",
+        "size": 18,
+        "legs": 2,
+        "provisional": true,
+        "opens": "09-06",
+        "order": [
+          "headPoints",
+          "headGd",
+          "gd",
+          "gf"
+        ]
+      },
+      "clubs": [
+        {
+          "id": "08c683fc2005df66a572",
+          "name": "San Nicolò Notaresco",
+          "association": "ITA"
+        },
+        {
+          "id": "313f0472d6e4b9496540",
+          "name": "Atletico Ascoli",
+          "association": "ITA"
+        },
+        {
+          "id": "46eb66f48e2315861ac4",
+          "name": "Giulianova",
+          "association": "ITA"
+        },
+        {
+          "id": "4f66b4d1acb93e3ee2d5",
+          "name": "US Anconitana ASD",
+          "association": "ITA"
+        },
+        {
+          "id": "578b14cf4c0dea35936f",
+          "name": "Recanatese",
+          "association": "ITA"
+        },
+        {
+          "id": "7fd8ed63f87dd8f80440",
+          "name": "Vigor Senigallia",
+          "association": "ITA"
+        },
+        {
+          "id": "999411f1ea398a77c9e0",
+          "name": "L'Aquila",
+          "association": "ITA"
+        },
+        {
+          "id": "9d66a2fff619c6d5e23c",
+          "name": "Sporting Trestina",
+          "association": "ITA"
+        },
+        {
+          "id": "a3d12f94468486d12319",
+          "name": "Teramo",
+          "association": "ITA"
+        },
+        {
+          "id": "b94d23bd69431b612ae5",
+          "name": "Foligno",
+          "association": "ITA"
+        },
+        {
+          "id": "d0aee87e49f47203c2cf",
+          "name": "Maceratese",
+          "association": "ITA"
+        },
+        {
+          "id": "d4f7bd9ba22b9fa7a64d",
+          "name": "Fossombrone",
+          "association": "ITA"
+        },
+        {
+          "id": "ecee3ecca71f45c877fc",
+          "name": "Termoli",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-14f4bc66ede5c5d8cea6",
+          "name": "Angelana",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-74debef1796fee8b6448",
+          "name": "Santegidiese",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-bd244437d61a8ec28aa7",
+          "name": "Lanciano FC",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-e2de183cf2577cbcafdd",
+          "name": "Pietralunghese",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-eceae1c80b9a1593a973",
+          "name": "Montecchio Gallo",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://campaniafootball.com/serie-d/06/08/2026/serie-d-gironi-2026-2027-coppa-italia-abbinamenti/",
+        "https://www.pianetaseried.it/gironi-serie-d-2026-2027/",
+        "https://seried.lnd.it/it/comunicati-ufficiali/comunicati-ufficiali-seried/stagione-sportiva-2025-26/14986-cu-12-regolamento-play-out-serie-d/file"
+      ],
+      "note": "Retrospective membership only: groups officially announced 2026-08-06, not a July 1 admission claim. No fixtures, scores, player records or rating observations added. Group champions are eligible for Serie C subject to registration; regional exchange is handled by the existing Serie D pathway. Eccellenza admission and playout movement remain on hold pending verified pool/model."
+    },
+    "ITA.4.g": {
+      "code": "ITA.4.g",
+      "title": "Serie D - Girone G",
+      "associationName": "Italy",
+      "season": "2026-27",
+      "tier": 4,
+      "rule": {
+        "calendar": "winter",
+        "size": 18,
+        "legs": 2,
+        "provisional": true,
+        "opens": "09-06",
+        "order": [
+          "headPoints",
+          "headGd",
+          "gd",
+          "gf"
+        ]
+      },
+      "clubs": [
+        {
+          "id": "06ddc99a1d31f021acac",
+          "name": "Sarnese",
+          "association": "ITA"
+        },
+        {
+          "id": "0a8b2d7afd396046ad8c",
+          "name": "UniPomezia 1938",
+          "association": "ITA"
+        },
+        {
+          "id": "126266627ea878aa9ded",
+          "name": "Albalonga",
+          "association": "ITA"
+        },
+        {
+          "id": "291569e2651e354ff3d1",
+          "name": "Paganese Calcio",
+          "association": "ITA"
+        },
+        {
+          "id": "37a247a6872b1de264b9",
+          "name": "Atletico Lodigiani",
+          "association": "ITA"
+        },
+        {
+          "id": "55987a33609349305e51",
+          "name": "Afragolese",
+          "association": "ITA"
+        },
+        {
+          "id": "6e6716bd49179ccc5c63",
+          "name": "Trastevere",
+          "association": "ITA"
+        },
+        {
+          "id": "718012662a76974850f1",
+          "name": "Anzio",
+          "association": "ITA"
+        },
+        {
+          "id": "8a11604c5417779cd844",
+          "name": "Budoni",
+          "association": "ITA"
+        },
+        {
+          "id": "971b3e6c5aa7359adcd1",
+          "name": "Latte Dolce",
+          "association": "ITA"
+        },
+        {
+          "id": "a5b9ba622a1527f6f3a0",
+          "name": "Monastir",
+          "association": "ITA"
+        },
+        {
+          "id": "e7773e95696cb11d7315",
+          "name": "Gelbison",
+          "association": "ITA"
+        },
+        {
+          "id": "f76d72eac92e4018681f",
+          "name": "COS Sarrabus Ogliastra",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-370af599510b86cb3de2",
+          "name": "Venafro",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-4ff0afd007da03b6d3bb",
+          "name": "Ossese",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-76c8223c89f1207542a3",
+          "name": "Anagni",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-7f0a7082a3173a019f2b",
+          "name": "Aranova",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-82cf6aab2b230fde16c9",
+          "name": "Vigor Campagnano",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://campaniafootball.com/serie-d/06/08/2026/serie-d-gironi-2026-2027-coppa-italia-abbinamenti/",
+        "https://www.pianetaseried.it/gironi-serie-d-2026-2027/",
+        "https://seried.lnd.it/it/comunicati-ufficiali/comunicati-ufficiali-seried/stagione-sportiva-2025-26/14986-cu-12-regolamento-play-out-serie-d/file",
+        "https://sportinoro.it/la-rovesciata-del-certosa-il-titolo-di-d-passa-alla-viterbese/",
+        "https://legalcommunity.it/adencore-e-dcf-legal-nella-scissione-del-certosa/"
+      ],
+      "note": "Retrospective membership only: groups officially announced 2026-08-06, not a July 1 admission claim. No fixtures, scores, player records or rating observations added. Group champions are eligible for Serie C subject to registration; regional exchange is handled by the existing Serie D pathway. Eccellenza admission and playout movement remain on hold pending verified pool/model. Vigor Campagnano has no dated rating evidence: provisional peer-v1 simulation estimate 1336 (median of the 17 other July opening ratings), not a sourced historical rating.",
+      "priors": {
+        "west-ITA-82cf6aab2b230fde16c9": 1336
+      }
+    },
+    "ITA.4.h": {
+      "code": "ITA.4.h",
+      "title": "Serie D - Girone H",
+      "associationName": "Italy",
+      "season": "2026-27",
+      "tier": 4,
+      "rule": {
+        "calendar": "winter",
+        "size": 18,
+        "legs": 2,
+        "provisional": true,
+        "opens": "09-06",
+        "order": [
+          "headPoints",
+          "headGd",
+          "gd",
+          "gf"
+        ]
+      },
+      "clubs": [
+        {
+          "id": "044f0a3bfad80c703f2c",
+          "name": "Manfredonia",
+          "association": "ITA"
+        },
+        {
+          "id": "1d85637552aefb4f206a",
+          "name": "Gravina",
+          "association": "ITA"
+        },
+        {
+          "id": "22645d41e3e763be39fb",
+          "name": "Fidelis Andria",
+          "association": "ITA"
+        },
+        {
+          "id": "2f1ed8b80e181ee6d269",
+          "name": "Nardò",
+          "association": "ITA"
+        },
+        {
+          "id": "3b759f059d4726bdfc93",
+          "name": "Martina",
+          "association": "ITA"
+        },
+        {
+          "id": "3f6370bc86c3184a796a",
+          "name": "Palmese",
+          "association": "ITA"
+        },
+        {
+          "id": "7bb01a4eba52fd94d584",
+          "name": "ASD Nocerina",
+          "association": "ITA"
+        },
+        {
+          "id": "8e685a8f51432ab0a30b",
+          "name": "Ischia",
+          "association": "ITA"
+        },
+        {
+          "id": "9908362562788debabe3",
+          "name": "Virtus Francavilla",
+          "association": "ITA"
+        },
+        {
+          "id": "bc1f3a0357b60bb0b7ff",
+          "name": "Francavilla",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-2197fe2c7d214e3d1f18",
+          "name": "Turris",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-5eb962771f6e83fe9b9d",
+          "name": "Bisceglie",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-68852aea51d95de8869c",
+          "name": "Gladiator",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-83de20b1e23f3d769e82",
+          "name": "Real Aversa",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-c8a2c1a6a04dcff484ed",
+          "name": "Real Forio",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-cdae0fe91c95d6faf749",
+          "name": "Brindisi",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-e6c9de3e2c1f8ec09617",
+          "name": "Ebolitana",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-ec4f747065c41eae1dc4",
+          "name": "Melfi",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://campaniafootball.com/serie-d/06/08/2026/serie-d-gironi-2026-2027-coppa-italia-abbinamenti/",
+        "https://www.pianetaseried.it/gironi-serie-d-2026-2027/",
+        "https://seried.lnd.it/it/comunicati-ufficiali/comunicati-ufficiali-seried/stagione-sportiva-2025-26/14986-cu-12-regolamento-play-out-serie-d/file",
+        "https://www.turriscalcio.it/comunicato-ufficiale-in-merito-cambio-denominazione/",
+        "https://www.nocerinalive.it/nocerina-scopriamo-le-avversarie-del-girone-h-puteoli-real-normanna-ai-raggi-x-ad-aversa-nasce-un-progetto-ambizioso/"
+      ],
+      "note": "Retrospective membership only: groups officially announced 2026-08-06, not a July 1 admission claim. No fixtures, scores, player records or rating observations added. Group champions are eligible for Serie C subject to registration; regional exchange is handled by the existing Serie D pathway. Eccellenza admission and playout movement remain on hold pending verified pool/model."
+    },
+    "ITA.4.i": {
+      "code": "ITA.4.i",
+      "title": "Serie D - Girone I",
+      "associationName": "Italy",
+      "season": "2026-27",
+      "tier": 4,
+      "rule": {
+        "calendar": "winter",
+        "size": 18,
+        "legs": 2,
+        "provisional": true,
+        "opens": "09-06",
+        "order": [
+          "headPoints",
+          "headGd",
+          "gd",
+          "gf"
+        ]
+      },
+      "clubs": [
+        {
+          "id": "28923379b5dbce8ad87f",
+          "name": "Sambiase",
+          "association": "ITA"
+        },
+        {
+          "id": "3dcb12f5722116214890",
+          "name": "Nissa",
+          "association": "ITA"
+        },
+        {
+          "id": "5039565ca623aa98eff0",
+          "name": "Città di Gela",
+          "association": "ITA"
+        },
+        {
+          "id": "51ec34f8be685ad14ca3",
+          "name": "Trapani Calcio",
+          "association": "ITA"
+        },
+        {
+          "id": "54b7bdce0b1708a7e171",
+          "name": "Nuova Igea Virtus",
+          "association": "ITA"
+        },
+        {
+          "id": "59924871cdfe9fb41d10",
+          "name": "Urbs Reggina",
+          "association": "ITA"
+        },
+        {
+          "id": "5d32807a378bc88fd81c",
+          "name": "Ragusa",
+          "association": "ITA"
+        },
+        {
+          "id": "65e94e157229c5851dc5",
+          "name": "Enna",
+          "association": "ITA"
+        },
+        {
+          "id": "6c184193b75dc2f110bc",
+          "name": "Vigor Lamezia",
+          "association": "ITA"
+        },
+        {
+          "id": "732583a18da82404a974",
+          "name": "Vibonese Calcio",
+          "association": "ITA"
+        },
+        {
+          "id": "77526fd2be06fb7732f9",
+          "name": "CastrumFavara",
+          "association": "ITA"
+        },
+        {
+          "id": "a468601b22ad98739dd0",
+          "name": "Siracusa",
+          "association": "ITA"
+        },
+        {
+          "id": "d1f559c09646e6df9649",
+          "name": "Athletic Club Palermo",
+          "association": "ITA"
+        },
+        {
+          "id": "f9190e813c707416fca1",
+          "name": "Milazzo",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-0c1f451e54555628c7f4",
+          "name": "Licata",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-738cc95fb68ffbb7040b",
+          "name": "Digiesse PraiaTortora",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-9df85c9f0e3d883c7a6a",
+          "name": "Avola",
+          "association": "ITA"
+        },
+        {
+          "id": "west-ITA-bd08e07e745f84dda41c",
+          "name": "Modica",
+          "association": "ITA"
+        }
+      ],
+      "sources": [
+        "https://campaniafootball.com/serie-d/06/08/2026/serie-d-gironi-2026-2027-coppa-italia-abbinamenti/",
+        "https://www.pianetaseried.it/gironi-serie-d-2026-2027/",
+        "https://seried.lnd.it/it/comunicati-ufficiali/comunicati-ufficiali-seried/stagione-sportiva-2025-26/14986-cu-12-regolamento-play-out-serie-d/file"
+      ],
+      "note": "Retrospective membership only: groups officially announced 2026-08-06, not a July 1 admission claim. No fixtures, scores, player records or rating observations added. Group champions are eligible for Serie C subject to registration; regional exchange is handled by the existing Serie D pathway. Eccellenza admission and playout movement remain on hold pending verified pool/model."
+    }
+  }
+}

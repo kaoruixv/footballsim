@@ -1,0 +1,377 @@
+{
+  "2026-01-01": {},
+  "2026-07-01": {
+    "FRA.4.a": {
+      "associationName": "France",
+      "clubs": [
+        {
+          "association": "FRA",
+          "id": "19abbabf1e5d21b9b411",
+          "name": "Chantilly"
+        },
+        {
+          "association": "FRA",
+          "id": "1caefdd11c38c47f0dd6",
+          "name": "Montlouis"
+        },
+        {
+          "association": "FRA",
+          "id": "324fa04af8bb4704c30e",
+          "name": "Furiani-Agliani"
+        },
+        {
+          "association": "FRA",
+          "id": "41e22e593c142176674e",
+          "name": "SAS Épinal"
+        },
+        {
+          "association": "FRA",
+          "id": "45b1ee0d95a9aa8b709c",
+          "name": "FC Chambly"
+        },
+        {
+          "association": "FRA",
+          "id": "48a866ae49187fa21ee8",
+          "name": "US Créteil"
+        },
+        {
+          "association": "FRA",
+          "id": "4a6b4286b3a59127c1ab",
+          "name": "Dieppe"
+        },
+        {
+          "association": "FRA",
+          "id": "7871178abc48ee291cd3",
+          "name": "Saint-Pryvé Saint-Hilaire"
+        },
+        {
+          "association": "FRA",
+          "id": "8e5944e9a171b46d4136",
+          "name": "Lusitanos Saint-Maur"
+        },
+        {
+          "association": "FRA",
+          "id": "99e98d3bc117b4da6b7f",
+          "name": "Borgo"
+        },
+        {
+          "association": "FRA",
+          "id": "b5e503317b294e90952c",
+          "name": "Biesheim"
+        },
+        {
+          "association": "FRA",
+          "id": "b80b7e32c4c2f7053aa8",
+          "name": "Colmar"
+        },
+        {
+          "association": "FRA",
+          "id": "c3f13ca107d9b42d4845",
+          "name": "Haguenau"
+        },
+        {
+          "association": "FRA",
+          "id": "cc7406574f61265cf8e2",
+          "name": "Feignies Aulnoye"
+        },
+        {
+          "association": "FRA",
+          "id": "west-FRA-570c9a1058e5aea5ef68",
+          "name": "Pays du Valois"
+        },
+        {
+          "association": "FRA",
+          "id": "west-FRA-a86e97d78d5fa9c7513b",
+          "name": "Racing Club"
+        }
+      ],
+      "code": "FRA.4.a",
+      "expected": 16,
+      "knownBy": "2026-07-16",
+      "note": "Retrospective 2026/27 new National 1 membership: FFF group announcement on 16 July 2026 (not established on 1 July). Opening results absent; future fixture dates provisional. First-team promotion to Ligue 3 from each group; lower-tier exchange awaits eligible feeder and regional allocation.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-29",
+        "legs": 2,
+        "opens": "08-22",
+        "order": [
+          "gd",
+          "headPoints",
+          "headGd",
+          "headGoals",
+          "headAwayGoals",
+          "gf",
+          "awayGoals",
+          "discipline"
+        ],
+        "promotion": {
+          "automatic": 1,
+          "to": "FRA.3"
+        },
+        "provisional": true,
+        "size": 16
+      },
+      "season": "2026-27",
+      "sourceCompetition": "FRA.4.a",
+      "sources": [
+        "https://media.fff.fr/uploads/documents/reglement-general-championnats-nationaux-2026-2027.pdf#page=11",
+        "https://antichambre.eu/national-1-la-composition-des-3-groupes-de-n1-devoilee-par-la-fff/",
+        "https://www.lequipe.fr/Football/Actualites/Les-groupes-de-national-1-sont-connus-nimes-avec-chateauroux/1704804",
+        "https://laurafoot.fff.fr/simple/page/15/?doing_wp_cron=1721850260.6681869029998779296875"
+      ],
+      "tier": 4,
+      "title": "National 1 · A"
+    },
+    "FRA.4.b": {
+      "associationName": "France",
+      "clubs": [
+        {
+          "association": "FRA",
+          "id": "0a239c629145f106df57",
+          "name": "Saumur"
+        },
+        {
+          "association": "FRA",
+          "id": "10217694961ef83202b1",
+          "name": "Châteaubriant"
+        },
+        {
+          "association": "FRA",
+          "id": "1b678401a3feeaf1f272",
+          "name": "Angoulême-Soyaux Charente"
+        },
+        {
+          "association": "FRA",
+          "id": "51471cd19b18ce8075a7",
+          "name": "US Avranches"
+        },
+        {
+          "association": "FRA",
+          "id": "5772f675658c78d24b3c",
+          "name": "Les Herbiers"
+        },
+        {
+          "association": "FRA",
+          "id": "912538ad65a48fcd1da4",
+          "name": "Granville"
+        },
+        {
+          "association": "FRA",
+          "id": "aa4dcfaeb52ed555caf1",
+          "name": "Chauray"
+        },
+        {
+          "association": "FRA",
+          "id": "cbe6740b0337b0f9d379",
+          "name": "Saint-Colomban Locminé"
+        },
+        {
+          "association": "FRA",
+          "id": "d6e446800e6863a294cb",
+          "name": "Saint-Malo"
+        },
+        {
+          "association": "FRA",
+          "id": "df094198ab7fe25f15a0",
+          "name": "Dinan Léhon"
+        },
+        {
+          "association": "FRA",
+          "id": "efb07ded7847be1c0c99",
+          "name": "Lorient B"
+        },
+        {
+          "association": "FRA",
+          "id": "f7460cbf3a3044e57f3d",
+          "name": "Stade Briochin"
+        },
+        {
+          "association": "FRA",
+          "id": "fb3bf8b8dd2eebc251ac",
+          "name": "Bayonne"
+        },
+        {
+          "association": "FRA",
+          "id": "west-FRA-c53359988e0ec263ea4c",
+          "name": "Tarbes"
+        },
+        {
+          "association": "FRA",
+          "id": "west-FRA-eef676dc0d5ac0dd9006",
+          "name": "Pontivy"
+        },
+        {
+          "association": "FRA",
+          "id": "west-FRA-f347988a10b28c8ae172",
+          "name": "Poiré-sur-Vie"
+        }
+      ],
+      "code": "FRA.4.b",
+      "expected": 16,
+      "knownBy": "2026-07-16",
+      "note": "Retrospective 2026/27 new National 1 membership: FFF group announcement on 16 July 2026 (not established on 1 July). Opening results absent; future fixture dates provisional. First-team promotion to Ligue 3 from each group; lower-tier exchange awaits eligible feeder and regional allocation.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-29",
+        "legs": 2,
+        "opens": "08-22",
+        "order": [
+          "gd",
+          "headPoints",
+          "headGd",
+          "headGoals",
+          "headAwayGoals",
+          "gf",
+          "awayGoals",
+          "discipline"
+        ],
+        "promotion": {
+          "automatic": 1,
+          "to": "FRA.3"
+        },
+        "provisional": true,
+        "size": 16
+      },
+      "season": "2026-27",
+      "sourceCompetition": "FRA.4.b",
+      "sources": [
+        "https://media.fff.fr/uploads/documents/reglement-general-championnats-nationaux-2026-2027.pdf#page=11",
+        "https://antichambre.eu/national-1-la-composition-des-3-groupes-de-n1-devoilee-par-la-fff/",
+        "https://www.lequipe.fr/Football/Actualites/Les-groupes-de-national-1-sont-connus-nimes-avec-chateauroux/1704804",
+        "https://laurafoot.fff.fr/simple/page/15/?doing_wp_cron=1721850260.6681869029998779296875"
+      ],
+      "tier": 4,
+      "title": "National 1 · B"
+    },
+    "FRA.4.c": {
+      "associationName": "France",
+      "clubs": [
+        {
+          "association": "FRA",
+          "id": "1fe3d187405ca2eaa19f",
+          "name": "AS Saint-Priest"
+        },
+        {
+          "association": "FRA",
+          "id": "315898343c2843983443",
+          "name": "Nîmes Olympique"
+        },
+        {
+          "association": "FRA",
+          "id": "322f435afbf76003d2f7",
+          "name": "LB Châteauroux"
+        },
+        {
+          "association": "FRA",
+          "id": "330694afcef95664aa94",
+          "name": "Bourges"
+        },
+        {
+          "association": "FRA",
+          "id": "331d0704c01fe5b646cc",
+          "name": "Limonest"
+        },
+        {
+          "association": "FRA",
+          "id": "64b5baa2baaa08e658f3",
+          "name": "FC Istres"
+        },
+        {
+          "association": "FRA",
+          "id": "7e6ddddb617dfbe4c72b",
+          "name": "Rumilly-Vallières"
+        },
+        {
+          "association": "FRA",
+          "id": "8b5048dfd30f55fff645",
+          "name": "Sporting Toulon Var"
+        },
+        {
+          "association": "FRA",
+          "id": "8ee279b32e6b7e4d9640",
+          "name": "Fréjus Saint-Raphaël"
+        },
+        {
+          "association": "FRA",
+          "id": "c5816cdb7422fd595ade",
+          "name": "Andrézieux"
+        },
+        {
+          "association": "FRA",
+          "id": "d7684f5b4292a710efbf",
+          "name": "Hyères"
+        },
+        {
+          "association": "FRA",
+          "id": "ec75d74ee7ef764c019e",
+          "name": "GOAL FC"
+        },
+        {
+          "association": "FRA",
+          "id": "west-FRA-1eccaabc651e26bc7068",
+          "name": "Lyon La Duchère"
+        },
+        {
+          "association": "FRA",
+          "id": "west-FRA-a9972dca06471a743a17",
+          "name": "Canet Roussillon"
+        },
+        {
+          "association": "FRA",
+          "id": "west-FRA-aba44f9406f5b6993cd7",
+          "name": "UF Touraine"
+        },
+        {
+          "association": "FRA",
+          "id": "west-FRA-c7e4d6e8223f7e395cbc",
+          "name": "Hauts Lyonnais"
+        },
+        {
+          "association": "FRA",
+          "id": "west-FRA-e6e78931e04000940ab6",
+          "name": "ESTAC Troyes (res)"
+        }
+      ],
+      "code": "FRA.4.c",
+      "expected": 17,
+      "knownBy": "2026-08-20",
+      "note": "Retrospective 2026/27 new National 1 membership: FFF group announcement on 16 July 2026 (not established on 1 July). Opening results absent; future fixture dates provisional. First-team promotion to Ligue 3 from each group; lower-tier exchange awaits eligible feeder and regional allocation. Touraine added by FFF/CNOSF on 18 August; revised 20 August schedule has 17 clubs and an extra relegation. Preserve 17-member opening; restore 16 only through a valid exchange.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-29",
+        "legs": 2,
+        "opens": "08-22",
+        "order": [
+          "gd",
+          "headPoints",
+          "headGd",
+          "headGoals",
+          "headAwayGoals",
+          "gf",
+          "awayGoals",
+          "discipline"
+        ],
+        "promotion": {
+          "automatic": 1,
+          "to": "FRA.3"
+        },
+        "provisional": true,
+        "size": 17
+      },
+      "season": "2026-27",
+      "sourceCompetition": "FRA.4.c",
+      "sources": [
+        "https://media.fff.fr/uploads/documents/reglement-general-championnats-nationaux-2026-2027.pdf#page=11",
+        "https://antichambre.eu/national-1-la-composition-des-3-groupes-de-n1-devoilee-par-la-fff/",
+        "https://www.lequipe.fr/Football/Actualites/Les-groupes-de-national-1-sont-connus-nimes-avec-chateauroux/1704804",
+        "https://laurafoot.fff.fr/simple/page/15/?doing_wp_cron=1721850260.6681869029998779296875",
+        "https://footamateur.ouest-france.fr/national-1-le-nouveau-calendrier-du-groupe-c-est-connu/",
+        "https://www.lefigaro.fr/sports/football/foot-pourquoi-l-ambitieuse-union-foot-de-touraine-accede-au-national-1-apres-la-validation-de-la-fff-20260818",
+        "https://foot-centre.fff.fr/wp-content/uploads/sites/9/bsk-pdf-manager/d441abb4bc29b13aff3a883afaee605a.pdf#page=1",
+        "https://epreuves.fff.fr/competition/engagement/2-n1/phase/1/3/saison"
+      ],
+      "tier": 4,
+      "title": "National 1 · C"
+    }
+  }
+}

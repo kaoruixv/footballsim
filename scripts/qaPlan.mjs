@@ -41,6 +41,7 @@ export const plan = [
   ["continental-views", "node", "scripts/continentalViews.mjs"],
   ["club-domestic-regional", "node", "scripts/clubDomesticRegional.mjs"],
   ["club-afc-i5-more", "node", "scripts/clubAfcI5More.mjs"],
+  ["club-depth-west-161", "node", "scripts/clubDepthWest161.mjs"],
   ["club-uefa-feeder-pools", "node", "scripts/clubUefaFeederPools.mjs"],
   ["club-uefa-i5-opening", "node", "scripts/clubUefaI5Opening.mjs"],
   ["club-domestic-afc-more", "node", "scripts/clubDomesticAfcMore.mjs"],

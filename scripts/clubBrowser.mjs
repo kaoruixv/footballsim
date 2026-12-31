@@ -54,7 +54,7 @@ try {
       // Every rendered competition has either reviewed artwork or a labelled fallback.
       const expanded=['NIR.LeagueCup','POR.LeagueCup','FIN.LeagueCup','NED.Supercup','IRL.PresidentsCup','FRA.Supercup','ITA.Supercup','ENG.EFLTrophy','FIFA.ic','FIFA.cwc','AFC.elite','AFC.two','AFC.challenge','CAF.cl','CAF.cc','CCAF.cc','CCAF.central','CCAF.caribbean','CONM.lib','CONM.sud','CONM.rec','OFC.pro','OFC.cl'];
       const collapsed=p.locator('.country-heading[aria-expanded=false]');
-      for(const [start,count] of [['2026-07-01',486],['2026-01-01',560]]){
+      for(const [start,count] of [['2026-07-01',500],['2026-01-01',560]]){
         await p.getByLabel('Start date').fill(start);
         await p.getByText(new RegExp('^'+count+' of '+count+' competitions')).waitFor();
         await collapsed.evaluateAll(rows=>rows.forEach(row=>row.click()));
@@ -274,7 +274,7 @@ try {
     await p.getByText('Saved · Revision 6').waitFor();
     await click('Club timelines');
     await p.getByLabel('Start date').fill('2026-07-01');
-    await p.getByText(/486 of 486/).waitFor();
+    await p.getByText(/500 of 500/).waitFor();
     await p.getByLabel('Search competitions').fill('SWE.1');
     await click(/^Add SWE\.1 /);
     await click('Create club timeline');
@@ -282,7 +282,7 @@ try {
     await fits();
     await click('Club timelines');
     await p.getByLabel('Start date').fill('2026-07-01');
-    await p.getByText(/486 of 486/).waitFor();
+    await p.getByText(/500 of 500/).waitFor();
     await click('Filters');
     await p.getByLabel('Association',{exact:true}).selectOption('GER');
     await click(/^Add GER\.Cup /);
