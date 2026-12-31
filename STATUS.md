@@ -1,9 +1,10 @@
 # Current project status (short handoff)
 
-## 1.6.1 Western European activation — feeder policy · 2026-12-31
+## 1.6.1 Western European activation · 2026-12-31
 
-- Dedicated `codex/161-depth-west` from `cf74d881` (same baseline as East/Americas). [Feeder pool policy](docs/feeder-pool-policy-161.md) records initial pool budgets, candidate priorities, regional/eligibility constraints and identity-preserving exchange requirements. Existing research remains intact.
-- Regional audits in progress: France/Spain, Italy/Austria, Portugal/Netherlands/Belgium. No playable depth or runtime feeder changes in this policy-only commit; affected runtime QA awaits integration. No deployment or main merge.
+- `codex/161-depth-west` payload `812c90ec` on `cf74d881`; feeder policy `88e7039b`. Restored July FRA.4 (49/3 groups), ITA.4 (162/9), NED.4 (36/2): 247 placements, 14 groups, catalogue July 486→500. Published allocations were retrospective relative to July 1, with no later scores imported. Existing January and Spain core packs unchanged. Reused stable club IDs and calibrated rating data; Vigor Campagnano uses explicit 1336 peer prior, not a sourced historical rating.
+- PASS production build, package, movement coverage, two-season reciprocal exchange/save replay (new `club-depth-west-161` gate), domestic inventory, league audit, R3 registry, R4 reserve framework/catalogue, profiles, artwork, domestic expansion, UEFA July, Brazil feeder exchange and QA impact regression (logs `/tmp/fs161-west-*.log`). Browser launcher blocked before assertions by localhost EPERM. Host affected browser QA: `bash scripts/clubIntegratedBrowserQa.sh --only=clubLauncherBrowser,clubBrowser` (full release-scope QA still due at integration).
+- [Feeder pool policy](docs/feeder-pool-policy-161.md) preserves staged records and requires eligible regional pools, with justified size exceptions and identity-preserving exchange. No new operational western feeder pools yet; [France/Spain](docs/depth-west-france-spain.md), [Italy/Austria](docs/depth-west-italy-austria.md), [Netherlands/Belgium/Portugal](docs/depth-west-benelux-portugal.md) document exact formats, 24 Dutch candidates per anchor, 168 held BEL/POR placements, Austria regional reform, missing profile evidence and feeder eligibility. Austria T4 and July T3, Belgium T3, Portugal T4, French group C contraction and T5 boundary routes remain unresolved. No deployment or main merge.
 
 ## 1.6.0 CI-only edition audit repair · 2026-12-30
 
