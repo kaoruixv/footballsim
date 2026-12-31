@@ -6,6 +6,28 @@ import React from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
 const server=await createServer({optimizeDeps:{noDiscovery:true},server:{middlewareMode:true,hmr:false,ws:false},appType:'custom'});
 try{
+ const {parallelDivisions,divisionTitle}=await server.ssrLoadModule('/src/club/Selection.tsx');
+ const {generatedEntries}=await server.ssrLoadModule('/src/club/database.ts');
+ for(const start of ['2026-01-01','2026-07-01']){
+   const index=JSON.parse(await readFile(new URL('../club-data/c0-18/'+start+'/index.json',import.meta.url)));
+   const entries=[...index.competitions,...generatedEntries(start,true)];
+   const state=entries.filter(e=>e.competition.startsWith('GER.StateCups.'));
+   assert(state.length>1);
+   const german=parallelDivisions(entries.filter(e=>e.competition.startsWith('GER.')));
+   const grouped=german.find(g=>g[0].competition.startsWith('GER.StateCups.'));
+   assert.deepEqual(grouped,state);
+   assert.equal(divisionTitle(grouped),'Landespokale');
+   assert(german.some(g=>g.length===1&&g[0].competition==='GER.Cup'));
+   const czech=parallelDivisions(entries.filter(e=>e.competition.startsWith('CZE.')));
+   assert.equal(divisionTitle(czech.find(g=>g[0].competition.startsWith('CZE.3.'))),'3. liga (ČFL / MSFL)');
+   if(start==='2026-07-01'){
+     const fourth=czech.find(g=>g[0].competition.startsWith('CZE.4.'));
+     assert.equal(fourth.length,6);
+     assert.equal(divisionTitle(fourth),'4. liga (Divize)');
+     assert.equal(state.length,21);
+   }
+   assert(!entries.some(e=>e.competition==='CZE.Supercup'));
+ }
  const {recentForm}=await server.ssrLoadModule('/src/club/recentForm.ts');
  const {replayMatch,ClubFixtureCard,ClubMatchCentre}=await server.ssrLoadModule('/src/club/ClubMatch.tsx');
  const {matchHighlights}=await server.ssrLoadModule('/src/engine/matchEvents.ts');
