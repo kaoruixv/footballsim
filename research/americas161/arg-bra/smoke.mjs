@@ -7,12 +7,13 @@ try {
   const {create,apply,clubEngine,defaultDomesticVersion}=await server.ssrLoadModule('/src/engine/club/index.ts')
   const opts={domesticVersion:defaultDomesticVersion,domesticPolicy:'selective-v9',fixturePolicy:'future-template-v1'}
   const db=new ClubDatabase()
-  for(const start of ['2026-01-01','2026-07-01']) {
+  for(const [start,strict] of [['2026-01-01',false],['2026-07-01',true],['2026-07-01',false]]) {
     for(const [top,lower,pools] of [['ARG.1','ARG.2',['ARG.3.metro','ARG.3.federal']],['BRA.2','BRA.3',['BRA.4']]]) {
       const settings=resolveSelection({[top]:'background',[lower]:'background'},start)
       for(const pool of pools)assert.equal(settings[pool],'database-only',pool+' dependency')
       assert.equal(settings[lower],'background')
-      const packs=await db.load(start,settings)
+      const loaded=await db.load(start,settings)
+      const packs=strict?loaded.map(p=>({...p,rules:Object.fromEntries(Object.entries(p.rules??{}).filter(([k])=>k!=='openingProjection'))})):loaded
       assert(packs.every(p=>validatePack(p,start,p.competition)))
       const initial=create(packs,625,settings,opts)
       const end=apply(initial,{type:'advance',through:'2028-12-31'})
@@ -21,7 +22,7 @@ try {
         const lowerEd=at(lower,y),upperEd=at(top,y),poolEd=pools.map(c=>at(c,y))
         assert(lowerEd);assert(upperEd);assert(poolEd.every(Boolean))
         console.log(start,lower,y,'field',Object.keys(lowerEd.clubs).length,'games',lowerEd.fixtures.length,'complete',lowerEd.complete,'deferred',lowerEd.deferred,'promoted',lowerEd.movements.filter(m=>m.kind==='promotion').length,'down',lowerEd.movements.filter(m=>m.kind==='relegation').length,'pool fields',poolEd.map(e=>Object.keys(e.clubs).length))
-        if(y===2026&&start==='2026-07-01'){
+        if(y===2026&&start==='2026-07-01'&&strict){
           assert(lowerEd.deferred);assert(!lowerEd.champion);assert.equal(lowerEd.movements.length,0)
           continue
         }
@@ -34,7 +35,11 @@ try {
         if(lower==='ARG.2'){
           const a=lowerEd.phaseTables['Zone A'],b=lowerEd.phaseTables['Zone B']
           assert.equal(a.length,18);assert.equal(b.length,18)
-          assert.equal(lowerEd.fixtures.filter(f=>f.stage==='league').length,648)
+          if(y===2026&&start==='2026-07-01'){
+            assert([...a,...b].every(row=>row.played===36))
+            assert(lowerEd.warnings.some(w=>w.includes('not historical scores')))
+            assert(lowerEd.fixtures.every(f=>f.date>=start))
+          }else assert.equal(lowerEd.fixtures.filter(f=>f.stage==='league').length,648)
           assert.deepEqual(new Set(down.map(m=>m.club)),new Set([...a.slice(-2),...b.slice(-2)].map(r=>r.club)))
           assert.equal(up[0].club,lowerEd.champion)
           assert.equal(lowerEd.fixtures.filter(f=>f.stage==='reducido-final').length,2)

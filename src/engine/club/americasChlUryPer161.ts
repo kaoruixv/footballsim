@@ -1,6 +1,7 @@
+import {projectedOpening161,projectOpeningPairs,projectMissingRounds} from './americasOpening161'
 import {warning,type Calendar} from './calendar'
 import {standings} from './formats'
-import {shuffle} from './match'
+import {shuffle,randomFor} from './match'
 import {rememberTable} from './phases'
 import {south} from './southData'
 import type {Edition,LeagueRule,Row} from './types'
@@ -55,13 +56,16 @@ export function americasChlUryPerLeague(cal:Calendar,e:Edition,ids:string[],year
   const date=(md:string)=>year+'-'+md
   const key=e.competition+'/'+year
   const july=year===2026&&cal.input.start==='2026-07-01'
+  const projection=july&&projectedOpening161(cal.input.packs.find(p=>p.competition===e.competition))
+  const projected:ReturnType<typeof projectMissingRounds>=[]
   const allDone=()=>e.fixtures.every(f=>!!f.score)
   const table=(field:string[],stages:string[],adjustments:Record<string,number>={},suffix='')=>
-    standings(field,e.fixtures.filter(f=>stages.includes(f.stage)),adjustments,rule,cal.input.seed,key+suffix)
+    standings(field,[...projected,...e.fixtures].filter(f=>stages.includes(f.stage)),adjustments,rule,cal.input.seed,key+suffix)
   const phase=(field:string[],stage:string,legs:number,from:string,to:string,adjustments:Record<string,number>={})=>{
     plan(cal,e,field,legs,stage,date(from),date(to),undefined,july)
+    if(projection)projected.push(...projectMissingRounds(cal,e,field,legs,stage))
     const rows=table(field,[stage],adjustments,stage)
-    if(!july)rememberTable(e,stage,rows)
+    if(!july||projection)rememberTable(e,stage,rows)
     return rows
   }
   const defer=()=>{
@@ -82,7 +86,7 @@ export function americasChlUryPerLeague(cal:Calendar,e:Edition,ids:string[],year
   if(e.competition==='CHI.2'){
     // ANFP articles 83–85: regular champion + seven-club promotion playoff.
     const rows=phase(ids,'league',2,'02-20','10-24')
-    if(july)return defer()
+    if(july&&!projection)return defer()
     e.table=rows
     if(!allDone())return e
     const ordered=clubs(rows)
@@ -117,11 +121,17 @@ export function americasChlUryPerLeague(cal:Calendar,e:Edition,ids:string[],year
     const g=groups(cal,e,ids,year,['A','B'],[7,7])
     const a=phase(g[0],'Competencia A',1,'03-07','04-18')
     const b=phase(g[1],'Competencia B',1,'03-07','04-18')
-    if(july){phase(ids,'Regular season',2,'05-02','11-07');return defer()}
+    if(july&&!projection){phase(ids,'Regular season',2,'05-02','11-07');return defer()}
     const compStages=['Competencia A','Competencia B']
     e.table=table(ids,compStages)
     if(!allDone())return e
-    const early=cal.tie(e,'Competencia final',a[0].club,b[0].club,date('04-25'),1,true)
+    // The early cup final is also before the July anchor. Project its winner
+    // without adding an archival fixture, and retain the actual playoff rule.
+    const early=projection?(()=>{
+      const [game]=projectOpeningPairs(cal,e,'Competencia final',[{home:a[0].club,away:b[0].club}],true)
+      const {hg,ag}=game.score
+      return {winner:hg>ag?game.home:ag>hg?game.away:randomFor(cal.input.seed,key+'/projected-competencia-tie')()<.5?game.home:game.away}
+    })():cal.tie(e,'Competencia final',a[0].club,b[0].club,date('04-25'),1,true)
     if(!early)return e
     e.south={intermediate:early.winner}
     phase(ids,'Regular season',2,'05-02','11-07')
@@ -149,7 +159,7 @@ export function americasChlUryPerLeague(cal:Calendar,e:Edition,ids:string[],year
   const regionalStages=['Regional 1','Regional 2']
   const opening=split.map((field,i)=>phase(field,regionalStages[i],2,'04-04','09-12'))
   warning(e,'Projected active field excludes withdrawn San Marcos. Regional allocation and any future administrative decisions are provisional; no historical walkovers are inferred.')
-  if(july)return defer()
+  if(july&&!projection)return defer()
   e.table=table(ids,regionalStages)
   if(!allDone())return e
   const [a,b]=opening.map(clubs)

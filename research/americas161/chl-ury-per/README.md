@@ -1,6 +1,6 @@
 # 1.6.1 Chile, Uruguay, Peru activation evidence
 
-Baseline cf74d881. No new stable IDs. Both reviewed opening fields are already in `src/engine/club/south.json`: CHI.2 16/16, URU.2 14/14, PER.2 17/17; SQL memberships at both anchors are retrospective (dated=0), not a separately verified January/July registration date. Existing ratings, names and identifiers retained. July top-level lower-league awards are withheld when opening match scores are unavailable; only future fixtures are projected.
+Baseline cf74d881. No new stable IDs. Both reviewed opening fields are already in `src/engine/club/south.json`: CHI.2 16/16, URU.2 14/14, PER.2 17/17; SQL memberships at both anchors are retrospective (dated=0), not a separately verified January/July registration date. Existing ratings, names and identifiers retained. New July saves use explicitly labelled rating-based opening tables where scores are unavailable. Strict legacy packs still withhold their opening awards.
 
 ## Sporting format
 
@@ -14,6 +14,6 @@ All IDs drawn from the exact stable SQLite membership set, both anchors; evidenc
 
 ## Remaining evidence holds
 
-- July opening match scores/tables for each T2. Do not seed playoffs or infer champions from missing results. January fields are retrospective, not confirmed as registration lists valid on January 1.
+- July opening match scores/tables for each T2 remain an evidence gap. The user-approved opening projection supplies simulated standings for new saves, never archival scores. January fields are retrospective, not confirmed as registration lists valid on January 1.
 - Peru's separate Copa Perú pool, full 18 opening club field/withdrawal timings and individual walkover scores are not imported; absolute future licensing/administrative decisions remain unknown. The 17-entry projection excludes San Marcos rather than pretending to replay full pre-withdrawal history. Exact geographic future draws not known.
-- Uruguay lower exchange is held after a deferred prior season until two-year average can be computed; future tie criteria not fully sourced.
+- Uruguay lower exchange is held after a deferred prior season until a two-year average can be computed; projected new July saves can settle that average. Future tie criteria are not fully sourced.

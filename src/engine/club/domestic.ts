@@ -1,3 +1,4 @@
+import {projectedOpening161,projectMissingRounds} from './americasOpening161'
 import {splitResults} from './leagueResults'
 import {japanLeagueCup} from './japanLeagueCup'
 import {koreaCup} from './koreaCup'
@@ -263,7 +264,10 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
   const regularStart=missing?opening:opening<cal.input.start?cal.input.start:opening
   const regularEndDate=rule.splitOn?finish+'-'+rule.splitOn:rule.split?
     day(closed,-Math.floor((Date.parse(closed)-Date.parse(regularStart))/259200000)):closed
-  if (missing && !wrongSize && rule.provisional) {
+  // Série B's opening projection is enabled only with playable Série C,
+  // so their verified sporting boundary can settle reciprocally.
+  const projectedBrazilB=code==='BRA.2'&&missing&&projectedOpening161(p)
+  if (missing && !wrongSize && rule.provisional&&!projectedBrazilB) {
     e.deferred = true
     if(cal.input.options.fixturePolicy){
       if(rule.championship==='periods'){
@@ -277,7 +281,7 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
     }else warning(e, 'No opening scores. Next season starts with this membership. No results or awards inferred.')
     return e
   }
-  if (wrongSize || missing) {
+  if (wrongSize || missing&&!projectedBrazilB) {
     warning(e, 'Incomplete membership or missing mid-season results. Table and progression unavailable.')
     return e
   }
@@ -335,10 +339,12 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
   }
   const split = rule.split
   const cutoff = regularEndDate
-  schedule(cal, e, ids, rule.legs ?? 2, 'league', start, cutoff, rule.winterBreak)
+  schedule(cal, e, ids, rule.legs ?? 2, 'league', projectedBrazilB?opening:start, cutoff, rule.winterBreak,!!projectedBrazilB)
   const ranking = { ...rule, ...cal.input.options.rankings?.[code], ...cal.regulation(code,label)?.ranking }
   const unresolved=rule.championship==='greekTie'?[] as string[][]:undefined
-  e.table = standings(ids, e.fixtures, adjustments, ranking, cal.input.seed, editionKey(e),[],[],unresolved)
+  const projected=projectedBrazilB?projectMissingRounds(cal,e,ids,rule.legs??2,'league'):[]
+  e.table = standings(ids, [...projected,...e.fixtures], adjustments, ranking, cal.input.seed, editionKey(e),[],[],unresolved)
+  if(projectedBrazilB)rememberTable(e,'league',e.table)
   if (e.fixtures.some(f => !f.score)) return e
   if (split) {
     check(split.sizes.every(n => Number.isInteger(n) && n >= 2) && split.sizes.reduce((a, b) => a + b, 0) === ids.length, 'Bad split')

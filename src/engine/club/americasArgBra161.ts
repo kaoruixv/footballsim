@@ -1,3 +1,4 @@
+import {projectedOpening161,projectOpeningPairs,projectMissingRounds} from './americasOpening161'
 import {day, editionKey, warning, type Calendar} from './calendar'
 import {standings, roundRobin} from './formats'
 import {shuffle} from './match'
@@ -53,23 +54,26 @@ export function argentinaSecond161(cal:Calendar,e:Edition,ids:string[],year:numb
     ...Array.from({length:18},(_,i)=>day(date('06-27'),7*i))]
   const dates=year===2026?dates2026:Array.from({length:36},(_,i)=>day(date('02-08'),7*i))
   let unknownOpening=false
+  const missingPairs:Pairing[]=[]
   rounds.forEach((round,i)=>{
     const at=dates[i]
     for(const pair of round){
       const result=historical.get(pair.home+'/'+pair.away)
       if(result){cal.game(e,{...result,stage:'league',round:i+1,counts:true},undefined,true);continue}
-      if(at<cal.origin){unknownOpening=true;continue}
+      if(at<cal.origin){unknownOpening=true;missingPairs.push(pair);continue}
       cal.game(e,{...pair,date:at,stage:'league',round:i+1,...(published?{publishedPairing:true}:{})})
     }
   })
-  const rows=standings(ids,e.fixtures,{},rule,cal.input.seed,key)
+  const projected=projectedOpening161(p)?projectOpeningPairs(cal,e,'league',missingPairs):[]
+  const regular=[...projected,...e.fixtures]
+  const rows=standings(ids,regular,{},rule,cal.input.seed,key)
   let tables=groups.map((group,i)=>{
     const rowsInZone=withRank(rows.filter(row=>group.includes(row.club)))
     rememberTable(e,i?'Zone B':'Zone A',rowsInZone)
     return rowsInZone
   })
   e.table=rows
-  if(unknownOpening||e.fixtures.some(g=>g.historicalUnknown)){
+  if((unknownOpening&&!projectedOpening161(p))||e.fixtures.some(g=>g.historicalUnknown)){
     e.deferred=true
     // Do not show an incomplete current table as a real classification.
     delete e.table;delete e.phaseTables
@@ -93,7 +97,7 @@ export function argentinaSecond161(cal:Calendar,e:Edition,ids:string[],year:numb
       const stage='relegation-decider-'+i
       const games=roundRobin(tied,1).flatMap((round,j)=>round.map(pair=>cal.game(e,{...pair,stage,round:j+1,neutral:true,date:day(datesPlay[0],j*4)})))
       if(games.some(g=>!g.score))return e
-      const order=idsOf(standings(tied,games,{}, {...rule,order:['gd','gf','headPoints','headGd','headGoals']},cal.input.seed,key+':decider:'+i,[],e.fixtures.filter(g=>g.stage==='league')))
+      const order=idsOf(standings(tied,games,{}, {...rule,order:['gd','gf','headPoints','headGd','headGoals']},cal.input.seed,key+':decider:'+i,[],regular.filter(g=>g.stage==='league')))
       table.splice(safe,tied.length,...order.map(id=>table.find(row=>row.club===id)!))
     }
     tables[i]=withRank(table)
@@ -155,10 +159,11 @@ export function brazilThird161(cal:Calendar,e:Edition,ids:string[],year:number,r
   groups.forEach((group,i)=>plan(cal,e,group,regional?2:1,regularStages[i],date('04-05'),date(regularEnd),undefined,missing))
   const firstRanking:LeagueRule={...rule,order:['won','gd','gf']}
   const secondRanking:LeagueRule={...rule,order:['won','gd','gf','discipline'],twoClubOrder:['won','gd','gf','headGd']}
-  const initial=groups.map((group,i)=>standings(group,e.fixtures.filter(f=>f.stage===regularStages[i]),{},firstRanking,cal.input.seed,key+':'+i))
+  const projected=missing&&projectedOpening161(p)?groups.flatMap((group,i)=>projectMissingRounds(cal,e,group,regional?2:1,regularStages[i])):[]
+  const initial=groups.map((group,i)=>standings(group,[...projected,...e.fixtures].filter(f=>f.stage===regularStages[i]),{},firstRanking,cal.input.seed,key+':'+i))
   e.table=withRank(initial.flat())
   initial.forEach((rows,i)=>rememberTable(e,regularStages[i],rows))
-  if(missing||e.fixtures.some(g=>g.historicalUnknown)){
+  if((missing&&!projectedOpening161(p))||e.fixtures.some(g=>g.historicalUnknown)){
     e.deferred=true
     delete e.table;delete e.phaseTables
     warning(e,'Opening Série C scores absent. Projected future regular fixtures only; the 2026 table, title and exchanges are withheld.')
@@ -179,7 +184,7 @@ export function brazilThird161(cal:Calendar,e:Edition,ids:string[],year:number,r
   if(!complete(e))return e
   // The return-leg host is the better aggregate campaign across both
   // phases (points, wins, then goal difference etc.).
-  const rank=standings(ids,e.fixtures,{},firstRanking,cal.input.seed,key+':campaign')
+  const rank=standings(ids,[...projected,...e.fixtures],{},firstRanking,cal.input.seed,key+':campaign')
   const champions=[finals[0][0],finals[1][0]].sort((a,b)=>idsOf(rank).indexOf(b)-idsOf(rank).indexOf(a))
   const final=cal.tie(e,'championship-final',champions[0],champions[1],date('10-18'),2,false,undefined,date('10-25'),true)
   if(!final)return e
