@@ -14,6 +14,7 @@ export type Summary = {
   id:string; name:string; start:Start; date:string; seed:number; revision:number;
   parent?:{id:string; revision:number}; settings:Settings; saved:number;
   geographyPolicy?:import('../engine/club/types').Options['geographyPolicy'];
+  survivalPolicy?:import('../engine/club/types').Options['survivalPolicy'];
   rivalryPolicy?:import('../engine/club/types').Options['rivalryPolicy'];
   reservePolicy?:import('../engine/club/types').Options['reservePolicy'];
   domesticPolicy?:'selective-v9';
@@ -31,7 +32,7 @@ export function create(name:string, start:Start, packs:Pack[], settings:Settings
     settings:{...settings}, snapshot:{packs,edits:{}}, ...(compactReports&&playableClubSave({eloPolicy})?{compactReports:true as const}:{}), ...(eloPolicy?{eloPolicy}:{}), ...(russiaAccess?{russiaAccess}:{}), ...(qualificationPolicy?{qualificationPolicy}:{}),
     // Pin once at creation. Branch, begin, restore and replay never infer a model.
     ...(!eloPolicy||playableClubSave({eloPolicy})?{domesticPolicy:'selective-v9' as const}:{}),
-    ...(eloPolicy===currentEloPolicy?{geographyPolicy:'geography-v2' as const,rivalryPolicy:'city-derby-v2' as const}:{}),
+    ...(eloPolicy===currentEloPolicy?{geographyPolicy:'geography-v2' as const,rivalryPolicy:'city-derby-v2' as const,survivalPolicy:'survival-race-v1' as const}:{}),
     ...((eloPolicy===currentEloPolicy||eloPolicy==='half-year-v8')?{reservePolicy:'reserves-v2' as const}:{}),
     ...(playableClubSave({eloPolicy})?{scoringPolicy:experimental?experimentalScoringPolicy:currentScoringPolicy}:{})};
   validate(timeline);
@@ -59,6 +60,7 @@ export function validate(t:Timeline) {
   check(t.compactReports===undefined||t.compactReports===true&&usesMatchDynamics(t.scoringPolicy),'Invalid lightweight policy');
   check(t.scoringPolicy===undefined||supportedScoringPolicy(t.scoringPolicy),'Unsupported club scoring policy.');
   check(t.domesticPolicy===undefined||t.domesticPolicy==='selective-v9','Unsupported domestic save policy.');
+  check(t.survivalPolicy===undefined||t.survivalPolicy==='survival-race-v1'&&usesMatchDynamics(t.scoringPolicy),'Invalid survival race policy');
   check(t.rivalryPolicy===undefined||['city-derby-v1','city-derby-v2'].includes(t.rivalryPolicy)&&usesMatchDynamics(t.scoringPolicy),'Invalid city derby policy');
   check(t.geographyPolicy===undefined||['geography-v1','geography-v2'].includes(t.geographyPolicy)&&t.domesticPolicy==='selective-v9','Invalid geography policy');
   check(t.reservePolicy===undefined||['reserves-v1','reserves-v2'].includes(t.reservePolicy)&&t.domesticPolicy==='selective-v9'&&
@@ -92,6 +94,7 @@ export function validate(t:Timeline) {
     engine.validate(simulation.state,t.start,t.settings);
     const input=simulation.state;
     check(input.options.compactReports===t.compactReports,'Mismatched lightweight policy');
+    check(input.options.survivalPolicy===t.survivalPolicy,'Mismatched survival race policy');
     check(input.options.rivalryPolicy===t.rivalryPolicy,'Mismatched city derby policy');
     check(input.options.geographyPolicy===t.geographyPolicy,'Mismatched geography policy');
     check(input.options.reservePolicy===t.reservePolicy,'Mismatched club reserve policy.');
@@ -241,7 +244,7 @@ export function change(t:Timeline, action:Command | {type:'begin';reserve?:Club[
     snapshot=begin(snapshot,t.seed,settings,action.reserve,t.eloPolicy,action.realRosters,
       adaptive&&action.realRosters!==undefined?'starter-first-v1':undefined,
       adaptive?'final-parent-v1':undefined,t.database===databaseVersion?'played-fixture-v1':undefined,cutoff??action.historicalCutoff,
-      previewDomesticPolicy(t),t.scoringPolicy,t.russiaAccess,t.qualificationPolicy,t.reservePolicy,t.geographyPolicy,t.compactReports,cutoff?newResultPolicy:undefined,t.rivalryPolicy);
+      previewDomesticPolicy(t),t.scoringPolicy,t.russiaAccess,t.qualificationPolicy,t.reservePolicy,t.geographyPolicy,t.compactReports,cutoff?newResultPolicy:undefined,t.rivalryPolicy,t.survivalPolicy);
     if(cutoff&&cutoff<t.start)date=engine.date(snapshot.simulation!.state);
     if(cutoff&&cutoff>t.start)return change({...t,snapshot},{type:'advance',through:day(cutoff,-1)},report);
   } else if (snapshot.simulation) {

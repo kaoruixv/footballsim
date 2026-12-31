@@ -189,6 +189,7 @@ export function playMatch(f: Fixture, clubs: Record<string, Club>, seed: number,
   const automatic=modern&&!prepared?.teams[f.home]&&!prepared?.teams[f.away]
   const morale=preparation?.morale??[0,0]
   const fatigue=preparation?.fatigue??[0,0]
+  const survival=options.survivalPolicy==='survival-race-v1'?preparation?.survival:undefined
   const plans=modern?ids.map((id,i)=>{
     const explicit=prepared?.teams[id]?.plan
     const plan=startingPlan(id,explicit)
@@ -197,6 +198,7 @@ export function playMatch(f: Fixture, clubs: Record<string, Club>, seed: number,
   }):undefined
   if(plans){
     for(const i of [0,1])base[i]*=refined?preparationMultiplier(morale[i],fatigue[i]):1+morale[i]/1000
+    if(survival)for(const i of [0,1])base[i]*=1+survival[i]
     if(prepared){
       const teams={...prepared.teams}
       for(const [i,id] of ids.entries())teams[id]={plan:plans[i],roster:teams[id]?.roster??[]}
@@ -248,7 +250,7 @@ export function playMatch(f: Fixture, clubs: Record<string, Club>, seed: number,
     const sheets=automatic?plans:plans.map(({tactics,switchAt,late,formation,grid})=>({
       tactics,...switchAt&&late?{switchAt,late}:{},...formation?{formation}:{},...grid?{grid}:{}
     }))
-    result.kickoff={morale,plans:sheets,rates:[h,a],...(refined?{fatigue}:{}),...(refined&&score.regulation?{extraRates:(exposure?.extra??[h,a]) as [number,number]}:{})}
+    result.kickoff={morale,...(survival?{survival}:{}),plans:sheets,rates:[h,a],...(refined?{fatigue}:{}),...(refined&&score.regulation?{extraRates:(exposure?.extra??[h,a]) as [number,number]}:{})}
   }
   if (detailed || players) {
     const total=refined&&score.regulation?[h+(result.kickoff?.extraRates?.[0]??h)*extraFactor(f),a+(result.kickoff?.extraRates?.[1]??a)*extraFactor(f)]:[h,a]

@@ -111,8 +111,8 @@ export function ClubMatchCentre({fixture:f,edition,state,close,edit,regenerate,p
           {tab==='Overview'&&f.kickoff&&<section className="px-3 pt-3 text-xs">
             <strong>Kickoff tactics and morale{rivalry?established?.kind==='regional-derby'?' · Regional derby':' · Rivalry':derbyCity&&state?.options.rivalryPolicy?' · Local derby':''}</strong>
             <div className="grid grid-cols-2 gap-2">{[f.home,f.away].map((id,i)=>{
-              const t=f.kickoff!.plans[i].tactics??{},m=f.kickoff!.morale[i],fatigue=f.kickoff!.fatigue?.[i]
-              return <p key={id}><ClubLink club={edition.clubs[id]} crest={false}/> · {styleName(t)} · Morale {m>=.05?'+':''}{m.toFixed(1)}{fatigue!==undefined&&<> · Congestion {(100*fatigue).toFixed(1)}%</>}</p>
+              const t=f.kickoff!.plans[i].tactics??{},m=f.kickoff!.morale[i],fatigue=f.kickoff!.fatigue?.[i],survival=f.kickoff!.survival?.[i]
+              return <p key={id}><ClubLink club={edition.clubs[id]} crest={false}/> · {styleName(t)} · Morale {m>=.05?'+':''}{m.toFixed(1)}{fatigue!==undefined&&<> · Congestion {(100*fatigue).toFixed(1)}%</>}{!!survival&&<> · Survival motivation +{100*survival}%</>}</p>
             })}</div>
             <p>Morale ranges from −30 to +30. Recent results against expectations affect confidence.</p>
           </section>}

@@ -96,7 +96,8 @@ export function versionFor(options: Options) {
   check(options.registryPolicy===undefined||['registry-v1','registry-v2'].includes(options.registryPolicy)&&options.domesticVersion===defaultDomesticVersion,'Invalid competition registry policy')
   check(options.geographyPolicy===undefined||['geography-v1','geography-v2'].includes(options.geographyPolicy)&&options.domesticPolicy==='selective-v9','Invalid geography policy')
   check(options.rivalryPolicy===undefined||['city-derby-v1','city-derby-v2'].includes(options.rivalryPolicy)&&usesMatchDynamics(options.scoringPolicy),'Invalid city derby policy')
-  const suffix=[options.russianCupDraw,options.geographyPolicy,options.rivalryPolicy,options.globalPolicy,options.russiaAccess,options.scoringPolicy,options.domesticPolicy,options.reservePolicy,options.uefaPolicy,options.qualificationPolicy,options.substitutionPolicy,options.eligibilityPolicy,formationPolicy,options.suspensionPolicy,options.registryPolicy].filter(Boolean).map(s=>'-'+s).join('')
+  check(options.survivalPolicy===undefined||options.survivalPolicy==='survival-race-v1'&&usesMatchDynamics(options.scoringPolicy),'Invalid survival race policy')
+  const suffix=[options.survivalPolicy,options.russianCupDraw,options.geographyPolicy,options.rivalryPolicy,options.globalPolicy,options.russiaAccess,options.scoringPolicy,options.domesticPolicy,options.reservePolicy,options.uefaPolicy,options.qualificationPolicy,options.substitutionPolicy,options.eligibilityPolicy,formationPolicy,options.suspensionPolicy,options.registryPolicy].filter(Boolean).map(s=>'-'+s).join('')
   if(options.substitutionPolicy)check(options.domesticVersion===defaultDomesticVersion&&options.realRosters!==undefined&&options.naturalPositions===true,'Substitution policy requires strict real rosters')
   if(options.realRosters!==undefined){
     check(options.domesticVersion===defaultDomesticVersion,'Real rosters require the current domestic engine')

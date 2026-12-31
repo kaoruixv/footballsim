@@ -141,8 +141,10 @@ try{
   const preview=saves.create('Roster upgrade',start,packs.filter(p=>p.competition==='ENG.1'),
     {'ENG.1':'background'},1404,saves.currentEloPolicy,undefined,undefined,experimental)
   assert.equal(preview.rivalryPolicy,'city-derby-v2')
+  assert.equal(preview.survivalPolicy,'survival-race-v1')
   const begun=saves.change(preview,{type:'begin',realRosters:{}})
   assert.equal(begun.snapshot.simulation.state.options.rivalryPolicy,'city-derby-v2')
+  assert.equal(begun.snapshot.simulation.state.options.survivalPolicy,'survival-race-v1')
   const teamOnly=saves.change(begun,command)
   const snapshot=t=>t.snapshot.simulation.state
   const upgraded=saves.change(teamOnly,{type:'level',competition:'ENG.1',level:'detailed',rosters})
@@ -274,3 +276,5 @@ try{
   clubEngine.validate(JSON.parse(JSON.stringify(done)),'2026-01-01',playoffSettings)
   console.log('PASS · automatic/managed, real XI, fallback, tactics, morale, split/reload, edits, suspension scope and cutoffs',fixtures.length)
 }finally{await server.close()}
+
+if(!process.argv.includes('--experimental'))await import('./clubSurvivalRace.mjs')

@@ -17,7 +17,7 @@ export type Coaching={
   // predates chronological replay. Absent on historic snapshots.
   chronologicalFrom?:number
 }
-export type Preparation={teamOnly?:boolean;morale?:[number,number];fatigue?:[number,number];workshopPolicy?:1|2;extended?:boolean;adaptive?:boolean;naturalOnly?:boolean;teams:Record<string,ClubPlan>;day:number;days?:Record<string,number>;forms:Record<string,Form>;legacyFormation?:boolean;realRosters?:RealRosters}
+export type Preparation={teamOnly?:boolean;survival?:[number,number];morale?:[number,number];fatigue?:[number,number];workshopPolicy?:1|2;extended?:boolean;adaptive?:boolean;naturalOnly?:boolean;teams:Record<string,ClubPlan>;day:number;days?:Record<string,number>;forms:Record<string,Form>;legacyFormation?:boolean;realRosters?:RealRosters}
 export function referencePlayers(club:string,data?:{gameDatabase?:{players:{id:string;player:string;positions:string}[]};
   seniorRegistrations?:{players:{player:string}[]}}):ActivePlayer[]{
   const game=data?.gameDatabase?.players

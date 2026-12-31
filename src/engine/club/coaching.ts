@@ -1,3 +1,4 @@
+import {survivalLedger} from './survival'
 import {calendarOrigin} from './calendarOrigin'
 import {activateResults,compareResults,isRealised} from '../temporal'
 import {compactFixture,shouldCompact} from './lightweight'
@@ -81,7 +82,7 @@ export function managedProjection(input:Inputs,previous:State|undefined,build:Bu
   })
   const cached=prediction??new Map<string,Fixture>()
   const canReuse=modern&&!input.options.coaching&&!windows.length
-  type Replay={index:number;signature:string;homePrior?:string;awayPrior?:string}
+  type Replay={index:number;signature:string;homePrior?:string;awayPrior?:string;leaguePrior?:string}
   let prior=new Map<string,Replay>()
   const emptyPlans={}
   for(let pass=0;pass<128;pass++){
@@ -127,22 +128,27 @@ export function managedProjection(input:Inputs,previous:State|undefined,build:Bu
     const replay=new Map<string,Replay>()
     const last=new Map<string,string>()
     const changed=new Set<string>()
+    const leagueLast=new Map<string,string>(),changedLeagues=new Set<string>()
     let stable=keys.length===prior.size
     for(const [i,{args}] of ordered.entries()){
       const [f,clubs,,key,,detailed,first,fixed]=args
       const signature=JSON.stringify([f,first?.score,fixed,detailed,strength(clubs[f.home]),strength(clubs[f.away])])
       const before=prior.get(key)
       const homePrior=last.get(f.home),awayPrior=last.get(f.away)
+      const league=input.options.survivalPolicy&&f.stage==='league'?key.split('/',2).join('/'):undefined
+      const leaguePrior=league?leagueLast.get(league):undefined
       const same=before?.signature===signature
       if(!same||before.index!==i)stable=false
       if(canReuse&&same&&before.homePrior===homePrior&&before.awayPrior===awayPrior&&
-        !changed.has(f.home)&&!changed.has(f.away)){
+        !changed.has(f.home)&&!changed.has(f.away)&&(!league||!changedLeagues.has(league)&&before.leaguePrior===leaguePrior)){
         ordered[i].settled=cached.get(key)
       }else{
+        if(league)changedLeagues.add(league)
         changed.add(f.home)
         changed.add(f.away)
       }
-      replay.set(key,{index:i,signature,homePrior,awayPrior})
+      replay.set(key,{index:i,signature,homePrior,awayPrior,leaguePrior})
+      if(league)leagueLast.set(league,key)
       last.set(f.home,key)
       last.set(f.away,key)
     }
@@ -173,7 +179,7 @@ export function managedProjection(input:Inputs,previous:State|undefined,build:Bu
     prior=replay
     // Rebuild availability, suspensions and morale even for reused reports.
     cached.clear()
-    resolveGames(input,pending,keys,cached,coach,opening,recorded,report,legacyKeys)
+    resolveGames(input,pending,keys,cached,coach,opening,recorded,report,legacyKeys,next.editions)
   }
   throw new Error('Club player replay did not converge')
 }
@@ -213,7 +219,7 @@ export function playLeagueFixtures(state:State,edition:Edition,fixtures:Fixture[
   for(const f of fixtures)add(edition,f)
   const results=new Map<string,Fixture>()
   resolveGames(state,pending,[...pending.keys()].sort(byDate(pending)),results,
-    {teams:{},log:{},enabled:false},opening)
+    {teams:{},log:{},enabled:false},opening,undefined,undefined,undefined,state.editions)
   return results
 }
 
@@ -227,7 +233,7 @@ function afterResult(last:Confidence|undefined,day:number,id:string,f:Fixture,ex
 }
 
 function resolveGames(input:Inputs,pending:Map<string,Entry>,keys:string[],cached:Map<string,Fixture>,
-  coach:Coaching,opening:ReturnType<typeof openingGames>|undefined,recorded?:Map<string,number>,report?:ReportProgress,legacyKeys?:Set<string>){
+  coach:Coaching,opening:ReturnType<typeof openingGames>|undefined,recorded?:Map<string,number>,report?:ReportProgress,legacyKeys?:Set<string>,editions?:Edition[]){
     const modern=usesMatchDynamics(input.options.scoringPolicy)
     const refined=input.options.scoringPolicy===experimentalScoringPolicy
     const recent=new Map<string,{day:number;duration:number}[]>()
@@ -258,6 +264,7 @@ function resolveGames(input:Inputs,pending:Map<string,Entry>,keys:string[],cache
       }
       return {book,morale:moraleAt(prior,day),fatigue:Math.min(.045,fatigue)}
     }
+    const survival=input.options.survivalPolicy&&editions?survivalLedger(input,editions,(key,f)=>pending.has(key)?cached.get(key)?.score:f.score,recorded):undefined
     const forms:Record<string,Form>=Object.create(null)
     const days:Record<string,number>=Object.create(null)
     const latest=new Map<string,number>()
@@ -302,7 +309,7 @@ function resolveGames(input:Inputs,pending:Map<string,Entry>,keys:string[],cache
       const named=options.realRosters!==undefined||Object.values(teams).some(t=>t.roster.length>0)
       const compact=modern&&shouldCompact(input,key,f)
       const played=settled??playMatch(f,clubs,seed,key,options,compact?false:detailed,first,fixed,{teams,forms,day,days,
-        ...modern?{morale,...(refined?{fatigue}:{}),teamOnly:!named||input.options.teamLevelResults?.[key]===1}:{},
+        ...modern?{morale,survival:survival?.(f,key),...(refined?{fatigue}:{}),teamOnly:!named||input.options.teamLevelResults?.[key]===1}:{},
         legacyFormation:!modern&&oldFormation[key]!==1&&(!modernFormation||Object.hasOwn(old,key))},compact)
       const result=compact?compactFixture(played,key):played
       cached.set(key,result)
