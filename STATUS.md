@@ -1,5 +1,11 @@
 # Current project status (short handoff)
 
+## 1.6.1 UEFA-only geographic allocation · 2026-12-31
+
+- Payload `de56b52e` on `codex/161-depth-east` pins geography-v2 for new current-Elo saves (old geography-v1/unflagged saves unchanged). Fixed territory movement for Germany before reform, Serbia when activated, and known anchor-specific affiliations in BIH/BUL/SVK/SVN; unknown entrants explicitly provisional. Flexible PFL Ukrainian redraw and geographically sensible Turkish T4 feeder recycling; Turkish T3 drawn groups and all non-UEFA allocation rules unchanged.
+- Exact-ID source manifests: 305 Serbian staged club territories incl. 46 distinct upper IDs; 169 UKR/TUR localities, 166 travel anchors (three displaced UKR travel holds); seven additional UEFA association territorial-rule reviews (412 Jan/266 Jul dated regional IDs, 340 upper affiliation observations unresolved). Added location evidence to 166 existing profiles only; 3,428/4,561 UEFA profiles have location evidence, 1,133 missing; 1,446 allocation areas/points/affiliations. Serbia/Greece activation and other July holds below remain open; no licence or dated membership inferred.
+- PASS both-anchor v1 and v2 geographic regression including Munich→Bayern, fixed Serbian/Slovenian paths, Turkish feeder slot exchange and real German/Slovenian rollovers; East161, combined save integration, profiles, domestic regional/federation followup, domestic expansion, production build and public package. Logs `/tmp/fs161-geo/`. Browser QA not rerun; no deployment or main merge.
+
 ## 1.6.1 Eastern European depth activation · 2026-12-31
 
 - Verified payload `bcf7c796` on `codex/161-depth-east`, from latest locally verified 1.6.0 baseline `cf74d881` (no local 1.6.1 baseline ref available). Added Ukraine T3 (January 10+11 / July 9+10) and Turkey T3 (17+19 / 18+18) with dated exclusions, promotion/playoff rules, stable identities and 87 additive profiles. No fabricated opening results; January standings await source results. Catalogue 564/490 playable competitions.
