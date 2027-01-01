@@ -289,6 +289,27 @@ try{
   git('commit','-qam','change passing browser test');
   assert.match(run(['--full'],1),/2\/3 passed · 2 reused/);
   run(['--verify','--full'],1);
+  // A legacy-upgrade CI-only test repair can retain a complete local
+  // receipt, even after the verified parent has been pushed to main.
+  write('package.json',JSON.stringify({version:'1.6.1',scripts:{'test:upgrade':'node scripts/nationalUpgrade.mjs'}}));
+  write('scripts/qaPlan.mjs',two);
+  mkdirSync(join(cwd,'.github/workflows'),{recursive:true});
+  write('.github/workflows/deploy.yml','steps:\n - run: npm run test:upgrade -- legacy\n');
+  write('scripts/nationalUpgrade.mjs','// legacy upgrade previous assertion');
+  git('add','.');git('commit','-qm','legacy upgrade CI fixture');
+  assert.match(run(['--full']),/2\/2 passed · 0 reused/);
+  git('update-ref','refs/remotes/origin/main','HEAD');
+  write('scripts/nationalUpgrade.mjs','// corrected CI-only historical draw expectation');
+  git('commit','-qam','CI-only legacy upgrade correction');
+  assert.match(run(['--full']),/2\/2 passed · 2 reused/);
+  run(['--verify','--full']);
+  // If the upgrade test is also part of the local registry, rerun all.
+  write('scripts/qaPlan.mjs',`export const plan=[['build','node','build.mjs'],['upgrade','npm','run','test:upgrade']];`);
+  git('commit','-qam','upgrade now local');
+  assert.match(run(['--full']),/2\/2 passed · 0 reused/);
+  write('scripts/nationalUpgrade.mjs','// changed locally registered upgrade');
+  git('commit','-qam','upgrade local correction');
+  assert.match(run(['--full']),/2\/2 passed · 0 reused/);
   console.log('PASS dependency reuse across rebuilt artifacts, and rejection of changed engine, manifest, and test inputs');
   console.log('PASS actual scoped runner, known failure escalation, full verification and baseline invalidation');
   console.log('PASS worktree locking, interruption, retry, rebuild, policy-only reuse, invalidation, permission stop and deployment guards');

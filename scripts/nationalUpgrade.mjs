@@ -49,11 +49,22 @@ try {
     validateTimeline(JSON.parse(JSON.stringify(second)));
     assert.deepEqual(result,second.activeTournament);
     assert.equal(result.status,'FINISHED');
-    assert.equal(result.useRecordedFinals,false);
-    assert.doesNotMatch(result.finalsDrawMethodLabel,/Historical finals|Historical knockout/i);
+    // Historical qualifying starts now default to historical later draws.
+    // This applies only to future fixtures: every already-played legacy
+    // qualifier must survive the upgrade below. Explicit opt-outs still
+    // select a fresh draw and must survive JSON round trips.
+    assert.equal(result.useRecordedFinals,true);
+    assert.match(result.finalsDrawMethodLabel,/Historical finals|Historical knockout/i);
+    const optedOut={...restored,activeTournament:{...restored.activeTournament,pendingHistoricalFinals:false}};
+    const seeded=newCommands.applyFixture(JSON.parse(JSON.stringify(optedOut)),{mode:'instant'}).state;
+    validateTimeline(JSON.parse(JSON.stringify(seeded)));
+    assert.equal(seeded.activeTournament.status,'FINISHED');
+    assert.equal(seeded.activeTournament.useRecordedFinals,false);
+    assert.doesNotMatch(seeded.activeTournament.finalsDrawMethodLabel,/Historical finals|Historical knockout/i);
+    for(const match of playedQualifiers)verifyResult(seeded.activeTournament,match);
     for(const match of playedQualifiers)
       verifyResult(result,match);
-    console.log(year+' standalone legacy qualifiers: '+playedQualifiers.length+' existing results retained, current finals policy applied.');
+    console.log(year+' standalone legacy qualifiers: '+playedQualifiers.length+' existing results retained, historical default and explicit seeded opt-out verified.');
   }
 
   const legacy=oldCtx.startTimeline(()=>oldWorld.createCustomYearState(2024),124);

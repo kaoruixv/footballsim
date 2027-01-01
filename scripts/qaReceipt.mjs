@@ -141,7 +141,7 @@ function policyOnlyReduction(previous,current,name){
   }catch{return false;}
 }
 
-// A full local receipt can survive a CI-only completed-edition audit fix
+// A full local receipt can survive an isolated CI-only audit or legacy-upgrade test fix
 // after its exact candidate was pushed to main but Pages failed. The complete
 // local command registry and all app/test inputs for that registry are still
 // identical; CI will independently execute the corrected audit on the new SHA.
@@ -151,7 +151,6 @@ function ciOnlyFullCorrection(previous,current){
   const {candidate:before,tree:oldTree,releaseScope:oldScope,...oldConfig}=previous.identity??{};
   const {candidate:after,tree:newTree,releaseScope:newScope,...newConfig}=current.identity??{};
   if(!same(oldConfig,newConfig)||!Array.isArray(oldConfig.plan)||
-     oldConfig.plan.some(row=>row.some(arg=>typeof arg==='string'&&(arg.includes('auditInputs.mjs')||arg.includes('test:editions'))))||
      !/^[0-9a-f]{40}$/.test(before??'')||!/^[0-9a-f]{40}$/.test(after??''))return false;
   // A failed publish's head may now be origin/main. Never allow an unrelated
   // baseline change; a still-unmoved baseline is equally safe for full QA.
@@ -161,8 +160,22 @@ function ciOnlyFullCorrection(previous,current){
        git('rev-parse',before+'^{tree}')!==oldTree||git('rev-parse',after+'^{tree}')!==newTree||
        git('rev-parse','HEAD')!==after)return false;
     const changed=git('diff','--no-renames','--name-only','-z',before,after).split('\0').filter(Boolean);
-    const allowed=new Set(['scripts/auditInputs.mjs','scripts/qaReceipt.mjs','scripts/qaRunnerTest.mjs','TESTING.md','STATUS.md']);
-    return changed.includes('scripts/auditInputs.mjs')&&changed.every(path=>allowed.has(path));
+    const common=['scripts/qaReceipt.mjs','scripts/qaRunnerTest.mjs','TESTING.md','STATUS.md'];
+    const cases=[['scripts/auditInputs.mjs','test:editions'],['scripts/nationalUpgrade.mjs','test:upgrade']];
+    return cases.some(([test,npmTask])=>{
+      const allowed=new Set([test,...common]);
+      if(!changed.includes(test)||!changed.every(path=>allowed.has(path))||
+         oldConfig.plan.some(row=>row.some(arg=>typeof arg==='string'&&(arg.includes(test.split('/').at(-1))||arg.includes(npmTask)))))return false;
+      if(test==='scripts/nationalUpgrade.mjs'){
+        // Confirm the CI-only command remains registered in the unchanged
+        // package/workflow; no local gate or other npm script may invoke it.
+        const scripts=JSON.parse(git('show',after+':package.json')).scripts??{};
+        if(scripts[npmTask]!=='node '+test||
+           Object.entries(scripts).some(([key,cmd])=>key!==npmTask&&(cmd.includes(test)||cmd.includes(npmTask)))||
+           !git('show',after+':.github/workflows/deploy.yml').includes('npm run test:upgrade --'))return false;
+      }
+      return true;
+    });
   }catch{return false;}
 }
 

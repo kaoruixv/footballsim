@@ -1,5 +1,11 @@
 # Current project status (short handoff)
 
+## 1.6.1 Pages legacy-upgrade CI repair · 2027-01-02
+
+- Host [full receipt](../qa-club-elo-table/browser-4nggQh/receipt.json) for `76c36d9c`: **167/167 PASS**, eight reused. Owner pushed to main; GitHub Pages workflow 53215515691 failed in build job 164793907609, `nationalUpgrade.mjs:52` (old seeded-finals assertion). All 16 full national season shards and club-season passed; subsequent build steps and Pages publication did not run.
+- CI-only test correction verifies historical defaults for unplayed finals and explicit seeded opt-outs, preserving legacy played scores/reports, deterministic continuation and existing validation. PASS exact public 0.8.3 archive (dbb5accd), both anchors, managed EURO/Workshop replay; receipt, impact and runner regressions. Dist hash matches complete local receipt exactly. No runtime changes. Narrow CI-only full receipt carryover checks unchanged artifact, registry, configuration, direct parent, CI invocation and absent local upgrade gate.
+- Next: owner may rerun guarded `bash scripts/clubIntegratedBrowserQa.sh --full --parallel=3 --deploy` in this worktree; all 167 local passes eligible for reuse if identity/artifact unchanged. GitHub CI must execute corrected legacy compatibility test and remaining gates before Pages publication. No push/deployment by this session.
+
 ## 1.6.1 international draw test correction · 2027-01-02
 
 - Prior host [receipt](../qa-club-elo-table/browser-jkQP4L/receipt.json) on `e0f3ca8f`: seven of eight affected checks passed, with only international-browser failing in drawChoiceBrowser (early historical finals checkbox now intentionally present). Updated the browser test to exercise early defaults, explicit opt-outs, persistence, historical vs seeded paths and finals without changing runtime code.
