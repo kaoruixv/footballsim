@@ -1,0 +1,104 @@
+{
+  "scope": "Missing club locality evidence only; no temporary/shared stadium inference, membership, venue tenure or licence claims.",
+  "clubs": {
+    "07de8f9fd247697cfcc4": {
+      "association": "GER",
+      "city": "Kaiserslautern",
+      "source": "https://www.bundesliga.com/en/2bundesliga/clubs/1-fc-kaiserslautern",
+      "basis": "Official league club profile lists postal city Kaiserslautern."
+    },
+    "113e0b3bbb1a494b8bb5": {
+      "association": "GER",
+      "city": "Heidenheim an der Brenz",
+      "source": "https://www.bundesliga.com/en/2bundesliga/clubs/1-fc-heidenheim-1846",
+      "basis": "Official league club profile lists postal city Heidenheim (89522)."
+    },
+    "17a0b545941b004a675d": {
+      "association": "SCO",
+      "city": "Dundee",
+      "source": "https://shop.dundeeunitedfc.co.uk/customer-service/contact",
+      "basis": "Official Dundee United Football Club contact page lists Dundee (DD3 7JW)."
+    },
+    "3544d425cab37bf50ea3": {
+      "association": "ESP",
+      "city": "Valladolid",
+      "source": "https://www.realvalladolid.es/aviso-legal-condiciones-app",
+      "basis": "Official club legal notice identifies registered locality Valladolid (47014)."
+    },
+    "4345e4932bf9e2d2a33c": {
+      "association": "GER",
+      "city": "Magdeburg",
+      "source": "https://www.bundesliga.com/en/2bundesliga/clubs/1-fc-magdeburg",
+      "basis": "Official league club profile lists postal city Magdeburg (39114)."
+    },
+    "4ba15ccc1fb9f66f6de6": {
+      "association": "GER",
+      "city": "Köln",
+      "source": "https://www.bundesliga.com/en/bundesliga/clubs/1-fc-koeln/table",
+      "basis": "Official league club profile lists postal city Köln (50937)."
+    },
+    "4ee8d52450a8fc8ab0e6": {
+      "association": "FRA",
+      "city": "Monaco",
+      "source": "https://billetterie.asmonaco.com/fr/conditions-generales-de-vente",
+      "basis": "Official club conditions identify AS Monaco Football Club registered seat in Monaco; the association remains FRA."
+    },
+    "582f5a7583b8d9d8f0b0": {
+      "association": "BEL",
+      "city": "La Louvière",
+      "source": "https://www.raal.be/conditions-generales-de-vente/",
+      "basis": "Official club sale conditions identify registered locality La Louvière (7110)."
+    },
+    "594ac87a270bf613de2a": {
+      "association": "GER",
+      "city": "Nürnberg",
+      "source": "https://www.bundesliga.com/en/2bundesliga/clubs/1-fc-nuernberg",
+      "basis": "Official league club profile lists postal city Nürnberg (90480)."
+    },
+    "7d9f3e3e4e939ee9c090": {
+      "association": "ESP",
+      "city": "Oviedo",
+      "source": "https://www.realoviedo.es/nota-legal",
+      "basis": "Official club legal notice identifies registered locality Oviedo, Principado de Asturias (33013).",
+      "region": "Asturias"
+    },
+    "9674cc525d64724f09cf": {
+      "association": "ITA",
+      "city": "Cesena",
+      "source": "https://www.cesenafc.com/it/privacy-policy",
+      "basis": "Official club privacy policy identifies the registered seat as Cesena."
+    },
+    "c3f74915f5026b4ac007": {
+      "association": "GER",
+      "city": "Mainz",
+      "source": "https://www.bundesliga.com/en/bundesliga/clubs/1-fsv-mainz-05",
+      "basis": "Official league club profile lists postal city Mainz (55124)."
+    },
+    "cab2e7f401ffd83047b1": {
+      "association": "GER",
+      "city": "Berlin",
+      "source": "https://www.bundesliga.com/en/bundesliga/clubs/1-fc-union-berlin",
+      "basis": "Official league club profile lists postal city Berlin (12555)."
+    },
+    "caeec4f670606fbedc86": {
+      "association": "ESP",
+      "city": "Leganés",
+      "source": "https://www.cdleganes.com/public/Attachment/2026/2/informeauditoracdleganes2024_2025definitivo.pdf#page=16",
+      "basis": "Official club audited FY2024/25 accounts give registered locality Leganés (Madrid).",
+      "region": "Community of Madrid"
+    },
+    "f37e2b7b53f8a3eb4425": {
+      "association": "ESP",
+      "city": "Sabadell",
+      "source": "https://www.cesabadellfc.com/contacte/",
+      "basis": "Official club contact page identifies registered locality Sabadell (08206)."
+    },
+    "ff706ff5c07d79f72084": {
+      "association": "ESP",
+      "city": "Ceuta",
+      "source": "https://iaas-public-front-pro.laliga.com/en-US/news/bienvenidos-a-laliga-hypermotion-ad-ceuta-fc",
+      "basis": "The official league identifies AD Ceuta FC as the team from Ceuta, the autonomous city.",
+      "region": "Ceuta"
+    }
+  }
+}

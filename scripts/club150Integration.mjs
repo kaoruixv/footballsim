@@ -28,7 +28,7 @@ try{
     const next=changeCombined(opened,{type:'advance',through:'2027-06-30'},p=>progress.push(p))
     const state=next.snapshot.simulation.state
     assert.equal(state.options.eloPolicy,'half-year-v9')
-    assert.equal(state.options.geographyPolicy,'geography-v1')
+    assert.equal(state.options.geographyPolicy,'geography-v2')
     assert.equal(state.options.reservePolicy,'reserves-v2')
     assert.equal(state.options.chaos,25)
     for(const code of ['KSA.1','KSA.2','BRA.1','BRA.2','AFC.elite','CONM.lib'])

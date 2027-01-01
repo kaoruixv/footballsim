@@ -52,7 +52,7 @@ try{
  const {Crest,bundledCrest}=await server.ssrLoadModule('/src/club/Crest.tsx');
  const {DivisionArtwork}=await server.ssrLoadModule('/src/club/Selection.tsx');
  const html=(C,props)=>renderToStaticMarkup(React.createElement(C,props));
- for(const [start,count] of [['2026-01-01',525],['2026-07-01',486]]){
+ for(const [start,count] of [['2026-01-01',537],['2026-07-01',492]]){
   const base=JSON.parse(readFileSync('club-data/c0-18/'+start+'/index.json'));
   const codes=[...base.competitions,...generatedEntries(start,true)].map(e=>e.competition);
   assert.equal(codes.filter(code=>Object.hasOwn(logos,code)).length,count);

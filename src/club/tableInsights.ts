@@ -423,7 +423,7 @@ export function tableMarks(e:Edition,pack:Pack|undefined,packs:Pack[],history:Se
         // routes depend on the actual draw or champion, not a fixed rank cutoff.
         const end={runners:2,regionalTie:1,bestEight:6,cross:5,national:11,
           scotland:1,poland:2,swiss:3,hungary:1,latvia:2,portugal:4,
-          dutch:0,moldova:2,estonia:2,champions:0,bulgaria:0,groupFinal:3,afcGroupRunners:2,afcSaudi:2}[route.combined]
+          dutch:0,moldova:2,estonia:2,champions:0,bulgaria:0,groupFinal:3,afcGroupRunners:2,afcSaudi:2,ukraine:2}[route.combined]
         // Serie C seeds enter later rounds. A bye is still a live place.
         const seeded=route.combined==='national'&&outcomes.size>0&&i<10
         if(seeded||i<end&&!outcomes.size)put(club,{label:'Pl',title:seeded?'Promotion playoff':'Regional playoff comparison',kind:'promotion',provisional:!seeded})
@@ -488,6 +488,10 @@ export function tableMarks(e:Edition,pack:Pack|undefined,packs:Pack[],history:Se
   if(/^ITA\.3\./.test(e.competition)){down=1;playouts=4}
   if(/^ALB\.3\./.test(e.competition)){down=1;playouts=1}
   if(/^ENG\.[67]\./.test(e.competition)){down=4;playouts=0}
+  if(e.competition==='UKR.2'&&regionalFeeders.length===2&&regionalFeeders.every(code=>rules[code].promotion?.combined==='ukraine')){down=2;playouts=2}
+  if(e.competition==='TUR.3.red'||e.competition==='TUR.3.white'){
+    down=year===2025?(e.competition.endsWith('.red')?2:4):3
+  }
   // Oberliga admissions before the transition assume a balanced regional
   // exchange. Actual incoming clubs can move the cutoff (see oberliga.ts).
   if(regionalliga.includes(e.competition)&&!regulation?.feederEntrants&&

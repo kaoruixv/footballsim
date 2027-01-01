@@ -16,7 +16,7 @@ try {
     const all=[...competitions,...generatedEntries(start,true)];
     assert.equal(new Set(all.map(e=>e.competition)).size,all.length,'Unique catalogue IDs');
     assert.deepEqual(all.filter(e=>isGlobal(e.competition)).map(e=>e.competition).sort(),[...Object.keys(cups),'FIFA.ic','FIFA.cwc'].sort());
-    assert.equal(all.filter(e=>isExpansionLeague(e.competition,start)).length,start==='2026-01-01'?240:230);
+    assert.equal(all.filter(e=>isExpansionLeague(e.competition,start)).length,start==='2026-01-01'?254:238);
     assert.equal(all.filter(combinedCompetition).length,all.length);
     const active=all.filter(e=>hasFormat(e.competition,start));
     assert.equal(active.length,all.length);
@@ -42,12 +42,14 @@ try {
       for(const code of Object.keys(cups))assert(!loaded[code],code+' must be opt-in');
       for(const field of active.filter(e=>/^RUS\.[345]\./.test(e.competition)))assert.equal(loaded[field.competition],'database-only',field.competition)
       if(start==='2026-07-01')for(const code of ['SUI.3','SUI.4.1','SUI.4.2','SUI.4.3','CRO.3','NIR.3','CZE.3.a','CZE.3.b','CZE.3.msfl','CZE.4.a','CZE.4.b','CZE.4.c','CZE.4.d','CZE.4.e','CZE.4.f','MDA.3','SVK.3.zapad','SVK.3.stred','SVK.3.vychod'])assert.equal(loaded[code],'database-only',code);
+      for(const code of ['TUR.3.red','TUR.3.white'])assert.equal(loaded[code],'database-only',code)
+      for(const code of ['UKR.3.a','UKR.3.b'])assert.equal(loaded[code],'database-only',code)
       // Western reviewed expansions belong to the underlying UEFA pyramids.
       // The Netherlands' mandatory regional links require T4 tables; other
       // additional divisions remain database-only on a UEFA-only launch.
       for(const entry of active.filter(e=>western(e)&&isExpansionLeague(e.competition,start)))
         assert.equal(loaded[entry.competition],entry.competition.startsWith('NED.4.')?'background':'database-only',entry.competition+' UEFA linked level');
-      for(const entry of active.filter(e=>isExpansionLeague(e.competition,start)&&!western(e)&&!e.competition.startsWith('SRB.3.')&&!e.competition.startsWith('GRE.3.')&&!e.competition.startsWith('SUI.')&&!e.competition.startsWith('RUS.')&&!['CRO.3','NIR.3','CZE.3.a','CZE.3.b','CZE.3.msfl','CZE.4.a','CZE.4.b','CZE.4.c','CZE.4.d','CZE.4.e','CZE.4.f','MDA.3','SVK.3.zapad','SVK.3.stred','SVK.3.vychod'].includes(e.competition)))assert(!loaded[entry.competition],entry.competition+' must be opt-in');
+      for(const entry of active.filter(e=>isExpansionLeague(e.competition,start)&&!western(e)&&!/^(TUR|UKR)\.3\./.test(e.competition)&&!e.competition.startsWith('SRB.3.')&&!e.competition.startsWith('GRE.3.')&&!e.competition.startsWith('SUI.')&&!e.competition.startsWith('RUS.')&&!['CRO.3','NIR.3','CZE.3.a','CZE.3.b','CZE.3.msfl','CZE.4.a','CZE.4.b','CZE.4.c','CZE.4.d','CZE.4.e','CZE.4.f','MDA.3','SVK.3.zapad','SVK.3.stred','SVK.3.vychod'].includes(e.competition)))assert(!loaded[entry.competition],entry.competition+' must be opt-in');
       assert(!loaded['FIFA.ic']&&!loaded['FIFA.cwc'],'FIFA competitions are opt-in');
       assert(!loaded['RUS.Cup'],'Russian Cup auto-loads only with the opt-in or explicit selection');
       assert.equal(loaded[code],'detailed');

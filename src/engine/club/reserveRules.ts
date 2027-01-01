@@ -8,7 +8,7 @@ import type { Calendar } from './calendar'
 // federation-specific exchanges remain authoritative).
 const ceilings:Record<string,number> = {
   GER:3, ESP:2, ITA:2, POR:2, AUT:2, BEL:2, NED:2, CZE:2,
-  FRA:4, BUL:2, CRO:2, GRE:2, SUI:3, POL:2, GEO:2, EST:2, FIN:2, LTU:2, FRO:2,
+  FRA:4, BUL:2, CRO:2, GRE:2, SUI:3, POL:2, GEO:2, EST:2, FIN:2, LTU:2, FRO:2, UKR:2,
 }
 // Season is the source edition, not the save date. The German, Dutch,
 // Greek and Kazakh exchanges have dedicated handlers. See R4-RESERVES.md.
@@ -152,6 +152,17 @@ export function reserveOwner(cal:Calendar,id:string) {
     if(!club)return
     const record=reserveIdentity(id)
     if(record&&record.association!==club.association)return
+    // The established Jan/July packs carry different source IDs for the
+    // Oleksandriya senior. Choose the actual loaded senior, not a name
+    // match or a replacement ID, when the newly activated II side appears.
+    if(!explicit&&id==='7b3d6e33f193e1e02a6c'&&club.association==='UKR'){
+      const aliases=['1b57248f50246b7cc502','6c0c2d5ea077135ef528']
+      const available=aliases.filter(id=>cal.clubs[id]?.association==='UKR')
+      const loaded=available.filter(id=>cal.input.packs.some(p=>p.tier!==null&&Object.hasOwn(p.clubs,id)))
+      if(loaded.length===1)return loaded[0]
+      if(available.length===1)return available[0]
+      return undefined
+    }
     const owner=explicit??record?.parent
     if(owner){
       const candidate=cal.clubs[owner]

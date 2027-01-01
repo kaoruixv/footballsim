@@ -1,7 +1,8 @@
 import {realisedScore} from './realised'
 import {fixtureScorers} from '../engine/club/lightweight'
 import {styleName} from '../engine/club/styles'
-import {isRivalry} from '../engine/club/confidence'
+import {isRivalry,namedRivalry} from '../engine/club/confidence'
+import {localDerby} from '../engine/club/locality'
 import {useMemo,useRef,useState} from 'react';
 import {X,Play} from 'lucide-react';
 import {Modal} from '../components/Modal';
@@ -80,6 +81,10 @@ export function ClubMatchCentre({fixture:f,edition,state,close,edit,regenerate,p
   const events=useMemo(()=>match?playbackEvents(match,incidents):[],[match,incidents]);
   const year=Number(f.date?.slice(0,4)??edition.season.slice(0,4));
   const first=edition.fixtures.find(x=>x.id===f.firstLeg)?.score;
+  const derbyCity=localDerby(f.home,f.away);
+  const established=namedRivalry(f.home,f.away,state?.options.rivalryPolicy);
+  const rivalry=isRivalry(f.home,f.away,state?.options.rivalryPolicy);
+  const derbyLabel=established?.label??(derbyCity?'Local derby · '+derbyCity:rivalry?'Rivalry':undefined);
   const status=f.historicalUnknown?'Historical result unknown':f.score&&!realisedScore(f,state?.date)?'Predetermined':f.score?.regulation?'After extra time':f.score?'Full time':blocked?'Play the first leg first':f.date?'Scheduled':'Date unknown';
   if(watch&&match)return <MatchPlayback match={match} nations={teams} competition={edition.competition} year={year}
     close={()=>setWatch(false)} renderBadge={badge} incidents={incidents} playerReport={playerReport}
@@ -87,7 +92,7 @@ export function ClubMatchCentre({fixture:f,edition,state,close,edit,regenerate,p
   return <Modal title="Club match centre" onClose={close} className="match-room club-match-centre">
       <div className="match-layout">
         <header className="scoreboard">
-          <div className="competition-line"><div><CompetitionLink code={edition.competition} season={edition.season} label={edition.competition}/> · {edition.season}<small>{f.historicalUnknown&&!f.publishedDate?'Date unknown':f.date??'Date unknown'} · {fixtureStatus(f)}{f.seededClub&&' · Seeded slot: '+edition.clubs[f.seededClub]?.name}</small></div><button onClick={close} aria-label="Close match centre"><X size={19}/></button></div>
+          <div className="competition-line"><div><CompetitionLink code={edition.competition} season={edition.season} label={edition.competition}/> · {edition.season}<small>{f.historicalUnknown&&!f.publishedDate?'Date unknown':f.date??'Date unknown'} · {fixtureStatus(f)}{derbyLabel&&(!f.historicalUnknown||f.publishedPairing)&&' · '+derbyLabel}{f.seededClub&&' · Seeded slot: '+edition.clubs[f.seededClub]?.name}</small></div><button onClick={close} aria-label="Close match centre"><X size={19}/></button></div>
           <div className="scores">
             <div><ClubLink className="flex-col text-center" size={44} club={f.historicalUnknown&&!f.publishedDate&&!f.publishedPairing?undefined:edition.clubs[f.home]}/></div>
             <div><strong>{f.historicalUnknown?'—':f.score?f.score.hg+' – '+f.score.ag:'vs'}</strong><small>{status}</small>{f.score?.kicks&&<b>Pen. {f.score.kicks.join('–')}</b>}{first&&f.score&&<b>Aggregate {first.ag+f.score.hg}–{first.hg+f.score.ag}</b>}</div>
@@ -107,10 +112,10 @@ export function ClubMatchCentre({fixture:f,edition,state,close,edit,regenerate,p
         <div ref={body} className="p-3">
           {editing&&edit&&<div className="px-3"><ScoreEditor key={f.id+'/'+(f.regeneration??0)} fixture={f} first={first} save={score=>{edit(score);setEditing(false)}} cancel={()=>setEditing(false)} regenerate={regenerate} busy={busy}/></div>}
           {tab==='Overview'&&f.kickoff&&<section className="px-3 pt-3 text-xs">
-            <strong>Kickoff tactics and morale{isRivalry(f.home,f.away)&&' · Rivalry'}</strong>
+            <strong>Kickoff tactics and morale{rivalry?established?.kind==='regional-derby'?' · Regional derby':' · Rivalry':derbyCity&&state?.options.rivalryPolicy?' · Local derby':''}</strong>
             <div className="grid grid-cols-2 gap-2">{[f.home,f.away].map((id,i)=>{
-              const t=f.kickoff!.plans[i].tactics??{},m=f.kickoff!.morale[i],fatigue=f.kickoff!.fatigue?.[i]
-              return <p key={id}><ClubLink club={edition.clubs[id]} crest={false}/> · {styleName(t)} · Morale {m>=.05?'+':''}{m.toFixed(1)}{fatigue!==undefined&&<> · Congestion {(100*fatigue).toFixed(1)}%</>}</p>
+              const t=f.kickoff!.plans[i].tactics??{},m=f.kickoff!.morale[i],fatigue=f.kickoff!.fatigue?.[i],survival=f.kickoff!.survival?.[i]
+              return <p key={id}><ClubLink club={edition.clubs[id]} crest={false}/> · {styleName(t)} · Morale {m>=.05?'+':''}{m.toFixed(1)}{fatigue!==undefined&&<> · Congestion {(100*fatigue).toFixed(1)}%</>}{!!survival&&<> · Survival motivation +{100*survival}%</>}</p>
             })}</div>
             <p>Morale ranges from −30 to +30. Recent results against expectations affect confidence.</p>
           </section>}

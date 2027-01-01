@@ -12,7 +12,7 @@ export interface UpdateLogEntry {
   highlights: UpdateLogItem[];
 }
 
-export const CURRENT_APP_VERSION = '1.6.0';
+export const CURRENT_APP_VERSION = '1.6.1';
 export const UPDATE_LOG_STORAGE_KEY = 'chronicle_pitch_last_seen_version';
 
 export function formatVersionBadge(version: string): string {
@@ -20,7 +20,14 @@ export function formatVersionBadge(version: string): string {
 }
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
-  {version:CURRENT_APP_VERSION,date:'Dec 2026',title:'Unified calendars, flexible starts and expanded competitions',highlights:[
+  {version:CURRENT_APP_VERSION,date:'Jan 2027',title:'Deeper leagues, match analytics and calendar fixes',highlights:[
+    {tag:'ENGINE',text:'Expanded reviewed Western and Eastern European and American leagues, regional feeder pathways, and dated promotion and survival playoff rules.'},
+    {tag:'DATA',text:'Four dated club Elo snapshots under the V12 opening policy; previous save policies remain pinned.'},
+    {tag:'ENGINE',text:'Pre-simulate national qualifying, group and knockout rounds without advancing the live calendar.'},
+    {tag:'ENGINE',text:'Match xG and tactical analytics, geographic rivalry dynamics and late-season survival incentives.'},
+    {tag:'FIX',text:'Better relegation and promotion indicators, verified fixture coverage, and dependency-aware result correction.'},
+  ]},
+  {version:'1.6.0',date:'Dec 2026',title:'Unified calendars, flexible starts and expanded competitions',highlights:[
     {tag:'ENGINE',text:'National, club and combined timelines advance on dated calendars. Pre-simulated future results stay editable and do not affect live form or standings before their matchday.'},
     {tag:'ENGINE',text:'Choose a daily starting date between July 2025 and January 2027 for club or club + national timelines. Known scores before the starting day replay; unresolved scores remain unknown.'},
     {tag:'ENGINE',text:'Expanded Russian third and fourth tiers, database-only regional feeders, domestic cups and linked promotion paths.'},

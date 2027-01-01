@@ -1,0 +1,3789 @@
+{
+  "methodology": "Frozen club-locality/approximate travel references for existing stable IDs. No fixture, stadium tenure, licence, regional territory or dated membership is inferred. Turkey points are province centroids rather than actual municipality coordinates. Ukrainian locality is the PFL declared origin where available; displaced club travel bases are held. The dated memberships listed here are runtime opening fields / feeder candidate assignments, not legal or permanent jurisdictions. Regions and coordinates support travel optimization only where the league rules require it. No new identities and no membership or Elo changes.",
+  "formats": {
+    "UKR.3": {
+      "policy": "flexible-territorial",
+      "sources": [
+        "https://pfl.ua/news/1220",
+        "https://pfl.ua/news/1233",
+        "https://pfl.ua/news/1699"
+      ],
+      "note": "A/B geographic principle, annual group allocations separately approved; Kyiv and Odesa split across both in 2025, Dinaz switches B→A and Nyva A→B in 2026. Do not make hard permanent regional borders."
+    },
+    "TUR.3": {
+      "policy": "draw",
+      "sources": [
+        "https://www.tff.org/default.aspx?ftxtID=47863&pageID=285",
+        "https://www.tff.org/default.aspx?ftxtID=50787&pageID=338"
+      ],
+      "note": "Red and White assigned by draw, not permanent geographic regions. Retain dated groups; do not apply territorial restriction."
+    },
+    "TUR.4": {
+      "policy": "flexible-territorial",
+      "sources": [
+        "https://www.tff.org/Resources/TFF/Documents/STATULER/2025-2026/TFF-3-Lig-Musabakalari-Statusu.pdf"
+      ],
+      "note": "2025/26 statute specifies four regionally arranged groups, but published allocation varies. Prior pool assignments are dated evidence, not immutable fixed federation boundaries."
+    }
+  },
+  "coverage": {
+    "UKR": {
+      "scope": 63,
+      "locality": 63,
+      "point": 60
+    },
+    "TUR": {
+      "scope": 106,
+      "locality": 106,
+      "point": 106
+    }
+  },
+  "clubs": {
+    "00ae2448a03c57b6b6ec": {
+      "association": "TUR",
+      "name": "Çaykur Rizespor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.1"
+        ],
+        [
+          "2026-07-01",
+          "TUR.1"
+        ]
+      ],
+      "locality": "Rize",
+      "region": "Rize",
+      "point": [
+        40.9,
+        40.8
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://github.com/openfootball/clubs",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "02653fbbd3a8982fcae0": {
+      "association": "TUR",
+      "name": "1461 Trabzon",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.3.red"
+        ],
+        [
+          "2026-07-01",
+          "TUR.3.red"
+        ]
+      ],
+      "locality": "Trabzon",
+      "region": "Trabzon",
+      "point": [
+        40.8,
+        39.8
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=2375&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "06bdf62e7342720e8e73": {
+      "association": "UKR",
+      "name": "Chaika Petropavlivska Borshchahivka",
+      "memberships": [
+        [
+          "2026-01-01",
+          "UKR.3.b"
+        ]
+      ],
+      "locality": "Petropavlivska Borshchahivka",
+      "region": "Kyiv",
+      "source": "https://pfl.ua/news/1220",
+      "point": [
+        50.4,
+        30.3
+      ],
+      "pointBasis": "approximate city/locality reference (not stadium coordinates)",
+      "coordinateSource": "https://mapcarta.com/13740514"
+    },
+    "098cebc8ad7e524d97ea": {
+      "association": "UKR",
+      "name": "Polissya Zhytomyr",
+      "memberships": [
+        [
+          "2026-01-01",
+          "UKR.1"
+        ],
+        [
+          "2026-07-01",
+          "UKR.1"
+        ]
+      ],
+      "locality": "Zhytomyr",
+      "region": "Zhytomyr",
+      "source": "https://github.com/openfootball/clubs",
+      "point": [
+        50.3,
+        28.7
+      ],
+      "pointBasis": "approximate city/locality reference (not stadium coordinates)",
+      "coordinateSource": "https://www.geonames.org/686967/zhytomyr.html"
+    },
+    "0a77f7ab44c2a6d1a94b": {
+      "association": "TUR",
+      "name": "Ümraniyespor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.2"
+        ],
+        [
+          "2026-07-01",
+          "TUR.2"
+        ]
+      ],
+      "locality": "Ümraniye",
+      "region": "İstanbul",
+      "point": [
+        41.3,
+        28.5
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://github.com/openfootball/clubs",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "0c275343466486db960b": {
+      "association": "UKR",
+      "name": "Uzhhorod",
+      "memberships": [
+        [
+          "2026-01-01",
+          "UKR.3.a"
+        ],
+        [
+          "2026-07-01",
+          "UKR.3.a"
+        ]
+      ],
+      "locality": "Uzhhorod",
+      "region": "Zakarpattia",
+      "source": "https://pfl.ua/news/1220",
+      "point": [
+        48.6,
+        22.3
+      ],
+      "pointBasis": "approximate city/locality reference (not stadium coordinates)",
+      "coordinateSource": "https://www.geonames.org/690548/uzhhorod.html"
+    },
+    "0fda2c783a750d06ef41": {
+      "association": "TUR",
+      "name": "Vanspor FK",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.2"
+        ],
+        [
+          "2026-07-01",
+          "TUR.2"
+        ]
+      ],
+      "locality": "Van",
+      "region": "Van",
+      "point": [
+        38.6,
+        43.5
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://github.com/openfootball/clubs",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "117ae7eea3d95fb1342e": {
+      "association": "UKR",
+      "name": "Rebel Kyiv",
+      "memberships": [
+        [
+          "2026-01-01",
+          "UKR.3.b"
+        ]
+      ],
+      "locality": "Kyiv",
+      "region": "Kyiv",
+      "source": "https://pfl.ua/news/1220",
+      "point": [
+        50.5,
+        30.5
+      ],
+      "pointBasis": "approximate city/locality reference (not stadium coordinates)",
+      "coordinateSource": "https://simplemaps.com/data/ua-cities.csv"
+    },
+    "129de11dfd8946c34634": {
+      "association": "TUR",
+      "name": "Karacabey Belediyespor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.3.white"
+        ],
+        [
+          "2026-07-01",
+          "TUR.3.red"
+        ]
+      ],
+      "locality": "Karacabey",
+      "region": "Bursa",
+      "point": [
+        40.1,
+        28.9
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=3292&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "18ebe65ead00b1174785": {
+      "association": "TUR",
+      "name": "Bursa Nilüfer FK",
+      "memberships": [
+        [
+          "2026-07-01",
+          "TUR.4.group-1"
+        ]
+      ],
+      "locality": "Nilüfer",
+      "region": "Bursa",
+      "point": [
+        40.1,
+        28.9
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.bursaniluferfk.tr/tarihce/",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "192f23d0cd7a73000a95": {
+      "association": "UKR",
+      "name": "Viktoriya Sumy",
+      "memberships": [
+        [
+          "2026-01-01",
+          "UKR.2"
+        ],
+        [
+          "2026-07-01",
+          "UKR.2"
+        ]
+      ],
+      "locality": "Sumy",
+      "region": "Sumy",
+      "source": "https://pfl.ua/news/1220",
+      "point": [
+        50.9,
+        34.8
+      ],
+      "pointBasis": "approximate city/locality reference (not stadium coordinates)",
+      "coordinateSource": "https://www.geonames.org/692194/sumy.html"
+    },
+    "1a8650fe31ba9d9067f4": {
+      "association": "UKR",
+      "name": "FC Metalist Kharkiv",
+      "memberships": [
+        [
+          "2026-01-01",
+          "UKR.2"
+        ],
+        [
+          "2026-07-01",
+          "UKR.2"
+        ]
+      ],
+      "locality": "Kharkiv",
+      "region": "Kharkiv",
+      "source": "https://pfl.ua/news/1220",
+      "point": [
+        50.0,
+        36.3
+      ],
+      "pointBasis": "approximate city/locality reference (not stadium coordinates)",
+      "coordinateSource": "https://www.geonames.org/706483/kharkiv.html"
+    },
+    "1b57248f50246b7cc502": {
+      "association": "UKR",
+      "name": "Olexandrija",
+      "memberships": [
+        [
+          "2026-01-01",
+          "UKR.1"
+        ]
+      ],
+      "locality": "Oleksandriia",
+      "region": "Kirovohrad",
+      "source": "https://en.wikipedia.org/wiki/FC_Oleksandriya",
+      "point": [
+        48.7,
+        33.1
+      ],
+      "pointBasis": "approximate city/locality reference (not stadium coordinates)",
+      "coordinateSource": "https://en.wikipedia.org/wiki/CSC_Nika"
+    },
+    "1e1e35b091b3b445710f": {
+      "association": "TUR",
+      "name": "Şanlıurfaspor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.3.white"
+        ],
+        [
+          "2026-07-01",
+          "TUR.3.white"
+        ]
+      ],
+      "locality": "Şanlıurfa",
+      "region": "Şanlıurfa",
+      "point": [
+        37.3,
+        38.9
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=31&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "1e4f11fc5575bfb6aa6d": {
+      "association": "UKR",
+      "name": "Podillya Khmelnytskyi",
+      "memberships": [
+        [
+          "2026-01-01",
+          "UKR.2"
+        ],
+        [
+          "2026-07-01",
+          "UKR.3.a"
+        ]
+      ],
+      "locality": "Khmelnytskyi",
+      "region": "Khmelnytskyi",
+      "source": "https://pfl.ua/news/1220",
+      "point": [
+        49.4,
+        27.0
+      ],
+      "pointBasis": "approximate city/locality reference (not stadium coordinates)",
+      "coordinateSource": "https://www.geonames.org/706369"
+    },
+    "201cfdc03ec44fee8865": {
+      "association": "TUR",
+      "name": "Fatsa Belediyespor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.4.group-3"
+        ],
+        [
+          "2026-07-01",
+          "TUR.4.group-3"
+        ]
+      ],
+      "locality": "Fatsa",
+      "region": "Ordu",
+      "point": [
+        40.7,
+        37.4
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=4933&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "21c1cbfec3db39bf3f93": {
+      "association": "TUR",
+      "name": "Ankara Demirspor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.3.red"
+        ],
+        [
+          "2026-07-01",
+          "TUR.3.red"
+        ]
+      ],
+      "locality": "Ankara",
+      "region": "Ankara",
+      "point": [
+        39.7,
+        32.5
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=11&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "22927387b540d3882b43": {
+      "association": "UKR",
+      "name": "Feniks-Mariupol",
+      "memberships": [
+        [
+          "2026-01-01",
+          "UKR.2"
+        ],
+        [
+          "2026-07-01",
+          "UKR.2"
+        ]
+      ],
+      "locality": "Mariupol",
+      "region": "Donetsk",
+      "source": "https://pfl.ua/news/1220",
+      "point": null,
+      "pointBasis": "hold: wartime-displaced nominal locality; actual home/travel base not verified for both anchors"
+    },
+    "231098299e03f14c4801": {
+      "association": "UKR",
+      "name": "Hirnyk-Sport Horishni Plavni",
+      "memberships": [
+        [
+          "2026-01-01",
+          "UKR.3.b"
+        ],
+        [
+          "2026-07-01",
+          "UKR.3.b"
+        ]
+      ],
+      "locality": "Horishni Plavni",
+      "region": "Poltava",
+      "source": "https://pfl.ua/news/1220",
+      "point": [
+        49.0,
+        33.6
+      ],
+      "pointBasis": "approximate city/locality reference (not stadium coordinates)",
+      "coordinateSource": "https://www.geonames.org/6559559/horishni-plavni.html"
+    },
+    "239daeed85ca667b9905": {
+      "association": "UKR",
+      "name": "Dinaz Vyshhorod",
+      "memberships": [
+        [
+          "2026-01-01",
+          "UKR.3.b"
+        ],
+        [
+          "2026-07-01",
+          "UKR.3.a"
+        ]
+      ],
+      "locality": "Vyshhorod",
+      "region": "Kyiv",
+      "source": "https://pfl.ua/news/1220",
+      "point": [
+        50.6,
+        30.5
+      ],
+      "pointBasis": "approximate city/locality reference (not stadium coordinates)",
+      "coordinateSource": "https://mapcarta.com/13723124"
+    },
+    "24b7717c3979b6d42653": {
+      "association": "TUR",
+      "name": "Fatih Karagümrük",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.1"
+        ],
+        [
+          "2026-07-01",
+          "TUR.2"
+        ]
+      ],
+      "locality": "Fatih",
+      "region": "İstanbul",
+      "point": [
+        41.3,
+        28.5
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://github.com/openfootball/clubs",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "2644faa10d47a4755e9d": {
+      "association": "TUR",
+      "name": "MKE Ankaragücü",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.3.white"
+        ],
+        [
+          "2026-07-01",
+          "TUR.3.red"
+        ]
+      ],
+      "locality": "Ankara",
+      "region": "Ankara",
+      "point": [
+        39.7,
+        32.5
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=3595&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "27ae6aca6a8c973d8e4d": {
+      "association": "TUR",
+      "name": "Bursa Yıldırımspor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.4.group-1"
+        ],
+        [
+          "2026-07-01",
+          "TUR.4.group-1"
+        ]
+      ],
+      "locality": "Yıldırım",
+      "region": "Bursa",
+      "point": [
+        40.1,
+        28.9
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=8550&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "28d39a0824f52ef2cbc7": {
+      "association": "TUR",
+      "name": "Göztepe İzmir",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.1"
+        ],
+        [
+          "2026-07-01",
+          "TUR.1"
+        ]
+      ],
+      "locality": "İzmir",
+      "region": "İzmir",
+      "point": [
+        38.6,
+        27.0
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://github.com/openfootball/clubs",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "2931bd08bb15f62a5bfd": {
+      "association": "UKR",
+      "name": "Avanhard Lozova",
+      "memberships": [
+        [
+          "2026-07-01",
+          "UKR.3.b"
+        ]
+      ],
+      "locality": "Lozova",
+      "region": "Kharkiv",
+      "source": "https://pfl.ua/news/1699",
+      "point": [
+        50.0,
+        36.3
+      ],
+      "pointBasis": "approximate regional reference at Kharkiv (not club or stadium coordinates)",
+      "coordinateSource": "https://www.geonames.org/706483/kharkiv.html"
+    },
+    "298304fda67eb43473af": {
+      "association": "UKR",
+      "name": "LNZ Cherkasy",
+      "memberships": [
+        [
+          "2026-01-01",
+          "UKR.1"
+        ],
+        [
+          "2026-07-01",
+          "UKR.1"
+        ]
+      ],
+      "locality": "Cherkasy",
+      "region": "Cherkasy",
+      "source": "https://github.com/openfootball/clubs",
+      "point": [
+        49.4,
+        32.1
+      ],
+      "pointBasis": "approximate city/locality reference (not stadium coordinates)",
+      "coordinateSource": "https://www.geonames.org/710791/cherkasy.html"
+    },
+    "2b7fb8b09ee6583a2374": {
+      "association": "TUR",
+      "name": "Aliağa",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.3.red"
+        ],
+        [
+          "2026-07-01",
+          "TUR.3.white"
+        ]
+      ],
+      "locality": "Aliağa",
+      "region": "İzmir",
+      "point": [
+        38.6,
+        27.0
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=2720&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "2ce6687c75fbbeaf5a04": {
+      "association": "TUR",
+      "name": "Küçükçekmece Sinopspor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.4.group-1"
+        ],
+        [
+          "2026-07-01",
+          "TUR.4.group-1"
+        ]
+      ],
+      "locality": "Küçükçekmece",
+      "region": "İstanbul",
+      "point": [
+        41.3,
+        28.5
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=1092&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "3135921fd4968c0b2be4": {
+      "association": "TUR",
+      "name": "Kırklarelispor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.3.red"
+        ],
+        [
+          "2026-07-01",
+          "TUR.3.red"
+        ]
+      ],
+      "locality": "Kırklareli",
+      "region": "Kırklareli",
+      "point": [
+        41.7,
+        27.5
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=50&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "36bffbec56b8e669b403": {
+      "association": "TUR",
+      "name": "Güzide Gebzespor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.3.red"
+        ],
+        [
+          "2026-07-01",
+          "TUR.3.white"
+        ]
+      ],
+      "locality": "Gebze",
+      "region": "Kocaeli",
+      "point": [
+        40.9,
+        29.8
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=746&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "38b11ff617e8756450e8": {
+      "association": "TUR",
+      "name": "Bucaspor 1928",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.3.white"
+        ]
+      ],
+      "locality": "Buca",
+      "region": "İzmir",
+      "point": [
+        38.6,
+        27.0
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=4274&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "3b2222afbf40a496ca07": {
+      "association": "TUR",
+      "name": "Pendikspor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.2"
+        ],
+        [
+          "2026-07-01",
+          "TUR.2"
+        ]
+      ],
+      "locality": "Pendik",
+      "region": "İstanbul",
+      "point": [
+        41.3,
+        28.5
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://github.com/openfootball/clubs",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "3b2d1ed4df7d55715755": {
+      "association": "TUR",
+      "name": "Uşakspor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.4.group-4"
+        ],
+        [
+          "2026-07-01",
+          "TUR.4.group-4"
+        ]
+      ],
+      "locality": "Uşak",
+      "region": "Uşak",
+      "point": [
+        38.6,
+        29.3
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=5155&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "3c6c3f40a6226e3f634b": {
+      "association": "TUR",
+      "name": "Ayvalıkgücü Belediyespor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.4.group-4"
+        ],
+        [
+          "2026-07-01",
+          "TUR.4.group-4"
+        ]
+      ],
+      "locality": "Ayvalık",
+      "region": "Balıkesir",
+      "point": [
+        39.8,
+        28.0
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=105&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "3cfdeb6b831089ed2733": {
+      "association": "TUR",
+      "name": "Karabük İdman Yurdu",
+      "memberships": [
+        [
+          "2026-07-01",
+          "TUR.4.group-3"
+        ]
+      ],
+      "locality": "Karabük",
+      "region": "Karabük",
+      "point": [
+        41.2,
+        32.5
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=10580&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "3e8a38628cbd3542c10b": {
+      "association": "TUR",
+      "name": "Keçiörengücü",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.2"
+        ],
+        [
+          "2026-07-01",
+          "TUR.2"
+        ]
+      ],
+      "locality": "Ankara",
+      "region": "Ankara",
+      "point": [
+        39.7,
+        32.5
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://github.com/openfootball/clubs",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "460937b5053844a43b09": {
+      "association": "UKR",
+      "name": "Bukovyna-2 Chernivtsi",
+      "memberships": [
+        [
+          "2026-01-01",
+          "UKR.3.a"
+        ]
+      ],
+      "locality": "Chernivtsi",
+      "region": "Chernivtsi",
+      "source": "https://pfl.ua/news/1220",
+      "point": [
+        48.3,
+        25.9
+      ],
+      "pointBasis": "approximate city/locality reference (not stadium coordinates)",
+      "coordinateSource": "https://www.geonames.org/710719/chernivtsi.html"
+    },
+    "467b6d07492bd5177ed3": {
+      "association": "UKR",
+      "name": "Inhulets Petrove",
+      "memberships": [
+        [
+          "2026-01-01",
+          "UKR.2"
+        ],
+        [
+          "2026-07-01",
+          "UKR.2"
+        ]
+      ],
+      "locality": "Petrove",
+      "region": "Kirovohrad",
+      "source": "https://pfl.ua/news/1220",
+      "point": [
+        48.3,
+        33.3
+      ],
+      "pointBasis": "approximate city/locality reference (not stadium coordinates)",
+      "coordinateSource": "https://mapcarta.com/13740328"
+    },
+    "493604ff6c72e2aa0812": {
+      "association": "TUR",
+      "name": "İstanbul Başakşehir",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.1"
+        ],
+        [
+          "2026-07-01",
+          "TUR.1"
+        ]
+      ],
+      "locality": "Başakşehir",
+      "region": "İstanbul",
+      "point": [
+        41.3,
+        28.5
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://github.com/openfootball/clubs",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "49429215de273d4e0077": {
+      "association": "TUR",
+      "name": "Gazişehir Gaziantep FK",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.1"
+        ],
+        [
+          "2026-07-01",
+          "TUR.1"
+        ]
+      ],
+      "locality": "Gaziantep",
+      "region": "Gaziantep",
+      "point": [
+        37.1,
+        37.2
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://github.com/openfootball/clubs",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "4b2508452d962f8852b5": {
+      "association": "TUR",
+      "name": "Karaköprü Belediyespor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.4.group-2"
+        ],
+        [
+          "2026-07-01",
+          "TUR.4.group-2"
+        ]
+      ],
+      "locality": "Karaköprü",
+      "region": "Şanlıurfa",
+      "point": [
+        37.3,
+        38.9
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=4517&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "4b34c3283dd1da9433db": {
+      "association": "TUR",
+      "name": "Somaspor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.3.red"
+        ],
+        [
+          "2026-07-01",
+          "TUR.3.white"
+        ]
+      ],
+      "locality": "Soma",
+      "region": "Manisa",
+      "point": [
+        38.7,
+        28.1
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=497&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "4bac0c751dd663510708": {
+      "association": "TUR",
+      "name": "68 Aksaray Belediyespor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.3.red"
+        ],
+        [
+          "2026-07-01",
+          "TUR.3.white"
+        ]
+      ],
+      "locality": "Aksaray",
+      "region": "Aksaray",
+      "point": [
+        38.5,
+        33.9
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=6496&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "4bf1aa21b3ef389b660b": {
+      "association": "UKR",
+      "name": "FC Karpaty Lviv",
+      "memberships": [
+        [
+          "2026-01-01",
+          "UKR.1"
+        ],
+        [
+          "2026-07-01",
+          "UKR.1"
+        ]
+      ],
+      "locality": "Lviv",
+      "region": "Lviv",
+      "source": "https://github.com/openfootball/clubs",
+      "point": [
+        49.8,
+        24.0
+      ],
+      "pointBasis": "approximate city/locality reference (not stadium coordinates)",
+      "coordinateSource": "https://www.geonames.org/702550/lviv.html"
+    },
+    "4d6e5b448e452523f12e": {
+      "association": "UKR",
+      "name": "FC Kharkiv",
+      "memberships": [
+        [
+          "2026-07-01",
+          "UKR.1"
+        ]
+      ],
+      "locality": "Kharkiv",
+      "region": "Kharkiv",
+      "source": "https://pfl.ua/news/1220",
+      "point": [
+        50.0,
+        36.3
+      ],
+      "pointBasis": "approximate city/locality reference (not stadium coordinates)",
+      "coordinateSource": "https://www.geonames.org/706483/kharkiv.html",
+      "note": "Pre-existing runtime label/identity ambiguity; PFL identifies Metalist 1925 with Kharkiv, not a new club-ID determination."
+    },
+    "4e2b3df0d640e5d717cc": {
+      "association": "TUR",
+      "name": "Sebat Gençlikspor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.4.group-3"
+        ],
+        [
+          "2026-07-01",
+          "TUR.3.white"
+        ]
+      ],
+      "locality": "Trabzon",
+      "region": "Trabzon",
+      "point": [
+        40.8,
+        39.8
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=10300&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "4ee292dfb7a067152283": {
+      "association": "TUR",
+      "name": "İnegöl Kafkas Gençlikspor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.4.group-1"
+        ],
+        [
+          "2026-07-01",
+          "TUR.3.white"
+        ]
+      ],
+      "locality": "İnegöl",
+      "region": "Bursa",
+      "point": [
+        40.1,
+        28.9
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=3276&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "4f8bd063b1dae6a6f694": {
+      "association": "TUR",
+      "name": "Sivasspor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.2"
+        ],
+        [
+          "2026-07-01",
+          "TUR.2"
+        ]
+      ],
+      "locality": "Sivas",
+      "region": "Sivas",
+      "point": [
+        39.5,
+        37.2
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://github.com/openfootball/clubs",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "5154a47b6c62323818d6": {
+      "association": "UKR",
+      "name": "Dnister Zalishchyky",
+      "memberships": [
+        [
+          "2026-07-01",
+          "UKR.3.a"
+        ]
+      ],
+      "locality": "Zalishchyky",
+      "region": "Ternopil",
+      "source": "https://pfl.ua/news/1699",
+      "point": [
+        48.6,
+        25.7
+      ],
+      "pointBasis": "approximate city/locality reference (not stadium coordinates)",
+      "coordinateSource": "https://www.geonames.org/687826/zalishchyky.html"
+    },
+    "53a4839f8a649c7bd0a9": {
+      "association": "UKR",
+      "name": "Ch. Odesa",
+      "memberships": [
+        [
+          "2026-07-01",
+          "UKR.1"
+        ]
+      ],
+      "locality": "Odesa",
+      "region": "Odesa",
+      "source": "https://pfl.ua/news/1220",
+      "point": [
+        46.5,
+        30.7
+      ],
+      "pointBasis": "approximate city/locality reference (not stadium coordinates)",
+      "coordinateSource": "https://simplemaps.com/data/ua-cities.csv"
+    },
+    "54a238d730677386ca1b": {
+      "association": "TUR",
+      "name": "Menemen",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.3.red"
+        ],
+        [
+          "2026-07-01",
+          "TUR.3.white"
+        ]
+      ],
+      "locality": "Menemen",
+      "region": "İzmir",
+      "point": [
+        38.6,
+        27.0
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=1120&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "556189165ed0a9a9189f": {
+      "association": "UKR",
+      "name": "FC Dynamo Kyiv",
+      "memberships": [
+        [
+          "2026-01-01",
+          "UKR.1"
+        ],
+        [
+          "2026-07-01",
+          "UKR.1"
+        ]
+      ],
+      "locality": "Kyiv",
+      "region": "Kyiv",
+      "source": "https://github.com/openfootball/clubs",
+      "point": [
+        50.5,
+        30.5
+      ],
+      "pointBasis": "approximate city/locality reference (not stadium coordinates)",
+      "coordinateSource": "https://simplemaps.com/data/ua-cities.csv"
+    },
+    "5578e42d0123c6e7f3ba": {
+      "association": "TUR",
+      "name": "Iğdır FK",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.2"
+        ],
+        [
+          "2026-07-01",
+          "TUR.2"
+        ]
+      ],
+      "locality": "Iğdır",
+      "region": "Iğdır",
+      "point": [
+        39.9,
+        44.0
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=9387&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "590f1d5dc3874ac2fd75": {
+      "association": "TUR",
+      "name": "52 Orduspor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.4.group-3"
+        ],
+        [
+          "2026-07-01",
+          "TUR.3.red"
+        ]
+      ],
+      "locality": "Ordu",
+      "region": "Ordu",
+      "point": [
+        40.7,
+        37.4
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=4910&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "5c882267b62b09b63c68": {
+      "association": "UKR",
+      "name": "Bukovyna Chernivtsi",
+      "memberships": [
+        [
+          "2026-01-01",
+          "UKR.2"
+        ]
+      ],
+      "locality": "Chernivtsi",
+      "region": "Chernivtsi",
+      "source": "https://pfl.ua/news/1220",
+      "point": [
+        48.3,
+        25.9
+      ],
+      "pointBasis": "approximate city/locality reference (not stadium coordinates)",
+      "coordinateSource": "https://www.geonames.org/710719/chernivtsi.html"
+    },
+    "5d4d178a46fac73d0363": {
+      "association": "UKR",
+      "name": "UCSA Tarasivka",
+      "memberships": [
+        [
+          "2026-01-01",
+          "UKR.2"
+        ],
+        [
+          "2026-07-01",
+          "UKR.2"
+        ]
+      ],
+      "locality": "Tarasivka",
+      "region": "Kyiv",
+      "source": "https://en.wikipedia.org/wiki/FC_UCSA_Tarasivka",
+      "point": [
+        50.5,
+        30.5
+      ],
+      "pointBasis": "approximate regional reference at Kyiv (not club or stadium coordinates)",
+      "coordinateSource": "https://simplemaps.com/data/ua-cities.csv",
+      "note": "Registered locality Tarasivka (Boiarka hromada); approximate Kyiv urban reference, actual match venue not implied."
+    },
+    "5d9809e2ebf1be292933": {
+      "association": "TUR",
+      "name": "Silivrispor",
+      "memberships": [
+        [
+          "2026-07-01",
+          "TUR.4.group-1"
+        ]
+      ],
+      "locality": "Silivri",
+      "region": "İstanbul",
+      "point": [
+        41.3,
+        28.5
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=44&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "5dbc198131edf69c0990": {
+      "association": "UKR",
+      "name": "Atlet Kyiv",
+      "memberships": [
+        [
+          "2026-01-01",
+          "UKR.3.a"
+        ],
+        [
+          "2026-07-01",
+          "UKR.3.b"
+        ]
+      ],
+      "locality": "Kyiv",
+      "region": "Kyiv",
+      "source": "https://pfl.ua/news/1220",
+      "point": [
+        50.5,
+        30.5
+      ],
+      "pointBasis": "approximate city/locality reference (not stadium coordinates)",
+      "coordinateSource": "https://simplemaps.com/data/ua-cities.csv"
+    },
+    "5dd67ebb8f99dcd830a4": {
+      "association": "TUR",
+      "name": "Fethiyespor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.3.red"
+        ],
+        [
+          "2026-07-01",
+          "TUR.3.red"
+        ]
+      ],
+      "locality": "Fethiye",
+      "region": "Muğla",
+      "point": [
+        36.9,
+        28.6
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=58&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "5ddcb9d529ad85f031c9": {
+      "association": "TUR",
+      "name": "Karşıyaka SK",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.4.group-4"
+        ],
+        [
+          "2026-07-01",
+          "TUR.4.group-4"
+        ]
+      ],
+      "locality": "Karşıyaka",
+      "region": "İzmir",
+      "point": [
+        38.6,
+        27.0
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=3598&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "5f0cc671c6147236e6e7": {
+      "association": "TUR",
+      "name": "Bandırmaspor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.2"
+        ],
+        [
+          "2026-07-01",
+          "TUR.2"
+        ]
+      ],
+      "locality": "Bandırma",
+      "region": "Balıkesir",
+      "point": [
+        39.8,
+        28.0
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://github.com/openfootball/clubs",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "5fe0bce3e783c049a8a1": {
+      "association": "TUR",
+      "name": "Kepezspor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.3.white"
+        ]
+      ],
+      "locality": "Kepez",
+      "region": "Antalya",
+      "point": [
+        36.8,
+        31.9
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=1841&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "60bde94a9fb213060cf6": {
+      "association": "UKR",
+      "name": "FC Obolon Kyiv",
+      "memberships": [
+        [
+          "2026-01-01",
+          "UKR.1"
+        ],
+        [
+          "2026-07-01",
+          "UKR.1"
+        ]
+      ],
+      "locality": "Kyiv",
+      "region": "Kyiv",
+      "source": "https://github.com/openfootball/clubs",
+      "point": [
+        50.5,
+        30.5
+      ],
+      "pointBasis": "approximate city/locality reference (not stadium coordinates)",
+      "coordinateSource": "https://simplemaps.com/data/ua-cities.csv"
+    },
+    "64523ba4fb1addc296ca": {
+      "association": "TUR",
+      "name": "Mardin 1969",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.3.red"
+        ],
+        [
+          "2026-07-01",
+          "TUR.2"
+        ]
+      ],
+      "locality": "Mardin",
+      "region": "Mardin",
+      "point": [
+        37.3,
+        40.8
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=8758&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "64f8439c28239140f95e": {
+      "association": "TUR",
+      "name": "Elazığspor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.3.white"
+        ],
+        [
+          "2026-07-01",
+          "TUR.3.white"
+        ]
+      ],
+      "locality": "Elazığ",
+      "region": "Elazığ",
+      "point": [
+        38.7,
+        39.4
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=37&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "662de3c8d07628461eda": {
+      "association": "TUR",
+      "name": "Adanaspor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.3.red"
+        ]
+      ],
+      "locality": "Adana",
+      "region": "Adana",
+      "point": [
+        37.5,
+        35.4
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=3605&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "6707da4d67f4344c4ee4": {
+      "association": "UKR",
+      "name": "Ahrobiznes Volochysk",
+      "memberships": [
+        [
+          "2026-01-01",
+          "UKR.2"
+        ],
+        [
+          "2026-07-01",
+          "UKR.2"
+        ]
+      ],
+      "locality": "Volochysk",
+      "region": "Khmelnytskyi",
+      "source": "https://pfl.ua/news/1220",
+      "point": [
+        49.5,
+        26.2
+      ],
+      "pointBasis": "approximate city/locality reference (not stadium coordinates)",
+      "coordinateSource": "https://mapcarta.com/13723996"
+    },
+    "68c8d0f8dd50ef074df2": {
+      "association": "UKR",
+      "name": "Bratslav Vinnytsia",
+      "memberships": [
+        [
+          "2026-07-01",
+          "UKR.3.a"
+        ]
+      ],
+      "locality": "Bratslav",
+      "region": "Vinnytsia",
+      "source": "https://pfl.ua/news/1699",
+      "point": [
+        48.8,
+        28.9
+      ],
+      "pointBasis": "approximate city/locality reference (not stadium coordinates)",
+      "coordinateSource": "https://www.geonames.org/711459"
+    },
+    "6bb7f1514c0872d631a1": {
+      "association": "UKR",
+      "name": "FC Shakhtar Donetsk",
+      "memberships": [
+        [
+          "2026-01-01",
+          "UKR.1"
+        ],
+        [
+          "2026-07-01",
+          "UKR.1"
+        ]
+      ],
+      "locality": "Donetsk",
+      "region": "Donetsk",
+      "source": "https://github.com/openfootball/clubs",
+      "point": null,
+      "pointBasis": "hold: wartime-displaced nominal locality; actual home/travel base not verified for both anchors"
+    },
+    "6c09fb41ec1db08e5559": {
+      "association": "UKR",
+      "name": "Polissya-2 Zhytomyr",
+      "memberships": [
+        [
+          "2026-01-01",
+          "UKR.3.a"
+        ],
+        [
+          "2026-07-01",
+          "UKR.2"
+        ]
+      ],
+      "locality": "Zhytomyr",
+      "region": "Zhytomyr",
+      "source": "https://pfl.ua/news/1220",
+      "point": [
+        50.3,
+        28.7
+      ],
+      "pointBasis": "approximate city/locality reference (not stadium coordinates)",
+      "coordinateSource": "https://www.geonames.org/686967/zhytomyr.html"
+    },
+    "6c0c2d5ea077135ef528": {
+      "association": "UKR",
+      "name": "FC Olexandriya",
+      "memberships": [
+        [
+          "2026-07-01",
+          "UKR.2"
+        ]
+      ],
+      "locality": "Oleksandriia",
+      "region": "Kirovohrad",
+      "source": "https://pfl.ua/news/1699",
+      "point": [
+        48.7,
+        33.1
+      ],
+      "pointBasis": "approximate city/locality reference (not stadium coordinates)",
+      "coordinateSource": "https://en.wikipedia.org/wiki/CSC_Nika"
+    },
+    "6f2d84dfb2198757d736": {
+      "association": "TUR",
+      "name": "Etimesgut Belediyespor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.4.group-1"
+        ],
+        [
+          "2026-07-01",
+          "TUR.4.group-1"
+        ]
+      ],
+      "locality": "Etimesgut",
+      "region": "Ankara",
+      "point": [
+        39.7,
+        32.5
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=4212&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "6fc60e5de09177f2c305": {
+      "association": "TUR",
+      "name": "Galata SK",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.4.group-1"
+        ]
+      ],
+      "locality": "İstanbul",
+      "region": "İstanbul",
+      "point": [
+        41.3,
+        28.5
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=42&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "706e3b1e9917dc68e18b": {
+      "association": "TUR",
+      "name": "Erzurumspor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.2"
+        ],
+        [
+          "2026-07-01",
+          "TUR.1"
+        ]
+      ],
+      "locality": "Erzurum",
+      "region": "Erzurum",
+      "point": [
+        40.1,
+        41.5
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://github.com/openfootball/clubs",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "71a5388ec4be1ce4f961": {
+      "association": "TUR",
+      "name": "Adana 01",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.3.white"
+        ],
+        [
+          "2026-07-01",
+          "TUR.3.red"
+        ]
+      ],
+      "locality": "Adana",
+      "region": "Adana",
+      "point": [
+        37.5,
+        35.4
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=9498&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "724b149ee388151507fd": {
+      "association": "UKR",
+      "name": "Kulykiv-Bilka",
+      "memberships": [
+        [
+          "2026-01-01",
+          "UKR.3.a"
+        ],
+        [
+          "2026-07-01",
+          "UKR.2"
+        ]
+      ],
+      "locality": "Kulykiv",
+      "region": "Lviv",
+      "source": "https://pfl.ua/news/1220",
+      "point": [
+        50.0,
+        24.1
+      ],
+      "pointBasis": "approximate city/locality reference (not stadium coordinates)",
+      "coordinateSource": "https://mapcarta.com/29283052"
+    },
+    "7269b5bcef3990f4aa2d": {
+      "association": "TUR",
+      "name": "Erciyes 38 FSK",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.4.group-2"
+        ],
+        [
+          "2026-07-01",
+          "TUR.4.group-2"
+        ]
+      ],
+      "locality": "Kayseri",
+      "region": "Kayseri",
+      "point": [
+        38.5,
+        35.9
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=4398&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "74b72e67bdb273a9ef1d": {
+      "association": "TUR",
+      "name": "Samsunspor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.1"
+        ],
+        [
+          "2026-07-01",
+          "TUR.1"
+        ]
+      ],
+      "locality": "Samsun",
+      "region": "Samsun",
+      "point": [
+        41.3,
+        35.9
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://github.com/openfootball/clubs",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "76155c9f89e09856e4ec": {
+      "association": "UKR",
+      "name": "Trostianets",
+      "memberships": [
+        [
+          "2026-01-01",
+          "UKR.3.b"
+        ],
+        [
+          "2026-07-01",
+          "UKR.3.b"
+        ]
+      ],
+      "locality": "Trostianets",
+      "region": "Sumy",
+      "source": "https://pfl.ua/news/1220",
+      "point": [
+        50.5,
+        35.0
+      ],
+      "pointBasis": "approximate city/locality reference (not stadium coordinates)",
+      "coordinateSource": "https://mapcarta.com/13728188"
+    },
+    "79d49d052719545103ea": {
+      "association": "TUR",
+      "name": "Batman Petrolspor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.3.white"
+        ],
+        [
+          "2026-07-01",
+          "TUR.2"
+        ]
+      ],
+      "locality": "Batman",
+      "region": "Batman",
+      "point": [
+        38.0,
+        41.3
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=34&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "7a54e64f175708846a53": {
+      "association": "TUR",
+      "name": "Osmaniyespor FK",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.4.group-2"
+        ]
+      ],
+      "locality": "Osmaniye",
+      "region": "Osmaniye",
+      "point": [
+        37.3,
+        36.3
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=3051&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "7a9f4fd5dee89fbe297c": {
+      "association": "TUR",
+      "name": "Beyoğlu Yeni Çarşı",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.3.white"
+        ],
+        [
+          "2026-07-01",
+          "TUR.3.red"
+        ]
+      ],
+      "locality": "Beyoğlu",
+      "region": "İstanbul",
+      "point": [
+        41.3,
+        28.5
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=3096&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "7b3d6e33f193e1e02a6c": {
+      "association": "UKR",
+      "name": "Oleksandriya-2",
+      "memberships": [
+        [
+          "2026-01-01",
+          "UKR.3.b"
+        ],
+        [
+          "2026-07-01",
+          "UKR.3.b"
+        ]
+      ],
+      "locality": "Oleksandriia",
+      "region": "Kirovohrad",
+      "source": "https://pfl.ua/news/1220",
+      "point": [
+        48.7,
+        33.1
+      ],
+      "pointBasis": "approximate city/locality reference (not stadium coordinates)",
+      "coordinateSource": "https://en.wikipedia.org/wiki/CSC_Nika"
+    },
+    "7d5b28013446f1391cb2": {
+      "association": "UKR",
+      "name": "Chornomorets-2 Odesa",
+      "memberships": [
+        [
+          "2026-01-01",
+          "UKR.3.b"
+        ]
+      ],
+      "locality": "Odesa",
+      "region": "Odesa",
+      "source": "https://pfl.ua/news/1220",
+      "point": [
+        46.5,
+        30.7
+      ],
+      "pointBasis": "approximate city/locality reference (not stadium coordinates)",
+      "coordinateSource": "https://simplemaps.com/data/ua-cities.csv"
+    },
+    "7d7a6e5ff502bdaa8dd1": {
+      "association": "TUR",
+      "name": "Eyüpspor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.1"
+        ],
+        [
+          "2026-07-01",
+          "TUR.1"
+        ]
+      ],
+      "locality": "Eyüp",
+      "region": "İstanbul",
+      "point": [
+        41.3,
+        28.5
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://github.com/openfootball/clubs",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "7e567a8f232fcd835f77": {
+      "association": "UKR",
+      "name": "Kolos-2 Kovalivka",
+      "memberships": [
+        [
+          "2026-01-01",
+          "UKR.3.b"
+        ],
+        [
+          "2026-07-01",
+          "UKR.2"
+        ]
+      ],
+      "locality": "Kovalivka",
+      "region": "Kyiv",
+      "source": "https://pfl.ua/news/1220",
+      "point": [
+        50.0,
+        30.0
+      ],
+      "pointBasis": "approximate city/locality reference (not stadium coordinates)",
+      "coordinateSource": "https://mapcarta.com/13754942"
+    },
+    "7f4691920a4fc1dcaf25": {
+      "association": "UKR",
+      "name": "FC Chornomorets Odesa",
+      "memberships": [
+        [
+          "2026-01-01",
+          "UKR.2"
+        ]
+      ],
+      "locality": "Odesa",
+      "region": "Odesa",
+      "source": "https://pfl.ua/news/1220",
+      "point": [
+        46.5,
+        30.7
+      ],
+      "pointBasis": "approximate city/locality reference (not stadium coordinates)",
+      "coordinateSource": "https://simplemaps.com/data/ua-cities.csv"
+    },
+    "810d54617fe8561b4ece": {
+      "association": "UKR",
+      "name": "Kudrivka",
+      "memberships": [
+        [
+          "2026-01-01",
+          "UKR.1"
+        ],
+        [
+          "2026-07-01",
+          "UKR.1"
+        ]
+      ],
+      "locality": "Kudrivka",
+      "region": "Chernihiv",
+      "source": "https://en.wikipedia.org/wiki/FC_Kudrivka",
+      "point": [
+        51.6,
+        32.6
+      ],
+      "pointBasis": "approximate city/locality reference (not stadium coordinates)",
+      "coordinateSource": "https://www.geonames.org/703772/kudrivka.html"
+    },
+    "8222ef924b93984d1461": {
+      "association": "UKR",
+      "name": "Ruch",
+      "memberships": [
+        [
+          "2026-01-01",
+          "UKR.1"
+        ]
+      ],
+      "locality": "Lviv",
+      "region": "Lviv",
+      "source": "https://pfl.ua/news/1699",
+      "point": [
+        49.8,
+        24.0
+      ],
+      "pointBasis": "approximate city/locality reference (not stadium coordinates)",
+      "coordinateSource": "https://www.geonames.org/702550/lviv.html"
+    },
+    "82321d81e2b02f68394c": {
+      "association": "TUR",
+      "name": "Muşspor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.3.red"
+        ],
+        [
+          "2026-07-01",
+          "TUR.3.white"
+        ]
+      ],
+      "locality": "Muş",
+      "region": "Muş",
+      "point": [
+        39.0,
+        41.9
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=8722&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "826a538ffa135d0ed566": {
+      "association": "UKR",
+      "name": "NK Veres Rivne",
+      "memberships": [
+        [
+          "2026-01-01",
+          "UKR.1"
+        ],
+        [
+          "2026-07-01",
+          "UKR.1"
+        ]
+      ],
+      "locality": "Rivne",
+      "region": "Rivne",
+      "source": "https://github.com/openfootball/clubs",
+      "point": [
+        50.6,
+        26.2
+      ],
+      "pointBasis": "approximate city/locality reference (not stadium coordinates)",
+      "coordinateSource": "https://www.geonames.org/695594/rivne.html"
+    },
+    "8a09aabb0a6c5672afb8": {
+      "association": "TUR",
+      "name": "Kasımpaşa İstanbul",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.1"
+        ],
+        [
+          "2026-07-01",
+          "TUR.1"
+        ]
+      ],
+      "locality": "İstanbul",
+      "region": "İstanbul",
+      "point": [
+        41.3,
+        28.5
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://github.com/openfootball/clubs",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "8bd2c63de711ffd763bc": {
+      "association": "UKR",
+      "name": "Probiy Horodenka",
+      "memberships": [
+        [
+          "2026-01-01",
+          "UKR.2"
+        ],
+        [
+          "2026-07-01",
+          "UKR.2"
+        ]
+      ],
+      "locality": "Horodenka",
+      "region": "Ivano-Frankivsk",
+      "source": "https://pfl.ua/news/1220",
+      "point": [
+        48.7,
+        25.5
+      ],
+      "pointBasis": "approximate city/locality reference (not stadium coordinates)",
+      "coordinateSource": "https://www.geonames.org/708380/horodenka.html"
+    },
+    "8c08680ce72a68e61fa1": {
+      "association": "TUR",
+      "name": "Ağrı 1970 SK",
+      "memberships": [
+        [
+          "2026-07-01",
+          "TUR.4.group-2"
+        ]
+      ],
+      "locality": "Ağrı",
+      "region": "Ağrı",
+      "point": [
+        39.5,
+        43.4
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=7890&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "8e8f0a1c8d424698c59d": {
+      "association": "TUR",
+      "name": "Yozgat Belediyesi Bozokspor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.4.group-3"
+        ],
+        [
+          "2026-07-01",
+          "TUR.4.group-3"
+        ]
+      ],
+      "locality": "Yozgat",
+      "region": "Yozgat",
+      "point": [
+        39.6,
+        35.3
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=7787&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "8f15cb08bd7364025591": {
+      "association": "UKR",
+      "name": "Lokomotyv Kyiv",
+      "memberships": [
+        [
+          "2026-01-01",
+          "UKR.3.b"
+        ],
+        [
+          "2026-07-01",
+          "UKR.2"
+        ]
+      ],
+      "locality": "Kyiv",
+      "region": "Kyiv",
+      "source": "https://pfl.ua/news/1220",
+      "point": [
+        50.5,
+        30.5
+      ],
+      "pointBasis": "approximate city/locality reference (not stadium coordinates)",
+      "coordinateSource": "https://simplemaps.com/data/ua-cities.csv"
+    },
+    "90c5711a7cbf5df5a9a9": {
+      "association": "TUR",
+      "name": "Ankaraspor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.3.white"
+        ],
+        [
+          "2026-07-01",
+          "TUR.3.white"
+        ]
+      ],
+      "locality": "Ankara",
+      "region": "Ankara",
+      "point": [
+        39.7,
+        32.5
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=4355&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "93244aa099517cffc74e": {
+      "association": "UKR",
+      "name": "Vilkhivtsi",
+      "memberships": [
+        [
+          "2026-01-01",
+          "UKR.3.a"
+        ],
+        [
+          "2026-07-01",
+          "UKR.3.a"
+        ]
+      ],
+      "locality": "Vilkhivtsi",
+      "region": "Zakarpattia",
+      "source": "https://pfl.ua/news/1220",
+      "point": [
+        48.1,
+        23.7
+      ],
+      "pointBasis": "approximate city/locality reference (not stadium coordinates)",
+      "coordinateSource": "https://mapcarta.com/13742764",
+      "locationQualifier": "Zakarpattia, Tiachiv Raion"
+    },
+    "9394dfecb9b64a4b8dc8": {
+      "association": "UKR",
+      "name": "Livyi Bereh-2 Kyiv",
+      "memberships": [
+        [
+          "2026-01-01",
+          "UKR.3.b"
+        ]
+      ],
+      "locality": "Kyiv",
+      "region": "Kyiv",
+      "source": "https://pfl.ua/news/1220",
+      "point": [
+        50.5,
+        30.5
+      ],
+      "pointBasis": "approximate city/locality reference (not stadium coordinates)",
+      "coordinateSource": "https://simplemaps.com/data/ua-cities.csv"
+    },
+    "947355ff737a17fad64b": {
+      "association": "TUR",
+      "name": "Beşiktaş İstanbul",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.1"
+        ],
+        [
+          "2026-07-01",
+          "TUR.1"
+        ]
+      ],
+      "locality": "İstanbul",
+      "region": "İstanbul",
+      "point": [
+        41.3,
+        28.5
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://github.com/openfootball/clubs",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "94c5fb49109ec90885f5": {
+      "association": "TUR",
+      "name": "Mazıdağı Fosfatspor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.4.group-2"
+        ],
+        [
+          "2026-07-01",
+          "TUR.4.group-2"
+        ]
+      ],
+      "locality": "Mazıdağı",
+      "region": "Mardin",
+      "point": [
+        37.3,
+        40.8
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=10337&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "95f3a14c250d0597be93": {
+      "association": "TUR",
+      "name": "Boluspor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.2"
+        ],
+        [
+          "2026-07-01",
+          "TUR.2"
+        ]
+      ],
+      "locality": "Bolu",
+      "region": "Bolu",
+      "point": [
+        40.6,
+        31.7
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://github.com/openfootball/clubs",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "9863a39afcc57a6ea380": {
+      "association": "UKR",
+      "name": "Nyva Ternopil",
+      "memberships": [
+        [
+          "2026-01-01",
+          "UKR.2"
+        ],
+        [
+          "2026-07-01",
+          "UKR.2"
+        ]
+      ],
+      "locality": "Ternopil",
+      "region": "Ternopil",
+      "source": "https://pfl.ua/news/1220",
+      "point": [
+        49.6,
+        25.6
+      ],
+      "pointBasis": "approximate city/locality reference (not stadium coordinates)",
+      "coordinateSource": "https://www.geonames.org/691650/ternopil.html"
+    },
+    "9bd22ed7683f83d84866": {
+      "association": "UKR",
+      "name": "Chernihiv",
+      "memberships": [
+        [
+          "2026-01-01",
+          "UKR.2"
+        ],
+        [
+          "2026-07-01",
+          "UKR.2"
+        ]
+      ],
+      "locality": "Chernihiv",
+      "region": "Chernihiv",
+      "source": "https://pfl.ua/news/1220",
+      "point": [
+        51.5,
+        31.3
+      ],
+      "pointBasis": "approximate city/locality reference (not stadium coordinates)",
+      "coordinateSource": "https://www.geonames.org/710735"
+    },
+    "9fa65cc73247d6d9ab50": {
+      "association": "TUR",
+      "name": "Serik Belediyespor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.2"
+        ],
+        [
+          "2026-07-01",
+          "TUR.3.red"
+        ]
+      ],
+      "locality": "Serik",
+      "region": "Antalya",
+      "point": [
+        36.8,
+        31.9
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=4167&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "9ff6604a6e57070261f8": {
+      "association": "TUR",
+      "name": "Konyaspor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.1"
+        ],
+        [
+          "2026-07-01",
+          "TUR.1"
+        ]
+      ],
+      "locality": "Konya",
+      "region": "Konya",
+      "point": [
+        38.0,
+        32.5
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://github.com/openfootball/clubs",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "a63a339da1862c3fa319": {
+      "association": "TUR",
+      "name": "12 Bingölspor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.4.group-2"
+        ],
+        [
+          "2026-07-01",
+          "TUR.3.red"
+        ]
+      ],
+      "locality": "Bingöl",
+      "region": "Bingöl",
+      "point": [
+        39.0,
+        40.7
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=7632&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "a7357c3bbd4747bf2b00": {
+      "association": "TUR",
+      "name": "Manisa",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.2"
+        ],
+        [
+          "2026-07-01",
+          "TUR.2"
+        ]
+      ],
+      "locality": "Manisa",
+      "region": "Manisa",
+      "point": [
+        38.7,
+        28.1
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://github.com/openfootball/clubs",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "a73c5c2f4fc143e9f2a6": {
+      "association": "TUR",
+      "name": "24 Erzincanspor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.3.white"
+        ],
+        [
+          "2026-07-01",
+          "TUR.3.red"
+        ]
+      ],
+      "locality": "Erzincan",
+      "region": "Erzincan",
+      "point": [
+        39.5,
+        39.0
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://en.wikipedia.org/wiki/24_Erzincanspor",
+      "coordinateSource": "https://openadmindata.org/tr/",
+      "note": "24 Erzincanspor (1984) is not the defunct Erzincanspor (1968); existing ID retained."
+    },
+    "a7dd50e0d24f9535731d": {
+      "association": "UKR",
+      "name": "FC Vorskla Poltava",
+      "memberships": [
+        [
+          "2026-01-01",
+          "UKR.2"
+        ]
+      ],
+      "locality": "Poltava",
+      "region": "Poltava",
+      "source": "https://pfl.ua/news/1220",
+      "point": [
+        49.6,
+        34.6
+      ],
+      "pointBasis": "approximate city/locality reference (not stadium coordinates)",
+      "coordinateSource": "https://www.geonames.org/696643/poltava.html"
+    },
+    "a7edff7b617b4dcfbe6b": {
+      "association": "UKR",
+      "name": "Carbon Cherkasy",
+      "memberships": [
+        [
+          "2026-07-01",
+          "UKR.3.b"
+        ]
+      ],
+      "locality": "Cherkasy",
+      "region": "Cherkasy",
+      "source": "https://pfl.ua/news/1699",
+      "point": [
+        49.4,
+        32.1
+      ],
+      "pointBasis": "approximate city/locality reference (not stadium coordinates)",
+      "coordinateSource": "https://www.geonames.org/710791/cherkasy.html"
+    },
+    "aa21f5cda18e08757120": {
+      "association": "TUR",
+      "name": "Pazarspor",
+      "memberships": [
+        [
+          "2026-07-01",
+          "TUR.4.group-3"
+        ]
+      ],
+      "locality": "Pazar",
+      "region": "Rize",
+      "point": [
+        40.9,
+        40.8
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=3662&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "aaae5e5b8cfbe6413560": {
+      "association": "UKR",
+      "name": "Livyi Bereh Kyiv",
+      "memberships": [
+        [
+          "2026-01-01",
+          "UKR.2"
+        ],
+        [
+          "2026-07-01",
+          "UKR.1"
+        ]
+      ],
+      "locality": "Kyiv",
+      "region": "Kyiv",
+      "source": "https://pfl.ua/news/1220",
+      "point": [
+        50.5,
+        30.5
+      ],
+      "pointBasis": "approximate city/locality reference (not stadium coordinates)",
+      "coordinateSource": "https://simplemaps.com/data/ua-cities.csv"
+    },
+    "ac3bb963df0fbc13e210": {
+      "association": "TUR",
+      "name": "İnegölspor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.3.white"
+        ],
+        [
+          "2026-07-01",
+          "TUR.3.red"
+        ]
+      ],
+      "locality": "İnegöl",
+      "region": "Bursa",
+      "point": [
+        40.1,
+        28.9
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=131&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "ad892e4447f2b2d709f3": {
+      "association": "TUR",
+      "name": "Hatayspor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.2"
+        ],
+        [
+          "2026-07-01",
+          "TUR.3.white"
+        ]
+      ],
+      "locality": "Antakya",
+      "region": "Hatay",
+      "point": [
+        36.4,
+        36.2
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://github.com/openfootball/clubs",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "af9ea2163461d97aa7db": {
+      "association": "TUR",
+      "name": "Kahramanmaraş İstiklalspor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.3.red"
+        ],
+        [
+          "2026-07-01",
+          "TUR.3.red"
+        ]
+      ],
+      "locality": "Kahramanmaraş",
+      "region": "Kahramanmaraş",
+      "point": [
+        37.9,
+        37.0
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=9908&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "afc61e56cae7ecdedd48": {
+      "association": "UKR",
+      "name": "Metalurh Zaporizhzhia",
+      "memberships": [
+        [
+          "2026-01-01",
+          "UKR.2"
+        ],
+        [
+          "2026-07-01",
+          "UKR.3.b"
+        ]
+      ],
+      "locality": "Zaporizhzhia",
+      "region": "Zaporizhzhia",
+      "source": "https://pfl.ua/news/1220",
+      "point": [
+        47.9,
+        35.1
+      ],
+      "pointBasis": "approximate city/locality reference (not stadium coordinates)",
+      "coordinateSource": "https://simplemaps.com/data/ua-cities.csv"
+    },
+    "b05da8d95ad8cd67a711": {
+      "association": "TUR",
+      "name": "Çorluspor 1947",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.4.group-1"
+        ],
+        [
+          "2026-07-01",
+          "TUR.3.white"
+        ]
+      ],
+      "locality": "Çorlu",
+      "region": "Tekirdağ",
+      "point": [
+        41.1,
+        27.3
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=5044&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "b1ad7eb0e7a8bf76cfff": {
+      "association": "UKR",
+      "name": "Bukovyna",
+      "memberships": [
+        [
+          "2026-07-01",
+          "UKR.1"
+        ]
+      ],
+      "locality": "Chernivtsi",
+      "region": "Chernivtsi",
+      "source": "https://pfl.ua/news/1220",
+      "point": [
+        48.3,
+        25.9
+      ],
+      "pointBasis": "approximate city/locality reference (not stadium coordinates)",
+      "coordinateSource": "https://www.geonames.org/710719/chernivtsi.html"
+    },
+    "b4b48afdd992399086b0": {
+      "association": "TUR",
+      "name": "Malatya Yeşilyurtspor",
+      "memberships": [
+        [
+          "2026-07-01",
+          "TUR.4.group-2"
+        ]
+      ],
+      "locality": "Yeşilyurt",
+      "region": "Malatya",
+      "point": [
+        38.5,
+        37.8
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=4844&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "b6d190aed1930da2f176": {
+      "association": "TUR",
+      "name": "Balıkesirspor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.4.group-4"
+        ],
+        [
+          "2026-07-01",
+          "TUR.4.group-4"
+        ]
+      ],
+      "locality": "Balıkesir",
+      "region": "Balıkesir",
+      "point": [
+        39.8,
+        28.0
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=135&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "b96f82b82c6ee7e90c3e": {
+      "association": "TUR",
+      "name": "Denizli İdman Yurdu SK",
+      "memberships": [
+        [
+          "2026-07-01",
+          "TUR.4.group-4"
+        ]
+      ],
+      "locality": "Denizli",
+      "region": "Denizli",
+      "point": [
+        37.7,
+        29.2
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=384&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "baf411ecc843ba2e9656": {
+      "association": "TUR",
+      "name": "Erbaaspor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.3.white"
+        ],
+        [
+          "2026-07-01",
+          "TUR.3.white"
+        ]
+      ],
+      "locality": "Erbaa",
+      "region": "Tokat",
+      "point": [
+        40.4,
+        36.7
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=3641&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "bcff23556e76c4b7b741": {
+      "association": "TUR",
+      "name": "Kayserispor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.1"
+        ],
+        [
+          "2026-07-01",
+          "TUR.2"
+        ]
+      ],
+      "locality": "Kayseri",
+      "region": "Kayseri",
+      "point": [
+        38.5,
+        35.9
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://github.com/openfootball/clubs",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "be57789e931e923b082d": {
+      "association": "UKR",
+      "name": "Kolos Kovalivka",
+      "memberships": [
+        [
+          "2026-01-01",
+          "UKR.1"
+        ],
+        [
+          "2026-07-01",
+          "UKR.1"
+        ]
+      ],
+      "locality": "Kovalivka",
+      "region": "Kyiv",
+      "source": "https://en.wikipedia.org/wiki/FC_Kolos_Kovalivka",
+      "point": [
+        50.0,
+        30.0
+      ],
+      "pointBasis": "approximate city/locality reference (not stadium coordinates)",
+      "coordinateSource": "https://mapcarta.com/13754942"
+    },
+    "be9f39d456b221b98262": {
+      "association": "TUR",
+      "name": "Trabzonspor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.1"
+        ],
+        [
+          "2026-07-01",
+          "TUR.1"
+        ]
+      ],
+      "locality": "Trabzon",
+      "region": "Trabzon",
+      "point": [
+        40.8,
+        39.8
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://github.com/openfootball/clubs",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "c06cc6ffb7b2289d2a67": {
+      "association": "TUR",
+      "name": "Antalyaspor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.1"
+        ],
+        [
+          "2026-07-01",
+          "TUR.2"
+        ]
+      ],
+      "locality": "Antalya",
+      "region": "Antalya",
+      "point": [
+        36.8,
+        31.9
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://github.com/openfootball/clubs",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "c122a7d0e922c0d11c44": {
+      "association": "UKR",
+      "name": "Sambir-Nyva-2 Ternopil",
+      "memberships": [
+        [
+          "2026-01-01",
+          "UKR.3.a"
+        ],
+        [
+          "2026-07-01",
+          "UKR.3.a"
+        ]
+      ],
+      "locality": "Ternopil",
+      "region": "Ternopil",
+      "source": "https://pfl.ua/news/1220",
+      "point": [
+        49.6,
+        25.6
+      ],
+      "pointBasis": "approximate city/locality reference (not stadium coordinates)",
+      "coordinateSource": "https://www.geonames.org/691650/ternopil.html",
+      "note": "PFL registered locality Ternopil; actual reserve venue Sambir differs. No venue coordinates assigned."
+    },
+    "c3457e8a6c88d21e6bc2": {
+      "association": "UKR",
+      "name": "Skala 1911 Stryi",
+      "memberships": [
+        [
+          "2026-01-01",
+          "UKR.3.a"
+        ],
+        [
+          "2026-07-01",
+          "UKR.3.a"
+        ]
+      ],
+      "locality": "Stryi",
+      "region": "Lviv",
+      "source": "https://pfl.ua/news/1220",
+      "point": [
+        49.3,
+        23.9
+      ],
+      "pointBasis": "approximate city/locality reference (not stadium coordinates)",
+      "coordinateSource": "https://mapcarta.com/13730422"
+    },
+    "c448abfe78b148247dbf": {
+      "association": "UKR",
+      "name": "Prykarpattia-Blaho",
+      "memberships": [
+        [
+          "2026-01-01",
+          "UKR.2"
+        ],
+        [
+          "2026-07-01",
+          "UKR.2"
+        ]
+      ],
+      "locality": "Ivano-Frankivsk",
+      "region": "Ivano-Frankivsk",
+      "source": "https://pfl.ua/news/1220",
+      "point": [
+        48.9,
+        24.7
+      ],
+      "pointBasis": "approximate city/locality reference (not stadium coordinates)",
+      "coordinateSource": "https://www.geonames.org/707471/ivano-frankivsk.html"
+    },
+    "c4e2eb1cb494ecd55423": {
+      "association": "TUR",
+      "name": "Isparta 32",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.3.red"
+        ],
+        [
+          "2026-07-01",
+          "TUR.3.white"
+        ]
+      ],
+      "locality": "Isparta",
+      "region": "Isparta",
+      "point": [
+        37.9,
+        30.8
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=1484&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "c6ad4e4ad9f8e44a6e5d": {
+      "association": "TUR",
+      "name": "İstanbulspor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.2"
+        ],
+        [
+          "2026-07-01",
+          "TUR.2"
+        ]
+      ],
+      "locality": "İstanbul",
+      "region": "İstanbul",
+      "point": [
+        41.3,
+        28.5
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://github.com/openfootball/clubs",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "c7ab9439ffe12af4974c": {
+      "association": "UKR",
+      "name": "Poltava-2",
+      "memberships": [
+        [
+          "2026-07-01",
+          "UKR.3.b"
+        ]
+      ],
+      "locality": "Poltava",
+      "region": "Poltava",
+      "source": "https://pfl.ua/news/1699",
+      "point": [
+        49.6,
+        34.6
+      ],
+      "pointBasis": "approximate city/locality reference (not stadium coordinates)",
+      "coordinateSource": "https://www.geonames.org/696643/poltava.html"
+    },
+    "cff105a2c6714de7c6c5": {
+      "association": "TUR",
+      "name": "İskenderunspor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.3.white"
+        ],
+        [
+          "2026-07-01",
+          "TUR.3.red"
+        ]
+      ],
+      "locality": "İskenderun",
+      "region": "Hatay",
+      "point": [
+        36.4,
+        36.2
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=4258&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "d06304b7df0c6fccc13b": {
+      "association": "TUR",
+      "name": "Muğlaspor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.3.white"
+        ],
+        [
+          "2026-07-01",
+          "TUR.2"
+        ]
+      ],
+      "locality": "Muğla",
+      "region": "Muğla",
+      "point": [
+        36.9,
+        28.6
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=82&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "d19f1571d55f48ff9901": {
+      "association": "UKR",
+      "name": "Rukh Lviv",
+      "memberships": [
+        [
+          "2026-07-01",
+          "UKR.3.a"
+        ]
+      ],
+      "locality": "Lviv",
+      "region": "Lviv",
+      "source": "https://pfl.ua/news/1699",
+      "point": [
+        49.8,
+        24.0
+      ],
+      "pointBasis": "approximate city/locality reference (not stadium coordinates)",
+      "coordinateSource": "https://www.geonames.org/702550/lviv.html"
+    },
+    "d34a44dec9e8b67dece6": {
+      "association": "UKR",
+      "name": "FK Zorya Luhansk",
+      "memberships": [
+        [
+          "2026-01-01",
+          "UKR.1"
+        ],
+        [
+          "2026-07-01",
+          "UKR.1"
+        ]
+      ],
+      "locality": "Luhansk",
+      "region": "Luhansk",
+      "source": "https://en.wikipedia.org/wiki/FC_Zorya_Luhansk",
+      "point": null,
+      "pointBasis": "hold: wartime-displaced nominal locality; actual home/travel base not verified for both anchors"
+    },
+    "d4ce44ace82c13b96580": {
+      "association": "TUR",
+      "name": "Adana Demirspor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.2"
+        ],
+        [
+          "2026-07-01",
+          "TUR.3.white"
+        ]
+      ],
+      "locality": "Adana",
+      "region": "Adana",
+      "point": [
+        37.5,
+        35.4
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://github.com/openfootball/clubs",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "d627cc9162394506d091": {
+      "association": "TUR",
+      "name": "Kastamonuspor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.3.white"
+        ],
+        [
+          "2026-07-01",
+          "TUR.3.white"
+        ]
+      ],
+      "locality": "Kastamonu",
+      "region": "Kastamonu",
+      "point": [
+        41.4,
+        33.8
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=101&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "d774a863a4b3284f8de6": {
+      "association": "TUR",
+      "name": "Beykoz Anadoluspor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.3.white"
+        ]
+      ],
+      "locality": "Beykoz",
+      "region": "İstanbul",
+      "point": [
+        41.3,
+        28.5
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=2744&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "d89913cb324f42c1e632": {
+      "association": "UKR",
+      "name": "Penuel Kryvyi Rih",
+      "memberships": [
+        [
+          "2026-01-01",
+          "UKR.3.b"
+        ],
+        [
+          "2026-07-01",
+          "UKR.3.b"
+        ]
+      ],
+      "locality": "Kryvyi Rih",
+      "region": "Dnipropetrovsk",
+      "source": "https://pfl.ua/news/1220",
+      "point": [
+        47.9,
+        33.4
+      ],
+      "pointBasis": "approximate city/locality reference (not stadium coordinates)",
+      "coordinateSource": "https://www.geonames.org/UA/largest-cities-in-ukraine.html"
+    },
+    "da9c374df3eb9e74201d": {
+      "association": "TUR",
+      "name": "Karadeniz Ereğli Belediyespor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.4.group-3"
+        ],
+        [
+          "2026-07-01",
+          "TUR.4.group-3"
+        ]
+      ],
+      "locality": "Karadeniz Ereğli",
+      "region": "Zonguldak",
+      "point": [
+        41.3,
+        31.8
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/default.aspx?ftxtID=47492&pageID=982",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "dbf9516b144ced83ae82": {
+      "association": "UKR",
+      "name": "Epitsentr",
+      "memberships": [
+        [
+          "2026-01-01",
+          "UKR.1"
+        ],
+        [
+          "2026-07-01",
+          "UKR.1"
+        ]
+      ],
+      "locality": "Kamianets-Podilskyi",
+      "region": "Khmelnytskyi",
+      "source": "https://pfl.ua/news/1220",
+      "point": [
+        48.7,
+        26.6
+      ],
+      "pointBasis": "approximate city/locality reference (not stadium coordinates)",
+      "coordinateSource": "https://www.geonames.org/706950/kamieniec%20podolski.html"
+    },
+    "dc308e02d3cf73c5e1ff": {
+      "association": "TUR",
+      "name": "Beykoz İshaklı SF",
+      "memberships": [
+        [
+          "2026-07-01",
+          "TUR.4.group-1"
+        ]
+      ],
+      "locality": "Beykoz (İshaklı)",
+      "region": "İstanbul",
+      "point": [
+        41.3,
+        28.5
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.beykozhavadis.net/2023/08/beykoz-ishaklisporadi-beykoz-ishakli-fk.html",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "dd5a52fdeb4abee8ab0e": {
+      "association": "TUR",
+      "name": "Zonguldak Kömürspor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.4.group-3"
+        ],
+        [
+          "2026-07-01",
+          "TUR.4.group-3"
+        ]
+      ],
+      "locality": "Zonguldak",
+      "region": "Zonguldak",
+      "point": [
+        41.3,
+        31.8
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=2434&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "dd6461802b4d2b53c092": {
+      "association": "TUR",
+      "name": "Esenler Erokspor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.2"
+        ],
+        [
+          "2026-07-01",
+          "TUR.2"
+        ]
+      ],
+      "locality": "Esenler",
+      "region": "İstanbul",
+      "point": [
+        41.3,
+        28.5
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=964&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "e11cd6419a1e37ff7b54": {
+      "association": "TUR",
+      "name": "Bursaspor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.3.red"
+        ],
+        [
+          "2026-07-01",
+          "TUR.2"
+        ]
+      ],
+      "locality": "Bursa",
+      "region": "Bursa",
+      "point": [
+        40.1,
+        28.9
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://github.com/openfootball/clubs",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "e13d9b9c58f6deac9f5d": {
+      "association": "UKR",
+      "name": "Real Pharma Odesa",
+      "memberships": [
+        [
+          "2026-01-01",
+          "UKR.3.a"
+        ]
+      ],
+      "locality": "Odesa",
+      "region": "Odesa",
+      "source": "https://pfl.ua/news/1220",
+      "point": [
+        46.5,
+        30.7
+      ],
+      "pointBasis": "approximate city/locality reference (not stadium coordinates)",
+      "coordinateSource": "https://simplemaps.com/data/ua-cities.csv"
+    },
+    "e26121cac752fd421b74": {
+      "association": "TUR",
+      "name": "Eskişehirspor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.4.group-4"
+        ],
+        [
+          "2026-07-01",
+          "TUR.4.group-4"
+        ]
+      ],
+      "locality": "Eskişehir",
+      "region": "Eskişehir",
+      "point": [
+        39.6,
+        31.1
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=3&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "e4672b1f2de1d6317e15": {
+      "association": "TUR",
+      "name": "Altınordu",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.3.white"
+        ],
+        [
+          "2026-07-01",
+          "TUR.3.red"
+        ]
+      ],
+      "locality": "İzmir",
+      "region": "İzmir",
+      "point": [
+        38.6,
+        27.0
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=104&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "e68b95fd7e80cb4e49f9": {
+      "association": "TUR",
+      "name": "Fenerbahçe İstanbul",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.1"
+        ],
+        [
+          "2026-07-01",
+          "TUR.1"
+        ]
+      ],
+      "locality": "İstanbul",
+      "region": "İstanbul",
+      "point": [
+        41.3,
+        28.5
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://github.com/openfootball/clubs",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "e78e287d6f19288b8ee0": {
+      "association": "TUR",
+      "name": "Kocaelispor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.1"
+        ],
+        [
+          "2026-07-01",
+          "TUR.1"
+        ]
+      ],
+      "locality": "İzmit",
+      "region": "Kocaeli",
+      "point": [
+        40.9,
+        29.8
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://github.com/openfootball/clubs",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "e8f098b44168df68d961": {
+      "association": "TUR",
+      "name": "Bodrum",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.2"
+        ],
+        [
+          "2026-07-01",
+          "TUR.2"
+        ]
+      ],
+      "locality": "Bodrum",
+      "region": "Muğla",
+      "point": [
+        36.9,
+        28.6
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://github.com/openfootball/clubs",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "ea749e39a22807090052": {
+      "association": "UKR",
+      "name": "FC Kryvbas Kryvyi Rih",
+      "memberships": [
+        [
+          "2026-01-01",
+          "UKR.1"
+        ],
+        [
+          "2026-07-01",
+          "UKR.1"
+        ]
+      ],
+      "locality": "Kryvyi Rih",
+      "region": "Dnipropetrovsk",
+      "source": "https://github.com/openfootball/clubs",
+      "point": [
+        47.9,
+        33.4
+      ],
+      "pointBasis": "approximate city/locality reference (not stadium coordinates)",
+      "coordinateSource": "https://www.geonames.org/UA/largest-cities-in-ukraine.html"
+    },
+    "ea7e5e2976178f6acf57": {
+      "association": "TUR",
+      "name": "Yeni Mersin İdmanyurdu",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.3.red"
+        ]
+      ],
+      "locality": "Mersin",
+      "region": "Mersin",
+      "point": [
+        36.7,
+        33.7
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=4228&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "ed7e8226d30b1bc282e2": {
+      "association": "UKR",
+      "name": "Metalist'25",
+      "memberships": [
+        [
+          "2026-01-01",
+          "UKR.1"
+        ]
+      ],
+      "locality": "Kharkiv",
+      "region": "Kharkiv",
+      "source": "https://pfl.ua/news/1220",
+      "point": [
+        50.0,
+        36.3
+      ],
+      "pointBasis": "approximate city/locality reference (not stadium coordinates)",
+      "coordinateSource": "https://www.geonames.org/706483/kharkiv.html",
+      "note": "Pre-existing runtime label/identity ambiguity; PFL identifies Metalist 1925 with Kharkiv, not a new club-ID determination."
+    },
+    "eeb45650250fa3379fdb": {
+      "association": "TUR",
+      "name": "Çorum",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.2"
+        ],
+        [
+          "2026-07-01",
+          "TUR.1"
+        ]
+      ],
+      "locality": "Çorum",
+      "region": "Çorum",
+      "point": [
+        40.6,
+        34.8
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://github.com/openfootball/clubs",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "f04e8299b689bef052e7": {
+      "association": "TUR",
+      "name": "Sakaryaspor AŞ",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.2"
+        ],
+        [
+          "2026-07-01",
+          "TUR.3.red"
+        ]
+      ],
+      "locality": "Adapazarı",
+      "region": "Sakarya",
+      "point": [
+        40.7,
+        30.6
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=3594&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "f13d7accc09115f6c103": {
+      "association": "TUR",
+      "name": "Gençlerbirliği Ankara SK",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.1"
+        ],
+        [
+          "2026-07-01",
+          "TUR.1"
+        ]
+      ],
+      "locality": "Ankara",
+      "region": "Ankara",
+      "point": [
+        39.7,
+        32.5
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://github.com/openfootball/clubs",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "f19656869a53f6c23978": {
+      "association": "TUR",
+      "name": "Amed Sportif Faaliyetler",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.2"
+        ],
+        [
+          "2026-07-01",
+          "TUR.1"
+        ]
+      ],
+      "locality": "Diyarbakır",
+      "region": "Diyarbakır",
+      "point": [
+        38.1,
+        40.2
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=3678&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "f1c13fd1b07f082b6864": {
+      "association": "TUR",
+      "name": "Arnavutköy Belediyespor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.3.red"
+        ],
+        [
+          "2026-07-01",
+          "TUR.3.white"
+        ]
+      ],
+      "locality": "Arnavutköy",
+      "region": "İstanbul",
+      "point": [
+        41.3,
+        28.5
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=6039&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "f1c47e7aa76bfef803f7": {
+      "association": "UKR",
+      "name": "Poltava",
+      "memberships": [
+        [
+          "2026-01-01",
+          "UKR.1"
+        ],
+        [
+          "2026-07-01",
+          "UKR.2"
+        ]
+      ],
+      "locality": "Poltava",
+      "region": "Poltava",
+      "source": "https://pfl.ua/news/1220",
+      "point": [
+        49.6,
+        34.6
+      ],
+      "pointBasis": "approximate city/locality reference (not stadium coordinates)",
+      "coordinateSource": "https://www.geonames.org/696643/poltava.html"
+    },
+    "f3fa79bfdf6d0ca4ee1f": {
+      "association": "TUR",
+      "name": "Karaman",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.3.white"
+        ]
+      ],
+      "locality": "Karaman",
+      "region": "Karaman",
+      "point": [
+        37.0,
+        33.2
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=165&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "f543ab4af0ee915a35f0": {
+      "association": "UKR",
+      "name": "Nyva Vinnytsia",
+      "memberships": [
+        [
+          "2026-01-01",
+          "UKR.3.a"
+        ],
+        [
+          "2026-07-01",
+          "UKR.3.b"
+        ]
+      ],
+      "locality": "Vinnytsia",
+      "region": "Vinnytsia",
+      "source": "https://pfl.ua/news/1220",
+      "point": [
+        49.2,
+        28.5
+      ],
+      "pointBasis": "approximate city/locality reference (not stadium coordinates)",
+      "coordinateSource": "https://www.geonames.org/689558/vinnytsya.html"
+    },
+    "f5bc4b1501a30eacb273": {
+      "association": "TUR",
+      "name": "Sarıyer SK",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.2"
+        ],
+        [
+          "2026-07-01",
+          "TUR.2"
+        ]
+      ],
+      "locality": "Sarıyer",
+      "region": "İstanbul",
+      "point": [
+        41.3,
+        28.5
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://github.com/openfootball/clubs",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "f9c1bba018a57bf9965b": {
+      "association": "TUR",
+      "name": "Alanyaspor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.1"
+        ],
+        [
+          "2026-07-01",
+          "TUR.1"
+        ]
+      ],
+      "locality": "Alanya",
+      "region": "Antalya",
+      "point": [
+        36.8,
+        31.9
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://github.com/openfootball/clubs",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "fc3c5fae0e58d38eadc3": {
+      "association": "TUR",
+      "name": "Silifke Belediyespor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.4.group-2"
+        ],
+        [
+          "2026-07-01",
+          "TUR.4.group-2"
+        ]
+      ],
+      "locality": "Silifke",
+      "region": "Mersin",
+      "point": [
+        36.7,
+        33.7
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=3666&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "fd70402c70bd593edf39": {
+      "association": "TUR",
+      "name": "Galatasaray İstanbul",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.1"
+        ],
+        [
+          "2026-07-01",
+          "TUR.1"
+        ]
+      ],
+      "locality": "İstanbul",
+      "region": "İstanbul",
+      "point": [
+        41.3,
+        28.5
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://github.com/openfootball/clubs",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    },
+    "fe1551555cb765c5b714": {
+      "association": "TUR",
+      "name": "Belediye Kütahyaspor",
+      "memberships": [
+        [
+          "2026-01-01",
+          "TUR.4.group-4"
+        ],
+        [
+          "2026-07-01",
+          "TUR.3.red"
+        ]
+      ],
+      "locality": "Kütahya",
+      "region": "Kütahya",
+      "point": [
+        39.3,
+        29.6
+      ],
+      "pointBasis": "approximate province reference (not club or stadium coordinates)",
+      "source": "https://www.tff.org/Default.aspx?kulupID=133&pageID=28",
+      "coordinateSource": "https://openadmindata.org/tr/"
+    }
+  },
+  "holds": [
+    {
+      "id": "22927387b540d3882b43",
+      "name": "Feniks-Mariupol",
+      "reason": "hold: wartime-displaced nominal locality; actual home/travel base not verified for both anchors"
+    },
+    {
+      "id": "6bb7f1514c0872d631a1",
+      "name": "FC Shakhtar Donetsk",
+      "reason": "hold: wartime-displaced nominal locality; actual home/travel base not verified for both anchors"
+    },
+    {
+      "id": "d34a44dec9e8b67dece6",
+      "name": "FK Zorya Luhansk",
+      "reason": "hold: wartime-displaced nominal locality; actual home/travel base not verified for both anchors"
+    }
+  ]
+}

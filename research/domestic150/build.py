@@ -9,6 +9,8 @@ import json
 import sqlite3
 from reviews_extra import EXTRA
 from reviews_regional import REGIONAL
+from reviews_east_tur import EAST_TUR
+from reviews_east_ukr import UKRAINE
 import reviews_major  # registers additional reviewed fields
 import mls
 import north_america
@@ -62,6 +64,8 @@ def brazil(tier):
 REVIEW = {
     **EXTRA,
     **REGIONAL,
+    **EAST_TUR,
+    **UKRAINE,
     **{(start, source, '2026', ''):brazil(tier) for start in ('2026-01-01','2026-07-01') for tier, source in [(1,'bra_seriea'),(2,'conmebol_bra2')]},
     ('2026-01-01','ksa_pro','2025/26',''):saudi(1,SAUDI_TOP_JAN,'2025-08-30',[SAUDI_TOP_OPEN,SAUDI_RULES]),
     ('2026-01-01','ksa_t2','2025/26',''):saudi(2,SAUDI_LOWER_JAN,'2025-09-13',[SAUDI_LOWER_OPEN,SAUDI_RULES]),

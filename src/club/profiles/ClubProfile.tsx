@@ -1,3 +1,4 @@
+import {clubLocality} from '../../engine/club/locality'
 import {Schedule} from './Schedule'
 import {matchControls} from '../matchControls'
 import {deferredView} from '../../components/deferredView';
@@ -37,6 +38,7 @@ export function ClubProfile({club,scope,data}:{club:ProfileClub;scope:ProfileSco
   const reputationStart=timeline?.combinedStart??timeline?.snapshot.simulation?.state.options.historicalCutoff??scope.openingDate??start;
   const record=useMemo(()=>clubProfileRecord(timeline,club.id),[timeline,club.id]);
   const profile=data?.data?.profile;
+  const locality=clubLocality(club.id);
   const side=(!timeline||timeline.database===databaseVersion)?reserveIdentity(club.id):undefined;
   const owner=side?.parent;
   const parent=owner&&(timeline?.snapshot.packs.find(p=>p.clubs[owner])?.clubs[owner]??
@@ -88,7 +90,7 @@ export function ClubProfile({club,scope,data}:{club:ProfileClub;scope:ProfileSco
     </li>;
   })}</ul>:<p className="text-xs text-muted">No available records.</p>;
   return <div className="grid gap-3 pt-3">
-    <div className="flex flex-wrap items-center gap-2 text-xs text-muted"><AssociationLink code={assoc} label={nation?.name??assoc??unknown}><span className="inline-flex items-center gap-2">{nation&&<span aria-hidden="true"><NationFlag nation={nation} size="xs" year={Number((timeline?.date??start??'2026').slice(0,4))}/></span>} {nation?.name??assoc??unknown}</span></AssociationLink><span>·</span><span>Founded {profile?.founded??unknown}</span><span>·</span><span>{profile?.city??(locationObservation?'Listed club location: '+locationObservation.location:listedGroundLocation?'Listed ground location: '+listedGroundLocation:'City unknown')}</span></div>
+    <div className="flex flex-wrap items-center gap-2 text-xs text-muted"><AssociationLink code={assoc} label={nation?.name??assoc??unknown}><span className="inline-flex items-center gap-2">{nation&&<span aria-hidden="true"><NationFlag nation={nation} size="xs" year={Number((timeline?.date??start??'2026').slice(0,4))}/></span>} {nation?.name??assoc??unknown}</span></AssociationLink><span>·</span><span>Founded {profile?.founded??unknown}</span><span>·</span><span>{profile?.city??locality?.city??(locationObservation?'Listed club location: '+locationObservation.location:listedGroundLocation?'Listed ground location: '+listedGroundLocation:'City unknown')}</span>{locality?.region&&locality.region!==locality.city&&<><span>·</span><span>{locality.regionKind==='travel-area'?'Travel area: ':locality.regionKind==='federation'?'Regional federation: ':''}{locality.region}</span></>}</div>
     {side&&<p className="text-sm"><strong>{side.kind==='youth'?'Youth team':side.kind+' team'}</strong>
       {parent&&<> · Parent club <ClubLink club={parent} crest={false}/></>}</p>}
     <p className="text-sm"><strong>Current competition</strong> · {record.current.length?record.current.map((e,i)=><span key={e.competition}>{i?', ':''}<CompetitionLink code={e.competition} season={e.season} label={record.title(e.competition)}/> · {e.season}</span>):catalogueEntries?.length?catalogueEntries.map((e,i)=><span key={e.competition}>{i?', ':''}<CompetitionLink code={e.competition} season={e.season} label={e.title}/> · {e.season} (snapshot membership)</span>):scope.competitionTitle?<CompetitionLink code={scope.competition} label={scope.competitionTitle}/>:'Not available in this timeline'}</p>

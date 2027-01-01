@@ -391,8 +391,10 @@ export class Calendar {
       const pools=code==='ROU.3'?[0,2,4,6].map(i=>[...groups[i],...groups[i+1]]):groups
       this.feeders[code]=pools.map((group,i)=>group.map(club=>{
         this.feederOrigin.set(club.id,i)
-        check(!this.clubs[club.id],'Duplicate feeder club '+club.id)
-        register(club)
+        // The stable Turkish feeder IDs may already appear in a cup-only pack.
+        // Preserve that registration (and its rating), rather than mint an alias.
+        if(code==='TUR.4'&&this.clubs[club.id])check(this.clubs[club.id].association==='TUR','Feeder identity mismatch '+club.id)
+        else {check(!this.clubs[club.id],'Duplicate feeder club '+club.id);register(club)}
         return club.id
       }))
     }

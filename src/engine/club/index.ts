@@ -47,7 +47,7 @@ import {intermediateParents} from './irishIntermediate160'
 import {europeanShields} from './europeanShields'
 import {newDomesticCup,registryAcademies,registryRule} from './registryRules'
 import { unique,standings } from './formats'
-import { check, playMatch, strength, validateScore, supportedScoringPolicy } from './match'
+import { check, playMatch, strength, validateScore, supportedScoringPolicy, shuffle } from './match'
 import type { Command, Edition, Fixture, Inputs, Options, Pack, Settings, Start, State , Score} from './types'
 
 import {conferenceRule,refillWales,settleFeeders} from './feeders'
@@ -104,9 +104,11 @@ export function versionFor(options: Options) {
   check(options.reservePolicy===undefined||['reserves-v1','reserves-v2'].includes(options.reservePolicy)&&options.domesticPolicy==='selective-v9'&&
     (options.eloPolicy==='half-year-v8'||options.eloPolicy==='half-year-v9'||options.eloPolicy==='half-year-v10'||options.eloPolicy==='half-year-v11'||options.eloPolicy==='half-year-v12'),'Unsupported reserve policy')
   check(options.registryPolicy===undefined||['registry-v1','registry-v2'].includes(options.registryPolicy)&&options.domesticVersion===defaultDomesticVersion,'Invalid competition registry policy')
-  check(options.geographyPolicy===undefined||options.geographyPolicy==='geography-v1'&&options.domesticPolicy==='selective-v9','Invalid geography policy')
   check(options.movementPolicy===undefined||options.movementPolicy==='verified-movement-v1'&&options.domesticPolicy==='selective-v9','Invalid movement policy')
-  const suffix=[options.russianCupDraw,options.geographyPolicy,options.globalPolicy,options.russiaAccess,options.scoringPolicy,options.domesticPolicy,options.reservePolicy,options.uefaPolicy,options.qualificationPolicy,options.substitutionPolicy,options.eligibilityPolicy,formationPolicy,options.suspensionPolicy,options.registryPolicy,options.movementPolicy].filter(Boolean).map(s=>'-'+s).join('')
+  check(options.geographyPolicy===undefined||['geography-v1','geography-v2'].includes(options.geographyPolicy)&&options.domesticPolicy==='selective-v9','Invalid geography policy')
+  check(options.rivalryPolicy===undefined||['city-derby-v1','city-derby-v2'].includes(options.rivalryPolicy)&&usesMatchDynamics(options.scoringPolicy),'Invalid city derby policy')
+  check(options.survivalPolicy===undefined||options.survivalPolicy==='survival-race-v1'&&usesMatchDynamics(options.scoringPolicy),'Invalid survival race policy')
+  const suffix=[options.survivalPolicy,options.russianCupDraw,options.geographyPolicy,options.rivalryPolicy,options.globalPolicy,options.russiaAccess,options.scoringPolicy,options.domesticPolicy,options.reservePolicy,options.uefaPolicy,options.qualificationPolicy,options.substitutionPolicy,options.eligibilityPolicy,formationPolicy,options.suspensionPolicy,options.registryPolicy,options.movementPolicy].filter(Boolean).map(s=>'-'+s).join('')
   if(options.substitutionPolicy)check(options.domesticVersion===defaultDomesticVersion&&options.realRosters!==undefined&&options.naturalPositions===true,'Substitution policy requires strict real rosters')
   if(options.realRosters!==undefined){
     check(options.domesticVersion===defaultDomesticVersion,'Real rosters require the current domestic engine')
@@ -436,7 +438,8 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
         }
         const frenchContracted=!first&&code.startsWith('FRA.4.')&&frenchPools.every(c=>fields.has(c))&&ids.length===16
         const portugueseExpansion=!first&&code.startsWith('POR.4.')&&portugalDistrictCodes.every(c=>fields.has(c))&&ids.length===16
-        const format=vacant||rule.feederOnly||czechRegional||frenchContracted||portugueseExpansion?{...rule,size:ids.length}:rule
+        const territorySize=!first&&options.geographyPolicy==='geography-v2'&&(code.startsWith('GER.4.')&&y<2028||/^(SRB\.3|BIH\.2|BIH\.3\.fbih-|BUL\.3|SVK\.3|SVN\.3)/.test(code))
+        const format=vacant||rule.feederOnly||czechRegional||frenchContracted||portugueseExpansion||territorySize||!first&&code.startsWith('TUR.3.')?{...rule,size:ids.length}:rule
         const unified=code==='GRE.2.a'&&regionalPolicy(options.domesticPolicy)&&fields.get('GRE.2.b')?.length===0
         const e=settings[code]==='database-only'
           ? openPool(cal,p,ids,y,format,first,rating)
@@ -481,6 +484,17 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
       if(options.domesticPolicy==='selective-v9'&&!summer){austriaExchange(cal,leagues,fields,rules,y);settleFranceFeeders(cal,leagues,fields,y,rating);settleNetherlandsFeeders(cal,leagues,fields,y,rating);settlePortugalDistricts(cal,leagues,fields,y);settleSpainFeeders(cal,leagues,fields,y,rating);settleItalyFeeders(cal,leagues,fields,y,rating)}
       if(options.domesticPolicy==='selective-v9'&&!summer){settleCafPools(cal,leagues,fields,y,rating);settleTunisiaPools(cal,leagues,fields);settleAlgeriaPools(cal,leagues,fields,rating);settleTanzaniaPool(cal,leagues,fields,y,rating);settleSouthAfricaPools(cal,leagues,fields,rating)}
       if(auditedPolicy(options.domesticPolicy)&&!summer&&y===2027)transitionRegions(cal,leagues,fields)
+      if(!summer&&y===2025&&options.domesticPolicy==='selective-v9'){
+        const red=fields.get('TUR.3.red'),white=fields.get('TUR.3.white')
+        // The sourced 2025/26 field has 17 active red and 19 white clubs.
+        // Next season uses 18/18; the federation's future actual draw is
+        // unknown in a January save, so move only the surplus slot by seed.
+        if(red?.length===17&&white?.length===19){
+          const id=shuffle(white.slice().sort(),input.seed,'TUR.3/2026/rebalance')[0]
+          fields.set('TUR.3.red',[...red,id]);fields.set('TUR.3.white',white.filter(c=>c!==id))
+          warning(leagues.get('TUR.3.red')!,'Projected 18/18 group allocation for the next season; official draw not inferred.')
+        }
+      }
       if(!summer)redraw(cal,leagues,fields,y)
       if(!summer)recycleOberliga(cal,leagues)
       if(playoffPolicy(options.domesticPolicy)&&!summer&&y===2025){
@@ -886,6 +900,15 @@ function editRegularLeague(state:State,input:Inputs,e:Edition,f:Fixture,score:Sc
   const year=Number(e.season.slice(0,4))
   const rule=leagueRulesFor(input.start,year,options)[code]
   if(!rule||rule.championship==='periods')return
+  if(options.survivalPolicy){
+    // The survival ledger activates only after 75% of a balanced regular season.
+    // An edit before that point is local unless a later survival-sensitive
+    // score already exists (including reserved future results).
+    const n=e.table.length, full=(n-1)*(rule.legs??2)
+    const games=e.fixtures.filter(g=>g.counts&&g.stage==='league')
+    const earliest=games.map(g=>g.date).sort()[Math.ceil(n*Math.ceil(full*.75)/2)-1]
+    if(games.length===n*full/2&&(!earliest||f.date>earliest||games.some(g=>g.score&&g.date>earliest)))return
+  }
   const updatedFixture=editLeagueFixture(state,e,f,score)
   const fixtures=e.fixtures.map(g=>g===f?updatedFixture:g)
   const adjustments=Object.fromEntries(e.table.map(r=>[r.club,r.adjustment]))

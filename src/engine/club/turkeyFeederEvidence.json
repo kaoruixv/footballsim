@@ -1,0 +1,341 @@
+{
+  "2026-01-01": {
+    "knownBy": "2025-12-22",
+    "status": "published-current-groups; top six per group after week 15",
+    "sources": [
+      "https://www.tff.org/Default.aspx?grupID=2783&hafta=15&pageID=1770",
+      "https://www.tff.org/Default.aspx?grupID=2784&hafta=15&pageID=1770",
+      "https://www.tff.org/Default.aspx?grupID=2785&hafta=15&pageID=1770",
+      "https://www.tff.org/Default.aspx?grupID=2786&hafta=15&pageID=1770",
+      "https://www.tff.org/Resources/TFF/Documents/STATULER/2025-2026/TFF-3-Lig-Musabakalari-Statusu.pdf"
+    ],
+    "groups": [
+      [
+        {
+          "id": "6f2d84dfb2198757d736",
+          "name": "Etimesgut Belediyespor",
+          "association": "TUR",
+          "estimate": 1257
+        },
+        {
+          "id": "4ee292dfb7a067152283",
+          "name": "İnegöl Kafkas Gençlikspor",
+          "association": "TUR",
+          "estimate": 1257
+        },
+        {
+          "id": "2ce6687c75fbbeaf5a04",
+          "name": "Küçükçekmece Sinopspor",
+          "association": "TUR",
+          "estimate": 1257
+        },
+        {
+          "id": "27ae6aca6a8c973d8e4d",
+          "name": "Bursa Yıldırımspor",
+          "association": "TUR",
+          "estimate": 1257
+        },
+        {
+          "id": "6fc60e5de09177f2c305",
+          "name": "Galata SK",
+          "association": "TUR",
+          "estimate": 1257
+        },
+        {
+          "id": "b05da8d95ad8cd67a711",
+          "name": "Çorluspor 1947",
+          "association": "TUR",
+          "estimate": 1257
+        }
+      ],
+      [
+        {
+          "id": "a63a339da1862c3fa319",
+          "name": "12 Bingölspor",
+          "association": "TUR",
+          "estimate": 1257
+        },
+        {
+          "id": "4b2508452d962f8852b5",
+          "name": "Karaköprü Belediyespor",
+          "association": "TUR",
+          "estimate": 1257
+        },
+        {
+          "id": "7a54e64f175708846a53",
+          "name": "Osmaniyespor FK",
+          "association": "TUR",
+          "estimate": 1257
+        },
+        {
+          "id": "fc3c5fae0e58d38eadc3",
+          "name": "Silifke Belediyespor",
+          "association": "TUR",
+          "estimate": 1257
+        },
+        {
+          "id": "7269b5bcef3990f4aa2d",
+          "name": "Erciyes 38 FSK",
+          "association": "TUR",
+          "estimate": 1257
+        },
+        {
+          "id": "94c5fb49109ec90885f5",
+          "name": "Mazıdağı Fosfatspor",
+          "association": "TUR",
+          "estimate": 1257
+        }
+      ],
+      [
+        {
+          "id": "4e2b3df0d640e5d717cc",
+          "name": "Sebat Gençlikspor",
+          "association": "TUR",
+          "estimate": 1257
+        },
+        {
+          "id": "590f1d5dc3874ac2fd75",
+          "name": "52 Orduspor",
+          "association": "TUR",
+          "estimate": 1257
+        },
+        {
+          "id": "201cfdc03ec44fee8865",
+          "name": "Fatsa Belediyespor",
+          "association": "TUR",
+          "estimate": 1257
+        },
+        {
+          "id": "8e8f0a1c8d424698c59d",
+          "name": "Yozgat Belediyesi Bozokspor",
+          "association": "TUR",
+          "estimate": 1257
+        },
+        {
+          "id": "da9c374df3eb9e74201d",
+          "name": "Karadeniz Ereğli Belediyespor",
+          "association": "TUR",
+          "estimate": 1257
+        },
+        {
+          "id": "dd5a52fdeb4abee8ab0e",
+          "name": "Zonguldak Kömürspor",
+          "association": "TUR",
+          "estimate": 1257
+        }
+      ],
+      [
+        {
+          "id": "fe1551555cb765c5b714",
+          "name": "Belediye Kütahyaspor",
+          "association": "TUR",
+          "estimate": 1257
+        },
+        {
+          "id": "5ddcb9d529ad85f031c9",
+          "name": "Karşıyaka SK",
+          "association": "TUR",
+          "estimate": 1257
+        },
+        {
+          "id": "e26121cac752fd421b74",
+          "name": "Eskişehirspor",
+          "association": "TUR",
+          "estimate": 1257
+        },
+        {
+          "id": "b6d190aed1930da2f176",
+          "name": "Balıkesirspor",
+          "association": "TUR",
+          "estimate": 1257
+        },
+        {
+          "id": "3c6c3f40a6226e3f634b",
+          "name": "Ayvalıkgücü Belediyespor",
+          "association": "TUR",
+          "estimate": 1257
+        },
+        {
+          "id": "3b2d1ed4df7d55715755",
+          "name": "Uşakspor",
+          "association": "TUR",
+          "estimate": 1257
+        }
+      ]
+    ],
+    "promotionPlaces": 6,
+    "relegationPlaces": 7,
+    "note": "Twenty-four sampled promotion candidates, not a complete T4 league. Four group champions plus two cross-group playoff winners in reality. Actual final standings, licence approvals and individual promotion results not inferred.",
+    "ratingEvidence": "Existing I1 opening estimate or same-anchor V8 lock, earlier dated prior or median of the same dated Turkish T4 peer cohort when absent."
+  },
+  "2026-07-01": {
+    "knownBy": "2026-05-19",
+    "status": "sporting eligibility retained by ratification; upcoming regional placement not yet known",
+    "sources": [
+      "https://www.tff.org/Default.aspx?grupID=2783&hafta=30&pageID=1770",
+      "https://www.tff.org/Default.aspx?grupID=2784&hafta=30&pageID=1770",
+      "https://www.tff.org/Default.aspx?grupID=2785&hafta=30&pageID=1770",
+      "https://www.tff.org/Default.aspx?grupID=2786&hafta=30&pageID=1770",
+      "https://www.tff.org/default.aspx?ftxtID=50600&pageID=687",
+      "https://www.tff.org/Resources/TFF/Auto/e79a33b63cb348ae8033d7d1d9e6e49e.pdf"
+    ],
+    "groups": [
+      [
+        {
+          "id": "2ce6687c75fbbeaf5a04",
+          "name": "Küçükçekmece Sinopspor",
+          "association": "TUR",
+          "estimate": 1257
+        },
+        {
+          "id": "6f2d84dfb2198757d736",
+          "name": "Etimesgut Belediyespor",
+          "association": "TUR",
+          "estimate": 1257
+        },
+        {
+          "id": "27ae6aca6a8c973d8e4d",
+          "name": "Bursa Yıldırımspor",
+          "association": "TUR",
+          "estimate": 1257
+        },
+        {
+          "id": "5d9809e2ebf1be292933",
+          "name": "Silivrispor",
+          "association": "TUR",
+          "estimate": 1287
+        },
+        {
+          "id": "dc308e02d3cf73c5e1ff",
+          "name": "Beykoz İshaklı SF",
+          "association": "TUR",
+          "estimate": 1257
+        },
+        {
+          "id": "18ebe65ead00b1174785",
+          "name": "Bursa Nilüfer FK",
+          "association": "TUR",
+          "estimate": 1257
+        }
+      ],
+      [
+        {
+          "id": "7269b5bcef3990f4aa2d",
+          "name": "Erciyes 38 FSK",
+          "association": "TUR",
+          "estimate": 1257
+        },
+        {
+          "id": "fc3c5fae0e58d38eadc3",
+          "name": "Silifke Belediyespor",
+          "association": "TUR",
+          "estimate": 1257
+        },
+        {
+          "id": "b4b48afdd992399086b0",
+          "name": "Malatya Yeşilyurtspor",
+          "association": "TUR",
+          "estimate": 1257
+        },
+        {
+          "id": "94c5fb49109ec90885f5",
+          "name": "Mazıdağı Fosfatspor",
+          "association": "TUR",
+          "estimate": 1257
+        },
+        {
+          "id": "8c08680ce72a68e61fa1",
+          "name": "Ağrı 1970 SK",
+          "association": "TUR",
+          "estimate": 1257
+        },
+        {
+          "id": "4b2508452d962f8852b5",
+          "name": "Karaköprü Belediyespor",
+          "association": "TUR",
+          "estimate": 1257
+        }
+      ],
+      [
+        {
+          "id": "da9c374df3eb9e74201d",
+          "name": "Karadeniz Ereğli Belediyespor",
+          "association": "TUR",
+          "estimate": 1257
+        },
+        {
+          "id": "8e8f0a1c8d424698c59d",
+          "name": "Yozgat Belediyesi Bozokspor",
+          "association": "TUR",
+          "estimate": 1311
+        },
+        {
+          "id": "201cfdc03ec44fee8865",
+          "name": "Fatsa Belediyespor",
+          "association": "TUR",
+          "estimate": 1296
+        },
+        {
+          "id": "dd5a52fdeb4abee8ab0e",
+          "name": "Zonguldak Kömürspor",
+          "association": "TUR",
+          "estimate": 1257
+        },
+        {
+          "id": "aa21f5cda18e08757120",
+          "name": "Pazarspor",
+          "association": "TUR",
+          "estimate": 1279
+        },
+        {
+          "id": "3cfdeb6b831089ed2733",
+          "name": "Karabük İdman Yurdu",
+          "association": "TUR",
+          "estimate": 1257
+        }
+      ],
+      [
+        {
+          "id": "e26121cac752fd421b74",
+          "name": "Eskişehirspor",
+          "association": "TUR",
+          "estimate": 1257
+        },
+        {
+          "id": "5ddcb9d529ad85f031c9",
+          "name": "Karşıyaka SK",
+          "association": "TUR",
+          "estimate": 1257
+        },
+        {
+          "id": "3c6c3f40a6226e3f634b",
+          "name": "Ayvalıkgücü Belediyespor",
+          "association": "TUR",
+          "estimate": 1305
+        },
+        {
+          "id": "b6d190aed1930da2f176",
+          "name": "Balıkesirspor",
+          "association": "TUR",
+          "estimate": 1296
+        },
+        {
+          "id": "3b2d1ed4df7d55715755",
+          "name": "Uşakspor",
+          "association": "TUR",
+          "estimate": 1257
+        },
+        {
+          "id": "b96f82b82c6ee7e90c3e",
+          "name": "Denizli İdman Yurdu SK",
+          "association": "TUR",
+          "estimate": 1257
+        }
+      ]
+    ],
+    "promotionPlaces": 6,
+    "relegationPlaces": 6,
+    "note": "Highest six retained clubs per old T4 group, excluding all six promoted clubs and all relegated clubs from TFF's May 19 ratification. The old groups only support reproducible candidate sampling; new groups were set July 2, after the anchor. This is a national candidate pool, not the official new regional fields or a confirmation of individual licence/registration paperwork. The Bursa Nilüfer pre-anchor sporting identity is preserved: rights transfer to Gemlik was agreed in July, not before opening.",
+    "ratingEvidence": "Existing I1 opening estimate or same-anchor V8 lock, earlier dated prior or median of the same dated Turkish T4 peer cohort when absent."
+  }
+}

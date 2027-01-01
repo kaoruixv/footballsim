@@ -1,5 +1,9 @@
 # Performance workflow and benchmark register
 
+## 1.6.1 consolidation replay check · 2027-01-01
+
+Re-ran the same eight-league seed-42 reproducer after V12 and Eastern survival integration: isolated detailed/background/future edits 0 calls (4.15/2.16/2.32 ms), dependent edit 824 calls (355.19 ms, two build passes/one resolve pass), reserved edit 3 calls. Late survival-sensitive edits now require dependent replay and strict save validation passes. Earlier 632-call baseline used different rating/policy inputs; this is not a controlled speed comparison. Heap/peak memory not remeasured.
+
 ## 1.6.1 dependent result correction · 2027-01-01
 
 Reproducer: `node scripts/clubReplayDedup161.mjs`, July 2026, seed 42, eight European leagues (ENG.1 detailed; ENG.2, ESP.1, GER.1, ITA.1, FRA.1, NED.1, POR.1 background), advance through 6 January 2027; edit earliest English league result. Baseline uses the original `b94170c8` coaching replay; comparison uses committed-input signature + participant-history reuse, same fixture/edit and save configuration.

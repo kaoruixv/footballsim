@@ -4,6 +4,7 @@ import {reserveTeam} from './reserveRules'
 import type {Edition} from './types'
 import areas from './areaByClub.json'
 import points from './groundPoints.json'
+import eastern from './eastGeographyData.json'
 
 type Point=[number,number]
 type Area=[string,number,number]
@@ -38,7 +39,12 @@ export function germanRegion(cal:Calendar,id:string){
   const i=germanPool(cal,id)
   return i===undefined?undefined:regionalliga[i<4?0:i<7?1:i<10?2:i<12?3:4]
 }
+const eastPoints:Record<string,number[]>=eastern.points
+const serbiaRegions:Record<string,string>=eastern.serbiaRegions
+const fixedRegions:Record<string,Record<string,Record<string,string>>>=eastern.fixedRegions
 function point(cal:Calendar,id:string):Point|undefined{
+  const east=cal.input.options.geographyPolicy==='geography-v2'?eastPoints[id]:undefined
+  if(east)return [east[0],east[1]]
   const p=grounds[id]
   if(p)return [p[0],p[1]]
   const area=areasByCode[byClub[id]??String(cal.feederOrigin.get(id))]
@@ -105,9 +111,94 @@ const layouts:Record<string,Record<string,Point>>={
     f:[42.9,13.6],g:[41.8,12],h:[41,16],i:[38,15]},
   'GER.4':{nord:[53,9.8],west:[51.3,7],sudwest:[49,9.7],nordost:[51.6,13]}
 }
+// Fixed federation jurisdictions cannot be treated as interchangeable
+// vacancies. Dynamic group formats use travel costs instead of hard borders.
+const serbianGroups=['beograd','istok','vojvodina','zapad'].map(z=>'SRB.3.srpska-liga-'+z)
+export function territory(cal:Calendar,id:string,tier:string,year:number):string|undefined{
+  if(tier==='GER.4'&&year<2028)return germanRegion(cal,id)
+  if(tier==='SRB.3')return serbiaRegions[id]
+  return fixedRegions[cal.input.start]?.[tier]?.[id]
+}
+export function territorialRedraw(cal:Calendar,leagues:Map<string,Edition>,fields:Map<string,string[]>,year:number){
+  if(cal.input.options.geographyPolicy!=='geography-v2')return
+  const batches:[string,string[],string][]=[
+    ['GER.4',regionalliga,'GER.3'],['SRB.3',serbianGroups,'SRB.2'],
+    ['BIH.2',['BIH.2.fbih','BIH.2.rs'],'BIH.1'],
+    ['BIH.3.fbih',['centar','jug','sjever','zapad'].map(z=>'BIH.3.fbih-'+z),'BIH.2.fbih'],
+    ['BUL.3',['ne','nw','se','sw'].map(z=>'BUL.3.'+z),'BUL.2'],
+    ['SVK.3',['stred','vychod','zapad'].map(z=>'SVK.3.'+z),'SVK.2'],
+    ['SVN.3',['vzhod','zahod'].map(z=>'SVN.3.'+z),'SVN.2']
+  ]
+  for(const [tier,codes,upper] of batches){
+    if(tier==='GER.4'&&year>=2027)continue // the 2027/28 DFB transition has its own rules
+    if(!leagues.get(upper)?.complete||cal.input.settings[upper]==='database-only'||
+      !codes.every(c=>leagues.get(c)?.complete&&!leagues.get(c)?.deferred&&fields.has(c)&&cal.input.settings[c]!=='database-only'))continue
+    const prior=new Map(codes.flatMap(code=>{
+      const e=leagues.get(code)!
+      return (e.table?.map(r=>r.club)??Object.keys(e.clubs)).map(id=>[id,code] as const)
+    }))
+    const current=new Map(codes.flatMap(code=>fields.get(code)!.map(id=>[id,code] as const)))
+    const ids=[...current.keys()]
+    if(ids.length!==codes.reduce((n,c)=>n+fields.get(c)!.length,0)){
+      warning(leagues.get(upper)!,'Duplicate regional membership: territorial allocation held for review.')
+      continue
+    }
+    const assignment=new Map<string,string>()
+    let unresolved=false
+    for(const id of ids){
+      const dest=territory(cal,id,tier,year)??prior.get(id)
+      if(!dest||!codes.includes(dest))unresolved=true
+      assignment.set(id,dest&&codes.includes(dest)?dest:current.get(id)!)
+    }
+    if(unresolved)warning(leagues.get(upper)!,'Unresolved territorial affiliations: provisional entrants require review.')
+    const admitted=codes.flatMap(code=>leagues.get(code)!.feederDecision?.admitted??[])
+    for(const code of codes){
+      fields.set(code,ids.filter(id=>assignment.get(id)===code))
+      const decision=leagues.get(code)!.feederDecision
+      if(decision)decision.admitted=admitted.filter(id=>assignment.get(id)===code)
+    }
+    for(const e of leagues.values())for(const move of e.movements)
+      if(codes.includes(move.target)&&assignment.has(move.club))move.target=assignment.get(move.club)!
+  }
+}
+function centre(cal:Calendar,ids:string[]):Point|undefined{
+  const known=ids.flatMap(id=>{const p=point(cal,id);return p?[p]:[]})
+  if(!known.length)return
+  return [known.reduce((n,p)=>n+p[0],0)/known.length,known.reduce((n,p)=>n+p[1],0)/known.length]
+}
+function km(p:Point,q:Point){
+  return Math.round(Math.hypot(111*(p[0]-q[0]),111*Math.cos(q[0]*Math.PI/180)*(p[1]-q[1])))
+}
+// TFF 3. Lig feeder groups are geographically drawn, but the playable
+// red/white TFF 2. Lig groups are not fixed geographical territories.
+// Match the vacated feeder slots geographically; leave group sizes intact.
+export function recycleTurkeyRegions(cal:Calendar,groups:string[][],admitted:string[],relegated:string[]){
+  const slots=groups.map(g=>g.filter(id=>admitted.includes(id)).length)
+  const original=new Map(relegated.map((id,i)=>[id,groups.findIndex(g=>g.includes(admitted[i]))]))
+  const centres=groups.map(g=>centre(cal,g))
+  const assigned=allocate(relegated,slots,(id,i)=>{
+    const p=point(cal,id),q=centres[i]
+    return p&&q?km(p,q):original.get(id)===i?0:100000
+  },()=>false,relegated.length)
+  if(!assigned)return false
+  for(const [i,g] of groups.entries()){
+    const next=[...g.filter(id=>!admitted.includes(id)),...relegated.filter(id=>assigned.get(id)===i)]
+    g.splice(0,g.length,...next)
+  }
+  return true
+}
 export function redraw(cal:Calendar,leagues:Map<string,Edition>,fields:Map<string,string[]>,year:number){
   if(!cal.input.options.geographyPolicy)return
-  for(const [tier,layout] of Object.entries(layouts)){
+  territorialRedraw(cal,leagues,fields,year)
+  const projectedLayouts={...layouts}
+  if(cal.input.options.geographyPolicy==='geography-v2'){
+    // Ukrainian PFL groups are geographically arranged, but their precise
+    // boundary shifts each edition. Use the actual prior field's centres.
+    const a=leagues.get('UKR.3.a'),b=leagues.get('UKR.3.b')
+    const first=a?.table&&centre(cal,a.table.map(r=>r.club)),second=b?.table&&centre(cal,b.table.map(r=>r.club))
+    if(first&&second)projectedLayouts['UKR.3']={a:first,b:second}
+  }
+  for(const [tier,layout] of Object.entries(projectedLayouts)){
     if(tier==='GER.4'&&(year<2027||fields.get('GER.4.bayern')?.length!==0))continue
     const keys=Object.keys(layout),codes=keys.map(k=>tier+'.'+k)
     const groups=codes.map(code=>leagues.get(code)!)

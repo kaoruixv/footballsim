@@ -1,10 +1,11 @@
+import {survivalLedger} from './survival'
 import {calendarOrigin} from './calendarOrigin'
 import {activateResults,compareResults,isRealised} from '../temporal'
 import {compactFixture,shouldCompact} from './lightweight'
 import type {ReportProgress} from '../../club/timelineProgress'
 import {congestionContribution} from '../matchDynamics'
 import {Availability,openingGames} from './availability'
-import {moraleAt,confidenceAfter,isRivalry,type Confidence} from './confidence'
+import {moraleAt,confidenceAfter,rivalryWeight,type Confidence} from './confidence'
 import {fixtureRating,ratingExpectation,ratingLookup,ratedClubs} from './seasonalElo'
 import {playedMinutes,strength,homeEdge,competitionRates,usesMatchDynamics,experimentalScoringPolicy,check,playMatch,applyEditedLeagueScore} from './match'
 import {beginReplayPass,recordProgressEvent,recordReusedFixture} from './replayTelemetry'
@@ -82,7 +83,7 @@ export function managedProjection(input:Inputs,previous:State|undefined,build:Bu
   })
   const cached=prediction??new Map<string,Fixture>()
   const canReuse=modern&&!input.options.coaching&&!windows.length
-  type Replay={index:number;signature:string;homePrior?:string;awayPrior?:string}
+  type Replay={index:number;signature:string;homePrior?:string;awayPrior?:string;leaguePrior?:string}
   let prior=new Map<string,Replay>()
   // The previous committed world is also a valid prediction for same-date
   // corrections. Compare *inputs* (not just cached scores) and propagate
@@ -112,10 +113,12 @@ export function managedProjection(input:Inputs,previous:State|undefined,build:Bu
         committed.set(key,f)
       }
     }
-    const last=new Map<string,string>()
+    const last=new Map<string,string>(),leagueLast=new Map<string,string>()
     oldEntries.sort((a,b)=>compareResults(a.f.date,a.key,b.f.date,b.key))
     for(const [index,{f,key,signature}] of oldEntries.entries()){
-      prior.set(key,{index,signature,homePrior:last.get(f.home),awayPrior:last.get(f.away)})
+      const league=input.options.survivalPolicy&&f.stage==='league'?key.split('/',2).join('/'):undefined
+      prior.set(key,{index,signature,homePrior:last.get(f.home),awayPrior:last.get(f.away),leaguePrior:league?leagueLast.get(league):undefined})
+      if(league)leagueLast.set(league,key)
       last.set(f.home,key);last.set(f.away,key)
     }
   }
@@ -163,23 +166,28 @@ export function managedProjection(input:Inputs,previous:State|undefined,build:Bu
     const replay=new Map<string,Replay>()
     const last=new Map<string,string>()
     const changed=new Set<string>()
+    const leagueLast=new Map<string,string>(),changedLeagues=new Set<string>()
     let stable=keys.length===prior.size
     for(const [i,{args}] of ordered.entries()){
       const [f,clubs,,key,,detailed,first,fixed]=args
       const signature=JSON.stringify([f,first?.score,fixed,detailed,strength(clubs[f.home]),strength(clubs[f.away])])
       const before=prior.get(key)
       const homePrior=last.get(f.home),awayPrior=last.get(f.away)
+      const league=input.options.survivalPolicy&&f.stage==='league'?key.split('/',2).join('/'):undefined
+      const leaguePrior=league?leagueLast.get(league):undefined
       const same=before?.signature===(pass===0&&committed.size?signatureFor(f,first?.score,fixed,!!detailed,clubs):signature)
       if(!same||before.index!==i)stable=false
       if((canReuse||pass===0&&committed.size>0)&&cached.has(key)&&same&&before.homePrior===homePrior&&before.awayPrior===awayPrior&&
-        !changed.has(f.home)&&!changed.has(f.away)&&
+        !changed.has(f.home)&&!changed.has(f.away)&&(!league||!changedLeagues.has(league)&&before.leaguePrior===leaguePrior)&&
         (pass>0||cached.get(key)===committed.get(key))){
         ordered[i].settled=cached.get(key)
       }else{
+        if(league)changedLeagues.add(league)
         changed.add(f.home)
         changed.add(f.away)
       }
-      replay.set(key,{index:i,signature,homePrior,awayPrior})
+      replay.set(key,{index:i,signature,homePrior,awayPrior,leaguePrior})
+      if(league)leagueLast.set(league,key)
       last.set(f.home,key)
       last.set(f.away,key)
     }
@@ -210,7 +218,7 @@ export function managedProjection(input:Inputs,previous:State|undefined,build:Bu
     prior=replay
     // Rebuild availability, suspensions and morale even for reused reports.
     cached.clear()
-    resolveGames(input,pending,keys,cached,coach,opening,recorded,report,legacyKeys)
+    resolveGames(input,pending,keys,cached,coach,opening,recorded,report,legacyKeys,next.editions)
   }
   throw new Error('Club player replay did not converge')
 }
@@ -250,7 +258,7 @@ export function playLeagueFixtures(state:State,edition:Edition,fixtures:Fixture[
   for(const f of fixtures)add(edition,f)
   const results=new Map<string,Fixture>()
   resolveGames(state,pending,[...pending.keys()].sort(byDate(pending)),results,
-    {teams:{},log:{},enabled:false},opening)
+    {teams:{},log:{},enabled:false},opening,undefined,undefined,undefined,state.editions)
   return results
 }
 
@@ -305,7 +313,7 @@ export function editLeagueFixture(state:State,edition:Edition,fixture:Fixture,sc
     if(targetAsOf!==undefined&&g.date>=targetAsOf&&(recorded.get(gKey)??Infinity)>targetBatch!)continue
     if(modern){
       const expected=ratingExpectation(strength(gClubs[g.home]),strength(gClubs[g.away]),g.neutral?0:homeEdge(opts))
-      const derby=isRivalry(g.home,g.away)
+      const derby=rivalryWeight(g.home,g.away,state.options.rivalryPolicy)
       for(const [side,id] of [g.home,g.away].entries()){
         if(!clubs.has(id))continue
         const prediction=side===0?expected:1-expected
@@ -350,7 +358,7 @@ export function editLeagueFixture(state:State,edition:Edition,fixture:Fixture,sc
 
 // The live reader and kickoff replay use the same event, even when a
 // lightweight fixture carries no visible report or kickoff snapshot.
-function afterResult(last:Confidence|undefined,day:number,id:string,f:Fixture,expected:number,derby:boolean,refined:boolean){
+function afterResult(last:Confidence|undefined,day:number,id:string,f:Fixture,expected:number,derby:number,refined:boolean){
   const {hg,ag,kicks}=f.score!
   const sign=f.home===id?1:-1
   return confidenceAfter(moraleAt(last,day),day,expected,sign*(hg-ag),kicks?sign*(kicks[0]-kicks[1]):0,
@@ -358,7 +366,7 @@ function afterResult(last:Confidence|undefined,day:number,id:string,f:Fixture,ex
 }
 
 function resolveGames(input:Inputs,pending:Map<string,Entry>,keys:string[],cached:Map<string,Fixture>,
-  coach:Coaching,opening:ReturnType<typeof openingGames>|undefined,recorded?:Map<string,number>,report?:ReportProgress,legacyKeys?:Set<string>){
+  coach:Coaching,opening:ReturnType<typeof openingGames>|undefined,recorded?:Map<string,number>,report?:ReportProgress,legacyKeys?:Set<string>,editions?:Edition[]){
     const modern=usesMatchDynamics(input.options.scoringPolicy)
     const refined=input.options.scoringPolicy===experimentalScoringPolicy
     const recent=new Map<string,{day:number;duration:number}[]>()
@@ -372,7 +380,7 @@ function resolveGames(input:Inputs,pending:Map<string,Entry>,keys:string[],cache
     // Explicitly played future fixtures have a smaller set of prior results
     // than a later calendar advance. Rebuild their kickoff context from IDs,
     // never from trusted scores or copied condition snapshots.
-    type Event={key:string;day:number;fixture:Fixture;expected:number;derby:boolean}
+    type Event={key:string;day:number;fixture:Fixture;expected:number;derby:number}
     const events=new Map<string,Event[]>()
     function atKickoff(id:string,key:string,day:number){
       const batch=recorded?.get(key)
@@ -389,6 +397,7 @@ function resolveGames(input:Inputs,pending:Map<string,Entry>,keys:string[],cache
       }
       return {book,morale:moraleAt(prior,day),fatigue:Math.min(.045,fatigue)}
     }
+    const survival=input.options.survivalPolicy&&editions?survivalLedger(input,editions,(key,f)=>pending.has(key)?cached.get(key)?.score:f.score,recorded):undefined
     const forms:Record<string,Form>=Object.create(null)
     const days:Record<string,number>=Object.create(null)
     const latest=new Map<string,number>()
@@ -444,14 +453,14 @@ function resolveGames(input:Inputs,pending:Map<string,Entry>,keys:string[],cache
       const named=options.realRosters!==undefined||Object.values(teams).some(t=>t.roster.length>0)
       const compact=modern&&shouldCompact(input,key,f)
       const played=settled??playMatch(f,clubs,seed,key,options,compact?false:detailed,first,fixed,{teams,forms,day,days,
-        ...modern?{morale,...(refined?{fatigue}:{}),teamOnly:!named||input.options.teamLevelResults?.[key]===1}:{},
+        ...modern?{morale,survival:survival?.(f,key),...(refined?{fatigue}:{}),teamOnly:!named||input.options.teamLevelResults?.[key]===1}:{},
         legacyFormation:!modern&&oldFormation[key]!==1&&(!modernFormation||Object.hasOwn(old,key))},compact)
       const result=compact?compactFixture(played,key):played
       cached.set(key,result)
       if(modern&&result.score){
         const expected=ratingExpectation(strength(clubs[f.home]),strength(clubs[f.away]),f.neutral?0:homeEdge(options))
         const score=result.score
-        const derby=isRivalry(f.home,f.away)
+        const derby=rivalryWeight(f.home,f.away,input.options.rivalryPolicy)
         for(const [side,id] of ids.entries()){
           const prediction=side===0?expected:1-expected
           if(refined){
@@ -511,7 +520,7 @@ export function clubHistory(state:State,id:string){
       const home=fixtureRating(state,clubs[f.home],key,f.date)
       const away=fixtureRating(state,clubs[f.away],key,f.date)
       const expected=ratingExpectation(home,away,f.neutral?0:homeEdge(state.options))
-      confidence=afterResult(confidence,day,id,f,id===f.home?expected:1-expected,isRivalry(f.home,f.away),
+      confidence=afterResult(confidence,day,id,f,id===f.home?expected:1-expected,rivalryWeight(f.home,f.away,state.options.rivalryPolicy),
         state.options.scoringPolicy===experimentalScoringPolicy)
     }else if(state.options.coaching?.log[key])loadFixture(form,key,dateDay(f.date),id,f,banService)
     else if(state.options.realRosters===undefined)return

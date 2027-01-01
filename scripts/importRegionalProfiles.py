@@ -42,6 +42,9 @@ def runtime_clubs():
     for anchor in [*read(base/'spainFeederDirectory161.json').values(),*read(base/'italyFeederDirectory161.json').values()]:
         for group in anchor.values():
             for c in group:add(c['id'],c['name'],c['association'])
+    for anchor in read(base/'turkeyFeederEvidence.json').values():
+        for group in anchor['groups']:
+            for c in group:add(c['id'],c['name'],c['association'])
     for code,field in read(base/'south.json').items():
         for id,c in field['clubs'].items():add(id,c['name'],code.split('.')[0])
     for c in read(base/'global/database.json')['clubs']:add(c['club_id'],c['canonical_name'],c['association_code'])
@@ -443,6 +446,33 @@ def add_agent4_enrichment(clubs, review):
             assert label(location['location']) and location['source'].startswith('https://')
             assert location['referenceLocator'] == locator+'/clubLocation'
             club.setdefault('locationObservations', []).append(location)
+def add_geography_localities(clubs):
+    # Supplemental location references only: do not replace verified cities,
+    # infer stadium tenure, create identities, or assign memberships.
+    for filename,source_key in [('serbia-territories.json','localitySource'),('east-travel.json','source')]:
+        path=ROOT/'research/geography'/filename
+        if not path.exists():continue
+        for id,row in read(path)['clubs'].items():
+            c=clubs.get(id)
+            loc=label(row.get('locality'))
+            source=row.get(source_key)
+            if not c or not loc or not isinstance(source,str) or not source.startswith('https://'):continue
+            assert c['association'] in ('SRB','UKR','TUR')
+            if c.get('city','').casefold()==loc.casefold():continue
+            records=c.setdefault('locationObservations',[])
+            if any(x['location'].casefold()==loc.casefold() for x in records):continue
+            records.append(dict(location=loc,source=source,referenceLocator=f'research/geography/{filename}#clubs/{id}',
+                                referenceScope='Club locality reference; not a confirmed match venue or licence.'))
+
+def add_derby_city_localities(clubs):
+    for id,row in read(ROOT/'research/geography/derby-city-evidence.json')['clubs'].items():
+        c=clubs[id]
+        assert c['association']==row['association'] and row['source'].startswith('https://')
+        assert label(row['city'])
+        observations=c.setdefault('locationObservations',[])
+        if not any(x['location'].casefold()==row['city'].casefold() for x in observations):
+            observations.append(dict(location=row['city'],source=row['source'],referenceLocator=f'research/geography/derby-city-evidence.json#clubs/{id}',
+                                     referenceScope='Club locality, not a match venue or licence.'))
 
 def main():
     check=sys.argv[1:]==['--check'];assert check or len(sys.argv)==1
@@ -470,6 +500,8 @@ def main():
     add_west_depth161(clubs, review)
     add_east_depth161(clubs, review)
     add_agent4_enrichment(clubs, review)
+    add_geography_localities(clubs)
+    add_derby_city_localities(clubs)
     groups=collections.defaultdict(dict)
     for id,c in sorted(clubs.items()):groups[shard(id)][id]=c
     report=coverage(clubs,core,top,read(PROFILE/'coverage.json'))

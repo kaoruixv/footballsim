@@ -28,3 +28,78 @@ For each dated membership supply the stable club ID, association, division and g
 | OFC | Keep context.json listed grounds distinct from professional tournament hosts. Cross-check delta and associate IDs. |
 
 Run `node scripts/clubGeography.mjs` for allocation, both-start membership, reserve limits, exclusion, movement destinations and deterministic replay. The simulator retains the existing regional exchange when geography is absent.
+
+## Geography v2 — UEFA only (1.6.1 Eastern branch)
+
+New current-Elo club saves pin `geography-v2`. Existing saves keep their
+original geography flag, areas, ground points and seeded replay. Opening
+fields are never redrawn. Non-UEFA regional movements and historical data
+remain unchanged.
+
+- `serbia-territories.json`: 305 real staged T1–T4 identities and four FSS
+  catchments, including all 46 distinct upper-tier runtime IDs. This is
+  geographic evidence, not new membership, licence or promotion eligibility.
+  Serbian T3 activation and territorial lower exchange remain separate work.
+- `east-travel.json`: 169 Ukrainian and Turkish stable-ID club localities,
+  166 approximate travel anchors. Three displaced Ukrainian clubs have no
+  verified current travel anchor. PFL groups are flexibly geographic; TFF
+  T3 red/white are drawn groups, while T4 is geographically grouped.
+- `uefa-regional-affiliations.json`: 412 January / 266 July dated exact-ID
+  regional observations for seven associations. 340 upper-tier affiliation
+  observations remain unresolved. The runtime index pins known fixed
+  jurisdictions in Bosnia (entity and FBiH subgroups), Bulgaria, Slovakia
+  and Slovenia by opening anchor. The Austrian reform, Czech A/B flexible
+  subgroups and Welsh geographic redraw are not newly modelled by this
+  index. An unknown entrant's existing provisional placement is flagged
+  rather than asserted to be verified.
+- TSV 1860 München (Bayern) regression protects fixed German boundaries
+  before the DFB transition; flexible geography after the reform is
+  unchanged. Fixed borders can produce uneven group sizes. Ukrainian
+  future draws and Turkish feeder replenishment use approximate travel,
+  not fabricated stadium coordinates or official future draws.
+- `uefa-coverage.json`: 3,428/4,561 UEFA runtime profiles with sourced
+  location evidence (club locality, ground location or coordinates),
+  1,133 without. This is coverage of profiles, not proof of club
+  registration or home venue. Allocation area/point/affiliation coverage
+  is separately counted: 1,446 profiles.
+
+Rebuild/check with `python3 research/geography/build_east.py --check`,
+`python3 scripts/importRegionalProfiles.py --check`, and
+`python3 research/geography/uefa_coverage.py --check`. Run
+`node scripts/clubGeography.mjs` and `node scripts/clubEast161.mjs`.
+
+## City derbies and named rivalries
+
+The original city-derby policy (`city-derby-v1`) was pinned alongside geography. The
+stable-ID locality index separates club city from venue location,
+administrative regions, regional federations and approximate travel areas.
+Only reviewed city aliases and district labels are merged. Same-city first
+teams in the same UEFA association automatically qualify as local derbies;
+a common region alone does not establish rivalry. Reserve/academy sides
+and displaced clubs with unresolved current bases are excluded from automatic
+inference.
+
+The original six explicit pairs retain their 1.5× post-result morale
+response. New saves use 1.2× for inferred city derbies, 1.3× for sourced
+regional derbies, and 1.5× for established named rivalries, once per match.
+26 additional named pairs are sourced separately, supporting multiple
+rivals per club. No base Elo, historical result or legacy-save changes.
+See `derby-city-evidence.json` and `derby-rivalry-evidence.json` for sources.
+1,575 UEFA club cities and 1,243 region/area records; missing cities stay unknown.
+
+Rebuild/check using `python3 research/geography/build_localities.py --check`,
+`python3 research/geography/build_rivalries.py --check` and
+`node scripts/clubMatchDynamics.mjs` (also `--experimental`).
+
+
+### Rivalry v2 (current)
+
+New current-Elo saves pin `city-derby-v2`. The original V1 index and
+weights are frozen for replay. V2 adds 26 sourced pairs across major
+UEFA systems (58 total, including the original six), with Arsenal–Chelsea,
+Tottenham–Chelsea and TSV 1860–Bayern explicitly established. Ordinary
+regional derbies now use 1.2× and automatic city derbies 1.3×; established
+rivalries remain 1.5× regardless of distance. Only one modifier applies.
+See `derby-rivalry-v2-west.json` and `derby-rivalry-v2-other.json`;
+`build_rivalries.py --check` verifies both frozen versions and no duplicate
+pair across them or the legacy six.

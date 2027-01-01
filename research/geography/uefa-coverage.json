@@ -1,0 +1,453 @@
+{
+  "scope": "UEFA runtime profiles; ground references do not establish federation affiliation",
+  "totals": {
+    "clubs": 4561,
+    "clubLocality": 1575,
+    "groundLocationReference": 2568,
+    "anyLocationEvidence": 3431,
+    "allocationAreaOrPoint": 1446,
+    "missingLocationEvidence": 1130
+  },
+  "associations": {
+    "ALB": {
+      "clubs": 72,
+      "clubLocality": 10,
+      "groundLocationReference": 48,
+      "anyLocationEvidence": 58,
+      "allocationAreaOrPoint": 0,
+      "missingLocationEvidence": 14
+    },
+    "AND": {
+      "clubs": 22,
+      "clubLocality": 11,
+      "groundLocationReference": 7,
+      "anyLocationEvidence": 16,
+      "allocationAreaOrPoint": 0,
+      "missingLocationEvidence": 6
+    },
+    "ARM": {
+      "clubs": 30,
+      "clubLocality": 7,
+      "groundLocationReference": 8,
+      "anyLocationEvidence": 14,
+      "allocationAreaOrPoint": 0,
+      "missingLocationEvidence": 16
+    },
+    "AUT": {
+      "clubs": 84,
+      "clubLocality": 50,
+      "groundLocationReference": 67,
+      "anyLocationEvidence": 80,
+      "allocationAreaOrPoint": 0,
+      "missingLocationEvidence": 4
+    },
+    "AZE": {
+      "clubs": 35,
+      "clubLocality": 5,
+      "groundLocationReference": 21,
+      "anyLocationEvidence": 26,
+      "allocationAreaOrPoint": 0,
+      "missingLocationEvidence": 9
+    },
+    "BEL": {
+      "clubs": 41,
+      "clubLocality": 28,
+      "groundLocationReference": 13,
+      "anyLocationEvidence": 38,
+      "allocationAreaOrPoint": 0,
+      "missingLocationEvidence": 3
+    },
+    "BIH": {
+      "clubs": 127,
+      "clubLocality": 5,
+      "groundLocationReference": 84,
+      "anyLocationEvidence": 87,
+      "allocationAreaOrPoint": 88,
+      "missingLocationEvidence": 40
+    },
+    "BLR": {
+      "clubs": 34,
+      "clubLocality": 32,
+      "groundLocationReference": 18,
+      "anyLocationEvidence": 32,
+      "allocationAreaOrPoint": 0,
+      "missingLocationEvidence": 2
+    },
+    "BUL": {
+      "clubs": 114,
+      "clubLocality": 16,
+      "groundLocationReference": 91,
+      "anyLocationEvidence": 103,
+      "allocationAreaOrPoint": 66,
+      "missingLocationEvidence": 11
+    },
+    "CRO": {
+      "clubs": 65,
+      "clubLocality": 9,
+      "groundLocationReference": 50,
+      "anyLocationEvidence": 55,
+      "allocationAreaOrPoint": 0,
+      "missingLocationEvidence": 10
+    },
+    "CYP": {
+      "clubs": 65,
+      "clubLocality": 11,
+      "groundLocationReference": 36,
+      "anyLocationEvidence": 46,
+      "allocationAreaOrPoint": 0,
+      "missingLocationEvidence": 19
+    },
+    "CZE": {
+      "clubs": 213,
+      "clubLocality": 25,
+      "groundLocationReference": 45,
+      "anyLocationEvidence": 66,
+      "allocationAreaOrPoint": 0,
+      "missingLocationEvidence": 147
+    },
+    "DEN": {
+      "clubs": 53,
+      "clubLocality": 31,
+      "groundLocationReference": 21,
+      "anyLocationEvidence": 37,
+      "allocationAreaOrPoint": 0,
+      "missingLocationEvidence": 16
+    },
+    "ENG": {
+      "clubs": 527,
+      "clubLocality": 190,
+      "groundLocationReference": 471,
+      "anyLocationEvidence": 526,
+      "allocationAreaOrPoint": 527,
+      "missingLocationEvidence": 1
+    },
+    "ESP": {
+      "clubs": 237,
+      "clubLocality": 66,
+      "groundLocationReference": 150,
+      "anyLocationEvidence": 170,
+      "allocationAreaOrPoint": 0,
+      "missingLocationEvidence": 67
+    },
+    "EST": {
+      "clubs": 73,
+      "clubLocality": 11,
+      "groundLocationReference": 48,
+      "anyLocationEvidence": 59,
+      "allocationAreaOrPoint": 0,
+      "missingLocationEvidence": 14
+    },
+    "FIN": {
+      "clubs": 64,
+      "clubLocality": 35,
+      "groundLocationReference": 3,
+      "anyLocationEvidence": 36,
+      "allocationAreaOrPoint": 0,
+      "missingLocationEvidence": 28
+    },
+    "FRA": {
+      "clubs": 102,
+      "clubLocality": 58,
+      "groundLocationReference": 46,
+      "anyLocationEvidence": 66,
+      "allocationAreaOrPoint": 0,
+      "missingLocationEvidence": 36
+    },
+    "FRO": {
+      "clubs": 31,
+      "clubLocality": 4,
+      "groundLocationReference": 18,
+      "anyLocationEvidence": 20,
+      "allocationAreaOrPoint": 0,
+      "missingLocationEvidence": 11
+    },
+    "GEO": {
+      "clubs": 52,
+      "clubLocality": 2,
+      "groundLocationReference": 31,
+      "anyLocationEvidence": 33,
+      "allocationAreaOrPoint": 0,
+      "missingLocationEvidence": 19
+    },
+    "GER": {
+      "clubs": 195,
+      "clubLocality": 93,
+      "groundLocationReference": 190,
+      "anyLocationEvidence": 192,
+      "allocationAreaOrPoint": 195,
+      "missingLocationEvidence": 3
+    },
+    "GIB": {
+      "clubs": 12,
+      "clubLocality": 0,
+      "groundLocationReference": 0,
+      "anyLocationEvidence": 0,
+      "allocationAreaOrPoint": 0,
+      "missingLocationEvidence": 12
+    },
+    "GRE": {
+      "clubs": 45,
+      "clubLocality": 23,
+      "groundLocationReference": 18,
+      "anyLocationEvidence": 36,
+      "allocationAreaOrPoint": 0,
+      "missingLocationEvidence": 9
+    },
+    "HUN": {
+      "clubs": 105,
+      "clubLocality": 18,
+      "groundLocationReference": 86,
+      "anyLocationEvidence": 96,
+      "allocationAreaOrPoint": 0,
+      "missingLocationEvidence": 9
+    },
+    "IRL": {
+      "clubs": 19,
+      "clubLocality": 18,
+      "groundLocationReference": 10,
+      "anyLocationEvidence": 18,
+      "allocationAreaOrPoint": 0,
+      "missingLocationEvidence": 1
+    },
+    "ISL": {
+      "clubs": 24,
+      "clubLocality": 17,
+      "groundLocationReference": 2,
+      "anyLocationEvidence": 19,
+      "allocationAreaOrPoint": 0,
+      "missingLocationEvidence": 5
+    },
+    "ISR": {
+      "clubs": 39,
+      "clubLocality": 20,
+      "groundLocationReference": 16,
+      "anyLocationEvidence": 29,
+      "allocationAreaOrPoint": 0,
+      "missingLocationEvidence": 10
+    },
+    "ITA": {
+      "clubs": 262,
+      "clubLocality": 114,
+      "groundLocationReference": 134,
+      "anyLocationEvidence": 146,
+      "allocationAreaOrPoint": 262,
+      "missingLocationEvidence": 116
+    },
+    "KAZ": {
+      "clubs": 49,
+      "clubLocality": 14,
+      "groundLocationReference": 43,
+      "anyLocationEvidence": 43,
+      "allocationAreaOrPoint": 0,
+      "missingLocationEvidence": 6
+    },
+    "KOS": {
+      "clubs": 48,
+      "clubLocality": 6,
+      "groundLocationReference": 40,
+      "anyLocationEvidence": 43,
+      "allocationAreaOrPoint": 0,
+      "missingLocationEvidence": 5
+    },
+    "LIE": {
+      "clubs": 2,
+      "clubLocality": 0,
+      "groundLocationReference": 0,
+      "anyLocationEvidence": 0,
+      "allocationAreaOrPoint": 0,
+      "missingLocationEvidence": 2
+    },
+    "LTU": {
+      "clubs": 56,
+      "clubLocality": 8,
+      "groundLocationReference": 35,
+      "anyLocationEvidence": 43,
+      "allocationAreaOrPoint": 0,
+      "missingLocationEvidence": 13
+    },
+    "LUX": {
+      "clubs": 44,
+      "clubLocality": 22,
+      "groundLocationReference": 22,
+      "anyLocationEvidence": 37,
+      "allocationAreaOrPoint": 0,
+      "missingLocationEvidence": 7
+    },
+    "LVA": {
+      "clubs": 80,
+      "clubLocality": 6,
+      "groundLocationReference": 53,
+      "anyLocationEvidence": 59,
+      "allocationAreaOrPoint": 0,
+      "missingLocationEvidence": 21
+    },
+    "MDA": {
+      "clubs": 45,
+      "clubLocality": 3,
+      "groundLocationReference": 29,
+      "anyLocationEvidence": 32,
+      "allocationAreaOrPoint": 0,
+      "missingLocationEvidence": 13
+    },
+    "MKD": {
+      "clubs": 41,
+      "clubLocality": 10,
+      "groundLocationReference": 29,
+      "anyLocationEvidence": 34,
+      "allocationAreaOrPoint": 0,
+      "missingLocationEvidence": 7
+    },
+    "MLT": {
+      "clubs": 54,
+      "clubLocality": 13,
+      "groundLocationReference": 24,
+      "anyLocationEvidence": 31,
+      "allocationAreaOrPoint": 0,
+      "missingLocationEvidence": 23
+    },
+    "MNE": {
+      "clubs": 23,
+      "clubLocality": 4,
+      "groundLocationReference": 14,
+      "anyLocationEvidence": 16,
+      "allocationAreaOrPoint": 0,
+      "missingLocationEvidence": 7
+    },
+    "NED": {
+      "clubs": 104,
+      "clubLocality": 38,
+      "groundLocationReference": 30,
+      "anyLocationEvidence": 63,
+      "allocationAreaOrPoint": 0,
+      "missingLocationEvidence": 41
+    },
+    "NIR": {
+      "clubs": 45,
+      "clubLocality": 15,
+      "groundLocationReference": 19,
+      "anyLocationEvidence": 28,
+      "allocationAreaOrPoint": 0,
+      "missingLocationEvidence": 17
+    },
+    "NOR": {
+      "clubs": 60,
+      "clubLocality": 38,
+      "groundLocationReference": 19,
+      "anyLocationEvidence": 38,
+      "allocationAreaOrPoint": 0,
+      "missingLocationEvidence": 22
+    },
+    "POL": {
+      "clubs": 161,
+      "clubLocality": 39,
+      "groundLocationReference": 47,
+      "anyLocationEvidence": 84,
+      "allocationAreaOrPoint": 0,
+      "missingLocationEvidence": 77
+    },
+    "POR": {
+      "clubs": 68,
+      "clubLocality": 39,
+      "groundLocationReference": 35,
+      "anyLocationEvidence": 55,
+      "allocationAreaOrPoint": 0,
+      "missingLocationEvidence": 13
+    },
+    "ROU": {
+      "clubs": 59,
+      "clubLocality": 24,
+      "groundLocationReference": 36,
+      "anyLocationEvidence": 50,
+      "allocationAreaOrPoint": 0,
+      "missingLocationEvidence": 9
+    },
+    "RUS": {
+      "clubs": 176,
+      "clubLocality": 26,
+      "groundLocationReference": 138,
+      "anyLocationEvidence": 160,
+      "allocationAreaOrPoint": 0,
+      "missingLocationEvidence": 16
+    },
+    "SCO": {
+      "clubs": 94,
+      "clubLocality": 47,
+      "groundLocationReference": 10,
+      "anyLocationEvidence": 57,
+      "allocationAreaOrPoint": 0,
+      "missingLocationEvidence": 37
+    },
+    "SMR": {
+      "clubs": 16,
+      "clubLocality": 0,
+      "groundLocationReference": 0,
+      "anyLocationEvidence": 0,
+      "allocationAreaOrPoint": 0,
+      "missingLocationEvidence": 16
+    },
+    "SRB": {
+      "clubs": 46,
+      "clubLocality": 46,
+      "groundLocationReference": 22,
+      "anyLocationEvidence": 46,
+      "allocationAreaOrPoint": 46,
+      "missingLocationEvidence": 0
+    },
+    "SUI": {
+      "clubs": 92,
+      "clubLocality": 28,
+      "groundLocationReference": 20,
+      "anyLocationEvidence": 34,
+      "allocationAreaOrPoint": 0,
+      "missingLocationEvidence": 58
+    },
+    "SVK": {
+      "clubs": 97,
+      "clubLocality": 14,
+      "groundLocationReference": 75,
+      "anyLocationEvidence": 85,
+      "allocationAreaOrPoint": 59,
+      "missingLocationEvidence": 12
+    },
+    "SVN": {
+      "clubs": 60,
+      "clubLocality": 8,
+      "groundLocationReference": 35,
+      "anyLocationEvidence": 41,
+      "allocationAreaOrPoint": 32,
+      "missingLocationEvidence": 19
+    },
+    "SWE": {
+      "clubs": 64,
+      "clubLocality": 31,
+      "groundLocationReference": 17,
+      "anyLocationEvidence": 34,
+      "allocationAreaOrPoint": 0,
+      "missingLocationEvidence": 30
+    },
+    "TUR": {
+      "clubs": 106,
+      "clubLocality": 106,
+      "groundLocationReference": 4,
+      "anyLocationEvidence": 106,
+      "allocationAreaOrPoint": 106,
+      "missingLocationEvidence": 0
+    },
+    "UKR": {
+      "clubs": 63,
+      "clubLocality": 63,
+      "groundLocationReference": 4,
+      "anyLocationEvidence": 63,
+      "allocationAreaOrPoint": 60,
+      "missingLocationEvidence": 0
+    },
+    "WAL": {
+      "clubs": 66,
+      "clubLocality": 18,
+      "groundLocationReference": 36,
+      "anyLocationEvidence": 45,
+      "allocationAreaOrPoint": 5,
+      "missingLocationEvidence": 21
+    }
+  }
+}

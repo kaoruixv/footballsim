@@ -8880,6 +8880,310 @@
       "tier": 3,
       "title": "Ligue Amateur 1 – Group 4"
     },
+    "TUR.3.red": {
+      "associationName": "Turkey",
+      "clubs": [
+        {
+          "association": "TUR",
+          "id": "02653fbbd3a8982fcae0",
+          "name": "1461 Trabzon"
+        },
+        {
+          "association": "TUR",
+          "id": "21c1cbfec3db39bf3f93",
+          "name": "Ankara Demirspor"
+        },
+        {
+          "association": "TUR",
+          "id": "2b7fb8b09ee6583a2374",
+          "name": "Aliağa"
+        },
+        {
+          "association": "TUR",
+          "id": "3135921fd4968c0b2be4",
+          "name": "Kırklarelispor"
+        },
+        {
+          "association": "TUR",
+          "id": "36bffbec56b8e669b403",
+          "name": "Güzide Gebzespor"
+        },
+        {
+          "association": "TUR",
+          "id": "4b34c3283dd1da9433db",
+          "name": "Somaspor"
+        },
+        {
+          "association": "TUR",
+          "id": "4bac0c751dd663510708",
+          "name": "68 Aksaray Belediyespor"
+        },
+        {
+          "association": "TUR",
+          "id": "54a238d730677386ca1b",
+          "name": "Menemen"
+        },
+        {
+          "association": "TUR",
+          "id": "5dd67ebb8f99dcd830a4",
+          "name": "Fethiyespor"
+        },
+        {
+          "association": "TUR",
+          "id": "64523ba4fb1addc296ca",
+          "name": "Mardin 1969"
+        },
+        {
+          "association": "TUR",
+          "id": "662de3c8d07628461eda",
+          "name": "Adanaspor"
+        },
+        {
+          "association": "TUR",
+          "id": "82321d81e2b02f68394c",
+          "name": "Muşspor"
+        },
+        {
+          "association": "TUR",
+          "id": "af9ea2163461d97aa7db",
+          "name": "Kahramanmaraş İstiklalspor"
+        },
+        {
+          "association": "TUR",
+          "id": "c4e2eb1cb494ecd55423",
+          "name": "Isparta 32"
+        },
+        {
+          "association": "TUR",
+          "id": "e11cd6419a1e37ff7b54",
+          "name": "Bursaspor"
+        },
+        {
+          "association": "TUR",
+          "id": "ea7e5e2976178f6acf57",
+          "name": "Yeni Mersin İdmanyurdu"
+        },
+        {
+          "association": "TUR",
+          "id": "f1c13fd1b07f082b6864",
+          "name": "Arnavutköy Belediyespor"
+        }
+      ],
+      "code": "TUR.3.red",
+      "expected": 17,
+      "knownBy": "2025-12-21",
+      "membershipExclusions": [
+        "7700c934a0cb5f77ba09"
+      ],
+      "note": "TFF dated allocation; each champion plus the winner of a ranks 2–5 playoff (two-leg semis, single neutral final) advances. Bottom 2 relegated under published statute; T4 admissions use the capped, dated candidate pool; future allocation and admission are provisional. Licence, registration and stadium requirements apply. No historical results inferred. TFF decision 22 of 18 December 2025 administratively relegated Yeni Malatyaspor; its historical registration remains in I1 but is excluded from the active January field. Administrative score ledger not imported; no fictitious results.",
+      "priors": {
+        "02653fbbd3a8982fcae0": 1355,
+        "21c1cbfec3db39bf3f93": 1355,
+        "2b7fb8b09ee6583a2374": 1355,
+        "3135921fd4968c0b2be4": 1355,
+        "36bffbec56b8e669b403": 1355,
+        "4b34c3283dd1da9433db": 1355,
+        "4bac0c751dd663510708": 1355,
+        "54a238d730677386ca1b": 1355,
+        "5dd67ebb8f99dcd830a4": 1355,
+        "64523ba4fb1addc296ca": 1462,
+        "662de3c8d07628461eda": 1355,
+        "82321d81e2b02f68394c": 1355,
+        "af9ea2163461d97aa7db": 1355,
+        "c4e2eb1cb494ecd55423": 1355,
+        "e11cd6419a1e37ff7b54": 1389,
+        "ea7e5e2976178f6acf57": 1355,
+        "f1c13fd1b07f082b6864": 1355
+      },
+      "rule": {
+        "calendar": "winter",
+        "closes": "04-25",
+        "legs": 2,
+        "opens": "08-23",
+        "order": [
+          "headPoints",
+          "headGd",
+          "gd",
+          "gf"
+        ],
+        "promotion": {
+          "automatic": 1,
+          "finalLegs": 1,
+          "playoff": 4,
+          "semiLegs": 2,
+          "to": "TUR.2"
+        },
+        "provisional": true,
+        "size": 17
+      },
+      "season": "2025-26",
+      "sourceCompetition": "TUR.3.red",
+      "sources": [
+        "https://www.tff.org/Default.aspx?ftxtId=47863&pageId=200",
+        "https://beinsports.com.tr/haber/nesine-2-ligde-2025-2026-sezonu-grup-kura-cekimi-yapildi",
+        "https://www.tff.org/Resources/TFF/Auto/0e62f2c51fba4782817f544c9e8289d2.pdf",
+        "https://www.tff.org/Default.aspx?grupID=2781&hafta=17&pageID=1769",
+        "https://www.tff.org/default.aspx?ftxtID=49314&pageID=246"
+      ],
+      "tier": 3,
+      "title": "Nesine 2. Lig – Kırmızı Grup"
+    },
+    "TUR.3.white": {
+      "associationName": "Turkey",
+      "clubs": [
+        {
+          "association": "TUR",
+          "id": "129de11dfd8946c34634",
+          "name": "Karacabey Belediyespor"
+        },
+        {
+          "association": "TUR",
+          "id": "1e1e35b091b3b445710f",
+          "name": "Şanlıurfaspor"
+        },
+        {
+          "association": "TUR",
+          "id": "2644faa10d47a4755e9d",
+          "name": "MKE Ankaragücü"
+        },
+        {
+          "association": "TUR",
+          "id": "38b11ff617e8756450e8",
+          "name": "Bucaspor 1928"
+        },
+        {
+          "association": "TUR",
+          "id": "5fe0bce3e783c049a8a1",
+          "name": "Kepezspor"
+        },
+        {
+          "association": "TUR",
+          "id": "64f8439c28239140f95e",
+          "name": "Elazığspor"
+        },
+        {
+          "association": "TUR",
+          "id": "71a5388ec4be1ce4f961",
+          "name": "Adana 01"
+        },
+        {
+          "association": "TUR",
+          "id": "79d49d052719545103ea",
+          "name": "Batman Petrolspor"
+        },
+        {
+          "association": "TUR",
+          "id": "7a9f4fd5dee89fbe297c",
+          "name": "Beyoğlu Yeni Çarşı"
+        },
+        {
+          "association": "TUR",
+          "id": "90c5711a7cbf5df5a9a9",
+          "name": "Ankaraspor"
+        },
+        {
+          "association": "TUR",
+          "id": "a73c5c2f4fc143e9f2a6",
+          "name": "24 Erzincanspor"
+        },
+        {
+          "association": "TUR",
+          "id": "ac3bb963df0fbc13e210",
+          "name": "İnegölspor"
+        },
+        {
+          "association": "TUR",
+          "id": "baf411ecc843ba2e9656",
+          "name": "Erbaaspor"
+        },
+        {
+          "association": "TUR",
+          "id": "cff105a2c6714de7c6c5",
+          "name": "İskenderunspor"
+        },
+        {
+          "association": "TUR",
+          "id": "d06304b7df0c6fccc13b",
+          "name": "Muğlaspor"
+        },
+        {
+          "association": "TUR",
+          "id": "d627cc9162394506d091",
+          "name": "Kastamonuspor"
+        },
+        {
+          "association": "TUR",
+          "id": "d774a863a4b3284f8de6",
+          "name": "Beykoz Anadoluspor"
+        },
+        {
+          "association": "TUR",
+          "id": "e4672b1f2de1d6317e15",
+          "name": "Altınordu"
+        },
+        {
+          "association": "TUR",
+          "id": "f3fa79bfdf6d0ca4ee1f",
+          "name": "Karaman"
+        }
+      ],
+      "code": "TUR.3.white",
+      "expected": 19,
+      "knownBy": "2025-12-21",
+      "note": "TFF dated allocation; each champion plus the winner of a ranks 2–5 playoff (two-leg semis, single neutral final) advances. Bottom 4 relegated under published statute; T4 admissions use the capped, dated candidate pool; future allocation and admission are provisional. Licence, registration and stadium requirements apply. No historical results inferred.",
+      "priors": {
+        "129de11dfd8946c34634": 1355,
+        "1e1e35b091b3b445710f": 1355,
+        "2644faa10d47a4755e9d": 1355,
+        "38b11ff617e8756450e8": 1355,
+        "5fe0bce3e783c049a8a1": 1355,
+        "64f8439c28239140f95e": 1355,
+        "71a5388ec4be1ce4f961": 1355,
+        "79d49d052719545103ea": 1462,
+        "7a9f4fd5dee89fbe297c": 1355,
+        "90c5711a7cbf5df5a9a9": 1355,
+        "a73c5c2f4fc143e9f2a6": 1355,
+        "ac3bb963df0fbc13e210": 1355,
+        "baf411ecc843ba2e9656": 1355,
+        "cff105a2c6714de7c6c5": 1355,
+        "d06304b7df0c6fccc13b": 1462,
+        "d627cc9162394506d091": 1355,
+        "d774a863a4b3284f8de6": 1355,
+        "e4672b1f2de1d6317e15": 1355,
+        "f3fa79bfdf6d0ca4ee1f": 1355
+      },
+      "rule": {
+        "calendar": "winter",
+        "closes": "04-25",
+        "legs": 2,
+        "opens": "08-23",
+        "order": [
+          "headPoints",
+          "headGd",
+          "gd",
+          "gf"
+        ],
+        "promotion": {
+          "automatic": 1,
+          "finalLegs": 1,
+          "playoff": 4,
+          "semiLegs": 2,
+          "to": "TUR.2"
+        },
+        "provisional": true,
+        "size": 19
+      },
+      "season": "2025-26",
+      "sourceCompetition": "TUR.3.white",
+      "sources": [
+        "https://www.tff.org/Default.aspx?ftxtId=47863&pageId=200",
+        "https://beinsports.com.tr/haber/nesine-2-ligde-2025-2026-sezonu-grup-kura-cekimi-yapildi",
+        "https://www.tff.org/Resources/TFF/Auto/0e62f2c51fba4782817f544c9e8289d2.pdf",
+        "https://www.tff.org/Default.aspx?grupID=2781&hafta=17&pageID=1769"
+      ],
+      "tier": 3,
+      "title": "Nesine 2. Lig – Beyaz Grup"
+    },
     "UAE.1": {
       "associationName": "United Arab Emirates",
       "clubs": [
@@ -9077,6 +9381,208 @@
       ],
       "tier": 2,
       "title": "UAE First Division"
+    },
+    "UKR.3.a": {
+      "associationName": "Ukraine",
+      "clubs": [
+        {
+          "association": "UKR",
+          "id": "0c275343466486db960b",
+          "name": "Uzhhorod"
+        },
+        {
+          "association": "UKR",
+          "id": "460937b5053844a43b09",
+          "name": "Bukovyna-2 Chernivtsi"
+        },
+        {
+          "association": "UKR",
+          "id": "5dbc198131edf69c0990",
+          "name": "Atlet Kyiv"
+        },
+        {
+          "association": "UKR",
+          "id": "6c09fb41ec1db08e5559",
+          "name": "Polissya-2 Zhytomyr"
+        },
+        {
+          "association": "UKR",
+          "id": "724b149ee388151507fd",
+          "name": "Kulykiv-Bilka"
+        },
+        {
+          "association": "UKR",
+          "id": "93244aa099517cffc74e",
+          "name": "Vilkhivtsi"
+        },
+        {
+          "association": "UKR",
+          "id": "c122a7d0e922c0d11c44",
+          "name": "Sambir-Nyva-2 Ternopil"
+        },
+        {
+          "association": "UKR",
+          "id": "c3457e8a6c88d21e6bc2",
+          "name": "Skala 1911 Stryi"
+        },
+        {
+          "association": "UKR",
+          "id": "e13d9b9c58f6deac9f5d",
+          "name": "Real Pharma Odesa"
+        },
+        {
+          "association": "UKR",
+          "id": "f543ab4af0ee915a35f0",
+          "name": "Nyva Vinnytsia"
+        }
+      ],
+      "code": "UKR.3.a",
+      "expected": 10,
+      "knownBy": "2025-11-21",
+      "membershipExclusions": [
+        "b560e30d02d36b5a1b36"
+      ],
+      "note": "July 2025 draw followed by UAF 21 November 2025 exclusion of Lisne; it is not an active opening entrant. Preserve any independently recorded prior scores and administrative results; do not reconstruct missing fixture data. Group winners ascend; two neutral medal fixtures determine the overall champion and bronze winner. Bronze winner challenges First League 14th, other runner-up challenges 13th, two legs each. Licences and reserve separation required; no automatic amateur access. Exact opening results, third-round home allocation, and later calendar remain provisional.",
+      "priors": {
+        "0c275343466486db960b": 1182,
+        "460937b5053844a43b09": 1182,
+        "5dbc198131edf69c0990": 1182,
+        "6c09fb41ec1db08e5559": 1394,
+        "724b149ee388151507fd": 1394,
+        "93244aa099517cffc74e": 1182,
+        "c122a7d0e922c0d11c44": 1182,
+        "c3457e8a6c88d21e6bc2": 1182,
+        "e13d9b9c58f6deac9f5d": 1182,
+        "f543ab4af0ee915a35f0": 1182
+      },
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-24",
+        "legs": 3,
+        "opens": "07-26",
+        "promotion": {
+          "automatic": 1,
+          "challenge": true,
+          "challengeLegs": 2,
+          "combined": "ukraine",
+          "to": "UKR.2"
+        },
+        "provisional": true,
+        "size": 10
+      },
+      "season": "2025-26",
+      "sourceCompetition": "UKR.3.a",
+      "sources": [
+        "https://pfl.ua/news/1233",
+        "https://old.pfl.ua/draw-calendar/2",
+        "https://pfl.ua/news/1455",
+        "https://www.pfl.ua/upload/docs/2025/688358c6efa21_Reglament_2025-26.pdf#page=32"
+      ],
+      "tier": 3,
+      "title": "Ukrainian Second League – Group A"
+    },
+    "UKR.3.b": {
+      "associationName": "Ukraine",
+      "clubs": [
+        {
+          "association": "UKR",
+          "id": "06bdf62e7342720e8e73",
+          "name": "Chaika Petropavlivska Borshchahivka"
+        },
+        {
+          "association": "UKR",
+          "id": "117ae7eea3d95fb1342e",
+          "name": "Rebel Kyiv"
+        },
+        {
+          "association": "UKR",
+          "id": "231098299e03f14c4801",
+          "name": "Hirnyk-Sport Horishni Plavni"
+        },
+        {
+          "association": "UKR",
+          "id": "239daeed85ca667b9905",
+          "name": "Dinaz Vyshhorod"
+        },
+        {
+          "association": "UKR",
+          "id": "76155c9f89e09856e4ec",
+          "name": "Trostianets"
+        },
+        {
+          "association": "UKR",
+          "id": "7b3d6e33f193e1e02a6c",
+          "name": "Oleksandriya-2"
+        },
+        {
+          "association": "UKR",
+          "id": "7d5b28013446f1391cb2",
+          "name": "Chornomorets-2 Odesa"
+        },
+        {
+          "association": "UKR",
+          "id": "7e567a8f232fcd835f77",
+          "name": "Kolos-2 Kovalivka"
+        },
+        {
+          "association": "UKR",
+          "id": "8f15cb08bd7364025591",
+          "name": "Lokomotyv Kyiv"
+        },
+        {
+          "association": "UKR",
+          "id": "9394dfecb9b64a4b8dc8",
+          "name": "Livyi Bereh-2 Kyiv"
+        },
+        {
+          "association": "UKR",
+          "id": "d89913cb324f42c1e632",
+          "name": "Penuel Kryvyi Rih"
+        }
+      ],
+      "code": "UKR.3.b",
+      "expected": 11,
+      "knownBy": "2025-07-26",
+      "note": "July calendar draw adjusted before opening when Metalurh replaced withdrawn Minai in the First League (PFL president confirmation), leaving eleven members. Group winners ascend; two neutral medal fixtures determine the overall champion and bronze winner. Bronze winner challenges First League 14th, other runner-up challenges 13th, two legs each. Licences and reserve separation required; no automatic amateur access. Exact opening results, third-round home allocation, and later calendar remain provisional.",
+      "priors": {
+        "06bdf62e7342720e8e73": 1182,
+        "117ae7eea3d95fb1342e": 1182,
+        "231098299e03f14c4801": 1182,
+        "239daeed85ca667b9905": 1182,
+        "76155c9f89e09856e4ec": 1182,
+        "7b3d6e33f193e1e02a6c": 1182,
+        "7d5b28013446f1391cb2": 1182,
+        "7e567a8f232fcd835f77": 1394,
+        "8f15cb08bd7364025591": 1399,
+        "9394dfecb9b64a4b8dc8": 1182,
+        "d89913cb324f42c1e632": 1182
+      },
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-24",
+        "legs": 3,
+        "opens": "07-26",
+        "promotion": {
+          "automatic": 1,
+          "challenge": true,
+          "challengeLegs": 2,
+          "combined": "ukraine",
+          "to": "UKR.2"
+        },
+        "provisional": true,
+        "size": 11
+      },
+      "season": "2025-26",
+      "sourceCompetition": "UKR.3.b",
+      "sources": [
+        "https://pfl.ua/news/1233",
+        "https://old.pfl.ua/draw-calendar/2",
+        "https://pfl.ua/calendar/1349",
+        "https://sport.ua/uk/news/780924-minay-znyavsya-z-usih-turniriv-pid-egidoyu-pfl",
+        "https://www.pfl.ua/upload/docs/2025/688358c6efa21_Reglament_2025-26.pdf#page=32"
+      ],
+      "tier": 3,
+      "title": "Ukrainian Second League – Group B"
     },
     "USA.1": {
       "associationName": "United States",
@@ -20114,6 +20620,317 @@
       "tier": 1,
       "title": "Ligue Professionnelle 1"
     },
+    "TUR.3.red": {
+      "associationName": "Turkey",
+      "clubs": [
+        {
+          "association": "TUR",
+          "id": "02653fbbd3a8982fcae0",
+          "name": "1461 Trabzon"
+        },
+        {
+          "association": "TUR",
+          "id": "129de11dfd8946c34634",
+          "name": "Karacabey Belediyespor"
+        },
+        {
+          "association": "TUR",
+          "id": "21c1cbfec3db39bf3f93",
+          "name": "Ankara Demirspor"
+        },
+        {
+          "association": "TUR",
+          "id": "2644faa10d47a4755e9d",
+          "name": "MKE Ankaragücü"
+        },
+        {
+          "association": "TUR",
+          "id": "3135921fd4968c0b2be4",
+          "name": "Kırklarelispor"
+        },
+        {
+          "association": "TUR",
+          "id": "590f1d5dc3874ac2fd75",
+          "name": "52 Orduspor"
+        },
+        {
+          "association": "TUR",
+          "id": "5dd67ebb8f99dcd830a4",
+          "name": "Fethiyespor"
+        },
+        {
+          "association": "TUR",
+          "id": "71a5388ec4be1ce4f961",
+          "name": "Adana 01"
+        },
+        {
+          "association": "TUR",
+          "id": "7a9f4fd5dee89fbe297c",
+          "name": "Beyoğlu Yeni Çarşı"
+        },
+        {
+          "association": "TUR",
+          "id": "9fa65cc73247d6d9ab50",
+          "name": "Serik Belediyespor"
+        },
+        {
+          "association": "TUR",
+          "id": "a63a339da1862c3fa319",
+          "name": "12 Bingölspor"
+        },
+        {
+          "association": "TUR",
+          "id": "a73c5c2f4fc143e9f2a6",
+          "name": "24 Erzincanspor"
+        },
+        {
+          "association": "TUR",
+          "id": "ac3bb963df0fbc13e210",
+          "name": "İnegölspor"
+        },
+        {
+          "association": "TUR",
+          "id": "af9ea2163461d97aa7db",
+          "name": "Kahramanmaraş İstiklalspor"
+        },
+        {
+          "association": "TUR",
+          "id": "cff105a2c6714de7c6c5",
+          "name": "İskenderunspor"
+        },
+        {
+          "association": "TUR",
+          "id": "e4672b1f2de1d6317e15",
+          "name": "Altınordu"
+        },
+        {
+          "association": "TUR",
+          "id": "f04e8299b689bef052e7",
+          "name": "Sakaryaspor AŞ"
+        },
+        {
+          "association": "TUR",
+          "id": "fe1551555cb765c5b714",
+          "name": "Belediye Kütahyaspor"
+        }
+      ],
+      "code": "TUR.3.red",
+      "expected": 18,
+      "knownBy": "2026-06-07",
+      "membershipRedirects": {
+        "5c5c67a35aed1ef2abd4": "a73c5c2f4fc143e9f2a6",
+        "6f139be1ba6346f4faee": "2644faa10d47a4755e9d",
+        "8b5e17eef6480b49eda1": "f04e8299b689bef052e7",
+        "b14c5958eafdf8f7f5ac": "fe1551555cb765c5b714",
+        "e351d01f95bcf8eb5ceb": "9fa65cc73247d6d9ab50"
+      },
+      "note": "TFF dated allocation; each champion plus the winner of a ranks 2–5 playoff (two-leg semis, single neutral final) advances. Bottom 3 relegated under published statute; T4 admissions use the capped, dated candidate pool; future allocation and admission are provisional. Licence, registration and stadium requirements apply. No historical results inferred.",
+      "priors": {
+        "02653fbbd3a8982fcae0": 1353,
+        "129de11dfd8946c34634": 1339,
+        "21c1cbfec3db39bf3f93": 1363,
+        "2644faa10d47a4755e9d": 1360,
+        "3135921fd4968c0b2be4": 1326,
+        "590f1d5dc3874ac2fd75": 1332,
+        "5dd67ebb8f99dcd830a4": 1335,
+        "71a5388ec4be1ce4f961": 1406,
+        "7a9f4fd5dee89fbe297c": 1367,
+        "9fa65cc73247d6d9ab50": 1360,
+        "a63a339da1862c3fa319": 1347,
+        "a73c5c2f4fc143e9f2a6": 1360,
+        "ac3bb963df0fbc13e210": 1381,
+        "af9ea2163461d97aa7db": 1394,
+        "cff105a2c6714de7c6c5": 1374,
+        "e4672b1f2de1d6317e15": 1324,
+        "f04e8299b689bef052e7": 1441,
+        "fe1551555cb765c5b714": 1360
+      },
+      "rule": {
+        "calendar": "winter",
+        "closes": "04-24",
+        "legs": 2,
+        "opens": "09-05",
+        "order": [
+          "headPoints",
+          "headGd",
+          "gd",
+          "gf"
+        ],
+        "promotion": {
+          "automatic": 1,
+          "finalLegs": 1,
+          "playoff": 4,
+          "semiLegs": 2,
+          "to": "TUR.2"
+        },
+        "provisional": true,
+        "size": 18
+      },
+      "season": "2026-27",
+      "sourceCompetition": "TUR.3.red",
+      "sources": [
+        "https://www.tff.org/default.aspx?ftxtID=50787&pageID=338",
+        "https://www.beinsports.com.tr/haber/nesine-2-ligde-yeni-sezonun-gruplari-belli-oldu",
+        "https://www.tff.org/Resources/TFF/Auto/e79a33b63cb348ae8033d7d1d9e6e49e.pdf",
+        "https://www.tff.org/Resources/TFF/Documents/FaaliyetRaporu/2026TFFFaaliyetRaporu.pdf"
+      ],
+      "tier": 3,
+      "title": "Nesine 2. Lig – Kırmızı Grup"
+    },
+    "TUR.3.white": {
+      "associationName": "Turkey",
+      "clubs": [
+        {
+          "association": "TUR",
+          "id": "1e1e35b091b3b445710f",
+          "name": "Şanlıurfaspor"
+        },
+        {
+          "association": "TUR",
+          "id": "2b7fb8b09ee6583a2374",
+          "name": "Aliağa"
+        },
+        {
+          "association": "TUR",
+          "id": "36bffbec56b8e669b403",
+          "name": "Güzide Gebzespor"
+        },
+        {
+          "association": "TUR",
+          "id": "4b34c3283dd1da9433db",
+          "name": "Somaspor"
+        },
+        {
+          "association": "TUR",
+          "id": "4bac0c751dd663510708",
+          "name": "68 Aksaray Belediyespor"
+        },
+        {
+          "association": "TUR",
+          "id": "4e2b3df0d640e5d717cc",
+          "name": "Sebat Gençlikspor"
+        },
+        {
+          "association": "TUR",
+          "id": "4ee292dfb7a067152283",
+          "name": "İnegöl Kafkas Gençlikspor"
+        },
+        {
+          "association": "TUR",
+          "id": "54a238d730677386ca1b",
+          "name": "Menemen"
+        },
+        {
+          "association": "TUR",
+          "id": "64f8439c28239140f95e",
+          "name": "Elazığspor"
+        },
+        {
+          "association": "TUR",
+          "id": "82321d81e2b02f68394c",
+          "name": "Muşspor"
+        },
+        {
+          "association": "TUR",
+          "id": "90c5711a7cbf5df5a9a9",
+          "name": "Ankaraspor"
+        },
+        {
+          "association": "TUR",
+          "id": "ad892e4447f2b2d709f3",
+          "name": "Hatayspor"
+        },
+        {
+          "association": "TUR",
+          "id": "b05da8d95ad8cd67a711",
+          "name": "Çorluspor 1947"
+        },
+        {
+          "association": "TUR",
+          "id": "baf411ecc843ba2e9656",
+          "name": "Erbaaspor"
+        },
+        {
+          "association": "TUR",
+          "id": "c4e2eb1cb494ecd55423",
+          "name": "Isparta 32"
+        },
+        {
+          "association": "TUR",
+          "id": "d4ce44ace82c13b96580",
+          "name": "Adana Demirspor"
+        },
+        {
+          "association": "TUR",
+          "id": "d627cc9162394506d091",
+          "name": "Kastamonuspor"
+        },
+        {
+          "association": "TUR",
+          "id": "f1c13fd1b07f082b6864",
+          "name": "Arnavutköy Belediyespor"
+        }
+      ],
+      "code": "TUR.3.white",
+      "expected": 18,
+      "knownBy": "2026-06-07",
+      "membershipRedirects": {
+        "32674b9ade479e2939ad": "4e2b3df0d640e5d717cc",
+        "fef3c940eb9e8875775f": "4ee292dfb7a067152283"
+      },
+      "note": "TFF dated allocation; each champion plus the winner of a ranks 2–5 playoff (two-leg semis, single neutral final) advances. Bottom 3 relegated under published statute; T4 admissions use the capped, dated candidate pool; future allocation and admission are provisional. Licence, registration and stadium requirements apply. No historical results inferred.",
+      "priors": {
+        "1e1e35b091b3b445710f": 1396,
+        "2b7fb8b09ee6583a2374": 1403,
+        "36bffbec56b8e669b403": 1378,
+        "4b34c3283dd1da9433db": 1317,
+        "4bac0c751dd663510708": 1353,
+        "4e2b3df0d640e5d717cc": 1360,
+        "4ee292dfb7a067152283": 1360,
+        "54a238d730677386ca1b": 1370,
+        "64f8439c28239140f95e": 1417,
+        "82321d81e2b02f68394c": 1414,
+        "90c5711a7cbf5df5a9a9": 1360,
+        "ad892e4447f2b2d709f3": 1447,
+        "b05da8d95ad8cd67a711": 1332,
+        "baf411ecc843ba2e9656": 1332,
+        "c4e2eb1cb494ecd55423": 1385,
+        "d4ce44ace82c13b96580": 1378,
+        "d627cc9162394506d091": 1346,
+        "f1c13fd1b07f082b6864": 1342
+      },
+      "rule": {
+        "calendar": "winter",
+        "closes": "04-24",
+        "legs": 2,
+        "opens": "09-05",
+        "order": [
+          "headPoints",
+          "headGd",
+          "gd",
+          "gf"
+        ],
+        "promotion": {
+          "automatic": 1,
+          "finalLegs": 1,
+          "playoff": 4,
+          "semiLegs": 2,
+          "to": "TUR.2"
+        },
+        "provisional": true,
+        "size": 18
+      },
+      "season": "2026-27",
+      "sourceCompetition": "TUR.3.white",
+      "sources": [
+        "https://www.tff.org/default.aspx?ftxtID=50787&pageID=338",
+        "https://www.beinsports.com.tr/haber/nesine-2-ligde-yeni-sezonun-gruplari-belli-oldu",
+        "https://www.tff.org/Resources/TFF/Auto/e79a33b63cb348ae8033d7d1d9e6e49e.pdf",
+        "https://www.tff.org/Resources/TFF/Documents/FaaliyetRaporu/2026TFFFaaliyetRaporu.pdf"
+      ],
+      "tier": 3,
+      "title": "Nesine 2. Lig – Beyaz Grup"
+    },
     "UAE.1": {
       "associationName": "United Arab Emirates",
       "clubs": [
@@ -20209,6 +21026,201 @@
       ],
       "tier": 1,
       "title": "UAE Pro League"
+    },
+    "UKR.3.a": {
+      "associationName": "Ukraine",
+      "clubs": [
+        {
+          "association": "UKR",
+          "id": "0c275343466486db960b",
+          "name": "Uzhhorod"
+        },
+        {
+          "association": "UKR",
+          "id": "1e4f11fc5575bfb6aa6d",
+          "name": "Podillya Khmelnytskyi"
+        },
+        {
+          "association": "UKR",
+          "id": "239daeed85ca667b9905",
+          "name": "Dinaz Vyshhorod"
+        },
+        {
+          "association": "UKR",
+          "id": "5154a47b6c62323818d6",
+          "name": "Dnister Zalishchyky"
+        },
+        {
+          "association": "UKR",
+          "id": "68c8d0f8dd50ef074df2",
+          "name": "Bratslav Vinnytsia"
+        },
+        {
+          "association": "UKR",
+          "id": "93244aa099517cffc74e",
+          "name": "Vilkhivtsi"
+        },
+        {
+          "association": "UKR",
+          "id": "c122a7d0e922c0d11c44",
+          "name": "Sambir-Nyva-2 Ternopil"
+        },
+        {
+          "association": "UKR",
+          "id": "c3457e8a6c88d21e6bc2",
+          "name": "Skala 1911 Stryi"
+        },
+        {
+          "association": "UKR",
+          "id": "d19f1571d55f48ff9901",
+          "name": "Rukh Lviv"
+        }
+      ],
+      "code": "UKR.3.a",
+      "expected": 9,
+      "knownBy": "2026-06-19",
+      "membershipAdditions": [
+        "0c275343466486db960b"
+      ],
+      "membershipExclusions": [
+        "f543ab4af0ee915a35f0"
+      ],
+      "note": "Official 18 June approved group, published 19 June. Uzhhorod retained, Dinaz in A, Nyva Vinnytsia in B. Later 14 July changes are outside the opening cutoff. Group winners ascend; two neutral medal fixtures determine the overall champion and bronze winner. Bronze winner challenges First League 14th, other runner-up challenges 13th, two legs each. Licences and reserve separation required; no automatic amateur access. Exact opening results, third-round home allocation, and later calendar remain provisional.",
+      "priors": {
+        "0c275343466486db960b": 1182,
+        "1e4f11fc5575bfb6aa6d": 1193,
+        "239daeed85ca667b9905": 1188,
+        "5154a47b6c62323818d6": 1080,
+        "68c8d0f8dd50ef074df2": 1188,
+        "93244aa099517cffc74e": 1188,
+        "c122a7d0e922c0d11c44": 1188,
+        "c3457e8a6c88d21e6bc2": 1188,
+        "d19f1571d55f48ff9901": 1188
+      },
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-24",
+        "legs": 3,
+        "opens": "08-01",
+        "promotion": {
+          "automatic": 1,
+          "challenge": true,
+          "challengeLegs": 2,
+          "combined": "ukraine",
+          "to": "UKR.2"
+        },
+        "provisional": true,
+        "size": 9
+      },
+      "season": "2026-27",
+      "sourceCompetition": "UKR.3.a",
+      "sources": [
+        "https://pfl.ua/news/1699",
+        "https://www.pfl.ua/upload/docs/2025/688358c6efa21_Reglament_2025-26.pdf#page=32"
+      ],
+      "tier": 3,
+      "title": "Ukrainian Second League – Group A"
+    },
+    "UKR.3.b": {
+      "associationName": "Ukraine",
+      "clubs": [
+        {
+          "association": "UKR",
+          "id": "231098299e03f14c4801",
+          "name": "Hirnyk-Sport Horishni Plavni"
+        },
+        {
+          "association": "UKR",
+          "id": "2931bd08bb15f62a5bfd",
+          "name": "Avanhard Lozova"
+        },
+        {
+          "association": "UKR",
+          "id": "5dbc198131edf69c0990",
+          "name": "Atlet Kyiv"
+        },
+        {
+          "association": "UKR",
+          "id": "76155c9f89e09856e4ec",
+          "name": "Trostianets"
+        },
+        {
+          "association": "UKR",
+          "id": "7b3d6e33f193e1e02a6c",
+          "name": "Oleksandriya-2"
+        },
+        {
+          "association": "UKR",
+          "id": "a7edff7b617b4dcfbe6b",
+          "name": "Carbon Cherkasy"
+        },
+        {
+          "association": "UKR",
+          "id": "afc61e56cae7ecdedd48",
+          "name": "Metalurh Zaporizhzhia"
+        },
+        {
+          "association": "UKR",
+          "id": "c7ab9439ffe12af4974c",
+          "name": "Poltava-2"
+        },
+        {
+          "association": "UKR",
+          "id": "d89913cb324f42c1e632",
+          "name": "Penuel Kryvyi Rih"
+        },
+        {
+          "association": "UKR",
+          "id": "f543ab4af0ee915a35f0",
+          "name": "Nyva Vinnytsia"
+        }
+      ],
+      "code": "UKR.3.b",
+      "expected": 10,
+      "knownBy": "2026-06-19",
+      "membershipAdditions": [
+        "231098299e03f14c4801",
+        "f543ab4af0ee915a35f0"
+      ],
+      "membershipExclusions": [
+        "117ae7eea3d95fb1342e"
+      ],
+      "note": "Official 18 June approved group, published 19 June. Hirnyk-Sport and Nyva Vinnytsia included; Rebel absent. Later 14 July changes are outside the opening cutoff. Group winners ascend; two neutral medal fixtures determine the overall champion and bronze winner. Bronze winner challenges First League 14th, other runner-up challenges 13th, two legs each. Licences and reserve separation required; no automatic amateur access. Exact opening results, third-round home allocation, and later calendar remain provisional.",
+      "priors": {
+        "231098299e03f14c4801": 1182,
+        "2931bd08bb15f62a5bfd": 1127,
+        "5dbc198131edf69c0990": 1188,
+        "76155c9f89e09856e4ec": 1188,
+        "7b3d6e33f193e1e02a6c": 1188,
+        "a7edff7b617b4dcfbe6b": 1080,
+        "afc61e56cae7ecdedd48": 1163,
+        "c7ab9439ffe12af4974c": 1188,
+        "d89913cb324f42c1e632": 1188,
+        "f543ab4af0ee915a35f0": 1188
+      },
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-24",
+        "legs": 3,
+        "opens": "08-01",
+        "promotion": {
+          "automatic": 1,
+          "challenge": true,
+          "challengeLegs": 2,
+          "combined": "ukraine",
+          "to": "UKR.2"
+        },
+        "provisional": true,
+        "size": 10
+      },
+      "season": "2026-27",
+      "sourceCompetition": "UKR.3.b",
+      "sources": [
+        "https://pfl.ua/news/1699",
+        "https://www.pfl.ua/upload/docs/2025/688358c6efa21_Reglament_2025-26.pdf#page=32"
+      ],
+      "tier": 3,
+      "title": "Ukrainian Second League – Group B"
     },
     "USA.1": {
       "associationName": "United States",

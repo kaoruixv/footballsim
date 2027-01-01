@@ -587,6 +587,10 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
           }
           else if(!pool)warning(feeder,'Two direct openings. Third admission depends on a vacancy.')
         }
+        if(target==='UKR.2'&&feeders.some(g=>rules[g.competition].promotion?.combined==='ukraine')&&[...forced].some(id=>!bottom.slice(0,2).includes(id))){
+          for(const g of feeders)delete g.challenger
+          warning(upper,'Administrative demotion changes First League survival vacancies; playoff admission ruling required.')
+        }
         bottom.sort((a,b)=>Number(forced.has(b))-Number(forced.has(a)))
         if(cal.input.options.reservePolicy)limitSecondTeams(cal,upper,feeders,bottom,fields)
       }
@@ -638,7 +642,7 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
       if (cal.input.options.domesticVersion === undefined) down.reverse()
       automatic += vacancies(e)
       const candidates = e.table!.map(r => r.club).filter(id => !up.includes(id) && ((!rule.provisional && !cal.c45) || promotable(cal,e,id,target,fields)))
-      const count = route.challenges ?? Number(!!(route.challenge || route.includeIncumbent || e.challenger))
+      const count = route.combined==='ukraine' ? Number(!!e.challenger) : route.challenges ?? Number(!!(route.challenge || route.includeIncumbent || e.challenger))
       const czech=rules[target].split?.chanceLiga && count===2
       const outcomes:{winner:string;loser:string}[]=[]
       let pending = false

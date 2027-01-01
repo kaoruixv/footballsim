@@ -42,7 +42,7 @@ try {
   // R3 owns eight cups. The expanded catalogue also includes regional cups and leagues.
   const registryCodes=Object.keys(originalRegistry)
   assert.equal(registryCodes.length,8)
-  for(const [start,baselineCount,expandedCount] of [['2026-01-01',318,609],['2026-07-01',262,542]]){
+  for(const [start,baselineCount,expandedCount] of [['2026-01-01',318,623],['2026-07-01',262,550]]){
     const index=await db.index(start)
     const baseline=[...index.competitions,...generatedEntries(start)].map(e=>e.competition)
     const catalogue=new Set(baseline)
@@ -62,7 +62,7 @@ try {
     assert.equal(ids.size,expandedCount+extra.length,start+' expanded catalogue')
     assert.deepEqual(baseline.filter(code=>!ids.has(code)),[])
     const additions=new Set(expanded.filter(code=>!catalogue.has(code)))
-    for(const code of [...registryCodes,...extra.map(e=>e.competition),'UAE.LeagueCup','KSA.1','KSA.2','BRA.1','BRA.2','BRA.3','EGY.1','EGY.2','KOR.1','KOR.2','TUN.1']){
+    for(const code of [...registryCodes,...extra.map(e=>e.competition),'UAE.LeagueCup','KSA.1','KSA.2','BRA.1','BRA.2','BRA.3','EGY.1','EGY.2','KOR.1','KOR.2','TUN.1','UKR.3.a','UKR.3.b','TUR.3.red','TUR.3.white']){
       assert(additions.has(code),start+' missing expansion '+code)
     }
     if(start==='2026-07-01')for(const code of ['CHN.1','CHN.2','PNG.1'])assert(additions.has(code),code)

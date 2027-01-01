@@ -1,0 +1,204 @@
+{
+  "pairs": [
+    {
+      "clubs": [
+        "928d48ee7b615a6f6ad2",
+        "e759bb28b1f5bb04b100"
+      ],
+      "association": "AUT",
+      "label": "Graz derby",
+      "kind": "rivalry",
+      "source": "https://www.bundesliga.at/de/news/artikel/sturm-drehte-grazer-derby-gegen-gak-in-der-nachspielzeit"
+    },
+    {
+      "clubs": [
+        "bbb48ec70f8afb6dd8c1",
+        "d7878c84cdd2adf46d7c"
+      ],
+      "association": "AUT",
+      "label": "Vienna derby",
+      "kind": "rivalry",
+      "source": "https://www.bundesliga.at/de/news/artikel/austria-gewann-derby-31-1-liga-saisonpleite-fuer-rapid"
+    },
+    {
+      "clubs": [
+        "abfd72bde4efba4b179e",
+        "fd358cae8f585a591b88"
+      ],
+      "association": "BEL",
+      "label": "Belgian Clasico",
+      "kind": "rivalry",
+      "source": "https://www.proleague.be/nieuws/nabeschouwing-jupiler-pro-league-speeldag-29"
+    },
+    {
+      "clubs": [
+        "1a14ae36b2e13d104732",
+        "779d35502e3e78ccd05d"
+      ],
+      "association": "BEL",
+      "label": "Bruges derby",
+      "kind": "rivalry",
+      "source": "https://www.clubbrugge.be/en/news/cercle-brugge-club-brugge-de-club-facts-2"
+    },
+    {
+      "clubs": [
+        "0f82971a5316af4a1012",
+        "3db5fcc4c363fc54df5a"
+      ],
+      "association": "CRO",
+      "label": "Eternal derby",
+      "kind": "rivalry",
+      "source": "https://hajduk.hr/eng/article/zagreb-dinamo-z-hajduk-0-0/5101"
+    },
+    {
+      "clubs": [
+        "282dc6ec81178d5207b6",
+        "b96420272ec47d8c9c05"
+      ],
+      "association": "CZE",
+      "label": "Prague derby",
+      "kind": "rivalry",
+      "source": "https://sparta.cz/en/klub/history/prague-derby"
+    },
+    {
+      "clubs": [
+        "3fdaf38159d552844272",
+        "71e77fd69d44e46aa57d"
+      ],
+      "association": "GRE",
+      "label": "Athens derby",
+      "kind": "rivalry",
+      "source": "https://www.ekathimerini.com/SPORTS/1249692/AEK-BEATS-PANATHINAIKOS-AND-RISES-TO-THE-TOP/"
+    },
+    {
+      "clubs": [
+        "276ae1e2e25804dc4ed8",
+        "3fdaf38159d552844272"
+      ],
+      "association": "GRE",
+      "label": "Derby of the Eternal Enemies",
+      "kind": "rivalry",
+      "source": "https://www.pao.gr/en/en-matches/the-derby-was-green/"
+    },
+    {
+      "clubs": [
+        "289346931200fee79361",
+        "a8f2c6c58b8baf4df6a6"
+      ],
+      "association": "GRE",
+      "label": "Thessaloniki derby",
+      "kind": "rivalry",
+      "source": "https://www.ekathimerini.com/sports/1228703/aek-and-aris-win-derbies-as-greens-go-top/"
+    },
+    {
+      "clubs": [
+        "48690e213e6093bf2f73",
+        "ae05faf07addc09aacc0"
+      ],
+      "association": "NED",
+      "label": "De Topper",
+      "kind": "rivalry",
+      "source": "https://www.ajax.nl/artikelen/special-tien-keer-ajax-psv/"
+    },
+    {
+      "clubs": [
+        "1a3044ec1f3f171ad3ec",
+        "7e4c56ddbc93034b6b23"
+      ],
+      "association": "POL",
+      "label": "Polish classic",
+      "kind": "rivalry",
+      "source": "https://ekstraklasa.org/aktualnosci/skrot-legia-0-0-lech-klasyk-na-zero/"
+    },
+    {
+      "clubs": [
+        "085f9d3c727a1af40719",
+        "20f8b685d257fc58bcc5"
+      ],
+      "association": "POR",
+      "label": "Lisbon derby",
+      "kind": "rivalry",
+      "source": "https://pt.uefa.com/news/0248-0e98fc10dfd5-69f88cad11e0-1000--benfica-sporting-cinco-jogos-historicos/"
+    },
+    {
+      "clubs": [
+        "a337f8b29ad5b7afaf02",
+        "c884a24daefd0523aefa"
+      ],
+      "association": "RUS",
+      "label": "Moscow derby",
+      "kind": "rivalry",
+      "source": "https://winline-heroes.premierliga.ru/media/application/application/pdf/686d53f1-bc80-4767-949d-d6d30d988e5b.pdf#page=5"
+    },
+    {
+      "clubs": [
+        "17a0b545941b004a675d",
+        "824d4e4112a883ac1829"
+      ],
+      "association": "SCO",
+      "label": "Dundee derby",
+      "kind": "rivalry",
+      "source": "https://dundeefc.co.uk/news/dundee-vs-dundee-united-match-report-20-1-25/"
+    },
+    {
+      "clubs": [
+        "b9706637d41b951bf990",
+        "d3261f35fb89d48f20f9"
+      ],
+      "association": "SCO",
+      "label": "Edinburgh derby",
+      "kind": "rivalry",
+      "source": "https://spfl.co.uk/news/season-202526-fixtures-qa"
+    },
+    {
+      "clubs": [
+        "16c9946dc7b1f123e1d0",
+        "57b8c7d50ab54819d785"
+      ],
+      "association": "SUI",
+      "label": "Swiss Klassiker",
+      "kind": "rivalry",
+      "source": "https://sfl.ch/de/articles/klassiker-mit-geschichte-und-spannung-fc-zurich-empfangt-tabellenfuhrer-basel"
+    },
+    {
+      "clubs": [
+        "57b8c7d50ab54819d785",
+        "8c00727e606b521d4890"
+      ],
+      "association": "SUI",
+      "label": "Zurich derby",
+      "kind": "rivalry",
+      "source": "https://www.fcz.ch/pages/news/1926-vorschau-gc-fcz"
+    },
+    {
+      "clubs": [
+        "947355ff737a17fad64b",
+        "e68b95fd7e80cb4e49f9"
+      ],
+      "association": "TUR",
+      "label": "Beşiktaş–Fenerbahçe derby",
+      "kind": "rivalry",
+      "source": "https://www.aa.com.tr/en/culture-and-art/fenerbahce-besiktas-draw-2-2-in-eventful-cup-derby/1077669"
+    },
+    {
+      "clubs": [
+        "947355ff737a17fad64b",
+        "fd70402c70bd593edf39"
+      ],
+      "association": "TUR",
+      "label": "Beşiktaş–Galatasaray derby",
+      "kind": "rivalry",
+      "source": "https://f.aa.com.tr/en/sports/galatasaray-triumphs-over-besiktas-2-1-in-turkish-super-lig-derby/3377507"
+    },
+    {
+      "clubs": [
+        "556189165ed0a9a9189f",
+        "6bb7f1514c0872d631a1"
+      ],
+      "association": "UKR",
+      "label": "Dynamo–Shakhtar rivalry",
+      "kind": "rivalry",
+      "source": "https://shakhtar.com/en/news/2022/may/13_news/13_rla/"
+    }
+  ]
+}
