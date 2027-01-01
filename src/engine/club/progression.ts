@@ -1,3 +1,4 @@
+import { protectedMovementClub, reviewedSemifinalSeeds } from './movement161'
 import {settleSouth} from './southLeague'
 import argentinaFeeder from './americasArgentinaFeeder161.json'
 import {regionalPolicy,feederPolicy,auditedPolicy,playoffPolicy,revisedFederations,federationPolicy} from './federations'
@@ -230,7 +231,8 @@ function bracket(cal: Calendar, e: Edition, route: Promotion, ids: string[], dat
       [2, 3].map(i => seeded('eliminator', field[i], field[7-i], 0, 1)) :
       cal.round(e, 'eliminator', [{ home: field[2], away: field[5] }, { home: field[3], away: field[4] }], date)
     if (!winners?.[0] || !winners[1]) return
-    field.splice(2, 4, winners[0], winners[1])
+    // EFL 2026/27: third plays the lowest remaining seed, fourth the highest.
+    field.splice(2, 4, ...reviewedSemifinalSeeds(cal.input.options,e.competition,Number(e.season.slice(0,4)),ids,[winners[0],winners[1]]))
   }
   const pairs = [0, 1].map(i => semiLegs === 2 ? { home: field[3-i], away: field[i] } : { home: field[i], away: field[3-i] })
   const finalists = route.eliminatorLegs===2 ?
@@ -540,6 +542,7 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
       ?upper.south.order.slice():upper.table!.map(r => r.club)).reverse()
       .filter(id=>!revised||fields.get(target)!.includes(id))
       .filter(id=>!(regionalPolicy(cal.input.options.domesticPolicy)&&target==='ARM.1'&&cal.clubs[id].name==='BKMA'))
+      .filter(id=>!protectedMovementClub(cal.input.options,target,year,id))
     if (modern) {
       const allowed=(g:Edition,id:string)=>promotable(cal,g,id,target,reserveRulesEnabled(cal.input.options)?fields:undefined)
       for (const g of feeders) if (rules[g.competition].promotion!.combined) {

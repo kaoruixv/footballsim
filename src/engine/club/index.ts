@@ -29,6 +29,7 @@ import {russianA,russianDivisionA,nextRussianAutumn} from './russianDivisionA'
 import { cup, definedCup, exchange, league, pilotRules } from './domestic'
 import { europe, qualify } from './europe'
 import { domesticRules } from './catalogue'
+import { verifiedMovementRules } from './movement161'
 import {northAmericanCup} from './northAmericanCups'
 import { egyptFields, koreaFields, expansionRules } from './domesticExpansion'
 import {afcFields} from './afcDomestic'
@@ -102,7 +103,8 @@ export function versionFor(options: Options) {
     (options.eloPolicy==='half-year-v8'||options.eloPolicy==='half-year-v9'),'Unsupported reserve policy')
   check(options.registryPolicy===undefined||['registry-v1','registry-v2'].includes(options.registryPolicy)&&options.domesticVersion===defaultDomesticVersion,'Invalid competition registry policy')
   check(options.geographyPolicy===undefined||options.geographyPolicy==='geography-v1'&&options.domesticPolicy==='selective-v9','Invalid geography policy')
-  const suffix=[options.russianCupDraw,options.geographyPolicy,options.globalPolicy,options.russiaAccess,options.scoringPolicy,options.domesticPolicy,options.reservePolicy,options.uefaPolicy,options.qualificationPolicy,options.substitutionPolicy,options.eligibilityPolicy,formationPolicy,options.suspensionPolicy,options.registryPolicy].filter(Boolean).map(s=>'-'+s).join('')
+  check(options.movementPolicy===undefined||options.movementPolicy==='verified-movement-v1'&&options.domesticPolicy==='selective-v9','Invalid movement policy')
+  const suffix=[options.russianCupDraw,options.geographyPolicy,options.globalPolicy,options.russiaAccess,options.scoringPolicy,options.domesticPolicy,options.reservePolicy,options.uefaPolicy,options.qualificationPolicy,options.substitutionPolicy,options.eligibilityPolicy,formationPolicy,options.suspensionPolicy,options.registryPolicy,options.movementPolicy].filter(Boolean).map(s=>'-'+s).join('')
   if(options.substitutionPolicy)check(options.domesticVersion===defaultDomesticVersion&&options.realRosters!==undefined&&options.naturalPositions===true,'Substitution policy requires strict real rosters')
   if(options.realRosters!==undefined){
     check(options.domesticVersion===defaultDomesticVersion,'Real rosters require the current domestic engine')
@@ -141,6 +143,7 @@ export function leagueRulesFor(start: Start, year: number, options: Options) {
     }
   }
   if(options.domesticPolicy==='selective-v9')Object.assign(rules,expansionRules(start,year))
+  if(options.movementPolicy==='verified-movement-v1')verifiedMovementRules(rules,year)
   Object.assign(rules,options.leagues)
   for (const [code,rule] of Object.entries(rules)) {
     const label = rule.calendar === 'summer' ? String(Math.max(2026,year)) : season(year)

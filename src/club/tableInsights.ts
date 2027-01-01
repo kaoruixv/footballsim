@@ -1,3 +1,4 @@
+import { protectedMovementClub } from '../engine/club/movement161'
 import {playableAmericas161} from '../engine/club/americas161Codes'
 import {southTop} from '../engine/club/southData'
 import {southRelegationCandidates} from '../engine/club/southLeague'
@@ -499,8 +500,9 @@ export function tableMarks(e:Edition,pack:Pack|undefined,packs:Pack[],history:Se
       const challenges=r.challenges??Number(!!(r.challenge||r.includeIncumbent))
       const lower=divisions.find(g=>g.competition===feeder)
       const safe=available.includes(feeder)&&!lower?.deferred&&!state?.options.regulations?.[feeder+'/'+e.season]?.excluded?.length&&!rules[feeder].provisional&&!regulation?.forceDown?.length&&!e.table.some(row=>reserve(row.club))
-      const cut=e.table.length-count
-      e.table.forEach(({club},i)=>{
+      const eligibleDown=e.table.filter(({club})=>!protectedMovementClub(state?.options,e.competition,year,club))
+      const cut=eligibleDown.length-count
+      eligibleDown.forEach(({club},i)=>{
         if(outcomes.has(club)||marks.get(club)?.some(m=>m.kind==='down'))return
         const rank=clinched.get(club)
         if(!settled('relegation')&&i>=cut)

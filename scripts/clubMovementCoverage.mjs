@@ -93,5 +93,81 @@ try{
  }
  for(const x of failures)console.error(x)
  assert.equal(failures.length,0,'Strict global movement coverage: missing or inconsistent routes')
+ // New movement policy preserves legacy rule objects and dated save outcomes.
+ const patched={...options,movementPolicy:'verified-movement-v1'}
+ const {protectedMovementClub,reviewedSemifinalSeeds}=await server.ssrLoadModule('/src/engine/club/movement161.ts')
+ const {create,apply,clubEngine}=await server.ssrLoadModule('/src/engine/club/index.ts')
+ const {tableMarks}=await server.ssrLoadModule('/src/club/tableInsights.ts')
+ const jan='2026-01-01',jul='2026-07-01'
+ const a=leagueRulesFor(jan,2025,patched), old=leagueRulesFor(jan,2025,options)
+ for(const code of ['AZE.2','AZE.3']){
+   assert.equal(a[code].promotion.challenge,true)
+   assert.equal(a[code].promotion.challengeLegs,1)
+   assert(!old[code].promotion.challenge)
+ }
+ assert.deepEqual(a['AZE.3'].split,{sizes:[6,6],legs:1,carry:'full'})
+ assert(!leagueRulesFor(jul,2026,patched)['AZE.2'].promotion.challenge)
+ assert(!leagueRulesFor(jul,2026,options)['CRO.3'].promotion.challenge)
+ assert(leagueRulesFor(jul,2026,patched)['CRO.3'].promotion.challenge)
+ assert(!leagueRulesFor(jul,2026,patched)['CRO.2'].promotion.challenge)
+ assert(leagueRulesFor(jul,2027,patched)['CRO.2'].promotion.challenge)
+ const ids=['3','4','5','6','7','8']
+ assert.deepEqual(reviewedSemifinalSeeds(options,'ENG.2',2026,ids,['8','7']),['8','7'])
+ assert.deepEqual(reviewedSemifinalSeeds(patched,'ENG.2',2026,ids,['8','7']),['7','8'])
+ assert.deepEqual(reviewedSemifinalSeeds(patched,'ENG.2',2025,ids,['8','7']),['8','7'])
+ // Actual January opening: upper tie plays, missing third-tier
+ // historical opening remains deferred and cannot fabricate a challenge.
+ const azeCodes=['AZE.1','AZE.2','AZE.3']
+ const azePacks=azeCodes.map(code=>JSON.parse(readFileSync('club-data/c0-18/'+jan+'/core/'+code+'.json')))
+ const azeSettings=Object.fromEntries(azeCodes.map(code=>[code,'background']))
+ const azeEnd=apply(create(azePacks,72,azeSettings,{...patched,fixturePolicy:'future-template-v1'}),{type:'advance',through:'2026-07-01'})
+ const aze2=azeEnd.editions.find(e=>e.competition==='AZE.2'&&e.season==='2025-26')
+ const aze3=azeEnd.editions.find(e=>e.competition==='AZE.3'&&e.season==='2025-26')
+ const azeTie=aze2.fixtures.filter(f=>f.stage==='survival')
+ assert.equal(azeTie.length,1);assert(azeTie[0].neutral&&azeTie[0].score)
+ assert(aze3.deferred&&!aze3.movements.length&&!aze3.fixtures.some(f=>f.stage==='survival'))
+ clubEngine.validate(JSON.parse(JSON.stringify(azeEnd)),jan,azeSettings)
+ const pack=code=>JSON.parse(readFileSync('club-data/c0-18/'+jul+'/core/'+code+'.json'))
+ const croPacks=['CRO.1','CRO.2'].map(pack).concat(expansionPack(jul,'CRO.3'))
+ const croSettings=Object.fromEntries(croPacks.map(p=>[p.competition,'background']))
+ const initial=create(croPacks,72,croSettings,{...patched,fixturePolicy:'future-template-v1'})
+ const end=apply(initial,{type:'advance',through:'2027-07-01'})
+ const get=code=>end.editions.find(e=>e.competition===code&&e.season==='2026-27')
+ const lower=get('CRO.3'),upper=get('CRO.2')
+ const protectedId='4ced8d50c21079a87e37'
+ assert(upper.clubs[protectedId]);assert(protectedMovementClub(patched,'CRO.2',2026,protectedId))
+ assert(!protectedMovementClub(options,'CRO.2',2026,protectedId))
+ const eligible=upper.table.filter(r=>r.club!==protectedId)
+ const games=lower.fixtures.filter(f=>f.stage==='survival')
+ assert.equal(games.length,2)
+ assert(games.every(g=>[g.home,g.away].includes(eligible.at(-2).club)))
+ assert(!upper.movements.some(m=>m.kind==='relegation'&&m.club===protectedId))
+ clubEngine.validate(JSON.parse(JSON.stringify(end)),jul,croSettings)
+ const view={...upper,movements:[],fixtures:[],table:[...eligible,upper.table.find(r=>r.club===protectedId)].map((r,i)=>({...r,rank:i+1}))}
+ const marks=tableMarks(view,croPacks[1],croPacks,[],{...initial,editions:[]})
+ assert(!marks.get(protectedId)?.some(m=>m.kind==='down'||m.kind==='survival'))
+ assert(marks.get(eligible.at(-1).club)?.some(m=>m.kind==='down'))
+ assert(marks.get(eligible.at(-2).club)?.some(m=>m.kind==='survival'))
+ // Real Championship bracket: after eliminators the higher league seed
+ // must play the lower surviving finisher, independent of tie order.
+ const engPacks=['ENG.1','ENG.2'].map(pack), engSettings={'ENG.1':'background','ENG.2':'background'}
+ const engEnd=apply(create(engPacks,72,engSettings,{...patched,fixturePolicy:'future-template-v1'}),{type:'advance',through:'2027-07-01'})
+ const championship=engEnd.editions.find(e=>e.competition==='ENG.2'&&e.season==='2026-27')
+ const semifinals=championship.fixtures.filter(f=>f.stage==='promotion-SF')
+ const ranks=new Map(championship.table.map(r=>[r.club,r.rank]))
+ assert.equal(semifinals.length,4)
+ const opponent=rank=>{const g=semifinals.find(g=>ranks.get(g.home)===rank||ranks.get(g.away)===rank);assert(g);return ranks.get(ranks.get(g.home)===rank?g.away:g.home)}
+ assert(opponent(3)>opponent(4))
+ const saves=await server.ssrLoadModule('/src/club/saves.ts')
+ const preview=saves.create('Movement pin',jul,engPacks,engSettings,72,saves.currentEloPolicy)
+ assert.equal(preview.movementPolicy,'verified-movement-v1')
+ const saved=saves.change(saves.branch(preview,'Branched movement pin'),{type:'begin',realRosters:{}})
+ saves.validate(JSON.parse(JSON.stringify(saved)))
+ assert.equal(saved.snapshot.simulation.state.options.movementPolicy,preview.movementPolicy)
+ const oldPreview={...preview};delete oldPreview.movementPolicy
+ const oldSave=saves.change(oldPreview,{type:'begin',realRosters:{}})
+ assert.equal(oldSave.snapshot.simulation.state.options.movementPolicy,undefined)
+ assert(!oldSave.snapshot.simulation.version.includes('verified-movement-v1'))
+ console.log('PASS reviewed movement policy: dated Azerbaijan, Championship reseeding, Croatia 2026/27 playoff and protected markers')
  console.log('PASS strict global movement coverage (documented exceptions reported above)')
 }finally{await server.close()}
