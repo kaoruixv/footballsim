@@ -1,5 +1,5 @@
-"""Freeze sourced UEFA club localities for city-derby-v1, independent of venue."""
-import json,pathlib,re,sqlite3,sys,unicodedata
+"""Verify the frozen replay index and build a research-only current-source locality candidate."""
+import hashlib,json,pathlib,re,sqlite3,sys,unicodedata
 root=pathlib.Path(__file__).resolve().parents[2]
 def read(p):return json.loads((root/p).read_text())
 def key(s):
@@ -56,8 +56,30 @@ for i,p in sorted(profiles.items()):
         # Ukrainian clubs with unresolved travel bases retain display city only.
         derby_key=key(c) if c and not(e and e.get('point') is None) else ''
         rows[i]=[a,derby_key,c,r,k]
-path=root/'src/engine/club/localitiesV1.json'
-data=json.dumps(rows,ensure_ascii=False,separators=(',',':'))+'\n'
-if sys.argv[1:]==['--check']:assert path.read_text()==data,'Pinned locality index drifted'
-else:path.write_text(data)
-print(json.dumps(dict(uefaProfiles=sum(p['association'] in uefa for p in profiles.values()),cities=sum(bool(r[2]) for r in rows.values()),regions=sum(bool(r[3]) for r in rows.values()),both=sum(bool(r[2] and r[3]) for r in rows.values()),derbyCities=sum(bool(r[1]) for r in rows.values()))))
+# Both city-derby policies currently consume V1. New profile observations
+# must not retroactively change a stored game's automatic derby relationships.
+pinned=root/'src/engine/club/localitiesV1.json'
+pinned_sha='a38fc421c1686c2d9db2350fd90ca78a953df643492d9f2d0ff565c24923db1b'
+assert hashlib.sha256(pinned.read_bytes()).hexdigest()==pinned_sha,'Frozen V1 locality index checksum changed'
+old=json.loads(pinned.read_text())
+assert all(len(r)==5 for r in old.values()) and all(len(r)==5 for r in rows.values())
+added={i:rows[i] for i in sorted(rows.keys()-old.keys())}
+removed={i:old[i] for i in sorted(old.keys()-rows.keys())}
+changed={i:{'before':old[i],'after':rows[i]} for i in sorted(rows.keys()&old.keys()) if old[i]!=rows[i]}
+def stats(index):
+    return dict(rows=len(index),cities=sum(bool(r[2]) for r in index.values()),regions=sum(bool(r[3]) for r in index.values()),both=sum(bool(r[2] and r[3]) for r in index.values()),derbyCities=sum(bool(r[1]) for r in index.values()))
+report=dict(status='research-only; not used by any saved or current rivalry policy',
+    pinnedSourceCommit='8f0a4f51',pinnedSha256=pinned_sha,
+    uefaProfiles=sum(p['association'] in uefa for p in profiles.values()),
+    frozen=stats(old),candidate=stats(rows),added=added,removed=removed,changed=changed)
+assert len(old)+len(added)-len(removed)==len(rows)
+assert len(added)+len(removed)+len(changed)==sum(old.get(i)!=rows.get(i) for i in old.keys()|rows.keys())
+outputs={
+    root/'research/geography/localities-current-candidate.json':json.dumps(rows,ensure_ascii=False,separators=(',',':'))+'\n',
+    root/'research/geography/localities-current-audit.json':json.dumps(report,ensure_ascii=False,indent=2)+'\n',
+}
+assert sys.argv[1:] in ([],['--check']),'Use --check to verify, or no arguments to regenerate research outputs'
+for path,data in outputs.items():
+    if sys.argv[1:]==['--check']:assert path.read_text()==data,f'Current locality research artifact drifted: {path.name}'
+    else:path.write_text(data)
+print(json.dumps(dict(uefaProfiles=report['uefaProfiles'],frozen=stats(old),candidate=stats(rows),added=len(added),removed=len(removed),changed=len(changed))))

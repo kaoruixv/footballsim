@@ -87,8 +87,16 @@ rivals per club. No base Elo, historical result or legacy-save changes.
 See `derby-city-evidence.json` and `derby-rivalry-evidence.json` for sources.
 1,575 UEFA club cities and 1,243 region/area records; missing cities stay unknown.
 
-Rebuild/check using `python3 research/geography/build_localities.py --check`,
-`python3 research/geography/build_rivalries.py --check` and
+Verify the pinned V1 checksum and the separately reproducible current-source
+research candidate using `python3 research/geography/build_localities.py --check`.
+Run the same command without `--check` to regenerate only
+`localities-current-candidate.json` and `localities-current-audit.json`;
+it never rewrites the runtime V1 index. Current source coverage is 2,331
+rows (1,704 cities and 1,371 regions) versus the frozen 2,162 rows. That
+adds 169 IDs, updates four and removes none; the complete row-by-row delta
+is in the audit. It is not active in either rivalry policy: a future
+reviewed, versioned index is required before changing match behavior.
+Also run `python3 research/geography/build_rivalries.py --check` and
 `node scripts/clubMatchDynamics.mjs` (also `--experimental`).
 
 

@@ -1,26 +1,26 @@
 {
   "scope": "UEFA runtime profiles; ground references do not establish federation affiliation",
   "totals": {
-    "clubs": 4561,
-    "clubLocality": 1575,
-    "groundLocationReference": 2568,
-    "anyLocationEvidence": 3431,
-    "allocationAreaOrPoint": 1446,
-    "missingLocationEvidence": 1130
+    "clubs": 5506,
+    "clubLocality": 1704,
+    "groundLocationReference": 2871,
+    "anyLocationEvidence": 3821,
+    "allocationAreaOrPoint": 1566,
+    "missingLocationEvidence": 1685
   },
   "associations": {
     "ALB": {
       "clubs": 72,
-      "clubLocality": 10,
-      "groundLocationReference": 48,
-      "anyLocationEvidence": 58,
+      "clubLocality": 11,
+      "groundLocationReference": 58,
+      "anyLocationEvidence": 59,
       "allocationAreaOrPoint": 0,
-      "missingLocationEvidence": 14
+      "missingLocationEvidence": 13
     },
     "AND": {
       "clubs": 22,
       "clubLocality": 11,
-      "groundLocationReference": 7,
+      "groundLocationReference": 10,
       "anyLocationEvidence": 16,
       "allocationAreaOrPoint": 0,
       "missingLocationEvidence": 6
@@ -34,12 +34,12 @@
       "missingLocationEvidence": 16
     },
     "AUT": {
-      "clubs": 84,
-      "clubLocality": 50,
+      "clubs": 249,
+      "clubLocality": 54,
       "groundLocationReference": 67,
-      "anyLocationEvidence": 80,
+      "anyLocationEvidence": 84,
       "allocationAreaOrPoint": 0,
-      "missingLocationEvidence": 4
+      "missingLocationEvidence": 165
     },
     "AZE": {
       "clubs": 35,
@@ -50,12 +50,12 @@
       "missingLocationEvidence": 9
     },
     "BEL": {
-      "clubs": 41,
-      "clubLocality": 28,
+      "clubs": 95,
+      "clubLocality": 31,
       "groundLocationReference": 13,
-      "anyLocationEvidence": 38,
+      "anyLocationEvidence": 41,
       "allocationAreaOrPoint": 0,
-      "missingLocationEvidence": 3
+      "missingLocationEvidence": 54
     },
     "BIH": {
       "clubs": 127,
@@ -122,10 +122,10 @@
       "missingLocationEvidence": 1
     },
     "ESP": {
-      "clubs": 237,
+      "clubs": 405,
       "clubLocality": 66,
-      "groundLocationReference": 150,
-      "anyLocationEvidence": 170,
+      "groundLocationReference": 318,
+      "anyLocationEvidence": 338,
       "allocationAreaOrPoint": 0,
       "missingLocationEvidence": 67
     },
@@ -146,12 +146,12 @@
       "missingLocationEvidence": 28
     },
     "FRA": {
-      "clubs": 102,
+      "clubs": 141,
       "clubLocality": 58,
-      "groundLocationReference": 46,
-      "anyLocationEvidence": 66,
+      "groundLocationReference": 74,
+      "anyLocationEvidence": 94,
       "allocationAreaOrPoint": 0,
-      "missingLocationEvidence": 36
+      "missingLocationEvidence": 47
     },
     "FRO": {
       "clubs": 31,
@@ -171,11 +171,11 @@
     },
     "GER": {
       "clubs": 195,
-      "clubLocality": 93,
+      "clubLocality": 96,
       "groundLocationReference": 190,
-      "anyLocationEvidence": 192,
+      "anyLocationEvidence": 195,
       "allocationAreaOrPoint": 195,
-      "missingLocationEvidence": 3
+      "missingLocationEvidence": 0
     },
     "GIB": {
       "clubs": 12,
@@ -186,12 +186,12 @@
       "missingLocationEvidence": 12
     },
     "GRE": {
-      "clubs": 45,
+      "clubs": 117,
       "clubLocality": 23,
       "groundLocationReference": 18,
       "anyLocationEvidence": 36,
       "allocationAreaOrPoint": 0,
-      "missingLocationEvidence": 9
+      "missingLocationEvidence": 81
     },
     "HUN": {
       "clubs": 105,
@@ -226,12 +226,12 @@
       "missingLocationEvidence": 10
     },
     "ITA": {
-      "clubs": 262,
+      "clubs": 499,
       "clubLocality": 114,
-      "groundLocationReference": 134,
-      "anyLocationEvidence": 146,
-      "allocationAreaOrPoint": 262,
-      "missingLocationEvidence": 116
+      "groundLocationReference": 199,
+      "anyLocationEvidence": 211,
+      "allocationAreaOrPoint": 305,
+      "missingLocationEvidence": 288
     },
     "KAZ": {
       "clubs": 49,
@@ -314,12 +314,12 @@
       "missingLocationEvidence": 7
     },
     "NED": {
-      "clubs": 104,
-      "clubLocality": 38,
-      "groundLocationReference": 30,
-      "anyLocationEvidence": 63,
+      "clubs": 136,
+      "clubLocality": 55,
+      "groundLocationReference": 58,
+      "anyLocationEvidence": 91,
       "allocationAreaOrPoint": 0,
-      "missingLocationEvidence": 41
+      "missingLocationEvidence": 45
     },
     "NIR": {
       "clubs": 45,
@@ -346,12 +346,12 @@
       "missingLocationEvidence": 77
     },
     "POR": {
-      "clubs": 68,
-      "clubLocality": 39,
+      "clubs": 169,
+      "clubLocality": 63,
       "groundLocationReference": 35,
-      "anyLocationEvidence": 55,
+      "anyLocationEvidence": 68,
       "allocationAreaOrPoint": 0,
-      "missingLocationEvidence": 13
+      "missingLocationEvidence": 101
     },
     "ROU": {
       "clubs": 59,
@@ -386,11 +386,11 @@
       "missingLocationEvidence": 16
     },
     "SRB": {
-      "clubs": 46,
-      "clubLocality": 46,
+      "clubs": 123,
+      "clubLocality": 123,
       "groundLocationReference": 22,
-      "anyLocationEvidence": 46,
-      "allocationAreaOrPoint": 46,
+      "anyLocationEvidence": 123,
+      "allocationAreaOrPoint": 123,
       "missingLocationEvidence": 0
     },
     "SUI": {
@@ -436,7 +436,7 @@
     "UKR": {
       "clubs": 63,
       "clubLocality": 63,
-      "groundLocationReference": 4,
+      "groundLocationReference": 5,
       "anyLocationEvidence": 63,
       "allocationAreaOrPoint": 60,
       "missingLocationEvidence": 0

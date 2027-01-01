@@ -1,0 +1,1272 @@
+{
+  "status": "research-only; not used by any saved or current rivalry policy",
+  "pinnedSourceCommit": "8f0a4f51",
+  "pinnedSha256": "a38fc421c1686c2d9db2350fd90ca78a953df643492d9f2d0ff565c24923db1b",
+  "uefaProfiles": 5506,
+  "frozen": {
+    "rows": 2162,
+    "cities": 1575,
+    "regions": 1243,
+    "both": 656,
+    "derbyCities": 1572
+  },
+  "candidate": {
+    "rows": 2331,
+    "cities": 1704,
+    "regions": 1371,
+    "both": 744,
+    "derbyCities": 1701
+  },
+  "added": {
+    "053eb0afbd899ac6f9a6": [
+      "POR",
+      "porto",
+      "Porto",
+      "Porto District",
+      "administrative"
+    ],
+    "08e8ecbcd9d3ce9a38b9": [
+      "POR",
+      "fafe",
+      "Fafe",
+      null,
+      null
+    ],
+    "09de180eb807f3063752": [
+      "POR",
+      "evora",
+      "Évora",
+      null,
+      null
+    ],
+    "0ab233893ff4ab05d731": [
+      "SRB",
+      "ruma",
+      "Ruma",
+      "Vojvodina",
+      "federation"
+    ],
+    "0bd095fdaaf4cbc2954c": [
+      "SRB",
+      "bacevac",
+      "Baćevac",
+      "Belgrade",
+      "federation"
+    ],
+    "101ee499aae6dee9a337": [
+      "SRB",
+      "belgrade",
+      "Belgrade",
+      "Belgrade",
+      "federation"
+    ],
+    "119e8804bf6b84e95bfa": [
+      "SRB",
+      "resavica",
+      "Resavica",
+      "Eastern Serbia",
+      "federation"
+    ],
+    "1385e6e53bd52cf39e2d": [
+      "SRB",
+      "backi jarak",
+      "Bački Jarak",
+      "Vojvodina",
+      "federation"
+    ],
+    "163284c7adff7e92a568": [
+      "SRB",
+      "baric",
+      "Barič",
+      "Belgrade",
+      "federation"
+    ],
+    "190900170b88d076dabd": [
+      "NED",
+      "veenendaal",
+      "Veenendaal",
+      null,
+      null
+    ],
+    "1a8e953ac2a891b409eb": [
+      "SRB",
+      "kikinda",
+      "Kikinda",
+      "Vojvodina",
+      "federation"
+    ],
+    "1d7d18d99607889d7cec": [
+      "POR",
+      "caldas da rainha",
+      "Caldas da Rainha",
+      null,
+      null
+    ],
+    "1eecddecdda1b1be29f8": [
+      "NED",
+      "hoek",
+      "Hoek",
+      null,
+      null
+    ],
+    "2052b04d068c6fd43e0c": [
+      "SRB",
+      "prislonica",
+      "Prislonica",
+      "Western Serbia",
+      "federation"
+    ],
+    "21ea27a205f7bc88a403": [
+      "SRB",
+      "divos",
+      "Divoš",
+      "Vojvodina",
+      "federation"
+    ],
+    "239887f88569875c422f": [
+      "POR",
+      "marco de canaveses",
+      "Marco de Canaveses",
+      null,
+      null
+    ],
+    "23c6b26a7f546b706b5d": [
+      "SRB",
+      "krusevac",
+      "Kruševac",
+      "Eastern Serbia",
+      "federation"
+    ],
+    "244621461c0d6a44dd5f": [
+      "POR",
+      "paredes",
+      "Paredes",
+      null,
+      null
+    ],
+    "248f1ef18614de2ed348": [
+      "SRB",
+      "uzice",
+      "Užice",
+      "Western Serbia",
+      "federation"
+    ],
+    "25caaa05715da7befc47": [
+      "SRB",
+      "belgrade",
+      "Belgrade",
+      "Belgrade",
+      "federation"
+    ],
+    "25d38460edb5d3b1aa56": [
+      "POR",
+      "sao joao de ver",
+      "São João de Ver",
+      null,
+      null
+    ],
+    "274063a0563975b9813b": [
+      "SRB",
+      "vrbas",
+      "Vrbas",
+      "Vojvodina",
+      "federation"
+    ],
+    "2bab20f78663489b21cd": [
+      "SRB",
+      "novi beograd",
+      "Novi Beograd",
+      "Belgrade",
+      "federation"
+    ],
+    "2c9526da985a0004aee5": [
+      "SRB",
+      "donji tovarnik",
+      "Donji Tovarnik",
+      "Vojvodina",
+      "federation"
+    ],
+    "2e397b7ea428420ed2d6": [
+      "SRB",
+      "surcin",
+      "Surčin",
+      "Belgrade",
+      "federation"
+    ],
+    "2ea24ccc5e2e7a88cfbe": [
+      "NED",
+      "veenendaal",
+      "Veenendaal",
+      null,
+      null
+    ],
+    "30bcac0aeec8bd6d8746": [
+      "SRB",
+      "kragujevac",
+      "Kragujevac",
+      "Western Serbia",
+      "federation"
+    ],
+    "326508c9d6f89892fb6a": [
+      "POR",
+      "fafe",
+      "Fafe",
+      null,
+      null
+    ],
+    "3d4676f2272e12509cc4": [
+      "BEL",
+      "charleroi",
+      "Charleroi",
+      null,
+      null
+    ],
+    "41ad9b918fbd7cf4b599": [
+      "SRB",
+      "donji tovarnik",
+      "Donji Tovarnik",
+      "Vojvodina",
+      "federation"
+    ],
+    "434089766a1f90b19b16": [
+      "SRB",
+      "vlasotince",
+      "Vlasotince",
+      "Eastern Serbia",
+      "federation"
+    ],
+    "43d8e13a964a0753e845": [
+      "POR",
+      "caldas da rainha",
+      "Caldas da Rainha",
+      null,
+      null
+    ],
+    "4474541b4c45b8b2b867": [
+      "SRB",
+      "leskovac",
+      "Leskovac",
+      "Eastern Serbia",
+      "federation"
+    ],
+    "44d41781f30cee1f11da": [
+      "AUT",
+      "kufstein",
+      "Kufstein",
+      null,
+      null
+    ],
+    "4524b4354d2ca40796f7": [
+      "SRB",
+      "divos",
+      "Divoš",
+      "Vojvodina",
+      "federation"
+    ],
+    "45c8a930ced779cb6e04": [
+      "POR",
+      "amora seixal",
+      "Amora (Seixal)",
+      null,
+      null
+    ],
+    "48ae6b3d0f45712434e0": [
+      "NED",
+      "groesbeek",
+      "Groesbeek",
+      null,
+      null
+    ],
+    "48c1d5a5aff61f903944": [
+      "SRB",
+      "kladovo",
+      "Kladovo",
+      "Eastern Serbia",
+      "federation"
+    ],
+    "4948d1e2af55930aeb52": [
+      "SRB",
+      "pozega",
+      "Požega",
+      "Western Serbia",
+      "federation"
+    ],
+    "4c5920744dc984cb3581": [
+      "NED",
+      "bunschoten spakenburg",
+      "Bunschoten-Spakenburg",
+      null,
+      null
+    ],
+    "4d3d422d991cae9cac6f": [
+      "SRB",
+      "dudovica",
+      "Dudovica",
+      "Belgrade",
+      "federation"
+    ],
+    "4eb0155954b8701704fa": [
+      "NED",
+      "werkendam",
+      "Werkendam",
+      null,
+      null
+    ],
+    "4f126953f62132aa1b31": [
+      "SRB",
+      "valjevo",
+      "Valjevo",
+      "Western Serbia",
+      "federation"
+    ],
+    "50776fde354cccf32912": [
+      "SRB",
+      "dobanovci",
+      "Dobanovci",
+      "Belgrade",
+      "federation"
+    ],
+    "5083b3bab0bda1730086": [
+      "SRB",
+      "podunavci",
+      "Podunavci",
+      "Western Serbia",
+      "federation"
+    ],
+    "544f6130f8c1bfabc13a": [
+      "NED",
+      "bunschoten spakenburg",
+      "Bunschoten-Spakenburg",
+      null,
+      null
+    ],
+    "5519a0da8591d0736367": [
+      "SRB",
+      "svilajnac",
+      "Svilajnac",
+      "Eastern Serbia",
+      "federation"
+    ],
+    "5b970c83b26858afcfdc": [
+      "SRB",
+      "zrenjanin",
+      "Zrenjanin",
+      "Vojvodina",
+      "federation"
+    ],
+    "5e55cadbdbc326368e80": [
+      "SRB",
+      "glogonjski rit",
+      "Glogonjski rit",
+      "Belgrade",
+      "federation"
+    ],
+    "5fd9b02c822a309229ba": [
+      "SRB",
+      "markovac",
+      "Markovac",
+      "Western Serbia",
+      "federation"
+    ],
+    "622bd924d4f23a032025": [
+      "SRB",
+      "trgoviste",
+      "Trgovište",
+      "Eastern Serbia",
+      "federation"
+    ],
+    "63a53ea7e2b279daa570": [
+      "SRB",
+      "brzi brod",
+      "Brzi Brod",
+      "Eastern Serbia",
+      "federation"
+    ],
+    "63b5ec473cd23eb65dd6": [
+      "SRB",
+      "stara pazova",
+      "Stara Pazova",
+      "Vojvodina",
+      "federation"
+    ],
+    "63c275774e8722071f11": [
+      "POR",
+      "lourosa santa maria da feira",
+      "Lourosa (Santa Maria da Feira)",
+      null,
+      null
+    ],
+    "63e44e14d0c02e04dc22": [
+      "NED",
+      "rotterdam",
+      "Rotterdam",
+      "South Holland",
+      "administrative"
+    ],
+    "67ce491295ee6b5c5321": [
+      "NED",
+      "rotterdam",
+      "Rotterdam",
+      "South Holland",
+      "administrative"
+    ],
+    "69ae1e5df13f24adba70": [
+      "NED",
+      "groesbeek",
+      "Groesbeek",
+      null,
+      null
+    ],
+    "6a438be522ad3ef68645": [
+      "SRB",
+      "zajecar",
+      "Zaječar",
+      "Eastern Serbia",
+      "federation"
+    ],
+    "6b6c17592596feddf55b": [
+      "POR",
+      "marco de canaveses",
+      "Marco de Canaveses",
+      null,
+      null
+    ],
+    "6e9a5c329152e3336097": [
+      "SRB",
+      "lazarevac",
+      "Lazarevac",
+      "Belgrade",
+      "federation"
+    ],
+    "6f2cdab7a6bd11e24530": [
+      "NED",
+      "almere",
+      "Almere",
+      null,
+      null
+    ],
+    "6fc63aae00025ca914fc": [
+      "NED",
+      "haarlem",
+      "Haarlem",
+      null,
+      null
+    ],
+    "73f15532308dd2f55820": [
+      "SRB",
+      "cuprija",
+      "Ćuprija",
+      "Eastern Serbia",
+      "federation"
+    ],
+    "78ebc883e185fee82943": [
+      "SRB",
+      "belgrade",
+      "Belgrade",
+      "Belgrade",
+      "federation"
+    ],
+    "79ce49b0851d346cfc97": [
+      "SRB",
+      "krupanj",
+      "Krupanj",
+      "Western Serbia",
+      "federation"
+    ],
+    "80d49ff4affe7a430a65": [
+      "POR",
+      "felgueiras",
+      "Felgueiras",
+      null,
+      null
+    ],
+    "843e15b072cd2bdb3c23": [
+      "SRB",
+      "pancevo",
+      "Pančevo",
+      "Vojvodina",
+      "federation"
+    ],
+    "8803903b29bf60afd68f": [
+      "POR",
+      "sao joao da madeira",
+      "São João da Madeira",
+      null,
+      null
+    ],
+    "882e5fd49f09a740ad74": [
+      "SRB",
+      "novi pazar",
+      "Novi Pazar",
+      "Western Serbia",
+      "federation"
+    ],
+    "8ec72902d02d735cccc4": [
+      "SRB",
+      "knjazevac",
+      "Knjaževac",
+      "Eastern Serbia",
+      "federation"
+    ],
+    "905d99c6ff80069cc293": [
+      "SRB",
+      "belgrade",
+      "Belgrade",
+      "Belgrade",
+      "federation"
+    ],
+    "9405661507026a8da869": [
+      "POR",
+      "lisboa",
+      "Lisboa",
+      "Lisbon District",
+      "administrative"
+    ],
+    "96f660a413055a3e965d": [
+      "SRB",
+      "novi sad",
+      "Novi Sad",
+      "Vojvodina",
+      "federation"
+    ],
+    "97daf158a407191bba61": [
+      "SRB",
+      "aleksinacki rudnik",
+      "Aleksinački Rudnik",
+      "Eastern Serbia",
+      "federation"
+    ],
+    "99835ad32f6b65916a1d": [
+      "SRB",
+      "malosiste",
+      "Malošište",
+      "Eastern Serbia",
+      "federation"
+    ],
+    "9efae45367fb1d725b02": [
+      "SRB",
+      "inija",
+      "Inđija",
+      "Vojvodina",
+      "federation"
+    ],
+    "9f09d44ca7143f57a0a0": [
+      "SRB",
+      "prahovo",
+      "Prahovo",
+      "Eastern Serbia",
+      "federation"
+    ],
+    "a130af6095e6babac289": [
+      "SRB",
+      "gornji milanovac",
+      "Gornji Milanovac",
+      "Western Serbia",
+      "federation"
+    ],
+    "a7ad96574d0a00e090c4": [
+      "SRB",
+      "cajetina",
+      "Čajetina",
+      "Western Serbia",
+      "federation"
+    ],
+    "abb21bc69bd6612ed676": [
+      "SRB",
+      "golubac",
+      "Golubac",
+      "Western Serbia",
+      "federation"
+    ],
+    "ac703e76566476b14e93": [
+      "AUT",
+      "neusiedl am see",
+      "Neusiedl am See",
+      null,
+      null
+    ],
+    "b00481faad4bb87353bd": [
+      "BEL",
+      "genk",
+      "Genk",
+      null,
+      null
+    ],
+    "b13220bbd02b7f286512": [
+      "POR",
+      "guimaraes",
+      "Guimarães",
+      null,
+      null
+    ],
+    "b2013f61b759aff8002b": [
+      "SRB",
+      "obrenovac",
+      "Obrenovac",
+      "Belgrade",
+      "federation"
+    ],
+    "b397a545d816a74c13e0": [
+      "POR",
+      "lisboa",
+      "Lisboa",
+      "Lisbon District",
+      "administrative"
+    ],
+    "b59dd2e17446d0c16ae9": [
+      "SRB",
+      "novi banovci",
+      "Novi Banovci",
+      "Vojvodina",
+      "federation"
+    ],
+    "b60ebf00fdc4c3b87127": [
+      "SRB",
+      "radinac",
+      "Radinac",
+      "Western Serbia",
+      "federation"
+    ],
+    "b72a6676c37de8a5149e": [
+      "POR",
+      "sintra",
+      "Sintra",
+      null,
+      null
+    ],
+    "b875af8a6d2323b5364e": [
+      "NED",
+      "katwijk aan zee",
+      "Katwijk aan Zee",
+      null,
+      null
+    ],
+    "bc5261bf7425b21aaeae": [
+      "NED",
+      "almere",
+      "Almere",
+      null,
+      null
+    ],
+    "bd2e1a8a845d740361e8": [
+      "SRB",
+      "lajkovac",
+      "Lajkovac",
+      "Western Serbia",
+      "federation"
+    ],
+    "bdd5fd3d4fd9a7799e67": [
+      "SRB",
+      "novi beograd",
+      "Novi Beograd",
+      "Belgrade",
+      "federation"
+    ],
+    "bef8c49ad8619a9b119d": [
+      "SRB",
+      "inija",
+      "Inđija",
+      "Vojvodina",
+      "federation"
+    ],
+    "c13eab177aea8f77dfa2": [
+      "SRB",
+      "backa palanka",
+      "Bačka Palanka",
+      "Vojvodina",
+      "federation"
+    ],
+    "c3265a18573c2566c4f6": [
+      "SRB",
+      "veternik",
+      "Veternik",
+      "Vojvodina",
+      "federation"
+    ],
+    "c35a90b434b668658d4a": [
+      "NED",
+      "hoek",
+      "Hoek",
+      null,
+      null
+    ],
+    "c454546f85cfbd18cc6d": [
+      "SRB",
+      "jagodina",
+      "Jagodina",
+      "Eastern Serbia",
+      "federation"
+    ],
+    "c60f2ff0db7d8c5b6558": [
+      "SRB",
+      "nis",
+      "Niš",
+      "Eastern Serbia",
+      "federation"
+    ],
+    "c8a23de9d18ecfc9286a": [
+      "SRB",
+      "apatin",
+      "Apatin",
+      "Vojvodina",
+      "federation"
+    ],
+    "cde95f1c2efbc8701356": [
+      "SRB",
+      "prijepolje",
+      "Prijepolje",
+      "Western Serbia",
+      "federation"
+    ],
+    "ce3da65812629177501d": [
+      "AUT",
+      "wien",
+      "Wien",
+      "Vienna",
+      "administrative"
+    ],
+    "cf9e5f68e527d67b5fc3": [
+      "BEL",
+      "genk",
+      "Genk",
+      null,
+      null
+    ],
+    "d0381ede326b2512e0cd": [
+      "SRB",
+      "conoplja",
+      "Čonoplja",
+      "Vojvodina",
+      "federation"
+    ],
+    "d17422d565553159aeb3": [
+      "POR",
+      "guimaraes",
+      "Guimarães",
+      null,
+      null
+    ],
+    "deae753524f8864e7322": [
+      "NED",
+      "haarlem",
+      "Haarlem",
+      null,
+      null
+    ],
+    "df2510f7677ad64be9f8": [
+      "POR",
+      "braga",
+      "Braga",
+      null,
+      null
+    ],
+    "df2512fd1dcd3c1e9143": [
+      "SRB",
+      "krusevac",
+      "Kruševac",
+      "Eastern Serbia",
+      "federation"
+    ],
+    "dfa0a2443309942ea7f4": [
+      "POR",
+      "sao joao de ver",
+      "São João de Ver",
+      null,
+      null
+    ],
+    "dfdfe10963d1f20a0eda": [
+      "POR",
+      "lisboa",
+      "Lisboa",
+      "Lisbon District",
+      "administrative"
+    ],
+    "e1a199cc739442dd3904": [
+      "NED",
+      "werkendam",
+      "Werkendam",
+      null,
+      null
+    ],
+    "e2bd6df3a3a8690fd3c1": [
+      "SRB",
+      "trstenik",
+      "Trstenik",
+      "Eastern Serbia",
+      "federation"
+    ],
+    "e31c3f776b500abfdbee": [
+      "SRB",
+      "zablace",
+      "Zablaće",
+      "Western Serbia",
+      "federation"
+    ],
+    "e54887cff4c26f08ea02": [
+      "SRB",
+      "obrenovac",
+      "Obrenovac",
+      "Belgrade",
+      "federation"
+    ],
+    "e713928ace41beafd6c3": [
+      "SRB",
+      "conoplja",
+      "Čonoplja",
+      "Vojvodina",
+      "federation"
+    ],
+    "e75ebed781331b297ffc": [
+      "SRB",
+      "valjevo",
+      "Valjevo",
+      "Western Serbia",
+      "federation"
+    ],
+    "e9a658a46cc70e75e3f4": [
+      "SRB",
+      "lajkovac",
+      "Lajkovac",
+      "Western Serbia",
+      "federation"
+    ],
+    "eb5a1a83cf90cd58f29c": [
+      "SRB",
+      "omoljica",
+      "Omoljica",
+      "Vojvodina",
+      "federation"
+    ],
+    "ec2c84404aa3517c99c3": [
+      "AUT",
+      "retz",
+      "Retz",
+      null,
+      null
+    ],
+    "ed233e22fdfc2e305f08": [
+      "SRB",
+      "belgrade",
+      "Belgrade",
+      "Belgrade",
+      "federation"
+    ],
+    "f2b52a381557f007c283": [
+      "POR",
+      "santarem",
+      "Santarém",
+      null,
+      null
+    ],
+    "f75b05600c1ff799e168": [
+      "SRB",
+      "uzice",
+      "Užice",
+      "Western Serbia",
+      "federation"
+    ],
+    "f78a9881e52678601f0a": [
+      "ALB",
+      "vore",
+      "Vorë",
+      null,
+      null
+    ],
+    "f92da7a691df29347d47": [
+      "SRB",
+      "paracin",
+      "Paraćin",
+      "Eastern Serbia",
+      "federation"
+    ],
+    "f959b34679f7e5c20f24": [
+      "POR",
+      "lisboa",
+      "Lisboa",
+      "Lisbon District",
+      "administrative"
+    ],
+    "fb10f2eb2ccb472725c4": [
+      "SRB",
+      "elemir",
+      "Elemir",
+      "Vojvodina",
+      "federation"
+    ],
+    "ff48053ea85f65a0e2d8": [
+      "SRB",
+      "pirot",
+      "Pirot",
+      "Eastern Serbia",
+      "federation"
+    ],
+    "west-ITA-02df3dd2ef66974586ef": [
+      "ITA",
+      "",
+      null,
+      "Umbria",
+      "travel-area"
+    ],
+    "west-ITA-075a4cb91e5c4b67ef03": [
+      "ITA",
+      "",
+      null,
+      "Piemonte",
+      "travel-area"
+    ],
+    "west-ITA-09884de7b94db2397828": [
+      "ITA",
+      "",
+      null,
+      "Lombardia",
+      "travel-area"
+    ],
+    "west-ITA-0c1f451e54555628c7f4": [
+      "ITA",
+      "",
+      null,
+      "Sicilia",
+      "travel-area"
+    ],
+    "west-ITA-0cf47d0c596a9842adcd": [
+      "ITA",
+      "",
+      null,
+      "Emilia-Romagna",
+      "travel-area"
+    ],
+    "west-ITA-14f4bc66ede5c5d8cea6": [
+      "ITA",
+      "",
+      null,
+      "Umbria",
+      "travel-area"
+    ],
+    "west-ITA-1c78ef83d7e17097e1c5": [
+      "ITA",
+      "",
+      null,
+      "Lombardia",
+      "travel-area"
+    ],
+    "west-ITA-2197fe2c7d214e3d1f18": [
+      "ITA",
+      "",
+      null,
+      "Campania",
+      "travel-area"
+    ],
+    "west-ITA-370af599510b86cb3de2": [
+      "ITA",
+      "",
+      null,
+      "Molise",
+      "travel-area"
+    ],
+    "west-ITA-375f689dd2895adb9a43": [
+      "ITA",
+      "",
+      null,
+      "Toscana",
+      "travel-area"
+    ],
+    "west-ITA-3de0fa01df53dad3da67": [
+      "ITA",
+      "",
+      null,
+      "Veneto",
+      "travel-area"
+    ],
+    "west-ITA-4ff0afd007da03b6d3bb": [
+      "ITA",
+      "",
+      null,
+      "Sardegna",
+      "travel-area"
+    ],
+    "west-ITA-5eb962771f6e83fe9b9d": [
+      "ITA",
+      "",
+      null,
+      "Puglia",
+      "travel-area"
+    ],
+    "west-ITA-68852aea51d95de8869c": [
+      "ITA",
+      "",
+      null,
+      "Campania",
+      "travel-area"
+    ],
+    "west-ITA-6dbc1ed7b36906b5d535": [
+      "ITA",
+      "",
+      null,
+      "Piemonte",
+      "travel-area"
+    ],
+    "west-ITA-738cc95fb68ffbb7040b": [
+      "ITA",
+      "",
+      null,
+      "Calabria",
+      "travel-area"
+    ],
+    "west-ITA-74c8ad90195a2cabd71f": [
+      "ITA",
+      "",
+      null,
+      "Toscana",
+      "travel-area"
+    ],
+    "west-ITA-74debef1796fee8b6448": [
+      "ITA",
+      "",
+      null,
+      "Abruzzo",
+      "travel-area"
+    ],
+    "west-ITA-76c8223c89f1207542a3": [
+      "ITA",
+      "",
+      null,
+      "Lazio",
+      "travel-area"
+    ],
+    "west-ITA-7f0a7082a3173a019f2b": [
+      "ITA",
+      "",
+      null,
+      "Lazio",
+      "travel-area"
+    ],
+    "west-ITA-8177d995c7fd0df3f41f": [
+      "ITA",
+      "",
+      null,
+      "Toscana",
+      "travel-area"
+    ],
+    "west-ITA-82cf6aab2b230fde16c9": [
+      "ITA",
+      "",
+      null,
+      "Lazio",
+      "travel-area"
+    ],
+    "west-ITA-83de20b1e23f3d769e82": [
+      "ITA",
+      "",
+      null,
+      "Campania",
+      "travel-area"
+    ],
+    "west-ITA-85208405d14220453887": [
+      "ITA",
+      "",
+      null,
+      "Veneto",
+      "travel-area"
+    ],
+    "west-ITA-94084fc0504bacbbd228": [
+      "ITA",
+      "",
+      null,
+      "Lombardia",
+      "travel-area"
+    ],
+    "west-ITA-980191bf6f8349a6c3ed": [
+      "ITA",
+      "",
+      null,
+      "Lombardia",
+      "travel-area"
+    ],
+    "west-ITA-9df85c9f0e3d883c7a6a": [
+      "ITA",
+      "",
+      null,
+      "Sicilia",
+      "travel-area"
+    ],
+    "west-ITA-a8f7efab1f54ea76a41f": [
+      "ITA",
+      "",
+      null,
+      "Liguria",
+      "travel-area"
+    ],
+    "west-ITA-ba9869e8bd4bc8c37c31": [
+      "ITA",
+      "",
+      null,
+      "Liguria",
+      "travel-area"
+    ],
+    "west-ITA-bcef28eaaa215d1f5a25": [
+      "ITA",
+      "",
+      null,
+      "Piemonte",
+      "travel-area"
+    ],
+    "west-ITA-bd08e07e745f84dda41c": [
+      "ITA",
+      "",
+      null,
+      "Sicilia",
+      "travel-area"
+    ],
+    "west-ITA-bd244437d61a8ec28aa7": [
+      "ITA",
+      "",
+      null,
+      "Abruzzo",
+      "travel-area"
+    ],
+    "west-ITA-c0c0653b430ab4d5ea2c": [
+      "ITA",
+      "",
+      null,
+      "Emilia-Romagna",
+      "travel-area"
+    ],
+    "west-ITA-c1b1afdd825e05859dfd": [
+      "ITA",
+      "",
+      null,
+      "Emilia-Romagna",
+      "travel-area"
+    ],
+    "west-ITA-c8a2c1a6a04dcff484ed": [
+      "ITA",
+      "",
+      null,
+      "Campania",
+      "travel-area"
+    ],
+    "west-ITA-cdae0fe91c95d6faf749": [
+      "ITA",
+      "",
+      null,
+      "Puglia",
+      "travel-area"
+    ],
+    "west-ITA-e2de183cf2577cbcafdd": [
+      "ITA",
+      "",
+      null,
+      "Umbria",
+      "travel-area"
+    ],
+    "west-ITA-e35b15ec77a70bfa75d8": [
+      "ITA",
+      "",
+      null,
+      "Friuli Venezia Giulia",
+      "travel-area"
+    ],
+    "west-ITA-e58cbbdb45b647680e85": [
+      "ITA",
+      "",
+      null,
+      "Trentino-Alto Adige",
+      "travel-area"
+    ],
+    "west-ITA-e6c9de3e2c1f8ec09617": [
+      "ITA",
+      "",
+      null,
+      "Campania",
+      "travel-area"
+    ],
+    "west-ITA-ec4f747065c41eae1dc4": [
+      "ITA",
+      "",
+      null,
+      "Basilicata",
+      "travel-area"
+    ],
+    "west-ITA-eceae1c80b9a1593a973": [
+      "ITA",
+      "",
+      null,
+      "Marche",
+      "travel-area"
+    ],
+    "west-ITA-edc3e033ca68c03d4b50": [
+      "ITA",
+      "",
+      null,
+      "Lombardia",
+      "travel-area"
+    ]
+  },
+  "removed": {},
+  "changed": {
+    "0cbaa552b1c3c714bc46": {
+      "before": [
+        "GER",
+        "",
+        null,
+        "Rheinland-Pfalz/Saar",
+        "travel-area"
+      ],
+      "after": [
+        "GER",
+        "kaiserslautern",
+        "Kaiserslautern",
+        "Rheinland-Pfalz/Saar",
+        "travel-area"
+      ]
+    },
+    "300730b5479b6b3c7234": {
+      "before": [
+        "GER",
+        "",
+        null,
+        "NOFV Nord",
+        "travel-area"
+      ],
+      "after": [
+        "GER",
+        "stahnsdorf",
+        "Stahnsdorf",
+        "NOFV Nord",
+        "travel-area"
+      ]
+    },
+    "69a07647007e0a06716f": {
+      "before": [
+        "POR",
+        "tulipa",
+        "Tulipa",
+        null,
+        null
+      ],
+      "after": [
+        "POR",
+        "trofa",
+        "Trofa",
+        null,
+        null
+      ]
+    },
+    "beeb42affc35ca900be3": {
+      "before": [
+        "GER",
+        "",
+        null,
+        "Bayern Nord",
+        "travel-area"
+      ],
+      "after": [
+        "GER",
+        "nurnberg",
+        "Nürnberg",
+        "Bayern Nord",
+        "travel-area"
+      ]
+    }
+  }
+}
