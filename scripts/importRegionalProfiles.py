@@ -21,10 +21,27 @@ def runtime_clubs():
             if pack['tier']==1 and pack['competition'].endswith('.1'):top.add(id)
             if c.get('profile',{}).get('identityReview'):review.add(id)
     base=ROOT/'src/engine/club'
-    for fields in [read(base/'domesticExpansion.json'),read(base/'newZealand.json')['fields'],read(base/'serbiaThird.json')]:
+    for fields in [read(base/'domesticExpansion.json'),read(base/'newZealand.json')['fields'],read(base/'serbiaThird.json'),read(base/'greeceThirdJan.json'),
+                   read(base/'depthWestFranceSpain.json'),
+                   read(base/'depthWestFranceFeeders.json'),
+                   read(base/'depthWestItalyAustria.json'),
+                   read(base/'depthWestAustria.json'),
+                   read(base/'depthWestBeneluxPortugal.json'),
+                   read(base/'depthWestBelgium.json'),
+                   read(base/'depthWestPortugal.json'),
+                   read(base/'depthWestNetherlandsFeeders.json'),read(base/'depthWestAustriaPools.json'),read(base/'depthWestSpainFeeders.json'),read(base/'depthWestPortugalFeeders.json'),read(base/'depthWestItalyFeeders.json')]:
         for anchor in fields.values():
             for field in anchor.values():
                 for c in field['clubs']:add(c['id'],c['name'],c['association'])
+    for path in [base/'americasChlUryPerPools161.json',base/'americasMexColEcuPools161.json',ROOT/'research/americas161/mex-col-ecu/mexico-fields.json']:
+        for anchor in read(path).values():
+            for field in anchor.values():
+                for c in field['clubs']:add(c['id'],c['name'],c['association'])
+    for field in [read(base/'americasBrazilD161.json'),*read(base/'americasArgentinaFeeder161.json')['fields'].values()]:
+        for c in field['clubs']:add(c['id'],c['name'],c['association'])
+    for anchor in [*read(base/'spainFeederDirectory161.json').values(),*read(base/'italyFeederDirectory161.json').values()]:
+        for group in anchor.values():
+            for c in group:add(c['id'],c['name'],c['association'])
     for code,field in read(base/'south.json').items():
         for id,c in field['clubs'].items():add(id,c['name'],code.split('.')[0])
     for c in read(base/'global/database.json')['clubs']:add(c['club_id'],c['canonical_name'],c['association_code'])
@@ -233,13 +250,16 @@ def add_stadium160_residual(clubs, review):
     for source, keys in read(directory/'cup-profile-ids.json').items():
         roster = cup_profile_roster(source)
         for key in keys:
-            assert key not in clubs and key in roster, (key, source)
+            assert key in roster, (key, source)
             club = roster[key]
             if isinstance(club, list):
                 association, name = club
                 club = dict(id=key, association=association, name=name)
             assert club['id'] == key
-            clubs[key] = {field: club[field] for field in ('id', 'name', 'association')}
+            identity = {field: club[field] for field in ('id', 'name', 'association')}
+            if key in clubs:
+                assert source == 'spanishFederation160.json#clubs' and all(clubs[key][field] == value for field,value in identity.items()), (key, source)
+            else: clubs[key] = identity
             cup_ids.add(key)
     # The cup lead reconciled the provisional SSU M17 registration to its existing senior club ID.
     # Keep the original source row unchanged and attach its fixture-only observation to that exact ID.
@@ -386,6 +406,43 @@ def add_east_depth161(clubs, review):
         existing_obs = club.setdefault('locationObservations', [])
         if obs not in existing_obs:
             existing_obs.append(obs)
+def add_agent4_enrichment(clubs, review):
+    """Rebuild accepted Agent 4 reference observations, never dated tenure."""
+    path = ROOT/'research/enrichment161/agent4-observations.json'
+    if not path.is_file(): return
+    data = read(path)
+    seen = set()
+    for index, row in enumerate(data['observations']):
+        key = row['id']
+        assert key in clubs and key not in review and key not in seen
+        seen.add(key)
+        club = clubs[key]
+        assert (club['name'], club['association']) == (row['clubName'], row['association'])
+        target = row['target']
+        assert target in ('regionalGrounds', 'reportedGrounds')
+        ground = row['ground']
+        locator = f'research/enrichment161/agent4-observations.json#observations/{index}'
+        assert ground['referenceLocator'] == locator and label(ground['name'])
+        assert ground['source'].startswith('https://') and ground['referenceScope']
+        assert ground['coordinateSource'] == ground['source']
+        lat, lon = ground['coordinates']
+        assert -90 <= lat <= 90 and -180 <= lon <= 180 and (lat or lon)
+        if 'capacity' in ground:
+            assert type(ground['capacity']) is int and 0 < ground['capacity'] <= 150000
+            assert ground['capacitySource'].startswith('https://')
+        if 'referenceDate' in ground:
+            date = datetime.date.fromisoformat(ground['referenceDate'])
+            assert date <= datetime.date.fromisoformat(data['asOf'])
+        if target == 'reportedGrounds':
+            assert 'capacity' not in ground and row['relationshipSource'].startswith('https://')
+        if 'relationshipSource' in row:
+            assert row['relationshipSource'].startswith('https://')
+        club.setdefault(target, []).append(ground)
+        if 'clubLocation' in row:
+            location = row['clubLocation']
+            assert label(location['location']) and location['source'].startswith('https://')
+            assert location['referenceLocator'] == locator+'/clubLocation'
+            club.setdefault('locationObservations', []).append(location)
 
 def main():
     check=sys.argv[1:]==['--check'];assert check or len(sys.argv)==1
@@ -412,6 +469,7 @@ def main():
     add_stadium160_residual(clubs, review)
     add_west_depth161(clubs, review)
     add_east_depth161(clubs, review)
+    add_agent4_enrichment(clubs, review)
     groups=collections.defaultdict(dict)
     for id,c in sorted(clubs.items()):groups[shard(id)][id]=c
     report=coverage(clubs,core,top,read(PROFILE/'coverage.json'))

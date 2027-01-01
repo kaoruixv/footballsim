@@ -1,0 +1,1275 @@
+{
+  "2026-01-01": {
+    "POR.5.acores": {
+      "code": "POR.5.acores",
+      "title": "Portugal — district candidate pool acores",
+      "associationName": "Portugal",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 2,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "POR.4.a",
+        "provisional": true,
+        "opens": "08-10"
+      },
+      "clubs": [
+        {
+          "id": "west-POR-e6291229acbc69dbe96f",
+          "name": "Angrense",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-64120b40cdbec6bd3a09",
+          "name": "SC Praiense",
+          "association": "POR"
+        }
+      ],
+      "sources": [
+        "https://www.zerozero.pt/edicao/campeonato-de-futebol-dos-acores-2025-26/204193",
+        "https://www.fpf.pt/DownloadDocument.ashx?id=32633#page=15"
+      ],
+      "note": "Membership-only research shortlist, not automatic promotion eligibility. A dated district nomination and administrative clearance must be explicitly supplied. No feeder results or simulated district champion; annual selection otherwise held.",
+      "priors": {
+        "west-POR-e6291229acbc69dbe96f": 1117,
+        "west-POR-64120b40cdbec6bd3a09": 1117
+      },
+      "candidatesOnly": true
+    },
+    "POR.5.algarve": {
+      "code": "POR.5.algarve",
+      "title": "Portugal — district candidate pool algarve",
+      "associationName": "Portugal",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 2,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "POR.4.a",
+        "provisional": true,
+        "opens": "08-10"
+      },
+      "clubs": [
+        {
+          "id": "west-POR-5cf9efb0524f5f32863d",
+          "name": "Olhanense",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-64bf8764b0ec09893a01",
+          "name": "Quarteirense",
+          "association": "POR"
+        }
+      ],
+      "sources": [
+        "https://www.zerozero.pt/edicao/af-algarve-1-divisao-1-fase-2025-26/203185",
+        "https://www.fpf.pt/DownloadDocument.ashx?id=32633#page=15"
+      ],
+      "note": "Membership-only research shortlist, not automatic promotion eligibility. A dated district nomination and administrative clearance must be explicitly supplied. No feeder results or simulated district champion; annual selection otherwise held.",
+      "priors": {
+        "west-POR-5cf9efb0524f5f32863d": 1117,
+        "west-POR-64bf8764b0ec09893a01": 1117
+      },
+      "candidatesOnly": true
+    },
+    "POR.5.aveiro": {
+      "code": "POR.5.aveiro",
+      "title": "Portugal — district candidate pool aveiro",
+      "associationName": "Portugal",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 2,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "POR.4.a",
+        "provisional": true,
+        "opens": "08-10"
+      },
+      "clubs": [
+        {
+          "id": "west-POR-1129a6fe5302d0679f38",
+          "name": "SC Espinho",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-fd04d839b3e0b2b05e5f",
+          "name": "RD Águeda",
+          "association": "POR"
+        }
+      ],
+      "sources": [
+        "https://www.zerozero.pt/edicao/af-aveiro-campeonato-sabseg-2025-26/203178",
+        "https://www.fpf.pt/DownloadDocument.ashx?id=32633#page=15"
+      ],
+      "note": "Membership-only research shortlist, not automatic promotion eligibility. A dated district nomination and administrative clearance must be explicitly supplied. No feeder results or simulated district champion; annual selection otherwise held.",
+      "candidatesOnly": true
+    },
+    "POR.5.beja": {
+      "code": "POR.5.beja",
+      "title": "Portugal — district candidate pool beja",
+      "associationName": "Portugal",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 1,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "POR.4.a",
+        "provisional": true,
+        "opens": "08-10"
+      },
+      "clubs": [
+        {
+          "id": "west-POR-db7d0e091921cfb9dc98",
+          "name": "Aljustrelense",
+          "association": "POR"
+        }
+      ],
+      "sources": [
+        "https://futebol365.pt/competicao/1153/classificacao/?edition=2025",
+        "https://www.fpf.pt/DownloadDocument.ashx?id=32633#page=15"
+      ],
+      "note": "Membership-only research shortlist, not automatic promotion eligibility. A dated district nomination and administrative clearance must be explicitly supplied. No feeder results or simulated district champion; annual selection otherwise held.",
+      "priors": {
+        "west-POR-db7d0e091921cfb9dc98": 1117
+      },
+      "candidatesOnly": true
+    },
+    "POR.5.braga": {
+      "code": "POR.5.braga",
+      "title": "Portugal — district candidate pool braga",
+      "associationName": "Portugal",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 1,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "POR.4.a",
+        "provisional": true,
+        "opens": "08-10"
+      },
+      "clubs": [
+        {
+          "id": "west-POR-2e473836cd54037edb6a",
+          "name": "Pevidém SC",
+          "association": "POR"
+        }
+      ],
+      "sources": [
+        "https://www.zerozero.pt/edicao/af-braga-liga-bigone-pro-nacional-2025-26/203014",
+        "https://www.fpf.pt/DownloadDocument.ashx?id=32633#page=15"
+      ],
+      "note": "Membership-only research shortlist, not automatic promotion eligibility. A dated district nomination and administrative clearance must be explicitly supplied. No feeder results or simulated district champion; annual selection otherwise held.",
+      "candidatesOnly": true
+    },
+    "POR.5.braganca": {
+      "code": "POR.5.braganca",
+      "title": "Portugal — district candidate pool braganca",
+      "associationName": "Portugal",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 1,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "POR.4.a",
+        "provisional": true,
+        "opens": "08-10"
+      },
+      "clubs": [
+        {
+          "id": "west-POR-ad547de64ca942e1ed2a",
+          "name": "Macedo de Cavaleiros",
+          "association": "POR"
+        }
+      ],
+      "sources": [
+        "https://www.zerozero.pt/edicao/af-braganca-divisao-honra-2025-26/205474",
+        "https://www.fpf.pt/DownloadDocument.ashx?id=32633#page=15"
+      ],
+      "note": "Membership-only research shortlist, not automatic promotion eligibility. A dated district nomination and administrative clearance must be explicitly supplied. No feeder results or simulated district champion; annual selection otherwise held.",
+      "candidatesOnly": true
+    },
+    "POR.5.castelo-branco": {
+      "code": "POR.5.castelo-branco",
+      "title": "Portugal — district candidate pool castelo-branco",
+      "associationName": "Portugal",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 1,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "POR.4.a",
+        "provisional": true,
+        "opens": "08-10"
+      },
+      "clubs": [
+        {
+          "id": "west-POR-225509e94701e94f18df",
+          "name": "Alcains",
+          "association": "POR"
+        }
+      ],
+      "sources": [
+        "https://www.zerozero.pt/edicao/af-castelo-branco-liga-crp-2025-26/204192",
+        "https://www.fpf.pt/DownloadDocument.ashx?id=32633#page=15"
+      ],
+      "note": "Membership-only research shortlist, not automatic promotion eligibility. A dated district nomination and administrative clearance must be explicitly supplied. No feeder results or simulated district champion; annual selection otherwise held.",
+      "candidatesOnly": true
+    },
+    "POR.5.coimbra": {
+      "code": "POR.5.coimbra",
+      "title": "Portugal — district candidate pool coimbra",
+      "associationName": "Portugal",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 1,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "POR.4.a",
+        "provisional": true,
+        "opens": "08-10"
+      },
+      "clubs": [
+        {
+          "id": "west-POR-00f690f6e966046243dc",
+          "name": "União 1919",
+          "association": "POR"
+        }
+      ],
+      "sources": [
+        "https://futebol365.pt/competicao/1416/classificacao/",
+        "https://www.fpf.pt/DownloadDocument.ashx?id=32633#page=15"
+      ],
+      "note": "Membership-only research shortlist, not automatic promotion eligibility. A dated district nomination and administrative clearance must be explicitly supplied. No feeder results or simulated district champion; annual selection otherwise held.",
+      "priors": {
+        "west-POR-00f690f6e966046243dc": 1117
+      },
+      "candidatesOnly": true
+    },
+    "POR.5.evora": {
+      "code": "POR.5.evora",
+      "title": "Portugal — district candidate pool evora",
+      "associationName": "Portugal",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 1,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "POR.4.a",
+        "provisional": true,
+        "opens": "08-10"
+      },
+      "clubs": [
+        {
+          "id": "west-POR-aacc162c77f203dba2ad",
+          "name": "At. Reguengos",
+          "association": "POR"
+        }
+      ],
+      "sources": [
+        "https://www.zerozero.pt/edicao/af-evora-divisao-elite-2025-26/203189",
+        "https://www.fpf.pt/DownloadDocument.ashx?id=32633#page=15"
+      ],
+      "note": "Membership-only research shortlist, not automatic promotion eligibility. A dated district nomination and administrative clearance must be explicitly supplied. No feeder results or simulated district champion; annual selection otherwise held.",
+      "candidatesOnly": true
+    },
+    "POR.5.guarda": {
+      "code": "POR.5.guarda",
+      "title": "Portugal — district candidate pool guarda",
+      "associationName": "Portugal",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 1,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "POR.4.a",
+        "provisional": true,
+        "opens": "08-10"
+      },
+      "clubs": [
+        {
+          "id": "west-POR-ee35ca6d5f0b2578b56b",
+          "name": "Fornos de Algodres",
+          "association": "POR"
+        }
+      ],
+      "sources": [
+        "https://www.zerozero.pt/edicao/af-guarda-1-divisao-2025-26/205254",
+        "https://www.fpf.pt/DownloadDocument.ashx?id=32633#page=15"
+      ],
+      "note": "Membership-only research shortlist, not automatic promotion eligibility. A dated district nomination and administrative clearance must be explicitly supplied. No feeder results or simulated district champion; annual selection otherwise held.",
+      "priors": {
+        "west-POR-ee35ca6d5f0b2578b56b": 1117
+      },
+      "candidatesOnly": true
+    },
+    "POR.5.leiria": {
+      "code": "POR.5.leiria",
+      "title": "Portugal — district candidate pool leiria",
+      "associationName": "Portugal",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 1,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "POR.4.a",
+        "provisional": true,
+        "opens": "08-10"
+      },
+      "clubs": [
+        {
+          "id": "west-POR-a5d4cf455e9e6a9cca3d",
+          "name": "Leiria e Marrazes",
+          "association": "POR"
+        }
+      ],
+      "sources": [
+        "https://www.zerozero.pt/edicao/af-leiria-divisao-de-honra-lizsport-2025-26/205023",
+        "https://www.fpf.pt/DownloadDocument.ashx?id=32633#page=15"
+      ],
+      "note": "Membership-only research shortlist, not automatic promotion eligibility. A dated district nomination and administrative clearance must be explicitly supplied. No feeder results or simulated district champion; annual selection otherwise held.",
+      "priors": {
+        "west-POR-a5d4cf455e9e6a9cca3d": 1117
+      },
+      "candidatesOnly": true
+    },
+    "POR.5.lisboa": {
+      "code": "POR.5.lisboa",
+      "title": "Portugal — district candidate pool lisboa",
+      "associationName": "Portugal",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 1,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "POR.4.a",
+        "provisional": true,
+        "opens": "08-10"
+      },
+      "clubs": [
+        {
+          "id": "west-POR-19977543b527bf877799",
+          "name": "GS Loures",
+          "association": "POR"
+        }
+      ],
+      "sources": [
+        "https://www.zerozero.pt/edicao/af-lisboa-1-divisao-2025-26/204379?redirm=1",
+        "https://www.fpf.pt/DownloadDocument.ashx?id=32633#page=15"
+      ],
+      "note": "Membership-only research shortlist, not automatic promotion eligibility. A dated district nomination and administrative clearance must be explicitly supplied. No feeder results or simulated district champion; annual selection otherwise held.",
+      "priors": {
+        "west-POR-19977543b527bf877799": 1117
+      },
+      "candidatesOnly": true
+    },
+    "POR.5.madeira": {
+      "code": "POR.5.madeira",
+      "title": "Portugal — district candidate pool madeira",
+      "associationName": "Portugal",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 1,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "POR.4.a",
+        "provisional": true,
+        "opens": "08-10"
+      },
+      "clubs": [
+        {
+          "id": "west-POR-0253faa43f288097c555",
+          "name": "Caniçal",
+          "association": "POR"
+        }
+      ],
+      "sources": [
+        "https://wp.craques.pt/desportos/futebol/volta-a-rolar-a-bola-nos-distritais-da-madeira/",
+        "https://www.fpf.pt/DownloadDocument.ashx?id=32633#page=15"
+      ],
+      "note": "Membership-only research shortlist, not automatic promotion eligibility. A dated district nomination and administrative clearance must be explicitly supplied. No feeder results or simulated district champion; annual selection otherwise held.",
+      "priors": {
+        "west-POR-0253faa43f288097c555": 1117
+      },
+      "candidatesOnly": true
+    },
+    "POR.5.portalegre": {
+      "code": "POR.5.portalegre",
+      "title": "Portugal — district candidate pool portalegre",
+      "associationName": "Portugal",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 1,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "POR.4.a",
+        "provisional": true,
+        "opens": "08-10"
+      },
+      "clubs": [
+        {
+          "id": "west-POR-7febdd4a9913aaf61ce6",
+          "name": "Portalegrense",
+          "association": "POR"
+        }
+      ],
+      "sources": [
+        "https://futebol365.pt/competicao/1186/classificacao/",
+        "https://www.fpf.pt/DownloadDocument.ashx?id=32633#page=15"
+      ],
+      "note": "Membership-only research shortlist, not automatic promotion eligibility. A dated district nomination and administrative clearance must be explicitly supplied. No feeder results or simulated district champion; annual selection otherwise held.",
+      "priors": {
+        "west-POR-7febdd4a9913aaf61ce6": 1117
+      },
+      "candidatesOnly": true
+    },
+    "POR.5.porto": {
+      "code": "POR.5.porto",
+      "title": "Portugal — district candidate pool porto",
+      "associationName": "Portugal",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 2,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "POR.4.a",
+        "provisional": true,
+        "opens": "08-10"
+      },
+      "clubs": [
+        {
+          "id": "west-POR-ea79c5f2f92faabac5d6",
+          "name": "Gondomar SC",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-eb9d4aa4783dc363713f",
+          "name": "SC Coimbrões",
+          "association": "POR"
+        }
+      ],
+      "sources": [
+        "https://www.zerozero.pt/edicao/af-porto-hyundai-liga-pro-2025-26/203015?search=1",
+        "https://www.fpf.pt/DownloadDocument.ashx?id=32633#page=15"
+      ],
+      "note": "Membership-only research shortlist, not automatic promotion eligibility. A dated district nomination and administrative clearance must be explicitly supplied. No feeder results or simulated district champion; annual selection otherwise held.",
+      "candidatesOnly": true
+    },
+    "POR.5.santarem": {
+      "code": "POR.5.santarem",
+      "title": "Portugal — district candidate pool santarem",
+      "associationName": "Portugal",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 1,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "POR.4.a",
+        "provisional": true,
+        "opens": "08-10"
+      },
+      "clubs": [
+        {
+          "id": "west-POR-219f0cbdf3f3a315e28d",
+          "name": "U. Tomar",
+          "association": "POR"
+        }
+      ],
+      "sources": [
+        "https://www.zerozero.pt/edicao/af-santarem-1-divisao-2025-26/204516?redirm=1",
+        "https://www.fpf.pt/DownloadDocument.ashx?id=32633#page=15"
+      ],
+      "note": "Membership-only research shortlist, not automatic promotion eligibility. A dated district nomination and administrative clearance must be explicitly supplied. No feeder results or simulated district champion; annual selection otherwise held.",
+      "priors": {
+        "west-POR-219f0cbdf3f3a315e28d": 1117
+      },
+      "candidatesOnly": true
+    },
+    "POR.5.setubal": {
+      "code": "POR.5.setubal",
+      "title": "Portugal — district candidate pool setubal",
+      "associationName": "Portugal",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 2,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "POR.4.a",
+        "provisional": true,
+        "opens": "08-10"
+      },
+      "clubs": [
+        {
+          "id": "west-POR-3ce955172883d7edac81",
+          "name": "Barreirense",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-c89695adf1ad4d25ebaf",
+          "name": "CD Cova Piedade",
+          "association": "POR"
+        }
+      ],
+      "sources": [
+        "https://www.zerozero.pt/edicao/af-setubal-i-divisao-2025-26/203372",
+        "https://www.fpf.pt/DownloadDocument.ashx?id=32633#page=15"
+      ],
+      "note": "Membership-only research shortlist, not automatic promotion eligibility. A dated district nomination and administrative clearance must be explicitly supplied. No feeder results or simulated district champion; annual selection otherwise held.",
+      "candidatesOnly": true
+    },
+    "POR.5.viana": {
+      "code": "POR.5.viana",
+      "title": "Portugal — district candidate pool viana",
+      "associationName": "Portugal",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 1,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "POR.4.a",
+        "provisional": true,
+        "opens": "08-10"
+      },
+      "clubs": [
+        {
+          "id": "west-POR-6c23807de3181105e63a",
+          "name": "SC Courense",
+          "association": "POR"
+        }
+      ],
+      "sources": [
+        "https://www.zerozero.pt/edicao/af-viana-do-castelo-1-divisao-2025-26/203354?jornada_in=15",
+        "https://www.fpf.pt/DownloadDocument.ashx?id=32633#page=15"
+      ],
+      "note": "Membership-only research shortlist, not automatic promotion eligibility. A dated district nomination and administrative clearance must be explicitly supplied. No feeder results or simulated district champion; annual selection otherwise held.",
+      "priors": {
+        "west-POR-6c23807de3181105e63a": 1117
+      },
+      "candidatesOnly": true
+    },
+    "POR.5.vila-real": {
+      "code": "POR.5.vila-real",
+      "title": "Portugal — district candidate pool vila-real",
+      "associationName": "Portugal",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 1,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "POR.4.a",
+        "provisional": true,
+        "opens": "08-10"
+      },
+      "clubs": [
+        {
+          "id": "west-POR-8a487adb9dd70f5bc8a9",
+          "name": "Juv. Pedras Salgadas",
+          "association": "POR"
+        }
+      ],
+      "sources": [
+        "https://www.zerozero.pt/edicao/af-vila-real-divisao-de-honra-2025-26/203641",
+        "https://www.fpf.pt/DownloadDocument.ashx?id=32633#page=15"
+      ],
+      "note": "Membership-only research shortlist, not automatic promotion eligibility. A dated district nomination and administrative clearance must be explicitly supplied. No feeder results or simulated district champion; annual selection otherwise held.",
+      "candidatesOnly": true
+    },
+    "POR.5.viseu": {
+      "code": "POR.5.viseu",
+      "title": "Portugal — district candidate pool viseu",
+      "associationName": "Portugal",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 1,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "POR.4.a",
+        "provisional": true,
+        "opens": "08-10"
+      },
+      "clubs": [
+        {
+          "id": "west-POR-97d314714f099add712f",
+          "name": "ACDR Lamelas",
+          "association": "POR"
+        }
+      ],
+      "sources": [
+        "https://www.zerozero.pt/edicao/af-viseu-divisao-honra-2025-26/203413",
+        "https://www.fpf.pt/DownloadDocument.ashx?id=32633#page=15"
+      ],
+      "note": "Membership-only research shortlist, not automatic promotion eligibility. A dated district nomination and administrative clearance must be explicitly supplied. No feeder results or simulated district champion; annual selection otherwise held.",
+      "candidatesOnly": true
+    }
+  },
+  "2026-07-01": {
+    "POR.5.acores": {
+      "code": "POR.5.acores",
+      "title": "Portugal — district candidate pool acores",
+      "associationName": "Portugal",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 2,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "POR.4.a",
+        "provisional": true,
+        "opens": "08-10"
+      },
+      "clubs": [
+        {
+          "id": "west-POR-e6291229acbc69dbe96f",
+          "name": "Angrense",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-64120b40cdbec6bd3a09",
+          "name": "SC Praiense",
+          "association": "POR"
+        }
+      ],
+      "sources": [
+        "https://www.zerozero.pt/competicao/campeonato-de-futebol-dos-acores?fase=248206&jornada_in=4",
+        "https://www.fpf.pt/DownloadDocument.ashx?id=32633#page=15"
+      ],
+      "note": "Membership-only research shortlist, not automatic promotion eligibility. A dated district nomination and administrative clearance must be explicitly supplied. No feeder results or simulated district champion; annual selection otherwise held.",
+      "candidatesOnly": true
+    },
+    "POR.5.algarve": {
+      "code": "POR.5.algarve",
+      "title": "Portugal — district candidate pool algarve",
+      "associationName": "Portugal",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 2,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "POR.4.a",
+        "provisional": true,
+        "opens": "08-10"
+      },
+      "clubs": [
+        {
+          "id": "west-POR-5cf9efb0524f5f32863d",
+          "name": "Olhanense",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-64bf8764b0ec09893a01",
+          "name": "Quarteirense",
+          "association": "POR"
+        }
+      ],
+      "sources": [
+        "https://www.zerozero.pt/competicao/af-algarve-i-divisao",
+        "https://www.fpf.pt/DownloadDocument.ashx?id=32633#page=15"
+      ],
+      "note": "Membership-only research shortlist, not automatic promotion eligibility. A dated district nomination and administrative clearance must be explicitly supplied. No feeder results or simulated district champion; annual selection otherwise held.",
+      "candidatesOnly": true
+    },
+    "POR.5.aveiro": {
+      "code": "POR.5.aveiro",
+      "title": "Portugal — district candidate pool aveiro",
+      "associationName": "Portugal",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 2,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "POR.4.a",
+        "provisional": true,
+        "opens": "08-10"
+      },
+      "clubs": [
+        {
+          "id": "west-POR-1129a6fe5302d0679f38",
+          "name": "SC Espinho",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-fd04d839b3e0b2b05e5f",
+          "name": "RD Águeda",
+          "association": "POR"
+        }
+      ],
+      "sources": [
+        "https://www.zerozero.pt/competicao/af-aveiro-campeonato-de-elite",
+        "https://www.fpf.pt/DownloadDocument.ashx?id=32633#page=15"
+      ],
+      "note": "Membership-only research shortlist, not automatic promotion eligibility. A dated district nomination and administrative clearance must be explicitly supplied. No feeder results or simulated district champion; annual selection otherwise held.",
+      "candidatesOnly": true
+    },
+    "POR.5.beja": {
+      "code": "POR.5.beja",
+      "title": "Portugal — district candidate pool beja",
+      "associationName": "Portugal",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 1,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "POR.4.a",
+        "provisional": true,
+        "opens": "08-10"
+      },
+      "clubs": [
+        {
+          "id": "west-POR-c8923c619b8c6cfe3a08",
+          "name": "Castrense",
+          "association": "POR"
+        }
+      ],
+      "sources": [
+        "https://www.zerozero.pt/competicao/af-beja-i-divisao",
+        "https://www.fpf.pt/DownloadDocument.ashx?id=32633#page=15"
+      ],
+      "note": "Membership-only research shortlist, not automatic promotion eligibility. A dated district nomination and administrative clearance must be explicitly supplied. No feeder results or simulated district champion; annual selection otherwise held.",
+      "priors": {
+        "west-POR-c8923c619b8c6cfe3a08": 1123
+      },
+      "candidatesOnly": true
+    },
+    "POR.5.braga": {
+      "code": "POR.5.braga",
+      "title": "Portugal — district candidate pool braga",
+      "associationName": "Portugal",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 1,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "POR.4.a",
+        "provisional": true,
+        "opens": "08-10"
+      },
+      "clubs": [
+        {
+          "id": "west-POR-2e473836cd54037edb6a",
+          "name": "Pevidém SC",
+          "association": "POR"
+        }
+      ],
+      "sources": [
+        "https://www.zerozero.pt/competicao/af-braga-pro-nacional",
+        "https://www.fpf.pt/DownloadDocument.ashx?id=32633#page=15"
+      ],
+      "note": "Membership-only research shortlist, not automatic promotion eligibility. A dated district nomination and administrative clearance must be explicitly supplied. No feeder results or simulated district champion; annual selection otherwise held.",
+      "candidatesOnly": true
+    },
+    "POR.5.braganca": {
+      "code": "POR.5.braganca",
+      "title": "Portugal — district candidate pool braganca",
+      "associationName": "Portugal",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 1,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "POR.4.a",
+        "provisional": true,
+        "opens": "08-10"
+      },
+      "clubs": [
+        {
+          "id": "west-POR-ad547de64ca942e1ed2a",
+          "name": "Macedo de Cavaleiros",
+          "association": "POR"
+        }
+      ],
+      "sources": [
+        "https://www.zerozero.pt/competicao/af-braganca-divisao-honra",
+        "https://www.fpf.pt/DownloadDocument.ashx?id=32633#page=15"
+      ],
+      "note": "Membership-only research shortlist, not automatic promotion eligibility. A dated district nomination and administrative clearance must be explicitly supplied. No feeder results or simulated district champion; annual selection otherwise held.",
+      "candidatesOnly": true
+    },
+    "POR.5.castelo-branco": {
+      "code": "POR.5.castelo-branco",
+      "title": "Portugal — district candidate pool castelo-branco",
+      "associationName": "Portugal",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 1,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "POR.4.a",
+        "provisional": true,
+        "opens": "08-10"
+      },
+      "clubs": [
+        {
+          "id": "west-POR-225509e94701e94f18df",
+          "name": "Alcains",
+          "association": "POR"
+        }
+      ],
+      "sources": [
+        "https://www.zerozero.pt/competicao/af-castelo-branco-i-divisao?fase=246281&jornada_in=7",
+        "https://www.fpf.pt/DownloadDocument.ashx?id=32633#page=15"
+      ],
+      "note": "Membership-only research shortlist, not automatic promotion eligibility. A dated district nomination and administrative clearance must be explicitly supplied. No feeder results or simulated district champion; annual selection otherwise held.",
+      "candidatesOnly": true
+    },
+    "POR.5.coimbra": {
+      "code": "POR.5.coimbra",
+      "title": "Portugal — district candidate pool coimbra",
+      "associationName": "Portugal",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 1,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "POR.4.a",
+        "provisional": true,
+        "opens": "08-10"
+      },
+      "clubs": [
+        {
+          "id": "west-POR-00f690f6e966046243dc",
+          "name": "União 1919",
+          "association": "POR"
+        }
+      ],
+      "sources": [
+        "https://www.convocado.net/vagas/associacao/af-coimbra",
+        "https://www.fpf.pt/DownloadDocument.ashx?id=32633#page=15"
+      ],
+      "note": "Membership-only research shortlist, not automatic promotion eligibility. A dated district nomination and administrative clearance must be explicitly supplied. No feeder results or simulated district champion; annual selection otherwise held.",
+      "candidatesOnly": true
+    },
+    "POR.5.evora": {
+      "code": "POR.5.evora",
+      "title": "Portugal — district candidate pool evora",
+      "associationName": "Portugal",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 1,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "POR.4.a",
+        "provisional": true,
+        "opens": "08-10"
+      },
+      "clubs": [
+        {
+          "id": "west-POR-aacc162c77f203dba2ad",
+          "name": "At. Reguengos",
+          "association": "POR"
+        }
+      ],
+      "sources": [
+        "https://www.zerozero.pt/competicao/af-evora-divisao-elite-pro-nacional?jornada_in=3",
+        "https://www.fpf.pt/DownloadDocument.ashx?id=32633#page=15"
+      ],
+      "note": "Membership-only research shortlist, not automatic promotion eligibility. A dated district nomination and administrative clearance must be explicitly supplied. No feeder results or simulated district champion; annual selection otherwise held.",
+      "candidatesOnly": true
+    },
+    "POR.5.guarda": {
+      "code": "POR.5.guarda",
+      "title": "Portugal — district candidate pool guarda",
+      "associationName": "Portugal",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 1,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "POR.4.a",
+        "provisional": true,
+        "opens": "08-10"
+      },
+      "clubs": [
+        {
+          "id": "west-POR-ee35ca6d5f0b2578b56b",
+          "name": "Fornos de Algodres",
+          "association": "POR"
+        }
+      ],
+      "sources": [
+        "https://www.convocado.net/vagas/associacao/af-guarda",
+        "https://www.fpf.pt/DownloadDocument.ashx?id=32633#page=15"
+      ],
+      "note": "Membership-only research shortlist, not automatic promotion eligibility. A dated district nomination and administrative clearance must be explicitly supplied. No feeder results or simulated district champion; annual selection otherwise held.",
+      "priors": {
+        "west-POR-ee35ca6d5f0b2578b56b": 1123
+      },
+      "candidatesOnly": true
+    },
+    "POR.5.leiria": {
+      "code": "POR.5.leiria",
+      "title": "Portugal — district candidate pool leiria",
+      "associationName": "Portugal",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 1,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "POR.4.a",
+        "provisional": true,
+        "opens": "08-10"
+      },
+      "clubs": [
+        {
+          "id": "west-POR-a5d4cf455e9e6a9cca3d",
+          "name": "Leiria e Marrazes",
+          "association": "POR"
+        }
+      ],
+      "sources": [
+        "https://www.convocado.net/vagas/associacao/af-leiria",
+        "https://www.fpf.pt/DownloadDocument.ashx?id=32633#page=15"
+      ],
+      "note": "Membership-only research shortlist, not automatic promotion eligibility. A dated district nomination and administrative clearance must be explicitly supplied. No feeder results or simulated district champion; annual selection otherwise held.",
+      "priors": {
+        "west-POR-a5d4cf455e9e6a9cca3d": 1123
+      },
+      "candidatesOnly": true
+    },
+    "POR.5.lisboa": {
+      "code": "POR.5.lisboa",
+      "title": "Portugal — district candidate pool lisboa",
+      "associationName": "Portugal",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 1,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "POR.4.a",
+        "provisional": true,
+        "opens": "08-10"
+      },
+      "clubs": [
+        {
+          "id": "west-POR-19977543b527bf877799",
+          "name": "GS Loures",
+          "association": "POR"
+        }
+      ],
+      "sources": [
+        "https://www.zerozero.pt/competicao/af-lisboa-1-divisao",
+        "https://www.fpf.pt/DownloadDocument.ashx?id=32633#page=15"
+      ],
+      "note": "Membership-only research shortlist, not automatic promotion eligibility. A dated district nomination and administrative clearance must be explicitly supplied. No feeder results or simulated district champion; annual selection otherwise held.",
+      "candidatesOnly": true
+    },
+    "POR.5.madeira": {
+      "code": "POR.5.madeira",
+      "title": "Portugal — district candidate pool madeira",
+      "associationName": "Portugal",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 1,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "POR.4.a",
+        "provisional": true,
+        "opens": "08-10"
+      },
+      "clubs": [
+        {
+          "id": "west-POR-0253faa43f288097c555",
+          "name": "Caniçal",
+          "association": "POR"
+        }
+      ],
+      "sources": [
+        "https://www.convocado.net/vagas/associacao/af-madeira",
+        "https://www.fpf.pt/DownloadDocument.ashx?id=32633#page=15"
+      ],
+      "note": "Membership-only research shortlist, not automatic promotion eligibility. A dated district nomination and administrative clearance must be explicitly supplied. No feeder results or simulated district champion; annual selection otherwise held.",
+      "priors": {
+        "west-POR-0253faa43f288097c555": 1123
+      },
+      "candidatesOnly": true
+    },
+    "POR.5.portalegre": {
+      "code": "POR.5.portalegre",
+      "title": "Portugal — district candidate pool portalegre",
+      "associationName": "Portugal",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 1,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "POR.4.a",
+        "provisional": true,
+        "opens": "08-10"
+      },
+      "clubs": [
+        {
+          "id": "west-POR-7febdd4a9913aaf61ce6",
+          "name": "Portalegrense",
+          "association": "POR"
+        }
+      ],
+      "sources": [
+        "https://www.zerozero.pt/competicao/af-portalegre-1-divisao",
+        "https://www.fpf.pt/DownloadDocument.ashx?id=32633#page=15"
+      ],
+      "note": "Membership-only research shortlist, not automatic promotion eligibility. A dated district nomination and administrative clearance must be explicitly supplied. No feeder results or simulated district champion; annual selection otherwise held.",
+      "priors": {
+        "west-POR-7febdd4a9913aaf61ce6": 1123
+      },
+      "candidatesOnly": true
+    },
+    "POR.5.porto": {
+      "code": "POR.5.porto",
+      "title": "Portugal — district candidate pool porto",
+      "associationName": "Portugal",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 2,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "POR.4.a",
+        "provisional": true,
+        "opens": "08-10"
+      },
+      "clubs": [
+        {
+          "id": "west-POR-ea79c5f2f92faabac5d6",
+          "name": "Gondomar SC",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-896d9bdb456f4cf1be44",
+          "name": "S.C. Freamunde",
+          "association": "POR"
+        }
+      ],
+      "sources": [
+        "https://www.convocado.net/futebol-distrital/af-porto/liga-pro",
+        "https://www.fpf.pt/DownloadDocument.ashx?id=32633#page=15"
+      ],
+      "note": "Membership-only research shortlist, not automatic promotion eligibility. A dated district nomination and administrative clearance must be explicitly supplied. No feeder results or simulated district champion; annual selection otherwise held.",
+      "priors": {
+        "west-POR-896d9bdb456f4cf1be44": 1123
+      },
+      "candidatesOnly": true
+    },
+    "POR.5.santarem": {
+      "code": "POR.5.santarem",
+      "title": "Portugal — district candidate pool santarem",
+      "associationName": "Portugal",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 1,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "POR.4.a",
+        "provisional": true,
+        "opens": "08-10"
+      },
+      "clubs": [
+        {
+          "id": "west-POR-219f0cbdf3f3a315e28d",
+          "name": "U. Tomar",
+          "association": "POR"
+        }
+      ],
+      "sources": [
+        "https://www.zerozero.pt/competicao/af-santarem-1-divisao?jornada_in=8&redird=1",
+        "https://www.fpf.pt/DownloadDocument.ashx?id=32633#page=15"
+      ],
+      "note": "Membership-only research shortlist, not automatic promotion eligibility. A dated district nomination and administrative clearance must be explicitly supplied. No feeder results or simulated district champion; annual selection otherwise held.",
+      "priors": {
+        "west-POR-219f0cbdf3f3a315e28d": 1123
+      },
+      "candidatesOnly": true
+    },
+    "POR.5.setubal": {
+      "code": "POR.5.setubal",
+      "title": "Portugal — district candidate pool setubal",
+      "associationName": "Portugal",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 2,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "POR.4.a",
+        "provisional": true,
+        "opens": "08-10"
+      },
+      "clubs": [
+        {
+          "id": "west-POR-3ce955172883d7edac81",
+          "name": "Barreirense",
+          "association": "POR"
+        },
+        {
+          "id": "west-POR-c89695adf1ad4d25ebaf",
+          "name": "CD Cova Piedade",
+          "association": "POR"
+        }
+      ],
+      "sources": [
+        "https://www.zerozero.pt/competicao/af-setubal-1-divisao",
+        "https://www.fpf.pt/DownloadDocument.ashx?id=32633#page=15"
+      ],
+      "note": "Membership-only research shortlist, not automatic promotion eligibility. A dated district nomination and administrative clearance must be explicitly supplied. No feeder results or simulated district champion; annual selection otherwise held.",
+      "candidatesOnly": true
+    },
+    "POR.5.viana": {
+      "code": "POR.5.viana",
+      "title": "Portugal — district candidate pool viana",
+      "associationName": "Portugal",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 1,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "POR.4.a",
+        "provisional": true,
+        "opens": "08-10"
+      },
+      "clubs": [
+        {
+          "id": "west-POR-6c23807de3181105e63a",
+          "name": "SC Courense",
+          "association": "POR"
+        }
+      ],
+      "sources": [
+        "https://www.convocado.net/vagas/associacao/af-viana-do-castelo",
+        "https://www.fpf.pt/DownloadDocument.ashx?id=32633#page=15"
+      ],
+      "note": "Membership-only research shortlist, not automatic promotion eligibility. A dated district nomination and administrative clearance must be explicitly supplied. No feeder results or simulated district champion; annual selection otherwise held.",
+      "priors": {
+        "west-POR-6c23807de3181105e63a": 1123
+      },
+      "candidatesOnly": true
+    },
+    "POR.5.vila-real": {
+      "code": "POR.5.vila-real",
+      "title": "Portugal — district candidate pool vila-real",
+      "associationName": "Portugal",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 1,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "POR.4.a",
+        "provisional": true,
+        "opens": "08-10"
+      },
+      "clubs": [
+        {
+          "id": "west-POR-8a487adb9dd70f5bc8a9",
+          "name": "Juv. Pedras Salgadas",
+          "association": "POR"
+        }
+      ],
+      "sources": [
+        "https://www.zerozero.pt/competicao/af-vila-real-divisao-de-honra?jornada_in=19",
+        "https://www.fpf.pt/DownloadDocument.ashx?id=32633#page=15"
+      ],
+      "note": "Membership-only research shortlist, not automatic promotion eligibility. A dated district nomination and administrative clearance must be explicitly supplied. No feeder results or simulated district champion; annual selection otherwise held.",
+      "candidatesOnly": true
+    },
+    "POR.5.viseu": {
+      "code": "POR.5.viseu",
+      "title": "Portugal — district candidate pool viseu",
+      "associationName": "Portugal",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 1,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "POR.4.a",
+        "provisional": true,
+        "opens": "08-10"
+      },
+      "clubs": [
+        {
+          "id": "west-POR-97d314714f099add712f",
+          "name": "ACDR Lamelas",
+          "association": "POR"
+        }
+      ],
+      "sources": [
+        "https://www.zerozero.pt/competicao/af-viseu-divisao-honra?fase=245510&jornada_in=28",
+        "https://www.fpf.pt/DownloadDocument.ashx?id=32633#page=15"
+      ],
+      "note": "Membership-only research shortlist, not automatic promotion eligibility. A dated district nomination and administrative clearance must be explicitly supplied. No feeder results or simulated district champion; annual selection otherwise held.",
+      "candidatesOnly": true
+    }
+  }
+}

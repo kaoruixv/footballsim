@@ -1,0 +1,630 @@
+{
+  "2026-01-01": {
+    "FRA.5.a": {
+      "code": "FRA.5.a",
+      "title": "National 3 — feeder pool A",
+      "associationName": "France",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "FRA.4.a",
+        "provisional": true,
+        "opens": "08-24"
+      },
+      "clubs": [
+        {
+          "id": "west-FRA-14b2031cae9916d30ec2",
+          "name": "Colomiers",
+          "association": "FRA"
+        },
+        {
+          "id": "west-FRA-a9972dca06471a743a17",
+          "name": "Canet Roussillon",
+          "association": "FRA"
+        },
+        {
+          "id": "west-FRA-c53359988e0ec263ea4c",
+          "name": "Tarbes",
+          "association": "FRA"
+        }
+      ],
+      "sources": [
+        "https://www.fff.fr/article/15064-championnats-2025-2026-les-groupes.html",
+        "https://media.fff.fr/uploads/documents/n3-a-d.pdf",
+        "https://media.fff.fr/uploads/documents/reglement-general-championnats-nationaux-2026-2027.pdf"
+      ],
+      "note": "Opening shortlist of first-team sporting candidates from the FFF allocation; no feeder matches or historical promotion inferred. January opening season has no feeder result ledger; first exchange held. Future seeded candidate selection is conditional on admission and administrative exclusions; no actual DNCG licence is asserted."
+    },
+    "FRA.5.b": {
+      "code": "FRA.5.b",
+      "title": "National 3 — feeder pool B",
+      "associationName": "France",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "FRA.4.a",
+        "provisional": true,
+        "opens": "08-24"
+      },
+      "clubs": [
+        {
+          "id": "west-FRA-2fc1a2510beb61b56812",
+          "name": "Châtellerault",
+          "association": "FRA"
+        },
+        {
+          "id": "west-FRA-a2994b165da54611788c",
+          "name": "Challans",
+          "association": "FRA"
+        },
+        {
+          "id": "west-FRA-f347988a10b28c8ae172",
+          "name": "Poiré-sur-Vie",
+          "association": "FRA"
+        }
+      ],
+      "sources": [
+        "https://www.fff.fr/article/15064-championnats-2025-2026-les-groupes.html",
+        "https://media.fff.fr/uploads/documents/n3-a-d.pdf",
+        "https://media.fff.fr/uploads/documents/reglement-general-championnats-nationaux-2026-2027.pdf"
+      ],
+      "note": "Opening shortlist of first-team sporting candidates from the FFF allocation; no feeder matches or historical promotion inferred. January opening season has no feeder result ledger; first exchange held. Future seeded candidate selection is conditional on admission and administrative exclusions; no actual DNCG licence is asserted."
+    },
+    "FRA.5.c": {
+      "code": "FRA.5.c",
+      "title": "National 3 — feeder pool C",
+      "associationName": "France",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "FRA.4.a",
+        "provisional": true,
+        "opens": "08-24"
+      },
+      "clubs": [
+        {
+          "id": "west-FRA-bb2ddf8a53e5a00036aa",
+          "name": "Vannes",
+          "association": "FRA"
+        },
+        {
+          "id": "west-FRA-13bd7b2ff603de6e18f2",
+          "name": "Vitré",
+          "association": "FRA"
+        },
+        {
+          "id": "west-FRA-eef676dc0d5ac0dd9006",
+          "name": "Pontivy",
+          "association": "FRA"
+        }
+      ],
+      "sources": [
+        "https://www.fff.fr/article/15064-championnats-2025-2026-les-groupes.html",
+        "https://media.fff.fr/uploads/documents/n3-a-d.pdf",
+        "https://media.fff.fr/uploads/documents/reglement-general-championnats-nationaux-2026-2027.pdf"
+      ],
+      "note": "Opening shortlist of first-team sporting candidates from the FFF allocation; no feeder matches or historical promotion inferred. January opening season has no feeder result ledger; first exchange held. Future seeded candidate selection is conditional on admission and administrative exclusions; no actual DNCG licence is asserted."
+    },
+    "FRA.5.d": {
+      "code": "FRA.5.d",
+      "title": "National 3 — feeder pool D",
+      "associationName": "France",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "FRA.4.a",
+        "provisional": true,
+        "opens": "08-24"
+      },
+      "clubs": [
+        {
+          "id": "west-FRA-a86e97d78d5fa9c7513b",
+          "name": "Racing Club",
+          "association": "FRA"
+        },
+        {
+          "id": "west-FRA-48512d856ae84de31afb",
+          "name": "Chartres",
+          "association": "FRA"
+        },
+        {
+          "id": "west-FRA-45180715196cf79120fb",
+          "name": "Aubervilliers",
+          "association": "FRA"
+        }
+      ],
+      "sources": [
+        "https://www.fff.fr/article/15064-championnats-2025-2026-les-groupes.html",
+        "https://media.fff.fr/uploads/documents/n3-a-d.pdf",
+        "https://media.fff.fr/uploads/documents/reglement-general-championnats-nationaux-2026-2027.pdf"
+      ],
+      "note": "Opening shortlist of first-team sporting candidates from the FFF allocation; no feeder matches or historical promotion inferred. January opening season has no feeder result ledger; first exchange held. Future seeded candidate selection is conditional on admission and administrative exclusions; no actual DNCG licence is asserted."
+    },
+    "FRA.5.e": {
+      "code": "FRA.5.e",
+      "title": "National 3 — feeder pool E",
+      "associationName": "France",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "FRA.4.a",
+        "provisional": true,
+        "opens": "08-24"
+      },
+      "clubs": [
+        {
+          "id": "west-FRA-c0373be3dc795a6fdd03",
+          "name": "Gazélec Ajaccio",
+          "association": "FRA"
+        },
+        {
+          "id": "west-FRA-8fa941b97b6381a375bc",
+          "name": "Saint-Quentin",
+          "association": "FRA"
+        },
+        {
+          "id": "west-FRA-183c795674f26635fd96",
+          "name": "FC Balagne",
+          "association": "FRA"
+        }
+      ],
+      "sources": [
+        "https://www.fff.fr/article/15064-championnats-2025-2026-les-groupes.html",
+        "https://media.fff.fr/uploads/documents/n3-e-h.pdf",
+        "https://media.fff.fr/uploads/documents/reglement-general-championnats-nationaux-2026-2027.pdf"
+      ],
+      "note": "Opening shortlist of first-team sporting candidates from the FFF allocation; no feeder matches or historical promotion inferred. January opening season has no feeder result ledger; first exchange held. Future seeded candidate selection is conditional on admission and administrative exclusions; no actual DNCG licence is asserted."
+    },
+    "FRA.5.f": {
+      "code": "FRA.5.f",
+      "title": "National 3 — feeder pool F",
+      "associationName": "France",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "FRA.4.a",
+        "provisional": true,
+        "opens": "08-24"
+      },
+      "clubs": [
+        {
+          "id": "west-FRA-be4ec59c07b0e39cd045",
+          "name": "Mulhouse",
+          "association": "FRA"
+        },
+        {
+          "id": "west-FRA-a295a76e3f28163e70b4",
+          "name": "Belfort",
+          "association": "FRA"
+        },
+        {
+          "id": "west-FRA-ce0c1965500c6337eee1",
+          "name": "Racing Besançon",
+          "association": "FRA"
+        }
+      ],
+      "sources": [
+        "https://www.fff.fr/article/15064-championnats-2025-2026-les-groupes.html",
+        "https://media.fff.fr/uploads/documents/n3-e-h.pdf",
+        "https://media.fff.fr/uploads/documents/reglement-general-championnats-nationaux-2026-2027.pdf"
+      ],
+      "note": "Opening shortlist of first-team sporting candidates from the FFF allocation; no feeder matches or historical promotion inferred. January opening season has no feeder result ledger; first exchange held. Future seeded candidate selection is conditional on admission and administrative exclusions; no actual DNCG licence is asserted."
+    },
+    "FRA.5.g": {
+      "code": "FRA.5.g",
+      "title": "National 3 — feeder pool G",
+      "associationName": "France",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "FRA.4.a",
+        "provisional": true,
+        "opens": "08-24"
+      },
+      "clubs": [
+        {
+          "id": "west-FRA-639da3e969635b0bf25c",
+          "name": "Romorantin",
+          "association": "FRA"
+        },
+        {
+          "id": "west-FRA-b10d2ccb5497a5a7b64b",
+          "name": "Jura Sud",
+          "association": "FRA"
+        },
+        {
+          "id": "west-FRA-7ca8ef9244e428c6ec77",
+          "name": "Moulins Yzeure",
+          "association": "FRA"
+        }
+      ],
+      "sources": [
+        "https://www.fff.fr/article/15064-championnats-2025-2026-les-groupes.html",
+        "https://media.fff.fr/uploads/documents/n3-e-h.pdf",
+        "https://media.fff.fr/uploads/documents/reglement-general-championnats-nationaux-2026-2027.pdf"
+      ],
+      "note": "Opening shortlist of first-team sporting candidates from the FFF allocation; no feeder matches or historical promotion inferred. January opening season has no feeder result ledger; first exchange held. Future seeded candidate selection is conditional on admission and administrative exclusions; no actual DNCG licence is asserted."
+    },
+    "FRA.5.h": {
+      "code": "FRA.5.h",
+      "title": "National 3 — feeder pool H",
+      "associationName": "France",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "FRA.4.a",
+        "provisional": true,
+        "opens": "08-24"
+      },
+      "clubs": [
+        {
+          "id": "west-FRA-ad7f2386405dace25dd9",
+          "name": "Alès",
+          "association": "FRA"
+        },
+        {
+          "id": "west-FRA-1eccaabc651e26bc7068",
+          "name": "Lyon La Duchère",
+          "association": "FRA"
+        },
+        {
+          "id": "west-FRA-acc8e83c78d49c11f20c",
+          "name": "Bourgoin-Jallieu",
+          "association": "FRA"
+        }
+      ],
+      "sources": [
+        "https://www.fff.fr/article/15064-championnats-2025-2026-les-groupes.html",
+        "https://media.fff.fr/uploads/documents/n3-e-h.pdf",
+        "https://media.fff.fr/uploads/documents/reglement-general-championnats-nationaux-2026-2027.pdf"
+      ],
+      "note": "Opening shortlist of first-team sporting candidates from the FFF allocation; no feeder matches or historical promotion inferred. January opening season has no feeder result ledger; first exchange held. Future seeded candidate selection is conditional on admission and administrative exclusions; no actual DNCG licence is asserted."
+    }
+  },
+  "2026-07-01": {
+    "FRA.5.a": {
+      "code": "FRA.5.a",
+      "title": "National 2 — feeder pool A",
+      "associationName": "France",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "FRA.4.a",
+        "provisional": true,
+        "opens": "08-29"
+      },
+      "clubs": [
+        {
+          "id": "west-FRA-14b2031cae9916d30ec2",
+          "name": "Colomiers",
+          "association": "FRA"
+        },
+        {
+          "id": "west-FRA-37402bb8972156a9f0e1",
+          "name": "Trélissac-Antonne PFC",
+          "association": "FRA"
+        },
+        {
+          "id": "west-FRA-a005ee839400f9d4993e",
+          "name": "Anglet",
+          "association": "FRA"
+        }
+      ],
+      "sources": [
+        "https://www.fff.fr/article/17102-les-groupes-pour-la-saison-2026-2027.html",
+        "https://news.footeo.com/2026/07/16/national-1-et-national-2-decouvrez-les-groupes-complets-pour-la-saison-2026-2027-5504",
+        "https://media.fff.fr/uploads/documents/reglement-general-championnats-nationaux-2026-2027.pdf"
+      ],
+      "note": "Opening shortlist of first-team sporting candidates from the FFF allocation; no feeder matches or historical promotion inferred. Allocation published 16 July 2026: retrospective field, not knowledge on 1 July. Future seeded candidate selection is conditional on admission and administrative exclusions; no actual DNCG licence is asserted."
+    },
+    "FRA.5.b": {
+      "code": "FRA.5.b",
+      "title": "National 2 — feeder pool B",
+      "associationName": "France",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "FRA.4.a",
+        "provisional": true,
+        "opens": "08-29"
+      },
+      "clubs": [
+        {
+          "id": "west-FRA-214fb0a896eb2f8f3742",
+          "name": "Sablé FC",
+          "association": "FRA"
+        },
+        {
+          "id": "west-FRA-a2994b165da54611788c",
+          "name": "Challans",
+          "association": "FRA"
+        },
+        {
+          "id": "west-FRA-46a7fbc9032eb240be70",
+          "name": "Chauvigny",
+          "association": "FRA"
+        }
+      ],
+      "sources": [
+        "https://www.fff.fr/article/17102-les-groupes-pour-la-saison-2026-2027.html",
+        "https://news.footeo.com/2026/07/16/national-1-et-national-2-decouvrez-les-groupes-complets-pour-la-saison-2026-2027-5504",
+        "https://media.fff.fr/uploads/documents/reglement-general-championnats-nationaux-2026-2027.pdf"
+      ],
+      "note": "Opening shortlist of first-team sporting candidates from the FFF allocation; no feeder matches or historical promotion inferred. Allocation published 16 July 2026: retrospective field, not knowledge on 1 July. Future seeded candidate selection is conditional on admission and administrative exclusions; no actual DNCG licence is asserted."
+    },
+    "FRA.5.c": {
+      "code": "FRA.5.c",
+      "title": "National 2 — feeder pool C",
+      "associationName": "France",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "FRA.4.a",
+        "provisional": true,
+        "opens": "08-29"
+      },
+      "clubs": [
+        {
+          "id": "west-FRA-bb2ddf8a53e5a00036aa",
+          "name": "Vannes",
+          "association": "FRA"
+        },
+        {
+          "id": "west-FRA-13bd7b2ff603de6e18f2",
+          "name": "Vitré",
+          "association": "FRA"
+        },
+        {
+          "id": "west-FRA-38de054f13f034a29da7",
+          "name": "AF Virois",
+          "association": "FRA"
+        }
+      ],
+      "sources": [
+        "https://www.fff.fr/article/17102-les-groupes-pour-la-saison-2026-2027.html",
+        "https://news.footeo.com/2026/07/16/national-1-et-national-2-decouvrez-les-groupes-complets-pour-la-saison-2026-2027-5504",
+        "https://media.fff.fr/uploads/documents/reglement-general-championnats-nationaux-2026-2027.pdf"
+      ],
+      "note": "Opening shortlist of first-team sporting candidates from the FFF allocation; no feeder matches or historical promotion inferred. Allocation published 16 July 2026: retrospective field, not knowledge on 1 July. Future seeded candidate selection is conditional on admission and administrative exclusions; no actual DNCG licence is asserted."
+    },
+    "FRA.5.d": {
+      "code": "FRA.5.d",
+      "title": "National 2 — feeder pool D",
+      "associationName": "France",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "FRA.4.a",
+        "provisional": true,
+        "opens": "08-29"
+      },
+      "clubs": [
+        {
+          "id": "west-FRA-20b86f0ecffb610dda6f",
+          "name": "C' Chartres Football",
+          "association": "FRA"
+        },
+        {
+          "id": "west-FRA-8fa941b97b6381a375bc",
+          "name": "Saint-Quentin",
+          "association": "FRA"
+        },
+        {
+          "id": "west-FRA-183c795674f26635fd96",
+          "name": "FC Balagne",
+          "association": "FRA"
+        }
+      ],
+      "sources": [
+        "https://www.fff.fr/article/17102-les-groupes-pour-la-saison-2026-2027.html",
+        "https://news.footeo.com/2026/07/16/national-1-et-national-2-decouvrez-les-groupes-complets-pour-la-saison-2026-2027-5504",
+        "https://media.fff.fr/uploads/documents/reglement-general-championnats-nationaux-2026-2027.pdf"
+      ],
+      "note": "Opening shortlist of first-team sporting candidates from the FFF allocation; no feeder matches or historical promotion inferred. Allocation published 16 July 2026: retrospective field, not knowledge on 1 July. Future seeded candidate selection is conditional on admission and administrative exclusions; no actual DNCG licence is asserted."
+    },
+    "FRA.5.e": {
+      "code": "FRA.5.e",
+      "title": "National 2 — feeder pool E",
+      "associationName": "France",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "FRA.4.a",
+        "provisional": true,
+        "opens": "08-29"
+      },
+      "clubs": [
+        {
+          "id": "west-FRA-be4ec59c07b0e39cd045",
+          "name": "Mulhouse",
+          "association": "FRA"
+        },
+        {
+          "id": "west-FRA-a295a76e3f28163e70b4",
+          "name": "Belfort",
+          "association": "FRA"
+        },
+        {
+          "id": "west-FRA-0875cfc3b356a413b115",
+          "name": "Charleville Prix-lès-Mézières",
+          "association": "FRA"
+        }
+      ],
+      "sources": [
+        "https://www.fff.fr/article/17102-les-groupes-pour-la-saison-2026-2027.html",
+        "https://news.footeo.com/2026/07/16/national-1-et-national-2-decouvrez-les-groupes-complets-pour-la-saison-2026-2027-5504",
+        "https://media.fff.fr/uploads/documents/reglement-general-championnats-nationaux-2026-2027.pdf"
+      ],
+      "note": "Opening shortlist of first-team sporting candidates from the FFF allocation; no feeder matches or historical promotion inferred. Allocation published 16 July 2026: retrospective field, not knowledge on 1 July. Future seeded candidate selection is conditional on admission and administrative exclusions; no actual DNCG licence is asserted."
+    },
+    "FRA.5.f": {
+      "code": "FRA.5.f",
+      "title": "National 2 — feeder pool F",
+      "associationName": "France",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "FRA.4.a",
+        "provisional": true,
+        "opens": "08-29"
+      },
+      "clubs": [
+        {
+          "id": "west-FRA-ce0c1965500c6337eee1",
+          "name": "Racing Besançon",
+          "association": "FRA"
+        },
+        {
+          "id": "west-FRA-0cc205899deee50516c7",
+          "name": "Thonon Évian",
+          "association": "FRA"
+        },
+        {
+          "id": "west-FRA-acc8e83c78d49c11f20c",
+          "name": "Bourgoin-Jallieu",
+          "association": "FRA"
+        }
+      ],
+      "sources": [
+        "https://www.fff.fr/article/17102-les-groupes-pour-la-saison-2026-2027.html",
+        "https://news.footeo.com/2026/07/16/national-1-et-national-2-decouvrez-les-groupes-complets-pour-la-saison-2026-2027-5504",
+        "https://media.fff.fr/uploads/documents/reglement-general-championnats-nationaux-2026-2027.pdf"
+      ],
+      "note": "Opening shortlist of first-team sporting candidates from the FFF allocation; no feeder matches or historical promotion inferred. Allocation published 16 July 2026: retrospective field, not knowledge on 1 July. Future seeded candidate selection is conditional on admission and administrative exclusions; no actual DNCG licence is asserted."
+    },
+    "FRA.5.g": {
+      "code": "FRA.5.g",
+      "title": "National 2 — feeder pool G",
+      "associationName": "France",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "FRA.4.a",
+        "provisional": true,
+        "opens": "08-29"
+      },
+      "clubs": [
+        {
+          "id": "west-FRA-fa21bdf468c2444ae949",
+          "name": "Olympique d'Alès",
+          "association": "FRA"
+        },
+        {
+          "id": "west-FRA-93b6984a2d4d336241cc",
+          "name": "Stade beaucairois FC",
+          "association": "FRA"
+        },
+        {
+          "id": "west-FRA-d50504e160efc51871b0",
+          "name": "Cannet Rocheville",
+          "association": "FRA"
+        }
+      ],
+      "sources": [
+        "https://www.fff.fr/article/17102-les-groupes-pour-la-saison-2026-2027.html",
+        "https://news.footeo.com/2026/07/16/national-1-et-national-2-decouvrez-les-groupes-complets-pour-la-saison-2026-2027-5504",
+        "https://media.fff.fr/uploads/documents/reglement-general-championnats-nationaux-2026-2027.pdf"
+      ],
+      "note": "Opening shortlist of first-team sporting candidates from the FFF allocation; no feeder matches or historical promotion inferred. Allocation published 16 July 2026: retrospective field, not knowledge on 1 July. Future seeded candidate selection is conditional on admission and administrative exclusions; no actual DNCG licence is asserted."
+    },
+    "FRA.5.h": {
+      "code": "FRA.5.h",
+      "title": "National 2 — feeder pool H",
+      "associationName": "France",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 3,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "FRA.4.a",
+        "provisional": true,
+        "opens": "08-29"
+      },
+      "clubs": [
+        {
+          "id": "west-FRA-c0373be3dc795a6fdd03",
+          "name": "Gazélec Ajaccio",
+          "association": "FRA"
+        },
+        {
+          "id": "46c4e9bf476ebafdca18",
+          "name": "Blois",
+          "association": "FRA"
+        },
+        {
+          "id": "west-FRA-639da3e969635b0bf25c",
+          "name": "Romorantin",
+          "association": "FRA"
+        }
+      ],
+      "sources": [
+        "https://www.fff.fr/article/17102-les-groupes-pour-la-saison-2026-2027.html",
+        "https://news.footeo.com/2026/07/16/national-1-et-national-2-decouvrez-les-groupes-complets-pour-la-saison-2026-2027-5504",
+        "https://media.fff.fr/uploads/documents/reglement-general-championnats-nationaux-2026-2027.pdf"
+      ],
+      "note": "Opening shortlist of first-team sporting candidates from the FFF allocation; no feeder matches or historical promotion inferred. Allocation published 16 July 2026: retrospective field, not knowledge on 1 July. Future seeded candidate selection is conditional on admission and administrative exclusions; no actual DNCG licence is asserted."
+    }
+  }
+}

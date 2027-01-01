@@ -1,0 +1,558 @@
+{
+  "source": "Underlying exact-ID region anchors in areaByClub.json (d0c4a64b); regional committee exceptions verified, subgroup preferences only same/prior staged memberships, not future annual allocations.",
+  "regions": {
+    "01d91de24b817b8e17f8": "friuli-venezia-giulia",
+    "0294cc5e5677670a82bd": "emilia-romagna",
+    "03934561e9c1c4a8d7c4": "umbria",
+    "042294835122c756c201": "toscana",
+    "044f0a3bfad80c703f2c": "puglia",
+    "056fbc9f10d62723184b": "friuli-venezia-giulia",
+    "06ddc99a1d31f021acac": "campania",
+    "074db183ea3f352bdc58": "lombardia",
+    "0826b7a72e77d05118e6": "liguria",
+    "08c683fc2005df66a572": "abruzzo",
+    "08d3f134b0007ca3ed44": "toscana",
+    "0a0e65da9cd046279de0": "calabria",
+    "0a8b2d7afd396046ad8c": "lazio",
+    "0b34c5c66881e22114e8": "puglia",
+    "0c2242fe3766de5be886": "liguria",
+    "0c2cae9d28bfe2abae07": "friuli-venezia-giulia",
+    "126266627ea878aa9ded": "lazio",
+    "12c14686389877dc3ebb": "veneto",
+    "14257ae88277609359b5": "toscana",
+    "14b19db19ec5d5f1006e": "puglia",
+    "14ce98f7b9435ad71f01": "emilia-romagna",
+    "15e3e5a8d10d9a45d30e": "puglia",
+    "15f5f7c5c6d487546b8d": "toscana",
+    "16f6ffc54655348a7d9b": "lombardia",
+    "18ffc89a7d3945e0d1a9": "emilia-romagna",
+    "193f2562484a8ec8dc72": "sicilia",
+    "1a004884fb9f0687f1b4": "basilicata",
+    "1a4f01eae1410f96f680": "veneto",
+    "1b02bed20e3729f632d2": "campania",
+    "1b336d2069fc05b30c84": "campania",
+    "1bf89e5bb7d434a97bdf": "emilia-romagna",
+    "1cc0d3dd88bc2b6c8bbd": "puglia",
+    "1d6e39e5760bc1b3fd6d": "trentino-alto-adige",
+    "1d85637552aefb4f206a": "puglia",
+    "1e769e554809d156cd0a": "veneto",
+    "1fdf6a407d40f0b0636c": "abruzzo",
+    "20b8c67ab39dd6ae50bc": "lombardia",
+    "22645d41e3e763be39fb": "puglia",
+    "24199de2f376efdf00f1": "toscana",
+    "2637116689567d1c9783": "lombardia",
+    "26f22094ecda002fc481": "toscana",
+    "28923379b5dbce8ad87f": "calabria",
+    "28b5593578387aa3d8db": "veneto",
+    "291569e2651e354ff3d1": "campania",
+    "29e568b6e3d86f1d6fb1": "emilia-romagna",
+    "2bc131847eff41b6aafb": "basilicata",
+    "2c7882074f86c3d5d70a": "lombardia",
+    "2ee1c4bdb13a61e63799": "veneto",
+    "2f1ed8b80e181ee6d269": "puglia",
+    "2f91719c1503ee74e3d2": "lombardia",
+    "30f994138ee46f364188": "liguria",
+    "313f0472d6e4b9496540": "marche",
+    "31d69aa59bc5f3ab6970": "campania",
+    "327dce349147baa57e76": "veneto",
+    "331a631e82e148a118f3": "toscana",
+    "3676c98705f512f11fff": "piemonte-valle-d-aosta",
+    "37a247a6872b1de264b9": "lazio",
+    "37b22ab625b0b2c4b817": "lombardia",
+    "387e1e8d4ae36482bcd5": "umbria",
+    "390164d574f17923398e": "liguria",
+    "393c1632a613784c64f0": "emilia-romagna",
+    "39403efce3e5ec002b4a": "lazio",
+    "3b759f059d4726bdfc93": "puglia",
+    "3c2d146617fea6226d09": "lombardia",
+    "3c7334f7bd63938cca24": "marche",
+    "3dcb12f5722116214890": "sicilia",
+    "3ea07ceb84721fc7e09e": "piemonte-valle-d-aosta",
+    "3f6370bc86c3184a796a": "campania",
+    "4062dbf8bb0130ff94d0": "lombardia",
+    "408ee45f9aaff8ddc202": "toscana",
+    "4192786cecd04f027d9b": "campania",
+    "444cee68440d41a138b9": "liguria",
+    "45252f838126935d6c50": "lombardia",
+    "4693a6f36da0d6ce8db4": "veneto",
+    "46eb66f48e2315861ac4": "abruzzo",
+    "482a51d1604f2b33cbfa": "liguria",
+    "4833a6ca7e01bb9713dd": "lombardia",
+    "495f7fbad60435a09f30": "lombardia",
+    "4b5619a087559d472fae": "campania",
+    "4c1b74f233eb4a69de2b": "abruzzo",
+    "4c56a4efa3c44513a338": "emilia-romagna",
+    "4cbfcdfb73b36d15cc6a": "toscana",
+    "4d3dc516406fe1d52331": "lazio",
+    "4de6f0424f0ea1db0ca0": "toscana",
+    "4ef7a4385cdd73a1d7b1": "lazio",
+    "4f1de0ae7a373771614f": "piemonte-valle-d-aosta",
+    "4f66b4d1acb93e3ee2d5": "marche",
+    "4f9ae2a0f425254b8337": "lombardia",
+    "4ff651b77a291770400a": "lombardia",
+    "5039565ca623aa98eff0": "sicilia",
+    "51ec34f8be685ad14ca3": "sicilia",
+    "530240fa72e66c506aa4": "campania",
+    "54b7bdce0b1708a7e171": "sicilia",
+    "54cd41ce54459cf653b6": "toscana",
+    "55987a33609349305e51": "campania",
+    "568032403a15301d2924": "lazio",
+    "578b14cf4c0dea35936f": "marche",
+    "587de4d6e21c213112d6": "sicilia",
+    "592fdeba7eebd1b04ec6": "liguria",
+    "59924871cdfe9fb41d10": "calabria",
+    "59ac6a0c5db23536a23a": "lombardia",
+    "5b75f06f775bd8a5c258": "veneto",
+    "5d03808b130741b9c101": "toscana",
+    "5d32807a378bc88fd81c": "sicilia",
+    "5f049e6890b06b64b982": "lombardia",
+    "5fad7de3b0ea8ee66e73": "campania",
+    "600328f0093d96e0b056": "lombardia",
+    "606ab4400a1b20772833": "veneto",
+    "60bd2d414370fdd499a6": "lombardia",
+    "65221cdd84240dcdf1a8": "lombardia",
+    "65b042aac79eb8a57505": "piemonte-valle-d-aosta",
+    "65e94e157229c5851dc5": "sicilia",
+    "6b911a9b5e7a815fb446": "piemonte-valle-d-aosta",
+    "6c184193b75dc2f110bc": "calabria",
+    "6c752913354c25d8ac2a": "lombardia",
+    "6d4f6cbaa37160198b40": "campania",
+    "6da26408741c1f405f56": "lazio",
+    "6e6716bd49179ccc5c63": "lazio",
+    "6eff4a41126ab8357f95": "lazio",
+    "6f2a6dbf84eadcb7c71f": "emilia-romagna",
+    "718012662a76974850f1": "lazio",
+    "732583a18da82404a974": "calabria",
+    "7453cf6f9722be5d4e5c": "sicilia",
+    "74ac6f725ba9417c3a0c": "campania",
+    "75048d7a2d092f8c904a": "lombardia",
+    "751e196a724ec649e06e": "toscana",
+    "764374e24d7b4c36b5b9": "emilia-romagna",
+    "7695299d3f517dbfecfe": "piemonte-valle-d-aosta",
+    "7717e244fffa1065a8ab": "marche",
+    "77526fd2be06fb7732f9": "sicilia",
+    "7a24f777a923355d5717": "emilia-romagna",
+    "7b5ef9f3d2f1cf15cbe1": "toscana",
+    "7b82894a091c5da12fdc": "emilia-romagna",
+    "7bb01a4eba52fd94d584": "campania",
+    "7c4d207905df5951997f": "toscana",
+    "7fd8ed63f87dd8f80440": "marche",
+    "7ff53d1aadc63f430341": "piemonte-valle-d-aosta",
+    "8104eb63e6faf56e7296": "veneto",
+    "8239f12778a2f758086c": "basilicata",
+    "83ec789fa7d1fea23a3b": "lazio",
+    "849b243a7191bb5065e1": "lombardia",
+    "84b70cdfbdc79fd35d86": "emilia-romagna",
+    "862895385b0544eecb6f": "lombardia",
+    "8923b112b056b502147e": "lazio",
+    "897a6f8e7e3889ceb081": "toscana",
+    "89eff0d8fa150a503b21": "liguria",
+    "8a11604c5417779cd844": "sardegna",
+    "8a438a9e7ef8150c81ee": "emilia-romagna",
+    "8bb5c9cabf484f7dfd46": "lombardia",
+    "8ca3f7ccf6f01ae16b34": "veneto",
+    "8d1c3ee898562cf9951f": "piemonte-valle-d-aosta",
+    "8e685a8f51432ab0a30b": "campania",
+    "8ea81b1d2cf7f7994176": "veneto",
+    "9674cc525d64724f09cf": "emilia-romagna",
+    "96e2744687f4e80f2766": "campania",
+    "971b3e6c5aa7359adcd1": "sardegna",
+    "9749a2177b301ae5b3ae": "lombardia",
+    "97949339a48e8aa6e09f": "lombardia",
+    "97c23817b0d9c4ab0912": "lazio",
+    "9908362562788debabe3": "puglia",
+    "99210c12c3aaf55e0c9a": "veneto",
+    "994df4dd2e5ab7cc22b8": "friuli-venezia-giulia",
+    "999411f1ea398a77c9e0": "abruzzo",
+    "99be92117cac8de2f303": "lombardia",
+    "99f6d99679d4063d465f": "lombardia",
+    "9aac1943ffd03996c580": "lombardia",
+    "9ca7781bcfa1b0c3c286": "emilia-romagna",
+    "9cb5adf3b98d807544ee": "puglia",
+    "9d66a2fff619c6d5e23c": "umbria",
+    "9dc6b2b83ec05f89c4e4": "lombardia",
+    "9e866fab39677c379a77": "veneto",
+    "9e87b9b7a23f49eb5490": "friuli-venezia-giulia",
+    "a1045d09c89053d865ea": "emilia-romagna",
+    "a12c5a4207aafed6acf9": "toscana",
+    "a2b05b3ada4f71550849": "umbria",
+    "a3d12f94468486d12319": "abruzzo",
+    "a465b5df4e3ab82cf046": "lombardia",
+    "a468601b22ad98739dd0": "sicilia",
+    "a5b9ba622a1527f6f3a0": "sardegna",
+    "a6ec3bcd7791ec18198d": "piemonte-valle-d-aosta",
+    "a7e8f6dc47d0d151f88c": "toscana",
+    "a818a82f895a0ac75551": "lombardia",
+    "aaeefd584e0903798ae0": "puglia",
+    "ab33021a19b29551ffda": "liguria",
+    "ae8844a2035b7e411d49": "toscana",
+    "af5c8771e7af9ed94ffe": "lombardia",
+    "af920a726bd2881fc9cf": "veneto",
+    "b10cf97138ddf064ea70": "lombardia",
+    "b3fb77e14ce8c8b96c23": "sardegna",
+    "b5058885817bdd4b606a": "campania",
+    "b67923e93978b4f364b8": "veneto",
+    "b74c391fa9642c67aa90": "emilia-romagna",
+    "b94d23bd69431b612ae5": "umbria",
+    "b9dc9e8a0af79371196b": "piemonte-valle-d-aosta",
+    "bb2687771f5b78eeb0e5": "puglia",
+    "bb5b505c52317f82911a": "lazio",
+    "bc0e74af0dc094ad23f0": "veneto",
+    "bc1f3a0357b60bb0b7ff": "basilicata",
+    "bfbd1dde8e9b89dbe4e9": "lombardia",
+    "bfcd64c88ff05f07a452": "puglia",
+    "c0e11ab9b8662e382bec": "marche",
+    "c2fe9a00c4851ff31687": "veneto",
+    "c46126c33273c73731d2": "calabria",
+    "c73a0f2a39c6a2e61389": "campania",
+    "c7aaf490ae34a27073fa": "lombardia",
+    "ca6e42a00e3217e1dd7f": "toscana",
+    "cae9c4b7eb0c9801802c": "toscana",
+    "cb26d9cc41f4981f6d4f": "campania",
+    "cc4ad727f450e63556a3": "calabria",
+    "ccc6a250fe031f8e203d": "lombardia",
+    "ce4cc553b314271991d2": "sardegna",
+    "ce9dfde0fe2b282556e1": "lombardia",
+    "cfde06f645bdf08c28cf": "lazio",
+    "d0550f71eba1953a43ba": "liguria",
+    "d0aee87e49f47203c2cf": "marche",
+    "d1197c83261786037973": "sicilia",
+    "d1f559c09646e6df9649": "sicilia",
+    "d2901a549df440d795dc": "trentino-alto-adige",
+    "d3972a401e8c40a73ba2": "veneto",
+    "d4f7bd9ba22b9fa7a64d": "marche",
+    "d6543876f6b248a59374": "lazio",
+    "d6bd8a21ba74b08b4d24": "piemonte-valle-d-aosta",
+    "d772151e545fb8431904": "emilia-romagna",
+    "d7a49eca4c1e04088cfa": "umbria",
+    "d93b1a645c905729355a": "emilia-romagna",
+    "d960d3234ad9cf9f8da3": "veneto",
+    "db58cb5a653c5c5ce500": "marche",
+    "dc2d87bd8f8a24c7efbb": "liguria",
+    "dc5f1dc766236caad4ee": "campania",
+    "dd75758930936e4e0963": "veneto",
+    "dd8f83b722cdfdf23632": "liguria",
+    "ddd50884d915f53c9574": "lombardia",
+    "de0c7d3bc936ca58f75a": "toscana",
+    "e09ab31ad2cb426b5666": "sardegna",
+    "e28d555872c34844dd45": "piemonte-valle-d-aosta",
+    "e5e382d5983fdd53a51d": "piemonte-valle-d-aosta",
+    "e7773e95696cb11d7315": "campania",
+    "e7e03c7b8f24f6ca93f3": "veneto",
+    "e87c19d47c4590835a9a": "piemonte-valle-d-aosta",
+    "e97742e2fcb0a442d726": "lombardia",
+    "e978f55eae28534d117b": "trentino-alto-adige",
+    "ea839e5c335223a1ff65": "abruzzo",
+    "ecdb8cc25675e38f0d56": "lombardia",
+    "ecee3ecca71f45c877fc": "molise",
+    "ee1edc6d12b4c76eb185": "campania",
+    "f1e615dbaa360260b3de": "puglia",
+    "f38d0acbbada152ec44a": "lombardia",
+    "f6de6d790bd0fdacc3b2": "lombardia",
+    "f740188b1350926f7c72": "toscana",
+    "f76d72eac92e4018681f": "sardegna",
+    "f8d70105162e3d9c2ae6": "lombardia",
+    "f9190e813c707416fca1": "sicilia",
+    "f91cd92099fc04df2fd6": "umbria",
+    "f9ecd25d3e53c9c87a9e": "sicilia",
+    "f9f08d28ce0c553e940c": "emilia-romagna",
+    "fa4f067ff6bbebab315b": "toscana",
+    "fb362091012635873b0a": "molise",
+    "fc3a6a633a726aa32848": "sicilia",
+    "fd838ab1511b21ddb70f": "veneto",
+    "ff1f46b2555f53f639ee": "veneto",
+    "ff2add2ef0839d03af89": "campania",
+    "ffa89752131de2c634c5": "lombardia",
+    "west-ITA-02df3dd2ef66974586ef": "umbria",
+    "west-ITA-075a4cb91e5c4b67ef03": "piemonte-valle-d-aosta",
+    "west-ITA-09884de7b94db2397828": "lombardia",
+    "west-ITA-0c1f451e54555628c7f4": "sicilia",
+    "west-ITA-0cf47d0c596a9842adcd": "emilia-romagna",
+    "west-ITA-14f4bc66ede5c5d8cea6": "umbria",
+    "west-ITA-1c78ef83d7e17097e1c5": "lombardia",
+    "west-ITA-2197fe2c7d214e3d1f18": "campania",
+    "west-ITA-370af599510b86cb3de2": "molise",
+    "west-ITA-375f689dd2895adb9a43": "toscana",
+    "west-ITA-3de0fa01df53dad3da67": "veneto",
+    "west-ITA-4ff0afd007da03b6d3bb": "sardegna",
+    "west-ITA-5eb962771f6e83fe9b9d": "puglia",
+    "west-ITA-68852aea51d95de8869c": "campania",
+    "west-ITA-6dbc1ed7b36906b5d535": "piemonte-valle-d-aosta",
+    "west-ITA-738cc95fb68ffbb7040b": "calabria",
+    "west-ITA-74c8ad90195a2cabd71f": "toscana",
+    "west-ITA-74debef1796fee8b6448": "abruzzo",
+    "west-ITA-76c8223c89f1207542a3": "lazio",
+    "west-ITA-7f0a7082a3173a019f2b": "lazio",
+    "west-ITA-8177d995c7fd0df3f41f": "toscana",
+    "west-ITA-82cf6aab2b230fde16c9": "lazio",
+    "west-ITA-83de20b1e23f3d769e82": "campania",
+    "west-ITA-85208405d14220453887": "veneto",
+    "west-ITA-94084fc0504bacbbd228": "lombardia",
+    "west-ITA-980191bf6f8349a6c3ed": "lombardia",
+    "west-ITA-9df85c9f0e3d883c7a6a": "sicilia",
+    "west-ITA-a8f7efab1f54ea76a41f": "liguria",
+    "west-ITA-ba9869e8bd4bc8c37c31": "liguria",
+    "west-ITA-bcef28eaaa215d1f5a25": "piemonte-valle-d-aosta",
+    "west-ITA-bd08e07e745f84dda41c": "sicilia",
+    "west-ITA-bd244437d61a8ec28aa7": "abruzzo",
+    "west-ITA-c0c0653b430ab4d5ea2c": "emilia-romagna",
+    "west-ITA-c1b1afdd825e05859dfd": "emilia-romagna",
+    "west-ITA-c8a2c1a6a04dcff484ed": "campania",
+    "west-ITA-cdae0fe91c95d6faf749": "puglia",
+    "west-ITA-e2de183cf2577cbcafdd": "umbria",
+    "west-ITA-e35b15ec77a70bfa75d8": "friuli-venezia-giulia",
+    "west-ITA-e58cbbdb45b647680e85": "trentino-alto-adige",
+    "west-ITA-e6c9de3e2c1f8ec09617": "campania",
+    "west-ITA-ec4f747065c41eae1dc4": "basilicata",
+    "west-ITA-eceae1c80b9a1593a973": "marche",
+    "west-ITA-edc3e033ca68c03d4b50": "lombardia"
+  },
+  "preferred": {
+    "2026-01-01": {
+      "c73a0f2a39c6a2e61389": "ITA.5.campania-b"
+    },
+    "2026-07-01": {
+      "west-ITA-075a4cb91e5c4b67ef03": "ITA.5.piemonte-valle-d-aosta-b",
+      "west-ITA-09884de7b94db2397828": "ITA.5.lombardia-b",
+      "west-ITA-0c1f451e54555628c7f4": "ITA.5.sicilia-a",
+      "west-ITA-0cf47d0c596a9842adcd": "ITA.5.emilia-romagna-a",
+      "west-ITA-14f4bc66ede5c5d8cea6": "ITA.5.umbria",
+      "west-ITA-370af599510b86cb3de2": "ITA.5.molise",
+      "west-ITA-375f689dd2895adb9a43": "ITA.5.toscana-b",
+      "west-ITA-3de0fa01df53dad3da67": "ITA.5.veneto-a",
+      "west-ITA-4ff0afd007da03b6d3bb": "ITA.5.sardegna",
+      "west-ITA-5eb962771f6e83fe9b9d": "ITA.5.puglia",
+      "west-ITA-68852aea51d95de8869c": "ITA.5.campania-a",
+      "west-ITA-6dbc1ed7b36906b5d535": "ITA.5.piemonte-valle-d-aosta-a",
+      "west-ITA-738cc95fb68ffbb7040b": "ITA.5.calabria",
+      "west-ITA-74c8ad90195a2cabd71f": "ITA.5.toscana-a",
+      "west-ITA-74debef1796fee8b6448": "ITA.5.abruzzo",
+      "west-ITA-76c8223c89f1207542a3": "ITA.5.lazio-b",
+      "west-ITA-7f0a7082a3173a019f2b": "ITA.5.lazio-a",
+      "west-ITA-8177d995c7fd0df3f41f": "ITA.5.toscana-b",
+      "west-ITA-85208405d14220453887": "ITA.5.veneto-b",
+      "west-ITA-94084fc0504bacbbd228": "ITA.5.lombardia-a",
+      "west-ITA-980191bf6f8349a6c3ed": "ITA.5.lombardia-a",
+      "west-ITA-9df85c9f0e3d883c7a6a": "ITA.5.sicilia-b",
+      "west-ITA-a8f7efab1f54ea76a41f": "ITA.5.liguria",
+      "west-ITA-ba9869e8bd4bc8c37c31": "ITA.5.liguria",
+      "west-ITA-bcef28eaaa215d1f5a25": "ITA.5.piemonte-valle-d-aosta-a",
+      "west-ITA-bd08e07e745f84dda41c": "ITA.5.sicilia-b",
+      "west-ITA-bd244437d61a8ec28aa7": "ITA.5.abruzzo",
+      "west-ITA-c0c0653b430ab4d5ea2c": "ITA.5.emilia-romagna-b",
+      "west-ITA-c1b1afdd825e05859dfd": "ITA.5.emilia-romagna-a",
+      "west-ITA-c8a2c1a6a04dcff484ed": "ITA.5.campania-a",
+      "west-ITA-cdae0fe91c95d6faf749": "ITA.5.puglia",
+      "west-ITA-e2de183cf2577cbcafdd": "ITA.5.umbria",
+      "west-ITA-e58cbbdb45b647680e85": "ITA.5.trentino-alto-adige",
+      "west-ITA-e6c9de3e2c1f8ec09617": "ITA.5.campania-b",
+      "west-ITA-ec4f747065c41eae1dc4": "ITA.5.basilicata",
+      "west-ITA-eceae1c80b9a1593a973": "ITA.5.marche",
+      "west-ITA-edc3e033ca68c03d4b50": "ITA.5.lombardia-c"
+    }
+  },
+  "observed": {
+    "01d91de24b817b8e17f8": {
+      "2026-07-01": "ITA.5.friuli-venezia-giulia"
+    },
+    "0294cc5e5677670a82bd": {
+      "2026-07-01": "ITA.5.emilia-romagna-b"
+    },
+    "0c2242fe3766de5be886": {
+      "2026-07-01": "ITA.5.liguria"
+    },
+    "12c14686389877dc3ebb": {
+      "2026-07-01": "ITA.5.veneto-a"
+    },
+    "14ce98f7b9435ad71f01": {
+      "2026-07-01": "ITA.5.emilia-romagna-b"
+    },
+    "2bc131847eff41b6aafb": {
+      "2026-07-01": "ITA.5.basilicata"
+    },
+    "37b22ab625b0b2c4b817": {
+      "2026-07-01": "ITA.5.lombardia-b"
+    },
+    "444cee68440d41a138b9": {
+      "2026-07-01": "ITA.5.liguria"
+    },
+    "4b5619a087559d472fae": {
+      "2026-07-01": "ITA.5.campania-a"
+    },
+    "4d3dc516406fe1d52331": {
+      "2026-07-01": "ITA.5.lazio-b"
+    },
+    "60bd2d414370fdd499a6": {
+      "2026-07-01": "ITA.5.lombardia-c"
+    },
+    "6da26408741c1f405f56": {
+      "2026-07-01": "ITA.5.lazio-a"
+    },
+    "8ca3f7ccf6f01ae16b34": {
+      "2026-07-01": "ITA.5.veneto-a"
+    },
+    "97c23817b0d9c4ab0912": {
+      "2026-07-01": "ITA.5.lazio-a"
+    },
+    "9aac1943ffd03996c580": {
+      "2026-07-01": "ITA.5.lombardia-b"
+    },
+    "a12c5a4207aafed6acf9": {
+      "2026-07-01": "ITA.5.toscana-a"
+    },
+    "c0e11ab9b8662e382bec": {
+      "2026-07-01": "ITA.5.marche"
+    },
+    "c73a0f2a39c6a2e61389": {
+      "2026-07-01": "ITA.5.campania-b"
+    },
+    "ca6e42a00e3217e1dd7f": {
+      "2026-07-01": "ITA.5.toscana-a"
+    },
+    "d7a49eca4c1e04088cfa": {
+      "2026-07-01": "ITA.5.umbria"
+    },
+    "d960d3234ad9cf9f8da3": {
+      "2026-07-01": "ITA.5.veneto-b"
+    },
+    "f740188b1350926f7c72": {
+      "2026-07-01": "ITA.5.toscana-b"
+    },
+    "f9ecd25d3e53c9c87a9e": {
+      "2026-07-01": "ITA.5.sicilia-b"
+    },
+    "fc3a6a633a726aa32848": {
+      "2026-07-01": "ITA.5.sicilia-a"
+    },
+    "west-ITA-075a4cb91e5c4b67ef03": {
+      "2026-01-01": "ITA.5.piemonte-valle-d-aosta-b"
+    },
+    "west-ITA-09884de7b94db2397828": {
+      "2026-01-01": "ITA.5.lombardia-b"
+    },
+    "west-ITA-0c1f451e54555628c7f4": {
+      "2026-01-01": "ITA.5.sicilia-a"
+    },
+    "west-ITA-0cf47d0c596a9842adcd": {
+      "2026-01-01": "ITA.5.emilia-romagna-a"
+    },
+    "west-ITA-14f4bc66ede5c5d8cea6": {
+      "2026-01-01": "ITA.5.umbria"
+    },
+    "west-ITA-370af599510b86cb3de2": {
+      "2026-01-01": "ITA.5.molise"
+    },
+    "west-ITA-375f689dd2895adb9a43": {
+      "2026-01-01": "ITA.5.toscana-b"
+    },
+    "west-ITA-3de0fa01df53dad3da67": {
+      "2026-01-01": "ITA.5.veneto-a"
+    },
+    "west-ITA-4ff0afd007da03b6d3bb": {
+      "2026-01-01": "ITA.5.sardegna"
+    },
+    "west-ITA-5eb962771f6e83fe9b9d": {
+      "2026-01-01": "ITA.5.puglia"
+    },
+    "west-ITA-68852aea51d95de8869c": {
+      "2026-01-01": "ITA.5.campania-a"
+    },
+    "west-ITA-6dbc1ed7b36906b5d535": {
+      "2026-01-01": "ITA.5.piemonte-valle-d-aosta-a"
+    },
+    "west-ITA-738cc95fb68ffbb7040b": {
+      "2026-01-01": "ITA.5.calabria"
+    },
+    "west-ITA-74c8ad90195a2cabd71f": {
+      "2026-01-01": "ITA.5.toscana-a"
+    },
+    "west-ITA-74debef1796fee8b6448": {
+      "2026-01-01": "ITA.5.abruzzo"
+    },
+    "west-ITA-76c8223c89f1207542a3": {
+      "2026-01-01": "ITA.5.lazio-b"
+    },
+    "west-ITA-7f0a7082a3173a019f2b": {
+      "2026-01-01": "ITA.5.lazio-a"
+    },
+    "west-ITA-8177d995c7fd0df3f41f": {
+      "2026-01-01": "ITA.5.toscana-b"
+    },
+    "west-ITA-85208405d14220453887": {
+      "2026-01-01": "ITA.5.veneto-b"
+    },
+    "west-ITA-94084fc0504bacbbd228": {
+      "2026-01-01": "ITA.5.lombardia-a"
+    },
+    "west-ITA-980191bf6f8349a6c3ed": {
+      "2026-01-01": "ITA.5.lombardia-a"
+    },
+    "west-ITA-9df85c9f0e3d883c7a6a": {
+      "2026-01-01": "ITA.5.sicilia-b"
+    },
+    "west-ITA-a8f7efab1f54ea76a41f": {
+      "2026-01-01": "ITA.5.liguria"
+    },
+    "west-ITA-ba9869e8bd4bc8c37c31": {
+      "2026-01-01": "ITA.5.liguria"
+    },
+    "west-ITA-bcef28eaaa215d1f5a25": {
+      "2026-01-01": "ITA.5.piemonte-valle-d-aosta-a"
+    },
+    "west-ITA-bd08e07e745f84dda41c": {
+      "2026-01-01": "ITA.5.sicilia-b"
+    },
+    "west-ITA-bd244437d61a8ec28aa7": {
+      "2026-01-01": "ITA.5.abruzzo"
+    },
+    "west-ITA-c0c0653b430ab4d5ea2c": {
+      "2026-01-01": "ITA.5.emilia-romagna-b"
+    },
+    "west-ITA-c1b1afdd825e05859dfd": {
+      "2026-01-01": "ITA.5.emilia-romagna-a"
+    },
+    "west-ITA-c8a2c1a6a04dcff484ed": {
+      "2026-01-01": "ITA.5.campania-a"
+    },
+    "west-ITA-cdae0fe91c95d6faf749": {
+      "2026-01-01": "ITA.5.puglia"
+    },
+    "west-ITA-e2de183cf2577cbcafdd": {
+      "2026-01-01": "ITA.5.umbria"
+    },
+    "west-ITA-e58cbbdb45b647680e85": {
+      "2026-01-01": "ITA.5.trentino-alto-adige"
+    },
+    "west-ITA-e6c9de3e2c1f8ec09617": {
+      "2026-01-01": "ITA.5.campania-b"
+    },
+    "west-ITA-ec4f747065c41eae1dc4": {
+      "2026-01-01": "ITA.5.basilicata"
+    },
+    "west-ITA-eceae1c80b9a1593a973": {
+      "2026-01-01": "ITA.5.marche"
+    },
+    "west-ITA-edc3e033ca68c03d4b50": {
+      "2026-01-01": "ITA.5.lombardia-c"
+    }
+  },
+  "exceptions": {
+    "c73a0f2a39c6a2e61389": {
+      "physical": "pu",
+      "committee": "campania",
+      "name": "Heraclea Calcio",
+      "sources": [
+        "https://lattacco.it/it/sport/23-calcio/46396-calcio-lheraclea-e-in-serie-d-il-sindaco-di-candela-nicola-gatta-e-la-vittoria-di-un-intero-territorio",
+        "https://www.infocilento.it/calcio-ufficializzati-i-gironi-di-eccellenza-e-promozione-in-campania"
+      ]
+    },
+    "f9f08d28ce0c553e940c": {
+      "physical": "sm",
+      "committee": "emilia-romagna",
+      "name": "San Marino Calcio",
+      "sources": [
+        "https://www.figccrer.it/files/announcements/2026/8002/cu79.pdf#page=1"
+      ]
+    }
+  }
+}

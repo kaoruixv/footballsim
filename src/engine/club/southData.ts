@@ -1,4 +1,5 @@
 import raw from './south.json'
+import {playableSouthLower} from './americas161Codes'
 import opening from '../../../research/domestic150/south-opening.json'
 import type {LeagueRule,Start} from './types'
 import type {Pack,Catalogue} from '../../club/contract'
@@ -36,7 +37,7 @@ export function southPack(start:Start,code:string):Pack|undefined{
     estimates:{...f.estimates[start]},results,details:[]}
 }
 export function southEntries(start:Start):Catalogue['competitions']{
-  return Object.keys(south).filter(southTop).map(code=>{
+  return Object.keys(south).filter(code=>southTop(code)||playableSouthLower.has(code)).map(code=>{
     const p=southPack(start,code)!
     return {competition:code,title:p.title,season:p.season,tier:p.tier,status:p.status,teams:Object.keys(p.clubs).length,
       results:p.results.length,elo:0,ties:0,members:Object.values(p.clubs).map(({id,name})=>({id,name}))}

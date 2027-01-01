@@ -7,8 +7,20 @@ export function profileRuntimeIds(){
   const dir=`club-data/c0-18/${start}/core`;
   for(const file of readdirSync(dir).filter(f=>f.endsWith('.json')))for(const id of Object.keys(read(`${dir}/${file}`).clubs))ids.add(id);
  }
- for(const input of [read('src/engine/club/domesticExpansion.json'),read('src/engine/club/newZealand.json').fields,read('src/engine/club/serbiaThird.json')])
+ for(const input of [read('src/engine/club/domesticExpansion.json'),read('src/engine/club/newZealand.json').fields,read('src/engine/club/serbiaThird.json'),read('src/engine/club/greeceThirdJan.json'),
+  read('src/engine/club/depthWestFranceSpain.json'),
+  read('src/engine/club/depthWestFranceFeeders.json'),
+  read('src/engine/club/depthWestItalyAustria.json'),
+  read('src/engine/club/depthWestAustria.json'),
+  read('src/engine/club/depthWestBeneluxPortugal.json'),
+  read('src/engine/club/depthWestBelgium.json'),
+  read('src/engine/club/depthWestPortugal.json'),
+  read('src/engine/club/depthWestNetherlandsFeeders.json'),read('src/engine/club/depthWestAustriaPools.json'),read('src/engine/club/depthWestSpainFeeders.json'),read('src/engine/club/depthWestPortugalFeeders.json'),read('src/engine/club/depthWestItalyFeeders.json')])
   for(const anchor of Object.values(input))for(const field of Object.values(anchor))for(const c of field.clubs)ids.add(c.id);
+ for(const path of ['src/engine/club/americasChlUryPerPools161.json','src/engine/club/americasMexColEcuPools161.json','research/americas161/mex-col-ecu/mexico-fields.json'])
+  for(const anchor of Object.values(read(path)))for(const field of Object.values(anchor))for(const c of field.clubs)ids.add(c.id)
+ for(const field of [read('src/engine/club/americasBrazilD161.json'),...Object.values(read('src/engine/club/americasArgentinaFeeder161.json').fields)])for(const c of field.clubs)ids.add(c.id)
+ for(const anchor of [...Object.values(read('src/engine/club/spainFeederDirectory161.json')),...Object.values(read('src/engine/club/italyFeederDirectory161.json'))])for(const group of Object.values(anchor))for(const c of group)ids.add(c.id);
  for(const field of Object.values(read('src/engine/club/south.json')))for(const id of Object.keys(field.clubs))ids.add(id);
  for(const club of read('src/engine/club/global/database.json').clubs)ids.add(club.club_id);
  const handoff='research/stadium152/verified-observation-handoff.json';

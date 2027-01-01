@@ -71,7 +71,9 @@ try{
     assert.equal(csv,await readFile('research/cups160/current.csv','utf8'),'Refresh the two-start audit after reviewing competition changes')
     assert.equal(confirmed.length,45)
     // The expanded catalogue also counts Brazil's database-only Série C feeder.
-    const extraLeagues=new Map([['RUS',17],['BRA',1],['SRB',4]])
+    const extraLeagues=new Map([['RUS',17],['BRA',2],['SRB',4],['ARG',3],['MEX',1],['COL',1],['CHI',2],['URU',2],['ECU',2],['PER',2],['FRA',8],['POR',24],['BEL',5],['NED',4],['ESP',18],['AUT',9],['ITA',28]])
+    // Restored July-only regional groups; January already includes them.
+    const julyRestored=new Map([['FRA',3],['ITA',9],['NED',2],['AUT',4]])
     const janExtraLeagues=new Map([['GRE',6]])
     for(const [start,{rows,codes}] of byStart){
       const original=baseline.filter(row=>row[1]===start)
@@ -91,7 +93,7 @@ try{
       assert.equal(legacy.size,start===starts[0]?105:101)
       assert.equal(original.filter(row=>uefa.has(row[0])).length,55)
       for(const [association,,leagues] of original){
-        assert.equal(rows.get(association)?.leagues,Number(leagues)+(extraLeagues.get(association)??0)+(start===starts[0]?(janExtraLeagues.get(association)??0):0),start+' '+association+' league inventory')
+        assert.equal(rows.get(association)?.leagues,Number(leagues)+(extraLeagues.get(association)??0)+(start===starts[0]?(janExtraLeagues.get(association)??0):0)+(start===starts[1]?julyRestored.get(association)??0:0),start+' '+association+' league inventory')
       }
       for(const code of legacy)assert(codes.has(code),start+' removed '+code)
       for(const code of codes)assert(!/^[A-Z]{3}\.\d/.test(code),start+' misclassified league '+code)

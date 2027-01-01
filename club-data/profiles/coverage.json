@@ -1,5 +1,5 @@
 {
-  "clubs": 7048,
+  "clubs": 7974,
   "identityFields": 1416,
   "foundingYear": 665,
   "city": 1389,
@@ -10,32 +10,32 @@
   "reviewedVenues": 29,
   "existingCrests": 3570,
   "clubsWithAnySquadEvidence": 3146,
-  "anyStadiumEvidence": 6232,
+  "anyStadiumEvidence": 6659,
   "historicalLeagueFinishes": 30,
   "matchVenues": 19,
-  "coordinateClubs": 670,
+  "coordinateClubs": 686,
   "referenceSquads": 10,
   "referencePlayers": 250,
   "historicalHonoursClubs": 15,
-  "anyCapacity": 4322,
+  "anyCapacity": 4456,
   "reviewedObservationClubs": 391,
   "reviewedIdentityClubs": 218,
   "topFlight": {
     "clubs": 822,
     "foundingYear": 441,
     "city": 616,
-    "anyStadiumEvidence": 813,
-    "anyCapacity": 786
+    "anyStadiumEvidence": 814,
+    "anyCapacity": 788
   },
   "coreClubs": 4152,
-  "locationClubs": 4917,
-  "regionalGroundClubs": 4219,
-  "regionalLocationClubs": 3864,
+  "locationClubs": 5305,
+  "regionalGroundClubs": 4659,
+  "regionalLocationClubs": 4264,
   "coreCoverage": {
     "clubs": 4152,
     "foundingYear": 665,
     "city": 1389,
-    "anyStadiumEvidence": 4097,
-    "anyCapacity": 3127
+    "anyStadiumEvidence": 4098,
+    "anyCapacity": 3129
   }
 }

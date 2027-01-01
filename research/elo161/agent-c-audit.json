@@ -1,0 +1,549 @@
+{
+  "inputs": {
+    "fs161-elo-meta.json": "9aeddf554537e168fa80c427c90ba116a54e40927a43c08250178195e4926c0d",
+    "fs161-elo-fixtures.json": "70404d5d43cb0be31d01e5871702153949ddffdbfd907bd523e9a31e4bb2e7bc"
+  },
+  "baseline": "9cb6cd12",
+  "fixture_exclusions": {
+    "v4_v5_upload_date_or_score_conflict": 8
+  },
+  "snapshot_sha256": "7ddeaddd84a27402b136b49f5fb57b2beb1d15bb3e6cd82369c37afe88e57ae2",
+  "registry_rows": 16049,
+  "stats": {
+    "2025": {
+      "matches": 12998,
+      "clubs_played": 1612,
+      "ratings": 14129,
+      "carry_forward": 12517,
+      "source_kind_corrections": 324,
+      "agent_revisions_held": 400,
+      "agent_revisions_without_current_games": 207,
+      "locked_without_games": 13,
+      "large_rating_changes": 14,
+      "max_abs_rating_change": 146.24,
+      "league_tier_median_examples": {
+        "ARG.1": {
+          "n": 30,
+          "anchor_median": 1531.0,
+          "snapshot_median": 1531.0
+        },
+        "ARG.2": {
+          "n": 36,
+          "anchor_median": 1417.0,
+          "snapshot_median": 1417.0
+        },
+        "ARG.3": {
+          "n": 30,
+          "anchor_median": 1303.0,
+          "snapshot_median": 1303.0
+        },
+        "BRA.1": {
+          "n": 20,
+          "anchor_median": 1538.0,
+          "snapshot_median": 1538.0
+        },
+        "BRA.2": {
+          "n": 20,
+          "anchor_median": 1424.0,
+          "snapshot_median": 1424.0
+        },
+        "BRA.3": {
+          "n": 20,
+          "anchor_median": 1310.0,
+          "snapshot_median": 1310.0
+        },
+        "BRA.4": {
+          "n": 24,
+          "anchor_median": 1196.0,
+          "snapshot_median": 1196.0
+        },
+        "ENG.1": {
+          "n": 20,
+          "anchor_median": 1824.5,
+          "snapshot_median": 1816.04
+        },
+        "ENG.2": {
+          "n": 22,
+          "anchor_median": 1592.0,
+          "snapshot_median": 1589.61
+        },
+        "ENG.3": {
+          "n": 23,
+          "anchor_median": 1482,
+          "snapshot_median": 1471.56
+        },
+        "ENG.4": {
+          "n": 23,
+          "anchor_median": 1407,
+          "snapshot_median": 1413.23
+        },
+        "ENG.5": {
+          "n": 24,
+          "anchor_median": 1276.5,
+          "snapshot_median": 1309.01
+        },
+        "ENG.6": {
+          "n": 47,
+          "anchor_median": 1090,
+          "snapshot_median": 1090
+        },
+        "ENG.7": {
+          "n": 88,
+          "anchor_median": 1005.0,
+          "snapshot_median": 1005.0
+        },
+        "ENG.8": {
+          "n": 176,
+          "anchor_median": 920.0,
+          "snapshot_median": 920.0
+        },
+        "ESP.1": {
+          "n": 20,
+          "anchor_median": 1742.5,
+          "snapshot_median": 1743.98
+        },
+        "ESP.2": {
+          "n": 21,
+          "anchor_median": 1617,
+          "snapshot_median": 1613.86
+        },
+        "ESP.3": {
+          "n": 40,
+          "anchor_median": 1517.0,
+          "snapshot_median": 1520.5
+        },
+        "ESP.4": {
+          "n": 90,
+          "anchor_median": 1432.0,
+          "snapshot_median": 1432.0
+        },
+        "ESP.5": {
+          "n": 90,
+          "anchor_median": 1376.0,
+          "snapshot_median": 1376.0
+        },
+        "FRA.1": {
+          "n": 18,
+          "anchor_median": 1710.0,
+          "snapshot_median": 1718.32
+        },
+        "FRA.2": {
+          "n": 18,
+          "anchor_median": 1524.0,
+          "snapshot_median": 1527.73
+        },
+        "FRA.3": {
+          "n": 17,
+          "anchor_median": 1458,
+          "snapshot_median": 1454.63
+        },
+        "FRA.4": {
+          "n": 48,
+          "anchor_median": 1339.0,
+          "snapshot_median": 1339.0
+        },
+        "FRA.5": {
+          "n": 24,
+          "anchor_median": 1220.0,
+          "snapshot_median": 1220.0
+        },
+        "GER.1": {
+          "n": 18,
+          "anchor_median": 1728.5,
+          "snapshot_median": 1714.18
+        },
+        "GER.2": {
+          "n": 18,
+          "anchor_median": 1601.5,
+          "snapshot_median": 1602.47
+        },
+        "GER.3": {
+          "n": 20,
+          "anchor_median": 1484.0,
+          "snapshot_median": 1483.28
+        },
+        "GER.4": {
+          "n": 90,
+          "anchor_median": 1321.5,
+          "snapshot_median": 1321.74
+        },
+        "ITA.1": {
+          "n": 20,
+          "anchor_median": 1692.5,
+          "snapshot_median": 1710.73
+        },
+        "ITA.2": {
+          "n": 20,
+          "anchor_median": 1529.5,
+          "snapshot_median": 1542.38
+        },
+        "ITA.3": {
+          "n": 60,
+          "anchor_median": 1369.0,
+          "snapshot_median": 1369.47
+        },
+        "ITA.4": {
+          "n": 162,
+          "anchor_median": 1284.0,
+          "snapshot_median": 1284.0
+        },
+        "ITA.5": {
+          "n": 84,
+          "anchor_median": 1199.0,
+          "snapshot_median": 1199.0
+        }
+      },
+      "largest_changes": [
+        {
+          "id": "f7c3b7c310fa529ae742",
+          "name": "Carlisle United FC",
+          "delta": -146.24
+        },
+        {
+          "id": "3596481119b8ae3a386a",
+          "name": "NK Celje",
+          "delta": -134.69
+        },
+        {
+          "id": "995914c9cd65e4c46172",
+          "name": "Forest Green Rovers FC",
+          "delta": -124.3
+        },
+        {
+          "id": "c2134e5837f93e2e4144",
+          "name": "Inverness Caledonian Thistle",
+          "delta": -123.41
+        },
+        {
+          "id": "3aaa234db9e1a4b77456",
+          "name": "FC Midtjylland",
+          "delta": -113.76
+        },
+        {
+          "id": "556189165ed0a9a9189f",
+          "name": "FC Dynamo Kyiv",
+          "delta": 110.58
+        },
+        {
+          "id": "29a6cfc2c4c4fa8af014",
+          "name": "Rochdale AFC",
+          "delta": -101.23
+        },
+        {
+          "id": "18e29841a881ae8e1d8d",
+          "name": "Bradford City AFC",
+          "delta": -90.63
+        },
+        {
+          "id": "95bbcc321c87741ef6e7",
+          "name": "FK Budu\u0107nost Podgorica",
+          "delta": 87.89
+        },
+        {
+          "id": "82e42107d39bc29bed9c",
+          "name": "Rangers FC",
+          "delta": 87.35
+        },
+        {
+          "id": "c3f74915f5026b4ac007",
+          "name": "1. FSV Mainz 05",
+          "delta": 86.8
+        },
+        {
+          "id": "0f8655284a8ce7182b8a",
+          "name": "Sheffield Wednesday FC",
+          "delta": 86.66
+        },
+        {
+          "id": "5468d769c7e79f9dd642",
+          "name": "SP Tre Fiori",
+          "delta": -85.34
+        },
+        {
+          "id": "526554302d0e05030a1f",
+          "name": "FK Shk\u00ebndija 79",
+          "delta": -82.87
+        },
+        {
+          "id": "83e055b2895b5df4d0f7",
+          "name": "Pafos FC",
+          "delta": -79.76
+        }
+      ]
+    },
+    "2026": {
+      "matches": 10603,
+      "clubs_played": 1424,
+      "ratings": 13909,
+      "carry_forward": 12485,
+      "source_kind_corrections": 0,
+      "agent_revisions_held": 582,
+      "agent_revisions_without_current_games": 465,
+      "locked_without_games": 8,
+      "large_rating_changes": 22,
+      "max_abs_rating_change": 119.97000000000003,
+      "league_tier_median_examples": {
+        "ARG.1": {
+          "n": 30,
+          "anchor_median": 1519.0,
+          "snapshot_median": 1522.78
+        },
+        "ARG.2": {
+          "n": 36,
+          "anchor_median": 1405.0,
+          "snapshot_median": 1405.0
+        },
+        "ARG.3": {
+          "n": 30,
+          "anchor_median": 1291.0,
+          "snapshot_median": 1291.0
+        },
+        "BRA.1": {
+          "n": 20,
+          "anchor_median": 1563.0,
+          "snapshot_median": 1572.07
+        },
+        "BRA.2": {
+          "n": 20,
+          "anchor_median": 1428.0,
+          "snapshot_median": 1428.0
+        },
+        "BRA.3": {
+          "n": 20,
+          "anchor_median": 1314.0,
+          "snapshot_median": 1314.0
+        },
+        "BRA.4": {
+          "n": 30,
+          "anchor_median": 1200.0,
+          "snapshot_median": 1200.0
+        },
+        "ENG.1": {
+          "n": 20,
+          "anchor_median": 1833.0,
+          "snapshot_median": 1839.81
+        },
+        "ENG.2": {
+          "n": 21,
+          "anchor_median": 1593,
+          "snapshot_median": 1588.51
+        },
+        "ENG.3": {
+          "n": 24,
+          "anchor_median": 1481.0,
+          "snapshot_median": 1479.44
+        },
+        "ENG.4": {
+          "n": 23,
+          "anchor_median": 1396,
+          "snapshot_median": 1383.06
+        },
+        "ENG.5": {
+          "n": 24,
+          "anchor_median": 1295.5,
+          "snapshot_median": 1261.21
+        },
+        "ENG.6": {
+          "n": 47,
+          "anchor_median": 1140,
+          "snapshot_median": 1161.62
+        },
+        "ENG.7": {
+          "n": 88,
+          "anchor_median": 1133.0,
+          "snapshot_median": 1133.0
+        },
+        "ENG.8": {
+          "n": 176,
+          "anchor_median": 958.0,
+          "snapshot_median": 958.0
+        },
+        "ESP.1": {
+          "n": 20,
+          "anchor_median": 1734.0,
+          "snapshot_median": 1732.91
+        },
+        "ESP.2": {
+          "n": 21,
+          "anchor_median": 1626,
+          "snapshot_median": 1621.3
+        },
+        "ESP.3": {
+          "n": 40,
+          "anchor_median": 1522.5,
+          "snapshot_median": 1524.21
+        },
+        "ESP.4": {
+          "n": 90,
+          "anchor_median": 1436.0,
+          "snapshot_median": 1432.84
+        },
+        "ESP.5": {
+          "n": 90,
+          "anchor_median": 1394.0,
+          "snapshot_median": 1394.0
+        },
+        "FRA.1": {
+          "n": 18,
+          "anchor_median": 1731.5,
+          "snapshot_median": 1712.29
+        },
+        "FRA.2": {
+          "n": 18,
+          "anchor_median": 1547.5,
+          "snapshot_median": 1547.03
+        },
+        "FRA.3": {
+          "n": 18,
+          "anchor_median": 1449.0,
+          "snapshot_median": 1455.61
+        },
+        "FRA.4": {
+          "n": 49,
+          "anchor_median": 1368,
+          "snapshot_median": 1368
+        },
+        "FRA.5": {
+          "n": 24,
+          "anchor_median": 1249.0,
+          "snapshot_median": 1249.0
+        },
+        "GER.1": {
+          "n": 18,
+          "anchor_median": 1720.5,
+          "snapshot_median": 1732.27
+        },
+        "GER.2": {
+          "n": 18,
+          "anchor_median": 1606.5,
+          "snapshot_median": 1608.64
+        },
+        "GER.3": {
+          "n": 20,
+          "anchor_median": 1483.5,
+          "snapshot_median": 1485.13
+        },
+        "GER.4": {
+          "n": 91,
+          "anchor_median": 1334,
+          "snapshot_median": 1340.1
+        },
+        "ITA.1": {
+          "n": 20,
+          "anchor_median": 1737.5,
+          "snapshot_median": 1714.09
+        },
+        "ITA.2": {
+          "n": 20,
+          "anchor_median": 1532.5,
+          "snapshot_median": 1534.17
+        },
+        "ITA.3": {
+          "n": 60,
+          "anchor_median": 1387.5,
+          "snapshot_median": 1385.36
+        },
+        "ITA.4": {
+          "n": 161,
+          "anchor_median": 1336,
+          "snapshot_median": 1336
+        },
+        "ITA.5": {
+          "n": 83,
+          "anchor_median": 1181,
+          "snapshot_median": 1181
+        }
+      },
+      "largest_changes": [
+        {
+          "id": "f311e58ba25404facaf4",
+          "name": "Mj\u00e4llby AIF",
+          "delta": -119.97
+        },
+        {
+          "id": "b98edb9f8d3abe331982",
+          "name": "Queen's Park",
+          "delta": -110.89
+        },
+        {
+          "id": "c2134e5837f93e2e4144",
+          "name": "Inverness Caledonian Thistle",
+          "delta": 110.83
+        },
+        {
+          "id": "058bf5ed3809b80dd08b",
+          "name": "FC Pirin Blagoevgrad",
+          "delta": -110.7
+        },
+        {
+          "id": "fc79f6fab5ff8a9cae5e",
+          "name": "Gateshead FC",
+          "delta": -103.17
+        },
+        {
+          "id": "645c28874e680c34e423",
+          "name": "Worthing",
+          "delta": 100.71
+        },
+        {
+          "id": "9dce37ca7d404fd8393f",
+          "name": "Boston United FC",
+          "delta": -98.02
+        },
+        {
+          "id": "f70c6728a5ed3f9a226c",
+          "name": "AFC Fylde",
+          "delta": 94.59
+        },
+        {
+          "id": "f7c3b7c310fa529ae742",
+          "name": "Carlisle United FC",
+          "delta": 93.97
+        },
+        {
+          "id": "c5cb1a08f260ba50fe3f",
+          "name": "Scunthorpe United FC",
+          "delta": -91.97
+        },
+        {
+          "id": "4d4a22441496f72bc5f3",
+          "name": "Holywell",
+          "delta": -90.9
+        },
+        {
+          "id": "cd245483e9a50c21453c",
+          "name": "FC Lugano",
+          "delta": 89.39
+        },
+        {
+          "id": "c16a221c57b0fdcbf1ab",
+          "name": "Ferencv\u00e1rosi TC",
+          "delta": 87.61
+        },
+        {
+          "id": "214da9ae45302453cfc5",
+          "name": "FC RB Salzburg",
+          "delta": 87.17
+        },
+        {
+          "id": "d3bd616528cee3a699ae",
+          "name": "Hamilton Academical FC",
+          "delta": 85.32
+        }
+      ]
+    }
+  },
+  "backsolve_iterations": 26,
+  "backsolve_hold_residuals": {},
+  "policy": "Seed-neutral replay: deterministic V9 expected transfer/damping, European bonus by competition, expansion paired transfers, mean pull from verified domestic participants, expected swing amplitude 1. Retrospective July 2025 estimates use Jan 2026 anchors, never labelled observed; January 2027 updates July 2026 anchors. Unsourced proposals held, not overwritten. No played-match signal means exact carry-forward.",
+  "cross_snapshot": {
+    "both_rated": 11989,
+    "retrospective_all_four_span_at_least_200": 79,
+    "association_tier_stable": 3598,
+    "unresolved_named_or_identity_holds": 7089,
+    "july_2025_imputations_held": 779,
+    "new_json_prior_rows_held": 145,
+    "missing_july_prior": 2140,
+    "missing_january_prior": 1920
+  }
+}

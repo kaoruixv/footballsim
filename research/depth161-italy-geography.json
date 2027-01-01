@@ -1,0 +1,260 @@
+[
+  {
+    "id": "west-ITA-075a4cb91e5c4b67ef03",
+    "name": "Alessandria",
+    "area": "pi",
+    "source": "research/db150/FootballSim-1.5.0.sqlite:2026-01-01/ITA.5.piemonte-valle-d-aosta-b"
+  },
+  {
+    "id": "west-ITA-6dbc1ed7b36906b5d535",
+    "name": "Lascaris",
+    "area": "pi",
+    "source": "research/db150/FootballSim-1.5.0.sqlite:2026-01-01/ITA.5.piemonte-valle-d-aosta-a"
+  },
+  {
+    "id": "west-ITA-a8f7efab1f54ea76a41f",
+    "name": "Millesimo",
+    "area": "li",
+    "source": "research/db150/FootballSim-1.5.0.sqlite:2026-01-01/ITA.5.liguria"
+  },
+  {
+    "id": "west-ITA-ba9869e8bd4bc8c37c31",
+    "name": "Fezzanese",
+    "area": "li",
+    "source": "research/db150/FootballSim-1.5.0.sqlite:2026-01-01/ITA.5.liguria"
+  },
+  {
+    "id": "west-ITA-bcef28eaaa215d1f5a25",
+    "name": "Borgosesia",
+    "area": "pi",
+    "source": "research/db150/FootballSim-1.5.0.sqlite:2026-01-01/ITA.5.piemonte-valle-d-aosta-a"
+  },
+  {
+    "id": "west-ITA-09884de7b94db2397828",
+    "name": "Tritium",
+    "area": "lo",
+    "source": "research/db150/FootballSim-1.5.0.sqlite:2026-01-01/ITA.5.lombardia-b"
+  },
+  {
+    "id": "west-ITA-0cf47d0c596a9842adcd",
+    "name": "Nibbiano & Valtidone",
+    "area": "er",
+    "source": "research/db150/FootballSim-1.5.0.sqlite:2026-01-01/ITA.5.emilia-romagna-a"
+  },
+  {
+    "id": "west-ITA-1c78ef83d7e17097e1c5",
+    "name": "Rovato",
+    "area": "lo",
+    "source": "https://www.liveticket.it/rovatocalcio"
+  },
+  {
+    "id": "west-ITA-c1b1afdd825e05859dfd",
+    "name": "Fiorenzuola",
+    "area": "er",
+    "source": "research/db150/FootballSim-1.5.0.sqlite:2026-01-01/ITA.5.emilia-romagna-a"
+  },
+  {
+    "id": "west-ITA-edc3e033ca68c03d4b50",
+    "name": "Pavonese",
+    "area": "lo",
+    "source": "research/db150/FootballSim-1.5.0.sqlite:2026-01-01/ITA.5.lombardia-c"
+  },
+  {
+    "id": "west-ITA-3de0fa01df53dad3da67",
+    "name": "Schio",
+    "area": "ve",
+    "source": "research/db150/FootballSim-1.5.0.sqlite:2026-01-01/ITA.5.veneto-a"
+  },
+  {
+    "id": "west-ITA-85208405d14220453887",
+    "name": "Sandon\u00e0",
+    "area": "ve",
+    "source": "research/db150/FootballSim-1.5.0.sqlite:2026-01-01/ITA.5.veneto-b"
+  },
+  {
+    "id": "west-ITA-e35b15ec77a70bfa75d8",
+    "name": "LME",
+    "area": "fr",
+    "source": "https://www.friuligol.it/articolo/lme-battistig-celebra-la-serie-d-e-stata-una-crescita-continua"
+  },
+  {
+    "id": "west-ITA-e58cbbdb45b647680e85",
+    "name": "Virtus Bolzano",
+    "area": "tr",
+    "source": "research/db150/FootballSim-1.5.0.sqlite:2026-01-01/ITA.5.trentino-alto-adige"
+  },
+  {
+    "id": "west-ITA-94084fc0504bacbbd228",
+    "name": "Solbiatese",
+    "area": "lo",
+    "source": "research/db150/FootballSim-1.5.0.sqlite:2026-01-01/ITA.5.lombardia-a"
+  },
+  {
+    "id": "west-ITA-980191bf6f8349a6c3ed",
+    "name": "Arconatese",
+    "area": "lo",
+    "source": "research/db150/FootballSim-1.5.0.sqlite:2026-01-01/ITA.5.lombardia-a"
+  },
+  {
+    "id": "west-ITA-02df3dd2ef66974586ef",
+    "name": "Nuova Ternana",
+    "area": "um",
+    "source": "https://www.tc1925.it/contattaci/"
+  },
+  {
+    "id": "west-ITA-375f689dd2895adb9a43",
+    "name": "Rondinella",
+    "area": "to",
+    "source": "research/db150/FootballSim-1.5.0.sqlite:2026-01-01/ITA.5.toscana-b"
+  },
+  {
+    "id": "west-ITA-74c8ad90195a2cabd71f",
+    "name": "Lucchese",
+    "area": "to",
+    "source": "research/db150/FootballSim-1.5.0.sqlite:2026-01-01/ITA.5.toscana-a"
+  },
+  {
+    "id": "west-ITA-8177d995c7fd0df3f41f",
+    "name": "Grassina",
+    "area": "to",
+    "source": "research/db150/FootballSim-1.5.0.sqlite:2026-01-01/ITA.5.toscana-b"
+  },
+  {
+    "id": "west-ITA-c0c0653b430ab4d5ea2c",
+    "name": "Mezzolara",
+    "area": "er",
+    "source": "research/db150/FootballSim-1.5.0.sqlite:2026-01-01/ITA.5.emilia-romagna-b"
+  },
+  {
+    "id": "west-ITA-14f4bc66ede5c5d8cea6",
+    "name": "Angelana",
+    "area": "um",
+    "source": "research/db150/FootballSim-1.5.0.sqlite:2026-01-01/ITA.5.umbria"
+  },
+  {
+    "id": "west-ITA-74debef1796fee8b6448",
+    "name": "Santegidiese",
+    "area": "ab",
+    "source": "research/db150/FootballSim-1.5.0.sqlite:2026-01-01/ITA.5.abruzzo"
+  },
+  {
+    "id": "west-ITA-bd244437d61a8ec28aa7",
+    "name": "Lanciano FC",
+    "area": "ab",
+    "source": "research/db150/FootballSim-1.5.0.sqlite:2026-01-01/ITA.5.abruzzo"
+  },
+  {
+    "id": "west-ITA-e2de183cf2577cbcafdd",
+    "name": "Pietralunghese",
+    "area": "um",
+    "source": "research/db150/FootballSim-1.5.0.sqlite:2026-01-01/ITA.5.umbria"
+  },
+  {
+    "id": "west-ITA-eceae1c80b9a1593a973",
+    "name": "Montecchio Gallo",
+    "area": "ma",
+    "source": "research/db150/FootballSim-1.5.0.sqlite:2026-01-01/ITA.5.marche"
+  },
+  {
+    "id": "west-ITA-370af599510b86cb3de2",
+    "name": "Venafro",
+    "area": "mo",
+    "source": "research/db150/FootballSim-1.5.0.sqlite:2026-01-01/ITA.5.molise"
+  },
+  {
+    "id": "west-ITA-4ff0afd007da03b6d3bb",
+    "name": "Ossese",
+    "area": "sa",
+    "source": "research/db150/FootballSim-1.5.0.sqlite:2026-01-01/ITA.5.sardegna"
+  },
+  {
+    "id": "west-ITA-76c8223c89f1207542a3",
+    "name": "Anagni",
+    "area": "la",
+    "source": "research/db150/FootballSim-1.5.0.sqlite:2026-01-01/ITA.5.lazio-b"
+  },
+  {
+    "id": "west-ITA-7f0a7082a3173a019f2b",
+    "name": "Aranova",
+    "area": "la",
+    "source": "research/db150/FootballSim-1.5.0.sqlite:2026-01-01/ITA.5.lazio-a"
+  },
+  {
+    "id": "west-ITA-82cf6aab2b230fde16c9",
+    "name": "Vigor Campagnano",
+    "area": "la",
+    "source": "https://www.vigorcampagnanogialloblu.it/"
+  },
+  {
+    "id": "west-ITA-2197fe2c7d214e3d1f18",
+    "name": "Turris",
+    "area": "ca",
+    "source": "https://www.pianetaseried.it/turris-adesso-e-ufficiale-via-libera-al-nome-fc-turris-1944-il-girone-h-cambia-volto/"
+  },
+  {
+    "id": "west-ITA-5eb962771f6e83fe9b9d",
+    "name": "Bisceglie",
+    "area": "pu",
+    "source": "research/db150/FootballSim-1.5.0.sqlite:2026-01-01/ITA.5.puglia"
+  },
+  {
+    "id": "west-ITA-68852aea51d95de8869c",
+    "name": "Gladiator",
+    "area": "ca",
+    "source": "research/db150/FootballSim-1.5.0.sqlite:2026-01-01/ITA.5.campania-a"
+  },
+  {
+    "id": "west-ITA-83de20b1e23f3d769e82",
+    "name": "Real Aversa",
+    "area": "ca",
+    "source": "https://en.wikipedia.org/wiki/ASD_Real_Normanna"
+  },
+  {
+    "id": "west-ITA-c8a2c1a6a04dcff484ed",
+    "name": "Real Forio",
+    "area": "ca",
+    "source": "research/db150/FootballSim-1.5.0.sqlite:2026-01-01/ITA.5.campania-a"
+  },
+  {
+    "id": "west-ITA-cdae0fe91c95d6faf749",
+    "name": "Brindisi",
+    "area": "pu",
+    "source": "research/db150/FootballSim-1.5.0.sqlite:2026-01-01/ITA.5.puglia"
+  },
+  {
+    "id": "west-ITA-e6c9de3e2c1f8ec09617",
+    "name": "Ebolitana",
+    "area": "ca",
+    "source": "research/db150/FootballSim-1.5.0.sqlite:2026-01-01/ITA.5.campania-b"
+  },
+  {
+    "id": "west-ITA-ec4f747065c41eae1dc4",
+    "name": "Melfi",
+    "area": "ba",
+    "source": "research/db150/FootballSim-1.5.0.sqlite:2026-01-01/ITA.5.basilicata"
+  },
+  {
+    "id": "west-ITA-0c1f451e54555628c7f4",
+    "name": "Licata",
+    "area": "si",
+    "source": "research/db150/FootballSim-1.5.0.sqlite:2026-01-01/ITA.5.sicilia-a"
+  },
+  {
+    "id": "west-ITA-738cc95fb68ffbb7040b",
+    "name": "Digiesse PraiaTortora",
+    "area": "cl",
+    "source": "research/db150/FootballSim-1.5.0.sqlite:2026-01-01/ITA.5.calabria"
+  },
+  {
+    "id": "west-ITA-9df85c9f0e3d883c7a6a",
+    "name": "Avola",
+    "area": "si",
+    "source": "research/db150/FootballSim-1.5.0.sqlite:2026-01-01/ITA.5.sicilia-b"
+  },
+  {
+    "id": "west-ITA-bd08e07e745f84dda41c",
+    "name": "Modica",
+    "area": "si",
+    "source": "research/db150/FootballSim-1.5.0.sqlite:2026-01-01/ITA.5.sicilia-b"
+  }
+]

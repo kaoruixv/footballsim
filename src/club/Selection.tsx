@@ -1,3 +1,4 @@
+import {projectedOpeningCode161} from '../engine/club/americas161Codes'
 import {resultCount,privateCoverage} from '../engine/club/leagueResults'
 import {isFeederOnly} from '../engine/club/domesticExpansion'
 import {LeaguePresets} from './LeaguePresets'
@@ -58,13 +59,24 @@ function Crests({entry,match}:{entry:Entry;match?:string}) {
   </span>;
 }
 
-// Regional divisions share an association and a numbered tier. Standalone
-// leagues such as USA.3 and cups keep their own rows.
-function parallelDivisions<T extends Entry>(items:T[]) {
+// The state cups share a picker group, not an edition or selection ID.
+const stateCupGroup='GER.StateCups';
+function pickerGroupKey(entry:Entry) {
+  if(entry.competition.startsWith(stateCupGroup+'.'))return stateCupGroup;
+  const prefix=entry.competition.split('.')[0]+'.'+entry.tier;
+  return entry.tier&&entry.competition.startsWith(prefix+'.')?prefix:entry.competition;
+}
+const groupTitles:Record<string,string>={
+  [stateCupGroup]:'Landespokale',
+  'CZE.3':'3. liga (ČFL / MSFL)',
+  'CZE.4':'4. liga (Divize)',
+};
+
+// Regional leagues and state cups keep independent competition IDs.
+export function parallelDivisions<T extends Entry>(items:T[]) {
   const groups=new Map<string,T[]>();
   for(const entry of items){
-    const prefix=entry.competition.split('.')[0]+'.'+entry.tier;
-    const key=entry.tier&&entry.competition.startsWith(prefix+'.')?prefix:entry.competition;
+    const key=pickerGroupKey(entry);
     const group=groups.get(key)??[];
     group.push(entry);
     groups.set(key,group);
@@ -85,7 +97,9 @@ export function DivisionArtwork({items}:{items:Entry[]}) {
   </span>;
 }
 
-function divisionTitle(items:Entry[]) {
+export function divisionTitle(items:Entry[]) {
+  const named=groupTitles[pickerGroupKey(items[0])];
+  if(named)return named;
   const names=items.map(e=>e.title.split(/ · | [–—] | - (?:Group|Gr\.) /)[0].split(' '));
   const common=[];
   for(const [i,word] of names[0].entries()){
@@ -138,6 +152,7 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
     return available.map(entry=>({
       ...entry,
       playable:hasFormat(entry.competition,anchor),
+      projectedOpening:anchor==='2026-07-01'&&!entry.results&&projectedOpeningCode161.has(entry.competition)&&!isFeederOnly(entry.competition),
       partial:!entry.ties&&opensLater(anchor,entry.season,entry.results,entry.competition),
     }));
   },[data,anchor,early,date]);
@@ -223,7 +238,7 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
       if(filter==='playable'&&!e.playable || filter==='scores'&&!e.results ||
         filter==='cups'&&e.tier!==null || filter==='first'&&e.tier!==1)continue;
       const club=search?e.members?.find(c=>normalize(c.name).includes(search)):undefined;
-      const labels=[code,associations[code],e.title,e.competition,aliases[e.competition]];
+      const labels=[code,associations[code],e.title,e.competition,aliases[e.competition],groupTitles[pickerGroupKey(e)]];
       if(isEuropean(e.competition))labels.push('qualifying qualifiers');
       if(search&&!club&&!normalize(labels.join(' ')).includes(search))continue;
       found.push({...e,club});
@@ -280,7 +295,7 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
     const title=bundle?'UEFA bundle · UCL, UEL and UECL including qualifying rounds':id+' '+items[0].title;
     const details=items.map(entry=>{
       const code=entry.competition;
-      const status=isFeederOnly(code)?'Feeder only':!entry.playable?'Records only':entry.partial?(entry.tier?'Projected fixtures':'Starts next season'):'';
+      const status=isFeederOnly(code)?'Feeder only':!entry.playable?'Records only':entry.projectedOpening?'Projected opening standings':entry.partial?(entry.tier?'Projected fixtures':'Starts next season'):'';
       const automatic=!active&&resolved[code];
       const state=active?'Selected · '+levelNames[resolved[code]]:
         automatic?(preview[code]?'Automatic':'At simulation start')+' · '+levelNames[automatic]:'';
@@ -297,7 +312,7 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
             <CompetitionLogo code={code} size={42}/>
             <span className="competition-label">
               <strong>{entry.title}</strong>
-              <span>{entry.season} · {isEuropean(entry.competition)&&anchor===starts[0]?'Qualifying through final':<>{entry.status==='generated'?'Generated draw':entry.teams+' clubs'} · {coverage(entry)}</>}</span>
+              <span>{entry.season} · {isEuropean(entry.competition)&&anchor===starts[0]?'Qualifying through final':entry.status==='generated'?coverage(entry):entry.teams+' clubs · '+coverage(entry)}</span>
               {entry.club&&<span className="text-accent-ink">{entry.club.name}</span>}
               {status&&<span className="text-amber-ink">{status}</span>}
               {state&&<b className={active?'text-accent-ink':''}>{state}</b>}
@@ -314,6 +329,7 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
   function divisionRow(items:typeof visible) {
     if(items.length===1)return pick(items);
     const title=divisionTitle(items);
+    const noun=pickerGroupKey(items[0])===stateCupGroup?'cups':'divisions';
     const count=items.filter(e=>settings[e.competition]).length;
     const complete=count===items.length;
     function toggleGroup(){
@@ -331,13 +347,13 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
           <ChevronDown size={16}/>
           <DivisionArtwork items={items}/>
           <span className="division-bundle-label"><strong>{title}</strong>
-            <small>{items.length} divisions{count?' · '+count+' selected':''}</small>
+            <small>{items.length} {noun}{count?' · '+count+' selected':''}</small>
           </span>
         </summary>
         {items.map(entry=>pick([entry]))}
       </details>
       <button type="button" className="fm-btn" onClick={toggleGroup}
-        aria-label={(complete?'Remove all ':'Add all ')+title+' divisions'}>
+        aria-label={(complete?'Remove all ':'Add all ')+title+' '+noun}>
         {complete?'Remove all':'Add all'}
       </button>
     </div>;
@@ -522,7 +538,8 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
           </button>
         </div>
         <div className="setup-notes">
-          {selected.some(e=>e.partial&&e.tier) && <p className="text-xs text-amber-ink">Leagues with unknown opening standings can simulate future matches. Season awards require a complete table.</p>}
+          {selected.some(e=>e.projectedOpening) && <p className="text-xs text-amber-ink">Missing opening results in selected American leagues use rating-based projections, not historical scores. Season awards and promotion remain playable.</p>}
+          {selected.some(e=>e.partial&&e.tier&&!e.projectedOpening) && <p className="text-xs text-amber-ink">Leagues with unknown opening standings can simulate future matches. Season awards require a complete table.</p>}
           {!!selected.length&&!hasPlayable&&<p role="status" className="text-xs text-amber-ink">{needsSimulation?'Add a playable competition to continue.':'Records only · You can explore clubs and edit past results. Add a playable competition to simulate.'}</p>}
           {selected.some(e=>e.status==='generated' && e.competition!=='ENG.FA') && <p className="text-xs text-amber-ink">Generated cups use available divisions. Entry lists, byes and dates are approximate.</p>}
           {!!linked.length&&linked.length<=20&&<p>Starting simulation adds {linked.join(', ')} for cups and promotion.</p>}

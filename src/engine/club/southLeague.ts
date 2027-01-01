@@ -4,6 +4,7 @@ import {day,warning,type Calendar} from './calendar'
 import {roundRobin,standings,emptyRow} from './formats'
 import {shuffle} from './match'
 import {rememberTable} from './phases'
+import {promotable} from './eligibility'
 import {leagueResults} from './leagueResults'
 import {south,southTop} from './southData'
 import type {Edition,LeagueRule,Pairing,Row} from './types'
@@ -266,7 +267,14 @@ export function settleSouth(cal:Calendar,leagues:Map<string,Edition>,fields:Map<
       if(!result){e.complete=false;continue}
       if(result.winner===eligibleIds[1])down.push(result.loser)
     }
-    const up=eligibleIds.slice(0,down.length)
+    // Existing pool-only saves retain their seeded membership order. A played
+    // division must supply the actual sporting qualifiers, not its raw ranking.
+    const active=cal.input.settings[lower]!=='database-only'
+    const up=active?(pool.promoted??[]).filter(id=>eligibleIds.includes(id)&&promotable(cal,pool,id,code,fields)):eligibleIds.slice(0,down.length)
+    if(active&&up.length!==down.length){
+      warning(pool,'Sporting/eligible admission count does not match the verified relegation boundary; exchange withheld.')
+      continue
+    }
     for(const club of down)e.movements.push({club,kind:'relegation',target:lower})
     for(const club of up)pool.movements.push({club,kind:'promotion',target:code})
     fields.set(code,[...top.filter(id=>!down.includes(id)),...up])

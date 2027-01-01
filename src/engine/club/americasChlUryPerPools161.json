@@ -1,0 +1,602 @@
+{
+  "2026-01-01": {
+    "CHI.3": {
+      "code": "CHI.3",
+      "title": "Segunda División Profesional",
+      "associationName": "Chile",
+      "season": "2026",
+      "tier": 3,
+      "rule": {
+        "calendar": "summer",
+        "opens": "03-01",
+        "closes": "11-30",
+        "legs": 2,
+        "provisional": true,
+        "feederOnly": true,
+        "promotion": {
+          "to": "CHI.2",
+          "automatic": 1
+        }
+      },
+      "clubs": [
+        {
+          "id": "3af8e63bbc2e9c0d3302",
+          "name": "Santiago Morning",
+          "association": "CHI"
+        },
+        {
+          "id": "04974368fb0ad4ea2969",
+          "name": "Lota Schwager",
+          "association": "CHI"
+        },
+        {
+          "id": "44383745c1b55519bb72",
+          "name": "Deportes Linares",
+          "association": "CHI"
+        },
+        {
+          "id": "2d127e87774d4ef00a90",
+          "name": "Provincial Osorno",
+          "association": "CHI"
+        },
+        {
+          "id": "3fe3d1270f5d5ff96805",
+          "name": "General Velásquez",
+          "association": "CHI"
+        },
+        {
+          "id": "da04d8518682c43f9864",
+          "name": "Trasandino",
+          "association": "CHI"
+        },
+        {
+          "id": "7ca2373df3a2786c86f3",
+          "name": "Colchagua",
+          "association": "CHI"
+        },
+        {
+          "id": "9f37c5c19d125c20b949",
+          "name": "Deportes Rengo",
+          "association": "CHI"
+        },
+        {
+          "id": "bda888abbec45f4b5e56",
+          "name": "Concón National",
+          "association": "CHI"
+        },
+        {
+          "id": "6d0676735702beac0f66",
+          "name": "Provincial Ovalle",
+          "association": "CHI"
+        }
+      ],
+      "sources": [
+        "https://www.anfp.cl/wp-content/uploads/2026/03/Bases-Segunda-Division-2026-2.pdf",
+        "https://www.anfp.cl/division-categoria/clubes-segunda-division/"
+      ],
+      "note": "Representative seeded senior candidate pool (10 of 14 staged members), retaining recent professional and established historic clubs; one licensed sporting promotion from Segunda, not simulated T3 fixtures. Licence decisions provisional."
+    },
+    "URU.3": {
+      "code": "URU.3",
+      "title": "Primera Divisional C",
+      "associationName": "Uruguay",
+      "season": "2026",
+      "tier": 3,
+      "rule": {
+        "calendar": "summer",
+        "opens": "04-01",
+        "closes": "12-05",
+        "legs": 2,
+        "provisional": true,
+        "feederOnly": true,
+        "promotion": {
+          "to": "URU.2",
+          "automatic": 2
+        }
+      },
+      "clubs": [
+        {
+          "id": "ff14e02c422820651898",
+          "name": "Bella Vista",
+          "association": "URU"
+        },
+        {
+          "id": "7150d88e335e730095e1",
+          "name": "Rampla Juniors",
+          "association": "URU"
+        },
+        {
+          "id": "49280fc674e05d284d17",
+          "name": "Rocha",
+          "association": "URU"
+        },
+        {
+          "id": "f36c8283015283685612",
+          "name": "Sud América",
+          "association": "URU"
+        },
+        {
+          "id": "cb3ce403f230ae02513c",
+          "name": "Villa Española",
+          "association": "URU"
+        },
+        {
+          "id": "31df5a2d2c86fac12f91",
+          "name": "Villa Teresa",
+          "association": "URU"
+        },
+        {
+          "id": "b1bd87a2cec978f08ae2",
+          "name": "Huracán Buceo",
+          "association": "URU"
+        },
+        {
+          "id": "fffb1cf22e6d470507f2",
+          "name": "Artigas",
+          "association": "URU"
+        },
+        {
+          "id": "0edaa3872b5d92c64188",
+          "name": "Cooper",
+          "association": "URU"
+        },
+        {
+          "id": "1308e3be1cd2aaa8bb1e",
+          "name": "Potencia",
+          "association": "URU"
+        },
+        {
+          "id": "b425a54023e9f742a78c",
+          "name": "Deportivo Colonia",
+          "association": "URU"
+        },
+        {
+          "id": "076b922db88956779015",
+          "name": "Durazno",
+          "association": "URU"
+        },
+        {
+          "id": "da7a3e931b52dce3112e",
+          "name": "Salto",
+          "association": "URU"
+        },
+        {
+          "id": "9f7f238cac31f35f0631",
+          "name": "Canadian",
+          "association": "URU"
+        },
+        {
+          "id": "cabe970a6773999d9c35",
+          "name": "Deutscher",
+          "association": "URU"
+        },
+        {
+          "id": "c09a1ae804f762d5b9ed",
+          "name": "Basáñez",
+          "association": "URU"
+        }
+      ],
+      "sources": [
+        "https://es.wikipedia.org/wiki/Campeonato_Uruguayo_de_Primera_Divisional_C_2026",
+        "https://sudamericanos20.auf.org.uy/se-fijo-la-final-por-el-segundo-ascenso-de-la-primera-divisional-c/"
+      ],
+      "note": "Representative seeded senior candidate pool (16 of 29 staged members), retaining former top-tier or professional clubs and established clubs; two promotion places from Primera Divisional C. Licence decisions and actual promotion playoffs unrepresented."
+    },
+    "PER.3": {
+      "code": "PER.3",
+      "title": "Liga 3",
+      "associationName": "Peru",
+      "season": "2026",
+      "tier": 3,
+      "rule": {
+        "calendar": "summer",
+        "opens": "05-15",
+        "closes": "12-05",
+        "legs": 2,
+        "provisional": true,
+        "feederOnly": true,
+        "promotion": {
+          "to": "PER.2",
+          "automatic": 1
+        }
+      },
+      "clubs": [
+        {
+          "id": "38a50494261b5f6a5646",
+          "name": "Carlos Stein",
+          "association": "PER"
+        },
+        {
+          "id": "a264e65508898007dbb5",
+          "name": "Deportivo Coopsol",
+          "association": "PER"
+        },
+        {
+          "id": "673475791a0d329f7e3c",
+          "name": "Juan Aurich",
+          "association": "PER"
+        },
+        {
+          "id": "edd4a6eaf9047ad8449a",
+          "name": "Unión Huaral",
+          "association": "PER"
+        },
+        {
+          "id": "b2103aa8f2d67c825236",
+          "name": "Pacífico",
+          "association": "PER"
+        },
+        {
+          "id": "6469d6004cba92da04a1",
+          "name": "Ecosem Pasco",
+          "association": "PER"
+        },
+        {
+          "id": "e9c050c9f513b4020a5d",
+          "name": "Amazon Callao",
+          "association": "PER"
+        },
+        {
+          "id": "29a9a6a49ae34072518b",
+          "name": "Defensor José María Arguedas",
+          "association": "PER"
+        },
+        {
+          "id": "a68731633d7cfe1e5d15",
+          "name": "Deportivo Municipal (Pangoa)",
+          "association": "PER"
+        },
+        {
+          "id": "d76bb59b1b4714176f4d",
+          "name": "Cultural Volante",
+          "association": "PER"
+        },
+        {
+          "id": "7c343530dd69d56982e0",
+          "name": "Deportivo Lute",
+          "association": "PER"
+        },
+        {
+          "id": "8245a948b390af08e62d",
+          "name": "Juventud Santo Domingo",
+          "association": "PER"
+        },
+        {
+          "id": "e3f19179b8e697422279",
+          "name": "Unión Santo Domingo",
+          "association": "PER"
+        },
+        {
+          "id": "f4dac495c38aab7dd476",
+          "name": "AD Tahuishco",
+          "association": "PER"
+        },
+        {
+          "id": "9cdbbccc8b34ad3bbf2a",
+          "name": "ASA",
+          "association": "PER"
+        },
+        {
+          "id": "ac3f3e74f7d0234ae6de",
+          "name": "Centro Gálvez Pariacoto",
+          "association": "PER"
+        },
+        {
+          "id": "8c8b6e3c87e0c02dc7a0",
+          "name": "Sporting Company",
+          "association": "PER"
+        },
+        {
+          "id": "5dad3034bed754a1436e",
+          "name": "Valle Sagrado",
+          "association": "PER"
+        }
+      ],
+      "sources": [
+        "https://fpf.org.pe/biblioteca/reglamento-liga3-2026/",
+        "https://diarioprimicia.com/liga-3-se-desarrollara-con-37-conjuntos-este-2026/"
+      ],
+      "note": "Representative seeded independent senior candidates (18 of 37 staged members); Liga 3 champion promotion pathway only. The separate Copa Perú champion direct Liga2 pathway is not represented by the Liga3 pool; reserve candidates omitted, not a universal exclusion from Liga2. Licence decisions provisional."
+    }
+  },
+  "2026-07-01": {
+    "CHI.3": {
+      "code": "CHI.3",
+      "title": "Segunda División Profesional",
+      "associationName": "Chile",
+      "season": "2026",
+      "tier": 3,
+      "rule": {
+        "calendar": "summer",
+        "opens": "03-01",
+        "closes": "11-30",
+        "legs": 2,
+        "provisional": true,
+        "feederOnly": true,
+        "promotion": {
+          "to": "CHI.2",
+          "automatic": 1
+        }
+      },
+      "clubs": [
+        {
+          "id": "3af8e63bbc2e9c0d3302",
+          "name": "Santiago Morning",
+          "association": "CHI"
+        },
+        {
+          "id": "04974368fb0ad4ea2969",
+          "name": "Lota Schwager",
+          "association": "CHI"
+        },
+        {
+          "id": "44383745c1b55519bb72",
+          "name": "Deportes Linares",
+          "association": "CHI"
+        },
+        {
+          "id": "2d127e87774d4ef00a90",
+          "name": "Provincial Osorno",
+          "association": "CHI"
+        },
+        {
+          "id": "3fe3d1270f5d5ff96805",
+          "name": "General Velásquez",
+          "association": "CHI"
+        },
+        {
+          "id": "da04d8518682c43f9864",
+          "name": "Trasandino",
+          "association": "CHI"
+        },
+        {
+          "id": "7ca2373df3a2786c86f3",
+          "name": "Colchagua",
+          "association": "CHI"
+        },
+        {
+          "id": "9f37c5c19d125c20b949",
+          "name": "Deportes Rengo",
+          "association": "CHI"
+        },
+        {
+          "id": "bda888abbec45f4b5e56",
+          "name": "Concón National",
+          "association": "CHI"
+        },
+        {
+          "id": "6d0676735702beac0f66",
+          "name": "Provincial Ovalle",
+          "association": "CHI"
+        }
+      ],
+      "sources": [
+        "https://www.anfp.cl/wp-content/uploads/2026/03/Bases-Segunda-Division-2026-2.pdf",
+        "https://www.anfp.cl/division-categoria/clubes-segunda-division/"
+      ],
+      "note": "Representative seeded senior candidate pool (10 of 14 staged members), retaining recent professional and established historic clubs; one licensed sporting promotion from Segunda, not simulated T3 fixtures. Licence decisions provisional."
+    },
+    "URU.3": {
+      "code": "URU.3",
+      "title": "Primera Divisional C",
+      "associationName": "Uruguay",
+      "season": "2026",
+      "tier": 3,
+      "rule": {
+        "calendar": "summer",
+        "opens": "04-01",
+        "closes": "12-05",
+        "legs": 2,
+        "provisional": true,
+        "feederOnly": true,
+        "promotion": {
+          "to": "URU.2",
+          "automatic": 2
+        }
+      },
+      "clubs": [
+        {
+          "id": "ff14e02c422820651898",
+          "name": "Bella Vista",
+          "association": "URU"
+        },
+        {
+          "id": "7150d88e335e730095e1",
+          "name": "Rampla Juniors",
+          "association": "URU"
+        },
+        {
+          "id": "49280fc674e05d284d17",
+          "name": "Rocha",
+          "association": "URU"
+        },
+        {
+          "id": "f36c8283015283685612",
+          "name": "Sud América",
+          "association": "URU"
+        },
+        {
+          "id": "cb3ce403f230ae02513c",
+          "name": "Villa Española",
+          "association": "URU"
+        },
+        {
+          "id": "31df5a2d2c86fac12f91",
+          "name": "Villa Teresa",
+          "association": "URU"
+        },
+        {
+          "id": "b1bd87a2cec978f08ae2",
+          "name": "Huracán Buceo",
+          "association": "URU"
+        },
+        {
+          "id": "fffb1cf22e6d470507f2",
+          "name": "Artigas",
+          "association": "URU"
+        },
+        {
+          "id": "0edaa3872b5d92c64188",
+          "name": "Cooper",
+          "association": "URU"
+        },
+        {
+          "id": "1308e3be1cd2aaa8bb1e",
+          "name": "Potencia",
+          "association": "URU"
+        },
+        {
+          "id": "b425a54023e9f742a78c",
+          "name": "Deportivo Colonia",
+          "association": "URU"
+        },
+        {
+          "id": "076b922db88956779015",
+          "name": "Durazno",
+          "association": "URU"
+        },
+        {
+          "id": "da7a3e931b52dce3112e",
+          "name": "Salto",
+          "association": "URU"
+        },
+        {
+          "id": "9f7f238cac31f35f0631",
+          "name": "Canadian",
+          "association": "URU"
+        },
+        {
+          "id": "cabe970a6773999d9c35",
+          "name": "Deutscher",
+          "association": "URU"
+        },
+        {
+          "id": "c09a1ae804f762d5b9ed",
+          "name": "Basáñez",
+          "association": "URU"
+        }
+      ],
+      "sources": [
+        "https://es.wikipedia.org/wiki/Campeonato_Uruguayo_de_Primera_Divisional_C_2026",
+        "https://sudamericanos20.auf.org.uy/se-fijo-la-final-por-el-segundo-ascenso-de-la-primera-divisional-c/"
+      ],
+      "note": "Representative seeded senior candidate pool (16 of 29 staged members), retaining former top-tier or professional clubs and established clubs; two promotion places from Primera Divisional C. Licence decisions and actual promotion playoffs unrepresented."
+    },
+    "PER.3": {
+      "code": "PER.3",
+      "title": "Liga 3",
+      "associationName": "Peru",
+      "season": "2026",
+      "tier": 3,
+      "rule": {
+        "calendar": "summer",
+        "opens": "05-15",
+        "closes": "12-05",
+        "legs": 2,
+        "provisional": true,
+        "feederOnly": true,
+        "promotion": {
+          "to": "PER.2",
+          "automatic": 1
+        }
+      },
+      "clubs": [
+        {
+          "id": "38a50494261b5f6a5646",
+          "name": "Carlos Stein",
+          "association": "PER"
+        },
+        {
+          "id": "a264e65508898007dbb5",
+          "name": "Deportivo Coopsol",
+          "association": "PER"
+        },
+        {
+          "id": "673475791a0d329f7e3c",
+          "name": "Juan Aurich",
+          "association": "PER"
+        },
+        {
+          "id": "edd4a6eaf9047ad8449a",
+          "name": "Unión Huaral",
+          "association": "PER"
+        },
+        {
+          "id": "b2103aa8f2d67c825236",
+          "name": "Pacífico",
+          "association": "PER"
+        },
+        {
+          "id": "6469d6004cba92da04a1",
+          "name": "Ecosem Pasco",
+          "association": "PER"
+        },
+        {
+          "id": "e9c050c9f513b4020a5d",
+          "name": "Amazon Callao",
+          "association": "PER"
+        },
+        {
+          "id": "29a9a6a49ae34072518b",
+          "name": "Defensor José María Arguedas",
+          "association": "PER"
+        },
+        {
+          "id": "a68731633d7cfe1e5d15",
+          "name": "Deportivo Municipal (Pangoa)",
+          "association": "PER"
+        },
+        {
+          "id": "d76bb59b1b4714176f4d",
+          "name": "Cultural Volante",
+          "association": "PER"
+        },
+        {
+          "id": "7c343530dd69d56982e0",
+          "name": "Deportivo Lute",
+          "association": "PER"
+        },
+        {
+          "id": "8245a948b390af08e62d",
+          "name": "Juventud Santo Domingo",
+          "association": "PER"
+        },
+        {
+          "id": "e3f19179b8e697422279",
+          "name": "Unión Santo Domingo",
+          "association": "PER"
+        },
+        {
+          "id": "f4dac495c38aab7dd476",
+          "name": "AD Tahuishco",
+          "association": "PER"
+        },
+        {
+          "id": "9cdbbccc8b34ad3bbf2a",
+          "name": "ASA",
+          "association": "PER"
+        },
+        {
+          "id": "ac3f3e74f7d0234ae6de",
+          "name": "Centro Gálvez Pariacoto",
+          "association": "PER"
+        },
+        {
+          "id": "8c8b6e3c87e0c02dc7a0",
+          "name": "Sporting Company",
+          "association": "PER"
+        },
+        {
+          "id": "5dad3034bed754a1436e",
+          "name": "Valle Sagrado",
+          "association": "PER"
+        }
+      ],
+      "sources": [
+        "https://fpf.org.pe/biblioteca/reglamento-liga3-2026/",
+        "https://diarioprimicia.com/liga-3-se-desarrollara-con-37-conjuntos-este-2026/"
+      ],
+      "note": "Representative seeded independent senior candidates (18 of 37 staged members); Liga 3 champion promotion pathway only. The separate Copa Perú champion direct Liga2 pathway is not represented by the Liga3 pool; reserve candidates omitted, not a universal exclusion from Liga2. Licence decisions provisional."
+    }
+  }
+}

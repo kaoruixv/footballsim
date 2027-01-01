@@ -1,3 +1,4 @@
+import {playableSouthLower} from './americas161Codes'
 import {regionalApplications} from './russianRegions'
 import {privateCoverage} from './leagueResults'
 import {calendarOrigin,firstStartDate} from './calendarOrigin'
@@ -30,6 +31,7 @@ import {russianA,russianDivisionA,nextRussianAutumn} from './russianDivisionA'
 import { cup, definedCup, exchange, league, pilotRules } from './domestic'
 import { europe, qualify } from './europe'
 import { domesticRules } from './catalogue'
+import { verifiedMovementRules } from './movement161'
 import {northAmericanCup} from './northAmericanCups'
 import { egyptFields, koreaFields, expansionRules } from './domesticExpansion'
 import {afcFields} from './afcDomestic'
@@ -49,6 +51,12 @@ import { check, playMatch, strength, validateScore, supportedScoringPolicy } fro
 import type { Command, Edition, Fixture, Inputs, Options, Pack, Settings, Start, State , Score} from './types'
 
 import {conferenceRule,refillWales,settleFeeders} from './feeders'
+import {settleFranceFeeders,frenchPools} from './franceFeeders161'
+import {settleNetherlandsFeeders} from './netherlandsFeeders161'
+import {settlePortugalDistricts,portugalDistrictCodes} from './portugalDistrict161'
+import {settleSpainFeeders} from './spainFeeders161'
+import {settleItalyFeeders} from './italyFeeders161'
+import {austriaFields,austriaSouthLeague,austriaExchange} from './austria161'
 import {settleCafPools,settleTunisiaPools,settleAlgeriaPools,settleTanzaniaPool,settleSouthAfricaPools} from './cafPools'
 import {transitionRegions} from './regionalliga'
 import {promotable} from './eligibility'
@@ -94,10 +102,11 @@ export function versionFor(options: Options) {
   check(options.russiaAccess===undefined||options.russiaAccess==='from-2027-v1'&&options.domesticPolicy==='selective-v9'&&options.uefaPolicy==='linked-v1','Russia access requires a new linked UEFA timeline')
   check(options.globalPolicy===undefined||options.globalPolicy==='global-v1'&&options.domesticVersion===defaultDomesticVersion,'Invalid global club policy')
   check(options.reservePolicy===undefined||['reserves-v1','reserves-v2'].includes(options.reservePolicy)&&options.domesticPolicy==='selective-v9'&&
-    (options.eloPolicy==='half-year-v8'||options.eloPolicy==='half-year-v9'),'Unsupported reserve policy')
+    (options.eloPolicy==='half-year-v8'||options.eloPolicy==='half-year-v9'||options.eloPolicy==='half-year-v10'||options.eloPolicy==='half-year-v11'||options.eloPolicy==='half-year-v12'),'Unsupported reserve policy')
   check(options.registryPolicy===undefined||['registry-v1','registry-v2'].includes(options.registryPolicy)&&options.domesticVersion===defaultDomesticVersion,'Invalid competition registry policy')
   check(options.geographyPolicy===undefined||options.geographyPolicy==='geography-v1'&&options.domesticPolicy==='selective-v9','Invalid geography policy')
-  const suffix=[options.russianCupDraw,options.geographyPolicy,options.globalPolicy,options.russiaAccess,options.scoringPolicy,options.domesticPolicy,options.reservePolicy,options.uefaPolicy,options.qualificationPolicy,options.substitutionPolicy,options.eligibilityPolicy,formationPolicy,options.suspensionPolicy,options.registryPolicy].filter(Boolean).map(s=>'-'+s).join('')
+  check(options.movementPolicy===undefined||options.movementPolicy==='verified-movement-v1'&&options.domesticPolicy==='selective-v9','Invalid movement policy')
+  const suffix=[options.russianCupDraw,options.geographyPolicy,options.globalPolicy,options.russiaAccess,options.scoringPolicy,options.domesticPolicy,options.reservePolicy,options.uefaPolicy,options.qualificationPolicy,options.substitutionPolicy,options.eligibilityPolicy,formationPolicy,options.suspensionPolicy,options.registryPolicy,options.movementPolicy].filter(Boolean).map(s=>'-'+s).join('')
   if(options.substitutionPolicy)check(options.domesticVersion===defaultDomesticVersion&&options.realRosters!==undefined&&options.naturalPositions===true,'Substitution policy requires strict real rosters')
   if(options.realRosters!==undefined){
     check(options.domesticVersion===defaultDomesticVersion,'Real rosters require the current domestic engine')
@@ -136,6 +145,7 @@ export function leagueRulesFor(start: Start, year: number, options: Options) {
     }
   }
   if(options.domesticPolicy==='selective-v9')Object.assign(rules,expansionRules(start,year))
+  if(options.movementPolicy==='verified-movement-v1')verifiedMovementRules(rules,year)
   Object.assign(rules,options.leagues)
   for (const [code,rule] of Object.entries(rules)) {
     const label = rule.calendar === 'summer' ? String(Math.max(2026,year)) : season(year)
@@ -145,7 +155,7 @@ export function leagueRulesFor(start: Start, year: number, options: Options) {
   return rules
 }
 function checkSettings(packs: Pack[], settings: Settings) {
-  for(const p of packs)if(south[p.competition]&&p.tier===2)
+  for(const p of packs)if(south[p.competition]&&p.tier===2&&!playableSouthLower.has(p.competition))
     check(settings[p.competition]==='database-only','South American second tiers are feeder pools')
   check(Object.keys(settings).length === packs.length && packs.every(p =>
     (['background', 'detailed'].includes(settings[p.competition]) || settings[p.competition]==='database-only' && (p.tier??0)>1)), 'Settings must cover exactly the selected competitions')
@@ -178,7 +188,7 @@ function project(input:Inputs,previous?:State,verify?:State['ratingHistory'],fin
     }finally{endBuild?.()}
   }
   const run=(builder:typeof build,seed?:Map<string,Fixture>)=>input.options.coaching||usesMatchDynamics(input.options.scoringPolicy)?managedProjection(input,previous,builder,!input.options.eloPolicy,seed,trackedReport):builder(input)
-  check(input.options.eloPolicy===undefined||['half-year-v1','half-year-v2','half-year-v3','half-year-v4','half-year-v5','half-year-v6','half-year-v7','half-year-v8','half-year-v9'].includes(input.options.eloPolicy),'Unsupported club Elo policy')
+  check(input.options.eloPolicy===undefined||['half-year-v1','half-year-v2','half-year-v3','half-year-v4','half-year-v5','half-year-v6','half-year-v7','half-year-v8','half-year-v9','half-year-v10','half-year-v11','half-year-v12'].includes(input.options.eloPolicy),'Unsupported club Elo policy')
   if(!input.options.eloPolicy){detailedProgress=true;return run(build)}
   // Competitions are projected in dependency order (not date order).
   // Replay against the settlement ledger until every prior period agrees.
@@ -381,7 +391,11 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
     if(options.domesticPolicy==='selective-v9'&&!options.leagues?.['KOR.1']&&!options.leagues?.['KOR.2'])
       koreaFields(rules,fields.get('KOR.1')?.length??0,fields.get('KOR.2')?.length??0)
     afcFields(rules,fields,options)
-    if(options.domesticPolicy==='selective-v9')nzRules(rules,fields,y)
+    if(options.domesticPolicy==='selective-v9'){nzRules(rules,fields,y);austriaFields(rules,fields)}
+    // Série C expands through actual linked D admissions. Missing July
+    // results or nonselected pools cannot create four invented entrants.
+    if(fields.has('BRA.3')&&settings['BRA.3']!=='database-only'&&rules['BRA.3'])
+      rules['BRA.3'].size=fields.get('BRA.3')!.length
     for (const calendar of ['summer', 'winter'] as const) {
       const summer = calendar === 'summer'
       if (summer ? y < 2026 : date < y + '-07-01') continue
@@ -420,10 +434,13 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
           rule.size=ids.length
           if(rule.split)rule.split.sizes=[6,ids.length-6]
         }
-        const format=vacant||rule.feederOnly||czechRegional?{...rule,size:ids.length}:rule
+        const frenchContracted=!first&&code.startsWith('FRA.4.')&&frenchPools.every(c=>fields.has(c))&&ids.length===16
+        const portugueseExpansion=!first&&code.startsWith('POR.4.')&&portugalDistrictCodes.every(c=>fields.has(c))&&ids.length===16
+        const format=vacant||rule.feederOnly||czechRegional||frenchContracted||portugueseExpansion?{...rule,size:ids.length}:rule
         const unified=code==='GRE.2.a'&&regionalPolicy(options.domesticPolicy)&&fields.get('GRE.2.b')?.length===0
         const e=settings[code]==='database-only'
           ? openPool(cal,p,ids,y,format,first,rating)
+          : code==='AUT.3.sud'?austriaSouthLeague(cal,code,p.title,ids,y,format,first?p:undefined)
           : league(cal,code,code==='NIR.3'&&y>=2026&&membershipPolicy(options.domesticPolicy)&&ids.length===12?
             'National Conference Premier':unified?'Super League 2':p.title,ids,y,format,first?p:undefined)
         if(first&&p.rules?.candidatesOnly)warning(e,'Unconfirmed amateur candidate directory. No fixtures or professional applications.')
@@ -461,6 +478,7 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
       if(summer&&leagues.has('RUS.4.4'))regionalApplications(cal,leagues,fields)
       if(russianPhases)nextRussianAutumn(cal,leagues,fields,y)
       if(feederPolicy(options.domesticPolicy)&&!summer)settleFeeders(cal,leagues,fields,y,rating)
+      if(options.domesticPolicy==='selective-v9'&&!summer){austriaExchange(cal,leagues,fields,rules,y);settleFranceFeeders(cal,leagues,fields,y,rating);settleNetherlandsFeeders(cal,leagues,fields,y,rating);settlePortugalDistricts(cal,leagues,fields,y);settleSpainFeeders(cal,leagues,fields,y,rating);settleItalyFeeders(cal,leagues,fields,y,rating)}
       if(options.domesticPolicy==='selective-v9'&&!summer){settleCafPools(cal,leagues,fields,y,rating);settleTunisiaPools(cal,leagues,fields);settleAlgeriaPools(cal,leagues,fields,rating);settleTanzaniaPool(cal,leagues,fields,y,rating);settleSouthAfricaPools(cal,leagues,fields,rating)}
       if(auditedPolicy(options.domesticPolicy)&&!summer&&y===2027)transitionRegions(cal,leagues,fields)
       if(!summer)redraw(cal,leagues,fields,y)
@@ -715,7 +733,7 @@ export function create(packs: Pack[], seed: number, settings: Settings, options:
   if((options.domesticVersion??defaultDomesticVersion)===defaultDomesticVersion&&packs.every(p=>p.fixtureRevision==='r2-v2'))
     options={fixturePolicy:'future-template-v1',...options}
   // V9 reduces artificial strength compression; keep every previous policy's chaos exactly.
-  if(options.eloPolicy==='half-year-v9'&&options.chaos===undefined)options={...options,chaos:25}
+  if((options.eloPolicy==='half-year-v9'||options.eloPolicy==='half-year-v10'||options.eloPolicy==='half-year-v11'||options.eloPolicy==='half-year-v12')&&options.chaos===undefined)options={...options,chaos:25}
   // Legacy short-term match variance; persisted with the save.
   if((options.eloPolicy==='half-year-v3'||options.eloPolicy==='half-year-v4'||options.eloPolicy==='half-year-v5'||options.eloPolicy==='half-year-v6'||options.eloPolicy==='half-year-v7'||options.eloPolicy==='half-year-v8')&&options.chaos===undefined)options={...options,chaos:55}
   if((options.domesticVersion??defaultDomesticVersion)===defaultDomesticVersion &&
@@ -790,7 +808,7 @@ function regularEdition(state:State,input:Inputs,e:Edition,games:Fixture[],batch
   const {options,settings}=input
   const code=e.competition
   if(!usesMatchDynamics(options.scoringPolicy)||options.domesticPolicy!=='selective-v9'||
-    (options.eloPolicy!=='half-year-v8'&&options.eloPolicy!=='half-year-v9')||!state.ratingHistory?.length||options.coaching||
+    (options.eloPolicy!=='half-year-v8'&&options.eloPolicy!=='half-year-v9'&&options.eloPolicy!=='half-year-v10'&&options.eloPolicy!=='half-year-v11'&&options.eloPolicy!=='half-year-v12')||!state.ratingHistory?.length||options.coaching||
     options.leagues||options.cups||options.regulations||state.invalidated.length||
     Object.keys(settings).length!==state.packs.length||Object.keys(state.settings).some(c=>settings[c]!==state.settings[c])||
     !e.table||e.complete||e.deferred||e.phaseTables||e.splits||e.periods||

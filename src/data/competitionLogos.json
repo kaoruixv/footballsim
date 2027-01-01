@@ -940,5 +940,10 @@
   "TUN.Supercup": "tun_t1-fa.png",
   "UAE.LeagueCup": "uae_t1-fa.png",
   "BRA.Cup": "bra-cup-2018.png",
-  "CAN.Cup": "can-cup-2026.png"
+  "CAN.Cup": "can-cup-2026.png",
+  "ARG.3.metro": "conmebol_arg3m.png",
+  "ARG.3.federal": "conmebol_arg3f.png",
+  "BRA.3": "conmebol_bra3.png",
+  "BRA.4": "conmebol_bra4.png",
+  "MEX.2": "mx_exp.png"
 }

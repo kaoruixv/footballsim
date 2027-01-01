@@ -1,5 +1,6 @@
+import {calendarOrigin} from './calendarOrigin'
 import {clubResultPhase} from '../temporal'
-import {expansionClub,openingRatingSettlement,ratingSwing,usesCalibratedElo} from './eloCalibration'
+import {expansionClub,openingRatingSettlement,ratingSwing,snapshotRating,usesCalibratedElo} from './eloCalibration'
 import type {Club, Inputs, State, RatingSettlement} from './types'
 import {strength,playMatch,check,homeEdge} from './match'
 
@@ -31,9 +32,11 @@ export function settleRatings(state:State):RatingSettlement[] {
   // Source packs/edition clubs must remain immutable. Synthetic access-list
   // entrants use their model estimate just like other unrated clubs.
   const v2=usesCalibratedElo(state.options.eloPolicy)
+  const v10=state.options.eloPolicy==='half-year-v10'||state.options.eloPolicy==='half-year-v11'||state.options.eloPolicy==='half-year-v12'
+  const origin=v10?calendarOrigin(state.start,state.options):state.start
   // Before the first boundary there are no games eligible to settle.
-  if(state.date<nextRatingBoundary(state.start))return v2?[openingRatingSettlement(state)]:[]
-  const balanced=state.options.eloPolicy==='half-year-v9'
+  if(state.date<nextRatingBoundary(origin))return v2?[openingRatingSettlement(state)]:[]
+  const balanced=state.options.eloPolicy==='half-year-v9'||v10
   const performanceBased=balanced||(state.options.eloPolicy==='half-year-v4'||state.options.eloPolicy==='half-year-v5'||state.options.eloPolicy==='half-year-v6'||state.options.eloPolicy==='half-year-v7'||state.options.eloPolicy==='half-year-v8')
   const european=v2?new WeakSet<State['editions'][number]['fixtures'][number]>():undefined
   const bases=new Map<string,number>()
@@ -45,7 +48,7 @@ export function settleRatings(state:State):RatingSettlement[] {
     for(const c of Object.values(e.clubs)) if(!bases.has(c.id))bases.set(c.id,strength(c))
     const settled=new Set<string>()
     for(const f of e.fixtures){
-      if(!f.counts||f.historicalUnknown||f.date<state.start||clubResultPhase(f,state.date)!=='realised'||settled.has(f.id))continue
+      if(!f.counts||f.historicalUnknown||f.date<origin||clubResultPhase(f,state.date)!=='realised'||settled.has(f.id))continue
       settled.add(f.id)
       let list=byDay.get(f.date)
       if(!list){
@@ -73,7 +76,7 @@ export function settleRatings(state:State):RatingSettlement[] {
   const result:RatingSettlement[]=v2?[openingRatingSettlement(state)]:[]
   for(const [id,c] of Object.entries(result[0]?.changes??{}))current.set(id,c.after)
   const leagueCodes=v2?new Set(state.packs.filter(p=>p.tier!==null).map(p=>p.competition)):undefined
-  for(let date=nextRatingBoundary(state.start);date<=state.date;date=nextRatingBoundary(date)){
+  for(let date=nextRatingBoundary(origin);date<=state.date;date=nextRatingBoundary(date)){
     const totals=new Map<string,{delta:number;played:number;residual:number}>()
     const record=(id:string,change:number,residual:number)=>{
       const previous=totals.get(id)
@@ -132,6 +135,9 @@ export function settleRatings(state:State):RatingSettlement[] {
         const swing=performanceBased?performanceSwing(state.seed,id,date,residual,played,balanced):ratingSwing(state.seed,id,date,state.options.eloPolicy==='half-year-v3'?35:26)
         after=Math.max(350,Math.min(2400,after+anchor+pull+swing))
       }
+      // Only a directly selected January 2027 historical opening uses the global
+      // snapshot. Other timelines settle their own simulated or edited outcomes.
+      if(v10&&date==='2027-01-01'&&state.options.historicalCutoff===date)after=snapshotRating(id,date,state.options.eloPolicy)??after
       after=round(after)
       changes[id]={before,after,played}
       current.set(id,after)

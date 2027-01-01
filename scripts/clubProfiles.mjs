@@ -45,6 +45,24 @@ for(const f of await readdir(new URL('records/',base))){
 assert.deepEqual(Object.keys(records).sort(),[...profileRuntimeIds()].sort());
 assert.equal(coverage.clubs,Object.keys(records).length);
 execFileSync('python3',['scripts/importRegionalProfiles.py','--check']);
+// Agent 4 observations are reproducible, scoped references only. In particular
+// a shared fixture site cannot become a verified historical home interval.
+const enrichment161=JSON.parse(await readFile(new URL('../research/enrichment161/agent4-observations.json',import.meta.url)));
+for(const row of enrichment161.observations){
+ const profile=records[row.id];
+ assert.equal(profile.name,row.clubName);
+ assert.equal(profile.association,row.association);
+ assert(profile[row.target].some(g=>JSON.stringify(g)===JSON.stringify(row.ground)));
+ if(row.clubLocation)assert(profile.locationObservations.some(g=>JSON.stringify(g)===JSON.stringify(row.clubLocation)));
+ assert(!profile.grounds?.some(g=>verified.venues[g.venue]?.name===row.ground.name));
+ if(row.target==='reportedGrounds'){
+  assert(!row.ground.capacity);
+  assert(!profile.regionalGrounds?.some(g=>g.referenceLocator===row.ground.referenceLocator));
+ }
+}
+for(const row of enrichment161.heldObservations){
+ assert(!records[row.id].regionalGrounds?.some(g=>g.referenceLocator.startsWith('research/enrichment161/')));
+}
 assert.equal(coverage.providerGroundClubs,Object.values(records).filter(c=>c.providerGrounds?.length).length);
 assert.equal(coverage.providerCapacityClubs,Object.values(records).filter(c=>c.providerGrounds?.some(g=>g.capacity)).length);
 const pack=async(start,code)=>JSON.parse(await readFile(new URL('../club-data/c0-18/'+start+'/core/'+code+'.json',import.meta.url)));

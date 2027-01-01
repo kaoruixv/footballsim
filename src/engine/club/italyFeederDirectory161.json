@@ -1,0 +1,988 @@
+{
+  "2026-01-01": {
+    "ITA.5.abruzzo": [
+      {
+        "id": "west-ITA-8ae72ddfe34734327a7a",
+        "name": "Celano",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-f3e46a3e0035d5984bc3",
+        "name": "Ovidiana Sulmona",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-7ec94cbdbabec10d4697",
+        "name": "Mosciano",
+        "association": "ITA"
+      }
+    ],
+    "ITA.5.basilicata": [
+      {
+        "id": "west-ITA-0f249c781ede7ce4f9e4",
+        "name": "Elettra Marconia",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-10fa71147116f2686096",
+        "name": "Lykos Tolve",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-c6a1d267bd251794db79",
+        "name": "Lagonegro",
+        "association": "ITA"
+      }
+    ],
+    "ITA.5.calabria": [
+      {
+        "id": "west-ITA-9f150bb81a10ab15001a",
+        "name": "Paolana",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-fb465249d7163b7fda0c",
+        "name": "Rossanese",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-09ff55b11bf825e12599",
+        "name": "Cittanova",
+        "association": "ITA"
+      }
+    ],
+    "ITA.5.campania-a": [
+      {
+        "id": "west-ITA-d92ae998a204f219732b",
+        "name": "Portici",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-ce1ed0697fd21cba3856",
+        "name": "Pomigliano",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-a72921ba49679398ae6a",
+        "name": "Frattese",
+        "association": "ITA"
+      }
+    ],
+    "ITA.5.campania-b": [
+      {
+        "id": "west-ITA-6a59d72a81b5bf25fd6c",
+        "name": "Santa Maria Cilento",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-55f7b07ed953deb35b33",
+        "name": "Costa d'Amalfi",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-2ee876af127e41276810",
+        "name": "Solofra",
+        "association": "ITA"
+      }
+    ],
+    "ITA.5.emilia-romagna-a": [
+      {
+        "id": "west-ITA-0cf47d0c596a9842adcd",
+        "name": "Nibbiano & Valtidone",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-28f44ce38a6bb72c1865",
+        "name": "Vianese",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-6734851eb8ad0e5381fc",
+        "name": "Brescello Piccardo",
+        "association": "ITA"
+      }
+    ],
+    "ITA.5.emilia-romagna-b": [
+      {
+        "id": "west-ITA-59c6a6e5f39f5cb6b9fe",
+        "name": "Faenza",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-3d1d13d0b3774ea75297",
+        "name": "Russi",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-27dd06bd6098427b8ad0",
+        "name": "Castenaso",
+        "association": "ITA"
+      }
+    ],
+    "ITA.5.friuli-venezia-giulia": [
+      {
+        "id": "west-ITA-70ff2008db7fbfeeeb5c",
+        "name": "Tamai",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-78c16e9e949b304f97bb",
+        "name": "Chions",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-58107f656793cdde544d",
+        "name": "Muggia",
+        "association": "ITA"
+      }
+    ],
+    "ITA.5.lazio-a": [
+      {
+        "id": "west-ITA-fd6a1bed114a88b33508",
+        "name": "Civitavecchia",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-571f82bc57c2518a953c",
+        "name": "Astrea",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-bd8c1da515f71ae125c7",
+        "name": "Pomezia",
+        "association": "ITA"
+      }
+    ],
+    "ITA.5.lazio-b": [
+      {
+        "id": "west-ITA-5c6fe99c932a6200d992",
+        "name": "Gaeta",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-6808cd240f3d5033d34f",
+        "name": "Colleferro",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-2a6d4137275fbbb4ddf7",
+        "name": "Terracina",
+        "association": "ITA"
+      }
+    ],
+    "ITA.5.liguria": [
+      {
+        "id": "west-ITA-32e5923fdb82a5914375",
+        "name": "Pietra Ligure",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-a88812e51f967ab74471",
+        "name": "Campomorone Sant'Olcese",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-b314d2d66cd69c19d478",
+        "name": "Carcarese",
+        "association": "ITA"
+      }
+    ],
+    "ITA.5.lombardia-a": [
+      {
+        "id": "west-ITA-f495d5d128dd7f070de3",
+        "name": "Caronnese",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-980191bf6f8349a6c3ed",
+        "name": "Arconatese",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-94084fc0504bacbbd228",
+        "name": "Solbiatese",
+        "association": "ITA"
+      }
+    ],
+    "ITA.5.lombardia-b": [
+      {
+        "id": "west-ITA-ecf0ae71de5c07627cf3",
+        "name": "Caravaggio",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-e50c835b9d66199db216",
+        "name": "Codogno",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-426e13036925116d9463",
+        "name": "Cisanese",
+        "association": "ITA"
+      }
+    ],
+    "ITA.5.lombardia-c": [
+      {
+        "id": "west-ITA-6b1547451c95ab4fbe53",
+        "name": "Carpenedolo",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-91cf04ad779c2be71f9e",
+        "name": "Orceana",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-dcb6c6e5cf37af460492",
+        "name": "Soncinese",
+        "association": "ITA"
+      }
+    ],
+    "ITA.5.marche": [
+      {
+        "id": "west-ITA-f18287f6a38095182093",
+        "name": "Matelica",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-b1adbfc1d958b673474f",
+        "name": "Tolentino",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-95e40c0fc890e0efe24f",
+        "name": "Urbino",
+        "association": "ITA"
+      }
+    ],
+    "ITA.5.molise": [
+      {
+        "id": "west-ITA-1605ad4fa3bf59d6c04b",
+        "name": "Matese",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-607b6d27452dc3c22039",
+        "name": "Bojano",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-370af599510b86cb3de2",
+        "name": "Venafro",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-9ec699ebe5fb902f257a",
+        "name": "Aurora Alto Casertano",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-30efe7bf470799449ac8",
+        "name": "Montenero",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-830d3118ca4e49bccedd",
+        "name": "Sesto Campano",
+        "association": "ITA"
+      }
+    ],
+    "ITA.5.piemonte-valle-d-aosta-a": [
+      {
+        "id": "west-ITA-7edfa0d7bd1a5ed106ac",
+        "name": "Borgomanero",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-afcc8e49cd44b83bf1df",
+        "name": "Baveno Stresa",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-887b492298510ade646a",
+        "name": "Volpiano Pianese",
+        "association": "ITA"
+      }
+    ],
+    "ITA.5.piemonte-valle-d-aosta-b": [
+      {
+        "id": "west-ITA-8da5c1b5540d21aeb67f",
+        "name": "Chieri",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-978b8a32a55e34861ca6",
+        "name": "Fossano",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-c5f41031fd3031070c3f",
+        "name": "Pinerolo",
+        "association": "ITA"
+      }
+    ],
+    "ITA.5.puglia": [
+      {
+        "id": "west-ITA-74562710f1660c7d7a2d",
+        "name": "Bitonto",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-d77b48ea806fa2146d79",
+        "name": "UC Bisceglie",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-937a0503b4289a513e41",
+        "name": "Toma Maglie",
+        "association": "ITA"
+      }
+    ],
+    "ITA.5.sardegna": [
+      {
+        "id": "west-ITA-955868b419acdb7d4c0d",
+        "name": "Ilvamaddalena",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-b2826d69ddadcd4cee20",
+        "name": "Atletico Uri",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-7686f4fed4005a8529c4",
+        "name": "Iglesias",
+        "association": "ITA"
+      }
+    ],
+    "ITA.5.sicilia-a": [
+      {
+        "id": "west-ITA-52c2a53a99fc34d333f8",
+        "name": "Folgore Castelvetrano",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-cb6202f3ce7c1148987d",
+        "name": "Kamarat",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-5e1ec2b6da721b1d6b4e",
+        "name": "Don Carlo Misilmeri",
+        "association": "ITA"
+      }
+    ],
+    "ITA.5.sicilia-b": [
+      {
+        "id": "west-ITA-bd08e07e745f84dda41c",
+        "name": "Modica",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-9df85c9f0e3d883c7a6a",
+        "name": "Avola",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-39b255bd713ae2f00b05",
+        "name": "Atletico Catania 1994",
+        "association": "ITA"
+      }
+    ],
+    "ITA.5.toscana-a": [
+      {
+        "id": "west-ITA-0e7bdc3dbc0431ff6cec",
+        "name": "Real Forte Querceta",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-af91296c9ff290d6ac6e",
+        "name": "Zenith Prato",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-755a33d6597225261758",
+        "name": "Cenaia",
+        "association": "ITA"
+      }
+    ],
+    "ITA.5.toscana-b": [
+      {
+        "id": "west-ITA-b3b3eaeb7fd6271c48a9",
+        "name": "Sansovino",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-ac8bb9340a1260e3daef",
+        "name": "Figline",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-b814c689c8c0104af574",
+        "name": "Signa",
+        "association": "ITA"
+      }
+    ],
+    "ITA.5.trentino-alto-adige": [
+      {
+        "id": "west-ITA-1254564101b87c36c1dd",
+        "name": "Bozner",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-e6cde1aa34b5b556477d",
+        "name": "Brixen",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-5d8c8687c1c37d5a5105",
+        "name": "Mori Santo Stefano",
+        "association": "ITA"
+      }
+    ],
+    "ITA.5.umbria": [
+      {
+        "id": "west-ITA-6a458587f65cac199e5e",
+        "name": "Pontevecchio",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-0789f7b0333d2ea2abed",
+        "name": "Terni Football Club",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-14f4bc66ede5c5d8cea6",
+        "name": "Angelana",
+        "association": "ITA"
+      }
+    ],
+    "ITA.5.veneto-a": [
+      {
+        "id": "west-ITA-caa61bc7c98c51ba8b5f",
+        "name": "Ambrosiana",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-a54cc49062e1b9011126",
+        "name": "Porto Viro",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-722cfffca9b9981cc2f3",
+        "name": "Limena",
+        "association": "ITA"
+      }
+    ],
+    "ITA.5.veneto-b": [
+      {
+        "id": "west-ITA-c9854675c797b9952918",
+        "name": "Opitergina",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-41551be8ac6851ae43f3",
+        "name": "Marosticense",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-dd2b8423cf624c838a09",
+        "name": "Arcella Padova",
+        "association": "ITA"
+      }
+    ]
+  },
+  "2026-07-01": {
+    "ITA.5.abruzzo": [
+      {
+        "id": "west-ITA-ce66ed857716100a74b1",
+        "name": "Rosetana",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-8ae72ddfe34734327a7a",
+        "name": "Celano",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-7ec94cbdbabec10d4697",
+        "name": "Mosciano",
+        "association": "ITA"
+      }
+    ],
+    "ITA.5.basilicata": [
+      {
+        "id": "west-ITA-f4535e1c46405b0ac7fd",
+        "name": "Policoro",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-2075bc635e3e1d11b9c8",
+        "name": "Lykos",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-c6a1d267bd251794db79",
+        "name": "Lagonegro",
+        "association": "ITA"
+      }
+    ],
+    "ITA.5.calabria": [
+      {
+        "id": "west-ITA-fb465249d7163b7fda0c",
+        "name": "Rossanese",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-9f3f75e694ae2ea7ac8b",
+        "name": "Trebisacce",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-f0fb77d8a9ac0433d59d",
+        "name": "Isola Capo Rizzuto",
+        "association": "ITA"
+      }
+    ],
+    "ITA.5.campania-a": [
+      {
+        "id": "west-ITA-d92ae998a204f219732b",
+        "name": "Portici",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-ce1ed0697fd21cba3856",
+        "name": "Pomigliano",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-53b9ca639122245e4395",
+        "name": "Boys Caivanese",
+        "association": "ITA"
+      }
+    ],
+    "ITA.5.campania-b": [
+      {
+        "id": "west-ITA-55f7b07ed953deb35b33",
+        "name": "Costa d'Amalfi",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-6d5c1264cd683663e59d",
+        "name": "Apice",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-da0c7a993dcccd41f4ab",
+        "name": "Agerola",
+        "association": "ITA"
+      }
+    ],
+    "ITA.5.emilia-romagna-a": [
+      {
+        "id": "west-ITA-6734851eb8ad0e5381fc",
+        "name": "Brescello Piccardo",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-13b94e85cc50a3d53b6a",
+        "name": "Agazzanese",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-6a724ccc1d21d4367575",
+        "name": "Sant'Agostino",
+        "association": "ITA"
+      }
+    ],
+    "ITA.5.emilia-romagna-b": [
+      {
+        "id": "14ce98f7b9435ad71f01",
+        "name": "Sammaurese",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-3d1d13d0b3774ea75297",
+        "name": "Russi",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-125dfe448c5d9f5ea089",
+        "name": "Comacchiese",
+        "association": "ITA"
+      }
+    ],
+    "ITA.5.friuli-venezia-giulia": [
+      {
+        "id": "01d91de24b817b8e17f8",
+        "name": "San Luigi",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-70ff2008db7fbfeeeb5c",
+        "name": "Tamai",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-78c16e9e949b304f97bb",
+        "name": "Chions",
+        "association": "ITA"
+      }
+    ],
+    "ITA.5.lazio-a": [
+      {
+        "id": "6da26408741c1f405f56",
+        "name": "Montespaccato",
+        "association": "ITA"
+      },
+      {
+        "id": "97c23817b0d9c4ab0912",
+        "name": "Real Monterotondo",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-571f82bc57c2518a953c",
+        "name": "Astrea",
+        "association": "ITA"
+      }
+    ],
+    "ITA.5.lazio-b": [
+      {
+        "id": "west-ITA-2a6d4137275fbbb4ddf7",
+        "name": "Terracina",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-ae5f76e6ad6b867fd0a8",
+        "name": "Città di Formia",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-bd8c1da515f71ae125c7",
+        "name": "Pomezia",
+        "association": "ITA"
+      }
+    ],
+    "ITA.5.liguria": [
+      {
+        "id": "west-ITA-4cd43fd4b5dbcd10ca49",
+        "name": "Rivasamba",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-13d0a3a3ad59dacc1d66",
+        "name": "Sammargheritese",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-ca013353eadae9741f0e",
+        "name": "Genova Calcio",
+        "association": "ITA"
+      }
+    ],
+    "ITA.5.lombardia-a": [
+      {
+        "id": "west-ITA-27cafc252fe8249e8fde",
+        "name": "Magenta",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-04a2412af1368f650b65",
+        "name": "Calvairate",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-3df00c17dfc48ca7f2a8",
+        "name": "Rhodense",
+        "association": "ITA"
+      }
+    ],
+    "ITA.5.lombardia-b": [
+      {
+        "id": "west-ITA-ecf0ae71de5c07627cf3",
+        "name": "Caravaggio",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-eb6e0cc66c1885f347f0",
+        "name": "Olginatese",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-426e13036925116d9463",
+        "name": "Cisanese",
+        "association": "ITA"
+      }
+    ],
+    "ITA.5.lombardia-c": [
+      {
+        "id": "west-ITA-6b1547451c95ab4fbe53",
+        "name": "Carpenedolo",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-e50c835b9d66199db216",
+        "name": "Codogno",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-dcb6c6e5cf37af460492",
+        "name": "Soncinese",
+        "association": "ITA"
+      }
+    ],
+    "ITA.5.marche": [
+      {
+        "id": "west-ITA-f18287f6a38095182093",
+        "name": "Matelica",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-5df0c61b0cda61ebf1c6",
+        "name": "Jesina",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-b1adbfc1d958b673474f",
+        "name": "Tolentino",
+        "association": "ITA"
+      }
+    ],
+    "ITA.5.molise": [
+      {
+        "id": "west-ITA-1605ad4fa3bf59d6c04b",
+        "name": "Matese",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-607b6d27452dc3c22039",
+        "name": "Bojano",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-9ec699ebe5fb902f257a",
+        "name": "Aurora Alto Casertano",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-30efe7bf470799449ac8",
+        "name": "Montenero",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-830d3118ca4e49bccedd",
+        "name": "Sesto Campano",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-b5f7da4e73a939ec5539",
+        "name": "Real Guglionesi",
+        "association": "ITA"
+      }
+    ],
+    "ITA.5.piemonte-valle-d-aosta-a": [
+      {
+        "id": "west-ITA-afcc8e49cd44b83bf1df",
+        "name": "Baveno Stresa",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-02ffe62af1de04ddf608",
+        "name": "Pro Eureka",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-887b492298510ade646a",
+        "name": "Volpiano Pianese",
+        "association": "ITA"
+      }
+    ],
+    "ITA.5.piemonte-valle-d-aosta-b": [
+      {
+        "id": "west-ITA-64af422d7824a87dffb6",
+        "name": "Albese",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-8d4cacf65df3015150de",
+        "name": "Pro Dronero",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-df672dfe40fa40fe1ccd",
+        "name": "Centallo",
+        "association": "ITA"
+      }
+    ],
+    "ITA.5.puglia": [
+      {
+        "id": "west-ITA-2f8b3de33b01306d3141",
+        "name": "Soccer Trani",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-cc47f87f141b385ccb07",
+        "name": "Ugento",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-937a0503b4289a513e41",
+        "name": "Toma Maglie",
+        "association": "ITA"
+      }
+    ],
+    "ITA.5.sardegna": [
+      {
+        "id": "west-ITA-b2826d69ddadcd4cee20",
+        "name": "Atletico Uri",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-7686f4fed4005a8529c4",
+        "name": "Iglesias",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-d8968b552b6532bb17d2",
+        "name": "Alghero",
+        "association": "ITA"
+      }
+    ],
+    "ITA.5.sicilia-a": [
+      {
+        "id": "west-ITA-a6ee256d98e0b19fd8db",
+        "name": "Alcamo",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-ea4a98e8e1cc17e8cacb",
+        "name": "Sciacca",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-cb6202f3ce7c1148987d",
+        "name": "Kamarat",
+        "association": "ITA"
+      }
+    ],
+    "ITA.5.sicilia-b": [
+      {
+        "id": "west-ITA-f3ce60002dc9a45c700a",
+        "name": "Vittoria",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-d56d28df086019d2db89",
+        "name": "Giarre",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-0d31983cb9b4e29b7bb9",
+        "name": "Mazzarrone",
+        "association": "ITA"
+      }
+    ],
+    "ITA.5.toscana-a": [
+      {
+        "id": "west-ITA-7a659d3b06ab53650b0b",
+        "name": "Mobilieri Ponsacco",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-0e7bdc3dbc0431ff6cec",
+        "name": "Real Forte Querceta",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-af91296c9ff290d6ac6e",
+        "name": "Zenith Prato",
+        "association": "ITA"
+      }
+    ],
+    "ITA.5.toscana-b": [
+      {
+        "id": "west-ITA-b3b3eaeb7fd6271c48a9",
+        "name": "Sansovino",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-ac8bb9340a1260e3daef",
+        "name": "Figline",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-f0ce54b4f0a8e62121d6",
+        "name": "Sestese",
+        "association": "ITA"
+      }
+    ],
+    "ITA.5.trentino-alto-adige": [
+      {
+        "id": "west-ITA-5d8c8687c1c37d5a5105",
+        "name": "Mori Santo Stefano",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-bb2a4372318416ff9bb0",
+        "name": "St. Georgen",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-8dd149b644372d26c371",
+        "name": "Benacense",
+        "association": "ITA"
+      }
+    ],
+    "ITA.5.umbria": [
+      {
+        "id": "west-ITA-012d41a94bfb1ba8683b",
+        "name": "Bastia",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-416b65b7ff5876ca561a",
+        "name": "Narnese",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-0789f7b0333d2ea2abed",
+        "name": "Terni Football Club",
+        "association": "ITA"
+      }
+    ],
+    "ITA.5.veneto-a": [
+      {
+        "id": "west-ITA-caa61bc7c98c51ba8b5f",
+        "name": "Ambrosiana",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-76a1a17d57e456683280",
+        "name": "Villafranca Veronese",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-b1fb2e1f1fb4c3a9582a",
+        "name": "Piovese",
+        "association": "ITA"
+      }
+    ],
+    "ITA.5.veneto-b": [
+      {
+        "id": "west-ITA-41551be8ac6851ae43f3",
+        "name": "Marosticense",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-c213a34d928546e75f49",
+        "name": "Portomansuè",
+        "association": "ITA"
+      },
+      {
+        "id": "west-ITA-5ae4574e1fa950582992",
+        "name": "Godigese",
+        "association": "ITA"
+      }
+    ]
+  }
+}

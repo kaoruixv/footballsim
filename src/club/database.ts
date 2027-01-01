@@ -1,3 +1,4 @@
+import {playableAmericas161,projectedOpeningCode161} from '../engine/club/americas161Codes'
 import {cafNational160Entries,cafNational160Clubs,isCafNational160} from '../engine/club/cafNational160'
 import {koreanCupAmateurs} from '../engine/club/koreaCup'
 import {algeriaCupCode,algeriaCupClubs} from '../engine/club/algeriaCup'
@@ -433,6 +434,11 @@ export class ClubDatabase {
     if(version===databaseVersion&&codes.some(code=>russianRegions.some(region=>region===code))){
       const i=packs.findIndex(p=>p.competition==='RUS.Cup');
       if(i!==-1)packs[i]=validatePack(reconcileRussianCup(packs[i],packs.filter(p=>p.competition!=='RUS.Cup'&&p.competition.startsWith('RUS.'))),start,'RUS.Cup');
+    }
+    if(version===databaseVersion&&start==='2026-07-01'&&opening===true){
+      for(const [i,p] of packs.entries())if((projectedOpeningCode161.has(p.competition)||p.competition==='BRA.2'&&!!settings['BRA.3']&&settings['BRA.3']!=='database-only')&&!p.results.some(r=>r.counts)&&
+        (!playableAmericas161.has(p.competition)||settings[p.competition]!=='database-only'))
+        packs[i]={...p,rules:{...p.rules,openingProjection:'americas-v1'}};
     }
     if(!opening||version!==databaseVersion)return packs;
     const revision=opening===true?'r2-v2':opening;

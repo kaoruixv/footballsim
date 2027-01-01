@@ -1,0 +1,663 @@
+{
+  "status": "held — research shortlist, not runtime admission",
+  "basis": "research/west/west.json and research/db150/FootballSim-1.5.0.sqlite; retrospective season memberships, not proven at opening dates",
+  "rules": [
+    "https://rfef.es/sites/default/files/2025-06/4._CNL_Tercera_Federacion.pdf#page=6",
+    "https://rfef.es/sites/default/files/2026-06/4._CNL_Tercera_Federacion.pdf#page=8",
+    "https://rfef.es/sites/default/files/2026-06/3._CNL_Segunda_Federacion.pdf#page=8"
+  ],
+  "anchors": {
+    "2026-01-01": {
+      "ESP.5.1": {
+        "territory": "Galicia",
+        "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Tercera_Federaci%C3%B3n",
+        "clubs": [
+          {
+            "id": "063ff8eb39faaafd0cd0",
+            "name": "Arosa",
+            "rating": 1471,
+            "ratingSource": "V8"
+          },
+          {
+            "id": "west-ESP-d127a22324cf01f0fa4d",
+            "name": "Racing Villalbés",
+            "rating": 1393,
+            "ratingSource": "V9"
+          }
+        ]
+      },
+      "ESP.5.2": {
+        "territory": "Asturias",
+        "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Tercera_Federaci%C3%B3n",
+        "clubs": [
+          {
+            "id": "west-ESP-a8165b92564e93fb8a7e",
+            "name": "Caudal",
+            "rating": 1422,
+            "ratingSource": "V9"
+          },
+          {
+            "id": "0f380dfefcc053ded6f6",
+            "name": "Llanera",
+            "rating": 1471,
+            "ratingSource": "V8"
+          }
+        ]
+      },
+      "ESP.5.3": {
+        "territory": "Cantabria",
+        "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Tercera_Federaci%C3%B3n",
+        "clubs": [
+          {
+            "id": "west-ESP-396288b6c9f23d6c7b0f",
+            "name": "Laredo",
+            "rating": 1343,
+            "ratingSource": "V9"
+          },
+          {
+            "id": "west-ESP-562b7137cc049630c211",
+            "name": "Tropezón",
+            "rating": 1422,
+            "ratingSource": "V9"
+          }
+        ]
+      },
+      "ESP.5.4": {
+        "territory": "Basque Country",
+        "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Tercera_Federaci%C3%B3n",
+        "clubs": [
+          {
+            "id": "3f02aed68adede30105c",
+            "name": "Portugalete",
+            "rating": 1471,
+            "ratingSource": "V8"
+          },
+          {
+            "id": "west-ESP-910ff81c08d4ca8ca549",
+            "name": "Leioa",
+            "rating": 1406,
+            "ratingSource": "V9"
+          }
+        ]
+      },
+      "ESP.5.5": {
+        "territory": "Catalonia",
+        "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Tercera_Federaci%C3%B3n",
+        "clubs": [
+          {
+            "id": "west-ESP-02512767dfdce6a0a550",
+            "name": "Badalona",
+            "rating": 1383,
+            "ratingSource": "V9"
+          },
+          {
+            "id": "west-ESP-59e2e7e4d87d5df58d42",
+            "name": "L'Hospitalet",
+            "rating": 1366,
+            "ratingSource": "V9"
+          }
+        ]
+      },
+      "ESP.5.6": {
+        "territory": "Valencian Community",
+        "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Tercera_Federaci%C3%B3n",
+        "clubs": [
+          {
+            "id": "west-ESP-6ada6f179e0a6a1684b7",
+            "name": "Alzira",
+            "rating": 1373,
+            "ratingSource": "V9"
+          },
+          {
+            "id": "west-ESP-dd658f8722d1221fbead",
+            "name": "Atlético Saguntino",
+            "rating": 1343,
+            "ratingSource": "V9"
+          }
+        ]
+      },
+      "ESP.5.7": {
+        "territory": "Madrid",
+        "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Tercera_Federaci%C3%B3n",
+        "clubs": [
+          {
+            "id": "west-ESP-fa421be582a1a54cf330",
+            "name": "Las Rozas",
+            "rating": 1383,
+            "ratingSource": "V9"
+          },
+          {
+            "id": "west-ESP-51ed8a1338145b386013",
+            "name": "Móstoles URJC",
+            "rating": 1386,
+            "ratingSource": "V9"
+          }
+        ]
+      },
+      "ESP.5.8": {
+        "territory": "Castilla y León",
+        "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Tercera_Federaci%C3%B3n",
+        "clubs": [
+          {
+            "id": "west-ESP-abb464a38eefb79171e8",
+            "name": "Guijuelo",
+            "rating": 1357,
+            "ratingSource": "V9"
+          },
+          {
+            "id": "west-ESP-4c0d0528bddd8843d80e",
+            "name": "Arandina",
+            "rating": 1396,
+            "ratingSource": "V9"
+          }
+        ]
+      },
+      "ESP.5.9": {
+        "territory": "Eastern Andalusia / Melilla",
+        "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Tercera_Federaci%C3%B3n",
+        "clubs": [
+          {
+            "id": "west-ESP-e95a20592894a224556e",
+            "name": "El Palo",
+            "rating": 1336,
+            "ratingSource": "V9"
+          },
+          {
+            "id": "west-ESP-51a47ad1ed780b029799",
+            "name": "Atlético Mancha Real",
+            "rating": 1351,
+            "ratingSource": "V9"
+          }
+        ]
+      },
+      "ESP.5.10": {
+        "territory": "Western Andalusia / Ceuta",
+        "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Tercera_Federaci%C3%B3n",
+        "clubs": [
+          {
+            "id": "west-ESP-c5ce3db4b3977c3fa9e4",
+            "name": "Linense",
+            "rating": 1396,
+            "ratingSource": "V9"
+          },
+          {
+            "id": "west-ESP-223744af65372c6b2326",
+            "name": "San Roque Lepe",
+            "rating": 1347,
+            "ratingSource": "V9"
+          }
+        ]
+      },
+      "ESP.5.11": {
+        "territory": "Balearic Islands",
+        "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Tercera_Federaci%C3%B3n",
+        "clubs": [
+          {
+            "id": "096e6c27ead84eada9c7",
+            "name": "Peña Deportiva",
+            "rating": 1471,
+            "ratingSource": "V8"
+          },
+          {
+            "id": "west-ESP-725178fb812dd410f18d",
+            "name": "Formentera",
+            "rating": 1347,
+            "ratingSource": "V9"
+          }
+        ]
+      },
+      "ESP.5.12": {
+        "territory": "Canary Islands",
+        "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Tercera_Federaci%C3%B3n",
+        "clubs": [
+          {
+            "id": "west-ESP-37d7e55d32aef258f9df",
+            "name": "Mensajero",
+            "rating": 1347,
+            "ratingSource": "V9"
+          },
+          {
+            "id": "west-ESP-7687819040dba9114350",
+            "name": "Lanzarote",
+            "rating": 1347,
+            "ratingSource": "V9"
+          }
+        ]
+      },
+      "ESP.5.13": {
+        "territory": "Murcia",
+        "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Tercera_Federaci%C3%B3n",
+        "clubs": [
+          {
+            "id": "5171c650137b25c39493",
+            "name": "Cieza",
+            "rating": 1471,
+            "ratingSource": "V8"
+          },
+          {
+            "id": "west-ESP-42bc4eeff2bab262ccfe",
+            "name": "Mazarrón",
+            "rating": 1347,
+            "ratingSource": "V9"
+          }
+        ]
+      },
+      "ESP.5.14": {
+        "territory": "Extremadura",
+        "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Tercera_Federaci%C3%B3n",
+        "clubs": [
+          {
+            "id": "01686a3d4c1e152ef426",
+            "name": "Badajoz",
+            "rating": 1453,
+            "ratingSource": "V8"
+          },
+          {
+            "id": "west-ESP-0f33511b567df79523e1",
+            "name": "Villanovense",
+            "rating": 1405,
+            "ratingSource": "V9"
+          }
+        ]
+      },
+      "ESP.5.15": {
+        "territory": "Navarre",
+        "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Tercera_Federaci%C3%B3n",
+        "clubs": [
+          {
+            "id": "west-ESP-9157e77e81d7a9a66447",
+            "name": "Izarra",
+            "rating": 1343,
+            "ratingSource": "V9"
+          },
+          {
+            "id": "6eaddb127a9ebd737d0c",
+            "name": "Peña Sport",
+            "rating": 1471,
+            "ratingSource": "V8"
+          }
+        ]
+      },
+      "ESP.5.16": {
+        "territory": "La Rioja",
+        "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Tercera_Federaci%C3%B3n",
+        "clubs": [
+          {
+            "id": "west-ESP-37fffafd035949153780",
+            "name": "Calahorra",
+            "rating": 1396,
+            "ratingSource": "V9"
+          },
+          {
+            "id": "west-ESP-db882b260c52ef4ff7a5",
+            "name": "Haro",
+            "rating": 1347,
+            "ratingSource": "V9"
+          }
+        ]
+      },
+      "ESP.5.17": {
+        "territory": "Aragón",
+        "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Tercera_Federaci%C3%B3n",
+        "clubs": [
+          {
+            "id": "west-ESP-d77b1890db16915777c0",
+            "name": "Binéfar",
+            "rating": 1347,
+            "ratingSource": "V9"
+          },
+          {
+            "id": "west-ESP-dd179dd8925b7b25ffe1",
+            "name": "Atlético Monzón",
+            "rating": 1347,
+            "ratingSource": "V9"
+          }
+        ]
+      },
+      "ESP.5.18": {
+        "territory": "Castilla-La Mancha",
+        "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Tercera_Federaci%C3%B3n",
+        "clubs": [
+          {
+            "id": "west-ESP-c76437ac8048bb430983",
+            "name": "Toledo",
+            "rating": 1347,
+            "ratingSource": "V9"
+          },
+          {
+            "id": "a02699bec67c863ec252",
+            "name": "Calvo Sotelo",
+            "rating": 1471,
+            "ratingSource": "V8"
+          }
+        ]
+      }
+    },
+    "2026-07-01": {
+      "ESP.5.1": {
+        "territory": "Galicia",
+        "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Tercera_Federaci%C3%B3n",
+        "clubs": [
+          {
+            "id": "ec00b01c8adcd199c01c",
+            "name": "Arenteiro",
+            "rating": 1485,
+            "ratingSource": "V8"
+          },
+          {
+            "id": "west-ESP-d127a22324cf01f0fa4d",
+            "name": "Racing Villalbés",
+            "rating": 1385,
+            "ratingSource": "V9"
+          }
+        ]
+      },
+      "ESP.5.2": {
+        "territory": "Asturias",
+        "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Tercera_Federaci%C3%B3n",
+        "clubs": [
+          {
+            "id": "west-ESP-a8165b92564e93fb8a7e",
+            "name": "Caudal",
+            "rating": 1394,
+            "ratingSource": "V9"
+          },
+          {
+            "id": "a54653768e70fbab2567",
+            "name": "Langreo",
+            "rating": 1309,
+            "ratingSource": "V8"
+          }
+        ]
+      },
+      "ESP.5.3": {
+        "territory": "Cantabria",
+        "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Tercera_Federaci%C3%B3n",
+        "clubs": [
+          {
+            "id": "west-ESP-396288b6c9f23d6c7b0f",
+            "name": "Laredo",
+            "rating": 1420,
+            "ratingSource": "V9"
+          },
+          {
+            "id": "west-ESP-562b7137cc049630c211",
+            "name": "Tropezón",
+            "rating": 1405,
+            "ratingSource": "V9"
+          }
+        ]
+      },
+      "ESP.5.4": {
+        "territory": "Basque Country",
+        "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Tercera_Federaci%C3%B3n",
+        "clubs": [
+          {
+            "id": "4a51ee278cd25d99acf7",
+            "name": "Beasain",
+            "rating": 1441,
+            "ratingSource": "V8"
+          },
+          {
+            "id": "west-ESP-910ff81c08d4ca8ca549",
+            "name": "Leioa",
+            "rating": 1420,
+            "ratingSource": "V9"
+          }
+        ]
+      },
+      "ESP.5.5": {
+        "territory": "Catalonia",
+        "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Tercera_Federaci%C3%B3n",
+        "clubs": [
+          {
+            "id": "west-ESP-02512767dfdce6a0a550",
+            "name": "Badalona",
+            "rating": 1420,
+            "ratingSource": "V9"
+          },
+          {
+            "id": "west-ESP-6f007d76209dc4f52a47",
+            "name": "Cornellà",
+            "rating": 1405,
+            "ratingSource": "V9"
+          }
+        ]
+      },
+      "ESP.5.6": {
+        "territory": "Valencian Community",
+        "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Tercera_Federaci%C3%B3n",
+        "clubs": [
+          {
+            "id": "b1ef820ee8b226899e8f",
+            "name": "Torrent",
+            "rating": 1450,
+            "ratingSource": "V8"
+          },
+          {
+            "id": "west-ESP-dd658f8722d1221fbead",
+            "name": "Atlético Saguntino",
+            "rating": 1420,
+            "ratingSource": "V9"
+          }
+        ]
+      },
+      "ESP.5.7": {
+        "territory": "Madrid",
+        "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Tercera_Federaci%C3%B3n",
+        "clubs": [
+          {
+            "id": "bec4b23abb0166a86b8b",
+            "name": "Fuenlabrada",
+            "rating": 1453,
+            "ratingSource": "V8"
+          },
+          {
+            "id": "west-ESP-51ed8a1338145b386013",
+            "name": "Móstoles URJC",
+            "rating": 1369,
+            "ratingSource": "V9"
+          }
+        ]
+      },
+      "ESP.5.8": {
+        "territory": "Castilla y León",
+        "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Tercera_Federaci%C3%B3n",
+        "clubs": [
+          {
+            "id": "west-ESP-abb464a38eefb79171e8",
+            "name": "Guijuelo",
+            "rating": 1420,
+            "ratingSource": "V9"
+          },
+          {
+            "id": "west-ESP-4c0d0528bddd8843d80e",
+            "name": "Arandina",
+            "rating": 1333,
+            "ratingSource": "V9"
+          }
+        ]
+      },
+      "ESP.5.9": {
+        "territory": "Eastern Andalusia / Melilla",
+        "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Tercera_Federaci%C3%B3n",
+        "clubs": [
+          {
+            "id": "ab34460b73c456e26d29",
+            "name": "Melilla",
+            "rating": 1439,
+            "ratingSource": "V8"
+          },
+          {
+            "id": "west-ESP-51a47ad1ed780b029799",
+            "name": "Atlético Mancha Real",
+            "rating": 1308,
+            "ratingSource": "V9"
+          }
+        ]
+      },
+      "ESP.5.10": {
+        "territory": "Western Andalusia / Ceuta",
+        "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Tercera_Federaci%C3%B3n",
+        "clubs": [
+          {
+            "id": "west-ESP-c5ce3db4b3977c3fa9e4",
+            "name": "Linense",
+            "rating": 1372,
+            "ratingSource": "V9"
+          },
+          {
+            "id": "9e62c1e68e7c269aea92",
+            "name": "Xerez Deportivo",
+            "rating": 1441,
+            "ratingSource": "V8"
+          }
+        ]
+      },
+      "ESP.5.11": {
+        "territory": "Balearic Islands",
+        "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Tercera_Federaci%C3%B3n",
+        "clubs": [
+          {
+            "id": "4096618260b793d8f39b",
+            "name": "Andratx",
+            "rating": 1460,
+            "ratingSource": "V8"
+          },
+          {
+            "id": "west-ESP-725178fb812dd410f18d",
+            "name": "Formentera",
+            "rating": 1376,
+            "ratingSource": "V9"
+          }
+        ]
+      },
+      "ESP.5.12": {
+        "territory": "Canary Islands",
+        "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Tercera_Federaci%C3%B3n",
+        "clubs": [
+          {
+            "id": "west-ESP-37d7e55d32aef258f9df",
+            "name": "Mensajero",
+            "rating": 1399,
+            "ratingSource": "V9"
+          },
+          {
+            "id": "west-ESP-7687819040dba9114350",
+            "name": "Lanzarote",
+            "rating": 1354,
+            "ratingSource": "V9"
+          }
+        ]
+      },
+      "ESP.5.13": {
+        "territory": "Murcia",
+        "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Tercera_Federaci%C3%B3n",
+        "clubs": [
+          {
+            "id": "west-ESP-42bc4eeff2bab262ccfe",
+            "name": "Mazarrón",
+            "rating": 1385,
+            "ratingSource": "V9"
+          },
+          {
+            "id": "west-ESP-0a7ede2a17c59907d15b",
+            "name": "Olímpico Totana",
+            "rating": 1394,
+            "ratingSource": "V9"
+          }
+        ]
+      },
+      "ESP.5.14": {
+        "territory": "Extremadura",
+        "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Tercera_Federaci%C3%B3n",
+        "clubs": [
+          {
+            "id": "west-ESP-0f33511b567df79523e1",
+            "name": "Villanovense",
+            "rating": 1361,
+            "ratingSource": "V9"
+          },
+          {
+            "id": "west-ESP-b75de94b1443a02d926c",
+            "name": "Montijo",
+            "rating": 1354,
+            "ratingSource": "V9"
+          }
+        ]
+      },
+      "ESP.5.15": {
+        "territory": "Navarre",
+        "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Tercera_Federaci%C3%B3n",
+        "clubs": [
+          {
+            "id": "west-ESP-9157e77e81d7a9a66447",
+            "name": "Izarra",
+            "rating": 1405,
+            "ratingSource": "V9"
+          },
+          {
+            "id": "cb1b013dac9fe7c16026",
+            "name": "Mutilvera",
+            "rating": 1169,
+            "ratingSource": "V8"
+          }
+        ]
+      },
+      "ESP.5.16": {
+        "territory": "La Rioja",
+        "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Tercera_Federaci%C3%B3n",
+        "clubs": [
+          {
+            "id": "west-ESP-37fffafd035949153780",
+            "name": "Calahorra",
+            "rating": 1394,
+            "ratingSource": "V9"
+          },
+          {
+            "id": "west-ESP-db882b260c52ef4ff7a5",
+            "name": "Haro",
+            "rating": 1369,
+            "ratingSource": "V9"
+          }
+        ]
+      },
+      "ESP.5.17": {
+        "territory": "Aragón",
+        "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Tercera_Federaci%C3%B3n",
+        "clubs": [
+          {
+            "id": "8bfaa364d911d2b6973c",
+            "name": "Ejea",
+            "rating": 1414,
+            "ratingSource": "V8"
+          },
+          {
+            "id": "west-ESP-dd179dd8925b7b25ffe1",
+            "name": "Atlético Monzón",
+            "rating": 1405,
+            "ratingSource": "V9"
+          }
+        ]
+      },
+      "ESP.5.18": {
+        "territory": "Castilla-La Mancha",
+        "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Tercera_Federaci%C3%B3n",
+        "clubs": [
+          {
+            "id": "west-ESP-c76437ac8048bb430983",
+            "name": "Toledo",
+            "rating": 1405,
+            "ratingSource": "V9"
+          },
+          {
+            "id": "495d6dd342cb22b9b2ad",
+            "name": "Socuéllamos",
+            "rating": 1436,
+            "ratingSource": "V8"
+          }
+        ]
+      }
+    }
+  }
+}

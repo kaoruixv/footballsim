@@ -164,6 +164,29 @@ try {
         if(expected!==undefined)assert.equal(art.length,expected,'Unexpected number of group marks')
         assert.equal(new Set(art.map(img=>img.src)).size,art.length,'Group artwork must not duplicate shared assets')
       }
+      await search.fill('Landespokale')
+      const landespokale=p.locator('#competitions-GER').getByRole('group',{name:'Landespokale',exact:true})
+      const stateRows=landespokale.locator('[data-competition]')
+      await stateRows.first().waitFor()
+      const stateIds=await stateRows.evaluateAll(rows=>rows.map(el=>el.dataset.competition))
+      assert(stateIds.length>1&&stateIds.every(id=>id.startsWith('GER.StateCups.')))
+      assert(stateIds.includes('GER.StateCups.NDS'),'Niedersachsen amateur cup belongs in the bundle')
+      if(date==='2026-07-01')assert.equal(stateIds.length,21)
+      await checkGroupArt(landespokale,1)
+      await hit(landespokale.getByRole('button',{name:'Add all Landespokale cups'}))
+      await count(stateIds.length)
+      await hit(landespokale.getByRole('button',{name:'Remove all Landespokale cups'}))
+      await count(0)
+      await search.fill('CZE.3')
+      const third=p.locator('#competitions-CZE').getByRole('group',{name:'3. liga (ČFL / MSFL)',exact:true})
+      await third.waitFor()
+      assert.equal(await third.locator('[data-competition]').count(),3)
+      if(date==='2026-07-01'){
+        await search.fill('CZE.4')
+        const fourth=p.locator('#competitions-CZE').getByRole('group',{name:'4. liga (Divize)',exact:true})
+        await fourth.waitFor()
+        assert.equal(await fourth.locator('[data-competition]').count(),6)
+      }
       await search.fill('Regionalliga')
       await checkGroupArt(p.locator('#competitions-GER').getByRole('group',{name:'Regionalliga',exact:true}),4)
       if(date==='2026-01-01'){
@@ -211,7 +234,7 @@ try {
       await p.getByText('League presets (1)',{exact:true}).waitFor()
       await p.reload()
       const other=date==='2026-07-01'?'2026-01-01':'2026-07-01'
-      const loaded=anchor=>p.getByText(anchor==='2026-01-01'?'570 of 570 competitions':'490 of 490 competitions',{exact:true}).waitFor()
+      const loaded=anchor=>p.getByText(anchor==='2026-01-01'?'670 of 670 competitions':'614 of 614 competitions',{exact:true}).waitFor()
       await pickDate(other)
       await loaded(other)
       await p.getByText('League presets (0)',{exact:true}).waitFor()

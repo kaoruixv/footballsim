@@ -22,6 +22,9 @@ assert.equal(scope(['src/club/database.ts']).mode,'full','Shared release data lo
 const caf=scope(['src/engine/club/cafSuperCups.ts']);
 for(const id of ['club-domestic-caf','caf-national-160','caf-july-archives-160','caf-angola-cup-160','caf-morocco-cup-160','caf-nigeria-prior-160','caf-rsa-opening-160','caf-tanzania-cup-160','caf-tunisia-cup-160','club-continental','continental-access','r5-real-rollover','league-engine'])assert(caf.checks.includes(id),id);
 assert(!caf.checks.includes('club-domestic-nz'));
+const americas=scope(['src/engine/club/americasArgBra161.ts']);
+assert.equal(americas.mode,'impact');
+for(const id of ['club-americas-161','club-domestic-south','club-domestic-expansion','club-domestic-mexico-profile','continental-access'])assert(americas.checks.includes(id),id);
 const art=scope(['club-data/c0-18/crests/example.png','src/data/competitionLogos.json']);
 assert(art.checks.includes('club-artwork')&&art.checks.includes('club-artwork-caf'));
 assert.deepEqual(scope(['scripts/globalClubIntegration.mjs']).checks.filter(id=>!coreChecks.includes(id)),['global-club-integration','continental-fifa-integration']);

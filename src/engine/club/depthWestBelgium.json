@@ -1,0 +1,815 @@
+{
+  "2026-01-01": {
+    "BEL.3.ffa": {
+      "code": "BEL.3.ffa",
+      "title": "Nationale 1 – FFA",
+      "associationName": "Belgium",
+      "season": "2025-26",
+      "tier": 3,
+      "clubs": [
+        {
+          "id": "west-BEL-815ec8597a0e93523276",
+          "name": "Crossing Schaerbeek",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-a225026492dbff9e2347",
+          "name": "Habay-la-Neuve",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-38be81d975bf9315eb26",
+          "name": "Meux",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-3a6a145ce98a54bcf6cb",
+          "name": "Mons",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-f1baecbc79e52d205427",
+          "name": "Rochefort",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-fc5d038f25b8f08d434b",
+          "name": "SL16 FC",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-1aaba3c5ce766d02a739",
+          "name": "Stockay",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-65264f525f489fc6ff3a",
+          "name": "Tubize-Braine",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-557bdb9a8f170f2f9278",
+          "name": "Union Namur",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-6606b0a0bf5f6d742425",
+          "name": "Union SG B",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-591bcdc78b0ce2cebb09",
+          "name": "Virton",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-d51d8b0d32cce11e5e4c",
+          "name": "Zébra Élites",
+          "association": "BEL"
+        }
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/2025%E2%80%9326_Belgian_National_Division_1",
+        "https://www.voetbalinbelgie.be/downloads/2025-2026-URBSFA_Reglement_Livre_A_ACFF.pdf#page=61",
+        "https://www.ffa.be/nouvelles/le-calendrier-de-la-d1-acff-2025-2026-est-disponible"
+      ],
+      "results": [],
+      "rule": {
+        "calendar": "winter",
+        "size": 12,
+        "legs": 2,
+        "order": [
+          "won",
+          "gd",
+          "gf",
+          "awayWins",
+          "awayGoals"
+        ],
+        "provisional": true,
+        "split": {
+          "sizes": [
+            6,
+            6
+          ],
+          "legs": 2,
+          "carry": "half"
+        },
+        "opens": "08-23",
+        "closes": "05-10",
+        "phaseWinsOnly": true,
+        "splitOn": "02-15"
+      },
+      "note": "Reviewed dated-identity membership; retrospective schedule projection only, no unknown historical results. Professional promotion and regional feeder movement conditional on season-specific licences and admission, not automatic; 2026/27 FFA size transition held when not supported by explicit admissions."
+    },
+    "BEL.3.vv": {
+      "code": "BEL.3.vv",
+      "title": "Nationale 1 – VV",
+      "associationName": "Belgium",
+      "season": "2025-26",
+      "tier": 3,
+      "clubs": [
+        {
+          "id": "west-BEL-7a5cd9c231ff6962ce82",
+          "name": "Belisia",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-0784eb265f48e2fbb771",
+          "name": "Dessel",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-0fa3f2a215b07ee98277",
+          "name": "Diegem",
+          "association": "BEL"
+        },
+        {
+          "id": "e57146033ec686de022d",
+          "name": "Hasselt",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-30bcec76013d1f67000b",
+          "name": "Hoogstraten",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-0be953e84db10cd8e3fc",
+          "name": "Houtvenne",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-93e914a87d4bc59777b1",
+          "name": "Jong Cercle",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-f8333deeb34b6f7c406f",
+          "name": "Knokke",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-37768d84cf9471316bfc",
+          "name": "Lyra-Lierse",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-3ef9ca6a00751b223abd",
+          "name": "Merelbeke",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-590a225b54d6928c9a85",
+          "name": "Ninove",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-8b239271c69804096802",
+          "name": "OH Leuven U-23",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-35b91120290bc891d634",
+          "name": "Roeselare",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-acbfd278c9d9c8846a2c",
+          "name": "Thes",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-756f23637dc8cb13b13e",
+          "name": "Tienen",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-59c71a769ed5d8ad85e2",
+          "name": "Zelzate",
+          "association": "BEL"
+        }
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/2025%E2%80%9326_Belgian_National_Division_1",
+        "https://www.voetbalinbelgie.be/downloads/2025-2026-KBVB_bondsreglement_Boek_V_voetbalvlaanderen.pdf#page=73",
+        "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/docs/pdf/reglement/bondsreglement_reglement_federal/KBVB_bondsreglement_Boek_V_voetbalvlaanderen.pdf#page=74"
+      ],
+      "results": [],
+      "rule": {
+        "calendar": "winter",
+        "size": 16,
+        "legs": 2,
+        "order": [
+          "won",
+          "gd",
+          "gf",
+          "awayWins",
+          "awayGoals"
+        ],
+        "provisional": true,
+        "opens": "08-23",
+        "closes": "04-26"
+      },
+      "note": "Reviewed dated-identity membership; retrospective schedule projection only, no unknown historical results. Professional promotion and regional feeder movement conditional on season-specific licences and admission, not automatic; 2026/27 FFA size transition held when not supported by explicit admissions."
+    },
+    "BEL.4.ffa": {
+      "code": "BEL.4.ffa",
+      "title": "D2 FFA – regional candidates",
+      "associationName": "Belgium",
+      "season": "2025-26",
+      "tier": 4,
+      "clubs": [
+        {
+          "id": "west-BEL-f30040c6d305747dde46",
+          "name": "Tournai",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-7f4d40dca12e6136b43c",
+          "name": "Verviers",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-78168c10692cb563ea96",
+          "name": "La Calamine",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-c16567a32c529e3c82ba",
+          "name": "Flénu",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-4506d1a312b6ef207ace",
+          "name": "Onhaye",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-5abd46f2f0feaaf3c8cc",
+          "name": "Braine",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-c027b26699f83c977227",
+          "name": "Ganshoren",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-94d0e1eae8b1adc6c5de",
+          "name": "Jette",
+          "association": "BEL"
+        }
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/2025%E2%80%9326_Belgian_Division_2",
+        "https://www.voetbalinbelgie.be/downloads/2025-2026-URBSFA_Reglement_Livre_A_ACFF.pdf#page=61"
+      ],
+      "results": [],
+      "rule": {
+        "calendar": "winter",
+        "size": 8,
+        "feederOnly": true,
+        "feederTarget": "BEL.3.ffa",
+        "provisional": true,
+        "opens": "08-23",
+        "closes": "04-26"
+      },
+      "note": "Membership-supported senior applicants from the matching D2 regional field; database-only candidate subset, not a full competition or evidence of a destination licence. Admission requires a season-specific licence/confirmation. No fixtures, scores or title assumed. Retain stable IDs/ratings in reciprocal rollover."
+    },
+    "BEL.4.vv-a": {
+      "code": "BEL.4.vv-a",
+      "title": "Division 2 VV A – regional candidates",
+      "associationName": "Belgium",
+      "season": "2025-26",
+      "tier": 4,
+      "clubs": [
+        {
+          "id": "west-BEL-025c2aea7cc53919af83",
+          "name": "Diksmuide-Oostende",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-d4ef87b772cf075e8fc9",
+          "name": "Harelbeke",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-fc5d0f6fa3ab47953bed",
+          "name": "Mandel United",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-a4688d79ba3347b8989e",
+          "name": "Oudenaarde",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-ef9a0eb3716d149c98c7",
+          "name": "Racing Gent",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-11520aa3eaa6d14012f4",
+          "name": "Torhout",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-ca6f994e66904cf1ee4c",
+          "name": "Hamme",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-52de95dc8b659d2fcf1e",
+          "name": "Wetteren",
+          "association": "BEL"
+        }
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/2025%E2%80%9326_Belgian_Division_2",
+        "https://voetbalvlaanderensupport.zendesk.com/hc/nl/articles/31233699931165-Hoe-vraag-ik-een-licentie-aan-voor-1e-2e-of-3e-afdeling-VV"
+      ],
+      "results": [],
+      "rule": {
+        "calendar": "winter",
+        "size": 8,
+        "feederOnly": true,
+        "feederTarget": "BEL.3.vv",
+        "provisional": true,
+        "opens": "08-23",
+        "closes": "04-26"
+      },
+      "note": "Membership-supported senior applicants from the matching D2 regional field; database-only candidate subset, not a full competition or evidence of a destination licence. Admission requires a season-specific licence/confirmation. No fixtures, scores or title assumed. Retain stable IDs/ratings in reciprocal rollover."
+    },
+    "BEL.4.vv-b": {
+      "code": "BEL.4.vv-b",
+      "title": "Division 2 VV B – regional candidates",
+      "associationName": "Belgium",
+      "season": "2025-26",
+      "tier": 4,
+      "clubs": [
+        {
+          "id": "west-BEL-f8465e3e8a7ab94ae1d1",
+          "name": "Rupel Boom",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-350651ee0c73d96e5638",
+          "name": "Racing Mechelen",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-646642ce6b859e7d4079",
+          "name": "Heist",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-4d37d7c9e4eb666163c2",
+          "name": "Cappellen",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-2dabefb1b29b26b9e9a2",
+          "name": "Berchem",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-662d494b5faa670d72bf",
+          "name": "Tongeren",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-8c83612efb0504f89c18",
+          "name": "Bocholt",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-a9549dda7e6e8d54157b",
+          "name": "Wellen",
+          "association": "BEL"
+        }
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/2025%E2%80%9326_Belgian_Division_2",
+        "https://voetbalvlaanderensupport.zendesk.com/hc/nl/articles/31233699931165-Hoe-vraag-ik-een-licentie-aan-voor-1e-2e-of-3e-afdeling-VV"
+      ],
+      "results": [],
+      "rule": {
+        "calendar": "winter",
+        "size": 8,
+        "feederOnly": true,
+        "feederTarget": "BEL.3.vv",
+        "provisional": true,
+        "opens": "08-23",
+        "closes": "04-26"
+      },
+      "note": "Membership-supported senior applicants from the matching D2 regional field; database-only candidate subset, not a full competition or evidence of a destination licence. Admission requires a season-specific licence/confirmation. No fixtures, scores or title assumed. Retain stable IDs/ratings in reciprocal rollover."
+    }
+  },
+  "2026-07-01": {
+    "BEL.3.ffa": {
+      "code": "BEL.3.ffa",
+      "title": "Nationale 1 – FFA",
+      "associationName": "Belgium",
+      "season": "2026-27",
+      "tier": 3,
+      "clubs": [
+        {
+          "id": "west-BEL-c16567a32c529e3c82ba",
+          "name": "Flénu",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-a225026492dbff9e2347",
+          "name": "Habay-la-Neuve",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-38be81d975bf9315eb26",
+          "name": "Meux",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-3a6a145ce98a54bcf6cb",
+          "name": "Mons",
+          "association": "BEL"
+        },
+        {
+          "id": "3d4676f2272e12509cc4",
+          "name": "Olympic Charleroi",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-4506d1a312b6ef207ace",
+          "name": "Onhaye",
+          "association": "BEL"
+        },
+        {
+          "id": "a0a690a0d4ba85aa53cb",
+          "name": "RWDM Brussels",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-f1baecbc79e52d205427",
+          "name": "Rochefort",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-fc5d038f25b8f08d434b",
+          "name": "SL16 FC",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-65264f525f489fc6ff3a",
+          "name": "Tubize-Braine",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-6606b0a0bf5f6d742425",
+          "name": "Union SG B",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-d51d8b0d32cce11e5e4c",
+          "name": "Zébra Élites",
+          "association": "BEL"
+        }
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Belgian_Division_1",
+        "https://www.voetbalinbelgie.be/downloads/2025-2026-URBSFA_Reglement_Livre_A_ACFF.pdf#page=61",
+        "https://www.ffa.be/nouvelles/les-calendriers-d1-d2-et-d3-ffa-2026-2027-sont-disponibles",
+        "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/docs/pdf/reglement/bondsreglement_reglement_federal/URBSFA_Reglement_Livre_A_FFA.pdf?v=290726#page=61"
+      ],
+      "results": [],
+      "rule": {
+        "calendar": "winter",
+        "size": 12,
+        "legs": 2,
+        "order": [
+          "won",
+          "gd",
+          "gf",
+          "awayWins",
+          "awayGoals"
+        ],
+        "provisional": true,
+        "split": {
+          "sizes": [
+            6,
+            6
+          ],
+          "legs": 2,
+          "carry": "half"
+        },
+        "opens": "08-23",
+        "closes": "05-10",
+        "phaseWinsOnly": true,
+        "splitOn": "02-14"
+      },
+      "note": "Reviewed dated-identity membership; retrospective schedule projection only, no unknown historical results. Professional promotion and regional feeder movement conditional on season-specific licences and admission, not automatic; 2026/27 FFA size transition held when not supported by explicit admissions."
+    },
+    "BEL.3.vv": {
+      "code": "BEL.3.vv",
+      "title": "Nationale 1 – VV",
+      "associationName": "Belgium",
+      "season": "2026-27",
+      "tier": 3,
+      "clubs": [
+        {
+          "id": "west-BEL-7a5cd9c231ff6962ce82",
+          "name": "Belisia",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-0784eb265f48e2fbb771",
+          "name": "Dessel",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-d4ef87b772cf075e8fc9",
+          "name": "Harelbeke",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-646642ce6b859e7d4079",
+          "name": "Heist",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-30bcec76013d1f67000b",
+          "name": "Hoogstraten",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-0be953e84db10cd8e3fc",
+          "name": "Houtvenne",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-93e914a87d4bc59777b1",
+          "name": "Jong Cercle",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-f8333deeb34b6f7c406f",
+          "name": "Knokke",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-37768d84cf9471316bfc",
+          "name": "Lyra-Lierse",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-fc5d0f6fa3ab47953bed",
+          "name": "Mandel United",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-3ef9ca6a00751b223abd",
+          "name": "Merelbeke",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-8b239271c69804096802",
+          "name": "OH Leuven U-23",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-35b91120290bc891d634",
+          "name": "Roeselare",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-acbfd278c9d9c8846a2c",
+          "name": "Thes",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-756f23637dc8cb13b13e",
+          "name": "Tienen",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-59c71a769ed5d8ad85e2",
+          "name": "Zelzate",
+          "association": "BEL"
+        }
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Belgian_Division_1",
+        "https://www.voetbalinbelgie.be/downloads/2025-2026-KBVB_bondsreglement_Boek_V_voetbalvlaanderen.pdf#page=73",
+        "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/docs/pdf/reglement/bondsreglement_reglement_federal/KBVB_bondsreglement_Boek_V_voetbalvlaanderen.pdf#page=74"
+      ],
+      "results": [],
+      "rule": {
+        "calendar": "winter",
+        "size": 16,
+        "legs": 2,
+        "order": [
+          "won",
+          "gd",
+          "gf",
+          "awayWins",
+          "awayGoals"
+        ],
+        "provisional": true,
+        "opens": "08-23",
+        "closes": "04-26"
+      },
+      "note": "Reviewed dated-identity membership; retrospective schedule projection only, no unknown historical results. Professional promotion and regional feeder movement conditional on season-specific licences and admission, not automatic; 2026/27 FFA size transition held when not supported by explicit admissions."
+    },
+    "BEL.4.ffa": {
+      "code": "BEL.4.ffa",
+      "title": "D2 FFA – regional candidates",
+      "associationName": "Belgium",
+      "season": "2026-27",
+      "tier": 4,
+      "clubs": [
+        {
+          "id": "west-BEL-815ec8597a0e93523276",
+          "name": "Crossing Schaerbeek",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-557bdb9a8f170f2f9278",
+          "name": "Union Namur",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-7f4d40dca12e6136b43c",
+          "name": "Verviers",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-13e37bd14cb52f716a75",
+          "name": "Stade Mouscronnois",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-78168c10692cb563ea96",
+          "name": "La Calamine",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-1aaba3c5ce766d02a739",
+          "name": "Stockay",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-5abd46f2f0feaaf3c8cc",
+          "name": "Braine",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-94d0e1eae8b1adc6c5de",
+          "name": "Jette",
+          "association": "BEL"
+        }
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Belgian_Division_2",
+        "https://www.ffa.be/nouvelles/les-calendriers-d1-d2-et-d3-ffa-2026-2027-sont-disponibles"
+      ],
+      "results": [],
+      "rule": {
+        "calendar": "winter",
+        "size": 8,
+        "feederOnly": true,
+        "feederTarget": "BEL.3.ffa",
+        "provisional": true,
+        "opens": "08-23",
+        "closes": "04-26"
+      },
+      "note": "Membership-supported senior applicants from the matching D2 regional field; database-only candidate subset, not a full competition or evidence of a destination licence. Admission requires a season-specific licence/confirmation. No fixtures, scores or title assumed. Retain stable IDs/ratings in reciprocal rollover."
+    },
+    "BEL.4.vv-a": {
+      "code": "BEL.4.vv-a",
+      "title": "Division 2 VV A – regional candidates",
+      "associationName": "Belgium",
+      "season": "2026-27",
+      "tier": 4,
+      "clubs": [
+        {
+          "id": "west-BEL-025c2aea7cc53919af83",
+          "name": "Diksmuide-Oostende",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-dd44c513a0659f55123b",
+          "name": "Eendracht Aalst Lede",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-590a225b54d6928c9a85",
+          "name": "Ninove",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-a4688d79ba3347b8989e",
+          "name": "Oudenaarde",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-ef9a0eb3716d149c98c7",
+          "name": "Racing Gent",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-11520aa3eaa6d14012f4",
+          "name": "Torhout",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-ca6f994e66904cf1ee4c",
+          "name": "Hamme",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-52de95dc8b659d2fcf1e",
+          "name": "Wetteren",
+          "association": "BEL"
+        }
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Belgian_Division_2",
+        "https://voetbalvlaanderensupport.zendesk.com/hc/nl/articles/31233699931165-Hoe-vraag-ik-een-licentie-aan-voor-1e-2e-of-3e-afdeling-VV"
+      ],
+      "results": [],
+      "rule": {
+        "calendar": "winter",
+        "size": 8,
+        "feederOnly": true,
+        "feederTarget": "BEL.3.vv",
+        "provisional": true,
+        "opens": "08-23",
+        "closes": "04-26"
+      },
+      "note": "Membership-supported senior applicants from the matching D2 regional field; database-only candidate subset, not a full competition or evidence of a destination licence. Admission requires a season-specific licence/confirmation. No fixtures, scores or title assumed. Retain stable IDs/ratings in reciprocal rollover."
+    },
+    "BEL.4.vv-b": {
+      "code": "BEL.4.vv-b",
+      "title": "Division 2 VV B – regional candidates",
+      "associationName": "Belgium",
+      "season": "2026-27",
+      "tier": 4,
+      "clubs": [
+        {
+          "id": "west-BEL-f8465e3e8a7ab94ae1d1",
+          "name": "Rupel Boom",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-350651ee0c73d96e5638",
+          "name": "Racing Mechelen",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-4d37d7c9e4eb666163c2",
+          "name": "Cappellen",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-662d494b5faa670d72bf",
+          "name": "Tongeren",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-0fa3f2a215b07ee98277",
+          "name": "Diegem",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-8c83612efb0504f89c18",
+          "name": "Bocholt",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-ba91c256ddc9ab5df1d6",
+          "name": "Overijse",
+          "association": "BEL"
+        },
+        {
+          "id": "west-BEL-a9549dda7e6e8d54157b",
+          "name": "Wellen",
+          "association": "BEL"
+        }
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Belgian_Division_2",
+        "https://voetbalvlaanderensupport.zendesk.com/hc/nl/articles/31233699931165-Hoe-vraag-ik-een-licentie-aan-voor-1e-2e-of-3e-afdeling-VV"
+      ],
+      "results": [],
+      "rule": {
+        "calendar": "winter",
+        "size": 8,
+        "feederOnly": true,
+        "feederTarget": "BEL.3.vv",
+        "provisional": true,
+        "opens": "08-23",
+        "closes": "04-26"
+      },
+      "note": "Membership-supported senior applicants from the matching D2 regional field; database-only candidate subset, not a full competition or evidence of a destination licence. Admission requires a season-specific licence/confirmation. No fixtures, scores or title assumed. Retain stable IDs/ratings in reciprocal rollover."
+    }
+  }
+}

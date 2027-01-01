@@ -1,0 +1,178 @@
+{
+  "code": "BRA.4",
+  "title": "Série D – representative feeder pool",
+  "associationName": "Brazil",
+  "season": "2026",
+  "tier": 4,
+  "rule": {
+    "calendar": "summer",
+    "feederOnly": true,
+    "opens": "04-05",
+    "closes": "09-13",
+    "promotion": {
+      "to": "BRA.3",
+      "automatic": 6,
+      "expansion": 4
+    },
+    "provisional": true
+  },
+  "clubs": [
+    {
+      "id": "ff14ef5ab7d2b2776339",
+      "name": "CSA (AL)",
+      "association": "BRA"
+    },
+    {
+      "id": "8bb7ae2a105b79ad05d5",
+      "name": "ABC (RN)",
+      "association": "BRA"
+    },
+    {
+      "id": "3719b1dfdeca5d19a9e0",
+      "name": "Retrô (PE)",
+      "association": "BRA"
+    },
+    {
+      "id": "7d97ebab6b203242f878",
+      "name": "Tombense (MG)",
+      "association": "BRA"
+    },
+    {
+      "id": "12b15c2bc723a05c320d",
+      "name": "Sampaio Corrêa (MA)",
+      "association": "BRA"
+    },
+    {
+      "id": "08b15e8e441acc8f48ef",
+      "name": "Joinville (SC)",
+      "association": "BRA"
+    },
+    {
+      "id": "8aee3a0f5a2c8534ea92",
+      "name": "Portuguesa (SP)",
+      "association": "BRA"
+    },
+    {
+      "id": "380342b85c7554abba82",
+      "name": "América de Natal (RN)",
+      "association": "BRA"
+    },
+    {
+      "id": "f3f9b53cf3d84783d369",
+      "name": "Brasiliense (DF)",
+      "association": "BRA"
+    },
+    {
+      "id": "53d066c3d2a4345cdf7b",
+      "name": "Gama (DF)",
+      "association": "BRA"
+    },
+    {
+      "id": "5c3ec30db35aa749020e",
+      "name": "Brasil de Pelotas (RS)",
+      "association": "BRA"
+    },
+    {
+      "id": "aacce7089946ad179383",
+      "name": "Ferroviário (CE)",
+      "association": "BRA"
+    },
+    {
+      "id": "ac27dc89054ae25e69bf",
+      "name": "Luverdense (MT)",
+      "association": "BRA"
+    },
+    {
+      "id": "2a69c93887f149ff6255",
+      "name": "Aparecidense (GO)",
+      "association": "BRA"
+    },
+    {
+      "id": "350a9ea5cd067db4bcc9",
+      "name": "ASA (AL)",
+      "association": "BRA"
+    },
+    {
+      "id": "64883549bddebd050f7c",
+      "name": "Nacional (AM)",
+      "association": "BRA"
+    },
+    {
+      "id": "2433df65417dd1a997d5",
+      "name": "Manaus (AM)",
+      "association": "BRA"
+    },
+    {
+      "id": "59f7cffd93355fb9b578",
+      "name": "Porto Velho (RO)",
+      "association": "BRA"
+    },
+    {
+      "id": "51b20c07affccd03a21d",
+      "name": "Humaitá (AC)",
+      "association": "BRA"
+    },
+    {
+      "id": "c4b207b4d013240fe76f",
+      "name": "Ceilândia (DF)",
+      "association": "BRA"
+    },
+    {
+      "id": "f319720d3e783a1f34dd",
+      "name": "Mixto (MT)",
+      "association": "BRA"
+    },
+    {
+      "id": "4f891d3a391f9f24902e",
+      "name": "Tuna Luso (PA)",
+      "association": "BRA"
+    },
+    {
+      "id": "6379e4aa171fc10da6fb",
+      "name": "Imperatriz (MA)",
+      "association": "BRA"
+    },
+    {
+      "id": "605b411741bcd3e32168",
+      "name": "Moto Club (MA)",
+      "association": "BRA"
+    },
+    {
+      "id": "baa97421e3dc6cf154f8",
+      "name": "Altos (PI)",
+      "association": "BRA"
+    },
+    {
+      "id": "309062d592813f8c906d",
+      "name": "Treze (PB)",
+      "association": "BRA"
+    },
+    {
+      "id": "499fca6c30ae32fce693",
+      "name": "Uberlândia (MG)",
+      "association": "BRA"
+    },
+    {
+      "id": "0ac4880c921b6ca587f1",
+      "name": "Rio Branco (ES)",
+      "association": "BRA"
+    },
+    {
+      "id": "003f0370a5ab44e707a9",
+      "name": "America (RJ)",
+      "association": "BRA"
+    },
+    {
+      "id": "e33343e172b61889d579",
+      "name": "XV de Piracicaba (SP)",
+      "association": "BRA"
+    }
+  ],
+  "sources": [
+    "https://ge.globo.com/pi/futebol/noticia/2025/12/29/brasileirao-veja-os-156-clubes-das-series-a-b-c-e-d-em-2026.ghtml",
+    "https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro-serie-d/a/cbf-divulga-grupos-da-serie-d-de-2026",
+    "https://www.cbf.com.br/futebol-brasileiro/noticias/detalhes/supercopa-masculino/serie-c-brusque-guarani-e-floresta-conseguem-as-ultimas-vagas-para-a-segunda-fase",
+    "https://www.cbf.com.br/a-cbf/noticias/informes-cbf/a/cbf-anuncia-novo-calendario-do-futebol-profissional-masculino"
+  ],
+  "note": "Representative seeded candidate pool of 30 verified eligible Série D 2026 clubs, covering all 16 groups; includes all four 2025 Série C relegations and established clubs. Not the full Série D field and not a simulated playoff bracket. Actual opening outcomes are unavailable; do not infer historical awards or 2026 July movements. Future enrolment and licence changes are projected only."
+}

@@ -1,0 +1,438 @@
+{
+  "2026-01-01": {
+    "NED.5.a": {
+      "code": "NED.5.a",
+      "title": "Vierde Divisie — feeder pool A",
+      "associationName": "Netherlands",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 6,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "NED.4.a",
+        "provisional": true,
+        "opens": "08-15"
+      },
+      "clubs": [
+        {
+          "id": "west-NED-b18f11264f60feb4aadb",
+          "name": "HVV Hollandia",
+          "association": "NED"
+        },
+        {
+          "id": "west-NED-8369350daa1d30f9aa05",
+          "name": "RKVV DEM",
+          "association": "NED"
+        },
+        {
+          "id": "west-NED-e76fa0c20a79f646b8a7",
+          "name": "SJC",
+          "association": "NED"
+        },
+        {
+          "id": "west-NED-ee54ae5b627ca9430ae1",
+          "name": "Ter Leede",
+          "association": "NED"
+        },
+        {
+          "id": "west-NED-98f5bc8d855528edc39f",
+          "name": "VPV Purmersteijn",
+          "association": "NED"
+        },
+        {
+          "id": "west-NED-ba177365c954dffdf3a9",
+          "name": "SV Kampong",
+          "association": "NED"
+        }
+      ],
+      "sources": [
+        "https://www.knvb.nl/downloads/bestand/29519/indelingen-2e-3e-4e-divisie-2025-26#page=2",
+        "https://www.knvb.nl/downloads/sites/bestand/knvb/28849/pd-regeling-landelijk-mannen-2025-26#page=7",
+        "https://www.knvb.nl/downloads/bestand/30209/knvbpdregelingenmannenlandelijkseizoen202627"
+      ],
+      "note": "Six established senior clubs from the verified actual Vierde Divisie group. Projected seeded champion and distinct replacement period candidates; no full feeder table, historical results or guarantees of future administrative admission. Relegated clubs recycle in this feeder pool. July membership retrospective to July 1."
+    },
+    "NED.5.b": {
+      "code": "NED.5.b",
+      "title": "Vierde Divisie — feeder pool B",
+      "associationName": "Netherlands",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 6,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "NED.4.b",
+        "provisional": true,
+        "opens": "08-15"
+      },
+      "clubs": [
+        {
+          "id": "west-NED-615d514ea27c46854d2b",
+          "name": "HBS",
+          "association": "NED"
+        },
+        {
+          "id": "west-NED-13aa71191083e6069004",
+          "name": "Quick",
+          "association": "NED"
+        },
+        {
+          "id": "west-NED-ff8ed0595a38dba8cc8d",
+          "name": "SC Feyenoord",
+          "association": "NED"
+        },
+        {
+          "id": "west-NED-cf20d304d7db457e98ed",
+          "name": "VOC",
+          "association": "NED"
+        },
+        {
+          "id": "west-NED-b533d11d4d3f27a3d292",
+          "name": "XerxesDZB",
+          "association": "NED"
+        },
+        {
+          "id": "west-NED-62901613e300716ca6a5",
+          "name": "vv Capelle",
+          "association": "NED"
+        }
+      ],
+      "sources": [
+        "https://www.knvb.nl/downloads/bestand/29519/indelingen-2e-3e-4e-divisie-2025-26#page=2",
+        "https://www.knvb.nl/downloads/sites/bestand/knvb/28849/pd-regeling-landelijk-mannen-2025-26#page=7",
+        "https://www.knvb.nl/downloads/bestand/30209/knvbpdregelingenmannenlandelijkseizoen202627"
+      ],
+      "note": "Six established senior clubs from the verified actual Vierde Divisie group. Projected seeded champion and distinct replacement period candidates; no full feeder table, historical results or guarantees of future administrative admission. Relegated clubs recycle in this feeder pool. July membership retrospective to July 1."
+    },
+    "NED.5.c": {
+      "code": "NED.5.c",
+      "title": "Vierde Divisie — feeder pool C",
+      "associationName": "Netherlands",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 6,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "NED.4.b",
+        "provisional": true,
+        "opens": "08-15"
+      },
+      "clubs": [
+        {
+          "id": "west-NED-215e5ebd32a4aa5979f1",
+          "name": "Achilles Veen",
+          "association": "NED"
+        },
+        {
+          "id": "west-NED-2f22b213f39d3e27db66",
+          "name": "EVV",
+          "association": "NED"
+        },
+        {
+          "id": "west-NED-7af725cdcd4db7badb73",
+          "name": "OJC Rosmalen",
+          "association": "NED"
+        },
+        {
+          "id": "west-NED-f5b673879d8001762e58",
+          "name": "SV Venray",
+          "association": "NED"
+        },
+        {
+          "id": "west-NED-513533fc655eead796a9",
+          "name": "VV Baronie",
+          "association": "NED"
+        },
+        {
+          "id": "west-NED-a63e1467d2ce9891bbd4",
+          "name": "VV Dongen",
+          "association": "NED"
+        }
+      ],
+      "sources": [
+        "https://www.knvb.nl/downloads/bestand/29519/indelingen-2e-3e-4e-divisie-2025-26#page=2",
+        "https://www.knvb.nl/downloads/sites/bestand/knvb/28849/pd-regeling-landelijk-mannen-2025-26#page=7",
+        "https://www.knvb.nl/downloads/bestand/30209/knvbpdregelingenmannenlandelijkseizoen202627"
+      ],
+      "note": "Six established senior clubs from the verified actual Vierde Divisie group. Projected seeded champion and distinct replacement period candidates; no full feeder table, historical results or guarantees of future administrative admission. Relegated clubs recycle in this feeder pool. July membership retrospective to July 1."
+    },
+    "NED.5.d": {
+      "code": "NED.5.d",
+      "title": "Vierde Divisie — feeder pool D",
+      "associationName": "Netherlands",
+      "season": "2025-26",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 6,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "NED.4.a",
+        "provisional": true,
+        "opens": "08-15"
+      },
+      "clubs": [
+        {
+          "id": "west-NED-8af5f240514933b8d797",
+          "name": "DETO",
+          "association": "NED"
+        },
+        {
+          "id": "west-NED-ea0013777b68125232a9",
+          "name": "HZVV",
+          "association": "NED"
+        },
+        {
+          "id": "west-NED-46119aa8cbc2a7c034bf",
+          "name": "ONS Sneek",
+          "association": "NED"
+        },
+        {
+          "id": "west-NED-ba67abd8fbb66614506f",
+          "name": "Quick '20",
+          "association": "NED"
+        },
+        {
+          "id": "west-NED-b986d6836b7f4a17d8a9",
+          "name": "SVZW",
+          "association": "NED"
+        },
+        {
+          "id": "west-NED-2520b32cbdb7946196e3",
+          "name": "WHC",
+          "association": "NED"
+        }
+      ],
+      "sources": [
+        "https://www.knvb.nl/downloads/bestand/29519/indelingen-2e-3e-4e-divisie-2025-26#page=2",
+        "https://www.knvb.nl/downloads/sites/bestand/knvb/28849/pd-regeling-landelijk-mannen-2025-26#page=7",
+        "https://www.knvb.nl/downloads/bestand/30209/knvbpdregelingenmannenlandelijkseizoen202627"
+      ],
+      "note": "Six established senior clubs from the verified actual Vierde Divisie group. Projected seeded champion and distinct replacement period candidates; no full feeder table, historical results or guarantees of future administrative admission. Relegated clubs recycle in this feeder pool. July membership retrospective to July 1."
+    }
+  },
+  "2026-07-01": {
+    "NED.5.a": {
+      "code": "NED.5.a",
+      "title": "Vierde Divisie — feeder pool A",
+      "associationName": "Netherlands",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 6,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "NED.4.a",
+        "provisional": true,
+        "opens": "08-15"
+      },
+      "clubs": [
+        {
+          "id": "west-NED-f89d8305964307b6cfe1",
+          "name": "ARC",
+          "association": "NED"
+        },
+        {
+          "id": "west-NED-8369350daa1d30f9aa05",
+          "name": "RKVV DEM",
+          "association": "NED"
+        },
+        {
+          "id": "west-NED-bdf4aac1ae0baa47af77",
+          "name": "HBC",
+          "association": "NED"
+        },
+        {
+          "id": "f1c7f239059ae6d25651",
+          "name": "Huizen",
+          "association": "NED"
+        },
+        {
+          "id": "west-NED-4b578d12ad3931b6781f",
+          "name": "JOS/Watergraafsmeer",
+          "association": "NED"
+        },
+        {
+          "id": "west-NED-e76fa0c20a79f646b8a7",
+          "name": "SJC",
+          "association": "NED"
+        }
+      ],
+      "sources": [
+        "https://www.knvb.nl/downloads/bestand/30115/vierde-divisie-a-2026-2027",
+        "https://www.knvb.nl/downloads/sites/bestand/knvb/28849/pd-regeling-landelijk-mannen-2025-26#page=7",
+        "https://www.knvb.nl/downloads/bestand/30209/knvbpdregelingenmannenlandelijkseizoen202627"
+      ],
+      "note": "Six established senior clubs from the verified actual Vierde Divisie group. Projected seeded champion and distinct replacement period candidates; no full feeder table, historical results or guarantees of future administrative admission. Relegated clubs recycle in this feeder pool. July membership retrospective to July 1."
+    },
+    "NED.5.b": {
+      "code": "NED.5.b",
+      "title": "Vierde Divisie — feeder pool B",
+      "associationName": "Netherlands",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 6,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "NED.4.b",
+        "provisional": true,
+        "opens": "08-15"
+      },
+      "clubs": [
+        {
+          "id": "a0ec9826f5cf8c6ae34b",
+          "name": "ASWH",
+          "association": "NED"
+        },
+        {
+          "id": "west-NED-62901613e300716ca6a5",
+          "name": "Capelle",
+          "association": "NED"
+        },
+        {
+          "id": "west-NED-615d514ea27c46854d2b",
+          "name": "HBS",
+          "association": "NED"
+        },
+        {
+          "id": "west-NED-ff8ed0595a38dba8cc8d",
+          "name": "SC Feyenoord",
+          "association": "NED"
+        },
+        {
+          "id": "9bb3fea9304d21c5e0a7",
+          "name": "Scheveningen",
+          "association": "NED"
+        },
+        {
+          "id": "west-NED-b533d11d4d3f27a3d292",
+          "name": "XerxesDZB",
+          "association": "NED"
+        }
+      ],
+      "sources": [
+        "https://www.knvb.nl/downloads/bestand/30116/vierde-divisie-b-2026-2027",
+        "https://www.knvb.nl/downloads/sites/bestand/knvb/28849/pd-regeling-landelijk-mannen-2025-26#page=7",
+        "https://www.knvb.nl/downloads/bestand/30209/knvbpdregelingenmannenlandelijkseizoen202627"
+      ],
+      "note": "Six established senior clubs from the verified actual Vierde Divisie group. Projected seeded champion and distinct replacement period candidates; no full feeder table, historical results or guarantees of future administrative admission. Relegated clubs recycle in this feeder pool. July membership retrospective to July 1."
+    },
+    "NED.5.c": {
+      "code": "NED.5.c",
+      "title": "Vierde Divisie — feeder pool C",
+      "associationName": "Netherlands",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 6,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "NED.4.b",
+        "provisional": true,
+        "opens": "08-15"
+      },
+      "clubs": [
+        {
+          "id": "west-NED-513533fc655eead796a9",
+          "name": "Baronie",
+          "association": "NED"
+        },
+        {
+          "id": "west-NED-210581bed61a98757835",
+          "name": "LRC",
+          "association": "NED"
+        },
+        {
+          "id": "cc837820190802103a1d",
+          "name": "SV Meerssen",
+          "association": "NED"
+        },
+        {
+          "id": "west-NED-f5b673879d8001762e58",
+          "name": "SV Venray",
+          "association": "NED"
+        },
+        {
+          "id": "822d747154de4e500e4a",
+          "name": "SteDoCo",
+          "association": "NED"
+        },
+        {
+          "id": "west-NED-dc789d057ddc3902f289",
+          "name": "Wittenhorst",
+          "association": "NED"
+        }
+      ],
+      "sources": [
+        "https://www.knvb.nl/downloads/bestand/30117/vierde-divisie-c-2026-2027",
+        "https://www.knvb.nl/downloads/sites/bestand/knvb/28849/pd-regeling-landelijk-mannen-2025-26#page=7",
+        "https://www.knvb.nl/downloads/bestand/30209/knvbpdregelingenmannenlandelijkseizoen202627"
+      ],
+      "note": "Six established senior clubs from the verified actual Vierde Divisie group. Projected seeded champion and distinct replacement period candidates; no full feeder table, historical results or guarantees of future administrative admission. Relegated clubs recycle in this feeder pool. July membership retrospective to July 1."
+    },
+    "NED.5.d": {
+      "code": "NED.5.d",
+      "title": "Vierde Divisie — feeder pool D",
+      "associationName": "Netherlands",
+      "season": "2026-27",
+      "tier": 5,
+      "rule": {
+        "calendar": "winter",
+        "size": 6,
+        "legs": 2,
+        "feederOnly": true,
+        "feederTarget": "NED.4.a",
+        "provisional": true,
+        "opens": "08-15"
+      },
+      "clubs": [
+        {
+          "id": "west-NED-f4dfd5ab78bd572ca905",
+          "name": "Berkum",
+          "association": "NED"
+        },
+        {
+          "id": "west-NED-8af5f240514933b8d797",
+          "name": "DETO",
+          "association": "NED"
+        },
+        {
+          "id": "8e0094ee99bae72fe6db",
+          "name": "HSC '21",
+          "association": "NED"
+        },
+        {
+          "id": "west-NED-46119aa8cbc2a7c034bf",
+          "name": "ONS Sneek",
+          "association": "NED"
+        },
+        {
+          "id": "494c322595ece814f069",
+          "name": "SV Urk",
+          "association": "NED"
+        },
+        {
+          "id": "west-NED-2520b32cbdb7946196e3",
+          "name": "WHC",
+          "association": "NED"
+        }
+      ],
+      "sources": [
+        "https://www.knvb.nl/downloads/bestand/30118/vierde-divisie-d-2026-2027",
+        "https://www.knvb.nl/downloads/sites/bestand/knvb/28849/pd-regeling-landelijk-mannen-2025-26#page=7",
+        "https://www.knvb.nl/downloads/bestand/30209/knvbpdregelingenmannenlandelijkseizoen202627"
+      ],
+      "note": "Six established senior clubs from the verified actual Vierde Divisie group. Projected seeded champion and distinct replacement period candidates; no full feeder table, historical results or guarantees of future administrative admission. Relegated clubs recycle in this feeder pool. July membership retrospective to July 1."
+    }
+  }
+}

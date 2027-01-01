@@ -1,4 +1,6 @@
+import { protectedMovementClub, reviewedSemifinalSeeds } from './movement161'
 import {settleSouth} from './southLeague'
+import argentinaFeeder from './americasArgentinaFeeder161.json'
 import {regionalPolicy,feederPolicy,auditedPolicy,playoffPolicy,revisedFederations,federationPolicy} from './federations'
 import { Calendar, day, warning } from './calendar'
 import { check,randomFor,strength,shuffle } from './match'
@@ -13,6 +15,8 @@ import {dutchReserveExchange} from './dutchReserves'
 import {reserveMinimumTier,reserveLevel,reserveRulesEnabled,reserveTeam,reserveTierAllowed,tierNumber} from './reserveRules'
 import {limitSecondTeams,reserveExits,holdConflictingAdmissions} from './reserveExchange'
 import {multiExchange} from './multiExchange'
+import {portugalFourthExchange} from './portugalFourth'
+import {belgiumExchange} from './belgium161'
 import {czechJulyRedraw} from './czechJuly'
 import { regionalPlayoffs,englishPyramid } from './regional'
 import {afcExchange} from './afcDomestic'
@@ -227,7 +231,8 @@ function bracket(cal: Calendar, e: Edition, route: Promotion, ids: string[], dat
       [2, 3].map(i => seeded('eliminator', field[i], field[7-i], 0, 1)) :
       cal.round(e, 'eliminator', [{ home: field[2], away: field[5] }, { home: field[3], away: field[4] }], date)
     if (!winners?.[0] || !winners[1]) return
-    field.splice(2, 4, winners[0], winners[1])
+    // EFL 2026/27: third plays the lowest remaining seed, fourth the highest.
+    field.splice(2, 4, ...reviewedSemifinalSeeds(cal.input.options,e.competition,Number(e.season.slice(0,4)),ids,[winners[0],winners[1]]))
   }
   const pairs = [0, 1].map(i => semiLegs === 2 ? { home: field[3-i], away: field[i] } : { home: field[i], away: field[3-i] })
   const finalists = route.eliminatorLegs===2 ?
@@ -368,15 +373,49 @@ export function promotion(cal: Calendar, e: Edition, rule: LeagueRule, date: str
   return true
 }
 
+// Argentina's two third-tier routes are distinct affiliation systems, not
+// geography-based groups. Each supplies two admissions; the four relegated
+// Nacional clubs return to their actual AFA affiliation system.
+function settleArgentinaPools(cal:Calendar,leagues:Map<string,Edition>,fields:Map<string,string[]>){
+  const upper=leagues.get('ARG.2')
+  const codes=['ARG.3.metro','ARG.3.federal']
+  const pools=codes.map(code=>leagues.get(code))
+  if(cal.input.settings['ARG.2']==='database-only'||!upper?.complete||!upper.feederDecision||
+    pools.some(p=>!p?.complete||cal.input.settings[p.competition]!=='database-only'))return
+  const affiliation=argentinaFeeder.affiliation as Record<string,string>
+  const down=upper.feederDecision.relegated
+  if(down.length!==4||down.some(id=>!codes.includes(affiliation[id])||!fields.get('ARG.2')?.includes(id))){
+    warning(upper,'Unconfirmed affiliation or relegation candidate; both linked feeder exchanges withheld.')
+    return
+  }
+  const admissions=pools.map(pool=>pool!.table!.map(r=>r.club).filter(id=>
+    affiliation[id]===pool!.competition&&promotable(cal,pool!,id,'ARG.2',fields)).slice(0,2))
+  if(admissions.some(up=>up.length!==2)){
+    warning(upper,'Insufficient eligible candidates in an affiliation pool; both feeder exchanges withheld.')
+    return
+  }
+  const all=admissions.flat()
+  fields.set('ARG.2',[...fields.get('ARG.2')!.filter(id=>!down.includes(id)),...all])
+  for(const [i,code] of codes.entries()){
+    const pool=pools[i]!,departing=down.filter(id=>affiliation[id]===code)
+    pool.promoted=admissions[i]
+    fields.set(code,[...fields.get(code)!.filter(id=>!admissions[i].includes(id)),...departing])
+    for(const club of departing)upper.movements.push({club,kind:'relegation',target:code})
+    for(const club of admissions[i])pool.movements.push({club,kind:'promotion',target:'ARG.2'})
+  }
+  upper.feederDecision.admitted=all
+}
+
 // Reserve distinct ranks for each regional feeder. Only selected, complete
 // divisions participate. Read the original tables, then update all fields.
 export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Record<string, LeagueRule>, year: number) {
   const fields = new Map([...leagues].map(([code, e]) => [code, e.table?.map(r => r.club) ?? []]))
   settleSouth(cal,leagues,fields,year)
+  settleArgentinaPools(cal,leagues,fields)
   const boundaries = new Map<string, Edition[]>()
   for (const [code, e] of leagues) {
     const route = rules[code].promotion
-    if (!route || !e.complete) continue
+    if (!route || !e.complete || code.startsWith('ARG.3.')) continue
     // Brazil's two lower pools form a linked sporting boundary even when
     // Série B is not played. Wait for the active top flight to settle;
     // a pool's transient seeded order is available from the opening day.
@@ -409,6 +448,10 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
     if(cal.input.options.eligibilityPolicy==='final-parent-v1'&&target==='GER.3'&&
       ['GER.1','GER.2'].some(code=>leagues.has(code)&&!leagues.get(code)!.complete)){
       for(const g of feeders)g.complete=false
+      continue
+    }
+    if(target==='URU.2'&&upper.south?.order?.length===0){
+      warning(upper,'Relegation average requires an unavailable prior classification; linked feeder movement withheld.')
       continue
     }
     const pool=cal.input.settings[feeder.competition]==='database-only'
@@ -495,9 +538,11 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
         continue
       }
     }
-    const bottom = upper.table!.map(r => r.club).reverse()
+    const bottom = (['CHI.2','URU.2','PER.2'].includes(target)&&upper.south?.order
+      ?upper.south.order.slice():upper.table!.map(r => r.club)).reverse()
       .filter(id=>!revised||fields.get(target)!.includes(id))
       .filter(id=>!(regionalPolicy(cal.input.options.domesticPolicy)&&target==='ARM.1'&&cal.clubs[id].name==='BKMA'))
+      .filter(id=>!protectedMovementClub(cal.input.options,target,year,id))
     if (modern) {
       const allowed=(g:Edition,id:string)=>promotable(cal,g,id,target,reserveRulesEnabled(cal.input.options)?fields:undefined)
       for (const g of feeders) if (rules[g.competition].promotion!.combined) {
@@ -679,6 +724,8 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
           sizes.set(destination,sizes.get(destination)!+1)
         }else warning(upper,'Club 42 declaration unavailable. Relegation uses the vacated regional place.')
       }
+      if(upper.feederDecision?.from===code&&['BRA.4','CHI.3','URU.3','ECU.3','PER.3'].includes(code))
+        upper.feederDecision={from:code,relegated:down.slice(),admitted:up.slice()}
       for (const [source, dest, clubs, kind] of [[code, target, up, 'promotion'], [target, destination, down, 'relegation']] as const) {
         const moving = new Set(clubs)
         fields.set(source, fields.get(source)!.filter(id => !moving.has(id)))
@@ -688,6 +735,10 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
     }
   }
   if(federationPolicy(cal.input.options.domesticPolicy))multiExchange(cal,leagues,fields,sizes)
+  if(cal.input.options.domesticPolicy==='selective-v9'){
+    portugalFourthExchange(cal,leagues,fields,sizes,year)
+    belgiumExchange(cal,leagues,fields,sizes)
+  }
   if(revisedFederations(cal.input.options.domesticPolicy)){
     // Apply only the net contraction at an unmodelled boundary. Where
     // KOS.3 is loaded the regular exchange already sends four down, two up.

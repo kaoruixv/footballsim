@@ -1,0 +1,674 @@
+[
+  {
+    "round": 1,
+    "date": "2026-03-18",
+    "home": "83e15db9d6f8728dccdd",
+    "away": "b008e889c85ee1afb21b",
+    "hg": 3,
+    "ag": 0
+  },
+  {
+    "round": 1,
+    "date": "2026-03-19",
+    "home": "c8fe1cae70017c7d06eb",
+    "away": "cc230f9af405564e102b",
+    "hg": 2,
+    "ag": 2
+  },
+  {
+    "round": 1,
+    "date": "2026-03-20",
+    "home": "ce572802c72f6a928d23",
+    "away": "732ec9d3ac3ce292f9e1",
+    "hg": 0,
+    "ag": 1
+  },
+  {
+    "round": 1,
+    "date": "2026-03-21",
+    "home": "0e596250c345282dadb6",
+    "away": "cad8de1b3758edbd1076",
+    "hg": 2,
+    "ag": 0
+  },
+  {
+    "round": 1,
+    "date": "2026-03-21",
+    "home": "b04737a57a624481aef6",
+    "away": "41053fec67877e5157d6",
+    "hg": 1,
+    "ag": 0
+  },
+  {
+    "round": 1,
+    "date": "2026-03-21",
+    "home": "43e362cf8420abe8515b",
+    "away": "9616d6ecbeaa9de8e550",
+    "hg": 0,
+    "ag": 1
+  },
+  {
+    "round": 2,
+    "date": "2026-03-26",
+    "home": "cc230f9af405564e102b",
+    "away": "83e15db9d6f8728dccdd",
+    "hg": 1,
+    "ag": 0
+  },
+  {
+    "round": 2,
+    "date": "2026-03-26",
+    "home": "732ec9d3ac3ce292f9e1",
+    "away": "c8fe1cae70017c7d06eb",
+    "hg": 2,
+    "ag": 1
+  },
+  {
+    "round": 2,
+    "date": "2026-03-26",
+    "home": "9616d6ecbeaa9de8e550",
+    "away": "0e596250c345282dadb6",
+    "hg": 0,
+    "ag": 0
+  },
+  {
+    "round": 2,
+    "date": "2026-03-26",
+    "home": "cad8de1b3758edbd1076",
+    "away": "b04737a57a624481aef6",
+    "hg": 5,
+    "ag": 2
+  },
+  {
+    "round": 2,
+    "date": "2026-03-27",
+    "home": "b008e889c85ee1afb21b",
+    "away": "43e362cf8420abe8515b",
+    "hg": 2,
+    "ag": 0
+  },
+  {
+    "round": 2,
+    "date": "2026-03-28",
+    "home": "41053fec67877e5157d6",
+    "away": "ce572802c72f6a928d23",
+    "hg": 2,
+    "ag": 1
+  },
+  {
+    "round": 3,
+    "date": "2026-04-01",
+    "home": "732ec9d3ac3ce292f9e1",
+    "away": "cad8de1b3758edbd1076",
+    "hg": 0,
+    "ag": 0
+  },
+  {
+    "round": 3,
+    "date": "2026-04-02",
+    "home": "c8fe1cae70017c7d06eb",
+    "away": "83e15db9d6f8728dccdd",
+    "hg": 1,
+    "ag": 1
+  },
+  {
+    "round": 3,
+    "date": "2026-04-02",
+    "home": "ce572802c72f6a928d23",
+    "away": "9616d6ecbeaa9de8e550",
+    "hg": 1,
+    "ag": 2
+  },
+  {
+    "round": 3,
+    "date": "2026-04-03",
+    "home": "43e362cf8420abe8515b",
+    "away": "41053fec67877e5157d6",
+    "hg": 2,
+    "ag": 0
+  },
+  {
+    "round": 3,
+    "date": "2026-04-03",
+    "home": "b04737a57a624481aef6",
+    "away": "b008e889c85ee1afb21b",
+    "hg": 0,
+    "ag": 0
+  },
+  {
+    "round": 3,
+    "date": "2026-04-04",
+    "home": "0e596250c345282dadb6",
+    "away": "cc230f9af405564e102b",
+    "hg": 1,
+    "ag": 2
+  },
+  {
+    "round": 4,
+    "date": "2026-04-08",
+    "home": "83e15db9d6f8728dccdd",
+    "away": "0e596250c345282dadb6",
+    "hg": 0,
+    "ag": 1
+  },
+  {
+    "round": 4,
+    "date": "2026-04-08",
+    "home": "c8fe1cae70017c7d06eb",
+    "away": "43e362cf8420abe8515b",
+    "hg": 1,
+    "ag": 1
+  },
+  {
+    "round": 4,
+    "date": "2026-04-08",
+    "home": "cc230f9af405564e102b",
+    "away": "b04737a57a624481aef6",
+    "hg": 1,
+    "ag": 0
+  },
+  {
+    "round": 4,
+    "date": "2026-04-09",
+    "home": "b008e889c85ee1afb21b",
+    "away": "ce572802c72f6a928d23",
+    "hg": 1,
+    "ag": 1
+  },
+  {
+    "round": 4,
+    "date": "2026-04-09",
+    "home": "9616d6ecbeaa9de8e550",
+    "away": "732ec9d3ac3ce292f9e1",
+    "hg": 2,
+    "ag": 1
+  },
+  {
+    "round": 4,
+    "date": "2026-04-11",
+    "home": "41053fec67877e5157d6",
+    "away": "cad8de1b3758edbd1076",
+    "hg": 0,
+    "ag": 0
+  },
+  {
+    "round": 5,
+    "date": "2026-04-15",
+    "home": "cad8de1b3758edbd1076",
+    "away": "9616d6ecbeaa9de8e550",
+    "hg": 1,
+    "ag": 1
+  },
+  {
+    "round": 5,
+    "date": "2026-04-16",
+    "home": "732ec9d3ac3ce292f9e1",
+    "away": "b008e889c85ee1afb21b",
+    "hg": 2,
+    "ag": 1
+  },
+  {
+    "round": 5,
+    "date": "2026-04-16",
+    "home": "ce572802c72f6a928d23",
+    "away": "cc230f9af405564e102b",
+    "hg": 1,
+    "ag": 1
+  },
+  {
+    "round": 5,
+    "date": "2026-04-17",
+    "home": "b04737a57a624481aef6",
+    "away": "c8fe1cae70017c7d06eb",
+    "hg": 2,
+    "ag": 1
+  },
+  {
+    "round": 5,
+    "date": "2026-04-18",
+    "home": "0e596250c345282dadb6",
+    "away": "41053fec67877e5157d6",
+    "hg": 3,
+    "ag": 2
+  },
+  {
+    "round": 5,
+    "date": "2026-04-18",
+    "home": "43e362cf8420abe8515b",
+    "away": "83e15db9d6f8728dccdd",
+    "hg": 0,
+    "ag": 0
+  },
+  {
+    "round": 6,
+    "date": "2026-04-22",
+    "home": "cc230f9af405564e102b",
+    "away": "732ec9d3ac3ce292f9e1",
+    "hg": 1,
+    "ag": 1
+  },
+  {
+    "round": 6,
+    "date": "2026-04-24",
+    "home": "c8fe1cae70017c7d06eb",
+    "away": "ce572802c72f6a928d23",
+    "hg": 2,
+    "ag": 1
+  },
+  {
+    "round": 6,
+    "date": "2026-04-24",
+    "home": "b008e889c85ee1afb21b",
+    "away": "cad8de1b3758edbd1076",
+    "hg": 2,
+    "ag": 1
+  },
+  {
+    "round": 6,
+    "date": "2026-04-25",
+    "home": "83e15db9d6f8728dccdd",
+    "away": "b04737a57a624481aef6",
+    "hg": 2,
+    "ag": 0
+  },
+  {
+    "round": 6,
+    "date": "2026-04-26",
+    "home": "43e362cf8420abe8515b",
+    "away": "0e596250c345282dadb6",
+    "hg": 1,
+    "ag": 0
+  },
+  {
+    "round": 6,
+    "date": "2026-04-27",
+    "home": "41053fec67877e5157d6",
+    "away": "9616d6ecbeaa9de8e550",
+    "hg": 1,
+    "ag": 0
+  },
+  {
+    "round": 7,
+    "date": "2026-04-28",
+    "home": "cad8de1b3758edbd1076",
+    "away": "cc230f9af405564e102b",
+    "hg": 1,
+    "ag": 1
+  },
+  {
+    "round": 7,
+    "date": "2026-04-29",
+    "home": "b04737a57a624481aef6",
+    "away": "43e362cf8420abe8515b",
+    "hg": 0,
+    "ag": 0
+  },
+  {
+    "round": 7,
+    "date": "2026-04-29",
+    "home": "0e596250c345282dadb6",
+    "away": "c8fe1cae70017c7d06eb",
+    "hg": 1,
+    "ag": 0
+  },
+  {
+    "round": 7,
+    "date": "2026-04-29",
+    "home": "ce572802c72f6a928d23",
+    "away": "83e15db9d6f8728dccdd",
+    "hg": 1,
+    "ag": 2
+  },
+  {
+    "round": 7,
+    "date": "2026-04-30",
+    "home": "732ec9d3ac3ce292f9e1",
+    "away": "41053fec67877e5157d6",
+    "hg": 2,
+    "ag": 1
+  },
+  {
+    "round": 7,
+    "date": "2026-04-30",
+    "home": "9616d6ecbeaa9de8e550",
+    "away": "b008e889c85ee1afb21b",
+    "hg": 0,
+    "ag": 0
+  },
+  {
+    "round": 8,
+    "date": "2026-05-02",
+    "home": "43e362cf8420abe8515b",
+    "away": "ce572802c72f6a928d23",
+    "hg": 2,
+    "ag": 0
+  },
+  {
+    "round": 8,
+    "date": "2026-05-03",
+    "home": "cc230f9af405564e102b",
+    "away": "9616d6ecbeaa9de8e550",
+    "hg": 0,
+    "ag": 0
+  },
+  {
+    "round": 8,
+    "date": "2026-05-03",
+    "home": "83e15db9d6f8728dccdd",
+    "away": "732ec9d3ac3ce292f9e1",
+    "hg": 2,
+    "ag": 2
+  },
+  {
+    "round": 8,
+    "date": "2026-05-03",
+    "home": "c8fe1cae70017c7d06eb",
+    "away": "cad8de1b3758edbd1076",
+    "hg": 0,
+    "ag": 3
+  },
+  {
+    "round": 8,
+    "date": "2026-05-03",
+    "home": "b04737a57a624481aef6",
+    "away": "0e596250c345282dadb6",
+    "hg": 0,
+    "ag": 1
+  },
+  {
+    "round": 8,
+    "date": "2026-05-04",
+    "home": "b008e889c85ee1afb21b",
+    "away": "41053fec67877e5157d6",
+    "hg": 3,
+    "ag": 0
+  },
+  {
+    "round": 9,
+    "date": "2026-05-07",
+    "home": "732ec9d3ac3ce292f9e1",
+    "away": "43e362cf8420abe8515b",
+    "hg": 1,
+    "ag": 1
+  },
+  {
+    "round": 9,
+    "date": "2026-05-07",
+    "home": "9616d6ecbeaa9de8e550",
+    "away": "c8fe1cae70017c7d06eb",
+    "hg": 0,
+    "ag": 3
+  },
+  {
+    "round": 9,
+    "date": "2026-05-07",
+    "home": "cad8de1b3758edbd1076",
+    "away": "83e15db9d6f8728dccdd",
+    "hg": 1,
+    "ag": 1
+  },
+  {
+    "round": 9,
+    "date": "2026-05-08",
+    "home": "41053fec67877e5157d6",
+    "away": "cc230f9af405564e102b",
+    "hg": 1,
+    "ag": 1
+  },
+  {
+    "round": 9,
+    "date": "2026-05-09",
+    "home": "ce572802c72f6a928d23",
+    "away": "b04737a57a624481aef6",
+    "hg": 1,
+    "ag": 1
+  },
+  {
+    "round": 9,
+    "date": "2026-05-10",
+    "home": "0e596250c345282dadb6",
+    "away": "b008e889c85ee1afb21b",
+    "hg": 1,
+    "ag": 0
+  },
+  {
+    "round": 10,
+    "date": "2026-05-13",
+    "home": "c8fe1cae70017c7d06eb",
+    "away": "41053fec67877e5157d6",
+    "hg": 1,
+    "ag": 1
+  },
+  {
+    "round": 10,
+    "date": "2026-05-14",
+    "home": "b008e889c85ee1afb21b",
+    "away": "cc230f9af405564e102b",
+    "hg": 1,
+    "ag": 1
+  },
+  {
+    "round": 10,
+    "date": "2026-05-14",
+    "home": "83e15db9d6f8728dccdd",
+    "away": "9616d6ecbeaa9de8e550",
+    "hg": 3,
+    "ag": 0
+  },
+  {
+    "round": 10,
+    "date": "2026-05-16",
+    "home": "b04737a57a624481aef6",
+    "away": "732ec9d3ac3ce292f9e1",
+    "hg": 0,
+    "ag": 1
+  },
+  {
+    "round": 10,
+    "date": "2026-05-16",
+    "home": "43e362cf8420abe8515b",
+    "away": "cad8de1b3758edbd1076",
+    "hg": 1,
+    "ag": 1
+  },
+  {
+    "round": 10,
+    "date": "2026-05-17",
+    "home": "0e596250c345282dadb6",
+    "away": "ce572802c72f6a928d23",
+    "hg": 3,
+    "ag": 1
+  },
+  {
+    "round": 11,
+    "date": "2026-05-20",
+    "home": "9616d6ecbeaa9de8e550",
+    "away": "b04737a57a624481aef6",
+    "hg": 3,
+    "ag": 0
+  },
+  {
+    "round": 11,
+    "date": "2026-05-22",
+    "home": "cc230f9af405564e102b",
+    "away": "43e362cf8420abe8515b",
+    "hg": 2,
+    "ag": 1
+  },
+  {
+    "round": 11,
+    "date": "2026-05-22",
+    "home": "b008e889c85ee1afb21b",
+    "away": "c8fe1cae70017c7d06eb",
+    "hg": 0,
+    "ag": 0
+  },
+  {
+    "round": 11,
+    "date": "2026-05-23",
+    "home": "41053fec67877e5157d6",
+    "away": "83e15db9d6f8728dccdd",
+    "hg": 1,
+    "ag": 0
+  },
+  {
+    "round": 11,
+    "date": "2026-05-24",
+    "home": "cad8de1b3758edbd1076",
+    "away": "ce572802c72f6a928d23",
+    "hg": 1,
+    "ag": 0
+  },
+  {
+    "round": 11,
+    "date": "2026-05-25",
+    "home": "732ec9d3ac3ce292f9e1",
+    "away": "0e596250c345282dadb6",
+    "hg": 0,
+    "ag": 0
+  },
+  {
+    "round": 12,
+    "date": "2026-05-30",
+    "home": "c8fe1cae70017c7d06eb",
+    "away": "732ec9d3ac3ce292f9e1",
+    "hg": 1,
+    "ag": 0
+  },
+  {
+    "round": 12,
+    "date": "2026-05-30",
+    "home": "b04737a57a624481aef6",
+    "away": "cad8de1b3758edbd1076",
+    "hg": 2,
+    "ag": 0
+  },
+  {
+    "round": 12,
+    "date": "2026-05-30",
+    "home": "43e362cf8420abe8515b",
+    "away": "b008e889c85ee1afb21b",
+    "hg": 1,
+    "ag": 0
+  },
+  {
+    "round": 12,
+    "date": "2026-05-30",
+    "home": "0e596250c345282dadb6",
+    "away": "9616d6ecbeaa9de8e550",
+    "hg": 3,
+    "ag": 3
+  },
+  {
+    "round": 12,
+    "date": "2026-05-31",
+    "home": "ce572802c72f6a928d23",
+    "away": "41053fec67877e5157d6",
+    "hg": 0,
+    "ag": 1
+  },
+  {
+    "round": 12,
+    "date": "2026-05-31",
+    "home": "83e15db9d6f8728dccdd",
+    "away": "cc230f9af405564e102b",
+    "hg": 3,
+    "ag": 0
+  },
+  {
+    "round": 13,
+    "date": "2026-06-03",
+    "home": "cc230f9af405564e102b",
+    "away": "0e596250c345282dadb6",
+    "hg": 0,
+    "ag": 0
+  },
+  {
+    "round": 13,
+    "date": "2026-06-04",
+    "home": "83e15db9d6f8728dccdd",
+    "away": "c8fe1cae70017c7d06eb",
+    "hg": 1,
+    "ag": 1
+  },
+  {
+    "round": 13,
+    "date": "2026-06-04",
+    "home": "cad8de1b3758edbd1076",
+    "away": "732ec9d3ac3ce292f9e1",
+    "hg": 0,
+    "ag": 0
+  },
+  {
+    "round": 13,
+    "date": "2026-06-05",
+    "home": "b008e889c85ee1afb21b",
+    "away": "b04737a57a624481aef6",
+    "hg": 1,
+    "ag": 0
+  },
+  {
+    "round": 13,
+    "date": "2026-06-06",
+    "home": "41053fec67877e5157d6",
+    "away": "43e362cf8420abe8515b",
+    "hg": 1,
+    "ag": 0
+  },
+  {
+    "round": 13,
+    "date": "2026-06-07",
+    "home": "9616d6ecbeaa9de8e550",
+    "away": "ce572802c72f6a928d23",
+    "hg": 4,
+    "ag": 1
+  },
+  {
+    "round": 14,
+    "date": "2026-06-09",
+    "home": "b04737a57a624481aef6",
+    "away": "cc230f9af405564e102b",
+    "hg": 0,
+    "ag": 1
+  },
+  {
+    "round": 14,
+    "date": "2026-06-09",
+    "home": "0e596250c345282dadb6",
+    "away": "83e15db9d6f8728dccdd",
+    "hg": 2,
+    "ag": 1
+  },
+  {
+    "round": 14,
+    "date": "2026-06-09",
+    "home": "cad8de1b3758edbd1076",
+    "away": "41053fec67877e5157d6",
+    "hg": 4,
+    "ag": 2
+  },
+  {
+    "round": 14,
+    "date": "2026-06-10",
+    "home": "43e362cf8420abe8515b",
+    "away": "c8fe1cae70017c7d06eb",
+    "hg": 1,
+    "ag": 0
+  },
+  {
+    "round": 14,
+    "date": "2026-06-10",
+    "home": "732ec9d3ac3ce292f9e1",
+    "away": "9616d6ecbeaa9de8e550",
+    "hg": 4,
+    "ag": 0
+  },
+  {
+    "round": 14,
+    "date": "2026-06-10",
+    "home": "ce572802c72f6a928d23",
+    "away": "b008e889c85ee1afb21b",
+    "hg": 0,
+    "ag": 0
+  }
+]

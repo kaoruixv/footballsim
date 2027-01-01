@@ -127,7 +127,8 @@ const previousVersions={...combinedVersions,...registryVersions,...globalVersion
 const geographyVersions=Object.fromEntries(Object.entries(previousVersions)
   .filter(([version])=>version.includes('-selective-v9'))
   .map(([version,label])=>[version.replace(/^club-c45\.5(?:-real1)?/,prefix=>prefix+'-geography-v1'),label+' · Geographic groups']))
-export const copyVersions={...previousVersions,...geographyVersions}
+const movementVersions=Object.fromEntries(Object.entries({...previousVersions,...geographyVersions}).filter(([version])=>version.includes('-selective-v9')).map(([version,label])=>[version+'-verified-movement-v1',label+' · Reviewed movement rules']))
+export const copyVersions={...previousVersions,...geographyVersions,...movementVersions}
 export type ClubCopy = {
   code:string; season:string; version:keyof typeof copyVersions; omitted:(keyof typeof omissions)[]
 }

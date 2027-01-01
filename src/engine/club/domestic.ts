@@ -1,3 +1,4 @@
+import {projectedOpening161,projectMissingRounds} from './americasOpening161'
 import {splitResults} from './leagueResults'
 import {earlyMembershipOpening} from './calendarOrigin'
 import {japanLeagueCup} from './japanLeagueCup'
@@ -6,7 +7,10 @@ import {northAmericanLeague} from './northAmerican'
 import {mlsLeague} from './mls'
 import {southTop} from './southData'
 import {southLeague} from './southLeague'
-import {expansionNote,mexicoOpening} from './domesticExpansion'
+import {americasChlUryPerCodes,americasChlUryPerLeague,americasChlUryPerRules} from './americasChlUryPer161'
+import {americasMexColEcu161,americasMexColEcuLeague} from './americasMexColEcu161'
+import {argentinaSecond161,brazilThird161} from './americasArgBra161'
+import {expansionNote,mexicoOpening,isFeederOnly} from './domesticExpansion'
 import {r5RecoveredCup} from './r5CupOpening'
 import {startCupHistory,cupEntrants,englishOpening} from './europeanCupHistory'
 import maltaOpening from "./qualification-malta-opening.json"
@@ -237,6 +241,10 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
   const wrongSize = rule.size && ids.length !== rule.size && !(rule.excludeAnnulled && !p)
   if(['uslc','usl1','nextpro'].includes(rule.championship??'')&&!wrongSize)return northAmericanLeague(cal,e,ids,year,rule,p)
   if(rule.championship==='mls'&&!wrongSize)return mlsLeague(cal,e,ids,year,rule,p)
+  if(!wrongSize&&code==='ARG.2')return argentinaSecond161(cal,e,ids,year,rule,schedule,p)
+  if(!wrongSize&&code==='BRA.3')return brazilThird161(cal,e,ids,year,rule,schedule,p)
+  if(!wrongSize&&americasChlUryPerCodes.some(c=>c===code))return americasChlUryPerLeague(cal,e,ids,year,{...rule,...americasChlUryPerRules[code]},schedule)
+  if(!wrongSize&&americasMexColEcu161(code))return americasMexColEcuLeague(cal,e,ids,year,rule,schedule)
   if(southTop(code)&&!wrongSize)return southLeague(cal,e,ids,year,rule,schedule)
   if(rule.championship==='mexican'&&!wrongSize)return mexicanLeague(cal,e,ids,year,rule)
   const recoverMalta=cal.input.options.qualificationPolicy==='annex-v3'&&cal.input.start===maltaOpening.cutoff&&code==='MLT.1'&&label===maltaOpening.season&&!!p&&!p.results.length
@@ -263,7 +271,10 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
   const regularStart=missing||earlyProjection?opening:opening<cal.input.start?cal.input.start:opening
   const regularEndDate=rule.splitOn?finish+'-'+rule.splitOn:rule.split?
     day(closed,-Math.floor((Date.parse(closed)-Date.parse(regularStart))/259200000)):closed
-  if (missing && !wrongSize && rule.provisional) {
+  // Série B's opening projection is enabled only with playable Série C,
+  // so their verified sporting boundary can settle reciprocally.
+  const projectedBrazilB=code==='BRA.2'&&missing&&projectedOpening161(p)
+  if (missing && !wrongSize && rule.provisional&&!projectedBrazilB) {
     e.deferred = true
     if(cal.input.options.fixturePolicy){
       if(rule.championship==='periods'){
@@ -277,7 +288,7 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
     }else warning(e, 'No opening scores. Next season starts with this membership. No results or awards inferred.')
     return e
   }
-  if (wrongSize || missing) {
+  if (wrongSize || missing&&!projectedBrazilB) {
     warning(e, 'Incomplete membership or missing mid-season results. Table and progression unavailable.')
     return e
   }
@@ -343,10 +354,12 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
   }
   const split = rule.split
   const cutoff = regularEndDate
-  schedule(cal, e, ids, rule.legs ?? 2, 'league', start, cutoff, rule.winterBreak)
+  schedule(cal, e, ids, rule.legs ?? 2, 'league', projectedBrazilB?opening:start, cutoff, rule.winterBreak,!!projectedBrazilB)
   const ranking = { ...rule, ...cal.input.options.rankings?.[code], ...cal.regulation(code,label)?.ranking }
   const unresolved=rule.championship==='greekTie'?[] as string[][]:undefined
-  e.table = standings(ids, e.fixtures, adjustments, ranking, cal.input.seed, editionKey(e),[],[],unresolved)
+  const projected=projectedBrazilB?projectMissingRounds(cal,e,ids,rule.legs??2,'league'):[]
+  e.table = standings(ids, [...projected,...e.fixtures], adjustments, ranking, cal.input.seed, editionKey(e),[],[],unresolved)
+  if(projectedBrazilB)rememberTable(e,'league',e.table)
   if (e.fixtures.some(f => !f.score)) return e
   if (split) {
     check(split.sizes.every(n => Number.isInteger(n) && n >= 2) && split.sizes.reduce((a, b) => a + b, 0) === ids.length, 'Bad split')
@@ -960,7 +973,9 @@ export function definedCup(cal: Calendar, p: Pack, year: number, leagues: Map<st
   // No pre-start bracket is implied. When a winter cup overlaps a missing
   // summer season or a deferred league, use only same-anchor membership.
   const membership=new Map<string,string[]>()
-  if(opening)for(const pack of cal.input.packs)if(pack.tier && (rule.from?.includes(pack.competition) ?? pack.competition.startsWith(host+'.')))
+  // Regional feeder shortlists are not registered national-cup entrants.
+  const candidateOnly=(code:string)=>/^(?:ESP|FRA|NED|POR|ITA)\.5\.|^BEL\.4\.|^AUT\.4\.pool\./.test(code)&&isFeederOnly(code)
+  if(opening)for(const pack of cal.input.packs)if(pack.tier && (rule.from?.includes(pack.competition) ?? (pack.competition.startsWith(host+'.')&&!candidateOnly(pack.competition))))
     membership.set(pack.competition,Object.keys(pack.clubs).sort())
   const eligible = (code: string, source: Map<string, Edition>) =>
     (source.get(code)?.table?.map(r => r.club) ?? (source===leagues?membership.get(code):undefined))?.filter(id => !rule.generated ||
@@ -972,7 +987,7 @@ export function definedCup(cal: Calendar, p: Pack, year: number, leagues: Map<st
   if(history)return history
   const recovered=rule.generated&&!published?r5RecoveredCup(cal,p,year,eligible(host+'.1',leagues),eligible(host+'.2',leagues),european??new Set()):undefined
   if(recovered)return recovered
-  const from = rule.generated && !rule.from ? [...new Set([...leagues.keys(),...membership.keys()])].filter(c => c.startsWith(host + '.') && /^\d/.test(c.split('.')[1])) : rule.from
+  const from = rule.generated && !rule.from ? [...new Set([...leagues.keys(),...membership.keys()])].filter(c => c.startsWith(host + '.') && /^\d/.test(c.split('.')[1])&&!candidateOnly(c)) : rule.from
   let ids = from?.flatMap(code => eligible(code, leagues)) ?? Object.keys(p.clubs)
   const excluded=cal.regulation(p.competition,summer?String(year):season(year))?.excluded
   if (rule.previousTop && from) {

@@ -1,4 +1,6 @@
 import {sportingRelegation} from './relegationZones'
+import { protectedMovementClub } from '../engine/club/movement161'
+import {playableAmericas161} from '../engine/club/americas161Codes'
 import {southTop} from '../engine/club/southData'
 import {southRelegationCandidates} from '../engine/club/southLeague'
 import {playoffOutcomes} from './playoffOutcomes'
@@ -284,6 +286,13 @@ export function tableMarks(e:Edition,pack:Pack|undefined,packs:Pack[],history:Se
   if(!pack||!e.table?.length)return marks
   const native=state?.editions.find(g=>g.competition===e.competition&&g.season===e.season)
   if(e.deferred||native?.deferred||state?.settings?.[e.competition]==='database-only')return new Map<string,TableMark[]>()
+  // These formats determine admission by distinct phase/playoff outcomes.
+  // Do not mark a merged-table rank as an automatic sporting promotion.
+  if(playableAmericas161.has(e.competition)){
+    for(const id of native?.promoted??[])if(!marks.get(id)?.some(m=>m.kind==='up'))
+      put(id,{label:'P?',title:'Sporting qualifier · admission pending',kind:'up',provisional:true})
+    return marks
+  }
   const clinched=clinchedRanks(e,pack,state)
   if(e.competition.startsWith('UEFA.')){
     for(const [i,row] of e.table.slice(0,24).entries()){
@@ -492,6 +501,10 @@ export function tableMarks(e:Edition,pack:Pack|undefined,packs:Pack[],history:Se
       down=e.table.length-transitionQuotas[regionalliga.indexOf(e.competition)]-promoted
     }else if(e.table.length===20)down=4
   }
+  // Serie D's 18-club format has two direct relegations and two
+  // one-leg play-outs involving ranks 13–16. Eight points waive a tie.
+  const serieD=e.competition.startsWith('ITA.4.')&&e.table.length===18&&(!state||state.options.domesticPolicy==='selective-v9')
+  if(serieD){down=2;playouts=4}
   const configuredSporting=sportingRelegation(e.competition,year,e.table.length,regulation?.feederExpansion===true)
   const sporting=configuredSporting&&!regionalFeeders.some(code=>!rules[code].promotion?.combined)&&!playout?configuredSporting:undefined
   // Sporting rules are independent of missing playable feeders.
@@ -503,6 +516,13 @@ export function tableMarks(e:Edition,pack:Pack|undefined,packs:Pack[],history:Se
     const cut=ties.length?e.table.reduce((last,r,i)=>participants.has(r.club)?i+1:last,0)||e.table.length:e.table.length-down
     e.table.forEach(({club},i)=>{
       if(outcomes.has(club)||marks.get(club)?.some(m=>m.kind==='up'))return
+      if(serieD&&native?.complete&&i>=12&&i<=15){
+        const hi=Math.min(i,27-i),lo=Math.max(i,27-i)
+        if(e.table![hi].points-e.table![lo].points>=8){
+          if(i===lo)put(club,{label:'R',title:'Sporting relegation: eight-point play-out waiver',kind:'down',provisional:true})
+          return
+        }
+      }
       if(!ties.length&&i>=cut-playouts&&i<cut)
         put(club,{label:'Pl',title:e.competition==='CRO.3'?'Relegation playoff · regional eligibility pending':'Relegation playoff',kind:'survival',provisional:!ties.length})
       else if(!ties.length&&i>=cut-playouts-conditional&&i<cut-playouts)
@@ -526,8 +546,9 @@ export function tableMarks(e:Edition,pack:Pack|undefined,packs:Pack[],history:Se
       const challenges=r.challenges??Number(!!(r.challenge||r.includeIncumbent))
       const lower=divisions.find(g=>g.competition===feeder)
       const safe=available.includes(feeder)&&!lower?.deferred&&!state?.options.regulations?.[feeder+'/'+e.season]?.excluded?.length&&!rules[feeder].provisional&&!regulation?.forceDown?.length&&!e.table.some(row=>reserve(row.club))
-      const cut=e.table.length-count
-      e.table.forEach(({club},i)=>{
+      const eligibleDown=e.table.filter(({club})=>!protectedMovementClub(state?.options,e.competition,year,club))
+      const cut=eligibleDown.length-count
+      eligibleDown.forEach(({club},i)=>{
         if(outcomes.has(club)||marks.get(club)?.some(m=>m.kind==='down'))return
         const rank=clinched.get(club)
         if(!settled('relegation')&&i>=cut)
