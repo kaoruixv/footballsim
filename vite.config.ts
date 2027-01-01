@@ -55,6 +55,7 @@ export default defineConfig(({ command,mode }) => {
     :[]
   return {
     base: './',
+    ...(command === 'serve' && process.env.FOOTBALLSIM_QA_CACHE_DIR ? {cacheDir:process.env.FOOTBALLSIM_QA_CACHE_DIR} : {}),
     resolve:{alias:exclusions},
     publicDir: command === 'build' ? false : 'public',
     plugins: [

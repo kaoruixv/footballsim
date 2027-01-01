@@ -7,6 +7,7 @@ Every patch release runs **27 mandatory core gates**, plus checks for the exact 
 - `node scripts/qaImpact.mjs` — report scope, baseline and required gates without running them.
 - `bash scripts/clubIntegratedBrowserQa.sh` — resumable core + automatically selected impact gates; full fallback for a major/minor version change, missing baseline, unclassified/shared paths, changed dependencies/build configuration or new/changed registry.
 - `bash scripts/clubIntegratedBrowserQa.sh --full` — all registered checks; use for 1.6.0 and explicit full regressions.
+- `bash scripts/clubIntegratedBrowserQa.sh --full --parallel=3` — three concurrent worker lanes, one locked coordinator and one full release receipt. Add `--deploy` only with explicit approval; the existing final verification and Pages checks still apply. Build, localhost/package preflight and performance/worker/startup benchmarks run exclusively; remaining gates share an immutable production artifact with per-gate logs, screenshots and Vite caches. Resume reuses only eligible passes; the serial runner can also resume the same receipt. Run one command, not three separate wrappers. No gates are skipped. If memory or browser timeouts arise, resume serially.
 - `bash scripts/clubIntegratedBrowserQa.sh --verify` — verify the exact release-scope receipt; add `--full` to require a full receipt.
 - `--only=...` and `--club-update` remain partial development runs and cannot deploy. A failed/interrupted out-of-scope check on the same candidate escalates to full; `--fresh` never hides it.
 - `--deploy` only with explicit approval: the wrapper verifies current remote ancestry, checks the latest successful published main baseline via GitHub CLI (otherwise requires full), and rechecks the baseline and exact candidate receipt before pushing. Its existing GitHub Pages safety checks stay intact. A divergent preview may calculate a scope but cannot deploy.
@@ -69,6 +70,7 @@ bash scripts/clubIntegratedBrowserQa.sh --fresh          # discard reuse for thi
 bash scripts/clubIntegratedBrowserQa.sh --verify         # read-only release evidence check
 node scripts/qaReceiptTest.mjs
 node scripts/qaRunnerTest.mjs                           # isolated two-worktree regression
+node scripts/qaParallelTest.mjs                         # isolated three-lane receipt regression
 node scripts/qaPortTest.mjs                             # requires localhost
 ```
 

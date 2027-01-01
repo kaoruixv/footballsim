@@ -46,7 +46,7 @@ const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim();
 export function identity(){
   if(git('status','--porcelain'))throw Error('QA requires a clean worktree');
   const env=Object.fromEntries(Object.entries(process.env).filter(([k])=>
-    /^(VITE_|npm_config_|PLAYWRIGHT_|CHROME_|NODE_|TZ$|LANG$|LC_|CI$|CHECK_PERFORMANCE$|ALL_SEEDS$|SEED$|THROUGH$|START_YEAR$|END_YEAR$|SHARD(S)?$|QUAL_ONLY$|MATCH_MODEL$|BASELINE_DIST$|BENCH_ROOT$|.*_QA_PORT$)/i.test(k)
+    /^(VITE_|FOOTBALLSIM_QA_CACHE_DIR$|npm_config_|PLAYWRIGHT_|CHROME_|NODE_|TZ$|LANG$|LC_|CI$|CHECK_PERFORMANCE$|ALL_SEEDS$|SEED$|THROUGH$|START_YEAR$|END_YEAR$|SHARD(S)?$|QUAL_ONLY$|MATCH_MODEL$|BASELINE_DIST$|BENCH_ROOT$|.*_QA_PORT$)/i.test(k)
   ).sort().map(([k,v])=>[k,sha(v)]));
   const playwright=realpathSync(process.env.PLAYWRIGHT_MODULE);
   const chrome=realpathSync(process.env.CHROME_BIN);

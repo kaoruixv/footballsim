@@ -1,6 +1,7 @@
 #!/bin/bash
 # Run mandatory core + impact gates, expanding to full when required.
 # Optional deployment only after all required gates pass.
+# --full --parallel=3 runs all gates with one coordinator and three worker lanes.
 set -eu
 cd -P "$(dirname "$0")/.."
 candidate=$(git rev-parse HEAD)
