@@ -1,5 +1,13 @@
 # Current project status (short handoff)
 
+## 1.6.1 consolidated release candidate · 2027-01-01
+
+- `codex/161-all-integrated`, verified gameplay/package payload `78a75c5c`; main-side QA baseline `d27037a8`, national/standings/replay work `06536970`, verified fixture update `6f7753a7`, V12 integration `56108f73` and Eastern depth `8f0a4f51` reconciled. App version 1.6.1; no main merge, push or deployment.
+- 684/622 total catalogue entries, 254/238 expansions, 8,133 profile IDs exactly matching runtime, 6,681 stadium-evidence clubs. Historic archived policies retained; new private `europe-v8` combines V5 plus 1,152 sourced V6/7 occurrences (14,755 effective); public V8 retains V5 (6,041 rows). Frozen locality V1 digest unchanged; separate 169 new/4 revised research candidate. V12 approved ratings only; global-performance phase3 remains offline.
+- Targeted PASS profile import reproduction, profiles, movement/table, East/SRB/GRE, West/Italy/Americas, catalogue/artwork/R3, geography (16 rollovers), survival and dependency replay, V10/V11/V12, fixture sync/historical completion, July 2025 openings, shared-national/calendar progression, strict historical records, shared dynamics, start dates, production build and public package. Initial gzip 1,340,518 vs 1,404,963 budget (see PERFORMANCE.md). Logs `/tmp/fs161-final-*`, `/tmp/fs161-v8-*`, `/tmp/fs161-budget-*`, `/tmp/fs161-elo-review-*`. Older branch checks are not substituted for release QA. Previous full attempt on `e77ff48b` blocked at localhost port; rerun exact clean candidate full QA in Mac terminal. No deployment without complete receipt.
+- Elo research priority: 429 concentrated date-cohorts, 8,120 null cells, GER6/ESP6/ARG4/GRE4/ENG9/BUL4 dated evidence, small-association bridges, and a separately pinned dynamic swing uncertainty review. Phase3 2,011 clubs/3,309 changed cells held for owner approval; mixed holdout signal does not justify blanket offsets.
+
+
 ## 1.6.1 lowest-playable-tier relegation highlights · 2027-01-01
 
 - Payload `8f64d3dc` on `codex/161-all-integrated`: source/engine-backed provisional direct, survival playoff and conditional relegation zones even when the lower tier cannot be played; reserve eligibility and retention-group displays; distinguish closed systems, phase-dependent and unverified positions. No saved movement or rollover changes. See [RELEGATION-ZONES.md](RELEGATION-ZONES.md) for rule sources and evidence holds.
