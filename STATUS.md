@@ -1,5 +1,10 @@
 # Current project status (short handoff)
 
+## 1.6.1 historical completion dataset verified and partially integrated · 2027-01-01
+
+- Payload `437e6e9d` on `codex/161-integration` from `740077df`: independently verified 459 supplied score rows in CRO.1 (91), CRO.2 (96), GEO.1 (85), SVN.1 (90) and UKR.2 (97), plus missing 2025-09-28 UKR.2 awarded 0–3. Stable-ID reconciliation for Bukovyna preserves January membership. Private `europe-v6` only: previous policies and public ledger immutable; explicit pre-anchor award only. 3,298 supplied rows held (1,248 2026 date/identity/phase issues, 2,050 calendar-year 2025 anchor/stage issues); 12 postponement claims research-only. No score invention. [Source audit](research/historical161/README.md), [coverage](docs/fixture-coverage-161.csv): 45 of 297 July playable divisions have private H2 results (6,384 rows), 252 have none; public unchanged. 198 stable membership observations/16 fields and 837 aggregate-checked 2025 score candidates preserved as research, not runtime. Source dataset declared separate v5 branch base; that older branch's unrelated payload remains to reconcile, not silently merged.
+- PASS five-cohort exact fixture and cutoff/replay checks (460 rows), dated starts, 138 early projections, 550 opening catalogue rows, combined date parity, QA impact/nightly registry, build/public package (private-score exclusion). Browser launcher blocked at localhost EPERM. Logs `/tmp/fs161-historical-*.log`; full frozen release QA still required. No deployment.
+
 ## 1.6.1 early starts and fixture coverage · 2027-01-01
 
 - Payload `8cd351fb` on `codex/161-integration` from `21d09be4`: July 2025 picker now offers 138 additional supported winter divisions with January membership and projected future schedules before their opening day (97 → 235 playable league entries). 87 calendar-year 2025 fields and six format/membership holds remain. New early saves pin v4 replay policy (same v3 score archive); prior saves retain v3 behavior. No historic scores invented. Hidden selections cannot launch after date changes.
