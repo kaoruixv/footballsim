@@ -1,5 +1,11 @@
 # Current project status (short handoff)
 
+## 1.6.1 parallel release QA · 2027-01-01
+
+- Dedicated branch `codex/161-parallel-qa`, baseline `bd5d7347`, implementation `c61690fa`. Adds opt-in `--full --parallel=3`: 159 gates queued across three worker lanes, eight exclusive build/preflight/benchmark gates, all 167 required. One locked coordinator writes the standard exact-candidate receipt and authoritative per-gate index; per-gate screenshots/logs/Vite caches isolated. Serial resume and guarded deployment remain available.
+- PASS actual three-lane fixture overlap, barriers, failure/resume, unified verification and log tamper detection; receipt, impact and full runner infrastructure regression; TypeScript and real Vite cache configuration isolation. Full 167-gate QA not run on this branch; actual elapsed speedup not measured. Original checkout had an active user QA run and remains untouched. Previous assertion failures require separate investigation and must pass before deployment.
+- Next: after the existing run stops, run `bash scripts/clubIntegratedBrowserQa.sh --full --parallel=3` in this worktree. Add `--deploy` only with release approval. No merge, push or deployment.
+
 ## 1.6.1 audited Elo performance revisions · 2027-01-01
 
 - Payload `438feea5` on `codex/161-all-integrated`: owner CSV accessible and audited (4,055 cells), V13 integrates 1,312 changes across 720 clubs/22 associations (345/475/268/224); 2,743 held. Additional conservative holds: 5 membership, 12 temporal, 108 cohort balance. No new IDs, missing-cell imputation, protected ratings, saved Elo policies or simulation-model changes. [Source and row-audit handoff](research/elo161/v13-handoff.md).
