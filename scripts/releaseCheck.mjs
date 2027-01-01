@@ -96,7 +96,7 @@ for(const start of ['2026-01-01','2026-07-01']){
 // Profile-only assets are intentionally independent of versioned simulation packs.
 checkProfileAssets(dir);
 const assets=readdirSync(join(dir,'assets'));
-const privateLeagueRows=['startResults','extraLeagueScores','extraLeagueScoresV3','extraLeagueScoresV4','extraLeagueScoresV5','splitLeagueScoresV3'].flatMap(name=>
+const privateLeagueRows=['startResults','extraLeagueScores','extraLeagueScoresV3','extraLeagueScoresV4','extraLeagueScoresV5','extraLeagueScoresV6','splitLeagueScoresV3'].flatMap(name=>
   Object.values(JSON.parse(readFileSync('src/engine/club/'+name+'.json','utf8'))).flat())
 const leagueMarker=([day,home,away,hg,ag])=>[day,home,away,hg,ag].join(',')
 const openLeagueRows=new Set(['publicLeagueScores','publicLeagueScoresV4','publicLeagueScoresV5','calendarResults'].flatMap(name=>

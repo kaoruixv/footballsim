@@ -1,0 +1,950 @@
+{
+  "SWE.1/2025": [
+    {
+      "club_id": "b4bf199a044864c90724",
+      "name": "AIK"
+    },
+    {
+      "club_id": "67d695143856d24416c6",
+      "name": "BK Häcken"
+    },
+    {
+      "club_id": "076756ad50d4cab209ee",
+      "name": "Degerfors"
+    },
+    {
+      "club_id": "4f6b8ed4d4c8dd68fee8",
+      "name": "Djurgårdens IF"
+    },
+    {
+      "club_id": "5a2b3c312bcd5afedf15",
+      "name": "GAIS"
+    },
+    {
+      "club_id": "5ca4077898ca4fa34567",
+      "name": "Halmstads BK"
+    },
+    {
+      "club_id": "4e7a6b74a8f6ba59d7aa",
+      "name": "Hammarby IF"
+    },
+    {
+      "club_id": "9ce532ee43ff9a89fcf7",
+      "name": "IF Brommapojkarna"
+    },
+    {
+      "club_id": "37ab0df9336ad0da86b3",
+      "name": "IF Elfsborg"
+    },
+    {
+      "club_id": "44384e3d365f98764cff",
+      "name": "IFK Göteborg"
+    },
+    {
+      "club_id": "7d1feee539e45d2d51cb",
+      "name": "IFK Norrköping"
+    },
+    {
+      "club_id": "8ce7b0956fedc2048f04",
+      "name": "IFK Värnamo"
+    },
+    {
+      "club_id": "a760f70082eb743c620f",
+      "name": "IK Sirius"
+    },
+    {
+      "club_id": "91f7230f8d4af4abe4ec",
+      "name": "Malmö FF"
+    },
+    {
+      "club_id": "f311e58ba25404facaf4",
+      "name": "Mjällby AIF"
+    },
+    {
+      "club_id": "389d545ad61daf735bc5",
+      "name": "Östers IF"
+    }
+  ],
+  "NOR.1/2025": [
+    {
+      "club_id": "6a84c428a4e9d42331ef",
+      "name": "Bodø/Glimt"
+    },
+    {
+      "club_id": "da00341249a5e0f02b21",
+      "name": "Bryne FK"
+    },
+    {
+      "club_id": "be6caf2b4485676d97f4",
+      "name": "FK Haugesund"
+    },
+    {
+      "club_id": "5838c868601cf07c287b",
+      "name": "Fredrikstad FK"
+    },
+    {
+      "club_id": "717cdcc7ab32446a16e9",
+      "name": "Hamarkameratene"
+    },
+    {
+      "club_id": "36d20cd3fdbd623d76c2",
+      "name": "KFUM-Kameratene Oslo"
+    },
+    {
+      "club_id": "af7e6089849f22f0bc4f",
+      "name": "Kristiansund BK"
+    },
+    {
+      "club_id": "864710cee5cba8fd5b69",
+      "name": "Molde FK"
+    },
+    {
+      "club_id": "6a6e12d71e5db5559133",
+      "name": "Rosenborg BK"
+    },
+    {
+      "club_id": "b142c965968fd215d987",
+      "name": "SK Brann"
+    },
+    {
+      "club_id": "3fb7b4832bfd0c4dbcf0",
+      "name": "Sandefjord"
+    },
+    {
+      "club_id": "192ed3d2435341b1da03",
+      "name": "Sarpsborg 08"
+    },
+    {
+      "club_id": "652627fd59915ab425a1",
+      "name": "Strømsgodset IF"
+    },
+    {
+      "club_id": "ed9f413cb1379cccfea1",
+      "name": "Tromsø IL"
+    },
+    {
+      "club_id": "3708f32bb85adbaedb82",
+      "name": "Viking FK"
+    },
+    {
+      "club_id": "88d3802a92ae6e2d3e28",
+      "name": "Vålerenga Fotball"
+    }
+  ],
+  "FIN.1/2025": [
+    {
+      "club_id": "e27c52d48bbc88ea1d72",
+      "name": "AC Oulu"
+    },
+    {
+      "club_id": "d744989986f779318b3d",
+      "name": "FC Haka"
+    },
+    {
+      "club_id": "d01b4628308022147f85",
+      "name": "FC Ilves"
+    },
+    {
+      "club_id": "d5d08420de076f754721",
+      "name": "FC Inter Turku"
+    },
+    {
+      "club_id": "8e3aa68dd145c6902c90",
+      "name": "FF Jaro"
+    },
+    {
+      "club_id": "39b51acef224a25e80d2",
+      "name": "HJK Helsinki"
+    },
+    {
+      "club_id": "0f0f33fc3e8cae2cb931",
+      "name": "IF Gnistan"
+    },
+    {
+      "club_id": "e925dfaa7ad9bc9f9949",
+      "name": "IFK Mariehamn"
+    },
+    {
+      "club_id": "f9c717c3ba9b16de3db6",
+      "name": "KTP Kotka"
+    },
+    {
+      "club_id": "80c8ec48544f7381920a",
+      "name": "KuPS Kuopio"
+    },
+    {
+      "club_id": "dae5bb4f4e29df177677",
+      "name": "SJK Seinäjoki"
+    },
+    {
+      "club_id": "3f7746e2633a63da0781",
+      "name": "Vaasan Palloseura"
+    }
+  ],
+  "IRL.1/2025": [
+    {
+      "club_id": "e6a67429c423fb2fa579",
+      "name": "Bohemian FC"
+    },
+    {
+      "club_id": "5aa1dadc8219878978ec",
+      "name": "Cork City FC"
+    },
+    {
+      "club_id": "04bfaade01d7a885b9d6",
+      "name": "Derry City FC"
+    },
+    {
+      "club_id": "4433363574834b15e246",
+      "name": "Drogheda United FC"
+    },
+    {
+      "club_id": "0d63074371c9b90a9ff6",
+      "name": "Galway United FC"
+    },
+    {
+      "club_id": "7902a42a22b2013222ef",
+      "name": "Shamrock Rovers FC"
+    },
+    {
+      "club_id": "3ea95bf0907a45057826",
+      "name": "Shelbourne FC"
+    },
+    {
+      "club_id": "2803f3b1520c0c43068e",
+      "name": "Sligo Rovers FC"
+    },
+    {
+      "club_id": "0b95b249fc2d34dd344f",
+      "name": "St Patrick's Athletic FC"
+    },
+    {
+      "club_id": "1fb3d1262be3a721124a",
+      "name": "Waterford FC"
+    }
+  ],
+  "BLR.1/2025": [
+    {
+      "club_id": "7f9fd40b10d79ea07fe8",
+      "name": "Arsienal"
+    },
+    {
+      "club_id": "42098bebef106346129d",
+      "name": "Dynama Br"
+    },
+    {
+      "club_id": "a07a405c27f46afa598f",
+      "name": "FC BATE Borisov"
+    },
+    {
+      "club_id": "a9729611f488d935af91",
+      "name": "FC Dinamo Minsk"
+    },
+    {
+      "club_id": "c84a83a185bb827d0d8d",
+      "name": "FC Maladziéčna-2018"
+    },
+    {
+      "club_id": "6d525f85392400cf4f4c",
+      "name": "FC Minsk"
+    },
+    {
+      "club_id": "cfd0b5f36ddea596a5b4",
+      "name": "FC Naftan Novopolotsk"
+    },
+    {
+      "club_id": "7266130f09c0fbdaf8f0",
+      "name": "FC Sluck-2024"
+    },
+    {
+      "club_id": "ac8e4f9d98f84c1c75ad",
+      "name": "FC Smarhóń"
+    },
+    {
+      "club_id": "ee3b3b757fa32c920889",
+      "name": "FC Viciebsk"
+    },
+    {
+      "club_id": "4704db0358bec2064876",
+      "name": "Homiel"
+    },
+    {
+      "club_id": "6d1b9a8b23ff28f59550",
+      "name": "Islac"
+    },
+    {
+      "club_id": "693c7f4a2efe13d7eadc",
+      "name": "ML Vitebsk"
+    },
+    {
+      "club_id": "6def1fad34c7d101d5b6",
+      "name": "Nioman"
+    },
+    {
+      "club_id": "fe597eb82469e5bfe19e",
+      "name": "Slavija"
+    },
+    {
+      "club_id": "a7f34034cb98c4d9db76",
+      "name": "Tarpieda"
+    }
+  ],
+  "KAZ.1/2025": [
+    {
+      "club_id": "86c9e11ed9ecdf060948",
+      "name": "Aqtobe"
+    },
+    {
+      "club_id": "79dd98b81ad05c555122",
+      "name": "FC Astana"
+    },
+    {
+      "club_id": "f5e1124dac1fa9f91d5e",
+      "name": "FC Atyrau"
+    },
+    {
+      "club_id": "191fd81b17fc77af508a",
+      "name": "FC Elimai Semei"
+    },
+    {
+      "club_id": "f0d978648bc630d7c0b4",
+      "name": "FC Kairat Almaty"
+    },
+    {
+      "club_id": "b34a2770643d214043ee",
+      "name": "FC Ordabasy Shymkent"
+    },
+    {
+      "club_id": "40e339f2d7fd7e09ea49",
+      "name": "FC Tobol"
+    },
+    {
+      "club_id": "51c19678f6066f341a9e",
+      "name": "Jenis"
+    },
+    {
+      "club_id": "5b6774ba1ca1ca4fc7f8",
+      "name": "Jetisu"
+    },
+    {
+      "club_id": "8ed28443164047016f70",
+      "name": "Oqjetpes"
+    },
+    {
+      "club_id": "c6b9f0d61e18b44e4d37",
+      "name": "Qaisar"
+    },
+    {
+      "club_id": "88945e6623ae3b9716e3",
+      "name": "Qyzyljar"
+    },
+    {
+      "club_id": "5d6b8a92fae7c65b0a6c",
+      "name": "Turan (Türkistan)"
+    },
+    {
+      "club_id": "38e1984bcb72bd7f7fbe",
+      "name": "Ulytau"
+    }
+  ],
+  "ISL.1/2025": [
+    {
+      "club_id": "cf65215d953936027f0c",
+      "name": "Breiðablik"
+    },
+    {
+      "club_id": "f465d023a5ccbe97193a",
+      "name": "FH Hafnarfjörður"
+    },
+    {
+      "club_id": "d6fa30ff5e309a3e912b",
+      "name": "Fram Reykjavík"
+    },
+    {
+      "club_id": "2f255bf91875be885fe0",
+      "name": "KA Akureyri"
+    },
+    {
+      "club_id": "719b3c3384f2a13a5c69",
+      "name": "KR Reykjavík"
+    },
+    {
+      "club_id": "9da8a8be16ff77886d7a",
+      "name": "Stjarnan"
+    },
+    {
+      "club_id": "9c12bb048441af45dda4",
+      "name": "UMF Afturelding"
+    },
+    {
+      "club_id": "9d6c43004528007dc521",
+      "name": "Valur Reykjavík"
+    },
+    {
+      "club_id": "740828790f32250e8b90",
+      "name": "Víkingur Reykjavík"
+    },
+    {
+      "club_id": "2b40ac41eb171c786676",
+      "name": "ÍA Akranes"
+    },
+    {
+      "club_id": "6e9a88e63ec44f1ebcdf",
+      "name": "ÍBV Vestmannaeyjar"
+    },
+    {
+      "club_id": "6e0b9f99dd222d025354",
+      "name": "ÍF Vestri"
+    }
+  ],
+  "FRO.1/2025": [
+    {
+      "club_id": "d657573c0d2fa45bc66f",
+      "name": "07 Vestur"
+    },
+    {
+      "club_id": "b73166a63f34e47063cf",
+      "name": "B36 Tórshavn"
+    },
+    {
+      "club_id": "d4bf6a666870bc330fec",
+      "name": "B68 Toftir"
+    },
+    {
+      "club_id": "12b943a96506ba0a3cfa",
+      "name": "EB/Streymur"
+    },
+    {
+      "club_id": "0928297ad0ac71bc7638",
+      "name": "FC Suðuroy"
+    },
+    {
+      "club_id": "77aa6ee5f0160e1a4707",
+      "name": "HB Tórshavn"
+    },
+    {
+      "club_id": "b98ec897d9701dec1402",
+      "name": "KÍ Klaksvík"
+    },
+    {
+      "club_id": "40fd9d3493e62add453b",
+      "name": "NSÍ Runavík"
+    },
+    {
+      "club_id": "96fec26c21fc8c445f9d",
+      "name": "TB Tvøroyri"
+    },
+    {
+      "club_id": "3e85142f5b5c3971ba51",
+      "name": "Víkingur Gøta"
+    }
+  ],
+  "FRO.2/2025": [
+    {
+      "club_id": "00916b227434660def4e",
+      "name": "07 Vestur II"
+    },
+    {
+      "club_id": "b4f6b75bca45fcfc556c",
+      "name": "AB Argir"
+    },
+    {
+      "club_id": "109284aecb3c83af24e4",
+      "name": "B36 II"
+    },
+    {
+      "club_id": "aa20045df7cdb92f7c7e",
+      "name": "B71 Sandoy"
+    },
+    {
+      "club_id": "612f8437bbec737b4c48",
+      "name": "EB/Streymur II"
+    },
+    {
+      "club_id": "ff53d709e15747d4050e",
+      "name": "KÍ II"
+    },
+    {
+      "club_id": "a29bf2b021743def9837",
+      "name": "NSÍ II"
+    },
+    {
+      "club_id": "4b31f22d1ebddb340d7b",
+      "name": "Skála ÍF"
+    },
+    {
+      "club_id": "f7912475d36b12955492",
+      "name": "Víkingur II"
+    },
+    {
+      "club_id": "eb2c2323161a1ca7b871",
+      "name": "ÍF Fuglafjørdur"
+    }
+  ],
+  "GEO.1/2025": [
+    {
+      "club_id": "b2ddf0c7ceed23c913db",
+      "name": "FC Dila Gori"
+    },
+    {
+      "club_id": "ffe7eb607413e650e88f",
+      "name": "FC Dinamo Batumi"
+    },
+    {
+      "club_id": "27faea72c3fb5c22251e",
+      "name": "FC Dinamo Tbilisi"
+    },
+    {
+      "club_id": "b885802e538d97e04027",
+      "name": "FC Iberia 1999 Tbilisi"
+    },
+    {
+      "club_id": "de221da5c44648ce810f",
+      "name": "FC Samgurali"
+    },
+    {
+      "club_id": "937109f045903cb3d676",
+      "name": "FC Telavi"
+    },
+    {
+      "club_id": "f1dd31723c89ba103512",
+      "name": "FC Torpedo Kutaisi"
+    },
+    {
+      "club_id": "5f2cf8bf358aa5efc26f",
+      "name": "Gagra GU"
+    },
+    {
+      "club_id": "439209e5747865ba65d9",
+      "name": "Gareji 1960 (Sagarejo)"
+    },
+    {
+      "club_id": "d36f3b38bd1c08c93858",
+      "name": "Kolxeti 1913 (Photi)"
+    }
+  ],
+  "GEO.2/2025": [
+    {
+      "club_id": "de1b53126d3c6967d8fd",
+      "name": "Dinamo-2 (Tbilisi)"
+    },
+    {
+      "club_id": "68fa5f8b5f6afbad8b7e",
+      "name": "FC Samtredia"
+    },
+    {
+      "club_id": "5d2b2806101b6ffb26cd",
+      "name": "FC Sioni Bolnisi"
+    },
+    {
+      "club_id": "3c1b7a4875f1d8c95091",
+      "name": "Gonio (Batumi)"
+    },
+    {
+      "club_id": "aa06310953d24766d183",
+      "name": "Iberia 1999-2 (Tbilisi)"
+    },
+    {
+      "club_id": "5fad2d30c80440137fe2",
+      "name": "Lokomotivi (Tbilisi)"
+    },
+    {
+      "club_id": "7ca0844f95db6887f5ce",
+      "name": "Merani (Martvili)"
+    },
+    {
+      "club_id": "b8e0f5a28342aa5fccac",
+      "name": "Meshaxte"
+    },
+    {
+      "club_id": "26021697219c3436fbaa",
+      "name": "Rustavi"
+    },
+    {
+      "club_id": "c3f0c31057628d273e62",
+      "name": "Spaeri"
+    }
+  ],
+  "SWE.2/2025": [
+    {
+      "final_pos_2025": 1,
+      "club_id": "85fda7897e75d8d1b2be",
+      "name": "Västerås SK",
+      "source_name": "Västerås SK"
+    },
+    {
+      "final_pos_2025": 2,
+      "club_id": "62090ac9e934991ca8a8",
+      "name": "Kalmar FF",
+      "source_name": "Kalmar FF"
+    },
+    {
+      "final_pos_2025": 3,
+      "club_id": "9d0a61a83677c653a668",
+      "name": "Örgryte Göteborg",
+      "source_name": "Örgryte IS (Göteborg)"
+    },
+    {
+      "final_pos_2025": 4,
+      "club_id": "87fb031065f177b892b0",
+      "name": "Oddevold",
+      "source_name": "IK Oddevold (Uddevalla)"
+    },
+    {
+      "final_pos_2025": 5,
+      "club_id": "7a4fbf980cbfa14f0b69",
+      "name": "Falkenberg",
+      "source_name": "Falkenbergs FF"
+    },
+    {
+      "final_pos_2025": 6,
+      "club_id": "12a5c1866dab4c762cab",
+      "name": "Varberg BoIS",
+      "source_name": "Varbergs BoIS"
+    },
+    {
+      "final_pos_2025": 7,
+      "club_id": "492ef90b2e431fadff0b",
+      "name": "Helsingborgs IF",
+      "source_name": "Helsingborgs IF"
+    },
+    {
+      "final_pos_2025": 8,
+      "club_id": "b4dd2aac00678b9c39c3",
+      "name": "IK Brage",
+      "source_name": "IK Brage (Borlänge)"
+    },
+    {
+      "final_pos_2025": 9,
+      "club_id": "3eaf9399b036c2819a34",
+      "name": "Landskrona BoIS",
+      "source_name": "Landskrona BoIS"
+    },
+    {
+      "final_pos_2025": 10,
+      "club_id": "3bbd61485a8847b064f6",
+      "name": "Sandvikens IF",
+      "source_name": "Sandvikens IF"
+    },
+    {
+      "final_pos_2025": 11,
+      "club_id": "6961241a763a5c490b3a",
+      "name": "GIF Sundsvall",
+      "source_name": "GIF Sundsvall"
+    },
+    {
+      "final_pos_2025": 12,
+      "club_id": "bab14b61f21077f2a359",
+      "name": "Östersunds FK",
+      "source_name": "Östersunds FK"
+    },
+    {
+      "final_pos_2025": 13,
+      "club_id": "e27e5ed2631c6b5bbc55",
+      "name": "Utsikten",
+      "source_name": "Utsiktens BK (Göteborg)"
+    },
+    {
+      "final_pos_2025": 14,
+      "club_id": "1ed64d588942ab2a252e",
+      "name": "Örebro SK",
+      "source_name": "Örebro SK"
+    },
+    {
+      "final_pos_2025": 15,
+      "club_id": "64ef0f58e60f5ee9d03b",
+      "name": "Trelleborgs FF",
+      "source_name": "Trelleborgs FF"
+    },
+    {
+      "final_pos_2025": 16,
+      "club_id": "4af4a20722ac71120716",
+      "name": "Umea",
+      "source_name": "Umeå FC"
+    }
+  ],
+  "NOR.2/2025": [
+    {
+      "final_pos_2025": 1,
+      "club_id": "4e42c0b269dbe61e88b4",
+      "name": "Lillestrøm SK",
+      "source_name": "Lillestrøm SK"
+    },
+    {
+      "final_pos_2025": 2,
+      "club_id": "447fdc38a5e9cf5ab385",
+      "name": "IK Start",
+      "source_name": "IK Start"
+    },
+    {
+      "final_pos_2025": 3,
+      "club_id": "bbbfb7f0a077d1fdb8a4",
+      "name": "Kongsvinger IL",
+      "source_name": "Kongsvinger IL"
+    },
+    {
+      "final_pos_2025": 4,
+      "club_id": "6469ca8bb0bc06b773a6",
+      "name": "Aalesunds FK",
+      "source_name": "Aalesunds FK"
+    },
+    {
+      "final_pos_2025": 5,
+      "club_id": "e17950bdaba731a0866e",
+      "name": "Egersunds IK",
+      "source_name": "Egersunds IK"
+    },
+    {
+      "final_pos_2025": 6,
+      "club_id": "f7181761e06558d2db80",
+      "name": "Ranheim",
+      "source_name": "Ranheim IL"
+    },
+    {
+      "final_pos_2025": 7,
+      "club_id": "f9bcc87cd4d068492933",
+      "name": "Lyn Oslo",
+      "source_name": "Lyn 1896 FK"
+    },
+    {
+      "final_pos_2025": 8,
+      "club_id": "677158f13318e424cd02",
+      "name": "Sogndal",
+      "source_name": "Sogndal Fotball"
+    },
+    {
+      "final_pos_2025": 9,
+      "club_id": "a7452a8391282bbd31ce",
+      "name": "Odds BK",
+      "source_name": "Odds BK"
+    },
+    {
+      "final_pos_2025": 10,
+      "club_id": "f10aeaad80814eed95fb",
+      "name": "IL Hødd",
+      "source_name": "IL Hødd"
+    },
+    {
+      "final_pos_2025": 11,
+      "club_id": "7fcbc64422b1881dc423",
+      "name": "Stabæk",
+      "source_name": "Stabæk Fotball"
+    },
+    {
+      "final_pos_2025": 12,
+      "club_id": "20d18fe3c8c9684aa394",
+      "name": "Asane",
+      "source_name": "Åsane Fotball"
+    },
+    {
+      "final_pos_2025": 13,
+      "club_id": "eff8460be2a9a9b33d42",
+      "name": "Raufoss IL",
+      "source_name": "Raufoss Fotball"
+    },
+    {
+      "final_pos_2025": 14,
+      "club_id": "12734ba692476572d26b",
+      "name": "Moss FK",
+      "source_name": "Moss FK"
+    },
+    {
+      "final_pos_2025": 15,
+      "club_id": "d64ccf6d46eb6cb7e9b4",
+      "name": "Mjøndalen IF",
+      "source_name": "Mjøndalen IF"
+    },
+    {
+      "final_pos_2025": 16,
+      "club_id": "591579cd3957f5cae88d",
+      "name": "Skeid Fotball",
+      "source_name": "Skeid Fotball"
+    }
+  ],
+  "EST.1/2025": [
+    {
+      "final_pos_2025": 1,
+      "club_id": "70271b19242b9ac5c75f",
+      "name": "FC Flora Tallinn",
+      "source_name": "Tallinna FC Flora"
+    },
+    {
+      "final_pos_2025": 2,
+      "club_id": "e1977b91b90fc3a5183d",
+      "name": "FC Levadia Tallinn",
+      "source_name": "Tallinna FCI Levadia"
+    },
+    {
+      "final_pos_2025": 3,
+      "club_id": "e0f046d821b9fe870367",
+      "name": "JK Nõmme Kalju",
+      "source_name": "Nõmme Kalju FC"
+    },
+    {
+      "final_pos_2025": 4,
+      "club_id": "a683d9000f2cd310f804",
+      "name": "Paide Linnameeskond",
+      "source_name": "Paide linnameeskond"
+    },
+    {
+      "final_pos_2025": 5,
+      "club_id": "3e54f6d8c27077ba56a0",
+      "name": "JK Trans Narva",
+      "source_name": "Narva JK Trans"
+    },
+    {
+      "final_pos_2025": 6,
+      "club_id": "d977b5f034d648016215",
+      "name": "Pärnu JK Vaprus",
+      "source_name": "Pärnu JK Vaprus"
+    },
+    {
+      "final_pos_2025": 7,
+      "club_id": "b104bcf905db60d292d9",
+      "name": "Harju",
+      "source_name": "Harju JK Laagri"
+    },
+    {
+      "final_pos_2025": 8,
+      "club_id": "a62fbda5985354836fe8",
+      "name": "JK Tammeka Tartu",
+      "source_name": "Tartu JK Tammeka"
+    },
+    {
+      "final_pos_2025": 9,
+      "club_id": "b2e56b48f4a791d5909b",
+      "name": "FC Kuressaare",
+      "source_name": "FC Kuressaare"
+    },
+    {
+      "final_pos_2025": 10,
+      "club_id": "f7ed229a17343ba81286",
+      "name": "Kalev Tallinn",
+      "source_name": "JK Tallinna Kalev"
+    }
+  ],
+  "LVA.1/2025": [
+    {
+      "final_pos_2025": 1,
+      "club_id": "33e05fa611f04c7edcf9",
+      "name": "Rīga FC",
+      "source_name": "Rīga FC"
+    },
+    {
+      "final_pos_2025": 2,
+      "club_id": "c763a3926c2e91597b51",
+      "name": "FK RFS",
+      "source_name": "FK Rīgas Futbola Skola"
+    },
+    {
+      "final_pos_2025": 3,
+      "club_id": "92a5955d4ed90e186f39",
+      "name": "FK Liepāja",
+      "source_name": "FK Liepāja"
+    },
+    {
+      "final_pos_2025": 4,
+      "club_id": "6eef8c4ca432f20a6f57",
+      "name": "BFC Daugavpils",
+      "source_name": "BFC Daugavpils"
+    },
+    {
+      "final_pos_2025": 5,
+      "club_id": "ec2dcf4e380aa5096472",
+      "name": "FK Auda",
+      "source_name": "FK Auda (Ķekava)"
+    },
+    {
+      "final_pos_2025": 6,
+      "club_id": "5bc98bd21c1fd5c3682c",
+      "name": "FK Jelgava",
+      "source_name": "FS Jelgava"
+    },
+    {
+      "final_pos_2025": 7,
+      "club_id": "128c87783f306eb6d481",
+      "name": "Tukums",
+      "source_name": "FK Tukums 2000/TSS (Tukums)"
+    },
+    {
+      "final_pos_2025": 8,
+      "club_id": "1f606a82cf8f5eb594f0",
+      "name": "Super Nova",
+      "source_name": "SK Super Nova (Olaine)"
+    },
+    {
+      "final_pos_2025": 9,
+      "club_id": "4449eb061d8942d75412",
+      "name": "Grobiņas SC",
+      "source_name": "FK Grobiņa"
+    },
+    {
+      "final_pos_2025": 10,
+      "club_id": "07c1ca0f5262659c758f",
+      "name": "Metta (Rīga)",
+      "source_name": "FS Metta/Latvijas Universitāte (Rīga)"
+    }
+  ],
+  "LTU.1/2025": [
+    {
+      "final_pos_2025": 1,
+      "club_id": "8eb3412d14c1c133f56a",
+      "name": "FK Kauno Žalgiris",
+      "source_name": "Kauno Žalgiris"
+    },
+    {
+      "final_pos_2025": 2,
+      "club_id": "f702cdfd54c6adfcf4d9",
+      "name": "FC Hegelmann",
+      "source_name": "Hegelmann Litauen (Žemaitkiemis)"
+    },
+    {
+      "final_pos_2025": 3,
+      "club_id": "017c9cb5777a41c09578",
+      "name": "VMFD Žalgiris",
+      "source_name": "Žalgiris (Vilnius)"
+    },
+    {
+      "final_pos_2025": 4,
+      "club_id": "e07d437656468097e033",
+      "name": "FK Sūduva",
+      "source_name": "Sūduva (Marijampolė)"
+    },
+    {
+      "final_pos_2025": 5,
+      "club_id": "318301b5b1ab67fb8238",
+      "name": "FA Šiauliai",
+      "source_name": "FA Šiauliai"
+    },
+    {
+      "final_pos_2025": 6,
+      "club_id": "cb6d7966468d639231e2",
+      "name": "Panevėžys",
+      "source_name": "FK Panevėžys"
+    },
+    {
+      "final_pos_2025": 7,
+      "club_id": "475196b1237c3580d8fe",
+      "name": "FC Džiugas",
+      "source_name": "Džiugas (Telšiai)"
+    },
+    {
+      "final_pos_2025": 8,
+      "club_id": "7a690cca775e26d7472e",
+      "name": "FK Banga",
+      "source_name": "Banga (Gargždai)"
+    },
+    {
+      "final_pos_2025": 9,
+      "club_id": "7b5f28cb78285681c82b",
+      "name": "FK Riteriai",
+      "source_name": "FK Riteriai (Vilnius)"
+    },
+    {
+      "final_pos_2025": 10,
+      "club_id": "f3a1d3c6734663b7e0da",
+      "name": "Dainava (Alytus)",
+      "source_name": "DFK Dainava (Alytus)"
+    }
+  ]
+}

@@ -73,7 +73,7 @@ FRA.3,2026-27,18,0,0,0,no-post-July-ledger-results
 FRO.1,2026,10,75,0,0,no-post-July-ledger-results
 FRO.2,2026,10,75,0,0,no-post-July-ledger-results
 FRO.3,2026,11,0,0,0,no-post-July-ledger-results
-GEO.1,2026,10,95,0,0,no-post-July-ledger-results
+GEO.1,2026,10,95,0,85,coverage-not-certified-complete
 GEO.2,2026,10,95,0,0,no-post-July-ledger-results
 GEO.3,2026,16,119,0,0,no-post-July-ledger-results
 GEO.4,2026,16,0,0,0,no-post-July-ledger-results
@@ -168,7 +168,7 @@ SUI.1,2026-27,12,0,0,107,coverage-not-certified-complete
 SUI.2,2026-27,10,0,0,0,no-post-July-ledger-results
 SVK.1,2026-27,12,0,0,105,coverage-not-certified-complete
 SVK.2,2026-27,16,0,0,0,no-post-July-ledger-results
-SVN.1,2026-27,10,0,0,0,no-post-July-ledger-results
+SVN.1,2026-27,10,0,0,90,coverage-not-certified-complete
 SVN.2,2026-27,16,0,0,0,no-post-July-ledger-results
 SVN.3.vzhod,2026-27,14,0,0,0,no-post-July-ledger-results
 SVN.3.zahod,2026-27,14,0,0,0,no-post-July-ledger-results
