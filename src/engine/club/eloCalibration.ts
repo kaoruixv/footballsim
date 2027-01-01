@@ -8,6 +8,7 @@ import approved from './eloRatingsV8.json'
 import snapshots from './eloSnapshotsV10.json'
 import revisions from './eloSnapshotsV11.json'
 import globalReview from './eloSnapshotsV12.json'
+import performanceReview from './eloSnapshotsV13.json'
 import {calendarOrigin} from './calendarOrigin'
 import type {Club,Inputs,RatingSettlement,Start,Options} from './types'
 import {randomFor,strength} from './match'
@@ -27,13 +28,16 @@ const v6=reviewed as unknown as Record<string,[number,number]>
 const v10=snapshots as unknown as Record<string,[number|null,number|null]>
 const v11=revisions as unknown as Record<string,[number|null,number|null,number|null,number|null]>
 const v12=globalReview as unknown as Record<string,[number|null,number|null,number|null,number|null]>
+const v13:Record<string,(number|null)[]>=performanceReview
 export const snapshotRating=(id:string,date:string,policy:Options['eloPolicy']='half-year-v10'):number|undefined=>
+  policy==='half-year-v13'?((date==='2025-07-01'?v13[id]?.[0]:date==='2027-01-01'?v13[id]?.[3]:undefined)??snapshotRating(id,date,'half-year-v12')):
   policy==='half-year-v12'?((date==='2025-07-01'?v12[id]?.[0]:date==='2027-01-01'?v12[id]?.[3]:undefined)??snapshotRating(id,date,'half-year-v11')):
   date==='2025-07-01'?((policy==='half-year-v11'?v11[id]?.[0]:undefined)??v10[id]?.[0]??undefined):
   date==='2027-01-01'?((policy==='half-year-v11'?v11[id]?.[3]:undefined)??v10[id]?.[1]??undefined):undefined
-export const usesCalibratedElo=(policy:Options['eloPolicy'])=>policy==='half-year-v12'||policy==='half-year-v11'||policy==='half-year-v10'||policy==='half-year-v2'||policy==='half-year-v3'||policy==='half-year-v4'||policy==='half-year-v5'||(policy==='half-year-v6'||policy==='half-year-v7'||(policy==='half-year-v8'||policy==='half-year-v9'))
+export const usesCalibratedElo=(policy:Options['eloPolicy'])=>policy==='half-year-v13'||policy==='half-year-v12'||policy==='half-year-v11'||policy==='half-year-v10'||policy==='half-year-v2'||policy==='half-year-v3'||policy==='half-year-v4'||policy==='half-year-v5'||(policy==='half-year-v6'||policy==='half-year-v7'||(policy==='half-year-v8'||policy==='half-year-v9'))
 // Versioned adjustments preserve the exact previous candidate's replay.
 export const calibratedRating=(id:string,start:Start,policy:Options['eloPolicy']='half-year-v2'):number|undefined=>
+  policy==='half-year-v13'?(v13[id]?.[start==='2026-01-01'?1:2]??calibratedRating(id,start,'half-year-v12')):
   policy==='half-year-v12'?(v12[id]?.[start==='2026-01-01'?1:2]??calibratedRating(id,start,'half-year-v11')):
   policy==='half-year-v11'?(v11[id]?.[start==='2026-01-01'?1:2]??calibratedRating(id,start,'half-year-v10')):
   policy==='half-year-v10'?calibratedRating(id,start,'half-year-v9'):
@@ -46,6 +50,13 @@ export function ratingSwing(seed:number,id:string,date:string,max:number){
   return Math.round((random()+random()-1)*max)
 }
 export function calibratedClub(c:Club,start:Start,policy:Options['eloPolicy']='half-year-v2',openingDate:string=start):Club{
+  if(policy==='half-year-v13'){
+    // Evidence-based prior adjustments do not replace dated observations.
+    if(expansionClub(c,start)&&c.elo!==null&&c.eloDate&&c.eloDate<=start&&openingDate>='2026-01-01')
+      return calibratedClub(c,start,'half-year-v12',openingDate)
+    const value=openingDate<'2026-01-01'?v13[c.id]?.[0]:v13[c.id]?.[start==='2026-01-01'?1:2]
+    return value==null?calibratedClub(c,start,'half-year-v12',openingDate):{...c,simulationElo:value}
+  }
   if(policy==='half-year-v12'){
     // The approved review only discounts model priors, not dated observations.
     if(expansionClub(c,start)&&c.elo!==null&&c.eloDate&&c.eloDate<=start&&openingDate>='2026-01-01')
@@ -74,7 +85,7 @@ export function calibratedClub(c:Club,start:Start,policy:Options['eloPolicy']='h
 }
 // Snapshot-only ledger: independent of subsequently generated entrants and fixtures.
 export function openingRatingSettlement(input:Inputs):RatingSettlement {
-  const snapshotsPolicy=input.options.eloPolicy==='half-year-v10'||input.options.eloPolicy==='half-year-v11'||input.options.eloPolicy==='half-year-v12'
+  const snapshotsPolicy=input.options.eloPolicy==='half-year-v10'||input.options.eloPolicy==='half-year-v11'||input.options.eloPolicy==='half-year-v12'||input.options.eloPolicy==='half-year-v13'
   const date=snapshotsPolicy?calendarOrigin(input.start,input.options):input.start
   const balanced=input.options.eloPolicy==='half-year-v9'||snapshotsPolicy
   const clubs=new Map<string,Club>()

@@ -8,7 +8,7 @@ const legacySelection=process.argv[6]==='selective-v4'
 const russia=process.argv.includes('--reinstate-russia')
 const seed=Number(process.argv[5]??19)
 const through=process.argv[3]??'2035-07-01'
-assert(['half-year-v1','half-year-v2','half-year-v3','half-year-v4','half-year-v5','half-year-v6','half-year-v7','half-year-v8','half-year-v9','half-year-v10','half-year-v11','half-year-v12'].includes(policy))
+assert(['half-year-v1','half-year-v2','half-year-v3','half-year-v4','half-year-v5','half-year-v6','half-year-v7','half-year-v8','half-year-v9','half-year-v10','half-year-v11','half-year-v12','half-year-v13'].includes(policy))
 assert(/^20\d\d-07-01$/.test(through)&&through>='2028-07-01')
 const server=await createServer({optimizeDeps:{noDiscovery:true},server:{middlewareMode:true,hmr:false,ws:false},appType:'custom'})
 const original=globalThis.fetch
@@ -134,9 +134,9 @@ try{
   }
   for(const start of ['2026-01-01','2026-07-01']){
     const chosen=russia?{'UEFA.cl':'background','UEFA.el':'background','UEFA.co':'background'}:{'UEFA.cl':'background'}
-    let t=await open(start,selective?chosen:{...chosen,...fullBackground(chosen,start,['half-year-v6','half-year-v7','half-year-v8','half-year-v9','half-year-v10','half-year-v11','half-year-v12'].includes(policy),legacySelection?'selective-v4':'selective-v9')},seed)
+    let t=await open(start,selective?chosen:{...chosen,...fullBackground(chosen,start,['half-year-v6','half-year-v7','half-year-v8','half-year-v9','half-year-v10','half-year-v11','half-year-v12','half-year-v13'].includes(policy),legacySelection?'selective-v4':'selective-v9')},seed)
     assert.equal(state(t).options.fixturePolicy,legacySelection?undefined:'future-template-v1')
-    if(!legacySelection&&['half-year-v8','half-year-v9','half-year-v10','half-year-v11','half-year-v12'].includes(policy))assert.equal(state(t).options.reservePolicy,'reserves-v2')
+    if(!legacySelection&&['half-year-v8','half-year-v9','half-year-v10','half-year-v11','half-year-v12','half-year-v13'].includes(policy))assert.equal(state(t).options.reservePolicy,'reserves-v2')
     if(selective)assert.equal(state(t).options.domesticPolicy,legacySelection?'selective-v4':'selective-v9')
     const pools=Object.values(t.settings).filter(level=>level==='database-only').length
     assert.equal(pools>0,selective)
