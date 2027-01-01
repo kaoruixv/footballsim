@@ -1,4 +1,4 @@
-import {confidenceAfter,moraleAt,type Confidence} from './club/confidence'
+import {confidenceAfter,moraleAt,type Confidence} from './confidence'
 import type {TeamPlan,Workload} from './management'
 
 export type ResultConfidence={expected:number;goals:number;shootout:number;rivalry:boolean;progression:boolean}

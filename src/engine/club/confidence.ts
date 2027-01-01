@@ -3,17 +3,7 @@ import named from './rivalriesV1.json'
 import additional from './rivalriesV2.json'
 import type {Options} from './types'
 
-export type Confidence={day:number;value:number}
-
-export function moraleAt(last:Confidence|undefined,day:number){
-  return last?last.value*2**(-Math.max(0,day-last.day)/14):0
-}
-
-export function confidenceAfter(before:number,day:number,expected:number,goals:number,shootout=0,derby:boolean|number=false,progression=false):Confidence{
-  const actual=goals===0?.5:goals>0?1:0
-  const change=12*(actual-expected)*(typeof derby==='number'?derby:derby?1.5:1)+Math.sign(shootout)+(progression?2:0)
-  return {day,value:Math.max(-30,Math.min(30,before+change))}
-}
+export {moraleAt,confidenceAfter,type Confidence} from '../confidence'
 
 // Explicit rivalries retain their historical, stronger confidence modifier.
 const rivals=new Map<string,string>()

@@ -1,5 +1,7 @@
+import {execFileSync} from 'node:child_process';
 import assert from 'node:assert/strict';
 import {createServer} from 'vite';
+execFileSync(process.execPath,['scripts/buildWorldFinalArchive.mjs','--check'],{stdio:'inherit'});
 const server=await createServer({optimizeDeps:{noDiscovery:true},server:{middlewareMode:true,hmr:false,ws:false},appType:'custom'});
 try {
  const {startCombinedNational,advanceCombinedNational,activeNationalFixtures}=await server.ssrLoadModule('/src/engine/combinedNational.ts');

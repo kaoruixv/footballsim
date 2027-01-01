@@ -1,5 +1,9 @@
 # Performance workflow and benchmark register
 
+## 1.6.1 initial JS release budget · 2027-01-01
+
+Reproducer: `npm run build` then `npm run test:release` (initial HTML JS gzip sum). Fully merged baseline 1,501,613 bytes exceeding 1,404,963-byte budget. Extracted shared confidence primitives from club-only locality/reserve data: 1,426,389 bytes. Projected 964 exact World Cup finals records from unchanged calibration JSONL (generator checked by historical fixture gate): 1,340,518 bytes, 10.7% smaller, below budget by 64,445. Package, historical projection, national shared session, shared dynamics and deterministic Elo/replay passed. No time/heap improvement claimed; browser unavailable.
+
 ## 1.6.1 consolidation replay check · 2027-01-01
 
 Re-ran the same eight-league seed-42 reproducer after V12 and Eastern survival integration: isolated detailed/background/future edits 0 calls (4.15/2.16/2.32 ms), dependent edit 824 calls (355.19 ms, two build passes/one resolve pass), reserved edit 3 calls. Late survival-sensitive edits now require dependent replay and strict save validation passes. Earlier 632-call baseline used different rating/policy inputs; this is not a controlled speed comparison. Heap/peak memory not remeasured.

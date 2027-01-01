@@ -1,7 +1,7 @@
 import {cnlPublishedDate} from '../../engine/concacafNationsLeague';
 import type {Match,Tournament,TournamentGroup} from '../../types';
 import type {FixedResult} from '../../engine/resultRules';
-import worldCalibration from '../../../scripts/fixtures/calibration-world.jsonl?raw';
+import worldCalibration from './worldFinalArchive.json';
 import {recordedQualifyingResult} from '../../engine/replayReport';
 import {unl2027Scores} from './unl2027';
 import {worldCup2026Date,worldCup2026Pairing,worldCup2026Recorded} from './worldCup2026Results';
@@ -371,10 +371,7 @@ function wcKey(year:number,phase:string,home:string,away:string){
 function worldFinalArchive(){
   if(!worldFinals){
     worldFinals=new Map();
-    for(const line of worldCalibration.trim().split('\n')){
-      if(!line.includes('World Cup group')&&!line.includes('World Cup knockout'))continue;
-      const [date,home,away,,,,competition,stage,h,a,extra]=JSON.parse(line) as [string,string,string,string,string,string,string,Match['stage'],number,number,number];
-      if(competition!=='WORLD_CUP')continue;
+    for(const [date,home,away,stage,h,a,extra] of worldCalibration as [string,string,string,Match['stage'],number,number,number][]){
       const year=Number(date.slice(0,4));
       const phase=stage==='GROUP'&&secondGroupDates[year]&&date>=secondGroupDates[year]?'GROUP2':stage;
       const key=wcKey(year,phase,home,away);
