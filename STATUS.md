@@ -1,5 +1,10 @@
 # Current project status (short handoff)
 
+## 1.6.1 cross-snapshot Elo recalibration · 2027-01-01
+
+- Payload `0413b6c1` on `codex/161-integration` from `9cb6cd12`. New-save immutable `half-year-v10`: 16,049 stable IDs, 14,129 July 2025 ratings (1,612 backsolved from 12,998 verified results), 13,909 January 2027 ratings (1,424 updated from 10,603 results). 2026 anchors and existing save policies unchanged; exact Jan 2027 historical opening uses global snapshot, normal saved simulations settle their own results. Fixed 324 UEFA weights, held eight conflicting fixture rows; 982 unsupported A/B revisions and 779 imputed/staged priors held. July 2025 is retrospective, not observed. [Agent C audit and reproduction](research/elo161/agent-c-audit.md).
+- PASS deterministic output reproduction, V10 opening/settlement/snapshot-isolation regression, V8 legacy hash, V9 global/balance, fixture replay, reserve rules, start dates, historical completion, scoring saves, movement coverage, table insights, QA impact/receipt, TypeScript, build and public package. Full exact-candidate [receipt](../qa-club-elo-table/browser-Al6Ld5/receipt.json) stopped at localhost EPERM (1/156 pass; 154 unchecked); full release QA and separate `codex/161-all-integrated` reconciliation remain pending. No push, main merge or deployment.
+
 ## 1.6.1 Agent 3 regulation integration and Agent A Elo audit · 2027-01-01
 
 - Payload `a6eb2957` on `codex/161-integration`: reconciled 35 highlighted discrepancies against current dated engine and official rules. New-save-only `verified-movement-v1`: ENG.2 from 2026/27 reseeds semifinals; CRO.3→CRO.2 two-legged challenge from 2026/27 with Dinamo B sporting protection and aligned table zones (CRO.2→CRO.1 remains 2027/28); AZE.2/3 2025/26 neutral survival ties and verified AZE.3 22+5 split. Missing AZE.3 opening remains deferred. Existing saves retain their old rule behavior; no match/fixture inputs changed. [Reconciliation and source holds](research/movement161/agent3-audit.md). 809 unique submitted targets, 585 with holds, 275 lacking substantive external references. Do not bulk import.
