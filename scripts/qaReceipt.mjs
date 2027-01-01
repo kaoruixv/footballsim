@@ -13,15 +13,27 @@ const fileHash=path=>existsSync(path)?sha(readFileSync(path)):null;
 export function treeHash(root,modules=false){
   if(!existsSync(root)||!statSync(root).isDirectory())return null;
   const hash=createHash('sha256');
+  const active=new Set();
   function visit(dir,prefix=''){
+    const actual=realpathSync(dir);
+    if(active.has(actual))throw Error('Cyclic dependency directory: '+dir);
+    active.add(actual);
     for(const entry of readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0)){
       if(modules&&!prefix&&entry.name.startsWith('.vite'))continue;
       const path=join(dir,entry.name),relative=prefix+entry.name;
       if(entry.isDirectory())visit(path,relative+'/');
       else if(entry.isFile())hash.update(JSON.stringify([relative,fileHash(path)])+'\n');
-      else if(modules&&entry.isSymbolicLink())hash.update(JSON.stringify([relative,readlinkSync(path),fileHash(path)]));
+      else if(modules&&entry.isSymbolicLink()){
+        const target=statSync(path);
+        if(target.isDirectory()){
+          hash.update(JSON.stringify([relative,readlinkSync(path),'directory'])+'\n');
+          visit(path,relative+'/');
+        }else if(target.isFile())hash.update(JSON.stringify([relative,readlinkSync(path),fileHash(path)]));
+        else throw Error('Unsupported dependency link: '+path);
+      }
       else throw Error('Unsupported artifact entry: '+path);
     }
+    active.delete(actual);
   }
   visit(root);
   return hash.digest('hex');

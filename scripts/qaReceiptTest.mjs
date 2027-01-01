@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,rmSync} from 'node:fs';
+import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,rmSync,symlinkSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {plan,clubUpdatePlan,clubUpdateDeferred,optionalLegacyPlan,nightlyLegacyPlan} from './qaPlan.mjs';
@@ -19,6 +19,20 @@ try{
   writeFileSync(app,'original');
   assert.equal(treeHash(dist),artifact);
   assert.equal(treeHash(join(root,'missing')),null);
+  // Linked package directories must fingerprint all their target bytes.
+  const modules=join(root,'node_modules'),linked=join(root,'linked-package');
+  mkdirSync(modules);mkdirSync(linked);
+  writeFileSync(join(linked,'index.js'),'first');
+  symlinkSync(linked,join(modules,'linked'),'dir');
+  const linkedHash=treeHash(modules,true);
+  writeFileSync(join(linked,'index.js'),'second');
+  assert.notEqual(treeHash(modules,true),linkedHash);
+  writeFileSync(join(linked,'index.js'),'first');
+  assert.equal(treeHash(modules,true),linkedHash);
+  assert.throws(()=>treeHash(modules),/Unsupported artifact entry/);
+  symlinkSync(modules,join(linked,'cycle'),'dir');
+  assert.throws(()=>treeHash(modules,true),/Cyclic dependency directory/);
+  rmSync(join(linked,'cycle'));
 
   const identity={candidate:'commit-A',modules:'lock-A',env:{SEED:'123'},plan};
   const dir=join(root,'browser-first'),next=join(root,'browser-next');
