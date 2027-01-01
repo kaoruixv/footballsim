@@ -4,6 +4,7 @@ import {movementFixture} from './playoffOutcomes'
 import {continental,cups} from '../engine/club/global/catalogue'
 import {useColumnSort} from '../components/ColumnSort'
 import {ClubBracket,knockout,visibleFixture} from './ClubBracket'
+import {missingRelegationNotice} from './relegationZones'
 import {HeadToHead,rowOutcome,StandingsLegend} from './StandingsPresentation'
 import {CompetitionLogo} from '../components/CompetitionLogo'
 import {CompetitionPins,defaultPins,preferredClubCodes,pinOptions,useCompetitionPins} from './CompetitionPins'
@@ -333,7 +334,7 @@ function Table({switchCompetition,openFixture,phaseMarks,edition:e,preview=false
       <Table firstUnplayed={firstUnplayed} edition={{competition:e.competition,season:e.season,clubs:e.clubs,fixtures:e.fixtures,table:rows,movements:[]}}/>
     </details>)}
     {e.table?.length?<div className="club-table-panel">
-      <StandingsLegend marks={marks}/>
+      <StandingsLegend marks={marks} note={pack?.tier&&!e.deferred&&state?.settings[e.competition]!=='database-only'&&!Array.from(marks.values()).some(list=>list.some(m=>m.kind==='down'||m.kind==='survival'))?missingRelegationNotice(e.competition):undefined}/>
       <button className="fm-btn m-2 sm:hidden" aria-expanded={full} onClick={()=>setFull(!full)}>{full?'Compact table':'Full table'}</button>
       <div className="club-table-scroll" tabIndex={0} role="region" aria-label="Competition standings"><table className={'fm-data club-standings w-full text-right text-xs sm:text-sm '+(full?'':'max-sm:[&_tr>:nth-child(n+5):nth-child(-n+9)]:hidden')}>
         <caption className="p-3 text-left text-xs text-muted">{preview?'Provisional order by points, goal difference and goals scored.':phases.length>1?'Overall standings.':'Standings.'} Point adjustments are included. Form shows the last five completed matches, oldest to newest.</caption>

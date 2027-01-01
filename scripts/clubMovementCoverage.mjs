@@ -94,3 +94,6 @@ try{
  assert.equal(failures.length,0,'Strict global movement coverage: missing or inconsistent routes')
  console.log('PASS strict global movement coverage (documented exceptions reported above)')
 }finally{await server.close()}
+
+// Keep the presentation audit part of the mandatory movement gate.
+await import('./clubRelegationCoverage.mjs')

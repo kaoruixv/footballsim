@@ -1,3 +1,4 @@
+import {sportingRelegation} from './relegationZones'
 import {southTop} from '../engine/club/southData'
 import {southRelegationCandidates} from '../engine/club/southLeague'
 import {playoffOutcomes} from './playoffOutcomes'
@@ -491,7 +492,12 @@ export function tableMarks(e:Edition,pack:Pack|undefined,packs:Pack[],history:Se
       down=e.table.length-transitionQuotas[regionalliga.indexOf(e.competition)]-promoted
     }else if(e.table.length===20)down=4
   }
-  if(down+playouts>0&&down>=0&&down+playouts<e.table.length&&!settled('relegation')&&!native?.feederDecision){
+  const configuredSporting=sportingRelegation(e.competition,year,e.table.length,regulation?.feederExpansion===true)
+  const sporting=configuredSporting&&!regionalFeeders.some(code=>!rules[code].promotion?.combined)&&!playout?configuredSporting:undefined
+  // Sporting rules are independent of missing playable feeders.
+  if(sporting){down=sporting.direct;playouts=sporting.playoff??0}
+  const conditional=sporting?.conditional??0
+  if(down+playouts+conditional>0&&down>=0&&down+playouts+conditional<e.table.length&&!settled('relegation')&&!native?.feederDecision){
     const ties=e.fixtures.filter(f=>f.stage?.startsWith('oberliga-bayern-'))
     const participants=new Set(ties.flatMap(f=>[f.home,f.away]))
     const cut=ties.length?e.table.reduce((last,r,i)=>participants.has(r.club)?i+1:last,0)||e.table.length:e.table.length-down
@@ -499,6 +505,8 @@ export function tableMarks(e:Edition,pack:Pack|undefined,packs:Pack[],history:Se
       if(outcomes.has(club)||marks.get(club)?.some(m=>m.kind==='up'))return
       if(!ties.length&&i>=cut-playouts&&i<cut)
         put(club,{label:'Pl',title:e.competition==='CRO.3'?'Relegation playoff · regional eligibility pending':'Relegation playoff',kind:'survival',provisional:!ties.length})
+      else if(!ties.length&&i>=cut-playouts-conditional&&i<cut-playouts)
+        put(club,{label:'R?',title:sporting?.title??'Conditional relegation · dependent on regional or licence decisions',kind:'survival',provisional:true})
       else if(i>=cut)put(club,{label:'R',title:e.competition==='CRO.3'
         ?i===cut?'Projected relegation · conditional reprieve possible':'Projected direct relegation · regional admissions unavailable'
         :downTitle,kind:'down',provisional:true})
@@ -529,8 +537,39 @@ export function tableMarks(e:Edition,pack:Pack|undefined,packs:Pack[],history:Se
       })
     }
   }
-  if(e.competition==='ROU.2'&&auditedPolicy(state?.options.domesticPolicy)&&e.splits?.length===3&&!settled('relegation')&&!native?.feederDecision){
-    for(const group of e.splits.slice(1)){
+  if(e.competition==='BEL.2'&&year===2025&&!settled('relegation')&&!native?.feederDecision){
+    const senior=e.table.filter(r=>!reserveTeam(e.clubs[r.club],state?.options??{}))
+    for(const row of senior.slice(-2))if(!outcomes.has(row.club))
+      put(row.club,{label:'R',title:'Projected senior-team relegation · U23 quota',kind:'down',provisional:true})
+  }
+  if(e.competition==='NED.2'&&!settled('relegation')&&!native?.feederDecision){
+    const last=e.table.filter(r=>reserveTeam(e.clubs[r.club],state?.options??{})).at(-1)
+    const rank=last?e.table.indexOf(last)+1:0
+    if(last&&rank>=11&&!outcomes.has(last.club))put(last.club,{label:'R?',title:rank>=19?'Conditional reserve relegation · eligible challenger required':'Conditional reserve survival playoff',kind:'survival',provisional:true})
+  }
+  if(e.competition==='NED.3'&&!settled('relegation')&&!native?.feederDecision){
+    const senior=e.table.filter(r=>!reserveTeam(e.clubs[r.club],state?.options??{}))
+    for(const [i,row] of senior.slice(-3).entries())if(!outcomes.has(row.club))
+      put(row.club,{label:i===2?'R':'Pl',title:i===2?'Direct senior-team relegation':'Senior-team relegation playoff',kind:i===2?'down':'survival',provisional:true})
+  }
+  if(/^NED\.4\.[ab]$/.test(e.competition)&&!settled('relegation')&&!native?.feederDecision){
+    const senior=e.table.filter(r=>!reserveTeam(e.clubs[r.club],state?.options??{}))
+    for(const [i,row] of senior.slice(-4).entries())if(!outcomes.has(row.club))
+      put(row.club,{label:i>=2?'R':'Pl',title:i>=2?'Projected relegation':'Relegation playoff',kind:i>=2?'down':'survival',provisional:true})
+  }
+  if(/^POR\.3\.[ab]$/.test(e.competition)&&!settled('relegation')&&!native?.feederDecision){
+    const retention=native?.phaseTables?.retention
+    for(const row of (retention??e.table).slice(-2))if(!outcomes.has(row.club))
+      put(row.club,{label:'R',title:retention?'Projected retention-group relegation':'Projected relegation · retention phase pending',kind:'down',provisional:true})
+  }
+  if(e.competition==='CHN.3'&&!settled('relegation')&&!native?.feederDecision){
+    const phases=native?.phaseTables
+    for(const stage of ['retention-a','retention-b'])for(const row of phases?.[stage]?.slice(-2)??[])
+      if(!outcomes.has(row.club))put(row.club,{label:'R',title:'Projected relegation · retention group',kind:'down',provisional:true})
+  }
+  if(e.competition==='ROU.2'&&auditedPolicy(state?.options.domesticPolicy)&&!settled('relegation')&&!native?.feederDecision){
+    const groups=e.splits??rules[e.competition]?.split?.positions?.map(positions=>positions.map(rank=>e.table![rank-1]?.club).filter(Boolean))
+    for(const group of groups?.slice(1)??[]){
       const rows=e.table.filter(r=>group.includes(r.club))
       for(const [i,row] of rows.slice(-3).entries())if(!outcomes.has(row.club))
         put(row.club,{label:i?'R':'Pl',title:i?'Projected relegation':'Relegation playoff',kind:i?'down':'survival',provisional:true})

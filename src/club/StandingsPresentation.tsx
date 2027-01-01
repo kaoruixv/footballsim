@@ -22,19 +22,20 @@ export function rowOutcome(list:TableMark[]=[]):GroupRowOutcome & {primary?:Tabl
   const movement=confirmed.find(m=>m.kind==='up'||m.kind==='down')??list.find(zone)
   return {kind:movement?zone(movement)![0]:'NONE',primary:confirmed[0],label:confirmed.map(m=>m.title).join(' / ')}
 }
-export function StandingsLegend({marks}:{marks:Map<string,TableMark[]>}){
+export function StandingsLegend({marks,note}:{marks:Map<string,TableMark[]>;note?:string}){
   const annotations=new Map<string,string|undefined>()
   for(const list of marks.values())for(const m of list){
     const colour=zone(m)?.[1]
     if(!colour&&m.provisional)continue
     annotations.set(m.label+' · '+m.title,colour)
   }
-  if(!marks.size)return null
+  if(!marks.size&&!note)return null
   return <div className="flex flex-wrap gap-x-4 gap-y-2 p-3 text-xs text-muted" aria-label="Standings legend">
     {Array.from(annotations,([text,colour])=><span key={text} className="inline-flex items-center gap-1.5">
       {colour&&<span className={'h-2 w-2 shrink-0 rounded-full '+colour}/>}{text}
     </span>)}
-    <span>INF shows only confirmed outcomes.</span>
+    {note&&<span>{note}</span>}
+    {!!marks.size&&<span>INF shows only confirmed outcomes.</span>}
   </div>
 }
 
