@@ -4,6 +4,7 @@ import {day,warning,type Calendar} from './calendar'
 import {roundRobin,standings,emptyRow} from './formats'
 import {shuffle} from './match'
 import {rememberTable} from './phases'
+import {leagueResults} from './leagueResults'
 import {south,southTop} from './southData'
 import type {Edition,LeagueRule,Pairing,Row} from './types'
 import type {schedule} from './domestic'
@@ -72,7 +73,17 @@ export function southLeague(cal:Calendar,e:Edition,ids:string[],year:number,rule
     return clubs(e.table)
   }
   function play(group:string[],stage:string,legs:number,from:string,to:string,template?:Pairing[][],base:Row[]=[]){
-    plan(cal,e,group,legs,stage,date(from),date(to),undefined,false,template)
+    const actual=host==='ARG'&&year===2026&&stage==='Clausura'&&july&&cal.input.options.resultPolicy==='europe-v7'
+      ?leagueResults(e.competition,String(year),'europe-v7'):[]
+    if(actual.length===240){
+      for(const [d,h,a,hg,ag,round] of actual){
+        const day=String(d),home=String(h),away=String(a)
+        if(!group.includes(home)||!group.includes(away))throw new Error('Historical Clausura field mismatch')
+        const score=day<(cal.input.options.historicalCutoff??cal.input.start)?{hg:Number(hg),ag:Number(ag)}:undefined
+        cal.game(e,{date:day,home,away,stage,round:Number(round),counts:true,
+          ...(score?{source:'historical' as const,score}:{source:'scheduled' as const,publishedPairing:true,publishedDate:true})},undefined,true)
+      }
+    }else plan(cal,e,group,legs,stage,date(from),date(to),undefined,false,template)
     const rows=standings(group,e.fixtures.filter(f=>f.stage===stage),{},rule,seed,key+stage,base)
     rememberTable(e,stage,rows)
     annual()

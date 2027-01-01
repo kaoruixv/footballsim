@@ -1,0 +1,770 @@
+{
+  "input_sha256": "aa545f93ced0aaa5a04c72e5672914b6fa1c1b70d4df53ed2268ea32bf6a9318",
+  "submitted_score_rows": 535,
+  "accepted_as_submitted": 511,
+  "corrected_score_rows": [
+    {
+      "competition": "ARG.1",
+      "date": "2026-10-04",
+      "home": "b01e3769da49c4baa18b",
+      "away": "c700873a84d031fb12e2",
+      "submitted": [
+        3,
+        2
+      ],
+      "confirmed": [
+        1,
+        0
+      ]
+    },
+    {
+      "competition": "ARG.1",
+      "date": "2026-10-11",
+      "home": "6abf85772e00b624ef6c",
+      "away": "3358dbc318ff3d7ef05c",
+      "submitted": [
+        0,
+        1
+      ],
+      "confirmed": [
+        0,
+        2
+      ]
+    },
+    {
+      "competition": "ARG.1",
+      "date": "2026-10-19",
+      "home": "ec752e92af61e2ff42b9",
+      "away": "fe5dc00a4da05537d698",
+      "submitted": [
+        2,
+        1
+      ],
+      "confirmed": [
+        1,
+        1
+      ]
+    }
+  ],
+  "added_independent_rows": {
+    "BRA.1_pre_july": 177,
+    "CAN.1_omitted_2026-09-05": 1
+  },
+  "held_playoff_or_cup_rows": [
+    {
+      "competition": "ARG.1",
+      "season": "2026",
+      "stage": "Clausura R16",
+      "date": "2026-11-20",
+      "home_id": "5979cf57ce4b7180df39",
+      "away_id": "3358dbc318ff3d7ef05c",
+      "home_name": "Vélez Sarsfield",
+      "away_name": "Belgrano",
+      "hg": 1,
+      "ag": 1,
+      "extra": [
+        "ET: 2-2",
+        "Pens: 3-1 (Vélez Sarsfield won)"
+      ],
+      "source_url": "https://support.google.com/knowledgepanel/answer/9787176",
+      "source_locator": "Google Sports Data Clausura R16 (H1 0-1, H2 1-1, OT 2-2, SO 3-1)",
+      "verification_status": "confirmed"
+    },
+    {
+      "competition": "ARG.1",
+      "season": "2026",
+      "stage": "Clausura R16",
+      "date": "2026-11-21",
+      "home_id": "e52deef55fafc8121910",
+      "away_id": "fe5dc00a4da05537d698",
+      "home_name": "Defensa y Justicia",
+      "away_name": "Barracas Central",
+      "hg": 0,
+      "ag": 1,
+      "extra": [],
+      "source_url": "https://support.google.com/knowledgepanel/answer/9787176",
+      "source_locator": "Google Sports Data Clausura R16",
+      "verification_status": "confirmed"
+    },
+    {
+      "competition": "ARG.1",
+      "season": "2026",
+      "stage": "Clausura R16",
+      "date": "2026-11-21",
+      "home_id": "b21912edc381db75be60",
+      "away_id": "c0a7459444371eae1d10",
+      "home_name": "Argentinos Juniors",
+      "away_name": "Independiente",
+      "hg": 1,
+      "ag": 2,
+      "extra": [],
+      "source_url": "https://support.google.com/knowledgepanel/answer/9787176",
+      "source_locator": "Google Sports Data Clausura R16",
+      "verification_status": "confirmed"
+    },
+    {
+      "competition": "ARG.1",
+      "season": "2026",
+      "stage": "Clausura R16",
+      "date": "2026-11-22",
+      "home_id": "3cc4714ec4f8bb3bb02e",
+      "away_id": "046577ece3a1047cab1a",
+      "home_name": "Rosario Central",
+      "away_name": "Gimnasia y Esgrima (M)",
+      "hg": 3,
+      "ag": 1,
+      "extra": [],
+      "source_url": "https://support.google.com/knowledgepanel/answer/9787176",
+      "source_locator": "Google Sports Data Clausura R16",
+      "verification_status": "confirmed"
+    },
+    {
+      "competition": "ARG.1",
+      "season": "2026",
+      "stage": "Clausura R16",
+      "date": "2026-11-22",
+      "home_id": "07d86053cf0d14c07d9a",
+      "away_id": "c1c13e7ec97e13d69360",
+      "home_name": "River Plate",
+      "away_name": "Lanús",
+      "hg": 3,
+      "ag": 1,
+      "extra": [],
+      "source_url": "https://support.google.com/knowledgepanel/answer/9787176",
+      "source_locator": "Google Sports Data Clausura R16",
+      "verification_status": "confirmed"
+    },
+    {
+      "competition": "ARG.1",
+      "season": "2026",
+      "stage": "Clausura R16",
+      "date": "2026-11-22",
+      "home_id": "0eab446a062698ecc4fe",
+      "away_id": "b01e3769da49c4baa18b",
+      "home_name": "Instituto",
+      "away_name": "Huracán",
+      "hg": 2,
+      "ag": 1,
+      "extra": [],
+      "source_url": "https://support.google.com/knowledgepanel/answer/9787176",
+      "source_locator": "Google Sports Data Clausura R16",
+      "verification_status": "confirmed"
+    },
+    {
+      "competition": "ARG.1",
+      "season": "2026",
+      "stage": "Clausura R16",
+      "date": "2026-11-23",
+      "home_id": "e514c5b9e55b11ac5e98",
+      "away_id": "c100eb4adb34e9ac1e2f",
+      "home_name": "Gimnasia La Plata",
+      "away_name": "Newell’s Old Boys",
+      "hg": 4,
+      "ag": 2,
+      "extra": [],
+      "source_url": "https://support.google.com/knowledgepanel/answer/9787176",
+      "source_locator": "Google Sports Data Clausura R16",
+      "verification_status": "confirmed"
+    },
+    {
+      "competition": "ARG.1",
+      "season": "2026",
+      "stage": "Clausura R16",
+      "date": "2026-11-25",
+      "home_id": "9a16e2c5742ce6fd0fa5",
+      "away_id": "21c3f1c918bca56693ce",
+      "home_name": "Boca Juniors",
+      "away_name": "Independiente Rivadavia",
+      "hg": 2,
+      "ag": 0,
+      "extra": [],
+      "source_url": "https://support.google.com/knowledgepanel/answer/9787176",
+      "source_locator": "Google Sports Data Clausura R16",
+      "verification_status": "confirmed"
+    },
+    {
+      "competition": "ARG.1",
+      "season": "2026",
+      "stage": "Clausura QF",
+      "date": "2026-11-28",
+      "home_id": "5979cf57ce4b7180df39",
+      "away_id": "c0a7459444371eae1d10",
+      "home_name": "Vélez Sarsfield",
+      "away_name": "Independiente",
+      "hg": 1,
+      "ag": 1,
+      "extra": [
+        "ET: 1-1",
+        "Pens: 1-3 (Independiente won)"
+      ],
+      "source_url": "https://www.ole.com.ar/futbol-primera/velez-vs-independiente-torneo-clausura-dia-hora-ver-tv-online-formaciones_0_K1WB4j8F4L.html",
+      "source_locator": "Olé 2026-11-28 Clausura QF",
+      "verification_status": "confirmed"
+    },
+    {
+      "competition": "ARG.1",
+      "season": "2026",
+      "stage": "Clausura QF",
+      "date": "2026-11-28",
+      "home_id": "0eab446a062698ecc4fe",
+      "away_id": "07d86053cf0d14c07d9a",
+      "home_name": "Instituto",
+      "away_name": "River Plate",
+      "hg": 0,
+      "ag": 1,
+      "extra": [],
+      "source_url": "https://support.google.com/knowledgepanel/answer/9787176",
+      "source_locator": "Google Sports Data Clausura QF",
+      "verification_status": "confirmed"
+    },
+    {
+      "competition": "ARG.1",
+      "season": "2026",
+      "stage": "Clausura QF",
+      "date": "2026-11-29",
+      "home_id": "3cc4714ec4f8bb3bb02e",
+      "away_id": "fe5dc00a4da05537d698",
+      "home_name": "Rosario Central",
+      "away_name": "Barracas Central",
+      "hg": 2,
+      "ag": 2,
+      "extra": [
+        "Pens: 3-2 (Rosario Central won); ET scoreless/not itemized separately in snippet"
+      ],
+      "source_url": "https://www.ole.com.ar/futbol-primera/rosario-central-vs-barracas-partido-cuartos-final-torneo-clausura-2026_0_n0BY7DZvB9.html",
+      "source_locator": "Olé 2026-11-29 Clausura QF (89' 2-2; 3-2 pens)",
+      "verification_status": "confirmed"
+    },
+    {
+      "competition": "ARG.1",
+      "season": "2026",
+      "stage": "Clausura QF",
+      "date": "2026-11-29",
+      "home_id": "9a16e2c5742ce6fd0fa5",
+      "away_id": "e514c5b9e55b11ac5e98",
+      "home_name": "Boca Juniors",
+      "away_name": "Gimnasia La Plata",
+      "hg": 1,
+      "ag": 0,
+      "extra": [],
+      "source_url": "https://support.google.com/knowledgepanel/answer/9787176",
+      "source_locator": "Google Sports Data Clausura QF",
+      "verification_status": "confirmed"
+    },
+    {
+      "competition": "ARG.1",
+      "season": "2026",
+      "stage": "Clausura SF",
+      "date": "2026-12-06",
+      "home_id": "07d86053cf0d14c07d9a",
+      "away_id": "c0a7459444371eae1d10",
+      "home_name": "River Plate",
+      "away_name": "Independiente",
+      "hg": 6,
+      "ag": 1,
+      "extra": [],
+      "source_url": "https://support.google.com/knowledgepanel/answer/9787176",
+      "source_locator": "Google Sports Data Clausura SF",
+      "verification_status": "confirmed"
+    },
+    {
+      "competition": "ARG.1",
+      "season": "2026",
+      "stage": "Clausura SF",
+      "date": "2026-12-06",
+      "home_id": "3cc4714ec4f8bb3bb02e",
+      "away_id": "9a16e2c5742ce6fd0fa5",
+      "home_name": "Rosario Central",
+      "away_name": "Boca Juniors",
+      "hg": 2,
+      "ag": 0,
+      "extra": [],
+      "source_url": "https://support.google.com/knowledgepanel/answer/9787176",
+      "source_locator": "Google Sports Data Clausura SF",
+      "verification_status": "confirmed"
+    },
+    {
+      "competition": "ARG.1",
+      "season": "2026",
+      "stage": "Clausura Final",
+      "date": "2026-12-12",
+      "home_id": "3cc4714ec4f8bb3bb02e",
+      "away_id": "07d86053cf0d14c07d9a",
+      "home_name": "Rosario Central",
+      "away_name": "River Plate",
+      "hg": 0,
+      "ag": 0,
+      "extra": [
+        "ET: 0-0",
+        "Pens: 2-4 (River Plate won)",
+        "Estadio Único Diego Armando Maradona, La Plata"
+      ],
+      "source_url": "https://www.ligaprofesional.ar/notas/primera/2026/12/12/rosario-central-river-la-gran-final/",
+      "source_locator": "Liga Profesional / AP News Clausura Final (2026-12-12)",
+      "verification_status": "confirmed"
+    },
+    {
+      "competition": "ARG.1",
+      "season": "2026",
+      "stage": "Trofeo de Campeones Final",
+      "date": "2026-12-19",
+      "home_id": "07d86053cf0d14c07d9a",
+      "away_id": "3358dbc318ff3d7ef05c",
+      "home_name": "River Plate",
+      "away_name": "Belgrano",
+      "hg": 4,
+      "ag": 0,
+      "extra": [
+        "HT: 1-0",
+        "Estadio Mario Alberto Kempes, Córdoba"
+      ],
+      "source_url": "https://support.google.com/knowledgepanel/answer/9787176",
+      "source_locator": "Google Sports Data Trofeo de Campeones Final (2026-12-19)",
+      "verification_status": "confirmed"
+    },
+    {
+      "competition": "CAN.1",
+      "season": "2026",
+      "stage": "Playoffs SF Leg 1",
+      "date": "2026-11-01",
+      "home_id": "e242437062255090fa9f",
+      "away_id": "2ad8378b585a026a32c6",
+      "home_name": "Atlético Ottawa",
+      "away_name": "Forge FC",
+      "hg": 2,
+      "ag": 2,
+      "extra": [
+        "TD Place (6,108)"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/2026_Canadian_Premier_League_season",
+      "source_locator": "Wikipedia + Google Sports Data",
+      "verification_status": "confirmed"
+    },
+    {
+      "competition": "CAN.1",
+      "season": "2026",
+      "stage": "Playoffs SF Leg 1",
+      "date": "2026-11-01",
+      "home_id": "928c8204d199e32167d3",
+      "away_id": "e5ec3394c2ecf1db20c7",
+      "home_name": "FC Supra du Québec",
+      "away_name": "Cavalry FC",
+      "hg": 2,
+      "ag": 1,
+      "extra": [
+        "Stade Boreale (4,432)"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/2026_Canadian_Premier_League_season",
+      "source_locator": "Wikipedia + Google Sports Data",
+      "verification_status": "confirmed"
+    },
+    {
+      "competition": "CAN.1",
+      "season": "2026",
+      "stage": "Playoffs SF Leg 2",
+      "date": "2026-11-07",
+      "home_id": "2ad8378b585a026a32c6",
+      "away_id": "e242437062255090fa9f",
+      "home_name": "Forge FC",
+      "away_name": "Atlético Ottawa",
+      "hg": 2,
+      "ag": 3,
+      "extra": [
+        "Agg 4-5 (Atlético Ottawa adv); Hamilton Stadium (7,412)"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/2026_Canadian_Premier_League_season",
+      "source_locator": "Wikipedia + Google Sports Data",
+      "verification_status": "confirmed"
+    },
+    {
+      "competition": "CAN.1",
+      "season": "2026",
+      "stage": "Playoffs SF Leg 2",
+      "date": "2026-11-07",
+      "home_id": "e5ec3394c2ecf1db20c7",
+      "away_id": "928c8204d199e32167d3",
+      "home_name": "Cavalry FC",
+      "away_name": "FC Supra du Québec",
+      "hg": 2,
+      "ag": 0,
+      "extra": [
+        "Agg 3-2 (Cavalry FC adv); ATCO Field (5,199)"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/2026_Canadian_Premier_League_season",
+      "source_locator": "Wikipedia + Google Sports Data",
+      "verification_status": "confirmed"
+    },
+    {
+      "competition": "CAN.1",
+      "season": "2026",
+      "stage": "Playoffs Final",
+      "date": "2026-11-21",
+      "home_id": "e5ec3394c2ecf1db20c7",
+      "away_id": "e242437062255090fa9f",
+      "home_name": "Cavalry FC",
+      "away_name": "Atlético Ottawa",
+      "hg": 3,
+      "ag": 2,
+      "extra": [
+        "90-min (no ET/pens); ATCO Field (9,131)"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/2026_Canadian_Premier_League_season",
+      "source_locator": "Wikipedia + Google Sports Data",
+      "verification_status": "confirmed"
+    }
+  ],
+  "postponed_and_unplayed_2027": [
+    {
+      "competition": "NED.1",
+      "season": "2026-27",
+      "stage": "Round 15",
+      "original_date": "2026-12-06",
+      "rescheduled_date": "2027-02-05",
+      "home_id": "1597f82bf8e2fdadd330",
+      "away_id": "a1c4f889279355d40505",
+      "home_name": "ADO Den Haag",
+      "away_name": "SBV Excelsior Rotterdam",
+      "hg": null,
+      "ag": null,
+      "status": "postponed_to_2027",
+      "source_url": "https://www.footballcritic.com/eredivisie-ado-den-haag-sbv-excelsior/preview/4319569",
+      "source_locator": "FootballCritic (GW15, 6 Dec 2026, Postponed) + Google Sports Data (rescheduled 2027-02-05T21:00:00+01:00)"
+    },
+    {
+      "competition": "NED.1",
+      "season": "2026-27",
+      "stage": "Round 16",
+      "original_date": "2026-12-13",
+      "rescheduled_date": "2027-02-05",
+      "home_id": "c7206d2d0c14ff14f6a7",
+      "away_id": "2be5d250018181949d6c",
+      "home_name": "FC Twente",
+      "away_name": "Sparta Rotterdam",
+      "hg": null,
+      "ag": null,
+      "status": "postponed_to_2027",
+      "source_url": "https://www.myfootballfacts.com/match/eredivisie-2026-27-twente-vs-sparta-2026-12-13/",
+      "source_locator": "MyFootballFacts (MD16, Fri 5 Feb 2027) + Google Sports Data (rescheduled 2027-02-05T18:45:00+01:00)"
+    },
+    {
+      "competition": "POR.1",
+      "season": "2026-27",
+      "stage": "Round 11",
+      "original_date": "2026-11 (adverse weather)",
+      "rescheduled_date": "2027-01-04",
+      "home_id": "452caa6f827dce9e3a8f",
+      "away_id": "5923720951fda6a8b744",
+      "home_name": "Estoril Praia",
+      "away_name": "CS Marítimo",
+      "hg": null,
+      "ag": null,
+      "status": "postponed_to_2027",
+      "note": "Minor calendar discrepancy: Google Sports Data & Wikipedia list 2027-01-04; Estoril Praia official calendar snippet lists 2027-01-11.",
+      "source_url": "https://en.wikipedia.org/wiki/2026-27_Primeira_Liga",
+      "source_locator": "Wikipedia 2026-27 Primeira Liga Notes (postponed adverse weather, rescheduled 2027-01-04) + Google Sports Data"
+    },
+    {
+      "competition": "POR.1",
+      "season": "2026-27",
+      "stage": "Round 16",
+      "original_date": "2027-01-03",
+      "rescheduled_date": "2027-01-03",
+      "home_id": "52c38f45a7024b8dcbc6",
+      "away_id": "78180a7918013fd71ee4",
+      "home_name": "Moreirense FC",
+      "away_name": "Académico Viseu",
+      "hg": null,
+      "ag": null,
+      "status": "scheduled_2027",
+      "source_url": "https://support.google.com/knowledgepanel/answer/9787176",
+      "source_locator": "Google Sports Data Primeira Liga Round 16 (2027-01-03T15:30:00+00:00)"
+    },
+    {
+      "competition": "POR.1",
+      "season": "2026-27",
+      "stage": "Round 16",
+      "original_date": "2027-01-03",
+      "rescheduled_date": "2027-01-03",
+      "home_id": "0ecd25967084797ed0a1",
+      "away_id": "9a8e3bbe3da6359522ab",
+      "home_name": "Vitória de Guimarães",
+      "away_name": "Rio Ave FC",
+      "hg": null,
+      "ag": null,
+      "status": "scheduled_2027",
+      "source_url": "https://support.google.com/knowledgepanel/answer/9787176",
+      "source_locator": "Google Sports Data Primeira Liga Round 16 (2027-01-03T20:30:00+00:00)"
+    }
+  ],
+  "existing_v3_conflict_resolutions": [
+    {
+      "competition": "RUS.1",
+      "season": "2026-27",
+      "stage": "Round 5",
+      "date": "2026-08-23",
+      "home_id": "8588537a95842e76b54a",
+      "away_id": "69f279875aa326562e88",
+      "home_name": "Dynamo Moskva",
+      "away_name": "Rodina Moscow",
+      "conflicting_variants": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "resolved_hg": 3,
+      "resolved_ag": 1,
+      "rejected_variant": [
+        3,
+        2
+      ],
+      "verification_status": "resolved_confirmed",
+      "source_url": "https://www.foxsports.com/soccer/russian-premier-league-dyn-moscow-vs-rodina-moscow-aug-23-2026-game-boxscore-898378",
+      "source_locator": "FOX Sports Boxscore (2026-08-23, VTB Arena: Pozo 31', Tyukavin 38', 50', Miranchuk 56'); corroborated by Google Sports Data (HT 1-1, FT 3-1) and FootyStats",
+      "secondary_sources": [
+        "https://support.google.com/knowledgepanel/answer/9787176",
+        "https://footystats.org/russia/fk-dinamo-moskva-vs-fk-rodina-moskva-h2h-stats",
+        "https://www.sportsmole.co.uk/football/russian-premier-league/dynamo-moscow-vs-rodina-moskva_game_255554.html"
+      ]
+    },
+    {
+      "competition": "RUS.1",
+      "season": "2026-27",
+      "stage": "Round 17",
+      "date": "2026-12-06",
+      "home_id": "a337f8b29ad5b7afaf02",
+      "away_id": "8588537a95842e76b54a",
+      "home_name": "FC Spartak Moskva",
+      "away_name": "Dynamo Moskva",
+      "conflicting_variants": [
+        [
+          1,
+          3
+        ],
+        [
+          7,
+          3
+        ]
+      ],
+      "resolved_hg": 1,
+      "resolved_ag": 3,
+      "rejected_variant": [
+        7,
+        3
+      ],
+      "root_cause_note": "The 7-3 scoreline belonged to Rodina Moscow 7-3 CSKA Moscow on 2026-12-05 (Round 17), misattributed in an upstream scrape.",
+      "verification_status": "resolved_confirmed",
+      "source_url": "https://footystats.org/russia/fk-spartak-moskva-vs-fk-dinamo-moskva-h2h-stats",
+      "source_locator": "FootyStats H2H (2026-12-06, GW17, HT 0-0, FT 1-3); corroborated by Wikipedia 2026-27 Russian Premier League (confirming Rodina 7-3 CSKA on 2026-12-05)",
+      "secondary_sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Russian_Premier_League",
+        "https://support.google.com/knowledgepanel/answer/9787176"
+      ]
+    }
+  ],
+  "existing_v3_duplicate_resolution": [
+    {
+      "competition": "ESP.1",
+      "season": "2026-27",
+      "stage": "Round 8",
+      "home_id": "d0526a0e5e78f5c686e7",
+      "away_id": "3684f39506774935461a",
+      "home_name": "Rayo Vallecano",
+      "away_name": "Athletic Club Bilbao",
+      "hg": 0,
+      "ag": 5,
+      "stale_duplicate_date": "2026-10-10",
+      "stale_source_ledgers": [
+        "161-integration/startResults"
+      ],
+      "canonical_date": "2026-12-09",
+      "canonical_source_ledgers": [
+        "161-fixture-sync/publicLeagueScoresV4",
+        "161-integration/extraLeagueScoresV3"
+      ],
+      "action": "remove_stale_duplicate_row",
+      "explanation": "Originally scheduled 2026-10-10, suspended after 13 minutes due to fan protests/object throwing, resumed behind closed doors and completed 2026-12-09 (0-5). Removing the stale 2026-10-10 row reconciles ESP.1 from 173 rows / 529 goals to the official 172 matches / 524 goals.",
+      "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_La_Liga",
+      "source_locator": "Wikipedia 2026-27 La Liga infobox (172 matches, 524 goals) & Sofascore event page (9 Dec 2026, Round 8)",
+      "secondary_sources": [
+        "https://www.sofascore.com/football/match/athletic-club-rayo-vallecano/tgbsAgb",
+        "https://m.dongqiudi.com/en/news/372598",
+        "https://m.dongqiudi.com/en/news/374162"
+      ]
+    }
+  ],
+  "coverage_claims_from_agent": [
+    {
+      "competition": "ARG.1",
+      "season": "2026",
+      "priority": 1,
+      "existing_known_rows": 0,
+      "expected_h2_2026": 256,
+      "newly_confirmed_rows": 256,
+      "post_audit_total": 256,
+      "missing_rounds": [],
+      "status": "complete_verified",
+      "notes": "240 Clausura regular season (F1-F16) + 15 Clausura playoffs + 1 Trofeo de Campeones Final."
+    },
+    {
+      "competition": "BRA.1",
+      "season": "2026",
+      "priority": 1,
+      "existing_known_rows": 0,
+      "expected_h2_2026": 203,
+      "newly_confirmed_rows": 203,
+      "post_audit_total": 203,
+      "missing_rounds": [],
+      "status": "complete_verified",
+      "notes": "3 rescheduled R4 + 10 R19 + 190 Returno R20-R38 (540 H2 goals). Official CBF Tabela Detalhada."
+    },
+    {
+      "competition": "BEL.1",
+      "season": "2026-27",
+      "priority": 1,
+      "existing_known_rows": 144,
+      "expected_h2_2026": 144,
+      "newly_confirmed_rows": 0,
+      "post_audit_total": 144,
+      "missing_rounds": [],
+      "status": "existing_ledger_complete",
+      "notes": "Rounds 1-16 complete through 2026-12-27; R17 starts 2027-01-15."
+    },
+    {
+      "competition": "ENG.1",
+      "season": "2026-27",
+      "priority": 1,
+      "existing_known_rows": 180,
+      "expected_h2_2026": 180,
+      "newly_confirmed_rows": 0,
+      "post_audit_total": 180,
+      "missing_rounds": [],
+      "status": "existing_ledger_complete",
+      "notes": "Rounds 1-18 complete through 2026-12-30 (508 goals match Wikipedia)."
+    },
+    {
+      "competition": "ESP.1",
+      "season": "2026-27",
+      "priority": 1,
+      "existing_known_rows": 173,
+      "expected_h2_2026": 172,
+      "newly_confirmed_rows": 0,
+      "post_audit_total": 172,
+      "missing_rounds": [],
+      "status": "duplicate_row_flagged",
+      "notes": "Rounds 1-17 + 2 advance R19 matches on 2026-12-02 = 172 played (524 goals). Remove stale 2026-10-10 duplicate of Rayo Vallecano 0-5 Athletic Club Bilbao."
+    },
+    {
+      "competition": "FRA.1",
+      "season": "2026-27",
+      "priority": 1,
+      "existing_known_rows": 126,
+      "expected_h2_2026": 126,
+      "newly_confirmed_rows": 0,
+      "post_audit_total": 126,
+      "missing_rounds": [],
+      "status": "existing_ledger_complete",
+      "notes": "Rounds 1-14 complete through 2026-12-13 (368 goals match Wikipedia)."
+    },
+    {
+      "competition": "GER.1",
+      "season": "2026-27",
+      "priority": 1,
+      "existing_known_rows": 126,
+      "expected_h2_2026": 126,
+      "newly_confirmed_rows": 0,
+      "post_audit_total": 126,
+      "missing_rounds": [],
+      "status": "existing_ledger_complete",
+      "notes": "Rounds 1-14 complete through 2026-12-20 (441 goals match Wikipedia)."
+    },
+    {
+      "competition": "ITA.1",
+      "season": "2026-27",
+      "priority": 1,
+      "existing_known_rows": 160,
+      "expected_h2_2026": 160,
+      "newly_confirmed_rows": 0,
+      "post_audit_total": 160,
+      "missing_rounds": [],
+      "status": "existing_ledger_complete",
+      "notes": "Rounds 1-16 complete through 2026-12-20 (498 goals match Wikipedia)."
+    },
+    {
+      "competition": "NED.1",
+      "season": "2026-27",
+      "priority": 1,
+      "existing_known_rows": 151,
+      "expected_h2_2026": 151,
+      "newly_confirmed_rows": 0,
+      "post_audit_total": 151,
+      "missing_rounds": [
+        "Round 15 (1 postponed to 2027-02-05)",
+        "Round 16 (1 postponed to 2027-02-05)"
+      ],
+      "status": "existing_ledger_complete_with_postponements",
+      "notes": "All 151 played H2 matches present (550 goals match Wikipedia); 2 postponed fixtures recorded separately with null scores."
+    },
+    {
+      "competition": "POR.1",
+      "season": "2026-27",
+      "priority": 1,
+      "existing_known_rows": 141,
+      "expected_h2_2026": 141,
+      "newly_confirmed_rows": 0,
+      "post_audit_total": 141,
+      "missing_rounds": [
+        "Round 11 (1 postponed to Jan 2027)",
+        "Round 16 (2 scheduled 2027-01-03)"
+      ],
+      "status": "existing_ledger_complete_with_postponements",
+      "notes": "All 141 played H2 matches present through 2026-12-30; 3 Jan-2027 fixtures recorded separately with null scores."
+    },
+    {
+      "competition": "RUS.1",
+      "season": "2026-27",
+      "priority": 2,
+      "existing_known_rows": 138,
+      "expected_h2_2026": 136,
+      "newly_confirmed_rows": 0,
+      "post_audit_total": 136,
+      "missing_rounds": [],
+      "status": "conflicts_resolved_complete",
+      "notes": "Both conflicting_score_keys resolved (2026-08-23 Dynamo 3-1 Rodina; 2026-12-06 Spartak 1-3 Dynamo), reconciling 138 rows to exact 136 matches played across Rounds 1-17 before winter break."
+    },
+    {
+      "competition": "CAN.1",
+      "season": "2026",
+      "priority": 2,
+      "existing_known_rows": 0,
+      "expected_h2_2026": 76,
+      "newly_confirmed_rows": 76,
+      "post_audit_total": 76,
+      "missing_rounds": [],
+      "status": "complete_verified",
+      "notes": "71 H2 regular season matches (2026-07-01 to 2026-10-25) + 5 playoff matches (2026-11-01 to 2026-11-21)."
+    }
+  ],
+  "source_urls": {
+    "BRA.1": [
+      "https://www.rsssfbrasil.com/tablesae/br2026.htm",
+      "https://valorfinal.com.br/brasileirao/resultados",
+      "https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-a/2026?documento=Tabela%20Detalhada"
+    ],
+    "ARG.1": [
+      "https://es.wikipedia.org/wiki/Anexo:Torneo_Clausura_2026_(Argentina)",
+      "https://www.afa.com.ar/es/posts/huracan-abre-la-jornada-de-domingo-ante-aldosivi",
+      "https://belgranocordoba.com.ar/partidos/1762",
+      "https://tn.com.ar/deportes/futbol/2026/10/19/sarmiento-vs-barracas-c-en-vivo-por-la-fase-de-grupos-de-la-liga-profesional-hora-donde-ver-y-formaciones/"
+    ],
+    "CAN.1": [
+      "https://www.oursportscentral.com/services/schedule/canadian-premier-league/l-253",
+      "https://www.cplsoccer.com/news/atletico-ottawa-and-pacific-fc-split-the-spoils-in-cagey-0-0-draw-highlights"
+    ]
+  },
+  "priorities_not_independently_reaudited": "Nonzero coverage claims remain agent assertions; unresearched backlog remains unchanged. Source lists used for actual imported cohorts only."
+}

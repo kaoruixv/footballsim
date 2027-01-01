@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import {createServer} from 'vite'
 import supplement from '../src/engine/club/extraLeagueScoresV6.json' with {type:'json'}
+import agent1 from '../src/engine/club/extraLeagueScoresV7.json' with {type:'json'}
 const server=await createServer({optimizeDeps:{noDiscovery:true},server:{middlewareMode:true,hmr:false,ws:false},appType:'custom'})
 const original=globalThis.fetch
 try{
@@ -33,7 +34,7 @@ try{
    const {timeline,reserve}=await prepareSimulation(first,db)
    for(const date of [rows[Math.floor(rows.length/2)][0],start==='2026-01-01'?'2026-06-30':'2027-01-01']){
      const t=change(timeline,{type:'begin',startDate:date,reserve})
-     assert.equal(t.snapshot.simulation.state.options.resultPolicy,'europe-v6')
+     assert.equal(t.snapshot.simulation.state.options.resultPolicy,'europe-v7')
      const e=t.snapshot.simulation.state.editions.find(x=>x.competition===competition&&x.season===season)
      assert(e,key)
      for(const [day,home,away,hg,ag] of rows.filter(r=>r[0]<date)){
@@ -47,5 +48,54 @@ try{
      assert.deepEqual(copy.snapshot.simulation.state.editions,t.snapshot.simulation.state.editions)
    }
    console.log('PASS',key,rows.length,'validated occurrences, cutoffs, save replay')
+ }
+ // Agent 1 independently confirmed corrections already made in V3.
+ for(const policy of ['europe-v3','europe-v6','europe-v7']){
+   const esp=leagueResults('ESP.1','2026-27',policy)
+   assert.deepEqual(esp.filter(r=>r[1]==='d0526a0e5e78f5c686e7'&&r[2]==='3684f39506774935461a'),[['2026-12-09','d0526a0e5e78f5c686e7','3684f39506774935461a',0,5]])
+   const rus=leagueResults('RUS.1','2026-27',policy)
+   assert.deepEqual(rus.filter(r=>r[0]==='2026-08-23'&&r[1]==='8588537a95842e76b54a'&&r[2]==='69f279875aa326562e88'),[['2026-08-23','8588537a95842e76b54a','69f279875aa326562e88',3,1]])
+   assert.deepEqual(rus.filter(r=>r[0]==='2026-12-06'&&r[1]==='a337f8b29ad5b7afaf02'&&r[2]==='8588537a95842e76b54a'),[['2026-12-06','a337f8b29ad5b7afaf02','8588537a95842e76b54a',1,3]])
+ }
+ for(const [key,rows] of Object.entries(agent1)){
+   const [competition,season]=key.split('/')
+   const start='2026-07-01',settings={[competition]:'background'}
+   const packs=await db.load(start,settings),pack=packs.find(p=>p.competition===competition)
+   assert(pack&&pack.season===season)
+   const keys=new Set(pack.results.map(r=>r.date+'/'+r.home+'/'+r.away))
+   const busy=new Set(pack.results.flatMap(r=>[r.date+'/'+r.home,r.date+'/'+r.away]))
+   for(const [day,home,away,hg,ag] of rows){
+     assert(home!==away&&pack.clubs[home]&&pack.clubs[away]&&Number.isInteger(hg)&&Number.isInteger(ag)&&hg>=0&&ag>=0,key)
+     assert(!keys.has(day+'/'+home+'/'+away),key+' duplicate')
+     keys.add(day+'/'+home+'/'+away)
+     for(const id of [home,away]){assert(!busy.has(day+'/'+id),key+' same-day collision');busy.add(day+'/'+id)}
+   }
+   assert.equal(leagueResults(competition,season,'europe-v6').length,0)
+   assert.equal(leagueResults(competition,season,'europe-open-v3').length,0)
+   assert.deepEqual(leagueResults(competition,season,'europe-v7'),rows)
+   const first=create('Agent 1 historical completion',start,packs,settings,69,currentEloPolicy)
+   const {timeline,reserve}=await prepareSimulation(first,db)
+   for(const date of ['2026-09-15','2027-01-01']){
+     const t=change(timeline,{type:'begin',startDate:date,reserve})
+     assert.equal(t.snapshot.simulation.state.options.resultPolicy,'europe-v7')
+     const e=t.snapshot.simulation.state.editions.find(x=>x.competition===competition&&x.season===season)
+     assert(e,key)
+     const stage=competition==='ARG.1'?'Clausura':'league'
+     for(const [day,home,away,hg,ag] of rows.filter(r=>r[0]<date)){
+       const f=e.fixtures.find(f=>f.stage===stage&&f.date===day&&f.home===home&&f.away===away)
+       assert(f,key+' '+day+' '+home+' '+away)
+       assert.equal(f.source,'historical',key+' '+day)
+       assert.deepEqual(f.score,{hg,ag},key+' '+day)
+     }
+     assert(e.fixtures.every(f=>f.date<date||!f.score),key+' future leakage')
+     if(date==='2027-01-01'){
+       const expected=competition==='CAN.1'?112:rows.length
+       assert.equal(e.fixtures.filter(f=>f.stage===stage).length,expected,key+' scored field')
+       assert(e.fixtures.filter(f=>f.stage===stage).every(f=>f.source==='historical'),key+' fictional match')
+     }
+     const copy=JSON.parse(JSON.stringify(storageCopy(t)));validate(copy)
+     assert.deepEqual(copy.snapshot.simulation.state.editions,t.snapshot.simulation.state.editions)
+   }
+   console.log('PASS',key,rows.length,'agent1 validated stage, scores, cutoffs, save replay')
  }
 }finally{globalThis.fetch=original;await server.close()}

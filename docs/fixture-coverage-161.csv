@@ -183,7 +183,7 @@ UKR.2,2026-27,16,0,0,0,no-post-July-ledger-results
 WAL.1,2026-27,16,0,0,111,coverage-not-certified-complete
 WAL.2.cymru-north,2026-27,16,0,0,111,coverage-not-certified-complete
 WAL.2.cymru-south,2026-27,16,0,0,108,coverage-not-certified-complete
-ARG.1,2026,30,0,0,0,no-post-July-ledger-results
+ARG.1,2026,30,0,0,240,coverage-not-certified-complete
 ARG.2,2026,36,0,0,0,no-post-July-ledger-results
 COL.1,2026,20,0,0,0,no-post-July-ledger-results
 COL.2,2026,16,0,0,0,no-post-July-ledger-results
@@ -202,9 +202,9 @@ ALG.1,2026-27,16,0,0,0,no-post-July-ledger-results
 ALG.2.ce,2026-27,16,0,0,0,no-post-July-ledger-results
 ALG.2.cw,2026-27,16,0,0,0,no-post-July-ledger-results
 ANG.1,2026-27,16,0,0,0,no-post-July-ledger-results
-BRA.1,2026,20,0,0,0,no-post-July-ledger-results
+BRA.1,2026,20,0,0,203,coverage-not-certified-complete
 BRA.2,2026,20,0,0,0,no-post-July-ledger-results
-CAN.1,2026,8,40,0,0,no-post-July-ledger-results
+CAN.1,2026,8,40,0,72,coverage-not-certified-complete
 CHN.1,2026,16,0,0,0,no-post-July-ledger-results
 CHN.2,2026,16,0,0,0,no-post-July-ledger-results
 CHN.3,2026,24,0,0,0,no-post-July-ledger-results

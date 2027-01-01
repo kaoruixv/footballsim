@@ -249,7 +249,7 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
   // The committed inputs are the replay log. Projecting it again also
   // corrects downstream brackets after edits without trusting cached tables.
   const { start, seed, date, options, settings } = input
-  check(options.resultPolicy===undefined||['results-2026-v1','europe-v2','europe-open-v2','europe-v3','europe-open-v3','europe-v4','europe-open-v4','europe-v5','europe-open-v5','europe-v6'].includes(options.resultPolicy)&&!!options.historicalCutoff,'Invalid recorded results policy')
+  check(options.resultPolicy===undefined||['results-2026-v1','europe-v2','europe-open-v2','europe-v3','europe-open-v3','europe-v4','europe-open-v4','europe-v5','europe-open-v5','europe-v6','europe-v7'].includes(options.resultPolicy)&&!!options.historicalCutoff,'Invalid recorded results policy')
   check(options.gapFillPolicy===undefined||options.gapFillPolicy==='deterministic-v1','Invalid gap fill policy')
   if(options.resultPolicy && !options.resultPolicy.startsWith('europe-open-') && options.historicalCutoff!==start){
     check(privateCoverage,'Open this save in the private edition to replay its recorded scores.')
