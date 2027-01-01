@@ -1,5 +1,12 @@
 # Current project status (short handoff)
 
+## 1.6.1 Agent 3 regulation integration and Agent A Elo audit · 2027-01-01
+
+- Payload `a6eb2957` on `codex/161-integration`: reconciled 35 highlighted discrepancies against current dated engine and official rules. New-save-only `verified-movement-v1`: ENG.2 from 2026/27 reseeds semifinals; CRO.3→CRO.2 two-legged challenge from 2026/27 with Dinamo B sporting protection and aligned table zones (CRO.2→CRO.1 remains 2027/28); AZE.2/3 2025/26 neutral survival ties and verified AZE.3 22+5 split. Missing AZE.3 opening remains deferred. Existing saves retain their old rule behavior; no match/fixture inputs changed. [Reconciliation and source holds](research/movement161/agent3-audit.md). 809 unique submitted targets, 585 with holds, 275 lacking substantive external references. Do not bulk import.
+- Agent A arithmetic/identity audit PASS: 16,194 IDs (145 new), 400 revisions, 634 previously blank imputed, 145 staged priors, 1,286 blank. Research-only: no per-row source links or reliable evidence cutoffs; priors based on later 2026 information; review anchors and recompute exact H2 backsolve. [Audit](research/elo161/agent-a-audit.md). Agent B still held pending fixture reconciliation and replay; no Elo policy changes.
+- PASS build, strict global movement coverage including real CRO/AZE/ENG playoff, protected markers and new/legacy save pin checks; table insights, scoring saves, federation rules, July UEFA and public package. Logs `/tmp/fs161-movement*`. Full frozen release QA and reconciliation of remaining v5 fixtures/eastern memberships still pending. No deployment or main merge.
+
+
 ## 1.6.1 Agent 4 profile enrichment and Agent B Elo audit · 2027-01-01
 
 - Payload `4cae266f` on `codex/161-integration`: 22 of 25 submitted club records integrated (16 sourced ground references, six shared fixture-site reports); corrected municipal Andorra coordinates/capacity, source-specific Egnatia/Laçi capacity conflicts, Luanda and Kharkiv home-listed references. Profile coverage: stadium evidence 6,657 → 6,659; coordinates 670 → 686 (plus six reported shared-complex coordinates); capacity 4,453 → 4,456; location 5,198 → 5,201. Two Albanian clubs held pending Jan/July flagged alias reconciliation, Sporting Escaldes venue held; no confirmed tenure, club identity, match venue, crest or gameplay geography changes. [Accepted and held observations](research/enrichment161/agent4-observations.json). 5,837 queue clubs deferred, 134 claimed reconcilable coordinates not supplied.
