@@ -6,7 +6,10 @@ import { hexOpening, hexSteps, isRoute } from '../data/historical/concacafHex';
 import {hasStartingXI,fixtureYear} from './management'
 import { recordedStage, recordedPlayoffRoutes, recordedPathHosts } from '../data/historical/qualifyingStages';
 import {samplePoisson as poisson, sampleDixonColesScores as dixonColes} from './goalSampling';
-import {createFixtureEngine} from './fixtures';
+import {createFixtureEngine,type FixtureCommand} from './fixtures';
+import {projectQualificationStep} from './qualificationProjection';
+import {projectSecondGroupStep} from './secondGroupProjection';
+import {withoutForecast,phaseMatches,phaseKey,forecastReservations,syncForecast,attachReservations} from './phaseForecast';
 export {knockoutStages,type FixtureCommand} from './fixtures';
 import {canonicalPlayerId,fixtureAssociation} from './nationalRoster';
 import {simulationRandom,simulationId,simulationRules,withWorld,withPrediction} from './simulationContext';
@@ -10762,21 +10765,21 @@ function discardChangedPairing(slot:Match){
   }
 }
 
-export function propagateQualificationPlayoffs(matches: Match[]): Match[] {
+export function propagateQualificationPlayoffs(matches: Match[],includePredicted=false): Match[] {
   const copy = matches.map((m) => ({ ...m }));
   const finals = copy.filter((m) => m.id.startsWith('PF_'));
   for (const pf of finals) {
     const idx = pf.id.replace('PF_', '');
     const pair = ['a','b'].map(side=>copy.find(m=>m.id===`PS_${idx}${side}`));
     if (pair.every(Boolean)) {
-      const [homeId,awayId] = pair.map(m=>m?.played?m.winnerId??null:null);
+      const [homeId,awayId] = pair.map(m=>m?.played?m.winnerId??null:includePredicted?m?.predetermined?.winnerId??null:null);
       if(pf.played && (pf.homeId!==homeId || pf.awayId!==awayId)) throw new Error('Reset the affected playoff final first.');
       pf.homeId=homeId; pf.awayId=awayId;
       continue;
     }
     const semi = copy.find((m) => m.id === `PS_${idx}`);
     if (semi) {
-      const entrant=semi.played?semi.winnerId??null:null;
+      const entrant=semi.played?semi.winnerId??null:includePredicted?semi.predetermined?.winnerId??null:null;
       if(pf.played && pf.awayId!==entrant) throw new Error('Reset the affected playoff final first.');
       pf.awayId=entrant;
     }
@@ -12230,7 +12233,13 @@ export function getAllTournamentMatches(tournament: Tournament, includeQualifier
     : [];
   const firstStageMatches = (tournament.firstStageGroups ?? []).flatMap((g) => g.matches);
   const groupMatches = tournament.groups.flatMap((g) => g.matches);
-  return [...qualMatches, ...firstStageMatches, ...groupMatches, ...tournament.knockoutMatches].flatMap(withReplay);
+  const live=[...qualMatches, ...firstStageMatches, ...groupMatches, ...tournament.knockoutMatches].flatMap(withReplay);
+  if(!tournament.projectedPath)return live;
+  const existing=new Set(live.map(m=>m.id));
+  const projected=getAllTournamentMatches(tournament.projectedPath,includeQualifiers);
+  const byId=new Map(projected.map(m=>[m.id,m]));
+  return [...live.map(m=>!m.played&&!m.predetermined&&(!m.homeId||!m.awayId)?byId.get(m.id)??m:m),
+    ...projected.filter(m=>!existing.has(m.id))];
 }
 
 export interface HeadToHeadRecord {
@@ -14067,7 +14076,7 @@ export function createCustomTournamentFromTemplate(
 
 // Bind the original public entry points once. The fixture engine only depends
 // on these operations and never needs to import this module at runtime.
-export const {playFixture,recordFixture,runFixtures,predetermineFixture,recalculateFixture}=createFixtureEngine({
+const {playFixture,recordFixture,runFixtures:runFixturesBase,predetermineFixture,recalculateFixture}=createFixtureEngine({
   computeMatchEloAndNarrative,
   computeGroupStandings, simulateMatch, tournamentFixture, getTournamentHostIds, applyMatchPrestigeBoost,
   getAllTournamentMatches, applyDisciplinaryCardUpdates, resolveFinalsGroupPlayoffs,
@@ -14076,3 +14085,77 @@ export const {playFixture,recordFixture,runFixtures,predetermineFixture,recalcul
   needsFinalsSecondGroupStage, refreshProjectedFinals, propagateKnockoutWinners, applyStageTransitionCardAmnesty,
   updateLeagueMovement, finalizeTournamentSummary
 });
+
+export {playFixture,recordFixture,predetermineFixture,recalculateFixture};
+
+// The official edition remains at its chronological phase. A separate
+// frontier can draw and reserve later rounds without advancing the clock.
+export function runFixtures(input:Tournament,source:TimelineState['nations'],settings:SimSettings,cmd:FixtureCommand){
+  const configureHistorical=(t:Tournament):Tournament=>{
+    if(!cmd.firstUnplayed||t.status!=='QUALIFYING'||t.drawMode!=='HISTORICAL_DRAW'&&cmd.historicalRound===undefined)return t;
+    return {...t,
+      pendingHistoricalFinals:t.pendingHistoricalFinals??(t.drawMode==='HISTORICAL_DRAW'&&!!recordedFinalsOption(t)),
+      pendingHistoricalPlayoffs:t.pendingHistoricalPlayoffs??(t.drawMode==='HISTORICAL_DRAW'&&!!recordedPlayoffRoutes(t)),
+      qualificationZones:t.qualificationZones?.map((z,i)=>{
+        const historicalDraws={...z.historicalDraws};
+        for(let r=(z.currentRound??1)+1;r<=(z.totalRounds??1);r++){
+          if(historicalDraws[r]===undefined&&!(r===2&&z.historicalRound2===false)&&
+            (t.drawMode==='HISTORICAL_DRAW'&&roundDrawOptions({...z,currentRound:r-1},t.year,t.type).includes(r)||cmd.zone===i&&cmd.historicalRound===r))historicalDraws[r]=true;
+        }
+        return {...z,historicalDraws};
+      })};
+  };
+  const actual=configureHistorical(withoutForecast(input));
+  const path=input.projectedPath&&configureHistorical(input.projectedPath);
+  const liveTarget=!!cmd.id&&phaseMatches(actual).some(m=>m.id===cmd.id&&m.homeId&&m.awayId);
+  const activateLive=!cmd.firstUnplayed||!!(path&&liveTarget);
+  if(activateLive){
+    const result=runFixturesBase(actual,source,settings,{...cmd,forecastReservations:path?forecastReservations(path):undefined,forecastPath:path});
+    return {...result,updatedTournament:path?syncForecast(result.updatedTournament,path):result.updatedTournament};
+  }
+  let result=path
+    ?{updatedTournament:actual,updatedNations:source,playedCount:0}
+    :runFixturesBase(actual,source,settings,cmd);
+  const live=result.updatedTournament;
+  let frontier=path??live;
+  let count=result.playedCount;
+  const initialPhase=frontier.status;
+  for(let step=0;step<40;step++){
+    if(path||step>0){
+      const mode=frontier.status==='QUALIFYING'&&frontier.playoffPhase==='ACTIVE'&&cmd.mode==='all'?'playoffs':cmd.mode;
+      const projected=runFixturesBase(frontier,result.updatedNations,settings,{...cmd,mode,forcePrediction:true,
+        onProgress:cmd.onProgress?n=>cmd.onProgress!(count+n):undefined});
+      count+=projected.playedCount;
+      frontier=projected.updatedTournament;
+    }
+    if(!phaseMatches(frontier).some(m=>m.predetermined))break;
+    if(cmd.historicalRound!==undefined&&cmd.zone!==undefined&&(frontier.qualificationZones?.[cmd.zone]?.currentRound??1)>=cmd.historicalRound)break;
+    const next=frontier.status==='QUALIFYING'
+      ?projectQualificationStep(frontier,result.updatedNations,cmd.history??[],true)
+      :projectSecondGroupStep(frontier,result.updatedNations,settings);
+    if(next===frontier)break;
+    frontier=next;
+    if(cmd.historicalRound!==undefined&&cmd.zone!==undefined){
+      if((frontier.qualificationZones?.[cmd.zone]?.currentRound??1)>=cmd.historicalRound)break;
+    }else if(cmd.id||cmd.mode!=='instant'&&cmd.mode!=='all')break;
+    if(cmd.mode==='all'&&initialPhase==='QUALIFYING'&&frontier.status!=='QUALIFYING')break;
+    if(cmd.mode==='all'&&initialPhase==='GROUPS'&&phaseKey(frontier)!==phaseKey(live))break;
+  }
+  return {updatedTournament:frontier===live?live:syncForecast(live,frontier),updatedNations:result.updatedNations,playedCount:count};
+}
+
+// Score corrections do not run the fixture generator. Rebuild only ready
+// structural draws and keep reports for unchanged fixture identities.
+export function rebuildPhaseForecast(live:Tournament,old:Tournament,nations:TimelineState['nations'],settings:SimSettings,history:Tournament[]){
+  let frontier=live;
+  for(let i=0;i<40;i++){
+    const next=frontier.status==='QUALIFYING'?projectQualificationStep(frontier,nations,history,true):projectSecondGroupStep(frontier,nations,settings);
+    if(next===frontier)break;
+    frontier=attachReservations(next,old);
+  }
+  if(frontier.status==='GROUPS'){
+    frontier=refreshProjectedFinals(frontier,nations,settings);
+    if(frontier.knockoutMatches.length)frontier={...frontier,knockoutMatches:mergeProjectedKnockouts(frontier.knockoutMatches,old.knockoutMatches)};
+  }else if(frontier.status==='KNOCKOUT')frontier={...frontier,knockoutMatches:mergeProjectedKnockouts(frontier.knockoutMatches,old.knockoutMatches)};
+  return syncForecast(live,frontier);
+}

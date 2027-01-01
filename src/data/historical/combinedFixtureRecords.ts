@@ -1,5 +1,8 @@
 import {cnlPublishedDate} from '../../engine/concacafNationsLeague';
 import type {Match,Tournament,TournamentGroup} from '../../types';
+import type {FixedResult} from '../../engine/resultRules';
+import worldCalibration from '../../../scripts/fixtures/calibration-world.jsonl?raw';
+import {recordedQualifyingResult} from '../../engine/replayReport';
 import {unl2027Scores} from './unl2027';
 import {worldCup2026Date,worldCup2026Pairing,worldCup2026Recorded} from './worldCup2026Results';
 
@@ -336,6 +339,84 @@ export function historicalResult(t:Tournament,m:Match,cutoff:string){
   if(wc)return wc;
   const row=lookup(t,m);
   if(!row?.score||row.date>=cutoff)return;
+  const orient=(p:Pair):Pair=>row.home===m.homeId?[...p]:[p[1],p[0]];
+  return {score:orient(row.score),kicks:row.kicks&&orient(row.kicks)};
+}
+
+
+// Historical-draw reservations have different semantics from restoring the
+// historical cutoff: the calendar stays put, and only a matching sourced
+// score is available for reservation. In particular alternate knockout
+// entrants must not throw (or inherit the original slot's result).
+function recordedStage(t:Tournament,row:Row):Match['stage']|undefined{
+  switch(t.type){
+    case 'BALTIC_CUP':return row.date==='2026-06-06'?'SF':row.home==='estonia'?'FINAL':'THIRD';
+    case 'AFF_CUP':return row.date<'2026-07-01'?'QUAL':row.date<'2026-08-15'?'GROUP':row.date<'2026-08-22'?'SF':'FINAL';
+    case 'GULF_CUP':return row.date<'2026-10-03'?'GROUP':row.date==='2026-10-03'?'SF':'FINAL';
+    case 'AFCON':return 'QUAL';
+    case 'NATIONS_LEAGUE':return row.date.startsWith('2026')?'GROUP':undefined;
+  }
+}
+// The existing calibration archive preserves date, competition, phase and
+// score for verified FIFA finals. Its GROUP label includes second-stage
+// matches. Partition the four two-stage editions by the actual opening date
+// of their second stage in the same dated archive (not the save's calendar).
+const secondGroupDates:Record<number,string>={1950:'1950-07-09',1974:'1974-06-26',1978:'1978-06-14',1982:'1982-06-28'};
+type ArchiveFinal={date:string;home:string;away:string;score:Pair;extra:boolean};
+let worldFinals:Map<string,ArchiveFinal[]>|undefined;
+const wcAlias=(id:string)=>id==='zaire'?'dr_congo':id;
+function wcKey(year:number,phase:string,home:string,away:string){
+  return JSON.stringify([year,phase,...[wcAlias(home),wcAlias(away)].sort()]);
+}
+function worldFinalArchive(){
+  if(!worldFinals){
+    worldFinals=new Map();
+    for(const line of worldCalibration.trim().split('\n')){
+      if(!line.includes('World Cup group')&&!line.includes('World Cup knockout'))continue;
+      const [date,home,away,,,,competition,stage,h,a,extra]=JSON.parse(line) as [string,string,string,string,string,string,string,Match['stage'],number,number,number];
+      if(competition!=='WORLD_CUP')continue;
+      const year=Number(date.slice(0,4));
+      const phase=stage==='GROUP'&&secondGroupDates[year]&&date>=secondGroupDates[year]?'GROUP2':stage;
+      const key=wcKey(year,phase,home,away);
+      const entries=worldFinals.get(key)??[];
+      entries.push({date,home,away,score:[h,a],extra:!!extra});
+      worldFinals.set(key,entries);
+    }
+  }
+  return worldFinals;
+}
+function archivedWorldFinalResult(t:Tournament,m:Match):FixedResult|undefined{
+  if(t.type!=='WORLD_CUP'||t.year>=2026||m.stage==='QUAL'||m.stage==='PLAYOFF'||!m.homeId||!m.awayId)return;
+  const second=m.stage==='GROUP'&&!!t.firstStageGroups?.length&&
+    !t.firstStageGroups.some(g=>g.matches.some(x=>x.id===m.id));
+  const phase=second?'GROUP2':m.stage;
+  const entries=worldFinalArchive().get(wcKey(t.year,phase,m.homeId,m.awayId));
+  if(!entries?.length)return;
+  // Repeated pairings are ambiguous unless the published fixture date identifies
+  // the match. The calibration archive has no regulation/penalty breakdown,
+  // so extra-time games must not be advertised as a complete historical result.
+  const row=entries.length===1?entries[0]:!m.projectedFixtureDate&&m.fixtureDate?
+    entries.find(r=>r.date===m.fixtureDate):undefined;
+  if(!row||row.extra)return;
+  return {score:row.home===wcAlias(m.homeId)?[...row.score]:[row.score[1],row.score[0]]};
+}
+export function availableHistoricalResult(t:Tournament,m:Match):FixedResult|undefined{
+  if(!m.homeId||!m.awayId||m.played)return;
+  const zone=m.stage==='QUAL'?t.qualificationZones?.find(z=>z.groups.some(g=>g.matches.some(x=>x.id===m.id))):undefined;
+  const round=zone?.currentRound??1;
+  const choice=zone?.historicalDraws?.[round]??(round===2?zone?.historicalRound2:undefined);
+  if(choice===false)return;
+  if(t.drawMode!=='HISTORICAL_DRAW'&&!(m.stage==='QUAL'?choice===true:m.stage!=='PLAYOFF'&&t.useRecordedFinals===true))return;
+  if(worldCup2026Pairing(t,m))return worldCup2026Recorded(t,m,'9999-12-31');
+  if(t.type==='WORLD_CUP'&&t.year<2026&&m.stage!=='QUAL'&&m.stage!=='PLAYOFF')return archivedWorldFinalResult(t,m);
+  const row=lookup(t,m);
+  if(!row?.score||recordedStage(t,row)!==m.stage)return recordedQualifyingResult(t,m);
+  if(m.stage==='QUAL'){
+    if(zone){
+      // Preliminary round and qualifying group scores belong to separate rounds.
+      if(t.type==='AFCON'&&round!==(row.date<'2026-09-01'?1:2))return;
+    }
+  }
   const orient=(p:Pair):Pair=>row.home===m.homeId?[...p]:[p[1],p[0]];
   return {score:orient(row.score),kicks:row.kicks&&orient(row.kicks)};
 }

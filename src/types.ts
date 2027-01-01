@@ -347,6 +347,8 @@ export type MatchDeciderType =
 export type TiebreakerMode = 'GOAL_AVERAGE' | 'GOAL_DIFFERENCE';
 
 export interface Match {
+  /** Score reserved from an exact historical fixture record. */
+  historicalScore?: true;
   // A reserved report is editable, but has no journal entries or live score.
   // Existing played fixtures already own their effects, including legacy saves.
   predetermined?: Match;
@@ -608,6 +610,8 @@ export interface QualificationRoute {
 }
 
 export interface Tournament {
+  // Detached future phase frontier, with only reserved future results.
+  projectedPath?: Tournament;
   // Combined historical starts never resolve missing historical results by simulation.
   historicalIncomplete?: true;
   cnlGoldCup?: true; // 2027 qualification from completed CNL and its preliminary ties.

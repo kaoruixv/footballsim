@@ -4,6 +4,8 @@ import { MAX_TIMELINE_YEAR } from '../data/timelineYears';
 import type {CustomTournamentTemplate as Template, TimelineState, Tournament, Match, TournamentGroup} from '../types';
 import {COMPETITION_META,getEffectiveConfederation} from '../engine/simulator';
 import {day} from '../engine/dateMath';
+import {phaseMatches} from '../engine/phaseForecast';
+import {forecastMatchKey} from '../engine/fixtures';
 import {isCalendarDate,isNationalStartDate,lastNationalDate} from '../engine/nationalCalendarDate';
 
 const confs=['UEFA','AFC','CONCACAF','CONMEBOL','CAF','OFC'];
@@ -228,8 +230,8 @@ export function validateTimeline(s:TimelineState,known:(t:Tournament)=>boolean=(
     }
   }
   const ids=new Set<string>();
-  function tournament(t:Tournament,archive=false){
-    check(object(t)&&text(t.id)&&!ids.has(t.id)&&text(t.name)&&Number.isInteger(t.year)&&Object.hasOwn(COMPETITION_META,t.type),'tournament identity');
+  function tournament(t:Tournament,archive=false,projection=false){
+    check(object(t)&&text(t.id)&&(projection||!ids.has(t.id))&&text(t.name)&&Number.isInteger(t.year)&&Object.hasOwn(COMPETITION_META,t.type),'tournament identity');
     ids.add(t.id);
     if(archive&&known(t)) return;
     if(t.cnlGoldCup!==undefined)check(t.cnlGoldCup===true&&t.type==='GOLD_CUP'&&t.year>=2027,'CNL-linked Gold Cup');
@@ -265,6 +267,13 @@ export function validateTimeline(s:TimelineState,known:(t:Tournament)=>boolean=(
       for(const list of [zone.roundWithdrawals,zone.lateDecisions]) if(list!=null) check(Array.isArray(list)&&list.every(d=>team(d.team)&&count(d.round)),'pending decision');
       groups(zone.groups);
       zone.completedRounds?.forEach(r=>groups(r.groups));
+    }
+    if(t.projectedPath){
+      const path=t.projectedPath;
+      check(!archive&&!projection&&!path.projectedPath&&path.id===t.id&&path.type===t.type&&path.year===t.year&&path.status!=='FINISHED'&&!path.championId,'projected phase identity');
+      const played=new Map(phaseMatches(t).filter(m=>m.played).map(m=>[forecastMatchKey(m),m]));
+      check(phaseMatches(path).every(m=>!m.played||played.get(forecastMatchKey(m))?.homeScore===m.homeScore&&played.get(forecastMatchKey(m))?.awayScore===m.awayScore),'projected phase contains no new realised results');
+      tournament(path,false,true);
     }
   }
   for(const t of s.tournaments??[]) tournament(t,true);

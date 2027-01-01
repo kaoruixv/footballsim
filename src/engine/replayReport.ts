@@ -1,4 +1,6 @@
-import type { CompetitionType, Nation, QualificationZone, TournamentGroup } from '../types';
+import type { CompetitionType, Match, Nation, QualificationZone, Tournament, TournamentGroup } from '../types';
+import type {FixedResult} from './resultRules';
+import afc2022 from '../../scripts/fixtures/afc2022-third-round.json';
 import { computeGroupStandings } from './simulator';
 import {getHistoricalQualifyingDraw} from '../data/historicalDraws';
 import euroEditions from '../../scripts/fixtures/euros.json';
@@ -128,6 +130,58 @@ function reference(competition:CompetitionType, year:number, zone:QualificationZ
     }
   }
   return sampledGroups;
+}
+
+
+// Reuse the same historical source groups used by the replay audit. The
+// reference is immutable catalogue data; avoid rebuilding it for each match.
+const reservationReferences=new Map<string,ReferenceGroup[]>();
+function reservationReference(t:Tournament,zone:QualificationZone){
+  const key=[t.type,t.year,zone.id,zone.zoneStageType].join('/');
+  let refs=reservationReferences.get(key);
+  if(!refs){
+    refs=reference(t.type,t.year,zone);
+    if(t.type==='WORLD_CUP'&&t.year===2022&&zone.id==='zone_AFC'){
+      const results:Score[]=afc2022.map(([date,h,a,x,y])=>[String(h),String(a),Number(x),Number(y),String(date)]);
+      for(const [i,teams] of ['iran south_korea uae iraq syria lebanon','saudi_arabia japan australia oman china vietnam'].entries()){
+        const ids=teams.split(' ');
+        const scores=results.filter(([h,a])=>ids.includes(h)&&ids.includes(a));
+        refs.push({round:3,name:'Group '+String.fromCharCode(65+i),teams:ids,scores,exactDraw:true,completeFixtures:true});
+      }
+    }
+    reservationReferences.set(key,refs);
+  }
+  return refs;
+}
+
+/** A known qualifying score is reusable only in its recorded phase, with
+ * the recorded home/away ordering. An unrelated later rematch is not a match. */
+export function recordedQualifyingResult(t:Tournament,m:Match):FixedResult|undefined{
+  if(m.stage!=='QUAL'||m.played||!m.homeId||!m.awayId)return;
+  for(const zone of t.qualificationZones??[]){
+    const round=zone.currentRound??1;
+    const choice=zone.historicalDraws?.[round]??(round===2?zone.historicalRound2:undefined);
+    if(choice===false||t.drawMode!=='HISTORICAL_DRAW'&&choice!==true)continue;
+    const group=zone.groups.find(g=>g.name===m.groupName&&g.matches.some(x=>x.id===m.id));
+    if(!group)continue;
+    const refs=reservationReference(t,zone).filter(ref=>ref.round===round&&
+      (ref.pair ? (!ref.path||group.name.startsWith(ref.path+' ·'))&&ref.teams.includes(m.homeId!)&&ref.teams.includes(m.awayId!)
+        :ref.name===group.name||zone.id==='zone_CONMEBOL'&&zone.groups.length===1));
+    const allIds=[...new Set([...group.nationIds,...group.withdrawnIds??[],...group.suspendedIds??[]])];
+    for(const ref of refs){
+      const ids=ref.activeOnly?group.nationIds:allIds;
+      if(ref.teams.some(id=>!ids.includes(id))||ref.exactDraw&&ref.teams.length!==ids.length)continue;
+      // Some historical series repeat the exact home-away pairing. Consume
+      // scores in date/fixture order, just as the replay audit does.
+      const matches=group.matches.filter(x=>x.homeId===m.homeId&&x.awayId===m.awayId);
+      const position=matches.findIndex(x=>x.id===m.id);
+      const records=ref.scores.filter(([h,a])=>h===m.homeId&&a===m.awayId)
+        .sort((a,b)=>(a[4]??'').localeCompare(b[4]??'')||(recordOrder.get(a)??-1)-(recordOrder.get(b)??-1));
+      const row=records[position];
+      if(row)return {score:[row[2],row[3]]};
+    }
+    return;
+  }
 }
 
 export function qualifyingReplayReport(competition:CompetitionType,year:number,zone:QualificationZone,

@@ -427,9 +427,10 @@ export default function App({useSession=useTimeline,shared}:AppProps={}) {
   const handleSimGroupStep=(id?:string,day?:number)=>simulate({mode:'day',id,day});
   const handleSimAllGroups=()=>simulate({mode:'all'});
   const handleSimKnockoutRound=(id?:string)=>simulate({mode:'round',id});
-  const handleSimTournamentToEnd=()=>simulate({mode:state.activeTournament?.status==='GROUPS'?'instant':'all'});
+  const handleSimTournamentToEnd=()=>simulate({mode:(state.activeTournament?.projectedPath??state.activeTournament)?.status==='QUALIFYING'?'all':'instant'});
   const handleSimCurrentYearWindow=()=>simulate({mode:'window',maxYear:state.currentYear});
   const handleAdvanceQualZoneRound=(index:number)=>{
+    if(state.activeTournament?.projectedPath){void simulate({mode:'zone',zone:index});return;}
     const t=state.activeTournament;
     const zone=t?.qualificationZones?.[index];
     if(!t||t.status!=='QUALIFYING'||!zone) return;
@@ -442,6 +443,7 @@ export default function App({useSession=useTimeline,shared}:AppProps={}) {
     } catch(error){showToast(String(error))}
   };
   const advanceDraw=(playoffs:boolean)=>{
+    if(state.activeTournament?.projectedPath){void simulate({mode:'all'});return;}
     const t=state.activeTournament;
     if(!t||t.status!=='QUALIFYING'||!t.qualificationZones?.every(isZoneQualifyingDone)||t.qualificationZones.some(pendingReview)) return;
     if(t.playoffPhase==='ACTIVE'||playoffs!==(t.playoffPhase==='PENDING')) return;
@@ -455,6 +457,7 @@ export default function App({useSession=useTimeline,shared}:AppProps={}) {
   const handleDrawQualPlayoffs=()=>advanceDraw(true);
   const handleAdvanceQualToFinals=()=>advanceDraw(false);
   const handleStartKnockout=()=>{
+    if(state.activeTournament?.projectedPath||state.activeTournament?.groups.some(g=>g.matches.some(m=>m.predetermined))){void simulate({mode:'round'});return;}
     setState(prev=>prev.activeTournament?{...prev,activeTournament:startFinalRounds(prev.activeTournament,prev.nations)}:prev);
   };
 
@@ -957,7 +960,7 @@ export default function App({useSession=useTimeline,shared}:AppProps={}) {
   let continueAction: (() => void) | undefined;
   let continueLabel: string | undefined;
   if (state.activeTournament) {
-    const t = state.activeTournament;
+    const t = state.activeTournament.projectedPath??state.activeTournament;
     if (t.status === 'QUALIFYING') {
       const zones = t.qualificationZones ?? [];
       const readyToAdvanceIdx = zones.findIndex(
@@ -995,7 +998,7 @@ export default function App({useSession=useTimeline,shared}:AppProps={}) {
         continueLabel=needsFinalsSecondGroupStage(t)
           ? t.finalsFormat==='FINAL_GROUP_STAGE'?'Final Group':'Second Stage'
           : isSingleTableTournament(t)?'Crown Winner':'Knockouts';
-      }else if(!isSingleTableTournament(t)&&!needsFinalsSecondGroupStage(t)){
+      }else if(!isSingleTableTournament(t)||needsFinalsSecondGroupStage(t)){
         continueAction=handleSimKnockoutRound;
         continueLabel='Generate projected knockout bracket';
       }
@@ -1130,22 +1133,28 @@ export default function App({useSession=useTimeline,shared}:AppProps={}) {
             }}/>}
           {activeScreen === 'TOURNAMENT' && (
             <TournamentView
-              state={state}
+              projectedPhase={!!state.activeTournament?.projectedPath}
+              officialTournament={state.activeTournament?.projectedPath?state.activeTournament:undefined}
+              state={state.activeTournament?.projectedPath?{...state,activeTournament:state.activeTournament.projectedPath}:state}
               sharedCutoff={shared?.club?.national?.historicalCutoff??state.nationalCalendar?.cutoff}
               onStartTournament={handleStartTournament}
               onInstantTournament={handleInstantTournament}
               onAdvanceYear={handleAdvanceYear}
               onConfigurePlayoffs={historical => setState(prev => {
                 const cup = prev.activeTournament;
-                if (cup?.playoffPhase !== 'PENDING') return prev;
-                return {...prev, activeTournament: {...cup, pendingHistoricalPlayoffs: historical}};
+                if (!cup||((cup.projectedPath??cup).playoffPhase!=='PENDING')) return prev;
+                return {...prev, activeTournament: {...cup, pendingHistoricalPlayoffs: historical,
+                  ...(cup.projectedPath?{projectedPath:{...cup.projectedPath,pendingHistoricalPlayoffs:historical}}:{})}};
               })}
               onConfigureFinals={historical => setState(prev => {
                 const cup = prev.activeTournament;
-                if (cup?.status !== 'QUALIFYING') return prev;
-                return {...prev, activeTournament: {...cup, pendingHistoricalFinals: historical}};
+                if (!cup||(cup.projectedPath??cup).status!=='QUALIFYING') return prev;
+                return {...prev, activeTournament: {...cup, pendingHistoricalFinals: historical,
+                  ...(cup.projectedPath?{projectedPath:{...cup.projectedPath,pendingHistoricalFinals:historical}}:{})}};
               })}
-              onConfigureRound={(index,round,historical,start) => setState(prev=>{
+              onConfigureRound={(index,round,historical,start) => {
+                if(start&&state.activeTournament?.drawMode==='HISTORICAL_DRAW'){void simulate({mode:'zone',zone:index,historicalRound:round});return;}
+                setState(prev=>{
                 const cup=prev.activeTournament;
                 if (!cup?.qualificationZones) return prev;
                 const qualificationZones=cup.qualificationZones.map((z,i)=>{
@@ -1155,8 +1164,9 @@ export default function App({useSession=useTimeline,shared}:AppProps={}) {
                     return restoreAfcon2027Draw(z,prev.nations,cup.year);
                   return start ? startRecordedStage(configured,prev.nations,cup.year,round,cup.type) : configured;
                 });
-                return {...prev,activeTournament:{...cup,qualificationZones}};
-              })}
+                const projectedPath=cup.projectedPath&&{...cup.projectedPath,qualificationZones:cup.projectedPath.qualificationZones?.map((z,i)=>i===index?{...z,historicalRound2:round===2?historical:z.historicalRound2,historicalDraws:{...z.historicalDraws,[round]:historical}}:z)};
+                return {...prev,activeTournament:{...cup,qualificationZones,projectedPath}};
+              });}}
               onSimQualMatchday={handleSimQualMatchday}
               onExportDecisionBranch={idx => {
                 const fork = forkRussiaPlayoff(state, idx);

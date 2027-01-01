@@ -149,6 +149,8 @@ function GroupActions({group, simulate, viewing, open}:{
 
 interface TournamentViewProps {
   sharedCutoff?:string;
+  projectedPhase?:boolean;
+  officialTournament?:Tournament;
   state: TimelineState;
   onStartTournament: (
     type: CompetitionType,
@@ -561,6 +563,8 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
   onOverrideMatch,
   onResimMatch,
   sharedCutoff,
+  projectedPhase,
+  officialTournament,
   onAbandonTournament,
   onSwapQualTeams,
   onRedrawQualZone,
@@ -728,7 +732,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
     if (t.status === 'QUALIFYING') setSubTab('QUALS');
     else if (t.status === 'GROUPS') setSubTab('GROUPS');
     else if (t.status === 'KNOCKOUT') setSubTab('BRACKET');
-  }, [t?.id]);
+  }, [t?.id,t?.status,t?.firstStageGroups?.length]);
 
   // Live lookup of currently inspected/edited match so Regen updates the modal immediately in-place
   const fixtures=React.useMemo(()=>{
@@ -759,7 +763,8 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
   const [regHome,setRegHome]=useState('');
   const [regAway,setRegAway]=useState('');
   const [lots,setLots]=useState('');
-  const plan=t&&editingSlot?planChange(t,editingSlot):undefined;
+  const officialSlot=officialTournament&&editingSlot?getAllTournamentMatches({...officialTournament,projectedPath:undefined}).find(m=>m.id===editingSlot.id&&m.homeId===editingSlot.homeId&&m.awayId===editingSlot.awayId):undefined;
+  const plan=t&&editingSlot?officialSlot?planChange(officialTournament!,officialSlot):planChange(t,editingSlot):undefined;
   const groupDecider=plan?.finalGroup?.rankingShootout;
   const rankingKicks=groupDecider&&groupDecider.matchId===editingMatchId?groupDecider:undefined;
   const shootout=rankingKicks?.kicks??liveEditingMatch?.shootout;
@@ -2377,14 +2382,14 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
     const canChoose = activeZone.zoneStageType !== 'CONCACAF_1934' &&
       !(activeZone.zoneStageType === 'AFRO_ASIA_1958' && round === 4);
     if (!canSkip && !canChoose) return null;
-    const historical = wantsRecordedRound(activeZone, round);
+    const historical = activeZone.historicalDraws?.[round]??(round===2?activeZone.historicalRound2:undefined)??(t.drawMode==='HISTORICAL_DRAW'||wantsRecordedRound(activeZone,round));
     return <div key={round} className="fm-control flex-wrap">
       {canChoose && <label className="flex cursor-pointer items-center gap-2">
         <input type="checkbox" checked={historical} onChange={e => onConfigureRound(safeZoneIdx, round, e.target.checked, false)}/>
         Use historical Round {round} {recordedPathHosts(t.type,t.year,activeZone) ? 'host draw' : 'draw'}
       </label>}
       {canSkip && <button className="fm-btn" onClick={() => onConfigureRound(safeZoneIdx, round, historical, true)}>
-        Start in Round {round}
+        Pre-simulate to Round {round}
       </button>}
     </div>;
   };
@@ -2480,6 +2485,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
         <div className="cup-overview flex flex-col justify-between gap-3 lg:flex-row lg:items-center">
           <div>
             <h2 className="mb-2 text-xl font-extrabold text-heading"><CompetitionLogo code={t.type} size={32}/>{t.name}</h2>
+            {projectedPhase&&<p className="mb-2 text-xs font-semibold text-accent-ink">Projected phase · Results count on their scheduled matchdays.</p>}
             {t.editionNote&&<p className="mb-1 text-xs text-muted">{t.editionNote}</p>}
             {t.drawMode==='HISTORICAL_DRAW'&&!t.hasQualifications&&t.editionId!==ecuador59&&
               <p className="mb-1 text-xs text-muted">Recorded field · {recordedField(t.type,t.year)?.note??t.teamCount+' teams'}</p>}
@@ -2579,6 +2585,14 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
             }}><Play size={14}/>Watch next fixture</button>}
             {t.status === 'QUALIFYING' && !allQualsDone && (
               <>
+                {recordedFinalsOption(t)&&<label className="fm-control cursor-pointer gap-2">
+                  <input type="checkbox" aria-label="Use historical finals draw" checked={t.pendingHistoricalFinals??t.drawMode==='HISTORICAL_DRAW'} onChange={e=>onConfigureFinals(e.target.checked)}/>
+                  <span>Use historical finals draw</span>
+                </label>}
+                {t.playoffPhase==='PENDING'&&recordedPlayoffRoutes(t)&&<label className="fm-control cursor-pointer gap-2">
+                  <input type="checkbox" aria-label="Use historical intercontinental playoff draw" checked={t.pendingHistoricalPlayoffs??t.drawMode==='HISTORICAL_DRAW'} onChange={e=>onConfigurePlayoffs(e.target.checked)}/>
+                  <span>Use historical playoff draw</span>
+                </label>}
                 {advancingRound && roundOptions.includes(advancingRound) && roundChoice(advancingRound)}
                 {canAdvanceActiveZoneRound ? (
                   <button
@@ -5094,7 +5108,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               </button>
             </div>
 
-            {editingSlot?.predetermined&&<p className="text-xs text-accent-ink">Predetermined result · Ratings, discipline and player records update when this fixture is due.</p>}
+            {editingSlot?.predetermined&&<p className="text-xs text-accent-ink">{editingSlot.predetermined.historicalScore?'Historical score reserved':'Predetermined result'} · Ratings, discipline and player records update when this fixture is due.</p>}
             {plan?.rules.directKicks&&<p className="text-xs">Tied after 90 minutes · straight to penalties</p>}
             {liveEditingMatch.fixtureDate&&<p className="text-xs">{liveEditingMatch.fixtureDate} · {liveEditingMatch.groupName??liveEditingMatch.stage}</p>}
             <div className="sticky top-0 z-10 flex flex-wrap gap-2 bg-surface py-2">
@@ -5362,7 +5376,7 @@ const BracketMatchCard: React.FC<{
 
   const team=(nation:Nation|null)=><><NationFlag nation={nation} year={year} size="xs"/><span className="truncate">{nation?.name??'TBD'}</span></>
   return <BracketCard final={isFinal} upset={report.isUpset}
-    heading={[match.fixtureDate,match.leg&&'Leg '+match.leg,match.resolution,match.predetermined&&'Predetermined'].filter(Boolean).join(' · ')}
+    heading={[match.fixtureDate,match.leg&&'Leg '+match.leg,match.resolution,match.predetermined&&(match.predetermined.historicalScore?'Historical score reserved':'Predetermined')].filter(Boolean).join(' · ')}
     game={{
       id:match.id,open:h&&a?onClick:undefined,
       home:{team:team(h),won:homeWon,score:report.played?report.homeScore:null,penalty:report.homePen},

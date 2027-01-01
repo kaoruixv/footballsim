@@ -28,6 +28,8 @@ const publishedFinals:Record<string,{opening:string; stages:Partial<Record<Match
 
 export function nationalFixtureDate(t:Tournament,m:Match) {
   if(m.played&&m.fixtureDate)return m.fixtureDate;
+  if(t.projectedPath&&![...t.groups,...t.firstStageGroups??[],...(t.qualificationZones??[]).flatMap(z=>[...z.groups,...(z.completedRounds??[]).flatMap(r=>r.groups)])].some(g=>g.matches.some(x=>x.id===m.id))&&
+    ![...t.playoffMatches??[],...t.knockoutMatches].some(x=>x.id===m.id))return nationalFixtureDate(t.projectedPath,m);
   const official=publishedFixtureDate(t,m);
   if(official)return official;
   const marchWindow=afconMarchWindow(t,m);
@@ -61,7 +63,7 @@ export function nationalFixtureDate(t:Tournament,m:Match) {
   if(t.type==='COPA_AMERICA'&&t.year===1959&&m.stage==='GROUP')
     return day(t.editionId===ecuador59?'1959-12-01':'1959-03-01',4*matchday);
   const start=published?.opening??year+'-'+(finalsStart[t.type]??'06-15');
-  const offset=m.stage==='GROUP'?4*matchday+(t.firstStageGroups?.length?12:0):
+  const offset=m.stage==='GROUP'?4*matchday+(t.firstStageGroups?.length&&!t.firstStageGroups.some(g=>g.matches.some(x=>x.id===m.id))?12:0):
     m.stage==='PLAYOFF'?13:published?.stages[m.stage]??rounds[m.stage]??0;
   return day(start,offset+(m.leg===2?4:0));
 }

@@ -1,3 +1,4 @@
+import {withoutForecast,phaseMatches,syncForecast} from './phaseForecast';
 import {activateNationalResults} from './timelineCommands';
 import {isRealised} from './temporal';
 import {nationalReport,recordWorkload,clearResult,recordedScore,lineupConflict,fixtureDateKey,earlierGroupFixture} from './fixtures'
@@ -9,7 +10,7 @@ import {decision,fixtureTie,type FixedResult} from './resultRules';
 import {matchDuration} from './matchDuration';
 import {computeAnnualPlayerRatingUpdates,getSquadForNation,matchAward} from './squads';
 import {recalculateFixture,predetermineFixture,updateLeagueMovement,finalizeTournamentSummary,getAllTournamentMatches,knockoutStages,playFixture,
-  propagateKnockoutWinners,propagateQualificationPlayoffs,resolveFinalsGroupPlayoffs,refreshProjectedFinals,
+  propagateKnockoutWinners,propagateQualificationPlayoffs,resolveFinalsGroupPlayoffs,refreshProjectedFinals,rebuildPhaseForecast,
   groupShootout,getTournamentHostIds,simulateMatch,restoreDiscipline,revertMatchEloForReset} from './simulator';
 
 export function resetPreview(fixtures:Match[]){
@@ -179,7 +180,23 @@ function correctShootout(m:Match,t:Tournament,nations:TimelineState['nations'],k
 
 export function changeResult(state:TimelineState,id:string,fixed?:FixedResult,regenerate=false,
   clock?:{firstUnplayed:string;date:string}):TimelineState{
-  return continueTimeline(state,prev=>editFixture(prev,id,fixed,regenerate,clock));
+  return continueTimeline(state,prev=>{
+    const t=prev.activeTournament;
+    if(!t?.projectedPath)return editFixture(prev,id,fixed,regenerate,clock);
+    const live=withoutForecast(t);
+    const path=t.projectedPath;
+    if(phaseMatches(live).some(m=>m.id===id&&m.homeId&&m.awayId)){
+      const next=editFixture({...prev,activeTournament:live},id,fixed,regenerate,clock);
+      if(next.activeTournament===live)return prev;
+      const synced=syncForecast(next.activeTournament!,path);
+      return {...next,activeTournament:synced.projectedPath?synced:rebuildPhaseForecast(synced,path,next.nations,next.settings,next.tournaments)};
+    }
+    const m=phaseMatches(path).find(m=>m.id===id);
+    if(!m)throw new Error('Missing projected fixture.');
+    const date=clock?.date??fixtureDateKey(m,path.year);
+    const next=editFixture({...prev,activeTournament:path},id,fixed,regenerate,{firstUnplayed:'0001-01-01',date});
+    return {...prev,activeTournament:syncForecast(live,next.activeTournament!)};
+  });
 }
 
 function editFixture(state:TimelineState,id:string,fixed:FixedResult|undefined,regenerate:boolean,clock?:{firstUnplayed:string;date:string}):TimelineState{
@@ -209,6 +226,7 @@ function editFixture(state:TimelineState,id:string,fixed:FixedResult|undefined,r
       return x;
     });
     if(ko)t={...t,knockoutMatches:propagateKnockoutWinners(t.knockoutMatches)};
+    else if(playoff)t={...t,playoffMatches:propagateQualificationPlayoffs(t.playoffMatches??[],true)};
     else if(finalGroup)t=refreshProjectedFinals(t,state.nations,state.settings);
     return {...state,activeTournament:t};
   }

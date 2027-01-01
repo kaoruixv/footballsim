@@ -340,3 +340,10 @@ try {
  assert.deepEqual(calendarView(reopened),calendarView(advanced));
  console.log('Shared national edit, isolated club snapshot, year guard, incomplete-history protection, active fixture projection, advance and replay passed.');
 }finally{await server.close()}
+
+// Keep multi-stage, historical-source and complete transaction regressions
+// in the existing required shared-national gate.
+await import('./qualificationProjection.mjs');
+await import('./secondGroupProjection.mjs');
+await import('./historicalReservationResults.mjs');
+await import('./nationalPhaseForecast.mjs');

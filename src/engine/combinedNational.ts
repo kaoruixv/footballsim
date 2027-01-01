@@ -18,6 +18,11 @@ export type CombinedNational = {world:TimelineState; calendarYear?:number;qualif
 
 export function activeNationalFixtures(t:Tournament,includeProjected=false):Match[]{
   if(t.historicalIncomplete)return [];
+  if(includeProjected&&t.projectedPath){
+    const live=activeNationalFixtures(t,false),projected=activeNationalFixtures(t.projectedPath,true);
+    const ids=new Set(projected.map(m=>m.id));
+    return [...live.filter(m=>!ids.has(m.id)),...projected];
+  }
   if(t.status==='QUALIFYING'){
     return [...(t.qualificationZones??[]).flatMap(zone=>zone.groups.flatMap(group=>group.matches)),
       ...(t.playoffMatches??[])];
