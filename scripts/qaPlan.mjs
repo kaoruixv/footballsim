@@ -142,6 +142,7 @@ export const plan = [
   ["elo-v9-balance", "node", "scripts/clubEloV9.mjs"],
   ["elo-v10-snapshots", "node", "scripts/clubEloV10.mjs"],
   ["elo-v11-snapshots", "node", "scripts/clubEloV11.mjs"],
+  ["elo-v12-snapshots", "node", "scripts/clubEloV12.mjs"],
   ["elo-v7-replay", "node", "scripts/clubEloV2.mjs", "half-year-v7"],
   ["elo-v6-replay", "node", "scripts/clubEloV2.mjs", "half-year-v6"],
   ["elo-save-archive", "node", "scripts/clubEloArchiveBrowser.mjs"],
@@ -149,6 +150,7 @@ export const plan = [
   ["elo-v8-selective-v9", "node", "scripts/clubAdvance.mjs", "half-year-v8", "2030-07-01", "selective", "19"],
   ["elo-v9-selective-v9", "node", "scripts/clubAdvance.mjs", "half-year-v9", "2030-07-01", "selective", "19"],
   ["elo-v11-selective-v9", "node", "scripts/clubAdvance.mjs", "half-year-v11", "2028-07-01", "selective", "19"],
+  ["elo-v12-selective-v9", "node", "scripts/clubAdvance.mjs", "half-year-v12", "2028-07-01", "selective", "19"],
   ["combinedCalendarBrowser", "node", "scripts/combinedCalendarBrowser.mjs"],
   ["combined-full", "node", "scripts/combinedCalendarBrowser.mjs", "--full-scope"],
   // Includes stage5cPublic.mjs and timelineWorkerBrowser.mjs; do not run them twice.

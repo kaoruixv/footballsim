@@ -32,7 +32,7 @@ export function settleRatings(state:State):RatingSettlement[] {
   // Source packs/edition clubs must remain immutable. Synthetic access-list
   // entrants use their model estimate just like other unrated clubs.
   const v2=usesCalibratedElo(state.options.eloPolicy)
-  const v10=state.options.eloPolicy==='half-year-v10'||state.options.eloPolicy==='half-year-v11'
+  const v10=state.options.eloPolicy==='half-year-v10'||state.options.eloPolicy==='half-year-v11'||state.options.eloPolicy==='half-year-v12'
   const origin=v10?calendarOrigin(state.start,state.options):state.start
   // Before the first boundary there are no games eligible to settle.
   if(state.date<nextRatingBoundary(origin))return v2?[openingRatingSettlement(state)]:[]
