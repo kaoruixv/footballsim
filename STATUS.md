@@ -1,5 +1,11 @@
 # Current project status (short handoff)
 
+## 1.6.1 parallel release QA repair · 2027-01-01
+
+- Implementation `807dd3b9` on `codex/161-parallel-qa`. Exact prior host [receipt](../qa-club-elo-table/browser-Ech2tg/receipt.json) for `9dd9061e`: 160/167, seven failures. Fixed Workshop copy allowlist and bounded provenance for pinned current/older 1.6.1 policies (three reported failures), optional match-centre rivalry settings, stale V9 integration assertion and two temporal national browser scenarios. No game engine or saved-version changes; existing 167 gates preserved.
+- PASS recovered integration (real ENG.1 copy/export/decode/380 fixtures at both anchors, unknown version/oversize rejection), reserve seasons, club-scoring-saves, V13 shared integration both anchors, club UI, targeted national SSR AFCON redraw/restore and UEFA deliberate replay discrepancy, browser script syntax, production build and public package. Browser gates not rerun: localhost EPERM in sandbox. Full exact candidate receipt still required; prior passes cannot automatically transfer across changed runtime code.
+- Next: Mac terminal `bash scripts/clubIntegratedBrowserQa.sh --only=recovered-integration,r4-reserve-seasons,club-150-integration,tablesBrowser,club-ui,combinedCalendarBrowser,international-browser`, then full `--full --parallel=3` after subset passes. Separate follow-up: projected future AFCON redraw/restore targets live zone; not exercised by the yearly historical gate and needs dedicated reconciliation test. No deployment, merge or push.
+
 ## 1.6.1 parallel release QA · 2027-01-01
 
 - Dedicated branch `codex/161-parallel-qa`, baseline `bd5d7347`, implementation `c61690fa`. Adds opt-in `--full --parallel=3`: 159 gates queued across three worker lanes, eight exclusive build/preflight/benchmark gates, all 167 required. One locked coordinator writes the standard exact-candidate receipt and authoritative per-gate index; per-gate screenshots/logs/Vite caches isolated. Serial resume and guarded deployment remain available.
