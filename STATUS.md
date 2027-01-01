@@ -1,5 +1,10 @@
 # Current project status (short handoff)
 
+## 1.6.1 projected national group-to-knockout draws · 2027-01-01
+
+- `codex/161-all-integrated` on `9618b621`: completed direct finals-group reservations now generate knockout entrants immediately using a detached projected table. Play next round, simulate to final and individual calendar fixtures work before the date advances. Live standings, discipline, Elo, titles and RNG remain unchanged; actual calendar transitions reconcile the bracket, preserve same-pairing reservations, and discard changed entrants. CNL B/C championship propagation also recognises reservations. No changes to qualifying-to-finals or historical second-group-stage transitions.
+- PASS 2026 World Cup 104 reserved fixtures (bulk vs round, single fixture, group correction, split activation, strict save), 2028 Euro partially realised groups and 15 reserved knockout results (discipline invariance), CNL championship propagation/reset and existing modern CNL/Gulf routes, combined worker protocol, temporal readers SSR, temporal engine/save, standalone dates, national calendar, national resume, TypeScript and production build. Logs `/tmp/fs161-proj-*.log`. No browser/full release rerun; prior Playwright and profile inventory blockers unchanged. No deployment or main merge.
+
 ## 1.6.1 shared national UI and replay corrections · 2027-01-01
 
 - Branch `codex/161-all-integrated`, verified gameplay payload `0ad1a2e3` from `b94170c8`. National flags and club-aligned fixture rows, shared national header/navigation, exact-revision archive recovery after worker eviction, projected knockout entrants/results (including two legs) without advancing the clock or applying national form/Elo/title effects. Corrected projected pairings invalidate dependent reservations; group-to-knockout draws still require calendar activation.

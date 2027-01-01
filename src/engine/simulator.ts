@@ -1,4 +1,4 @@
-import {cnlOpening,cnlTables,regionalConcacafIds,swissFour,cnlExtraFixtures,cnlPrelims,cnlGoldCupField,cnlPublishedGroup} from './concacafNationsLeague';
+import {cnlOpening,cnlTables,regionalConcacafIds,swissFour,cnlExtraFixtures,cnlPrelims,cnlGoldCupField,cnlPublishedGroup,propagateCnlExtras} from './concacafNationsLeague';
 import {unlAccess} from '../data/historical/unlAccess';
 import {leagueYear, route, sixTeamFixtures, type Tier, type Route} from './nationsLeague';
 import { regionalPath, asianByes2010, asianSeeds2010, routeId, type RegionalPath } from '../data/historical/regionalPaths';
@@ -9,7 +9,7 @@ import {samplePoisson as poisson, sampleDixonColesScores as dixonColes} from './
 import {createFixtureEngine} from './fixtures';
 export {knockoutStages,type FixtureCommand} from './fixtures';
 import {canonicalPlayerId,fixtureAssociation} from './nationalRoster';
-import {simulationRandom,simulationId,simulationRules,withWorld} from './simulationContext';
+import {simulationRandom,simulationId,simulationRules,withWorld,withPrediction} from './simulationContext';
 import {nationalContext,preparationMultiplier,automaticTactics} from './matchDynamics';
 import {manpowerPossessionShift} from './matchStats';
 import {scoringExposure} from './scoringExposure';
@@ -11335,7 +11335,7 @@ export function groupShootout(m:Match,t:Tournament,nations:Record<string,Nation>
   return {matchId:m.id,home,away,kicks,pools:pools.length?pools:undefined,winnerId:ids[Number(away>home)]};
 }
 
-export function resolveFinalsGroupPlayoffs(groups: TournamentGroup[], t: Tournament, nations: Record<string, Nation>, settings: SimSettings,play?:(m:Match)=>Match): TournamentGroup[] {
+export function resolveFinalsGroupPlayoffs(groups: TournamentGroup[], t: Tournament, nations: Record<string, Nation>, settings: SimSettings,play?:(m:Match)=>Match,projected=false): TournamentGroup[] {
   return groups.map(g => {
     if(t.type==='EUROS' && t.year>=2004 && (g.rankingMode?? simulationRules()?.ranking ?? activeTiebreakerOverride)==='ERA_AUTO' && g.matches.every(m=>m.played)){
       const clean={...g,rankingShootout:undefined};
@@ -11346,7 +11346,9 @@ export function resolveFinalsGroupPlayoffs(groups: TournamentGroup[], t: Tournam
         const h=table.find(r=>r.nationId===m.homeId),a=table.find(r=>r.nationId===m.awayId);
         if(!h||!a||h.points!==a.points||h.gf!==a.gf||h.ga!==a.ga||table.filter(r=>r.points===h.points).length!==2) continue;
         if(g.rankingShootout?.matchId===m.id) return g;
-        return {...g,rankingShootout:groupShootout(m,t,nations)};
+        const shootout=()=>groupShootout(m,t,nations);
+        return {...g,rankingShootout:projected||t.status==='GROUPS'&&t.knockoutMatches.length
+          ?withPrediction(t.id+'/group-rank-shootout/'+g.name,0,shootout):shootout()};
       }
       return clean;
     }
@@ -12887,7 +12889,7 @@ export function restoreDiscipline(t:Tournament, revise?:(before:Tournament,fixtu
   replay([...confs.keys(),...t.playoffMatches??[]]);
   if(t.status!=='QUALIFYING'&&t.qualificationZones?.length) next=applyStageTransitionCardAmnesty(next,'QUALS_TO_FINALS');
   replay([...(t.firstStageGroups??[]),...t.groups].flatMap(g=>g.matches));
-  if(t.knockoutMatches.length&&t.groups.length) next=applyStageTransitionCardAmnesty(next,'GROUPS_TO_KO');
+  if(t.status!=='GROUPS'&&t.knockoutMatches.length&&t.groups.length) next=applyStageTransitionCardAmnesty(next,'GROUPS_TO_KO');
   replay(t.knockoutMatches.filter(m=>!['SF','THIRD','FINAL'].includes(m.stage)));
   const quarters=t.knockoutMatches.filter(m=>m.stage==='QF');
   if(quarters.length&&quarters.every(m=>m.played)) next=applyStageTransitionCardAmnesty(next,'AFTER_QF');
@@ -12963,6 +12965,45 @@ export function startRecordedUnlKnockouts(t:Tournament):Tournament {
   return {...t,status:'KNOCKOUT',groups,knockoutMatches:ko,nationsLeagueStandings:standings,movementBaseline:standings};
 }
 
+// Retain reservations only while their actual participants and slot agree.
+// Re-propagate the retained winners after every pass.
+function mergeProjectedKnockouts(fresh:Match[],previous:Match[]):Match[]{
+  if(!previous.some(m=>m.predetermined))return fresh;
+  const byId=new Map(previous.map(m=>[m.id,m]));
+  let slots=fresh;
+  for(let pass=0;pass<9;pass++){
+    let changed=false;
+    slots=slots.map(m=>{
+      const old=byId.get(m.id);
+      if(m.predetermined||!m.homeId||!m.awayId||!old?.predetermined||
+        m.homeId!==old.homeId||m.awayId!==old.awayId||m.stage!==old.stage||
+        m.leg!==old.leg||m.matchday!==old.matchday||m.firstLegId!==old.firstLegId)return m;
+      changed=true;
+      return {...m,fixtureDate:old.fixtureDate,matchYear:old.matchYear,projectedFixtureDate:old.projectedFixtureDate,
+        originalFixtureDate:old.originalFixtureDate,predetermined:old.predetermined,predictionRevision:old.predictionRevision};
+    });
+    if(!changed)break;
+    slots=propagateCnlExtras(propagateKnockoutWinners(slots));
+  }
+  return slots;
+}
+
+// Derive a bracket from a detached table of realised + reserved scorelines.
+// Official tables, discipline, titles and the live RNG remain untouched.
+export function refreshProjectedFinals(t:Tournament,nations:TimelineState['nations'],settings:SimSettings):Tournament{
+  if(t.status!=='GROUPS')return t;
+  if(!t.groups.length||t.groups.some(g=>g.matches.some(m=>!m.played&&!m.predetermined)))
+    return t.knockoutMatches.length?{...t,knockoutMatches:[]}:t;
+  if(!t.knockoutMatches.length&&!t.groups.some(g=>g.matches.some(m=>!m.played)))return t;
+  if(needsFinalsSecondGroupStage(t)||isSingleTableTournament(t))return t;
+  const groups=t.groups.map(g=>({...g,officialTable:undefined,matches:g.matches.map(m=>m.predetermined??m)}));
+  const resolved=resolveFinalsGroupPlayoffs(groups,t,nations,settings,m=>m,true);
+  const projected=withPrediction(t.id+'/projected-finals-draw',0,()=>
+    startFinalRounds({...t,groups:resolved,knockoutMatches:[]},nations));
+  if(projected.status!=='KNOCKOUT')return t.knockoutMatches.length?{...t,knockoutMatches:[]}:t;
+  return {...t,knockoutMatches:mergeProjectedKnockouts(projected.knockoutMatches,t.knockoutMatches)};
+}
+
 export function startFinalRounds(t:Tournament,nations:TimelineState['nations']):Tournament{
   if(t.status!=='GROUPS'||!t.groups.length||t.groups.some(g=>g.matches.some(m=>!m.played))) return t;
   t={...t,groups:t.groups.map(g=>({...g,officialTable:computeGroupStandings(g,nations,t.year,t.type)}))};
@@ -12972,7 +13013,7 @@ export function startFinalRounds(t:Tournament,nations:TimelineState['nations']):
   const standings=t.type==='CONCACAF_NATIONS_LEAGUE'?cnlTables(t,g=>computeGroupStandings(g,nations,t.year,t.type)).standings:t.type==='NATIONS_LEAGUE'?computeNationsLeagueStandings(t,nations,movement):t.nationsLeagueStandings;
   const ko=buildKnockoutBracket({...t,nationsLeagueStandings:standings},nations);
   const playoffs=editionKnockouts(t,movement);
-  return applyStageTransitionCardAmnesty({...t,nationsLeagueStandings:standings,movementBaseline:movement.length?standings:undefined,status:'KNOCKOUT',knockoutMatches:[...playoffs,...ko]},'GROUPS_TO_KO');
+  return applyStageTransitionCardAmnesty({...t,nationsLeagueStandings:standings,movementBaseline:movement.length?standings:undefined,status:'KNOCKOUT',knockoutMatches:mergeProjectedKnockouts([...playoffs,...ko],t.knockoutMatches)},'GROUPS_TO_KO');
 }
 
 export function simulateTournamentMatchesUpToYear(t:Tournament,maxYear:number,nations:TimelineState['nations'],settings:SimSettings,history:Tournament[]=[]){
@@ -14032,6 +14073,6 @@ export const {playFixture,recordFixture,runFixtures,predetermineFixture,recalcul
   getAllTournamentMatches, applyDisciplinaryCardUpdates, resolveFinalsGroupPlayoffs,
   isZoneQualifyingDone, pendingReview, advanceReviewedZone, drawQualificationPlayoffs,
   propagateQualificationPlayoffs, finalizeQualificationsAndDrawFinals, startFinalRounds,
-  needsFinalsSecondGroupStage, propagateKnockoutWinners, applyStageTransitionCardAmnesty,
+  needsFinalsSecondGroupStage, refreshProjectedFinals, propagateKnockoutWinners, applyStageTransitionCardAmnesty,
   updateLeagueMovement, finalizeTournamentSummary
 });

@@ -14,7 +14,7 @@ export function calendarView({world,historicalCutoff}:CombinedNational) {
   const nationFlags=Object.fromEntries(Object.values(world.nations).map(({id,name,code,colors})=>[id,{id,name,code,colors}]));
   const editions=[...world.activeTournament?[world.activeTournament]:[],...world.ongoingTournaments??[],...world.tournaments.slice().reverse()].map(t=>{
     const league=(t.type==='NATIONS_LEAGUE'||t.type==='CONCACAF_NATIONS_LEAGUE')&&!t.historicalIncomplete?leaguePresentation(t,world.nations):undefined;
-    const active=new Set(activeNationalFixtures(t).filter(m=>!m.played&&m.homeId&&m.awayId&&canPlayLeg(t,m,true)).map(m=>m.id));
+    const active=new Set(activeNationalFixtures(t,true).filter(m=>!m.played&&m.homeId&&m.awayId&&canPlayLeg(t,m,true)).map(m=>m.id));
     const groups=t.status==='QUALIFYING'?(t.qualificationZones??[]).flatMap(zone=>
       zone.isKnockoutTies?[]:zone.groups.map(group=>({group,zone}))):t.groups.map(group=>({group,zone:undefined}));
     const matches=getAllTournamentMatches(t).filter(m=>m.homeId&&m.awayId);

@@ -61,15 +61,20 @@ export function cnlExtraFixtures(t:Tournament,table:(g:TournamentGroup)=>GroupSt
   return fixtures;
 }
 // All these paths use separate IDs from League A's title bracket.
-export function propagateCnlExtras(matches:Match[]):Match[]{
+export function propagateCnlExtras(matches:Match[],includePredetermined=true):Match[]{
   if(!matches.some(m=>m.id.startsWith('CNL_B_')))return matches;
   return matches.map(m=>{
     const match=/^CNL_([BC])_(THIRD|FINAL)$/.exec(m.id);
     if(!match)return m;
     const semis=[0,1].map(i=>matches.find(x=>x.id===`CNL_${match[1]}_SF${i}`));
-    const ids=semis.map(x=>x?.winnerId?(match[2]==='FINAL'?x.winnerId:x.winnerId===x.homeId?x.awayId:x.homeId):null);
+    const ids=semis.map(x=>{
+      const report=includePredetermined&&x?.predetermined?.homeId===x?.homeId&&x?.predetermined?.awayId===x?.awayId?x?.predetermined:x;
+      return report?.winnerId?(match[2]==='FINAL'?report.winnerId:report.winnerId===report.homeId?report.awayId:report.homeId):null;
+    });
     if(m.played&&(m.homeId!==ids[0]||m.awayId!==ids[1]))throw Error('Reset dependent CNL championship first');
-    return {...m,homeId:ids[0]??null,awayId:ids[1]??null};
+    const updated={...m,homeId:ids[0]??null,awayId:ids[1]??null};
+    if(updated.predetermined&&(updated.homeId!==m.homeId||updated.awayId!==m.awayId)){delete updated.predetermined;delete updated.predictionRevision;}
+    return updated;
   });
 }
 export function cnlPrelims(t:Tournament,nations:Record<string,Nation>,table:(g:TournamentGroup)=>GroupStanding[]):Match[]{

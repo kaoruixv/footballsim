@@ -76,7 +76,7 @@ export function playSharedNationalFixture(t:Timeline,competition:string,match:st
     const active=initial.activeTournament?.id===competition;
     const edition=active?initial.activeTournament:initial.ongoingTournaments?.find(e=>e.id===competition);
     check(edition&&!edition.historicalIncomplete,'This national edition is not playable.');
-    const fixture=activeNationalFixtures(edition).find(m=>m.id===match);
+    const fixture=activeNationalFixtures(edition,true).find(m=>m.id===match);
     check(fixture&&nationalResultPhase(fixture)==='scheduled'&&fixture.homeId&&fixture.awayId,'Only remaining ready national fixtures can be played.');
     const date=nationalFixtureDate(edition,fixture);
     check(canPlayLeg(edition,fixture,!isRealised(date,t.date)),'Only remaining ready national fixtures can be played.');

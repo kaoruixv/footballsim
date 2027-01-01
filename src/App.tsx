@@ -415,6 +415,7 @@ export default function App({useSession=useTimeline,shared}:AppProps={}) {
       showToast(`${groups?.[cmd.group]?.name} · ${playedCount} fixture${playedCount===1?'':'s'} played`);
     }
     else if(cmd.mode==='window') showToast(`${playedCount} fixtures played through ${state.currentYear}.`);
+    else if(!playedCount&&t.status==='GROUPS'&&!t.knockoutMatches.length&&updatedTournament.knockoutMatches.length) showToast('Projected knockout draw ready.');
     else if(!playedCount&&(shared||state.nationalCalendar)) showToast('No remaining ready fixtures. Reserved results count after matchday.');
     else if(cmd.id&&!playedCount) showToast('Complete the preceding fixture first.');
   };
@@ -426,7 +427,7 @@ export default function App({useSession=useTimeline,shared}:AppProps={}) {
   const handleSimGroupStep=(id?:string,day?:number)=>simulate({mode:'day',id,day});
   const handleSimAllGroups=()=>simulate({mode:'all'});
   const handleSimKnockoutRound=(id?:string)=>simulate({mode:'round',id});
-  const handleSimTournamentToEnd=()=>simulate({mode:'all'});
+  const handleSimTournamentToEnd=()=>simulate({mode:state.activeTournament?.status==='GROUPS'?'instant':'all'});
   const handleSimCurrentYearWindow=()=>simulate({mode:'window',maxYear:state.currentYear});
   const handleAdvanceQualZoneRound=(index:number)=>{
     const t=state.activeTournament;
@@ -980,19 +981,29 @@ export default function App({useSession=useTimeline,shared}:AppProps={}) {
       }
     } else if (t.status === 'GROUPS') {
       const allGrpDone = t.groups.every((g) => g.matches.every((m) => m.played));
-      continueAction = allGrpDone ? handleStartKnockout : handleSimAllGroups;
-      continueLabel = allGrpDone
-        ? needsFinalsSecondGroupStage(t)
-          ? t.finalsFormat === 'FINAL_GROUP_STAGE'
-            ? 'Final Group'
-            : 'Second Stage'
-          : isSingleTableTournament(t)
-            ? 'Crown Winner'
-            : 'Knockouts'
-        : 'Sim all groups ('+t.groups.flatMap(g=>g.matches).filter(m=>!m.played).length+')';
+      const remaining = t.groups.flatMap(g=>g.matches).filter(m=>!m.played&&!m.predetermined).length;
+      if(t.knockoutMatches.length){
+        if(t.knockoutMatches.some(m=>!m.played&&!m.predetermined&&m.homeId&&m.awayId)){
+          continueAction=handleSimKnockoutRound;
+          continueLabel='Play next round';
+        }
+      }else if(remaining){
+        continueAction=handleSimAllGroups;
+        continueLabel='Sim all groups ('+remaining+')';
+      }else if(allGrpDone){
+        continueAction=handleStartKnockout;
+        continueLabel=needsFinalsSecondGroupStage(t)
+          ? t.finalsFormat==='FINAL_GROUP_STAGE'?'Final Group':'Second Stage'
+          : isSingleTableTournament(t)?'Crown Winner':'Knockouts';
+      }else if(!isSingleTableTournament(t)&&!needsFinalsSecondGroupStage(t)){
+        continueAction=handleSimKnockoutRound;
+        continueLabel='Generate projected knockout bracket';
+      }
     } else if (t.status === 'KNOCKOUT') {
-      continueAction = handleSimKnockoutRound;
-      continueLabel = 'Play next round';
+      if(t.knockoutMatches.some(m=>!m.played&&!m.predetermined&&m.homeId&&m.awayId)){
+        continueAction = handleSimKnockoutRound;
+        continueLabel = 'Play next round';
+      }
     } else if (t.status === 'FINISHED') {
       continueAction = handleFinishTournament;
       continueLabel = 'Record tournament';

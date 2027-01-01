@@ -253,6 +253,9 @@ export function validateTimeline(s:TimelineState,known:(t:Tournament)=>boolean=(
     if(t.firstStageGroups!=null) groups(t.firstStageGroups);
     check(Array.isArray(t.knockoutMatches)&&Array.isArray(t.playoffMatches??[])&&Array.isArray(t.qualificationZones??[])&&Array.isArray(t.highlights),'rounds '+t.name);
     t.knockoutMatches.forEach(fixture);
+    if(t.status==='GROUPS'&&t.knockoutMatches.some(m=>m.predetermined))
+      check(t.groups.every(g=>g.matches.every(m=>m.played||m.predetermined))&&
+        t.knockoutMatches.every(m=>!m.played),'projected finals depend on resolved group slots');
     t.playoffMatches?.forEach(fixture);
     for(const zone of t.qualificationZones??[]){
       if(zone.cancelledFixtureKeys!==undefined) check(Array.isArray(zone.cancelledFixtureKeys)&&zone.cancelledFixtureKeys.every(text),'zone fixture cancellations');

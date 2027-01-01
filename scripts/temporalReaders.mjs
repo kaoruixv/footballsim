@@ -17,6 +17,7 @@ try {
   const {CombinedNationalView}=await load('club/CombinedNationalView.tsx')
   const {SeasonTimeline}=await load('club/SeasonTimeline.tsx')
   const {TopBar}=await load('components/TopBar.tsx')
+  const {TournamentView}=await load('components/TournamentView.tsx')
   const {startCombinedNational,activeNationalFixtures}=await load('engine/combinedNational.ts')
   const {create,change}=await load('club/saves.ts')
   const start='2026-01-01',competition='ENG.1'
@@ -116,5 +117,27 @@ try {
   assert.match(html,/Predetermined · 2 – 1/)
   assert.match(html,/Play through date/)
   assert.doesNotMatch(html,/Sim Match/)
+  // A projected knockout tree may coexist with the GROUPS phase until actual
+  // group scores activate; the national studio must still offer round actions.
+  const reservedGroup=g=>({...g,officialTable:undefined,matches:g.matches.map(m=>({
+    ...m,played:false,homeScore:null,awayScore:null,predetermined:{...m,played:true,homeScore:1,awayScore:0},
+  }))})
+  const projected={...cup,status:'GROUPS',groups:cup.groups.map(reservedGroup),
+    knockoutMatches:cup.knockoutMatches.map(m=>({...m,played:false,predetermined:undefined})),
+  }
+  const hub=t=>render(TournamentView,{state:{...national.world,activeTournament:t},sharedCutoff:date})
+  const projectedHub=hub(projected)
+  assert.match(projectedHub,/Projected knockout bracket/)
+  assert.match(projectedHub,/Play next round/)
+  assert.match(projectedHub,/Simulate to final/)
+  assert.doesNotMatch(projectedHub,/Sim All Groups|Sim Matchday/)
+  const groupOnly=hub({...projected,knockoutMatches:[]})
+  assert.match(groupOnly,/Generate projected knockout bracket/)
+  assert.match(groupOnly,/Live standings/)
+  assert.doesNotMatch(groupOnly,/Sim All Groups|Sim Matchday/)
+  const bookedHub=hub({...projected,knockoutMatches:projected.knockoutMatches.map(m=>
+    m.homeId&&m.awayId?{...m,predetermined:{...m,played:true,homeScore:2,awayScore:1}}:m)})
+  assert.match(bookedHub,/All available knockout results predetermined/)
+  assert.doesNotMatch(bookedHub,/Play next round|Simulate to final/)
   console.log('PASS current and projected standings, honours, chronological club form, profiles, detailed and compact stats, editable pending fixtures and national calendar')
 } finally { await server.close() }

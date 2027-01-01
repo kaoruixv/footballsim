@@ -67,6 +67,7 @@ type Operations=Pick<typeof import('./simulator'),
   'finalizeQualificationsAndDrawFinals' |
   'startFinalRounds' |
   'needsFinalsSecondGroupStage' |
+  'refreshProjectedFinals' |
   'propagateKnockoutWinners' |
   'applyStageTransitionCardAmnesty' |
   'updateLeagueMovement' |
@@ -152,7 +153,7 @@ export function createFixtureEngine({
   getAllTournamentMatches, applyDisciplinaryCardUpdates, resolveFinalsGroupPlayoffs,
   isZoneQualifyingDone, pendingReview, advanceReviewedZone, drawQualificationPlayoffs,
   propagateQualificationPlayoffs, finalizeQualificationsAndDrawFinals, startFinalRounds,
-  needsFinalsSecondGroupStage, propagateKnockoutWinners, applyStageTransitionCardAmnesty,
+  needsFinalsSecondGroupStage, refreshProjectedFinals, propagateKnockoutWinners, applyStageTransitionCardAmnesty,
   updateLeagueMovement, finalizeTournamentSummary
 }:Operations){
   // Only mutate the transaction's detached nation records. Journal actual
@@ -310,11 +311,12 @@ export function createFixtureEngine({
     const ledgers = new WeakSet<object>();
     const nations=Object.fromEntries(Object.entries(source).map(([id,n])=>[id,{...n,titles:{...n.titles}}]));
     let t=input,playedCount=0;
+    let projectedGroups:Tournament|undefined;
     const {mode,history=[]}=cmd;
     const calendar=cmd.calendar;
     const applied=new Set<string>();
     const dateFor=(m:Match)=>calendar?calendar.dateFor(t,m):fixtureDateKey(m,t.year);
-    const future=(m:Match)=>!!cmd.firstUnplayed&&(!isRealised(dateFor(m),cmd.firstUnplayed)||
+    const future=(m:Match)=>!!cmd.firstUnplayed&&(!!projectedGroups||!isRealised(dateFor(m),cmd.firstUnplayed)||
       !calendar&&(!!cmd.id||cmd.day!==undefined)&&earlierGroupFixture(t,m));
     const due=(m:Match)=>fixtureDue(m,t.year,cmd)&&(!calendar||dateFor(m)<=calendar.through)&&
       !(m.predetermined&&future(m));
@@ -375,6 +377,7 @@ export function createFixtureEngine({
       const updated=groups!.map((g,i)=>i===index?finished:g);
       t=zone?{...t,qualificationZones:t.qualificationZones!.map((z,i)=>i===cmd.zone?{...z,groups:updated}:z)}
         :{...t,groups:updated};
+      if(cmd.firstUnplayed&&!zone)t=refreshProjectedFinals(t,nations,settings);
       return {updatedTournament:t,updatedNations:nations,playedCount};
     }
     if(t.status==='QUALIFYING'&&t.qualificationZones){
@@ -418,6 +421,20 @@ export function createFixtureEngine({
         break;
       }
     }
+    // Manual draws may use completed reservations without marking the
+    // group phase realised. The live calendar still activates groups first.
+    if(cmd.firstUnplayed&&t.status==='GROUPS'){
+      const hadDraw=input.status==='GROUPS'&&!!input.knockoutMatches.length;
+      const advanceDraw=mode==='instant'||mode==='round'||mode==='all'&&hadDraw;
+      if(advanceDraw&&t.groups.every(g=>g.matches.every(m=>m.played)))t=startFinalRounds(t,nations);
+      else{
+        t=refreshProjectedFinals(t,nations,settings);
+        if(t.knockoutMatches.length&&advanceDraw){
+          projectedGroups=t;
+          t={...t,status:'KNOCKOUT'};
+        }
+      }
+    }
     if(t.status==='KNOCKOUT'){
       // A legacy 1957 save can have a third-place placeholder with no opponent.
       const fixtures=t.type==='AFCON'&&t.year===1957?
@@ -427,7 +444,7 @@ export function createFixtureEngine({
       // live kickoff before the fixtures supplying its entrants are realised.
       const playKnockout=(m:Match)=>{
         if(!future(m)&&ko.some(x=>x.predetermined)){
-          const actual=propagateKnockoutWinners(ko,false).find(x=>x.id===m.id);
+          const actual=propagateCnlExtras(propagateKnockoutWinners(ko,false),false).find(x=>x.id===m.id);
           if(actual&&(actual.homeId!==m.homeId||actual.awayId!==m.awayId))return m;
         }
         return play(m);
@@ -462,6 +479,7 @@ export function createFixtureEngine({
       }
       if(!playedCount&&input.status==='KNOCKOUT'&&cmd.firstUnplayed&&ko.length===input.knockoutMatches.length&&ko.every((m,i)=>m.homeId===input.knockoutMatches[i]?.homeId&&m.awayId===input.knockoutMatches[i]?.awayId&&m.predetermined===input.knockoutMatches[i]?.predetermined))
         return {updatedTournament:input,updatedNations:source,playedCount};
+      if(projectedGroups)return {updatedTournament:{...projectedGroups,knockoutMatches:ko},updatedNations:nations,playedCount};
       if(t.type==='CONCACAF_NATIONS_LEAGUE')ko=[...ko,...cnlPrelims({...t,knockoutMatches:ko},nations,g=>computeGroupStandings(g,nations,t.year,t.type))];
       t=updateLeagueMovement({...t,knockoutMatches:ko});
       if(!ko.some(m=>m.stage==='PLAYOFF'&&!m.played)&&ko.some(m=>m.stage==='FINAL'&&m.leg!==1&&m.played)&&!ko.some(m=>m.stage==='THIRD'&&!m.played&&m.homeId&&m.awayId))

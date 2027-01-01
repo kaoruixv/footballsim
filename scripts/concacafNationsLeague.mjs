@@ -8,6 +8,19 @@ try{
   const {processEventsUpToYear,calendarPlan}=await load('engine/calendarAdvance');
   const {createEdition,completeEdition,getEligibleNations,getAllTournamentMatches,buildCnlGoldCup}=await load('engine/simulator');
   const {nationalFixtureDate}=await load('engine/nationalFixtureDates');
+  const {propagateCnlExtras}=await load('engine/concacafNationsLeague');
+  const semi=(id,homeId,awayId,winnerId)=>({id,stage:'PLAYOFF',homeId,awayId,played:false,homeScore:null,awayScore:null,
+    predetermined:{id,stage:'PLAYOFF',homeId,awayId,played:true,homeScore:winnerId===homeId?1:0,awayScore:winnerId===awayId?1:0,winnerId}});
+  const provisional=[semi('CNL_B_SF0','haiti','jamaica','haiti'),semi('CNL_B_SF1','cuba','canada','canada'),
+    {id:'CNL_B_FINAL',stage:'PLAYOFF',homeId:null,awayId:null,played:false,homeScore:null,awayScore:null}];
+  const projected=propagateCnlExtras(provisional);
+  assert.deepEqual([projected[2].homeId,projected[2].awayId],['haiti','canada']);
+  assert.deepEqual([propagateCnlExtras(projected,false)[2].homeId,propagateCnlExtras(projected,false)[2].awayId],[null,null]);
+  const reserved={...projected[2],predetermined:{...projected[2],played:true,homeScore:2,awayScore:0,winnerId:'haiti'}};
+  const revised=propagateCnlExtras([semi('CNL_B_SF0','haiti','jamaica','jamaica'),projected[1],reserved]);
+  assert.equal(revised[2].homeId,'jamaica');
+  assert.equal(revised[2].predetermined,undefined,'Changed CNL finalist cannot inherit old reservation');
+
   const {validateTimeline}=await load('save/validate');
   const base=startTimeline(()=>createCustomYearState(2026),19);
   assert(!calendarPlan(base,2026,true).some(a=>a.type==='CONCACAF_NATIONS_LEAGUE'));

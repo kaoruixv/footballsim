@@ -8,7 +8,7 @@ try {
  const {calendarView}=await server.ssrLoadModule('/src/club/calendarView.ts');
  const {validateTimeline}=await server.ssrLoadModule('/src/save/validate.ts');
  const {simulateTimeline}=await server.ssrLoadModule('/src/engine/timelineTasks.ts');
- const {getAllTournamentMatches}=await server.ssrLoadModule('/src/engine/simulator.ts');
+ const {getAllTournamentMatches,computeGroupStandings}=await server.ssrLoadModule('/src/engine/simulator.ts');
  const report=world=>getAllTournamentMatches(world.activeTournament).find(m=>m.id===ready.match.id).predetermined;
  const {runCommand}=await server.ssrLoadModule('/src/engine/simulationContext.ts');
  const date='2026-07-01',national=startCombinedNational(date,date,42);
@@ -133,6 +133,181 @@ try {
  assert.deepEqual([actualFinal.homeId,actualFinal.awayId,actualFinal.homeScore,actualFinal.awayScore],[plannedFinal.homeId,plannedFinal.awayId,plannedFinal.homeScore,plannedFinal.awayScore]);
  validateTimeline(completed.world);
  console.log('PASS · successive World Cup reservations through final, correction dependency invalidation, actual date activation');
+ // Start before the 2026 finals. A projected group table may supply the
+ // bracket but must never become a live table until every fixture is due.
+ const groupDate='2026-06-10';
+ const groupNational=startCombinedNational('2026-01-01',groupDate,42);
+ const groupWC=groupNational.world.ongoingTournaments.find(t=>t.type==='WORLD_CUP'&&t.year===2026);
+ assert(groupWC&&groupWC.status==='GROUPS'&&!groupWC.historicalIncomplete);
+ assert(groupWC.groups.flatMap(g=>g.matches).every(m=>!m.played&&!m.predetermined));
+ const groupInput={...input,date:groupDate,national:groupNational};
+ const groupOpening={...groupNational.world,activeTournament:groupWC,
+   ongoingTournaments:groupNational.world.ongoingTournaments.filter(t=>t!==groupWC)};
+ const groupClock={date:groupDate,cutoff:groupDate};
+ const groupJob=command=>({kind:'fixtures',command,sharedCalendar:groupClock});
+ const assertFutureOnly=state=>{
+   assert.equal(state.currentYear,groupOpening.currentYear);
+   assert.equal(state.nationalDate,groupOpening.nationalDate);
+   assert.equal(state.nationalCalendar,groupOpening.nationalCalendar);
+   assert.deepEqual(state.nations,groupOpening.nations,'No early ratings, form, fitness, prestige or title effects');
+   assert.deepEqual(state.simulation,groupOpening.simulation,'Prediction must not consume the live RNG');
+   assert.equal(state.activeTournament.status,'GROUPS','Actual group phase must remain until results are realised');
+   assert(!state.activeTournament.championId);
+   assert(state.activeTournament.groups.every(g=>!g.officialTable&&g.matches.every(m=>!m.played)),
+     'Projected matches must not become the official group table');
+   assert(state.activeTournament.knockoutMatches.every(m=>!m.played),'No early knockout activation');
+   validateTimeline(state);
+ };
+ let fromGroups=groupOpening;
+ for(const day of [1,2,3]){
+   const result=simulateTimeline(fromGroups,groupJob({mode:'day',day}));
+   assert.equal(result.playedCount,24,'A successive group matchday reserves exactly 24 fixtures');
+   fromGroups=result.state;
+   assertFutureOnly(fromGroups);
+ }
+ assert(fromGroups.activeTournament.groups.flatMap(g=>g.matches).every(m=>m.predetermined));
+ const nextKnockout=fromGroups.activeTournament.knockoutMatches.find(m=>m.stage==='R32'&&m.homeId&&m.awayId&&!m.predetermined);
+ assert(nextKnockout,'Projected group-stage results should expose the first knockout draw');
+ const singleBase=changeNational(groupInput,fromGroups);
+ const single=playSharedNationalFixture(singleBase,groupWC.id,nextKnockout.id);
+ assert.equal(single.date,groupDate);
+ assertFutureOnly(single.national.world);
+ assert.equal(single.national.world.activeTournament.knockoutMatches.filter(m=>m.predetermined).length,1,
+   'The shared calendar must allow one projected knockout match without playing the entire draw');
+ assert(single.national.world.activeTournament.knockoutMatches.find(m=>m.id===nextKnockout.id).predetermined);
+ assert.deepEqual(single.national.world.activeTournament.groups,fromGroups.activeTournament.groups);
+ let groupRounds=0;
+ for(let i=0;i<8;i++){
+   if(fromGroups.activeTournament.knockoutMatches.some(m=>m.stage==='FINAL'&&m.predetermined))break;
+   const result=simulateTimeline(fromGroups,groupJob({mode:'round'}));
+   assert(result.state!==fromGroups||result.playedCount>0,'A completed projected group phase must allow further round progression');
+   fromGroups=result.state;
+   groupRounds++;
+   assertFutureOnly(fromGroups);
+ }
+ assert(groupRounds>0);
+ const allPredictions=fromGroups.activeTournament;
+ assert.equal(allPredictions.knockoutMatches.length,32);
+ assert(allPredictions.knockoutMatches.every(m=>m.homeId&&m.awayId&&m.predetermined),
+   'Every knockout slot through the final must have a reserved result');
+ const instant=simulateTimeline(groupOpening,groupJob({mode:'instant'})).state;
+ assertFutureOnly(instant);
+ assert.deepEqual(instant,fromGroups,'Simulate to final and successive day/round predictions must agree');
+ const groupSave=changeNational(groupInput,fromGroups);
+ assert.equal(groupSave.date,groupDate);
+ assert.equal(groupSave.snapshot,groupInput.snapshot);
+ const groupCalendar=calendarView(groupSave.national).editions.find(e=>e.id===groupWC.id);
+ assert(groupCalendar.groups.every(g=>g.rows.every(r=>r.played===0&&r.points===0)));
+ assert.equal(groupCalendar.dates.filter(d=>d.match.predetermined).length,104,
+   'The entire World Cup must be present on the calendar as projected results');
+ assert.deepEqual(calendarView(JSON.parse(JSON.stringify(groupSave.national))),calendarView(groupSave.national));
+
+ // Find a deterministic score correction changing the projected top-two
+ // order. This must replace affected bracket slots and preserve unaffected ones.
+ let groupCorrection;
+ for(const group of allPredictions.groups){
+   const projectedMatches=group.matches.map(m=>m.predetermined);
+   const topTwo=matches=>computeGroupStandings({...group,matches},groupOpening.nations,groupWC.year,groupWC.type)
+     .slice(0,2).map(r=>r.nationId).join();
+   const oldTopTwo=topTwo(projectedMatches);
+   for(const m of projectedMatches){
+     for(const score of [[8,0],[0,8]]){
+       if(topTwo(projectedMatches.map(old=>old.id===m.id?{...old,homeScore:score[0],awayScore:score[1]}:old))!==oldTopTwo){
+         groupCorrection={id:m.id,score};break;
+       }
+     }
+     if(groupCorrection)break;
+   }
+   if(groupCorrection)break;
+ }
+ assert(groupCorrection,'Expected a group result with a dependent qualification change');
+ const changedGroup=simulateTimeline(fromGroups,{kind:'edit',id:groupCorrection.id,result:{score:groupCorrection.score},
+   regenerate:false,sharedCalendar:groupClock}).state;
+ assertFutureOnly(changedGroup);
+ const originalR32=allPredictions.knockoutMatches.filter(m=>m.stage==='R32');
+ const correctedR32=changedGroup.activeTournament.knockoutMatches.filter(m=>m.stage==='R32');
+ assert.equal(correctedR32.length,originalR32.length,'Refresh the projected bracket, not its entire competition history');
+ const affected=correctedR32.filter(m=>originalR32.some(old=>old.id===m.id&&
+   (old.homeId!==m.homeId||old.awayId!==m.awayId)));
+ assert(affected.length>0&&affected.every(m=>!m.predetermined),'Changed qualifiers invalidate obsolete reserved results');
+ assert(correctedR32.some(m=>originalR32.some(old=>old.id===m.id&&old.homeId===m.homeId&&old.awayId===m.awayId&&
+   JSON.stringify(old.predetermined)===JSON.stringify(m.predetermined))),'Keep unrelated reservations unchanged');
+ changeNational(groupSave,changedGroup);
+ const repaired=simulateTimeline(changedGroup,groupJob({mode:'instant'})).state;
+ assertFutureOnly(repaired);
+ assert(repaired.activeTournament.knockoutMatches.every(m=>m.predetermined),'Affected matches can be reserved again');
+ const repairedSave=changeNational(groupSave,repaired);
+ const midway=advanceCombinedNational(repairedSave.national,groupDate,'2026-06-20');
+ const midwayWC=midway.world.ongoingTournaments.find(t=>t.id===groupWC.id);
+ assert(midwayWC&&midwayWC.status==='GROUPS');
+ const midwayGroups=midwayWC.groups.flatMap(g=>g.matches);
+ assert(midwayGroups.some(m=>m.played)&&midwayGroups.some(m=>m.predetermined&&!m.played));
+ assert(midwayWC.knockoutMatches.every(m=>m.predetermined&&!m.played),
+   'A partial calendar advance must preserve every still-future knockout result');
+ validateTimeline(midway.world);
+ const activatedGroups=advanceCombinedNational(midway,'2026-06-20','2026-06-30');
+ const liveWC=activatedGroups.world.ongoingTournaments.find(t=>t.id===groupWC.id);
+ assert(liveWC&&liveWC.status==='KNOCKOUT');
+ assert(liveWC.groups.every(g=>g.matches.every(m=>m.played&&!m.predetermined)));
+ assert(!liveWC.championId);
+ const finishedGroup=advanceCombinedNational(activatedGroups,'2026-06-30','2026-07-24');
+ const finishedWC=finishedGroup.world.tournaments.find(t=>t.id===groupWC.id);
+ assert(finishedWC&&finishedWC.status==='FINISHED');
+ const actualMatches=getAllTournamentMatches(finishedWC,false);
+ const plannedMatches=getAllTournamentMatches(repaired.activeTournament,false);
+ assert.equal(actualMatches.length,plannedMatches.length);
+ for(const m of plannedMatches){
+   const actual=actualMatches.find(a=>a.id===m.id);
+   assert(actual?.played&&!actual.predetermined,'Realise '+m.id+' on its actual date');
+   const prediction=m.predetermined;
+   assert.deepEqual([actual.homeId,actual.awayId,actual.homeScore,actual.awayScore,actual.winnerId],
+     [m.homeId,m.awayId,prediction.homeScore,prediction.awayScore,prediction.winnerId],m.id+' must retain its reserved outcome');
+ }
+ validateTimeline(finishedGroup.world);
+ console.log('PASS · World Cup group-stage through knockout predictions, correction, split real activation and save validation');
+
+ // Modern 24-team Euro finals exercise a different bracket builder and
+ // real card ledgers after partial group activation (not a historical fixture).
+ const euroDate='2028-06-19';
+ const euroStart=startCombinedNational('2028-01-01','2028-06-01',42);
+ const euroNational=advanceCombinedNational(euroStart,'2028-06-01',euroDate);
+ const euro=euroNational.world.ongoingTournaments.find(t=>t.type==='EUROS'&&t.year===2028);
+ assert(euro&&euro.status==='GROUPS'&&!euro.historicalIncomplete);
+ assert(euro.groups.flatMap(g=>g.matches).some(m=>m.played)&&euro.groups.flatMap(g=>g.matches).some(m=>!m.played));
+ assert(Object.values(euro.yellowCardCounts??{}).some(n=>n>0),'Use an already-populated discipline ledger');
+ const euroOpening={...euroNational.world,activeTournament:euro,
+   ongoingTournaments:euroNational.world.ongoingTournaments.filter(t=>t!==euro)};
+ const euroClock={date:euroDate,cutoff:euroStart.historicalCutoff};
+ const euroProjected=simulateTimeline(euroOpening,{kind:'fixtures',command:{mode:'instant'},sharedCalendar:euroClock}).state;
+ assert.equal(euroProjected.currentYear,euroOpening.currentYear);
+ assert.deepEqual(euroProjected.nations,euroOpening.nations);
+ assert.deepEqual(euroProjected.simulation,euroOpening.simulation);
+ assert.equal(euroProjected.activeTournament.status,'GROUPS');
+ assert(!euroProjected.activeTournament.championId);
+ assert.deepEqual(euroProjected.activeTournament.yellowCardCounts,euro.yellowCardCounts,
+   'Do not apply stage-transition card amnesty before actual kickoff');
+ assert.deepEqual(euroProjected.activeTournament.suspendedPlayerKeys,euro.suspendedPlayerKeys);
+ assert(euroProjected.activeTournament.knockoutMatches.every(m=>m.predetermined&&!m.played));
+ assert.equal(euroProjected.activeTournament.knockoutMatches.length,15);
+ validateTimeline(euroProjected);
+ const euroSave=changeNational({...input,date:euroDate,national:euroNational},euroProjected);
+ assert.equal(euroSave.date,euroDate);
+ const euroFinished=advanceCombinedNational(euroSave.national,euroDate,'2028-07-28');
+ const euroActual=euroFinished.world.tournaments.find(t=>t.id===euro.id);
+ assert(euroActual&&euroActual.status==='FINISHED');
+ let preserved=0;
+ for(const m of getAllTournamentMatches(euroProjected.activeTournament,false).filter(m=>m.predetermined)){
+   const actual=getAllTournamentMatches(euroActual,false).find(a=>a.id===m.id);
+   if(actual?.homeId!==m.homeId||actual?.awayId!==m.awayId)continue;
+   assert(actual.played&&!actual.predetermined);
+   assert.deepEqual([actual.homeScore,actual.awayScore,actual.winnerId],
+     [m.predetermined.homeScore,m.predetermined.awayScore,m.predetermined.winnerId],m.id);
+   preserved++;
+ }
+ assert(preserved>=15,'Keep scores for unchanged realised pairings');
+ validateTimeline(euroFinished.world);
+ console.log('PASS · partially realised Euro group-to-final prediction and discipline invariance');
+
  // Synthetic test-only two-leg final: reserving leg two uses leg one's score,
  // but the stored match remains unrealised until the calendar reaches it.
  const home=Object.values(opening.nations).find(n=>n.id==='england').id;

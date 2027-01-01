@@ -133,9 +133,10 @@ function GroupActions({group, simulate, viewing, open}:{
   group:TournamentGroup; simulate?:()=>void; viewing:boolean; open:()=>void;
 }) {
   const played=group.matches.filter(m=>m.played).length;
-  const pending=played<group.matches.length;
+  const reserved=group.matches.filter(m=>!m.played&&m.predetermined).length;
+  const pending=played+reserved<group.matches.length;
   return <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-b-lg border-x border-b border-line bg-inset/40 px-3 py-1 text-xs">
-    <span className="mr-auto font-mono-num text-muted">{played}/{group.matches.length} Played</span>
+    <span className="mr-auto font-mono-num text-muted">{played}/{group.matches.length} Played{reserved>0&&' · '+reserved+' Predetermined'}</span>
     {simulate && pending && <button type="button" onClick={simulate} aria-label={`Sim ${group.name}`}
       className="inline-flex min-h-8 items-center gap-1.5 rounded-md border border-amber-500/40 bg-amber-500/10 px-2 font-semibold text-amber-ink hover:bg-amber-500/20">
       <FastForward size={14}/>Sim Group
@@ -588,7 +589,9 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
   const [launchChoices, setLaunchChoices] = useState<Record<string, DrawMode>>({});
   const [inlineVote, setInlineVote] = useState<HostVoteResult | null>(null);
   const [withQualifications, setWithQualifications] = useState<boolean>(true);
-  const [subTab, setSubTab] = useState<'QUALS' | 'GROUPS' | 'BRACKET' | 'MATCHES' | 'STATS'>('QUALS');
+  const [subTab, setSubTab] = useState<'QUALS' | 'GROUPS' | 'BRACKET' | 'MATCHES' | 'STATS'>(()=>
+    state.activeTournament?.status==='KNOCKOUT'||state.activeTournament?.status==='GROUPS'&&state.activeTournament.knockoutMatches.length?'BRACKET':
+      state.activeTournament?.status==='GROUPS'?'GROUPS':'QUALS');
   const [reportOpen,setReportOpen] = useState(false);
   const [selectedZoneIdx, setSelectedZoneIdx] = useState(0);
   const [inspectRoundIdx, setInspectRoundIdx] = useState<number | null>(null);
@@ -737,15 +740,18 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
   const historicalLocked=!!(sharedCutoff&&t&&liveEditingMatch&&nationalFixtureDate(t,liveEditingMatch)<sharedCutoff);
 
   const fixtureZone=t?.qualificationZones?.findIndex(z=>z.groups.some(g=>g.matches.some(m=>m.id===editingMatchId))) ?? -1;
+  const projectedKnockout=t?.status==='GROUPS'&&t.knockoutMatches.length>0;
+  const fixtureKnockout=t?.knockoutMatches.some(m=>m.id===editingMatchId) && (t.status==='KNOCKOUT'||projectedKnockout);
   const fixtureGroup=t?.groups.some(g=>g.matches.some(m=>m.id===editingMatchId)) && t.status==='GROUPS';
+  useEffect(()=>{if(projectedKnockout)setSubTab('BRACKET')},[t?.id,projectedKnockout]);
   const runFixture=(remaining:boolean)=>{
     if (!liveEditingMatch) return;
     const id=remaining?undefined:liveEditingMatch.id;
     const day=liveEditingMatch.matchday ?? 1;
     if (fixtureZone>=0) onSimQualMatchday(fixtureZone,id,day);
     else if (fixtureGroup) onSimGroupStep(id,day);
-    else if (liveEditingMatch.stage==='PLAYOFF' && t?.status!=='KNOCKOUT') onSimPlayoffRound(id);
-    else if (t?.status==='KNOCKOUT') onSimKnockoutRound(id);
+    else if (fixtureKnockout) onSimKnockoutRound(id);
+    else if (liveEditingMatch.stage==='PLAYOFF') onSimPlayoffRound(id);
   };
   const [commandError,setCommandError]=useState('');
   const [statsRefreshes,setStatsRefreshes]=useState(0);
@@ -2386,11 +2392,14 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
     (t.qualificationZones ?? []).length > 0 &&
     (t.qualificationZones ?? []).every((z) => isZoneQualifyingDone(z));
   const pendingGroups=t.status==='QUALIFYING' ? activeZone?.groups : t.status==='GROUPS' ? t.groups : undefined;
-  const upcomingFixtures=pendingGroups?.flatMap(g=>g.matches).filter(m=>!m.played && m.homeId && m.awayId)
+  const upcomingFixtures=pendingGroups?.flatMap(g=>g.matches).filter(m=>!m.played && !m.predetermined && m.homeId && m.awayId)
     .sort((a,b)=>(a.matchday ?? 1)-(b.matchday ?? 1))??[];
   const nextFixture=upcomingFixtures[0];
   const dayCount=upcomingFixtures.filter(m=>(m.matchday??1)===(nextFixture?.matchday??1)).length;
   const allGroupsDone = t.groups.every((g) => g.matches.every((m) => m.played));
+  const allGroupsResolved = t.groups.every(g=>g.matches.every(m=>m.played||m.predetermined));
+  const knockoutReady=t.knockoutMatches.some(m=>!m.played&&!m.predetermined&&m.homeId&&m.awayId);
+  const knockoutControls=t.status==='KNOCKOUT'||projectedKnockout;
 
   const activeSubTab =
     t.status === 'QUALIFYING' && subTab !== 'MATCHES' && subTab !== 'STATS'
@@ -2401,7 +2410,9 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
           : 'BRACKET'
         : subTab === 'GROUPS' && t.groups.length === 0 && t.knockoutMatches.length > 0
           ? 'BRACKET'
-          : subTab;
+          : subTab === 'BRACKET' && !t.knockoutMatches.length
+            ? 'GROUPS'
+            : subTab;
 
   const stagesPresent: Match['stage'][] = (
     ['R128', 'R64', 'R32', 'R16', 'QF', 'SF', 'FINAL'] as Match['stage'][]
@@ -2698,7 +2709,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 </>
               )}
 
-            {t.status === 'GROUPS' && !allGroupsDone && (
+            {t.status === 'GROUPS' && !allGroupsResolved && (
               <>
                 {canStartRecordedUnl(t) &&
                   <button className="fm-btn" onClick={onStartRecordedUnl}>Use real results · Start at knockouts</button>}
@@ -2726,10 +2737,15 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   <FastForward className="h-3.5 w-3.5" />
                   Sim All Groups
                 </button>
+                {!isSingleTableTournament(t)&&!needsFinalsSecondGroupStage(t)&&<button
+                  onClick={onSimTournamentToEnd}
+                  className="flex items-center gap-1.5 rounded-md border border-amber-500/40 bg-amber-500/10 px-3.5 py-2 text-xs font-bold text-amber-ink hover:bg-amber-500/20">
+                  <FastForward className="h-3.5 w-3.5"/>Simulate to final
+                </button>}
               </>
             )}
 
-            {t.status === 'GROUPS' && allGroupsDone && (() => {
+            {t.status === 'GROUPS' && allGroupsDone && !projectedKnockout && (() => {
               const needsSecond = needsFinalsSecondGroupStage(t);
               const isTableCrown = isSingleTableTournament(t);
               if (needsSecond) {
@@ -2774,7 +2790,13 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               );
             })()}
 
-            {t.status === 'KNOCKOUT' && (
+            {t.status==='GROUPS' && allGroupsResolved && !allGroupsDone && !projectedKnockout && !isSingleTableTournament(t) && !needsFinalsSecondGroupStage(t) && (
+              <button onClick={()=>{onSimKnockoutRound();setSubTab('BRACKET')}} className="fm-btn fm-btn-primary">
+                <Trophy size={14}/>Generate projected knockout bracket
+              </button>
+            )}
+
+            {knockoutControls && knockoutReady && (
               <>
                 <button
                   onClick={()=>onSimKnockoutRound()}
@@ -2792,6 +2814,10 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 </button>
               </>
             )}
+
+            {knockoutControls && !knockoutReady && t.knockoutMatches.some(m=>m.predetermined) &&
+              t.knockoutMatches.every(m=>m.played||m.predetermined||!m.homeId||!m.awayId) &&
+              <span role="status" className="text-xs text-accent-ink">All available knockout results predetermined.</span>}
 
             {t.status === 'FINISHED' && (
               <button
@@ -4256,6 +4282,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
         const unlSummary=allGroupsDone?league?.summary:null;
         return (
         <div className="space-y-3">
+          {t.status==='GROUPS' && t.groups.some(g=>g.matches.some(m=>!m.played&&m.predetermined)) && <p className="rounded-md border border-accent/30 bg-accent/10 px-3 py-2 text-xs text-accent-ink">Live standings · Predetermined results are reserved until their scheduled matchdays.</p>}
           {hasFirstStage && (
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line bg-surface px-3.5 py-2 text-xs">
               <span className="font-semibold text-amber-ink">
@@ -4716,7 +4743,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   }
                   getRowOutcome={(nid, idx) => {
                     if(tier) return league?.rows.get(nid)??{kind:'NONE',label:''};
-                    const outcome=finalsOutcome(t,showingFirstStage,singleTableCrown,nid);
+                    const outcome=projectedKnockout?null:finalsOutcome(t,showingFirstStage,singleTableCrown,nid);
                     if(outcome) return outcome;
                     if(idx<effectiveAdvSpots) return {kind:'DIRECT',label:singleTableCrown&&idx===0?'Champions':'Advance to Knockouts'};
                     if (hasThirdAdvance && idx === 2) {
@@ -4821,6 +4848,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
       {/* 3. KNOCKOUT BRACKET */}
       {activeSubTab === 'BRACKET' && t.knockoutMatches.length > 0 && (
         <div className="space-y-4">
+          {projectedKnockout && <p role="status" className="rounded-md border border-accent/30 bg-accent/10 px-3 py-2 text-xs text-accent-ink">Projected knockout bracket · Based on predetermined group results. Actual tables and match effects update on their scheduled dates.</p>}
           <BracketPanel>
               {stagesPresent.map((stage) => {
                 const stageMatches = t.knockoutMatches.filter((m) => m.stage === stage);
@@ -5047,7 +5075,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
 
       {/* LIVE MATCH REPORT & GOD MODE MODAL */}
       {watching && liveEditingMatch?.played && <MatchPlayback match={displayMatchVenue(liveEditingMatch,t,nations)} nations={nations} competition={t.name} year={liveEditingMatch.matchYear ?? t.year}
-        close={()=>setWatching(false)} remaining={fixtureZone>=0 || fixtureGroup || t?.status==='KNOCKOUT' || liveEditingMatch.stage==='PLAYOFF' ? ()=>{runFixture(true);setWatching(false);setEditingMatchId(null)} : undefined}/>}
+        close={()=>setWatching(false)} remaining={fixtureZone>=0 || fixtureGroup || fixtureKnockout || liveEditingMatch.stage==='PLAYOFF' ? ()=>{runFixture(true);setWatching(false);setEditingMatchId(null)} : undefined}/>}
       {!(watching && liveEditingMatch?.played) && liveEditingMatch && liveEditingMatch.homeId && liveEditingMatch.awayId && (
         <Modal title="Match centre" onClose={closeEditor}>
           <div className="max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-lg border border-line bg-surface p-5 shadow-2xl">
@@ -5072,7 +5100,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
             <div className="sticky top-0 z-10 flex flex-wrap gap-2 bg-surface py-2">
               <button className="fm-btn fm-btn-primary" disabled={locked&&!liveEditingMatch.played} onClick={()=>{if (!liveEditingMatch.played) runFixture(false);setWatching(true)}}><Play size={14}/>{liveEditingMatch.played ? 'Replay fixture' : 'Watch fixture'}</button>
               {!liveEditingMatch.played && <button className="fm-btn" disabled={locked} onClick={()=>runFixture(false)}>Simulate fixture</button>}
-              {(fixtureZone>=0 || fixtureGroup || t.status==='KNOCKOUT' || liveEditingMatch.stage==='PLAYOFF') && <button className="fm-btn" onClick={()=>runFixture(true)}><FastForward size={14}/>Sim remaining matchday</button>}
+              {(fixtureZone>=0 || fixtureGroup || fixtureKnockout || liveEditingMatch.stage==='PLAYOFF') && <button className="fm-btn" onClick={()=>runFixture(true)}><FastForward size={14}/>Sim remaining matchday</button>}
             </div>
               <MatchTravel competition={t.type} world={state} match={tournamentFixture(t,liveEditingMatch,true)} year={liveEditingMatch.matchYear ?? t.year} hosts={hostIds} nations={nations} strength={state.settings.hostAdvantage} />
             {!liveEditingMatch.played&&!manualEditor&&locked&&<p role="alert">{plan?.reason}</p>}

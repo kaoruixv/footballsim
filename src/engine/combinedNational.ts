@@ -16,13 +16,13 @@ import {createCustomYearState} from './worldBuilder';
 
 export type CombinedNational = {world:TimelineState; calendarYear?:number;qualificationDrawPolicy?:'seeded-v1';historicalCutoff?:string};
 
-export function activeNationalFixtures(t:Tournament):Match[]{
+export function activeNationalFixtures(t:Tournament,includeProjected=false):Match[]{
   if(t.historicalIncomplete)return [];
   if(t.status==='QUALIFYING'){
     return [...(t.qualificationZones??[]).flatMap(zone=>zone.groups.flatMap(group=>group.matches)),
       ...(t.playoffMatches??[])];
   }
-  if(t.status==='GROUPS') return t.groups.flatMap(group=>group.matches);
+  if(t.status==='GROUPS') return [...t.groups.flatMap(group=>group.matches),...includeProjected?t.knockoutMatches:[]];
   return t.status==='KNOCKOUT'?t.knockoutMatches:[];
 }
 

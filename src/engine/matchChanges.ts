@@ -9,7 +9,7 @@ import {decision,fixtureTie,type FixedResult} from './resultRules';
 import {matchDuration} from './matchDuration';
 import {computeAnnualPlayerRatingUpdates,getSquadForNation,matchAward} from './squads';
 import {recalculateFixture,predetermineFixture,updateLeagueMovement,finalizeTournamentSummary,getAllTournamentMatches,knockoutStages,playFixture,
-  propagateKnockoutWinners,propagateQualificationPlayoffs,resolveFinalsGroupPlayoffs,
+  propagateKnockoutWinners,propagateQualificationPlayoffs,resolveFinalsGroupPlayoffs,refreshProjectedFinals,
   groupShootout,getTournamentHostIds,simulateMatch,restoreDiscipline,revertMatchEloForReset} from './simulator';
 
 export function resetPreview(fixtures:Match[]){
@@ -197,7 +197,7 @@ function editFixture(state:TimelineState,id:string,fixed:FixedResult|undefined,r
     if(regenerate)fixed={...fixed,regenerate:true};
   }
   const firstUnplayed=clock?.firstUnplayed??(state.currentYear+1)+'-01-01';
-  if(!m.played&&(!isRealised(clock?.date??fixtureDateKey(m,input.year),firstUnplayed)||!clock&&earlierGroupFixture(input,m))){
+  if(!m.played&&(ko&&input.status==='GROUPS'||!isRealised(clock?.date??fixtureDateKey(m,input.year),firstUnplayed)||!clock&&earlierGroupFixture(input,m))){
     const slot=clock?{...m,fixtureDate:clock.date,matchYear:Number(clock.date.slice(0,4))}:m;
     const queued=predetermineFixture(input,slot,state.nations,state.settings,group,zone?.confederation,fixed);
     // A changed provisional winner changes only its downstream bracket slots.
@@ -209,6 +209,7 @@ function editFixture(state:TimelineState,id:string,fixed:FixedResult|undefined,r
       return x;
     });
     if(ko)t={...t,knockoutMatches:propagateKnockoutWinners(t.knockoutMatches)};
+    else if(finalGroup)t=refreshProjectedFinals(t,state.nations,state.settings);
     return {...state,activeTournament:t};
   }
   const nations=Object.fromEntries(Object.entries(state.nations).map(([id,n])=>[id,{...n}]));
@@ -270,6 +271,7 @@ function editFixture(state:TimelineState,id:string,fixed:FixedResult|undefined,r
       return next.match;
     });
     t={...t,groups:t.groups.map((g,i)=>i===index?resolved:g)};
+    if(t.knockoutMatches.length)t=refreshProjectedFinals(t,nations,state.settings);
   }
   if(playoff){
     const po=propagateQualificationPlayoffs(t.playoffMatches!);
