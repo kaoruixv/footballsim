@@ -1,5 +1,10 @@
 # Current project status (short handoff)
 
+## 1.6.1 lowest-playable-tier relegation highlights · 2027-01-01
+
+- Payload `8f64d3dc` on `codex/161-all-integrated`: source/engine-backed provisional direct, survival playoff and conditional relegation zones even when the lower tier cannot be played; reserve eligibility and retention-group displays; distinguish closed systems, phase-dependent and unverified positions. No saved movement or rollover changes. See [RELEGATION-ZONES.md](RELEGATION-ZONES.md) for rule sources and evidence holds.
+- PASS mandatory movement coverage with all-catalogue zone scan (134 exact opening cases), table insights and production build. Coverage: January 139→218 of 324, July 118→183 of 269; +144 opening tables. Remaining 192 include closed/phase-dependent and unverified cases; do not invent fixed counts. Logs `/tmp/fs161-lowest-{gate,ui-final,build}.log`. Browser/full release QA still pending; no deployment or main merge.
+
 ## 1.6.1 historical and qualifying national phase projections · 2027-01-01
 
 - Gameplay payload `41043429` on `codex/161-all-integrated` (baseline `bf4754ed`): detached projected qualifying rounds/interconfederation playoffs/finals, historical second-group stages (1950, 1974, 1978, 1982), same-field draw retention with unchanged live clock, Elo, workload, discipline, RNG and titles. Selecting historical draws reserves exact available historical scores from existing dated WC finals and qualification archives; unresolved/ambiguous scores or deciders remain simulated, not historical records. Earlier score corrections rebuild only ready draw topology and retain exact matching reports without simulating unrelated fixtures.
