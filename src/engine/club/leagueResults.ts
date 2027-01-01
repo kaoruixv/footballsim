@@ -1,5 +1,6 @@
 import additional from './extraLeagueScoresV3.json'
 import additionalV6 from './extraLeagueScoresV6.json'
+import additionalV7 from './extraLeagueScoresV7.json'
 import splitScores from './splitLeagueScoresV3.json'
 import {europeanCupResultCount} from './europeanCupHistory'
 import otherScores from './extraLeagueScores.json'
@@ -12,7 +13,7 @@ import summerScores from './calendarResults.json'
 // The normal production build is shareable. Development and explicit local
 // builds use the wider private ledger. The save pins its choice at creation.
 export const privateCoverage=!import.meta.env.PROD||import.meta.env.MODE==='private'
-export const newResultPolicy=privateCoverage?'europe-v6':'europe-open-v3'
+export const newResultPolicy=privateCoverage?'europe-v7':'europe-open-v3'
 export const resultPolicyForDate=(date:string)=>date<'2026-01-01'?(privateCoverage?'europe-v4':'europe-open-v4'):newResultPolicy
 type ScoreRow = (string|number)[]
 const results:Record<string,ScoreRow[]>={...seasonScores,...summerScores}
@@ -49,14 +50,24 @@ for(const [key,rows] of Object.entries(additionalV6)){
   currentV6[key]=[...prior,...rows.filter(row=>!seen.has(row.slice(0,3).join('/')))].sort(([a],[b])=>a<b?-1:a>b?1:0)
 }
 
+
+// V7 retains V6 and adds independently checked H2 2026 results. Argentina's
+// regular Clausura rows also carry the actual matchday in column six.
+const currentV7:Record<string,ScoreRow[]>={...currentV6}
+for(const [key,rows] of Object.entries(additionalV7)){
+  const prior=currentV7[key]??[]
+  const seen=new Set(prior.map(row=>row.slice(0,3).join('/')))
+  currentV7[key]=[...prior,...rows.filter(row=>!seen.has(row.slice(0,3).join('/')))].sort(([a],[b])=>a<b?-1:a>b?1:0)
+}
+
 export function splitResults(code:string,season:string,policy?:string){
   const archive:Record<string,ScoreRow[]>=splitScores
-  return (policy==='europe-v3'||policy==='europe-v4'||policy==='europe-v6')?archive[code+'/'+season]??[]:[]
+  return (policy==='europe-v3'||policy==='europe-v4'||policy==='europe-v6'||policy==='europe-v7')?archive[code+'/'+season]??[]:[]
 }
 
 export function leagueResults(code:string,season:string,policy:string=newResultPolicy){
   const key=code+'/'+season
-  const archive=policy==='results-2026-v1'?results:policy.startsWith('europe-open-')?open:policy==='europe-v6'?currentV6:(policy==='europe-v3'||policy==='europe-v4')?current:extended
+  const archive=policy==='results-2026-v1'?results:policy.startsWith('europe-open-')?open:policy==='europe-v7'?currentV7:policy==='europe-v6'?currentV6:(policy==='europe-v3'||policy==='europe-v4')?current:extended
   return archive[key]??[]
 }
 
