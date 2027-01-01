@@ -51,7 +51,7 @@ export default defineConfig(({ command,mode }) => {
   // Apply to the UI and both workers. Private files must be excluded before
   // bundling, even when a user has played a private save on this computer.
   const exclusions=command==='build'&&!personal
-    ?[{find:/^\.\/(?:startResults|extraLeagueScores|extraLeagueScoresV3|splitLeagueScoresV3)\.json$/,replacement:fileURLToPath(new URL('scripts/noPrivateScores.json', import.meta.url))}]
+    ?[{find:/^\.\/(?:startResults|extraLeagueScores|extraLeagueScoresV3|extraLeagueScoresV6|splitLeagueScoresV3)\.json$/,replacement:fileURLToPath(new URL('scripts/noPrivateScores.json', import.meta.url))}]
     :[]
   return {
     base: './',

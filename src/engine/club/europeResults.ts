@@ -21,7 +21,7 @@ for(const source of [ledger,qualifiers]){
 }
 
 export function expandedHistory(options:Options){
-  return options.resultPolicy==='europe-v3'||options.resultPolicy==='europe-open-v3'||options.resultPolicy==='europe-v4'||options.resultPolicy==='europe-open-v4'
+  return options.resultPolicy==='europe-v3'||options.resultPolicy==='europe-open-v3'||options.resultPolicy==='europe-v4'||options.resultPolicy==='europe-open-v4'||options.resultPolicy==='europe-v6'
 }
 
 export function recordedCutoff(options:Options){

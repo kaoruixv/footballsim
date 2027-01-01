@@ -99,7 +99,7 @@ export function schedule(cal: Calendar, e: Edition, ids: string[], legs: number,
     if(!count)return
     // A verified regular season can run past the template's split date.
     // Preserve late games and fit only the residual unplayed pairings.
-    if((cal.input.options.resultPolicy==='europe-v3'||cal.input.options.resultPolicy==='europe-v4')&&stage==='league'&&cal.recordedLeagues.has(editionKey(e))&&to<day(from,count-1)){
+    if((cal.input.options.resultPolicy==='europe-v3'||cal.input.options.resultPolicy==='europe-v4'||cal.input.options.resultPolicy==='europe-v6')&&stage==='league'&&cal.recordedLeagues.has(editionKey(e))&&to<day(from,count-1)){
       to=day(from,3*count)
     }
     const span = (Date.parse(to) - Date.parse(from)) / 86400000

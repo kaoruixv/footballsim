@@ -129,6 +129,7 @@ export const plan = [
   ["standalone-national-dates", "node", "scripts/standaloneNationalDates.mjs"],
   ["standaloneNationalDatesBrowser", "node", "scripts/standaloneNationalDatesBrowser.mjs"],
   ["club-start-dates", "node", "scripts/clubStartDates.mjs"],
+  ["club-historical-completion-161", "node", "scripts/clubHistoricalCompletion161.mjs"],
   ["historical-club", "node", "scripts/allHistoricalClubFixtures.mjs"],
   ["historical-national", "node", "scripts/strictHistoricalFixtures.mjs"],
   ["national-replay", "node", "scripts/replay.mjs"],

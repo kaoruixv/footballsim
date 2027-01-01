@@ -1,0 +1,503 @@
+{
+  "input_sha256": "a240d88760e7f1699f063ed9bdaf320a7fbcfc18c6d3bf821893940ad1f678e1",
+  "input_metadata": {
+    "schema_version": "footballsim-1.6.1-unified-historical-completion-v2",
+    "generated_at": "2027-01-01",
+    "base_repo_ref": "kaoruixv/footballsim@codex/161-verified-fixtures-v5 (6f7753a7)",
+    "tuple_format": [
+      "date_yyyy_mm_dd",
+      "home_club_id",
+      "away_club_id",
+      "home_goals",
+      "away_goals"
+    ],
+    "engine_modified": false,
+    "deployed": false,
+    "audit_basis_note": "docs/fixture-coverage-161.csv and docs/early-start-coverage-161.csv were not committed on origin; baseline gaps were computed directly from codex/161-verified-fixtures-v5."
+  },
+  "accepted_external_checks": {
+    "CRO.1/2025-26": "https://www.rsssf.org/tablesk/kroa2026.html",
+    "CRO.2/2025-26": "https://www.rsssf.org/tablesk/kroa2026.html",
+    "GEO.1/2026": "https://www.rsssf.org/tablesg/geor2026.html",
+    "SVN.1/2026-27": "https://www.nzs.si/klubi/moski/prva-liga-telemach/tekme?page=0,0&tab=past (pages 0–8)",
+    "UKR.2/2025-26": [
+      "https://www.rsssf.org/tableso/oekr2026.html",
+      "https://upl.ua/en/report/view/15557"
+    ]
+  },
+  "identity_remapping": {
+    "UKR.2/2025-26": {
+      "b1ad7eb0e7a8bf76cfff": "5c882267b62b09b63c68",
+      "reason": "same Bukovyna Chernivtsi club; January core ID retained"
+    }
+  },
+  "cohorts": [
+    {
+      "competition_season": "SVN.1/2026-27",
+      "rows": 90,
+      "same_day_conflicting_club_dates": 0,
+      "status": "accepted-exact-source",
+      "source": "L1nu-X/open-matchday (SVN_1_prva-liga/results_2627.csv)"
+    },
+    {
+      "competition_season": "EST.1/2026",
+      "rows": 94,
+      "same_day_conflicting_club_dates": 4,
+      "status": "held-same-day-conflicts",
+      "source": "https://www.rsssf.org/tablese/est2026.html#meistri"
+    },
+    {
+      "competition_season": "EST.2/2026",
+      "rows": 90,
+      "same_day_conflicting_club_dates": 10,
+      "status": "held-same-day-conflicts",
+      "source": "https://www.rsssf.org/tablese/est2026.html#esi"
+    },
+    {
+      "competition_season": "LVA.1/2026",
+      "rows": 76,
+      "same_day_conflicting_club_dates": 10,
+      "status": "held-same-day-conflicts",
+      "source": "https://www.rsssf.org/tablesl/let2026.html#virs"
+    },
+    {
+      "competition_season": "LVA.2/2026",
+      "rows": 106,
+      "same_day_conflicting_club_dates": 14,
+      "status": "held-same-day-conflicts",
+      "source": "https://www.rsssf.org/tablesl/let2026.html#first"
+    },
+    {
+      "competition_season": "LTU.1/2026",
+      "rows": 64,
+      "same_day_conflicting_club_dates": 2,
+      "status": "held-same-day-conflicts",
+      "source": "https://www.rsssf.org/tablesl/lito2026.html#alyga"
+    },
+    {
+      "competition_season": "LTU.2/2026",
+      "rows": 124,
+      "same_day_conflicting_club_dates": 6,
+      "status": "held-same-day-conflicts",
+      "source": "https://www.rsssf.org/tablesl/lito2026.html#1lyga"
+    },
+    {
+      "competition_season": "GEO.1/2026",
+      "rows": 85,
+      "same_day_conflicting_club_dates": 0,
+      "status": "accepted-exact-source",
+      "source": "https://www.rsssf.org/tablesg/geor2026.html#umaglesi"
+    },
+    {
+      "competition_season": "GEO.2/2026",
+      "rows": 70,
+      "same_day_conflicting_club_dates": 10,
+      "status": "held-same-day-conflicts",
+      "source": "https://www.rsssf.org/tablesg/geor2026.html#erovnuli2"
+    },
+    {
+      "competition_season": "ISL.1/2026",
+      "rows": 88,
+      "same_day_conflicting_club_dates": 10,
+      "status": "held-same-day-conflicts",
+      "source": "https://www.rsssf.org/tablesi/ijs2026.html#reg"
+    },
+    {
+      "competition_season": "ISL.2/2026",
+      "rows": 66,
+      "same_day_conflicting_club_dates": 20,
+      "status": "held-same-day-conflicts",
+      "source": "https://www.rsssf.org/tablesi/ijs2026.html#1dd"
+    },
+    {
+      "competition_season": "FRO.1/2026",
+      "rows": 60,
+      "same_day_conflicting_club_dates": 14,
+      "status": "held-same-day-conflicts",
+      "source": "https://www.rsssf.org/tablesf/far2026.html#voda"
+    },
+    {
+      "competition_season": "FRO.2/2026",
+      "rows": 60,
+      "same_day_conflicting_club_dates": 24,
+      "status": "held-same-day-conflicts",
+      "source": "https://www.rsssf.org/tablesf/far2026.html#1d"
+    },
+    {
+      "competition_season": "ROU.1/2025-26",
+      "rows": 153,
+      "same_day_conflicting_club_dates": 0,
+      "status": "held-membership-or-stage",
+      "source": "https://www.football-data.co.uk/new/ROU.csv"
+    },
+    {
+      "competition_season": "CRO.1/2025-26",
+      "rows": 91,
+      "same_day_conflicting_club_dates": 0,
+      "status": "accepted-exact-source",
+      "source": "https://www.rsssf.org/tablesk/kroa2026.html#0hnl"
+    },
+    {
+      "competition_season": "CRO.2/2025-26",
+      "rows": 96,
+      "same_day_conflicting_club_dates": 0,
+      "status": "accepted-exact-source",
+      "source": "https://www.rsssf.org/tablesk/kroa2026.html#1hnl"
+    },
+    {
+      "competition_season": "RUS.2/2025-26",
+      "rows": 117,
+      "same_day_conflicting_club_dates": 20,
+      "status": "held-same-day-conflicts",
+      "source": "https://www.rsssf.org/tablesr/rus2026.html#2l"
+    },
+    {
+      "competition_season": "UKR.2/2025-26",
+      "rows": 97,
+      "same_day_conflicting_club_dates": 0,
+      "status": "accepted-exact-source",
+      "source": "https://www.rsssf.org/tableso/oekr2026.html#persha"
+    },
+    {
+      "competition_season": "SUI.2/2025-26",
+      "rows": 80,
+      "same_day_conflicting_club_dates": 3,
+      "status": "held-same-day-conflicts",
+      "source": "https://www.rsssf.org/tablesz/zwit2026.html#challenge"
+    },
+    {
+      "competition_season": "SWE.1/2025",
+      "rows": 240,
+      "same_day_conflicting_club_dates": 0,
+      "status": "held-2025-anchor;aggregate-only-verified",
+      "source": "https://www.football-data.co.uk/new/SWE.csv"
+    },
+    {
+      "competition_season": "NOR.1/2025",
+      "rows": 240,
+      "same_day_conflicting_club_dates": 0,
+      "status": "held-2025-anchor;awarded-score-disagrees",
+      "source": "https://www.football-data.co.uk/new/NOR.csv"
+    },
+    {
+      "competition_season": "FIN.1/2025",
+      "rows": 177,
+      "same_day_conflicting_club_dates": 0,
+      "status": "held-2025-anchor;aggregate-only-verified",
+      "source": "https://www.football-data.co.uk/new/FIN.csv"
+    },
+    {
+      "competition_season": "IRL.1/2025",
+      "rows": 180,
+      "same_day_conflicting_club_dates": 0,
+      "status": "held-2025-anchor;aggregate-only-verified",
+      "source": "https://www.football-data.co.uk/new/IRL.csv"
+    },
+    {
+      "competition_season": "BLR.1/2025",
+      "rows": 240,
+      "same_day_conflicting_club_dates": 0,
+      "status": "held-2025-anchor;aggregate-only-verified",
+      "source": "https://www.rsssf.org/tablesw/witr2025.html#visshaya"
+    },
+    {
+      "competition_season": "KAZ.1/2025",
+      "rows": 182,
+      "same_day_conflicting_club_dates": 6,
+      "status": "held-2025-anchor;same-day-conflicts",
+      "source": "https://www.rsssf.org/tablesk/kaz2025.html#premier"
+    },
+    {
+      "competition_season": "ISL.1/2025",
+      "rows": 162,
+      "same_day_conflicting_club_dates": 10,
+      "status": "held-2025-anchor;same-day-conflicts",
+      "source": "https://www.rsssf.org/tablesi/ijs2025.html#reg"
+    },
+    {
+      "competition_season": "FRO.1/2025",
+      "rows": 135,
+      "same_day_conflicting_club_dates": 36,
+      "status": "held-2025-anchor;same-day-conflicts",
+      "source": "https://www.rsssf.org/tablesf/far2025.html#voda"
+    },
+    {
+      "competition_season": "FRO.2/2025",
+      "rows": 134,
+      "same_day_conflicting_club_dates": 32,
+      "status": "held-2025-anchor;same-day-conflicts",
+      "source": "https://www.rsssf.org/tablesf/far2025.html#1d"
+    },
+    {
+      "competition_season": "GEO.1/2025",
+      "rows": 180,
+      "same_day_conflicting_club_dates": 10,
+      "status": "held-2025-anchor;same-day-conflicts",
+      "source": "https://www.rsssf.org/tablesg/geor2025.html#umaglesi"
+    },
+    {
+      "competition_season": "GEO.2/2025",
+      "rows": 180,
+      "same_day_conflicting_club_dates": 42,
+      "status": "held-2025-anchor;same-day-conflicts",
+      "source": "https://www.rsssf.org/tablesg/geor2025.html#erovnuli2"
+    }
+  ],
+  "unresolved_source_research": {
+    "partial_or_missing_leagues": [
+      {
+        "priority": "P1_H2_2026",
+        "leagues": [
+          "SWE.2/2026",
+          "NOR.2/2026",
+          "DEN.2/2026-27",
+          "ROU.2/2026-27",
+          "SUI.2/2026-27",
+          "SVK.2/2026-27"
+        ],
+        "status": "PARTIAL_COVERAGE_IN_V5",
+        "reason": "Early autumn 2026 rounds missing (v5 has 24-40 late-autumn matches each); RSSSF 2026/27 pages not yet published, noo2026.html returned 404, zwed2026.html lacks match-by-match Superettan dates, and public APIs (ESPN/TheSportsDB/FotMob) returned 400/403/404."
+      },
+      {
+        "priority": "P1_H2_2026",
+        "leagues": [
+          "ALB.1",
+          "AND.1",
+          "ARM.1",
+          "AZE.1",
+          "BIH.1",
+          "GIB.1",
+          "HUN.1",
+          "ISR.1",
+          "KOS.1",
+          "LUX.1",
+          "MDA.1",
+          "MKD.1",
+          "MLT.1",
+          "MNE.1",
+          "NIR.1",
+          "SMR.1",
+          "SRB.1"
+        ],
+        "status": "ZERO_H2_2026_BULK_FEED",
+        "reason": "17 UEFA Tier-1 2026-27 leagues with 0 H2 matches in repo and no bulk open-matchday, Football-Data, or RSSSF 2027 dated feed."
+      },
+      {
+        "priority": "P2_WINTER_2025_26_H2",
+        "leagues": [
+          "BUL.1",
+          "SRB.1",
+          "HUN.1",
+          "SVK.1",
+          "SVN.1",
+          "CYP.1",
+          "ISR.1",
+          "WAL.1",
+          "NIR.1",
+          "POR.2",
+          "BEL.2",
+          "AUT.2",
+          "POL.2",
+          "TUR.2",
+          "DEN.2",
+          "CZE.2",
+          "NED.2",
+          "plus 39 other T1/T2 leagues"
+        ],
+        "status": "MISSING_H2_2025_26_DATED_FEED",
+        "reason": "RSSSF 2025/26 pages for AUT.2/NED.2/etc. contain final tables only without dated match-by-match rounds; Football-Data and open-matchday lack bulk 2025/26 H2 CSVs for these leagues."
+      },
+      {
+        "priority": "P3_CALENDAR_2025",
+        "leagues": [
+          "SWE.2/2025",
+          "NOR.2/2025",
+          "EST.1/2025",
+          "LVA.1/2025",
+          "LTU.1/2025"
+        ],
+        "status": "MEMBERSHIP_VERIFIED_RESULTS_MISSING",
+        "reason": "2025 club memberships are verified and included above; dated match-by-match results are not published in bulk RSSSF/Football-Data CSVs."
+      }
+    ],
+    "clubs_absent_from_2026_registry": [
+      {
+        "competition_season": "ISL.2/2025",
+        "matches_available_in_rsssf": 132,
+        "source": "https://www.rsssf.org/tablesi/ijs2025.html#1dd",
+        "missing_clubs": [
+          "Fjölnir",
+          "Selfoss"
+        ],
+        "reason": "Relegated out of ISL.2 after 2025; FootballSim 2026 registry only includes ISL.1/ISL.2, so no stable 20-char club_id exists yet (omitted rather than inventing IDs)."
+      },
+      {
+        "competition_season": "BLR.2/2025",
+        "matches_available_in_rsssf": 306,
+        "source": "https://www.rsssf.org/tablesw/witr2025.html#pershaya",
+        "missing_clubs": [
+          "BFF Academy",
+          "Lakamatyu"
+        ],
+        "reason": "Absent from FootballSim 2026 club registry (omitted rather than inventing IDs)."
+      },
+      {
+        "competition_season": "KAZ.2/2025",
+        "matches_available_in_rsssf": 182,
+        "source": "https://www.rsssf.org/tablesk/kaz2025.html#first",
+        "missing_clubs": [
+          "AKAS",
+          "Jetisai",
+          "SD Family"
+        ],
+        "reason": "Absent from FootballSim 2026 club registry (omitted rather than inventing IDs)."
+      }
+    ]
+  },
+  "unverified_postponed_or_unplayed": [
+    {
+      "competition_season": "ENG.3/2026-27",
+      "scheduled_date": "2026-11-14",
+      "home_club_id": "35ea65046a89edccee28",
+      "home_club_name": "Bromley FC",
+      "away_club_id": "8a265f095b123e062a44",
+      "away_club_name": "Notts County FC",
+      "match_status": "postponed",
+      "reason": "postponed_international_break_gw15",
+      "source": "L1nu-X/open-matchday (ENG_3_league-one/fixtures_2627.csv)"
+    },
+    {
+      "competition_season": "ENG.3/2026-27",
+      "scheduled_date": "2026-11-14",
+      "home_club_id": "3952c2daf4e0e3c9228f",
+      "home_club_name": "Doncaster Rovers FC",
+      "away_club_id": "6edd12601baae2627bdf",
+      "away_club_name": "Leyton Orient FC",
+      "match_status": "postponed",
+      "reason": "postponed_international_break_gw15",
+      "source": "L1nu-X/open-matchday (ENG_3_league-one/fixtures_2627.csv)"
+    },
+    {
+      "competition_season": "ENG.3/2026-27",
+      "scheduled_date": "2026-11-14",
+      "home_club_id": "78563beb3de15795fb63",
+      "home_club_name": "Leicester City FC",
+      "away_club_id": "18e29841a881ae8e1d8d",
+      "away_club_name": "Bradford City AFC",
+      "match_status": "postponed",
+      "reason": "postponed_international_break_gw15",
+      "source": "L1nu-X/open-matchday (ENG_3_league-one/fixtures_2627.csv)"
+    },
+    {
+      "competition_season": "ENG.3/2026-27",
+      "scheduled_date": "2026-11-14",
+      "home_club_id": "5121a16764ee59dfcf61",
+      "home_club_name": "Stevenage FC",
+      "away_club_id": "78f0d88882c3963a0d7d",
+      "away_club_name": "Mansfield Town FC",
+      "match_status": "postponed",
+      "reason": "postponed_international_break_gw15",
+      "source": "L1nu-X/open-matchday (ENG_3_league-one/fixtures_2627.csv)"
+    },
+    {
+      "competition_season": "ENG.3/2026-27",
+      "scheduled_date": "2026-11-14",
+      "home_club_id": "593285354deab2f778e0",
+      "home_club_name": "Wycombe Wanderers FC",
+      "away_club_id": "a8bb738cbccd3374ffa1",
+      "away_club_name": "Huddersfield Town AFC",
+      "match_status": "postponed",
+      "reason": "postponed_international_break_gw15",
+      "source": "L1nu-X/open-matchday (ENG_3_league-one/fixtures_2627.csv)"
+    },
+    {
+      "competition_season": "ENG.5/2026-27",
+      "scheduled_date": "2026-12-15",
+      "home_club_id": "6c564f0d14f3785aa628",
+      "home_club_name": "Barrow AFC",
+      "away_club_id": "995914c9cd65e4c46172",
+      "away_club_name": "Forest Green Rovers FC",
+      "match_status": "postponed",
+      "reason": "postponed_december_fixture",
+      "source": "L1nu-X/open-matchday (ENG_5_national-league/fixtures_2627.csv)"
+    },
+    {
+      "competition_season": "ENG.5/2026-27",
+      "scheduled_date": "2026-12-26",
+      "home_club_id": "6c564f0d14f3785aa628",
+      "home_club_name": "Barrow AFC",
+      "away_club_id": "f70c6728a5ed3f9a226c",
+      "away_club_name": "AFC Fylde",
+      "match_status": "postponed",
+      "reason": "postponed_december_fixture",
+      "source": "L1nu-X/open-matchday (ENG_5_national-league/fixtures_2627.csv)"
+    },
+    {
+      "competition_season": "WAL.1/2026-27",
+      "scheduled_date": "2026-12-31",
+      "home_club_id": "0118851132b2157e5064",
+      "home_club_name": "AUK Broughton FC",
+      "away_club_id": "b42d336031e248b28cde",
+      "away_club_name": "Connah's Quay Nomads FC",
+      "match_status": "scheduled_unplayed",
+      "reason": "scheduled_2026_12_31_not_yet_completed_at_cutoff",
+      "source": "L1nu-X/open-matchday (WAL_1_cymru-premier/fixtures_2627.csv)"
+    },
+    {
+      "competition_season": "WAL.1/2026-27",
+      "scheduled_date": "2026-12-31",
+      "home_club_id": "68e91aadc3865c1effe1",
+      "home_club_name": "Ammanford",
+      "away_club_id": "3c1f4f5c60a9b6b7230f",
+      "away_club_name": "Trefelin",
+      "match_status": "scheduled_unplayed",
+      "reason": "scheduled_2026_12_31_not_yet_completed_at_cutoff",
+      "source": "L1nu-X/open-matchday (WAL_1_cymru-premier/fixtures_2627.csv)"
+    },
+    {
+      "competition_season": "WAL.1/2026-27",
+      "scheduled_date": "2026-12-31",
+      "home_club_id": "8ba1d57b106883c80ada",
+      "home_club_name": "Cardiff Metropolitan University FC",
+      "away_club_id": "27d571e106b69d503143",
+      "away_club_name": "Barry Town AFC",
+      "match_status": "scheduled_unplayed",
+      "reason": "scheduled_2026_12_31_not_yet_completed_at_cutoff",
+      "source": "L1nu-X/open-matchday (WAL_1_cymru-premier/fixtures_2627.csv)"
+    },
+    {
+      "competition_season": "WAL.1/2026-27",
+      "scheduled_date": "2026-12-31",
+      "home_club_id": "ba09393f348335f1bb46",
+      "home_club_name": "The New Saints FC",
+      "away_club_id": "4d4a22441496f72bc5f3",
+      "away_club_name": "Holywell",
+      "match_status": "scheduled_unplayed",
+      "reason": "scheduled_2026_12_31_not_yet_completed_at_cutoff",
+      "source": "L1nu-X/open-matchday (WAL_1_cymru-premier/fixtures_2627.csv)"
+    },
+    {
+      "competition_season": "UKR.1/2026-27",
+      "scheduled_date": "2026-11-21",
+      "home_club_id": null,
+      "home_club_name": "Excluded abandoned fixture (documented in europe-v5 audit)",
+      "away_club_id": null,
+      "away_club_name": "",
+      "match_status": "abandoned",
+      "reason": "abandoned_excluded_from_completed_ledger",
+      "source": "FootballSim codex/161-verified-fixtures-v5 audit"
+    }
+  ],
+  "additional_verified_opening_award": {
+    "competition_season": "UKR.2/2025-26",
+    "row": [
+      "2025-09-28",
+      "1e4f11fc5575bfb6aa6d",
+      "c448abfe78b148247dbf",
+      0,
+      3
+    ],
+    "source": "https://www.rsssf.org/tableso/oekr2026.html",
+    "reason": "original 2–1 cancelled; 0–3 awarded; missing from existing January pack; necessary to complete full 240 games; v6 only"
+  }
+}

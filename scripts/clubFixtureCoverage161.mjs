@@ -6,7 +6,7 @@ try{
  const {generatedEntries}=await server.ssrLoadModule('/src/club/database.ts')
  const {earlyLeagueAvailable,hasFormat}=await server.ssrLoadModule('/src/club/bridge.ts')
  const {isFeederOnly}=await server.ssrLoadModule('/src/engine/club/domesticExpansion.ts')
- const {leagueResults,splitResults}=await server.ssrLoadModule('/src/engine/club/leagueResults.ts')
+ const {leagueResults,splitResults,newResultPolicy}=await server.ssrLoadModule('/src/engine/club/leagueResults.ts')
  const [jan,jul]=await Promise.all(['2026-01-01','2026-07-01'].map(async a=>[...JSON.parse(await readFile('club-data/c0-18/'+a+'/index.json')).competitions,...generatedEntries(a,true)]))
  const eligible=(entries,a)=>entries.filter(e=>e.tier!==null&&hasFormat(e.competition,a)&&!isFeederOnly(e.competition))
  const winter=eligible(jan,'2026-01-01'), later=eligible(jul,'2026-07-01')
@@ -16,7 +16,7 @@ try{
  const result=later.map(e=>{
    const [code,season]=[e.competition,e.season]
    const pub=window(leagueResults(code,season,'europe-open-v3')).length
-   const priv=window([...leagueResults(code,season,'europe-v3'),...splitResults(code,season,'europe-v3')]).length
+   const priv=window([...leagueResults(code,season,newResultPolicy),...splitResults(code,season,newResultPolicy)]).length
    return [code,season,e.teams,e.results,pub,priv,priv?'coverage-not-certified-complete':'no-post-July-ledger-results']
  })
  assert.equal(new Set(result.map(r=>r[0])).size,result.length)
