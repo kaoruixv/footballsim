@@ -8,7 +8,7 @@ try{
   const load=path=>server.ssrLoadModule('/src/club/'+path+'.ts')
   const {ClubDatabase}=await load('database')
   const {create,change,validate,storageCopy,currentEloPolicy,prepareSimulation}=await load('saves')
-  globalThis.fetch=async url=>new Response(await readFile('club-data/'+String(url).split('/clubs/')[1]),{headers:{'Content-Type':'application/json'}})
+  globalThis.fetch=async url=>new Response(await readFile('club-data/'+String(url).split('/clubs/')[1].replace(/catalogue\/(20\d\d-\d\d-\d\d)\.json$/,'$1/index.json')),{headers:{'Content-Type':'application/json'}})
   const db=new ClubDatabase()
   const anchor='2026-01-01'
   const codes=['ENG.1','ENG.2','ENG.3','ENG.4','ENG.5','GER.1','GER.2','ESP.1','ESP.2',
@@ -63,6 +63,40 @@ try{
     assert(edition.fixtures.every(f=>!f.score||f.date<allOpen.date),entry.competition)
   }
   reopen(allOpen)
+  // Membership-only leagues may start before their projected first match,
+  // without inventing a record for already elapsed dates.
+  const {earlyLeagueAvailable}=await load('bridge')
+  const {generatedEntries}=await load('database')
+  const entries=[...(await db.index(anchor)).competitions,...generatedEntries(anchor,true)]
+  const extra=entries.filter(e=>e.tier!==null&&!e.results&&earlyLeagueAvailable(e.competition,e.season,e.teams,'2025-07-01'))
+  assert(extra.length>0)
+  assert(extra.some(e=>e.competition==='ITA.4.a'))
+  assert(!earlyLeagueAvailable('SWE.1','2026',16,'2025-07-01'))
+  const {create:engineCreate}=await server.ssrLoadModule('/src/engine/club/index.ts')
+  for(const entry of extra){
+    const p=(await db.load(anchor,{[entry.competition]:'background'}))[0]
+    const settings={[p.competition]:'background'}
+    const options={domesticPolicy:'selective-v9',fixturePolicy:'future-template-v1',historicalCutoff:'2025-07-01',resultPolicy:'europe-v4'}
+    const state=engineCreate([p],91,settings,options)
+    const e=state.editions.find(e=>e.competition===p.competition&&e.season==='2025-26')
+    assert(e?.fixtures.length&&e.fixtures.every(f=>f.date>='2025-07-01'&&!f.score&&f.source!=='historical'),p.competition)
+    assert(e.fixtures.some(f=>f.date<anchor),p.competition)
+    assert(e.warnings.some(w=>w.includes('Projected 2025/26 schedule')),p.competition)
+    const legacy=engineCreate([p],91,settings,{...options,resultPolicy:'europe-v3'})
+    const old=legacy.editions.find(e=>e.competition===p.competition&&e.season==='2025-26')
+    assert(!old.fixtures.some(f=>f.date<anchor),p.competition+' legacy replay')
+    assert(!earlyLeagueAvailable(p.competition,p.season,entry.teams,'2025-12-31'))
+  }
+  console.log('PASS preseason membership-only additions',extra.length)
+  const firstNew=await preview(['ITA.4.a'])
+  const newPrepared=await prepareSimulation(firstNew,db)
+  const newSave=change(newPrepared.timeline,{type:'begin',startDate:'2025-07-01',reserve:newPrepared.reserve})
+  assert(fixtures(newSave,'ITA.4.a').some(f=>f.date<anchor))
+  const nextDate=fixtures(newSave,'ITA.4.a')[0].date
+  const next=change(newSave,{type:'advance',through:nextDate})
+  assert(fixtures(next,'ITA.4.a').some(f=>f.source==='simulated'&&f.score))
+  assert.deepEqual(editions(next),editions(change(reopen(newSave),{type:'advance',through:nextDate})))
+
   const december=change(prepared.timeline,{type:'begin',startDate:'2025-12-25',reserve:prepared.reserve})
   assert(editions(december).every(e=>e.fixtures.every(f=>!f.score||f.date<december.date)))
   const intoJanuary=change(december,{type:'advance',through:'2026-01-03'})

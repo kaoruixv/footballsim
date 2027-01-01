@@ -1,6 +1,7 @@
 import {southCups,south} from '../engine/club/southData'
 import {playableSouthLower,playableAmericas161} from '../engine/club/americas161Codes'
 import {isExpansionLeague,expansionRules,legacyAustriaState} from '../engine/club/domesticExpansion'
+import {earlyMembershipOpening} from '../engine/club/calendarOrigin'
 import {registryOpening} from '../engine/club/registryRules'
 import {upstream,continental} from '../engine/club/global/catalogue'
 import {isGlobal} from '../engine/club/global/qualification'
@@ -42,6 +43,10 @@ export const hasFormat = (code:string,start?:Start,legacy:boolean|'c3b'|'c4'=fal
   (legacy==='c3b' && !!start && (!!cupDefinition(code,start,false) || !!domesticRules(start,2026,false)[code])) || !legacy && (
   code==='NZL.Cup' || !!cupDefinition(code,start) ||
   (start ? !!current[start][code] : Object.values(current).some(rules=>!!rules[code])));
+
+export function earlyLeagueAvailable(code:string,season:string,teams:number,date:string){
+  return earlyMembershipOpening(code,season,teams,date,current['2026-01-01'][code])
+}
 
 export function opensLater(start:Start, season:string, results:number, code:string) {
   if(south[code]&&!playableSouthLower.has(code)||registryOpening(code,start,season)?.matches?.length)return false

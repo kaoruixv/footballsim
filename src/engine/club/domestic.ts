@@ -1,5 +1,6 @@
 import {projectedOpening161,projectMissingRounds} from './americasOpening161'
 import {splitResults} from './leagueResults'
+import {earlyMembershipOpening} from './calendarOrigin'
 import {japanLeagueCup} from './japanLeagueCup'
 import {koreaCup} from './koreaCup'
 import {northAmericanLeague} from './northAmerican'
@@ -98,7 +99,7 @@ export function schedule(cal: Calendar, e: Edition, ids: string[], legs: number,
     if(!count)return
     // A verified regular season can run past the template's split date.
     // Preserve late games and fit only the residual unplayed pairings.
-    if(cal.input.options.resultPolicy==='europe-v3'&&stage==='league'&&cal.recordedLeagues.has(editionKey(e))&&to<day(from,count-1)){
+    if((cal.input.options.resultPolicy==='europe-v3'||cal.input.options.resultPolicy==='europe-v4')&&stage==='league'&&cal.recordedLeagues.has(editionKey(e))&&to<day(from,count-1)){
       to=day(from,3*count)
     }
     const span = (Date.parse(to) - Date.parse(from)) / 86400000
@@ -253,7 +254,11 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
     for(const f of maltaOpening.schedule)cal.game(e,{...f,source:'scheduled',publishedPairing:true,publishedDate:true},undefined,true)
     warning(e,'2025 opening phase results and January matchdays 15–16 restored from sourced records.')
   }
-  const missing = p && cal.input.start > opening && !p.results.some(r => r.counts)&&!recoverMalta
+  const earlyProjection=!!p&&!p.results.length&&
+    (cal.input.options.resultPolicy==='europe-v4'||cal.input.options.resultPolicy==='europe-open-v4')&&
+    earlyMembershipOpening(code,label,ids.length,cal.origin,rule)
+  if(earlyProjection)warning(e,'Projected 2025/26 schedule using January membership. No historical scores inferred.')
+  const missing = p && !earlyProjection && cal.input.start > opening && !p.results.some(r => r.counts)&&!recoverMalta
   if(rule.championship==='chinaRegional'&&wrongSize&&cal.input.options.afcDomesticPolicy){
     e.deferred=true
     warning(e,'Regional field has unresolved administrative vacancies; fixtures and classification withheld.')
@@ -261,7 +266,7 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
   }
   if(rule.championship==='indonesiaTriple'&&!wrongSize)return indonesiaTriple(cal,e,ids,rule,opening,closed,!!missing)
   if(rule.championship==='chinaRegional'&&!wrongSize)return chinaRegionalLeague(cal,e,ids,rule,opening,closed,!!missing)
-  const regularStart=missing?opening:opening<cal.input.start?cal.input.start:opening
+  const regularStart=missing||earlyProjection?opening:opening<cal.input.start?cal.input.start:opening
   const regularEndDate=rule.splitOn?finish+'-'+rule.splitOn:rule.split?
     day(closed,-Math.floor((Date.parse(closed)-Date.parse(regularStart))/259200000)):closed
   // Série B's opening projection is enabled only with playable Série C,
@@ -330,7 +335,7 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
   else warning(e, 'Generated league dates. Ties still level after the configured criteria use seeded lots.')
   // With no published template, schedule the remaining pairings after the
   // imported standings. Never project a second game over a recorded score.
-  const floor=recorded&&!p?.scheduled?.length
+  const floor=earlyProjection?cal.origin:recorded&&!p?.scheduled?.length
     ?cal.input.options.historicalCutoff??cal.input.start
     :cal.input.start
   const start = opening < floor ? floor : opening

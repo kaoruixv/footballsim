@@ -1,4 +1,4 @@
-import {newResultPolicy} from '../engine/club/leagueResults'
+import {resultPolicyForDate} from '../engine/club/leagueResults'
 import type {ReportProgress} from './timelineProgress';
 import {currentScoringPolicy,supportedScoringPolicy,usesMatchDynamics,experimentalScoringPolicy} from '../engine/club/match';
 import {isGlobal} from '../engine/club/global/qualification'
@@ -238,7 +238,7 @@ export function change(t:Timeline, action:Command | {type:'begin';reserve?:Club[
     snapshot=begin(snapshot,t.seed,settings,action.reserve,t.eloPolicy,action.realRosters,
       adaptive&&action.realRosters!==undefined?'starter-first-v1':undefined,
       adaptive?'final-parent-v1':undefined,t.database===databaseVersion?'played-fixture-v1':undefined,cutoff??action.historicalCutoff,
-      previewDomesticPolicy(t),t.scoringPolicy,t.russiaAccess,t.qualificationPolicy,t.reservePolicy,t.geographyPolicy,t.compactReports,cutoff?newResultPolicy:undefined);
+      previewDomesticPolicy(t),t.scoringPolicy,t.russiaAccess,t.qualificationPolicy,t.reservePolicy,t.geographyPolicy,t.compactReports,cutoff?resultPolicyForDate(cutoff):undefined);
     if(cutoff&&cutoff<t.start)date=engine.date(snapshot.simulation!.state);
     if(cutoff&&cutoff>t.start)return change({...t,snapshot},{type:'advance',through:day(cutoff,-1)},report);
   } else if (snapshot.simulation) {

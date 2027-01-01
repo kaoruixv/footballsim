@@ -12,6 +12,7 @@ import summerScores from './calendarResults.json'
 // builds use the wider private ledger. The save pins its choice at creation.
 export const privateCoverage=!import.meta.env.PROD||import.meta.env.MODE==='private'
 export const newResultPolicy=privateCoverage?'europe-v3':'europe-open-v3'
+export const resultPolicyForDate=(date:string)=>date<'2026-01-01'?(privateCoverage?'europe-v4':'europe-open-v4'):newResultPolicy
 type ScoreRow = (string|number)[]
 const results:Record<string,ScoreRow[]>={...seasonScores,...summerScores}
 
@@ -40,12 +41,12 @@ for(const [key,rows] of Object.entries(additional)){
 
 export function splitResults(code:string,season:string,policy?:string){
   const archive:Record<string,ScoreRow[]>=splitScores
-  return policy==='europe-v3'?archive[code+'/'+season]??[]:[]
+  return (policy==='europe-v3'||policy==='europe-v4')?archive[code+'/'+season]??[]:[]
 }
 
 export function leagueResults(code:string,season:string,policy:string=newResultPolicy){
   const key=code+'/'+season
-  const archive=policy==='results-2026-v1'?results:policy.startsWith('europe-open-')?open:policy==='europe-v3'?current:extended
+  const archive=policy==='results-2026-v1'?results:policy.startsWith('europe-open-')?open:(policy==='europe-v3'||policy==='europe-v4')?current:extended
   return archive[key]??[]
 }
 
