@@ -1,0 +1,786 @@
+{
+  "baseline": "2feded17",
+  "asOf": "2027-01-01",
+  "inputSha256": "e07b3856305c0e6803ff7deb98d4bd6a9ab339b62da61f17ed2925ff77633dfc",
+  "queuedClubs": 5862,
+  "submittedClubs": 25,
+  "deferredClubs": 5837,
+  "observations": [
+    {
+      "id": "6dd36ca173c4e618ecb4",
+      "clubName": "FC Luanda",
+      "association": "ANG",
+      "target": "regionalGrounds",
+      "relationshipSource": "https://batunews.ao/girabola/clube/fc-luanda",
+      "ground": {
+        "name": "Estádio França Ndalu",
+        "source": "https://mapcarta.com/pt/W583759413",
+        "listedLocation": "Luanda",
+        "coordinates": [
+          -8.84127,
+          13.24168
+        ],
+        "coordinateSource": "https://mapcarta.com/pt/W583759413",
+        "referenceScope": "Shared 2026–27 home-listed site verified on 11 and 18 October and 8 November 2026; no exact tenure interval.",
+        "referenceLocator": "research/enrichment161/agent4-observations.json#observations/0",
+        "capacity": 20000,
+        "capacitySource": "https://portalmaianga.ao/turismo-e-cultura/estadio-franca-ndalu",
+        "referenceEdition": "2026–27",
+        "referenceDate": "2026-10-11"
+      },
+      "clubLocation": {
+        "location": "Luanda",
+        "source": "https://www.abola.pt/noticias/historico-fc-luanda-sobe-ao-girabola-2026062200401503539",
+        "referenceLocator": "research/enrichment161/agent4-observations.json#observations/0/clubLocation"
+      }
+    },
+    {
+      "id": "4d6e5b448e452523f12e",
+      "clubName": "FC Kharkiv",
+      "association": "UKR",
+      "target": "regionalGrounds",
+      "relationshipSource": "https://upl.ua/en/clubs/view/1810/35",
+      "ground": {
+        "name": "Arena Livyi Bereh",
+        "source": "https://www.wikidata.org/wiki/Q121891235",
+        "listedLocation": "Zolochivska rural hromada (Kyiv Oblast)",
+        "coordinates": [
+          50.324499,
+          30.649855
+        ],
+        "coordinateSource": "https://www.wikidata.org/wiki/Q121891235",
+        "referenceScope": "UPL listed 2026–27 stadium; temporary wartime shared reference, not a permanent interval.",
+        "referenceLocator": "research/enrichment161/agent4-observations.json#observations/1",
+        "capacity": 4700,
+        "capacitySource": "https://upl.ua/en/stadiums/view/2761",
+        "referenceEdition": "2026–27"
+      },
+      "clubLocation": {
+        "location": "Kharkiv",
+        "source": "https://en.wikipedia.org/wiki/FC_Kharkiv",
+        "referenceLocator": "research/enrichment161/agent4-observations.json#observations/1/clubLocation"
+      }
+    },
+    {
+      "id": "85339b2067384c306c1b",
+      "clubName": "AF Elbasani",
+      "association": "ALB",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Elbasan Arena (Ruzhdi Bizhuta)",
+        "source": "https://en.wikipedia.org/wiki/Elbasan_Arena",
+        "listedLocation": "Elbasan",
+        "coordinates": [
+          41.115875,
+          20.091992
+        ],
+        "coordinateSource": "https://en.wikipedia.org/wiki/Elbasan_Arena",
+        "referenceScope": "Existing or listed ground reference only; no verified tenure interval.",
+        "referenceLocator": "research/enrichment161/agent4-observations.json#observations/2"
+      }
+    },
+    {
+      "id": "f78a9881e52678601f0a",
+      "clubName": "AF Vora",
+      "association": "ALB",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Stadiumi i Vorës",
+        "source": "https://wikimapia.org/25948942/Vora-Stadium",
+        "listedLocation": "Marqinet, Vorë municipality",
+        "coordinates": [
+          41.403333,
+          19.642222
+        ],
+        "coordinateSource": "https://wikimapia.org/25948942/Vora-Stadium",
+        "referenceScope": "Existing or listed ground reference only; no verified tenure interval.",
+        "referenceLocator": "research/enrichment161/agent4-observations.json#observations/3"
+      },
+      "clubLocation": {
+        "location": "Vorë",
+        "source": "https://en.wikipedia.org/wiki/Vora_FK",
+        "referenceLocator": "research/enrichment161/agent4-observations.json#observations/3/clubLocation"
+      }
+    },
+    {
+      "id": "6ce2c2f186c6ccf01298",
+      "clubName": "FC Dinamo City",
+      "association": "ALB",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Elbasan Arena (Ruzhdi Bizhuta)",
+        "source": "https://en.wikipedia.org/wiki/Elbasan_Arena",
+        "listedLocation": "Elbasan",
+        "coordinates": [
+          41.115875,
+          20.091992
+        ],
+        "coordinateSource": "https://en.wikipedia.org/wiki/Elbasan_Arena",
+        "referenceScope": "Existing Elbasan venue reference; club remains based in Tirana. No temporary tenure implied.",
+        "referenceLocator": "research/enrichment161/agent4-observations.json#observations/4"
+      }
+    },
+    {
+      "id": "87b83de760a9bc6adcf6",
+      "clubName": "FK Partizani Tirana",
+      "association": "ALB",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Arena e Demave",
+        "source": "https://map11.net/club/fk-partizani-tirana-12890",
+        "listedLocation": "Tirana",
+        "coordinates": [
+          41.35616,
+          19.85078
+        ],
+        "coordinateSource": "https://map11.net/club/fk-partizani-tirana-12890",
+        "referenceScope": "Existing or listed ground reference only; no verified tenure interval.",
+        "referenceLocator": "research/enrichment161/agent4-observations.json#observations/5"
+      }
+    },
+    {
+      "id": "b07bf07138f8c5fdbfcb",
+      "clubName": "KF Egnatia",
+      "association": "ALB",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Arena Egnatia",
+        "source": "https://en.wikipedia.org/wiki/Egnatia_Arena",
+        "listedLocation": "Rrogozhinë",
+        "coordinates": [
+          41.076806,
+          19.661639
+        ],
+        "coordinateSource": "https://en.wikipedia.org/wiki/Egnatia_Arena",
+        "referenceScope": "Source reports 1,200 spectators and a 2,400-seat renovation plan; 6,000 catalogue observation retained.",
+        "referenceLocator": "research/enrichment161/agent4-observations.json#observations/6",
+        "capacity": 1200,
+        "capacitySource": "https://en.wikipedia.org/wiki/Egnatia_Arena"
+      }
+    },
+    {
+      "id": "6ad4be3d9864c7e35a8b",
+      "clubName": "KF Laçi",
+      "association": "ALB",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Stadiumi Laçi",
+        "source": "https://en.wikipedia.org/wiki/La%C3%A7i_Stadium",
+        "listedLocation": "Laç",
+        "coordinates": [
+          41.642472,
+          19.711667
+        ],
+        "coordinateSource": "https://en.wikipedia.org/wiki/La%C3%A7i_Stadium",
+        "referenceScope": "Source reports official seated capacity 2,271; older 5,000 catalogue reference retained.",
+        "referenceLocator": "research/enrichment161/agent4-observations.json#observations/7",
+        "capacity": 2271,
+        "capacitySource": "https://en.wikipedia.org/wiki/La%C3%A7i_Stadium"
+      }
+    },
+    {
+      "id": "ae74d40bc477004d251a",
+      "clubName": "KF Tirana",
+      "association": "ALB",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Selman Stërmasi Stadium",
+        "source": "https://mapcarta.com/W174803482",
+        "listedLocation": "Tirana",
+        "coordinates": [
+          41.31898,
+          19.81125
+        ],
+        "coordinateSource": "https://mapcarta.com/W174803482",
+        "referenceScope": "Existing or listed ground reference only; no verified tenure interval.",
+        "referenceLocator": "research/enrichment161/agent4-observations.json#observations/8"
+      }
+    },
+    {
+      "id": "94168aec558bd8f387f2",
+      "clubName": "KF Vllaznia",
+      "association": "ALB",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Loro Boriçi Stadium",
+        "source": "https://en.wikipedia.org/wiki/Loro_Bori%C3%A7i_Stadium",
+        "listedLocation": "Shkodër",
+        "coordinates": [
+          42.07,
+          19.506667
+        ],
+        "coordinateSource": "https://en.wikipedia.org/wiki/Loro_Bori%C3%A7i_Stadium",
+        "referenceScope": "Existing or listed ground reference only; no verified tenure interval.",
+        "referenceLocator": "research/enrichment161/agent4-observations.json#observations/9"
+      }
+    },
+    {
+      "id": "be192e27ff058ff7c81c",
+      "clubName": "KS Skënderbeu",
+      "association": "ALB",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Stadiumi Skënderbeu",
+        "source": "https://map11.net/club/kf-skenderbeu-12906",
+        "listedLocation": "Korçë",
+        "coordinates": [
+          40.62621,
+          20.78231
+        ],
+        "coordinateSource": "https://map11.net/club/kf-skenderbeu-12906",
+        "referenceScope": "Existing or listed ground reference only; no verified tenure interval.",
+        "referenceLocator": "research/enrichment161/agent4-observations.json#observations/10"
+      }
+    },
+    {
+      "id": "e4fd214b55b5ba9c9b2a",
+      "clubName": "KS Teuta",
+      "association": "ALB",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Stadiumi Niko Dovana",
+        "source": "https://www.wikidata.org/wiki/Q3300718",
+        "listedLocation": "Durrës",
+        "coordinates": [
+          41.326111,
+          19.449889
+        ],
+        "coordinateSource": "https://www.wikidata.org/wiki/Q3300718",
+        "referenceScope": "Existing or listed ground reference only; no verified tenure interval.",
+        "referenceLocator": "research/enrichment161/agent4-observations.json#observations/11"
+      }
+    },
+    {
+      "id": "b09dff4436d4cddef7fd",
+      "clubName": "Atlètic Club d'Escaldes",
+      "association": "AND",
+      "target": "reportedGrounds",
+      "relationshipSource": "https://www.faf.ad/pnfg/NPcd/NFG_VisCalendario_Vis?CDetalle=1&NPcd_Pdf=&cod_primaria=1000120&codcompeticion=672719&codgrupo=672722&codtemporada=21#page=3",
+      "ground": {
+        "name": "Centre d'Entrenament de la FAF",
+        "source": "https://mapcarta.com/W1056556244",
+        "listedLocation": "Santa Coloma, Andorra la Vella",
+        "coordinates": [
+          42.49772,
+          1.50766
+        ],
+        "coordinateSource": "https://mapcarta.com/W1056556244",
+        "referenceScope": "FAF 2025–26 home-side fixture against UE Santa Coloma on 2025-12-21, listed at FAF 1 (A). Coordinates of shared complex, not exact pitch or permanent home.",
+        "referenceLocator": "research/enrichment161/agent4-observations.json#observations/12",
+        "referenceEdition": "2025–26",
+        "referenceDate": "2025-12-21"
+      }
+    },
+    {
+      "id": "e3f7245800a800406d8f",
+      "clubName": "CE Carroi",
+      "association": "AND",
+      "target": "reportedGrounds",
+      "relationshipSource": "https://www.faf.ad/pnfg/NPcd/NFG_VisCalendario_Vis?CDetalle=1&NPcd_Pdf=&cod_primaria=1000120&codcompeticion=672719&codgrupo=672722&codtemporada=21#page=3",
+      "ground": {
+        "name": "Centre d'Entrenament de la FAF",
+        "source": "https://mapcarta.com/W1056556244",
+        "listedLocation": "Santa Coloma, Andorra la Vella",
+        "coordinates": [
+          42.49772,
+          1.50766
+        ],
+        "coordinateSource": "https://mapcarta.com/W1056556244",
+        "referenceScope": "FAF 2025–26 home-side fixture against UE Santa Coloma on 2025-11-23, listed at FAF 1 (A). Coordinates of shared complex, not exact pitch or permanent home.",
+        "referenceLocator": "research/enrichment161/agent4-observations.json#observations/13",
+        "referenceEdition": "2025–26",
+        "referenceDate": "2025-11-23"
+      }
+    },
+    {
+      "id": "7a5fc7f0e03ada965c5d",
+      "clubName": "CF Esperança d'Andorra",
+      "association": "AND",
+      "target": "reportedGrounds",
+      "relationshipSource": "https://www.faf.ad/pnfg/NPcd/NFG_VisCalendario_Vis?CDetalle=1&NPcd_Pdf=&cod_primaria=1000120&codcompeticion=672719&codgrupo=672722&codtemporada=21#page=3",
+      "ground": {
+        "name": "Centre d'Entrenament de la FAF",
+        "source": "https://mapcarta.com/W1056556244",
+        "listedLocation": "Santa Coloma, Andorra la Vella",
+        "coordinates": [
+          42.49772,
+          1.50766
+        ],
+        "coordinateSource": "https://mapcarta.com/W1056556244",
+        "referenceScope": "FAF 2025–26 home-side fixture against FC Santa Coloma on 2026-01-18, listed at FAF 1 (A). Coordinates of shared complex, not exact pitch or permanent home.",
+        "referenceLocator": "research/enrichment161/agent4-observations.json#observations/14",
+        "referenceEdition": "2025–26",
+        "referenceDate": "2026-01-18"
+      }
+    },
+    {
+      "id": "46b68f29d3a9c055bdcd",
+      "clubName": "Casa de Portugal",
+      "association": "AND",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "CE Francesc Vila",
+        "source": "https://map11.net/club/ce-casa-de-portugal-10916",
+        "listedLocation": "La Massana",
+        "coordinates": [
+          42.55392,
+          1.50432
+        ],
+        "coordinateSource": "https://map11.net/club/ce-casa-de-portugal-10916",
+        "referenceScope": "Existing or listed ground reference only; no verified tenure interval.",
+        "referenceLocator": "research/enrichment161/agent4-observations.json#observations/15"
+      }
+    },
+    {
+      "id": "82fcd0a0802c04ed58ad",
+      "clubName": "FC Ordino",
+      "association": "AND",
+      "target": "reportedGrounds",
+      "relationshipSource": "https://www.faf.ad/pnfg/NPcd/NFG_VisCalendario_Vis?CDetalle=1&NPcd_Pdf=&cod_primaria=1000120&codcompeticion=672719&codgrupo=672722&codtemporada=21#page=3",
+      "ground": {
+        "name": "Centre d'Entrenament de la FAF",
+        "source": "https://mapcarta.com/W1056556244",
+        "listedLocation": "Santa Coloma, Andorra la Vella",
+        "coordinates": [
+          42.49772,
+          1.50766
+        ],
+        "coordinateSource": "https://mapcarta.com/W1056556244",
+        "referenceScope": "FAF 2025–26 home-side fixture against Rangers on 2026-03-07, listed at FAF 1 (A). Coordinates of shared complex, not exact pitch or permanent home.",
+        "referenceLocator": "research/enrichment161/agent4-observations.json#observations/16",
+        "referenceEdition": "2025–26",
+        "referenceDate": "2026-03-07"
+      }
+    },
+    {
+      "id": "24b61b5bd1fd4577c488",
+      "clubName": "FC Rànger's",
+      "association": "AND",
+      "target": "reportedGrounds",
+      "relationshipSource": "https://www.faf.ad/pnfg/NPcd/NFG_VisCalendario_Vis?CDetalle=1&NPcd_Pdf=&cod_primaria=1000120&codcompeticion=672719&codgrupo=672722&codtemporada=21#page=3",
+      "ground": {
+        "name": "Centre d'Entrenament de la FAF",
+        "source": "https://mapcarta.com/W1056556244",
+        "listedLocation": "Santa Coloma, Andorra la Vella",
+        "coordinates": [
+          42.49772,
+          1.50766
+        ],
+        "coordinateSource": "https://mapcarta.com/W1056556244",
+        "referenceScope": "FAF 2025–26 home-side fixture against Inter Club Escaldes on 2025-12-14, listed at FAF 1 (A). Coordinates of shared complex, not exact pitch or permanent home.",
+        "referenceLocator": "research/enrichment161/agent4-observations.json#observations/17",
+        "referenceEdition": "2025–26",
+        "referenceDate": "2025-12-14"
+      }
+    },
+    {
+      "id": "5ed7900eb9c8d2541000",
+      "clubName": "FC Santa Coloma",
+      "association": "AND",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Estadi Comunal Joan Samarra Vila",
+        "source": "https://www.andorralavella.ad/serveis/?q=estadi-comunal-joan-samarra-vila",
+        "listedLocation": "Andorra la Vella",
+        "coordinates": [
+          42.502405,
+          1.51422
+        ],
+        "coordinateSource": "https://www.andorralavella.ad/serveis/?q=estadi-comunal-joan-samarra-vila",
+        "referenceScope": "Municipality lists coordinates and capacity 850; existing club reference, not exclusive or dated tenure.",
+        "referenceLocator": "research/enrichment161/agent4-observations.json#observations/18",
+        "capacity": 850,
+        "capacitySource": "https://www.andorralavella.ad/serveis/?q=estadi-comunal-joan-samarra-vila"
+      }
+    },
+    {
+      "id": "82544556c9d4fd297149",
+      "clubName": "Inter Club d'Escaldes",
+      "association": "AND",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Estadi de la FAF",
+        "source": "https://en.wikipedia.org/wiki/Estadi_de_la_FAF",
+        "listedLocation": "Encamp",
+        "coordinates": [
+          42.5335,
+          1.5759
+        ],
+        "coordinateSource": "https://en.wikipedia.org/wiki/Estadi_de_la_FAF",
+        "referenceScope": "Shared national and league stadium opened in 2025; source names Inter as tenant; no verified interval.",
+        "referenceLocator": "research/enrichment161/agent4-observations.json#observations/19",
+        "capacity": 5108,
+        "capacitySource": "https://en.wikipedia.org/wiki/Estadi_de_la_FAF"
+      }
+    },
+    {
+      "id": "e09a989a28b788bffb55",
+      "clubName": "Penya Encarnada",
+      "association": "AND",
+      "target": "reportedGrounds",
+      "relationshipSource": "https://www.faf.ad/pnfg/NPcd/NFG_VisCalendario_Vis?CDetalle=1&NPcd_Pdf=&cod_primaria=1000120&codcompeticion=672719&codgrupo=672722&codtemporada=21#page=3",
+      "ground": {
+        "name": "Centre d'Entrenament de la FAF",
+        "source": "https://mapcarta.com/W1056556244",
+        "listedLocation": "Santa Coloma, Andorra la Vella",
+        "coordinates": [
+          42.49772,
+          1.50766
+        ],
+        "coordinateSource": "https://mapcarta.com/W1056556244",
+        "referenceScope": "FAF 2025–26 home-side fixture against Rangers on 2025-11-23, listed at FAF 1 (A). Coordinates of shared complex, not exact pitch or permanent home.",
+        "referenceLocator": "research/enrichment161/agent4-observations.json#observations/20",
+        "referenceEdition": "2025–26",
+        "referenceDate": "2025-11-23"
+      }
+    },
+    {
+      "id": "9ae3233667c8110fc0b4",
+      "clubName": "UE Santa Coloma",
+      "association": "AND",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Estadi Comunal Joan Samarra Vila",
+        "source": "https://www.andorralavella.ad/serveis/?q=estadi-comunal-joan-samarra-vila",
+        "listedLocation": "Andorra la Vella",
+        "coordinates": [
+          42.502405,
+          1.51422
+        ],
+        "coordinateSource": "https://www.andorralavella.ad/serveis/?q=estadi-comunal-joan-samarra-vila",
+        "referenceScope": "Municipality lists coordinates and capacity 850; existing club reference, not exclusive or dated tenure.",
+        "referenceLocator": "research/enrichment161/agent4-observations.json#observations/21",
+        "capacity": 850,
+        "capacitySource": "https://www.andorralavella.ad/serveis/?q=estadi-comunal-joan-samarra-vila"
+      }
+    }
+  ],
+  "holds": [
+    {
+      "id": "ccac4b59c1928df3a25a",
+      "clubName": "Flamurtari FC Vlorë",
+      "field": "crest_identity_reference",
+      "reason": "Wikipedia article exists (Flamurtari FC), but direct verified crest file URL was not fetched in this pass."
+    },
+    {
+      "id": "ccac4b59c1928df3a25a",
+      "clubName": "Flamurtari FC Vlorë",
+      "field": "capacity_variant",
+      "reason": "Wikipedia lists 9,500 seats; Wikidata lists historical 13,000."
+    },
+    {
+      "id": "9dad1869ff12fb94db3d",
+      "clubName": "KF Bylis Ballshi",
+      "field": "crest_identity_reference",
+      "reason": "Wikipedia article exists (KF Bylis), but direct verified crest file URL was not fetched in this pass."
+    },
+    {
+      "id": "9dad1869ff12fb94db3d",
+      "clubName": "KF Bylis Ballshi",
+      "field": "capacity_variant",
+      "reason": "Wikipedia lists 2,464; Wikidata lists 5,200."
+    },
+    {
+      "id": "6dd36ca173c4e618ecb4",
+      "clubName": "FC Luanda",
+      "field": "crest_identity_reference",
+      "reason": "No verified authoritative crest URL located in this pass."
+    },
+    {
+      "id": "6dd36ca173c4e618ecb4",
+      "clubName": "FC Luanda",
+      "field": "home_ground_from",
+      "reason": "Future fixture does not establish August start."
+    },
+    {
+      "id": "4d6e5b448e452523f12e",
+      "clubName": "FC Kharkiv",
+      "field": "prewar_ground_and_rename_date",
+      "reason": "Do not infer permanent OSC Metalist interval or modify identity."
+    },
+    {
+      "id": "b07bf07138f8c5fdbfcb",
+      "clubName": "KF Egnatia",
+      "field": "capacity_variant",
+      "reason": "1,200 vs 2,400 renovation plan vs 6,000 catalogue; no canonical override."
+    },
+    {
+      "id": "6ad4be3d9864c7e35a8b",
+      "clubName": "KF Laçi",
+      "field": "capacity_variant",
+      "reason": "2,271 seated vs 5,000 catalogue; no canonical override."
+    },
+    {
+      "id": "b09dff4436d4cddef7fd",
+      "clubName": "Atlètic Club d'Escaldes",
+      "field": "capacity",
+      "reason": "No independently verified capacity for exact pitch."
+    },
+    {
+      "id": "e3f7245800a800406d8f",
+      "clubName": "CE Carroi",
+      "field": "capacity",
+      "reason": "No independently verified capacity for exact pitch."
+    },
+    {
+      "id": "7a5fc7f0e03ada965c5d",
+      "clubName": "CF Esperança d'Andorra",
+      "field": "capacity",
+      "reason": "No independently verified capacity for exact pitch."
+    },
+    {
+      "id": "7a5fc7f0e03ada965c5d",
+      "clubName": "CF Esperança d'Andorra",
+      "field": "Estadi Nacional",
+      "reason": "Photo does not prove club affiliation; corrected to official FAF listed fixture venue."
+    },
+    {
+      "id": "46b68f29d3a9c055bdcd",
+      "clubName": "Casa de Portugal",
+      "field": "club_city_or_dated_location",
+      "reason": "Venue is in La Massana, but distinct club administrative parish/city was not independently confirmed from club registry."
+    },
+    {
+      "id": "46b68f29d3a9c055bdcd",
+      "clubName": "Casa de Portugal",
+      "field": "capacity",
+      "reason": "No authoritative spectator capacity figure found for CE Francesc Vila."
+    },
+    {
+      "id": "82fcd0a0802c04ed58ad",
+      "clubName": "FC Ordino",
+      "field": "capacity",
+      "reason": "No independently verified capacity for exact pitch."
+    },
+    {
+      "id": "24b61b5bd1fd4577c488",
+      "clubName": "FC Rànger's",
+      "field": "capacity",
+      "reason": "No independently verified capacity for exact pitch."
+    },
+    {
+      "id": "5ed7900eb9c8d2541000",
+      "clubName": "FC Santa Coloma",
+      "field": "capacity_variant",
+      "reason": "Municipal 850 vs prior catalogue; both references retained."
+    },
+    {
+      "id": "82544556c9d4fd297149",
+      "clubName": "Inter Club d'Escaldes",
+      "field": "capacity_variant",
+      "reason": "Wikipedia lists 5,108; Wikidata lists 5,250."
+    },
+    {
+      "id": "e09a989a28b788bffb55",
+      "clubName": "Penya Encarnada",
+      "field": "capacity",
+      "reason": "No independently verified capacity for exact pitch."
+    },
+    {
+      "id": "bce55f398ef3cd2875d0",
+      "clubName": "Sporting Escaldes",
+      "field": "club_city_or_dated_location",
+      "reason": "Venue is in La Massana; club administrative parish/city (Escaldes-Engordany vs. La Massana) not independently verified from official club registry."
+    },
+    {
+      "id": "bce55f398ef3cd2875d0",
+      "clubName": "Sporting Escaldes",
+      "field": "capacity",
+      "reason": "No authoritative spectator capacity figure found for CE Francesc Vila."
+    },
+    {
+      "id": "bce55f398ef3cd2875d0",
+      "clubName": "Sporting Escaldes",
+      "field": "ground",
+      "reason": "Casa de Portugal source does not establish Sporting use of CE Francesc Vila."
+    },
+    {
+      "id": "9ae3233667c8110fc0b4",
+      "clubName": "UE Santa Coloma",
+      "field": "capacity_variant",
+      "reason": "Municipal 850 vs prior catalogue; both references retained."
+    },
+    {
+      "id": "ccac4b59c1928df3a25a",
+      "clubName": "Flamurtari FC Vlorë",
+      "field": "stable_identity",
+      "reason": "January identityReview true; July ALB.2 alias c17e056cb695a3594c5f (KS Flamurtari) also flagged. Venue verified, attachment held pending reconciliation."
+    },
+    {
+      "id": "9dad1869ff12fb94db3d",
+      "clubName": "KF Bylis Ballshi",
+      "field": "stable_identity",
+      "reason": "January identityReview true; July ALB.2 alias a77444b8645ed45db53d (FK Bylis) also flagged. Venue verified, attachment held pending reconciliation."
+    }
+  ],
+  "regionCandidates": [
+    {
+      "id": "ccac4b59c1928df3a25a",
+      "region": "Vlorë County",
+      "status": "research-only; club region not inferred from venue"
+    },
+    {
+      "id": "9dad1869ff12fb94db3d",
+      "region": "Fier County",
+      "status": "research-only; club region not inferred from venue"
+    },
+    {
+      "id": "6dd36ca173c4e618ecb4",
+      "region": "Luanda Province",
+      "status": "research-only; club region not inferred from venue"
+    },
+    {
+      "id": "4d6e5b448e452523f12e",
+      "region": "Kharkiv Oblast",
+      "status": "research-only; club region not inferred from venue"
+    },
+    {
+      "id": "85339b2067384c306c1b",
+      "region": "Elbasan County",
+      "status": "research-only; club region not inferred from venue"
+    },
+    {
+      "id": "f78a9881e52678601f0a",
+      "region": "Tirana County",
+      "status": "research-only; club region not inferred from venue"
+    },
+    {
+      "id": "6ce2c2f186c6ccf01298",
+      "region": "Tirana County",
+      "status": "research-only; club region not inferred from venue"
+    },
+    {
+      "id": "87b83de760a9bc6adcf6",
+      "region": "Tirana County",
+      "status": "research-only; club region not inferred from venue"
+    },
+    {
+      "id": "b07bf07138f8c5fdbfcb",
+      "region": "Tirana County",
+      "status": "research-only; club region not inferred from venue"
+    },
+    {
+      "id": "6ad4be3d9864c7e35a8b",
+      "region": "Lezhë County",
+      "status": "research-only; club region not inferred from venue"
+    },
+    {
+      "id": "ae74d40bc477004d251a",
+      "region": "Tirana County",
+      "status": "research-only; club region not inferred from venue"
+    },
+    {
+      "id": "94168aec558bd8f387f2",
+      "region": "Shkodër County",
+      "status": "research-only; club region not inferred from venue"
+    },
+    {
+      "id": "be192e27ff058ff7c81c",
+      "region": "Korçë County",
+      "status": "research-only; club region not inferred from venue"
+    },
+    {
+      "id": "e4fd214b55b5ba9c9b2a",
+      "region": "Durrës County",
+      "status": "research-only; club region not inferred from venue"
+    },
+    {
+      "id": "b09dff4436d4cddef7fd",
+      "region": "Escaldes-Engordany Parish",
+      "status": "research-only; club region not inferred from venue"
+    },
+    {
+      "id": "e3f7245800a800406d8f",
+      "region": "Escaldes-Engordany Parish",
+      "status": "research-only; club region not inferred from venue"
+    },
+    {
+      "id": "7a5fc7f0e03ada965c5d",
+      "region": "Andorra la Vella Parish",
+      "status": "research-only; club region not inferred from venue"
+    },
+    {
+      "id": "82fcd0a0802c04ed58ad",
+      "region": "Ordino Parish",
+      "status": "research-only; club region not inferred from venue"
+    },
+    {
+      "id": "24b61b5bd1fd4577c488",
+      "region": "Andorra la Vella Parish",
+      "status": "research-only; club region not inferred from venue"
+    },
+    {
+      "id": "5ed7900eb9c8d2541000",
+      "region": "Andorra la Vella Parish",
+      "status": "research-only; club region not inferred from venue"
+    },
+    {
+      "id": "82544556c9d4fd297149",
+      "region": "Escaldes-Engordany Parish",
+      "status": "research-only; club region not inferred from venue"
+    },
+    {
+      "id": "e09a989a28b788bffb55",
+      "region": "Andorra la Vella Parish",
+      "status": "research-only; club region not inferred from venue"
+    },
+    {
+      "id": "9ae3233667c8110fc0b4",
+      "region": "Andorra la Vella Parish",
+      "status": "research-only; club region not inferred from venue"
+    }
+  ],
+  "scopeNote": "No exact ground intervals, identity, crest, fixture, Elo or gameplay geography changes. 134 claimed reconcilable coordinates not supplied. Region candidates require separate geography audit.",
+  "heldObservations": [
+    {
+      "id": "ccac4b59c1928df3a25a",
+      "clubName": "Flamurtari FC Vlorë",
+      "association": "ALB",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Flamurtari Stadium (Stadiumi Flamurtari)",
+        "source": "https://en.wikipedia.org/wiki/Flamurtari_Stadium",
+        "listedLocation": "Vlorë",
+        "coordinates": [
+          40.455922,
+          19.488986
+        ],
+        "coordinateSource": "https://en.wikipedia.org/wiki/Flamurtari_Stadium",
+        "referenceScope": "Existing or listed ground reference only; no verified tenure interval.",
+        "referenceLocator": "research/enrichment161/agent4-observations.json#heldObservations/0",
+        "capacity": 9500,
+        "capacitySource": "https://en.wikipedia.org/wiki/Flamurtari_Stadium"
+      },
+      "clubLocation": {
+        "location": "Vlorë",
+        "source": "https://en.wikipedia.org/wiki/Flamurtari_Stadium",
+        "referenceLocator": "research/enrichment161/agent4-observations.json#heldObservations/0/clubLocation"
+      }
+    },
+    {
+      "id": "9dad1869ff12fb94db3d",
+      "clubName": "KF Bylis Ballshi",
+      "association": "ALB",
+      "target": "regionalGrounds",
+      "ground": {
+        "name": "Adush Muça Stadium (Stadiumi Adush Muça)",
+        "source": "https://en.wikipedia.org/wiki/Adush_Mu%C3%A7a_Stadium",
+        "listedLocation": "Ballsh",
+        "coordinates": [
+          40.601944,
+          19.740833
+        ],
+        "coordinateSource": "https://en.wikipedia.org/wiki/Adush_Mu%C3%A7a_Stadium",
+        "referenceScope": "Existing or listed ground reference only; no verified tenure interval.",
+        "referenceLocator": "research/enrichment161/agent4-observations.json#heldObservations/1",
+        "capacity": 2464,
+        "capacitySource": "https://en.wikipedia.org/wiki/Adush_Mu%C3%A7a_Stadium"
+      },
+      "clubLocation": {
+        "location": "Ballsh",
+        "source": "https://en.wikipedia.org/wiki/Adush_Mu%C3%A7a_Stadium",
+        "referenceLocator": "research/enrichment161/agent4-observations.json#heldObservations/1/clubLocation"
+      }
+    }
+  ]
+}
