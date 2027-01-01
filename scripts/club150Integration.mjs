@@ -1,4 +1,4 @@
-// Exercise the actual pinned regional/continental catalogue, V9 new-save
+// Exercise the actual pinned regional/continental catalogue, V13 new-save
 // policy, shared calendar and progress in a single serialized save.
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
@@ -27,7 +27,7 @@ try{
     const progress=[]
     const next=changeCombined(opened,{type:'advance',through:'2027-06-30'},p=>progress.push(p))
     const state=next.snapshot.simulation.state
-    assert.equal(state.options.eloPolicy,'half-year-v9')
+    assert.equal(state.options.eloPolicy,'half-year-v13')
     assert.equal(state.options.geographyPolicy,'geography-v2')
     assert.equal(state.options.reservePolicy,'reserves-v2')
     assert.equal(state.options.chaos,25)
@@ -43,7 +43,7 @@ try{
     saves.validate(reopened)
     validateTimeline(reopened.national.world)
     assert.deepEqual(reopened.snapshot.simulation.state.editions,JSON.parse(JSON.stringify(state.editions)))
-    console.log(start,'PASS',packs.length,'packs,',state.editions.length,'editions,',progress.length,'progress events, V9 shared save replay')
+    console.log(start,'PASS',packs.length,'packs,',state.editions.length,'editions,',progress.length,'progress events, V13 shared save replay')
     db.close()
   }
 }finally{globalThis.fetch=old;await server.close()}

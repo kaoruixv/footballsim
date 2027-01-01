@@ -5,7 +5,7 @@ export const kinds = {groups:'Group stage', league:'Round robin', phase:'League 
 export const draws = {seeded:'Seed by Elo', ranked:'Seed by list position', qualified:'Seed by entry path', random:'Random', manual:'Manual order', pots:'Custom pots', regional:'Regional'}
 export const criteria = {gd:'Goal difference', gf:'Goals scored', won:'Wins', headPoints:'Head-to-head points',
   headAwayGoals:'Head-to-head away goals',awayWins:'Away wins',headGd:'Head-to-head difference', headGoals:'Head-to-head goals', awayGoals:'Away goals', oppPoints:'Opponent points'}
-export const limits = {teams:128, stages:12, fixtures:4096, bytes:65536, copyVersion:160}
+export const limits = {teams:128, stages:12, fixtures:4096, bytes:65536, copyVersion:256}
 export type Kind = keyof typeof kinds
 export type Entry = {id:string; entry:string; pot:number; region:string}
 export type Path = {from:string; group?:number; rank:number; through:number; skip:number; take:number}
@@ -126,9 +126,23 @@ const globalVersions=Object.fromEntries(Object.entries({...combinedVersions,...r
 const previousVersions={...combinedVersions,...registryVersions,...globalVersions}
 const geographyVersions=Object.fromEntries(Object.entries(previousVersions)
   .filter(([version])=>version.includes('-selective-v9'))
-  .map(([version,label])=>[version.replace(/^club-c45\.5(?:-real1)?/,prefix=>prefix+'-geography-v1'),label+' · Geographic groups']))
-const movementVersions=Object.fromEntries(Object.entries({...previousVersions,...geographyVersions}).filter(([version])=>version.includes('-selective-v9')).map(([version,label])=>[version+'-verified-movement-v1',label+' · Reviewed movement rules']))
-export const copyVersions={...previousVersions,...geographyVersions,...movementVersions}
+  .flatMap(([version,label])=>['geography-v1','geography-v2'].map(policy=>
+    [version.replace(/^club-c45\.5(?:-real1)?/,prefix=>prefix+'-'+policy),label+' · Geographic groups'])))
+// These combinations were pinned by 1.6.1 save creation. Keep the exact
+// engine suffix order and retain the earlier two derby policies for replay.
+const dynamicsVersions=Object.fromEntries(Object.entries(geographyVersions)
+  .filter(([version])=>version.includes('-geography-v2-')&&/-club-goals-v[56]-/.test(version))
+  .flatMap(([version,label])=>[
+    [version.replace('-geography-v2-','-geography-v2-city-derby-v1-'),label+' · City derbies v1'],
+    [version.replace('-geography-v2-','-geography-v2-city-derby-v2-'),label+' · City derbies v2'],
+    [version.replace('-geography-v2-','-survival-race-v1-geography-v2-city-derby-v2-'),label+' · City derbies v2 and survival races']
+  ]))
+const geographicalVersions={...previousVersions,...geographyVersions,...dynamicsVersions}
+const movementVersions=Object.fromEntries(Object.entries(geographicalVersions).filter(([version])=>version.includes('-selective-v9')).map(([version,label])=>[version+'-verified-movement-v1',label+' · Reviewed movement rules']))
+const knownVersions={...geographicalVersions,...movementVersions}
+const russianDrawVersions=Object.fromEntries(Object.entries(knownVersions).filter(([version])=>version.includes('-selective-v9')).map(([version,label])=>[
+  version.replace(/^club-c45\.5(?:-real1)?(?:-survival-race-v1)?/,prefix=>prefix+'-opening-field-v1'),label+' · Russian Cup opening draw']))
+export const copyVersions={...knownVersions,...russianDrawVersions}
 export type ClubCopy = {
   code:string; season:string; version:keyof typeof copyVersions; omitted:(keyof typeof omissions)[]
 }
@@ -173,7 +187,7 @@ const shape=record<Template>({
   copiedFrom:record<CopiedFrom>({
     name:label(120),version:label(limits.copyVersion),omissions:list(label(400),1,16)
   }),
-  clubCopy:record<ClubCopy>({code:key,season:label(16),version:oneOf(Object.keys(copyVersions)),
+  clubCopy:record<ClubCopy>({code:key,season:label(16),version:(v,p)=>check(typeof v==='string'&&Object.hasOwn(copyVersions,v),p+' is not a supported club rules version.'),
     omitted:list(oneOf(Object.keys(omissions)),1,Object.keys(omissions).length)}),
   version:oneOf([1]),name:label(80),seed:integer(0,0xffffffff),start:label(10),interval:integer(1,30),frequency:integer(0,10),
   teams:list(record<Entry>({id:key,entry:key,pot:size,region:label(32,true)}),2,limits.teams),

@@ -1,5 +1,6 @@
 // Run against a production build with the same Playwright setup as saveBrowser.
 import {preview} from 'vite'
+import {openGroupAFirstFixture} from './fixtureNavigation.mjs'
 import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??'playwright-core')
@@ -162,11 +163,24 @@ try{
   console.log('Reverse branch read order and navigation during reads passed')
   await button(/UEFA .*direct/).click()
   await button('Sim Matchday').click()
+  await p.locator('dialog.simulation-progress').waitFor({state:'hidden'})
   await p.getByText('Historical replay report',{exact:true}).click()
+  // Historical simulation now uses the recorded scores, so there is no
+  // discrepancy until an intentional result edit. Exercise both paths.
+  await p.getByText('Recorded checkpoints agree so far. More results are pending.',{exact:true}).waitFor()
+  await button(/All Fixtures \(/).click()
+  await openGroupAFirstFixture(p)
+  const editedScore=p.getByLabel('Home Score',{exact:true})
+  const corrected=String(Number(await editedScore.inputValue())+1)
+  await editedScore.fill(corrected)
+  await button('Save Score & Stats').click()
+  await editedScore.waitFor({state:'hidden'})
+  await p.getByText('First observed difference · Fixture',{exact:true}).waitFor()
   await button('Open compared fixture').click()
   await checkDialog('Match centre')
+  assert.equal(await editedScore.inputValue(),corrected)
   await press('Escape')
-  console.log('Replay discrepancy link passed')
+  console.log('Historical replay agreement, deliberate discrepancy and fixture link passed')
   await button('Return to Starting Page').click()
   await launch.fill('2027')
   await button('Launch 2027 Simulation').click()
