@@ -5,6 +5,7 @@ import {createServer} from 'vite'
 // or invent registrations for an unavailable feeder. Specialized routes are
 // separately exercised by the named engine regressions.
 const special=[
+ {codes:'GRE.3.1 GRE.3.2 GRE.3.3 GRE.3.4 GRE.3.5 GRE.3.6',start:'2026-01-01',test:'clubEastDepth161.mjs',reason:'Gamma Ethniki regional promotion groups and linked Super League 2 admissions (gamma.ts)'},
  {codes:'ENG.7.isthmian ENG.7.northern-premier-league ENG.7.southern-central ENG.7.southern-south ENG.8.isthmian-north ENG.8.isthmian-south-central ENG.8.isthmian-south-east ENG.8.northern-east ENG.8.northern-midlands ENG.8.northern-west ENG.8.southern-central ENG.8.southern-south',test:'clubDomesticRegional.mjs',reason:'English regional exchange uses all groups and geographical allocation'},
  {codes:'NZL.2.central NZL.2.north NZL.2.south NZL.3.canterbury NZL.3.central NZL.3.nelson NZL.3.north NZL.3.otago',test:'clubDomesticNZ.mjs',reason:'2026 championship qualification and provisional post-reform same-region exchange'},
  {codes:'RUS.3.gold RUS.3.silver RUS.4.1 RUS.4.2 RUS.4.3 RUS.4.4',test:'clubRussianPyramid.mjs',reason:'Russian phase exchange, regional licensing and summer/winter boundary'},

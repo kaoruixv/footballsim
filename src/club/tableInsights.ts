@@ -404,7 +404,10 @@ export function tableMarks(e:Edition,pack:Pack|undefined,packs:Pack[],history:Se
       if(outcomes.has(club))return
       if(native?.promoted?.includes(club)||i<n){
         const confirmed=!!native?.promoted?.includes(club)||safe&&rank.worst<=n
-        put(club,{label:'P',title:'Automatic promotion',kind:'up',provisional:!confirmed})
+        const expansionPlace=(route.expansion??0)>0&&i>=Math.max(0,n-route.expansion!)
+        put(club,{label:'P',title:expansionPlace?'Projected promotion · one-time league expansion':'Automatic promotion',kind:'up',provisional:!confirmed})
+      }else if(route.combined==='champions'){
+        if(club===(e.champion??e.table![0].club))put(club,{label:'P',title:'Champion promotion · subject to eligibility',kind:'up',provisional:true})
       }else if(route.combined){
         // Show rank-based comparisons only. Dutch period winners and champion-only
         // routes depend on the actual draw or champion, not a fixed rank cutoff.
@@ -421,6 +424,16 @@ export function tableMarks(e:Edition,pack:Pack|undefined,packs:Pack[],history:Se
       }
     })
   }
+  if(/^GRE\.3\.\d+$/.test(e.competition)&&state&&regionalPolicy(state.options.domesticPolicy)){
+    const upper=divisions.filter(g=>g.competition==='GRE.2'||g.competition.startsWith('GRE.2.'))
+    const admissions=upper.flatMap(g=>g.feederDecision?.admitted??[])
+    const playoffField=upper.flatMap(g=>Object.entries(g.phaseTables??{}).filter(([stage])=>stage.startsWith('gamma-promotion-')).flatMap(([,rows])=>rows.map(r=>r.club)))
+    for(const [i,{club}] of e.table.entries()){
+      if(admissions.includes(club))put(club,{label:'P',title:'Promoted',kind:'up'})
+      else if(!admissions.length&&(playoffField.includes(club)||!playoffField.length&&i<2))
+        put(club,{label:'Pl',title:i===1&&!playoffField.length?'Best runners-up comparison':'Promotion playoff',kind:'promotion',provisional:!playoffField.includes(club)})
+    }
+  }
   // Project fixed exchanges from the entire pyramid, even in a standings preview.
   // A shared draw contributes its winners once, not once per regional group.
   const regionalFeeders=Object.keys(rules).filter(code=>rules[code].promotion?.to===e.competition)
@@ -429,19 +442,42 @@ export function tableMarks(e:Edition,pack:Pack|undefined,packs:Pack[],history:Se
   let down=0,playouts=0
   // The sporting zone is still defined when historical lower-tier scores are
   // unavailable. Do not treat that provisional zone as a settled exchange.
-  if(regionalFeeders.length>1){
-    const routes=regionalFeeders.map(code=>rules[code].promotion!)
-    const shared=routes.filter(r=>r.combined)
+  const routes=regionalFeeders.map(code=>rules[code].promotion!)
+  const shared=routes.filter(r=>r.combined)
+  // Count the shared draw once, using the same winner/challenger quotas as
+  // regionalPlayoffs and federationDraw. Do not infer dynamic admission pools.
+  if(shared.length||routes.length>1){
     const mode=shared[0]?.combined
-    const winners=!shared.length?0:
-      (mode==='regionalTie'||mode==='groupFinal'||mode==='afcGroupRunners')&&shared.length===2?1:
-      mode==='afcSaudi'&&shared.length===2?3-routes.reduce((n,r)=>n+r.automatic,0):
-      (mode==='cross'||mode==='bestEight')&&shared.length===2?2:
-      mode==='national'&&shared.length===3?1:undefined
-    if(winners!==undefined&&shared.every(r=>r.combined===mode)&&
-      routes.every(r=>!r.challenge&&!r.challenges&&!r.includeIncumbent&&!r.expansion))
-      down=winners+routes.reduce((n,r)=>n+promotionPlaces(r),0)
+    const count=shared.length
+    const extra: [number,number]|undefined=!mode?[0,0]:
+      mode==='champions'?[count,0]:
+      mode==='regionalTie'&&count===2||mode==='groupFinal'&&count===2||mode==='afcGroupRunners'&&count===2?[1,0]:
+      mode==='afcSaudi'&&count===2?[3-routes.reduce((n,r)=>n+r.automatic,0),0]:
+      (mode==='cross'||mode==='bestEight')&&count===2||mode==='swiss'&&count===3||mode==='hungary'&&count===4||mode==='latvia'&&count===2?[2,0]:
+      mode==='national'&&count===3?[1,0]:
+      mode==='bulgaria'&&count===4?[1,1]:
+      (mode==='runners'||mode==='estonia')&&count===2||mode==='scotland'&&(count===2||count===3)?[0,1]:
+      mode==='poland'&&count===4?[0,2]:
+      mode==='portugal'&&count===2?[2,1]:undefined
+    if(extra&&shared.every(r=>r.combined===mode)){
+      down=extra[0]+routes.reduce((n,r)=>n+promotionPlaces(r)-(r.expansion??0),0)
+      playouts=extra[1]+routes.reduce((n,r)=>n+(r.challenges??Number(!!(r.challenge||r.includeIncumbent))),0)
+    }
   }
+  const playout=rules[e.competition]?.playout
+  if(playout&&e.table.length>playout.bottom){
+    const cut=e.table.length-playout.bottom
+    const noTie=native?.complete&&!e.fixtures.some(f=>f.stage==='playout')&&e.table[cut-1].points-e.table[cut].points>playout.gap
+    down=playout.bottom-Number(!noTie);playouts=noTie?0:2
+  }
+  // Sporting zones can exist even when the deeper playable field or licence
+  // decisions are unavailable. These are provisional, never invented exchanges.
+  if(e.competition==='CRO.3'){down=2;playouts=1}
+  if(/^GRE\.2(?:\.[ab])?$/.test(e.competition)&&regionalPolicy(state?.options.domesticPolicy)){down=4;playouts=0}
+  if(/^ESP\.3\./.test(e.competition)){down=5;playouts=0}
+  if(/^ITA\.3\./.test(e.competition)){down=1;playouts=4}
+  if(/^ALB\.3\./.test(e.competition)){down=1;playouts=1}
+  if(/^ENG\.[67]\./.test(e.competition)){down=4;playouts=0}
   // Oberliga admissions before the transition assume a balanced regional
   // exchange. Actual incoming clubs can move the cutoff (see oberliga.ts).
   if(regionalliga.includes(e.competition)&&!regulation?.feederEntrants&&
@@ -455,18 +491,20 @@ export function tableMarks(e:Edition,pack:Pack|undefined,packs:Pack[],history:Se
       down=e.table.length-transitionQuotas[regionalliga.indexOf(e.competition)]-promoted
     }else if(e.table.length===20)down=4
   }
-  if(down>0&&down+playouts<e.table.length&&!settled('relegation')){
+  if(down+playouts>0&&down>=0&&down+playouts<e.table.length&&!settled('relegation')&&!native?.feederDecision){
     const ties=e.fixtures.filter(f=>f.stage?.startsWith('oberliga-bayern-'))
     const participants=new Set(ties.flatMap(f=>[f.home,f.away]))
     const cut=ties.length?e.table.reduce((last,r,i)=>participants.has(r.club)?i+1:last,0)||e.table.length:e.table.length-down
     e.table.forEach(({club},i)=>{
       if(outcomes.has(club)||marks.get(club)?.some(m=>m.kind==='up'))return
       if(!ties.length&&i>=cut-playouts&&i<cut)
-        put(club,{label:'Pl',title:'Relegation playoff',kind:'survival',provisional:!ties.length})
-      else if(i>=cut)put(club,{label:'R',title:downTitle,kind:'down',provisional:true})
+        put(club,{label:'Pl',title:e.competition==='CRO.3'?'Relegation playoff · regional eligibility pending':'Relegation playoff',kind:'survival',provisional:!ties.length})
+      else if(i>=cut)put(club,{label:'R',title:e.competition==='CRO.3'
+        ?i===cut?'Projected relegation · conditional reprieve possible':'Projected direct relegation · regional admissions unavailable'
+        :downTitle,kind:'down',provisional:true})
     })
   }
-  if(regionalFeeders.length===1){
+  if(regionalFeeders.length===1&&!shared.length&&!native?.feederDecision&&!playout){
     const feeder=regionalFeeders[0],r=rules[feeder].promotion!
     if(r.koreanExpansion&&!divisions.some(g=>g.competition===feeder&&g.deferred)){
       const military=e.table.find(row=>e.clubs[row.club]?.name==='Gimcheon Sangmu')?.club
@@ -490,6 +528,19 @@ export function tableMarks(e:Edition,pack:Pack|undefined,packs:Pack[],history:Se
           put(club,{label:'Pl',title:'Relegation playoff',kind:'survival',provisional:!(safe&&rank&&rank.best>cut-challenges&&rank.worst<=cut)})
       })
     }
+  }
+  if(e.competition==='ROU.2'&&auditedPolicy(state?.options.domesticPolicy)&&e.splits?.length===3&&!settled('relegation')&&!native?.feederDecision){
+    for(const group of e.splits.slice(1)){
+      const rows=e.table.filter(r=>group.includes(r.club))
+      for(const [i,row] of rows.slice(-3).entries())if(!outcomes.has(row.club))
+        put(row.club,{label:i?'R':'Pl',title:i?'Projected relegation':'Relegation playoff',kind:i?'down':'survival',provisional:true})
+    }
+  }
+  if(!settled('relegation')&&native?.feederDecision){
+    for(const club of native.feederDecision.relegated)if(!outcomes.has(club))
+      put(club,{label:'R',title:'Projected relegation · feeder admission pending',kind:'down',provisional:true})
+    const club=native.feederDecision.playoffClub
+    if(club&&!outcomes.has(club))put(club,{label:'Pl',title:'Relegation playoff',kind:'survival',provisional:true})
   }
   // South American feeder pools use aggregate and historical average-point
   // rules rather than generic promotion numbers. Keep projected status

@@ -26,7 +26,7 @@ try{
    const load=async code=>JSON.parse(await readFile('club-data/c0-18/'+start+'/core/'+code+'.json','utf8'))
    const packs=await Promise.all(['GER.3','GER.4.nord','GER.4.nordost','GER.4.sudwest','GER.4.west','GER.4.bayern','GER.2'].map(load))
    const state={start,packs,editions:[],settings:{},options:{domesticVersion:7,domesticPolicy:'selective-v9'}}
-   for(const [p,count,playoffs] of [[packs[0],4,0],[packs[5],2,2],[packs[6],2,1],[await load('ITA.2'),4,0],[await load('ESP.2'),4,0],[await load('ENG.5'),4,0]]){
+   for(const [p,count,playoffs] of [[packs[0],4,0],[packs[5],2,2],[packs[6],2,1],[await load('ITA.2'),3,2],[await load('ESP.2'),4,0],[await load('ENG.5'),4,0]]){
      const view=preview(p,{})
      view.table??=Object.keys(p.clubs).map((club,i)=>({...e.table[0],club,rank:i+1,played:0,points:0}))
      const zones=(v,st)=>[...tableMarks(v,p,packs,[],st)].flatMap(([id,ms])=>ms.filter(m=>['down','survival'].includes(m.kind)).map(m=>[view.table.findIndex(r=>r.club===id)+1,m.label,!!m.provisional])).sort((a,b)=>a[0]-b[0])
@@ -41,6 +41,38 @@ try{
      assert.deepEqual(zones(view),expected,'preview '+p.competition)
      assert.deepEqual(zones(view,{...state,packs:[p]}),expected,'unloaded lower-tier standings '+p.competition)
      assert.deepEqual(zones({...view,movements:[{club:view.table[3].club,kind:'relegation',target:'lower'}]},state),[[4,'R',false]])
+   }
+ }
+ // Regression: shared regional draws and Croatia's expansion distinguish
+ // automatic sporting places from survival playoffs and actual movement.
+ {
+   const start='2026-01-01'
+   const options={domesticVersion:7,domesticPolicy:'selective-v9'}
+   const load=async code=>JSON.parse(await readFile('club-data/c0-18/'+start+'/core/'+code+'.json','utf8'))
+   const make=async(code,season)=>{const p=await load(code),v=preview(p,{});v.season=season??v.season;
+     v.table??=Object.keys(p.clubs).map((club,i)=>({...e.table[0],club,rank:i+1,played:0,points:0}))
+     return [p,v]
+   }
+   const zone=(p,v,kind)=>{const marks=tableMarks(v,p,[p],[],{start,options,packs:[p],editions:[],settings:{}});return v.table.flatMap((r,i)=>marks.get(r.club)?.some(m=>m.kind===kind)?[i+1]:[])}
+   for(const [code,season,down,playoffs] of [
+     ['CRO.3','2025-26',2,1],['CRO.2','2025-26',1,0],
+     ['HUN.2','2025-26',2,0],['POL.3','2025-26',4,2],
+     ['NOR.2','2026',2,1],['SCO.4','2025-26',0,1]
+   ]){
+     const [p,v]=await make(code,season)
+     assert.deepEqual(zone(p,v,'down'),Array.from({length:down},(_,i)=>v.table.length-down+i+1),code+' down')
+     assert.deepEqual(zone(p,v,'survival'),Array.from({length:playoffs},(_,i)=>v.table.length-down-playoffs+i+1),code+' playoff')
+   }
+   const [p,v]=await make('CRO.3','2025-26'),upper=await load('CRO.2')
+   const marks=tableMarks(v,p,[p,upper],[],{start,options,packs:[p,upper],editions:[],settings:{}})
+   assert.equal(v.table.filter(r=>marks.get(r.club)?.some(m=>m.kind==='up')).length,5)
+   assert.equal(v.table.filter(r=>marks.get(r.club)?.some(m=>m.title.includes('one-time league expansion'))).length,4)
+   const [champ,table]=await make('ENG.2','2025-26')
+   const top=await load('ENG.1')
+   for(const [season,n] of [['2025-26',4],['2026-27',6]]){
+     table.season=season
+     const m=tableMarks(table,champ,[top,champ],[],{start,options,packs:[top,champ],editions:[],settings:{}})
+     assert.deepEqual(table.table.flatMap((r,i)=>m.get(r.club)?.some(m=>m.kind==='promotion')?[i+1]:[]),Array.from({length:n},(_,i)=>i+3))
    }
  }
  const {openingPacks}=await server.ssrLoadModule('/src/club/opening.ts')
@@ -177,6 +209,18 @@ try{
  // tables from serialized state. Neither the losers nor stale winners keep Pl.
  const pair=[pack,lowerPack]
  const startState=create(pair,42,{'ENG.1':'background','ENG.2':'background'},{domesticPolicy:'selective-v1'})
+ const julyOpening='2026-07-01'
+ const julyPair=await Promise.all(['ENG.1','ENG.2'].map(code=>readFile('club-data/c0-18/'+julyOpening+'/core/'+code+'.json','utf8').then(JSON.parse)))
+ const sixStart=create(julyPair,42,{'ENG.1':'background','ENG.2':'background'},{domesticVersion:7,domesticPolicy:'selective-v9'})
+ const sixEnd=apply(sixStart,{type:'advance',through:'2027-06-30'})
+ const six=sixEnd.editions.find(g=>g.competition==='ENG.2'&&g.season==='2026-27')
+ const stages=name=>six.fixtures.filter(f=>f.stage===name)
+ const rank=id=>six.table.find(r=>r.club===id).rank
+ assert.deepEqual(stages('eliminator').map(f=>[rank(f.home),rank(f.away)]),[[5,8],[6,7]])
+ assert.equal(stages('promotion-SF').length,4)
+ assert.equal(stages('promotion-final').length,1)
+ assert(stages('promotion-final')[0].neutral)
+ assert.equal(six.movements.filter(m=>m.kind==='promotion').length,3)
  const season=current(startState,'ENG.2').season
  const done=apply(startState,{type:'advance',through:'2026-06-30'})
  const edition=s=>s.editions.find(g=>g.competition==='ENG.2'&&g.season===season)
