@@ -32,7 +32,7 @@ export function settleRatings(state:State):RatingSettlement[] {
   // Source packs/edition clubs must remain immutable. Synthetic access-list
   // entrants use their model estimate just like other unrated clubs.
   const v2=usesCalibratedElo(state.options.eloPolicy)
-  const v10=state.options.eloPolicy==='half-year-v10'
+  const v10=state.options.eloPolicy==='half-year-v10'||state.options.eloPolicy==='half-year-v11'
   const origin=v10?calendarOrigin(state.start,state.options):state.start
   // Before the first boundary there are no games eligible to settle.
   if(state.date<nextRatingBoundary(origin))return v2?[openingRatingSettlement(state)]:[]
@@ -137,7 +137,7 @@ export function settleRatings(state:State):RatingSettlement[] {
       }
       // Only a directly selected January 2027 historical opening uses the global
       // snapshot. Other timelines settle their own simulated or edited outcomes.
-      if(v10&&date==='2027-01-01'&&state.options.historicalCutoff===date)after=snapshotRating(id,date)??after
+      if(v10&&date==='2027-01-01'&&state.options.historicalCutoff===date)after=snapshotRating(id,date,state.options.eloPolicy)??after
       after=round(after)
       changes[id]={before,after,played}
       current.set(id,after)

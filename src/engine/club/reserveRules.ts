@@ -25,7 +25,7 @@ export function reserveSeason(association:string,season:string) {
     compulsory:dated&&(['ESP','ITA','LVA','BUL'].includes(association)||association==='AUT'&&year>=2026),
   }
 }
-export const reserveRulesEnabled=(options:Options)=>options.eloPolicy==='half-year-v6'||options.eloPolicy==='half-year-v7'||(options.eloPolicy==='half-year-v8'||(options.eloPolicy==='half-year-v9'||options.eloPolicy==='half-year-v10'))
+export const reserveRulesEnabled=(options:Options)=>options.eloPolicy==='half-year-v6'||options.eloPolicy==='half-year-v7'||(options.eloPolicy==='half-year-v8'||(options.eloPolicy==='half-year-v9'||options.eloPolicy==='half-year-v10'||options.eloPolicy==='half-year-v11'))
 const brand:Record<string,string> = {
   'KF Vllaznia Shkodër B':'KF Vllaznia','FC Dinamo City Tiranë B':'FC Dinamo City',
   'Ararat-2 (Yerevan)':'FC Ararat Yerevan','Pyunik Academy (Yerevan)':'FC Pyunik',

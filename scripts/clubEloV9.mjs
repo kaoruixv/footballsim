@@ -15,7 +15,7 @@ try{
  const groups=[['FRA.1','Paris Saint-Germain',14],['ITA.1','FC Internazionale Milano',16],['DEN.1','FC København',17],['TUR.1','Fenerbahçe İstanbul',18],['HUN.1','Ferencvárosi TC',17],['AUT.1','TSV Hartberg',16],['ENG.2','Lincoln City FC',26],['ENG.2','Middlesbrough FC',26]]
  const load=(code,date=start)=>validatePack(JSON.parse(readFileSync('club-data/c0-18/'+date+'/core/'+code+'.json')),date,code)
  const ratings=JSON.parse(readFileSync('src/engine/club/eloRatingsV8.json'))
- assert.equal(saves.currentEloPolicy,'half-year-v10')
+ assert.equal(saves.currentEloPolicy,'half-year-v11')
  for(const id of Object.keys(ratings))for(const date of ['2026-01-01',start])
    assert.equal(calibratedRating(id,date,next),calibratedRating(id,date,old))
  assert.equal(performanceSwing(1,'club',start,90,100,true),15)

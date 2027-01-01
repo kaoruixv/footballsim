@@ -31,8 +31,8 @@ export function create(name:string, start:Start, packs:Pack[], settings:Settings
     settings:{...settings}, snapshot:{packs,edits:{}}, ...(compactReports&&playableClubSave({eloPolicy})?{compactReports:true as const}:{}), ...(eloPolicy?{eloPolicy}:{}), ...(russiaAccess?{russiaAccess}:{}), ...(qualificationPolicy?{qualificationPolicy}:{}),
     // Pin once at creation. Branch, begin, restore and replay never infer a model.
     ...(!eloPolicy||playableClubSave({eloPolicy})?{domesticPolicy:'selective-v9' as const}:{}),
-    ...((eloPolicy===currentEloPolicy||eloPolicy==='half-year-v9')?{geographyPolicy:'geography-v1' as const,movementPolicy:'verified-movement-v1' as const}:{}),
-    ...((eloPolicy===currentEloPolicy||eloPolicy==='half-year-v9'||eloPolicy==='half-year-v8')?{reservePolicy:'reserves-v2' as const}:{}),
+    ...((eloPolicy===currentEloPolicy||eloPolicy==='half-year-v10'||eloPolicy==='half-year-v9')?{geographyPolicy:'geography-v1' as const,movementPolicy:'verified-movement-v1' as const}:{}),
+    ...((eloPolicy===currentEloPolicy||eloPolicy==='half-year-v10'||eloPolicy==='half-year-v9'||eloPolicy==='half-year-v8')?{reservePolicy:'reserves-v2' as const}:{}),
     ...(playableClubSave({eloPolicy})?{scoringPolicy:experimental?experimentalScoringPolicy:currentScoringPolicy}:{})};
   validate(timeline);
   return timeline;
@@ -55,14 +55,14 @@ export function validate(t:Timeline) {
     'Unsupported club save or database version.');
   check(t.id && t.name.trim() && t.name.length<=64 && Number.isInteger(t.seed) && t.seed>=0 && t.seed<=0xffffffff
     && Number.isSafeInteger(t.revision) && t.revision>=0 && validDate(t.date) && t.date>=firstStartDate);
-  check(t.eloPolicy===undefined||['half-year-v1','half-year-v2','half-year-v3','half-year-v4','half-year-v5','half-year-v6','half-year-v7','half-year-v8','half-year-v9','half-year-v10'].includes(t.eloPolicy),'Unsupported club Elo policy.');
+  check(t.eloPolicy===undefined||['half-year-v1','half-year-v2','half-year-v3','half-year-v4','half-year-v5','half-year-v6','half-year-v7','half-year-v8','half-year-v9','half-year-v10','half-year-v11'].includes(t.eloPolicy),'Unsupported club Elo policy.');
   check(t.compactReports===undefined||t.compactReports===true&&usesMatchDynamics(t.scoringPolicy),'Invalid lightweight policy');
   check(t.scoringPolicy===undefined||supportedScoringPolicy(t.scoringPolicy),'Unsupported club scoring policy.');
   check(t.domesticPolicy===undefined||t.domesticPolicy==='selective-v9','Unsupported domestic save policy.');
   check(t.movementPolicy===undefined||t.movementPolicy==='verified-movement-v1'&&t.domesticPolicy==='selective-v9','Invalid movement policy');
   check(t.geographyPolicy===undefined||t.geographyPolicy==='geography-v1'&&t.domesticPolicy==='selective-v9','Invalid geography policy');
   check(t.reservePolicy===undefined||['reserves-v1','reserves-v2'].includes(t.reservePolicy)&&t.domesticPolicy==='selective-v9'&&
-    (t.eloPolicy==='half-year-v8'||t.eloPolicy==='half-year-v9'||t.eloPolicy==='half-year-v10')&&t.database===databaseVersion,'Unsupported club reserve policy.');
+    (t.eloPolicy==='half-year-v8'||t.eloPolicy==='half-year-v9'||t.eloPolicy==='half-year-v10'||t.eloPolicy==='half-year-v11')&&t.database===databaseVersion,'Unsupported club reserve policy.');
   check(t.russiaAccess===undefined||t.russiaAccess==='from-2027-v1'&&t.domesticPolicy==='selective-v9'&&['UEFA.cl','UEFA.el','UEFA.co'].every(c=>t.settings[c]),'Invalid Russia access setting');
   check(t.qualificationPolicy===undefined||(t.qualificationPolicy==='annex-v1'||t.qualificationPolicy==='annex-v2'||t.qualificationPolicy==='annex-v3')&&['UEFA.cl','UEFA.el','UEFA.co'].every(c=>t.settings[c]),'Invalid qualification save policy');
   const {packs,edits,simulation} = t.snapshot;
@@ -294,8 +294,8 @@ async function read<T>(store:string, query:(s:IDBObjectStore)=>IDBRequest<T>):Pr
 export async function list() {
   return (await read<Summary[]>('list',s=>s.getAll())).sort((a,b)=>b.saved-a.saved);
 }
-export const currentEloPolicy='half-year-v10' as const;
-export const playableClubSave=(t:Pick<Summary,'eloPolicy'>)=>t.eloPolicy===currentEloPolicy||t.eloPolicy==='half-year-v9'||t.eloPolicy==='half-year-v8'||t.eloPolicy==='half-year-v6'||t.eloPolicy==='half-year-v7';
+export const currentEloPolicy='half-year-v11' as const;
+export const playableClubSave=(t:Pick<Summary,'eloPolicy'>)=>t.eloPolicy===currentEloPolicy||t.eloPolicy==='half-year-v10'||t.eloPolicy==='half-year-v9'||t.eloPolicy==='half-year-v8'||t.eloPolicy==='half-year-v6'||t.eloPolicy==='half-year-v7';
 export async function readClubBackup(id:string) {
   const t=await read<Timeline>('timelines',s=>s.get(id));
   check(t,'Club save unavailable. Reopen the timeline list.');
