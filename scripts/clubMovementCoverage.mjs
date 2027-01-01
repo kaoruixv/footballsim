@@ -10,6 +10,7 @@ const special=[
  {codes:'NZL.2.central NZL.2.north NZL.2.south NZL.3.canterbury NZL.3.central NZL.3.nelson NZL.3.north NZL.3.otago',test:'clubDomesticNZ.mjs',reason:'2026 championship qualification and provisional post-reform same-region exchange'},
  {codes:'RUS.3.gold RUS.3.silver RUS.4.1 RUS.4.2 RUS.4.3 RUS.4.4',test:'clubRussianPyramid.mjs',reason:'Russian phase exchange, regional licensing and summer/winter boundary'},
  {codes:'CHN.3 JPN.4 KOR.3 KOR.4',test:'clubDomesticAfc.mjs',reason:'Specialized AFC reserve, licence, admission and feeder pathway'},
+ {codes:'GRE.3.1 GRE.3.2 GRE.3.3 GRE.3.4 GRE.3.5 GRE.3.6',start:'2026-01-01',test:'clubGamma.mjs',reason:'Greek Gamma Ethniki six-group exchange uses gammaExchange in gamma.ts'},
 ]
 const russianCandidates='RUS.5.central-1 RUS.5.central-2 RUS.5.moscow RUS.5.moscow-region RUS.5.north-west RUS.5.petersburg RUS.5.south RUS.5.volga'
 const russianApplications='RUS.5.golden-ring RUS.5.siberia RUS.5.ural-west-siberia'

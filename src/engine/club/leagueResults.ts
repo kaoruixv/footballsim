@@ -1,9 +1,11 @@
 import additional from './extraLeagueScoresV3.json'
+import additionalV4 from './extraLeagueScoresV4.json'
 import splitScores from './splitLeagueScoresV3.json'
 import {europeanCupResultCount} from './europeanCupHistory'
 import otherScores from './extraLeagueScores.json'
 import {europeanResultCount} from './europeResults'
 import openScores from './publicLeagueScores.json'
+import openScoresV4 from './publicLeagueScoresV4.json'
 import seasonScores from './startResults.json'
 import summerScores from './calendarResults.json'
 
@@ -11,11 +13,17 @@ import summerScores from './calendarResults.json'
 // The normal production build is shareable. Development and explicit local
 // builds use the wider private ledger. The save pins its choice at creation.
 export const privateCoverage=!import.meta.env.PROD||import.meta.env.MODE==='private'
-export const newResultPolicy=privateCoverage?'europe-v3':'europe-open-v3'
+export const newResultPolicy=privateCoverage?'europe-v4':'europe-open-v4'
 type ScoreRow = (string|number)[]
 const results:Record<string,ScoreRow[]>={...seasonScores,...summerScores}
 
 const open:Record<string,ScoreRow[]>={...openScores,...summerScores}
+const openV4:Record<string,ScoreRow[]>={...open}
+for(const [key,rows] of Object.entries(openScoresV4)){
+  const prior=openV4[key]??[]
+  const seen=new Set(prior.map(row=>row[1]+'/'+row[2]))
+  openV4[key]=[...prior,...rows.filter(row=>!seen.has(row[1]+'/'+row[2]))].sort(([a],[b])=>a<b?-1:a>b?1:0)
+}
 const extended:Record<string,ScoreRow[]>={...open,...results}
 for(const [key,rows] of Object.entries(otherScores)){
   // Calendar-year archives and the later season feed can share a season.
@@ -37,15 +45,27 @@ for(const [key,rows] of Object.entries(additional)){
   const all=[...previous,...rows]
   current[key]=all.sort(([a],[b])=>a<b?-1:a>b?1:0)
 }
+const currentV4:Record<string,ScoreRow[]>={...current}
+for(const [key,rows] of Object.entries(additionalV4)){
+  const prior=currentV4[key]??[]
+  const seen=new Set(prior.map(row=>row[1]+'/'+row[2]))
+  currentV4[key]=[...prior,...rows.filter(row=>!seen.has(row[1]+'/'+row[2]))].sort(([a],[b])=>a<b?-1:a>b?1:0)
+}
 
 export function splitResults(code:string,season:string,policy?:string){
   const archive:Record<string,ScoreRow[]>=splitScores
-  return policy==='europe-v3'?archive[code+'/'+season]??[]:[]
+  return policy==='europe-v3'||policy==='europe-v4'?archive[code+'/'+season]??[]:[]
 }
 
 export function leagueResults(code:string,season:string,policy:string=newResultPolicy){
   const key=code+'/'+season
-  const archive=policy==='results-2026-v1'?results:policy.startsWith('europe-open-')?open:policy==='europe-v3'?current:extended
+  const archive=
+    policy==='results-2026-v1'?results:
+    policy==='europe-open-v4'?openV4:
+    policy.startsWith('europe-open-')?open:
+    policy==='europe-v4'?currentV4:
+    policy==='europe-v3'?current:
+    extended
   return archive[key]??[]
 }
 

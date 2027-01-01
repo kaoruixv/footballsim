@@ -15,10 +15,17 @@ try {
   const cutoff = '2026-12-31'
   const loadPack = code => JSON.parse(readFileSync(`club-data/c0-18/${start}/core/${code}.json`, 'utf8'))
 
-  // 1. Premier League 2026-12-31 start under both europe-open-v3 (60 verified) and europe-v3 (170 verified)
-  for (const policy of ['europe-open-v3', 'europe-v3']) {
+  // 1. Premier League 2026-12-31 start under immutable v3 (60 / 170) and backfilled v4 (180 / 180)
+  const eng1Expected = {
+    'europe-open-v3': 60,
+    'europe-v3': 170,
+    'europe-open-v4': 180,
+    'europe-v4': 180,
+  }
+  for (const policy of ['europe-open-v3', 'europe-v3', 'europe-open-v4', 'europe-v4']) {
     const pack = loadPack('ENG.1')
     const verifiedRows = leagueResults('ENG.1', '2026-27', policy).filter(r => r[0] >= start && r[0] < cutoff)
+    assert.equal(verifiedRows.length, eng1Expected[policy], `${policy}: expected ${eng1Expected[policy]} verified ENG.1 rows`)
     const options = {
       domesticVersion: 7,
       domesticPolicy: 'selective-v9',
@@ -58,6 +65,8 @@ try {
     if (policy === 'europe-open-v3') {
       assert(simulatedPre.length >= 90, `europe-open-v3: expected >= 90 deterministic gap matches, got ${simulatedPre.length}`)
       assert(simulatedPre.every(f => f.gapFallback === true), 'europe-open-v3: simulated gap matches must carry gapFallback=true')
+    } else if (policy === 'europe-open-v4' || policy === 'europe-v4') {
+      assert.equal(simulatedPre.length, 0, `${policy}: expected 0 simulated gap matches for ENG.1 through 2026-12-30, got ${simulatedPre.length}`)
     }
 
     // Zero future-data leakage: no fixture on/after 2026-12-31 is scored
@@ -89,10 +98,20 @@ try {
     console.log(`PASS ENG.1 ${policy}: verified=${historical.length}, simulatedGap=${simulatedPre.length}, future=${future.length}, rollover=2027-28`)
   }
 
-  // 2. Audit all other open-archive 2026-27 leagues + CZE.1 + unverified AUT.1
-  const auditCodes = ['ENG.2', 'ESP.1', 'FRA.1', 'GER.1', 'ITA.1', 'NED.1', 'POR.1', 'CZE.1', 'AUT.1']
-  for (const code of auditCodes) {
-    const policy = code === 'CZE.1' ? 'europe-v3' : 'europe-open-v3'
+  // 2. Audit all backfilled 2026-27 leagues under europe-open-v4 + unverified AUT.1 fallback
+  const expectedOpenV4 = {
+    'ENG.2': 288,
+    'ESP.1': 172,
+    'FRA.1': 126,
+    'GER.1': 126,
+    'ITA.1': 160,
+    'NED.1': 151,
+    'POR.1': 141,
+    'CZE.1': 142,
+    'AUT.1': 0,
+  }
+  for (const [code, minVerified] of Object.entries(expectedOpenV4)) {
+    const policy = 'europe-open-v4'
     const pack = loadPack(code)
     const options = {
       domesticVersion: 7,
@@ -109,12 +128,19 @@ try {
     assert(e, `Missing ${code}`)
     const pre = e.fixtures.filter(f => f.date < cutoff)
     const post = e.fixtures.filter(f => f.date >= cutoff)
+    const hist = pre.filter(f => f.source === 'historical')
+    const simGap = pre.filter(f => f.source === 'simulated')
+    assert.equal(hist.length, minVerified, `${code} (${policy}): expected ${minVerified} verified matches, got ${hist.length}`)
+    assert(simGap.every(f => f.gapFallback === true), `${code}: simulated gap matches must carry gapFallback=true`)
+    const pairs = new Set(e.fixtures.filter(f => f.stage === 'league').map(f => `${f.home}/${f.away}`))
+    const leagueFixtures = e.fixtures.filter(f => f.stage === 'league')
+    assert.equal(pairs.size, leagueFixtures.length, `${code}: duplicate league pairings detected`)
     assert(pre.length > 0 && pre.every(f => !!f.score), `${code}: expected played fixtures before 2026-12-31`)
     assert(post.length > 0 && post.every(f => !f.score && f.source === 'scheduled'), `${code}: future leakage`)
     assert(!e.fixtures.some(f => f.historicalUnknown), `${code}: unexpected historicalUnknown under gapFillPolicy`)
     const totalPlayed = e.table.reduce((sum, r) => sum + r.played, 0)
     assert.equal(totalPlayed, pre.length * 2, `${code}: standings played mismatch`)
-    console.log(`PASS ${code} (${policy}): pre=${pre.length} (hist=${pre.filter(f=>f.source==='historical').length}, simGap=${pre.filter(f=>f.source==='simulated').length}), post=${post.length}`)
+    console.log(`PASS ${code} (${policy}): pre=${pre.length} (hist=${hist.length}, simGap=${simGap.length}), post=${post.length}`)
   }
 } finally {
   await server.close()

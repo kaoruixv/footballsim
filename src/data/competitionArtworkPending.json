@@ -1,5 +1,4 @@
 {
-  "AUS.Cup": "cup",
   "AFC.challenge": "cup",
   "AFC.elite": "cup",
   "AFC.two": "cup",
@@ -17,6 +16,7 @@
   "ARG.Cup": "cup",
   "ARG.SuperCup": "cup",
   "ARG.Trophy": "cup",
+  "AUS.Cup": "cup",
   "BIH.Supercup": "cup",
   "BLR.Supercup": "cup",
   "BOL.Cup": "cup",
@@ -109,6 +109,8 @@
   "RUS.5.volga": "league",
   "SGP.Cup": "cup",
   "SGP.Supercup": "cup",
+  "SRB.3.srpska-liga-istok": "league",
+  "SRB.3.srpska-liga-zapad": "league",
   "TAN.2": "league",
   "TAN.Cup": "cup",
   "TAN.Supercup": "cup",

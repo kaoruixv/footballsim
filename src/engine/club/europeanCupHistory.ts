@@ -11,7 +11,7 @@ const draws = new Map<string,Round[]>()
 const fixtures = new Map<string,Game>()
 type Policy=Options['resultPolicy']
 function expanded(policy:Policy){
-  return policy==='europe-v3'||policy==='europe-open-v3'
+  return policy==='europe-v3'||policy==='europe-open-v3'||policy==='europe-v4'||policy==='europe-open-v4'
 }
 
 // Source rows are an immutable factual ledger. Match lookup must include the

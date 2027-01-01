@@ -96,10 +96,10 @@ for(const start of ['2026-01-01','2026-07-01']){
 // Profile-only assets are intentionally independent of versioned simulation packs.
 checkProfileAssets(dir);
 const assets=readdirSync(join(dir,'assets'));
-const privateLeagueRows=['startResults','extraLeagueScores','extraLeagueScoresV3','splitLeagueScoresV3'].flatMap(name=>
+const privateLeagueRows=['startResults','extraLeagueScores','extraLeagueScoresV3','extraLeagueScoresV4','splitLeagueScoresV3'].flatMap(name=>
   Object.values(JSON.parse(readFileSync('src/engine/club/'+name+'.json','utf8'))).flat())
 const leagueMarker=([day,home,away,hg,ag])=>[day,home,away,hg,ag].join(',')
-const openLeagueRows=new Set(['publicLeagueScores','calendarResults'].flatMap(name=>
+const openLeagueRows=new Set(['publicLeagueScores','publicLeagueScoresV4','calendarResults'].flatMap(name=>
   Object.values(JSON.parse(readFileSync('src/engine/club/'+name+'.json','utf8'))).flat().map(leagueMarker)))
 // Look for private-only results in main and worker chunks. Rollup can quote
 // JSON keys differently or use single-quoted strings.
