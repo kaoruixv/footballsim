@@ -1,5 +1,11 @@
 # Current project status (short handoff)
 
+## 1.6.1 audited Elo performance revisions · 2027-01-01
+
+- Payload `438feea5` on `codex/161-all-integrated`: owner CSV accessible and audited (4,055 cells), V13 integrates 1,312 changes across 720 clubs/22 associations (345/475/268/224); 2,743 held. Additional conservative holds: 5 membership, 12 temporal, 108 cohort balance. No new IDs, missing-cell imputation, protected ratings, saved Elo policies or simulation-model changes. [Source and row-audit handoff](research/elo161/v13-handoff.md).
+- PASS byte-identical rebuild, 16 affected regression checks including V13/V12/V11/V10/legacy hashes, dated-observation priority, reserve/feature/start-date/replay/scoring/fixture/historical checks, QA infrastructure and both-anchor V13 progression to July 2028; production build and public package PASS. Logs `/tmp/fs161-v13-qa/`.
+- Full exact payload [receipt](../qa-club-elo-table/browser-tf4u9P/receipt.json): build PASS, localhost `qa-ports` environment failure (1/167 pass, 165 unchecked). Run full QA from Mac terminal on final clean candidate before deployment. Phase3 offline remains separate. No deployment, push or main merge.
+
 ## 1.6.1 consolidated release candidate · 2027-01-01
 
 - `codex/161-all-integrated`, verified gameplay/package payload `78a75c5c`; main-side QA baseline `d27037a8`, national/standings/replay work `06536970`, verified fixture update `6f7753a7`, V12 integration `56108f73` and Eastern depth `8f0a4f51` reconciled. App version 1.6.1; no main merge, push or deployment.
