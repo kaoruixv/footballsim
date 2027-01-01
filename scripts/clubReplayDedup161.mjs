@@ -100,6 +100,26 @@ try {
   assert.equal(bgTxs[0].playMatchCalls, 0)
   validate(structuredClone(storageCopy(editedBg)))
 
+  // Predetermine an isolated future result, without replaying the world or
+  // advancing the date. The exact save must still pass a cold strict replay.
+  const upcoming = eng.fixtures.find(f => !f.score && !f.historicalUnknown && f.date >= advanced.date)
+  assert(upcoming, 'Expected a scheduled ENG.1 fixture')
+  telemetry.clearReplayTelemetry()
+  const scheduledEdit = change(advanced, {
+    type: 'edit', competition: 'ENG.1', season: eng.season, match: upcoming.id,
+    score: {hg: 2, ag: 1},
+  })
+  const scheduledTx = telemetry.getReplayTelemetry()[0]
+  assert.equal(scheduledTx.mode, 'incremental-edit')
+  assert.equal(scheduledTx.playMatchCalls, 0)
+  assert.equal(scheduledEdit.date, advanced.date)
+  assert.deepEqual(getEdition(scheduledEdit, 'ENG.1').fixtures.find(f => f.id === upcoming.id).score, {hg: 2, ag: 1})
+  for (const previous of advanced.snapshot.simulation.state.editions) {
+    if (previous === eng) continue
+    assert.equal(scheduledEdit.snapshot.simulation.state.editions.find(e => e.competition === previous.competition && e.season === previous.season), previous)
+  }
+  validate(structuredClone(storageCopy(scheduledEdit)))
+
   // 3. Downstream-dependent edit (pre-Jan-1 Elo boundary) converges in 1 resolve pass (not 3-4)
   const earlyEng = eng.fixtures.filter(f => f.score)[0]
   telemetry.clearReplayTelemetry()
@@ -113,9 +133,27 @@ try {
   const earlyTxs = telemetry.getReplayTelemetry()
   assert.equal(earlyTxs.length, 1)
   assert.equal(earlyTxs[0].mode, 'full-project')
+  assert(earlyTxs[0].reusedFixtures > 0, 'A dependent edit must reuse unrelated committed results')
+  assert(earlyTxs[0].playMatchCalls < advanced.snapshot.simulation.state.editions.reduce((n,e)=>n+e.fixtures.filter(f=>f.score&&f.source!=='historical').length,0), 'Avoid re-simulating the entire world for an early edit')
   assert(earlyTxs[0].resolvePasses <= 2, `Expected converged resolvePasses <= 2, got ${earlyTxs[0].resolvePasses}`)
   assert(earlyTxs[0].buildPasses <= 3, `Expected converged buildPasses <= 3, got ${earlyTxs[0].buildPasses}`)
   validate(structuredClone(storageCopy(editedEarly)))
+
+  // Manually pre-simulated rounds also carry a kickoff-window ledger. Edit
+  // an earlier reservation while keeping unrelated leagues and the cursor.
+  const nextGame = eng.fixtures.find(f => !f.score && !f.historicalUnknown &&
+    f.date > upcoming.date && [f.home,f.away].some(id => id === upcoming.home || id === upcoming.away))
+  assert(nextGame, 'Expected a later scheduled fixture for one participant')
+  const reserveMatch = (t,f) => change(t,{type:'simulate',competition:'ENG.1',match:f.id})
+  const reserved = reserveMatch(reserveMatch(advanced,upcoming),nextGame)
+  assert(reserved.snapshot.simulation.state.kickoffWindows?.length >= 2)
+  telemetry.clearReplayTelemetry()
+  const correctedReservation = change(reserved,{type:'edit',competition:'ENG.1',
+    season:eng.season,match:upcoming.id,score:{hg:3,ag:0}})
+  const reservationTx = telemetry.getReplayTelemetry()[0]
+  assert.equal(correctedReservation.date,advanced.date)
+  assert(reservationTx.reusedFixtures > 0, 'Use unchanged committed fixtures even with kickoff windows')
+  validate(structuredClone(storageCopy(correctedReservation)))
 
   // 4. Rapid consecutive edits + single-flight deduplication
   const coordinator = new SingleFlightCoordinator()
@@ -163,6 +201,11 @@ try {
     detailedPlayMatchCalls: tx1.playMatchCalls,
     bgEditMs: bgTxs[0].elapsedMs,
     bgPlayMatchCalls: bgTxs[0].playMatchCalls,
+    futureEditMs: scheduledTx.elapsedMs,
+    futurePlayMatchCalls: scheduledTx.playMatchCalls,
+    downstreamPlayMatchCalls: earlyTxs[0].playMatchCalls,
+    downstreamEditMs: earlyTxs[0].elapsedMs,
+    reservedEditCalls: reservationTx.playMatchCalls,
     downstreamResolvePasses: earlyTxs[0].resolvePasses,
     downstreamBuildPasses: earlyTxs[0].buildPasses,
     rapidExecuted: coordinator.executedCount,

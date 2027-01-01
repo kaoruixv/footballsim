@@ -1,5 +1,18 @@
 # Performance workflow and benchmark register
 
+## 1.6.1 dependent result correction · 2027-01-01
+
+Reproducer: `node scripts/clubReplayDedup161.mjs`, July 2026, seed 42, eight European leagues (ENG.1 detailed; ENG.2, ESP.1, GER.1, ITA.1, FRA.1, NED.1, POR.1 background), advance through 6 January 2027; edit earliest English league result. Baseline uses the original `b94170c8` coaching replay; comparison uses committed-input signature + participant-history reuse, same fixture/edit and save configuration.
+
+| Operation | Baseline match calls / elapsed | Corrected match calls / elapsed |
+|---|---:|---:|
+| Earlier dependent league edit | 6,122 / 597.78 ms | 632 / 242–321 ms (three observed runs) |
+| Isolated scheduled score edit | Full-projection fallback (not timed) | 0 / 1.72–2.86 ms |
+| Earlier future score edit with kickoff windows | Not measured | 3 calls |
+
+Counts are telemetry from engine transactions; times are local single-operation observations, not browser end-to-end measurements. Cold strict save replay passes for each scenario, including manual kickoff windows and rapid distinct/deduplicated edits. Still rebuild competition dependencies for corrections that can change a draw, promotion, or subsequent results. No peak-memory benchmark conducted. Logs: `/tmp/fs161-correction-baseline.log`, `/tmp/fs161-correction-optimized.log`, `/tmp/fs161-replay-final.log`, `/tmp/fs161-replay-window.log`.
+
+
 ## Use existing instrumentation
 - `npm run build`, then `npm run test:performance` runs `scripts/profile.mjs` and `scripts/performanceBrowser.mjs`.
 - profile.mjs measures gzipped initial JS and seeded match simulation timing/checksum (warm-up + repeated samples). It asserts stable results across samples.

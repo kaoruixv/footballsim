@@ -1,5 +1,11 @@
 # Current project status (short handoff)
 
+## 1.6.1 shared national UI and replay corrections · 2027-01-01
+
+- Branch `codex/161-all-integrated`, based on `b94170c8`. National flags and club-aligned fixture rows, shared national header/navigation, exact-revision archive recovery after worker eviction, projected knockout entrants/results (including two legs) without advancing the clock or applying national form/Elo/title effects. Corrected projected pairings invalidate dependent reservations; group-to-knockout draws still require calendar activation.
+- Local result edits and isolated future score reservations bypass global replay; dependent corrections reuse unchanged committed histories. Eight-league seed-42 benchmark: older edit 6,122 → 632 playMatch calls (598 → 279 ms); future isolated edit 0 calls (~2 ms), earlier reservation with kickoff windows 3 calls. Cold strict replay verified.
+- PASS production build, replay-dedup-161, fixture replay both anchors, temporal club calendar, temporal readers/GUI SSR, combined transfer, national shared session and worker protocol, temporal engine/save and standalone national dates, QA impact and receipt tests. Browser check blocked by unavailable Playwright; public-package fails the pre-existing profile/runtime ID mismatch in checkProfileAssets (profile/packs unchanged in this patch). Full release QA deferred; no deployment or main merge. Logs `/tmp/fs161-*.log`. Next: reconcile profile inventory during integration and run full exact-candidate release QA.
+
 ## 1.6.0 CI-only edition audit repair · 2026-12-30
 
 - `8b7430a3` passed all 143 fresh host gates ([receipt](../qa-club-elo-table/browser-ucSssB/receipt.json)) and pushed to main. Pages run [52797070553](https://github.com/kaoruixv/footballsim/actions/runs/52797070553) failed at `auditInputs.mjs` in `test:editions`: Asian Cup 2023 finals are in 2024, so live-mode instant correctly reserves matches beyond the 2023 cursor. No Pages publication confirmed. Repair uses explicit completed-edition audit horizon (including AFF Cup 2020 final Jan 2022) and asserts live reservation/nation-state invariance separately. No application changes.

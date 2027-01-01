@@ -7,9 +7,10 @@ import {coreChecks,classifyImpact,checkoutImpact,releaseGates,nightlyShardPlan} 
 import {plan} from './qaPlan.mjs';
 const request={base:'a'.repeat(40),beforeVersion:'1.5.2',afterVersion:'1.5.3',paths:[]};
 const scope=(paths,extra={})=>classifyImpact({...request,paths,...extra});
-assert.equal(coreChecks.length,27);
-assert.equal(new Set(coreChecks).size,27);
+assert.equal(coreChecks.length,28);
+assert.equal(new Set(coreChecks).size,28);
 assert(scope(['STATUS.md']).checks.includes('movement-coverage'));
+assert(scope(['STATUS.md']).checks.includes('replay-dedup-161'));
 assert.deepEqual(scope(['STATUS.md']).checks,plan.filter(([id])=>coreChecks.includes(id)).map(([id])=>id));
 const timeline=scope(['src/club/CalendarControls.tsx','src/club/combined.worker.ts','scripts/combinedCalendarBrowser.mjs']);
 assert.equal(timeline.mode,'impact');
@@ -58,4 +59,4 @@ try{
   write('package.json',JSON.stringify({version:'1.5.3',scripts:{build:'changed'}}));
   git('commit','-qam','change build command');assert.equal(checkoutImpact(dir).mode,'full');
 }finally{rmSync(dir,{recursive:true,force:true});}
-console.log('PASS 27 core gates, impact groups, conservative fallback, version/dependency checks, exact diff and all nightly shards');
+console.log('PASS 28 core gates, impact groups, conservative fallback, version/dependency checks, exact diff and all nightly shards');

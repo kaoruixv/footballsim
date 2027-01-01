@@ -12102,9 +12102,19 @@ function buildBracketSlots(tournament:Tournament,nations:Record<string,Nation>):
   return matches;
 }
 
-export function propagateKnockoutWinners(matches: Match[]): Match[] {
+export function propagateKnockoutWinners(matches: Match[], includePredetermined=true): Match[] {
   const copy = matches.map((m) => ({ ...m }));
   const find = (id: string) => copy.find((m) => m.id === id);
+  // Future knockout reports can supply provisional entrants without applying
+  // the result to the world. A correction invalidates the old report if its
+  // pairing changed, even within this same cascading propagation pass.
+  const result = (m:Match) => includePredetermined&&m.predetermined&&
+    m.predetermined.homeId===m.homeId&&m.predetermined.awayId===m.awayId?m.predetermined:m;
+  const winner=(m:Match,tie=false)=>{
+    const r=result(m);
+    return (tie?r.tieWinnerId:undefined)??r.winnerId??null;
+  };
+
 
   if (find('R128_0')) {
     if (find('R128_63')) {
@@ -12113,8 +12123,8 @@ export function propagateKnockoutWinners(matches: Match[]): Match[] {
         const m1 = find(`R128_${i * 2}`);
         const m2 = find(`R128_${i * 2 + 1}`);
         if (r64 && m1 && m2) {
-          r64.homeId = m1.winnerId ?? null;
-          r64.awayId = m2.winnerId ?? null;
+          r64.homeId = winner(m1);
+          r64.awayId = winner(m2);
         }
       }
     } else {
@@ -12123,7 +12133,7 @@ export function propagateKnockoutWinners(matches: Match[]): Match[] {
         const r64 = find(`R64_${i}`);
         const playIn = find(`R128_${i}`);
         if (r64 && playIn) {
-          r64.awayId = playIn.winnerId??null;
+          r64.awayId = winner(playIn);
         }
       }
     }
@@ -12136,8 +12146,8 @@ export function propagateKnockoutWinners(matches: Match[]): Match[] {
         const m1 = find(`R64_${i * 2}`);
         const m2 = find(`R64_${i * 2 + 1}`);
         if (r32 && m1 && m2) {
-          r32.homeId = m1.winnerId ?? null;
-          r32.awayId = m2.winnerId ?? null;
+          r32.homeId = winner(m1);
+          r32.awayId = winner(m2);
         }
       }
     } else {
@@ -12146,7 +12156,7 @@ export function propagateKnockoutWinners(matches: Match[]): Match[] {
         const r32 = find(`R32_${i}`);
         const playIn = find(`R64_${i}`);
         if (r32 && playIn) {
-          r32.awayId = playIn.winnerId??null;
+          r32.awayId = winner(playIn);
         }
       }
     }
@@ -12157,8 +12167,8 @@ export function propagateKnockoutWinners(matches: Match[]): Match[] {
     const m1 = find(`R32_${i * 2}`);
     const m2 = find(`R32_${i * 2 + 1}`);
     if (r16 && m1 && m2) {
-      r16.homeId = m1.winnerId ?? null;
-      r16.awayId = m2.winnerId ?? null;
+      r16.homeId = winner(m1);
+      r16.awayId = winner(m2);
     }
   }
 
@@ -12167,8 +12177,8 @@ export function propagateKnockoutWinners(matches: Match[]): Match[] {
     const m1 = find(`R16_${i * 2}`);
     const m2 = find(`R16_${i * 2 + 1}`);
     if (qf && m1 && m2) {
-      qf.homeId = m1.winnerId ?? null;
-      qf.awayId = m2.winnerId ?? null;
+      qf.homeId = winner(m1);
+      qf.awayId = winner(m2);
     }
   }
 
@@ -12177,8 +12187,8 @@ export function propagateKnockoutWinners(matches: Match[]): Match[] {
     const m1 = find(`QF_${i * 2}`);
     const m2 = find(`QF_${i * 2 + 1}`);
     if (sf && m1 && m2) {
-      sf.homeId = m1.tieWinnerId ?? m1.winnerId ?? null;
-      sf.awayId = m2.tieWinnerId ?? m2.winnerId ?? null;
+      sf.homeId = winner(m1,true);
+      sf.awayId = winner(m2,true);
     }
   }
 
@@ -12187,13 +12197,13 @@ export function propagateKnockoutWinners(matches: Match[]): Match[] {
   const finalM = find('FINAL_0');
   const thirdM = find('THIRD_0');
   if (sf0 && sf1 && finalM) {
-    finalM.homeId = sf0.tieWinnerId ?? sf0.winnerId ?? null;
-    finalM.awayId = sf1.tieWinnerId ?? sf1.winnerId ?? null;
+    finalM.homeId = winner(sf0,true);
+    finalM.awayId = winner(sf1,true);
     const first=find('FINAL_first_0');
     if(first){first.homeId=finalM.awayId;first.awayId=finalM.homeId;}
 
-    const sf0Loser = (sf0.tieWinnerId??sf0.winnerId) ? ((sf0.tieWinnerId??sf0.winnerId) === sf0.homeId ? sf0.awayId : sf0.homeId) : null;
-    const sf1Loser = (sf1.tieWinnerId??sf1.winnerId) ? ((sf1.tieWinnerId??sf1.winnerId) === sf1.homeId ? sf1.awayId : sf1.homeId) : null;
+    const sf0Loser = winner(sf0,true) ? (winner(sf0,true) === sf0.homeId ? sf0.awayId : sf0.homeId) : null;
+    const sf1Loser = winner(sf1,true) ? (winner(sf1,true) === sf1.homeId ? sf1.awayId : sf1.homeId) : null;
     if (thirdM) thirdM.homeId = sf0Loser;
     if (thirdM) thirdM.awayId = sf1Loser;
   }

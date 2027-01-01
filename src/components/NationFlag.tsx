@@ -7,8 +7,10 @@ const flags=import.meta.glob<string>('/node_modules/flag-icons/flags/4x3/*.svg',
   query:'?url&no-inline', import:'default', eager:true,
 });
 
+export type NationFlagIdentity = Pick<Nation, 'id' | 'name' | 'code' | 'colors'>;
+
 interface NationFlagProps {
-  nation?: Nation | null;
+  nation?: NationFlagIdentity | null;
   year?: number;
   size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
   className?: string;
@@ -25,7 +27,7 @@ const SIZE_CLASSES: Record<NonNullable<NationFlagProps['size']>, string> = {
 function renderCustomSvg(
   id: string,
   year: number | undefined,
-  nation: Nation | null | undefined
+  nation: NationFlagIdentity | null | undefined
 ): React.ReactNode | null {
   const season = year ?? 9998;
   const timeline = flagEras[id] ?? flagEras[FIFA_ISO_MAP[id]];

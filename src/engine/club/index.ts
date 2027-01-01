@@ -833,7 +833,7 @@ function playRegular(state:State,input:Inputs,e:Edition,games:Fixture[]){
   return leagueUpdate(state,editions,{date,played:input.played,kickoffWindows,ratingAsOf})
 }
 
-// Incremental fast path for editing a single completed regular-season league
+// Incremental fast path for editing or predetermining a single regular-season league
 // match with zero downstream dependencies (no settled rating boundary after
 // the match, no subsequent played serviceable fixture for either club, and no
 // splits/periods/playoffs/cup progression affected). Executes with 0 playMatch calls.
@@ -845,7 +845,9 @@ function editRegularLeague(state:State,input:Inputs,e:Edition,f:Fixture,score:Sc
     !e.table||e.complete||e.deferred||e.phaseTables||e.splits||e.periods||
     !input.packs.some(p=>p.competition===code&&p.tier)||
     e.fixtures.some(g=>g.stage!=='league'||g.tie||g.leg)||
-    !f.score||!f.counts||f.historicalUnknown||f.stage!=='league'||f.tie||f.leg||f.deciding)return
+    !f.counts||f.historicalUnknown||f.stage!=='league'||f.tie||f.leg||f.deciding||
+    !f.score&&(f.source!=='scheduled'||f.date<state.date||!usesMatchDynamics(options.scoringPolicy)||
+      e.fixtures.filter(g=>!g.score&&!g.historicalUnknown&&g.counts).length<=1))return
   if(options.eloPolicy){
     const settledDate=state.ratingHistory?.at(-1)?.date
     if(settledDate&&f.date<settledDate)return

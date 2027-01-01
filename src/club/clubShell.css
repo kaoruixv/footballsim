@@ -111,17 +111,20 @@
 
 /* Keep the national controls inside the club workspace rather than nesting
    a second full-height navigation rail in the competition content. */
-.club-embedded-national>div{flex-direction:column;min-height:0;min-width:0}
-.club-embedded-national .side-rail{position:relative;flex:none;height:auto;border:0;z-index:1;border-radius:8px;max-width:100%}
+.club-embedded-national>div{flex-direction:column;min-height:0;min-width:0;gap:12px}
+.club-embedded-national .side-rail{position:relative;top:auto;flex:none;height:auto;border:1px solid var(--color-line);background:var(--color-surface);z-index:1;border-radius:var(--radius-lg);max-width:100%}
 .club-embedded-national .rail-head{display:none}
-.club-embedded-national .side-rail nav,.club-embedded-national .side-rail[data-open=false] nav{display:flex;flex-direction:row;overflow-x:auto;gap:4px;padding:6px}
+.club-embedded-national .side-rail nav,.club-embedded-national .side-rail[data-open=false] nav{display:flex;flex-flow:row wrap;gap:4px;padding:8px 12px}
 .club-embedded-national .side-rail nav small{display:none}
-.club-embedded-national .side-rail nav button{flex:none;white-space:nowrap;padding:8px}
+.club-embedded-national .side-rail nav button{flex:none;min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;padding:7px 12px;color:var(--color-muted);border-radius:var(--radius-md)}
+.club-embedded-national .side-rail nav button[aria-current]{color:var(--color-accent-ink);background:var(--color-inset)}
+.club-embedded-national .side-rail nav button:hover{color:var(--color-heading);background:var(--color-raised)}
 .club-embedded-national .side-rail .updates-link{margin:0}
-.club-embedded-national .command-bar{position:relative;z-index:1}
-
-.club-national-exit{position:sticky;top:0;z-index:11;background:var(--color-surface);padding:8px;border:1px solid var(--color-line);border-radius:8px}
-@media(max-width:680px){.club-shell-embedded .club-rail{z-index:2}.club-shell-embedded .club-embedded-national .side-rail{position:relative!important;bottom:auto!important;inset-inline:auto!important}.club-national-exit .fm-btn{width:100%;min-height:44px}}
+.club-embedded-national .command-bar{position:relative;z-index:1;margin-bottom:12px}
+.club-embedded-national .club-national-command .session-actions .fm-btn{border:1px solid var(--color-line);color:var(--color-heading)}
+.club-embedded-national .club-national-command .page-name h1{margin-top:0}
+.club-embedded-national main{padding-bottom:0}
+@media(max-width:680px){.club-shell-embedded .club-rail{z-index:2}.club-shell-embedded .club-embedded-national .side-rail{position:relative!important;bottom:auto!important;inset-inline:auto!important}.club-embedded-national .side-rail nav button,.club-embedded-national .club-national-command .fm-btn{min-height:44px}}
 
 @media(max-width:680px){
  .club-shell .club-rail[data-open=true] .club-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}

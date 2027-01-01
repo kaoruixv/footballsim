@@ -80,7 +80,7 @@ try{
     const bulkRequests=requests.filter(r=>r.path.includes('/bulk/'));
     assert.equal(bulkRequests.length,2,'Wide load uses exactly one core and one roster aggregate');
     assert.deepEqual(result.calendar,undefined); // Worker calendar is streamed separately.
-    const calendar={names:messages.find(m=>m.names).names,editions:messages.flatMap(m=>m.competition?[m.competition]:[])};
+    const calendar={names:messages.find(m=>m.names).names,nationFlags:messages.find(m=>m.names).nationFlags,editions:messages.flatMap(m=>m.competition?[m.competition]:[])};
     assert.deepEqual(calendar,calendarView(stored.national));saves.validate(stored);
     const fingerprint=(v)=>createHash('sha256').update(JSON.stringify(v)).digest('hex');
     // A cached server missing the optional new asset still reads the original

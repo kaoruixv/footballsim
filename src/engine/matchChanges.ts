@@ -48,7 +48,7 @@ export function rollbackTournament(state:TimelineState){
 
 export function planChange(t:Tournament,m:Match){
   const {zone,group,tie,knockout}=fixtureTie(t,m);
-  const rules=decision(m,t.type,t.year,knockout,tie);
+  const rules=decision(m,t.type,t.year,knockout,!m.played&&tie.first?.predetermined?{...tie,first:tie.first.predetermined}:tie);
   function validateEdit(fixed:FixedResult){
     rules.validate(fixed);
     // Keep imported score-only results accessible without inventing kicks.
@@ -200,7 +200,16 @@ function editFixture(state:TimelineState,id:string,fixed:FixedResult|undefined,r
   if(!m.played&&(!isRealised(clock?.date??fixtureDateKey(m,input.year),firstUnplayed)||!clock&&earlierGroupFixture(input,m))){
     const slot=clock?{...m,fixtureDate:clock.date,matchYear:Number(clock.date.slice(0,4))}:m;
     const queued=predetermineFixture(input,slot,state.nations,state.settings,group,zone?.confederation,fixed);
-    return {...state,activeTournament:replaceFixtures(input,x=>x===m?queued:x)};
+    // A changed provisional winner changes only its downstream bracket slots.
+    // Never attach an old score to different participating teams.
+    let t=replaceFixtures(input,x=>{
+      if(x===m)return queued;
+      if(ko&&x.predetermined&&(x.firstLegId===m.id||x.id===m.id.replace('QF_first_','QF_')||m.matchday===1&&m.id.startsWith('UNL_')&&x.id===m.id.replace(/_1$/,'_2'))&&
+        (m.predetermined?.homeScore!==queued.predetermined?.homeScore||m.predetermined?.awayScore!==queued.predetermined?.awayScore))return clearResult(x);
+      return x;
+    });
+    if(ko)t={...t,knockoutMatches:propagateKnockoutWinners(t.knockoutMatches)};
+    return {...state,activeTournament:t};
   }
   const nations=Object.fromEntries(Object.entries(state.nations).map(([id,n])=>[id,{...n}]));
   revertMatchEloForReset([...affected],nations);

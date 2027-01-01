@@ -2,6 +2,7 @@ import {ColumnSorting} from '../components/ColumnSort'
 import {ROW_STYLE,LEGEND_DOT} from '../components/GroupStandingsCard';
 import {lastCombinedDate} from './contract';
 import {CompetitionLogo} from '../components/CompetitionLogo'
+import {NationFlag} from '../components/NationFlag'
 import {useState} from 'react';
 import type {CalendarView} from './calendarView';
 import type {Timeline} from './saves';
@@ -13,7 +14,7 @@ import type {ScheduledGame} from './CalendarControls';
 import {scoreline} from './calendarView'
 
 export function CombinedNationalView({calendar,date,game,loadHistory,openCompetition,playMatch,playThrough}:{calendar:CalendarView;loadHistory:(show:(source:Timeline)=>void)=>void;date:string;game?:ScheduledGame;openCompetition:(id:string)=>void;playMatch:(competition:string,match:string)=>void;playThrough:(date:string)=>void}){
-  const {names,editions}=calendar;
+  const {names,nationFlags,editions}=calendar;
   const [selected,setSelected]=useState(game?.competition??'');
   const [focus,setFocus]=useState(game?.id);
   const [filter,setFilter]=useState('all');
@@ -27,8 +28,13 @@ export function CombinedNationalView({calendar,date,game,loadHistory,openCompeti
   </section>;
 
   const name=(id:string|null)=>id?names[id]??id:'To be determined';
-  const team=(id:string|null)=>id&&names[id]?<button className="font-semibold text-accent-ink hover:underline"
-    onClick={()=>loadHistory(source=>setProfile({nation:id,world:source.national!.world}))}>{name(id)}</button>:name(id);
+  const team=(id:string|null,home=false,fixtureDate=date)=>{
+    const className='club-side font-semibold'+(home?' home-side':'');
+    const body=<><NationFlag nation={id?nationFlags?.[id]:undefined} year={Number(fixtureDate.slice(0,4))} size="md"/><span className="min-w-0 [overflow-wrap:anywhere]">{name(id)}</span></>;
+    return id&&names[id]?<button type="button" className={className+' text-accent-ink hover:underline'}
+      data-entity-kind="nation" data-entity-id={id}
+      onClick={()=>loadHistory(source=>setProfile({nation:id,world:source.national!.world}))}>{body}</button>:<span className={className}>{body}</span>;
+  };
   const dates=edition.dates;
   const played=dates.filter(d=>d.match.played).length;
   const matching=dates.filter(({match:m})=>
@@ -95,7 +101,7 @@ export function CombinedNationalView({calendar,date,game,loadHistory,openCompeti
           {match.originalFixtureDate?<span className="block">Moved from {match.originalFixtureDate}</span>:
             (!publishedDate&&(!match.fixtureDate||match.projectedFixtureDate))&&<span className="block">Estimated date</span>}
         </span>
-        <span>{team(match.homeId)} · {team(match.awayId)}{!publishedPairing&&<span className="block text-xs text-muted">Simulated pairing</span>}</span>
+        <div className="min-w-0"><div className="club-pair">{team(match.homeId,true,fixtureDate)}<span className="text-muted">vs</span>{team(match.awayId,false,fixtureDate)}</div>{!publishedPairing&&<span className="block text-xs text-muted">Simulated pairing</span>}</div>
         <strong className="text-sm">{match.played?scoreline(match):match.predetermined?'Predetermined · '+scoreline(match.predetermined):edition.historicalIncomplete?'Unknown / not simulated':'Scheduled'}
           {scheduled&&!match.played&&edition.active&&!edition.historicalIncomplete&&fixtureDate<lastCombinedDate&&<span className="flex flex-wrap gap-1 pt-1">{!match.predetermined&&<button className="fm-btn" onClick={()=>playMatch(edition.id,match.id)}>Sim Match</button>}<button className="fm-btn" title="Advance the shared calendar and play all due fixtures through this date" onClick={()=>playThrough(fixtureDate<date?date:fixtureDate)}>Play through date</button></span>}</strong>
       </li>)}

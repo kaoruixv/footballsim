@@ -6,14 +6,14 @@ import type {ClubView} from './calendarView'
 // ClubApp serializes jobs. Only a completed reply can supply the next base,
 // and only while both inputs match. A level change can keep the old snapshot.
 export class FixtureSession {
-  private idle?:{worker:Worker;snapshot?:Timeline['snapshot'];settings?:Timeline['settings'];id?:string}
+  private idle?:{worker:Worker;snapshot?:Timeline['snapshot'];settings?:Timeline['settings'];id?:string;revision?:number}
   private timer?:number
 
   take(t?:Timeline){
     const idle=this.idle
     clearTimeout(this.timer)
     this.idle=undefined
-    if(idle&&t&&idle.id===t.id&&idle.snapshot===t.snapshot&&idle.settings===t.settings)return idle.worker
+    if(idle&&t&&idle.id===t.id&&idle.revision===t.revision&&idle.snapshot===t.snapshot&&idle.settings===t.settings)return idle.worker
     idle?.worker.terminate()
   }
 
@@ -37,7 +37,7 @@ export class FixtureSession {
   keep(worker:Worker,t:Timeline){
     worker.onmessage=null
     worker.onerror=worker.onmessageerror=()=>this.take()
-    this.idle={worker,snapshot:t.snapshot,settings:t.settings,id:t.id}
+    this.idle={worker,snapshot:t.snapshot,settings:t.settings,id:t.id,revision:t.revision}
     this.timer=window.setTimeout(()=>this.take(),60000)
   }
 }

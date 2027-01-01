@@ -15,6 +15,8 @@ try {
   const {schedule}=await load('club/CalendarControls.tsx')
   const {calendarView}=await load('club/calendarView.ts')
   const {CombinedNationalView}=await load('club/CombinedNationalView.tsx')
+  const {SeasonTimeline}=await load('club/SeasonTimeline.tsx')
+  const {TopBar}=await load('components/TopBar.tsx')
   const {startCombinedNational,activeNationalFixtures}=await load('engine/combinedNational.ts')
   const {create,change}=await load('club/saves.ts')
   const start='2026-01-01',competition='ENG.1'
@@ -84,7 +86,33 @@ try {
   assert.equal(upcoming.shown.find(f=>f.competition===cup.id&&f.id===match.id)?.predetermined,'2 – 1')
   assert.equal(upcoming.nextPinned.date,first.date)
   assert(!schedule({...state,date:'2027-01-01'},undefined,competition,'all','',1000).shown.some(f=>f.id===first.id))
+  // Shared calendar projects only the compact flag identity and both national
+  // fixture surfaces use the same home/away alignment classes as club rows.
+  const nation=national.world.nations[match.homeId]
+  assert.deepEqual(calendar.nationFlags[match.homeId],{id:nation.id,name:nation.name,code:nation.code,colors:nation.colors})
+  const scheduledNational=upcoming.shown.find(f=>f.competition===cup.id&&f.id===match.id)
+  assert.equal(scheduledNational.homeNation.id,match.homeId)
+  assert.equal(scheduledNational.awayNation.id,match.awayId)
+  const rowFlag=(markup,id)=>markup.match(new RegExp('<button[^>]*data-entity-id="'+id+'"[^>]*>[\\s\\S]*?<\\/button>'))?.[0]
+  const assertFlags=markup=>{
+    const home=rowFlag(markup,match.homeId),away=rowFlag(markup,match.awayId)
+    assert(home&&away)
+    assert.match(home,/home-side/)
+    assert.match(home,/title=/)
+    assert.match(away,/title=/)
+  }
+  const timelineMarkup=render(SeasonTimeline,{state,fixtures:{...upcoming,shown:[scheduledNational]},selected:competition,combined:true,
+    scope:'all',query:'',limit:24,loadHistory(){}})
+  assertFlags(timelineMarkup)
   const html=render(CombinedNationalView,{calendar,date,game:{competition:cup.id,id:match.id}})
+  // Group standings precede the pair; isolate the actual fixture list.
+  assertFlags(html.slice(html.indexOf('<ul class="divide-y divide-line">')))
+  const header=render(TopBar,{embedded:true,embeddedStatus:'Shared save',state:national.world,activeScreen:'TOURNAMENT',
+    onOpenStartPage(){},homeLabel:'Return to club competitions',onChangeYear(){},onSimDecade(){}})
+  assert.match(header,/club-national-command/)
+  assert.match(header,/Shared save/)
+  assert.match(header,/>Return to club competitions<\/button>/)
+  assert.doesNotMatch(header,/lucide-house|lucide-sun|lucide-moon/)
   assert.match(html,/Predetermined · 2 – 1/)
   assert.match(html,/Play through date/)
   assert.doesNotMatch(html,/Sim Match/)

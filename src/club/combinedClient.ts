@@ -73,7 +73,7 @@ function request(job:CombinedJob,signal:AbortSignal,stop?:AbortSignal,session?:F
         }catch{lost();}
       }else if(data.names){
         if(calendar||full)return lost();
-        calendar={names:data.names,editions:[]};
+        calendar={names:data.names,nationFlags:data.nationFlags??{},editions:[]};
       }else if(data.competition){
         if(!calendar)return lost();
         calendar.editions.push(data.competition);

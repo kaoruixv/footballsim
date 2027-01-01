@@ -68,7 +68,7 @@ try{
     const last=ms.find(m=>m.timeline)
     const result=last.timeline
     restoreCombinedTransfer(result,ms.flatMap(m=>m.editions??[]),last.editionCount,last.reuse,base)
-    result.calendar=last.reuseCalendar?base.calendar:{names:ms.find(m=>m.names).names,editions:ms.flatMap(m=>m.competition?[m.competition]:[])}
+    result.calendar=last.reuseCalendar?base.calendar:{names:ms.find(m=>m.names).names,nationFlags:ms.find(m=>m.names).nationFlags,editions:ms.flatMap(m=>m.competition?[m.competition]:[])}
     return result
   }
   const actions=['simulate','edit','regenerate-score','regenerate']

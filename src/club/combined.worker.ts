@@ -64,8 +64,18 @@ self.onmessage=async({data}:MessageEvent<CombinedJob>)=>{
         const world=restoreNationalArchive(base,data.world,data.archivePrefix??0);
         timeline=await save(changeNational(base,world));
       }else {
-        if(data.archivePrefix)throw new Error('National save base unavailable. Retry the action.');
-        timeline=await execute(data,report);
+        // A retained worker can lose its cached world independently of the
+        // client session. Recover the omitted prefix from the exact saved
+        // revision, not from a newer revision or by re-running the command.
+        report({label:'Reading and validating save'});
+        const source=await resume(data.id);
+        if(!source.national)throw new Error('Shared calendar unavailable.');
+        if(source.revision!==data.revision)
+          throw new Error('This save changed in another tab. Reopen it from Club timelines.');
+        validateTimeline(source.national.world);
+        report({label:'Validating national results'});
+        const world=restoreNationalArchive(source,data.world,data.archivePrefix??0);
+        timeline=await save(changeNational(source,world));
       }
       // The exact submitted world was validated and atomically persisted.
       // The caller already holds it and the unchanged club state.
@@ -117,8 +127,8 @@ self.onmessage=async({data}:MessageEvent<CombinedJob>)=>{
       }
       for(const ongoing of ongoingTournaments??[]){self.postMessage({ongoing});transferred();}
     }else if(!reuseCalendar){
-      const {names,editions}=calendarView(national);
-      self.postMessage({names});
+      const {names,nationFlags,editions}=calendarView(national);
+      self.postMessage({names,nationFlags});
       for(const competition of editions){self.postMessage({competition});transferred();}
     }
     for(let i=0;i<editions.length;i+=20){

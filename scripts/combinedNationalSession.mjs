@@ -88,6 +88,68 @@ try {
    ongoingTournaments:national.world.ongoingTournaments.filter(e=>e.id!==historical.edition)},
    {kind:'edit',id:historical.match.id,regenerate:false,sharedCalendar:{cutoff:date}}),/read-only/);
 
+ // The July World Cup starts in the knockout round. Repeated Play next
+ // round must reserve its whole bracket without advancing the common date.
+ const wc=national.world.ongoingTournaments.find(t=>t.type==='WORLD_CUP'&&t.year===2026);
+ assert(wc&&wc.status==='KNOCKOUT');
+ const opening={...national.world,activeTournament:wc,ongoingTournaments:national.world.ongoingTournaments.filter(t=>t!==wc)};
+ const roundJob={kind:'fixtures',command:{mode:'round'},sharedCalendar:{date,cutoff:date}};
+ let projected=opening,rounds=0;
+ const firstRound=simulateTimeline(projected,roundJob);assert(firstRound.playedCount>0);
+ projected=firstRound.state;
+ const secondRound=simulateTimeline(projected,roundJob);assert(secondRound.playedCount>0,'Second round must progress with projected entrants');
+ projected=secondRound.state;rounds=2;
+ for(let i=0;i<6;i++){
+   const result=simulateTimeline(projected,roundJob);
+   if(!result.playedCount)break;
+   projected=result.state;rounds++;
+ }
+ assert(rounds>=3);
+ const projectedBracket=projected.activeTournament.knockoutMatches;
+ assert(projectedBracket.find(m=>m.stage==='FINAL').predetermined,'Final must be reserved through next-round commands');
+ assert(!projectedBracket.some(m=>!wc.knockoutMatches.find(old=>old.id===m.id)?.played&&m.played));
+ assert.deepEqual(projected.nations,opening.nations);
+ assert.deepEqual(projected.simulation,opening.simulation);
+ assert.equal(projected.activeTournament.status,'KNOCKOUT');
+ assert(!projected.activeTournament.championId);
+ validateTimeline(projected);
+ const replayed=simulateTimeline(opening,{...roundJob,command:{mode:'all'}}).state;
+ assert.deepEqual(replayed,projected,'Bulk and repeated round reservations must agree');
+ const untouched=projectedBracket.find(m=>m.stage==='R16'&&m.predetermined&&m.homeId&&m.awayId);
+ const editedSlot=projectedBracket.find(m=>m.stage==='R32'&&m.predetermined);
+ assert(untouched&&editedSlot);
+ const editedPredicted=simulateTimeline(projected,{kind:'edit',id:editedSlot.id,result:{score:editedSlot.predetermined.winnerId===editedSlot.homeId?[0,2]:[2,0]},regenerate:false,sharedCalendar:{date,cutoff:date}}).state;
+ assert.deepEqual(editedPredicted.nations,opening.nations);
+ const changed=editedPredicted.activeTournament.knockoutMatches;
+ assert(changed.some(m=>m.stage==='R16'&&!m.predetermined),'Changing a winner invalidates dependent reservation');
+ assert(changed.some(m=>m.stage==='R16'&&m.predetermined),'Unrelated round reservations are preserved');
+ validateTimeline(editedPredicted);
+ const projectedSave=changeNational(input,projected);
+ const completed=advanceCombinedNational(projectedSave.national,date,'2026-07-21');
+ const final=completed.world.tournaments.find(t=>t.id===wc.id);
+ assert(final&&final.status==='FINISHED');
+ const plannedFinal=projectedBracket.find(m=>m.stage==='FINAL').predetermined;
+ const actualFinal=final.knockoutMatches.find(m=>m.stage==='FINAL');
+ assert.deepEqual([actualFinal.homeId,actualFinal.awayId,actualFinal.homeScore,actualFinal.awayScore],[plannedFinal.homeId,plannedFinal.awayId,plannedFinal.homeScore,plannedFinal.awayScore]);
+ validateTimeline(completed.world);
+ console.log('PASS · successive World Cup reservations through final, correction dependency invalidation, actual date activation');
+ // Synthetic test-only two-leg final: reserving leg two uses leg one's score,
+ // but the stored match remains unrealised until the calendar reaches it.
+ const home=Object.values(opening.nations).find(n=>n.id==='england').id;
+ const away=Object.values(opening.nations).find(n=>n.id==='france').id;
+ const twoLeg={...wc,type:'AFF_CUP',id:'projection-test-only',knockoutMatches:[
+   {id:'FINAL_first_0',stage:'FINAL',matchday:1,leg:1,fixtureDate:'2026-07-10',homeId:home,awayId:away,homeScore:null,awayScore:null,played:false},
+   {id:'FINAL_0',stage:'FINAL',matchday:2,leg:2,firstLegId:'FINAL_first_0',fixtureDate:'2026-07-14',homeId:away,awayId:home,homeScore:null,awayScore:null,played:false},
+ ]};
+ const twoLegOpening={...opening,activeTournament:twoLeg};
+ const leg1=simulateTimeline(twoLegOpening,roundJob);
+ assert.equal(leg1.playedCount,1);
+ const leg2=simulateTimeline(leg1.state,roundJob);
+ assert.equal(leg2.playedCount,1);
+ assert(leg2.state.activeTournament.knockoutMatches.every(m=>m.predetermined&&!m.played));
+ assert.deepEqual(leg2.state.nations,twoLegOpening.nations);
+
+
  const parked=edited.ongoingTournaments.find(t=>!t.historicalIncomplete);
  assert(parked);
  const active=changeNational(saved,{...edited,activeTournament:parked,ongoingTournaments:edited.ongoingTournaments.filter(t=>t.id!==parked.id)});

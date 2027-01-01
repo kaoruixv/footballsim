@@ -48,6 +48,10 @@ try{
     globalThis.window=globalThis
     try{
       session.keep(worker,active)
+      // A national receipt changes revision without replacing the club data.
+      // Never reuse a retained worker for a different committed revision.
+      assert.equal(session.take({...active,revision:active.revision+1}),undefined)
+      session.keep(worker,active)
       // An upgrade without new roster data retains the legacy snapshot.
       const level=saves.change(active,{type:'level',competition:'ENG.2',level:'detailed'})
       assert.equal(level.snapshot,active.snapshot)
@@ -63,7 +67,7 @@ try{
       session.releaseClub()
       assert.equal(session.forRead(),worker)
       assert.equal(session.take(active),undefined)
-      assert.deepEqual(sent,['closed','closed',{forget:true}])
+      assert.deepEqual(sent,['closed','closed','closed',{forget:true}])
     }finally{
       session.take()
       if(previousWindow===undefined)delete globalThis.window

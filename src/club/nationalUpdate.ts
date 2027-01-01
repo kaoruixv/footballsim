@@ -3,8 +3,8 @@ import type {Timeline} from './saves';
 
 export type NationalReceipt=Pick<Timeline,'id'|'revision'|'saved'>;
 
-// Only the warm, committed worker can restore an omitted prefix. Never
-// infer identity of archived matches from IDs alone.
+// The matching committed revision can restore an omitted prefix, even if
+// the worker cache was evicted. Never infer identity from archived IDs alone.
 export function nationalArchiveRequest(base:TimelineState,world:TimelineState){
   let archivePrefix=0;
   while(archivePrefix<base.tournaments.length&&base.tournaments[archivePrefix]===world.tournaments[archivePrefix])archivePrefix++;

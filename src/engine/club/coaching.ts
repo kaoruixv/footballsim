@@ -84,6 +84,41 @@ export function managedProjection(input:Inputs,previous:State|undefined,build:Bu
   const canReuse=modern&&!input.options.coaching&&!windows.length
   type Replay={index:number;signature:string;homePrior?:string;awayPrior?:string}
   let prior=new Map<string,Replay>()
+  // The previous committed world is also a valid prediction for same-date
+  // corrections. Compare *inputs* (not just cached scores) and propagate
+  // changed participant histories through later opponents. A cold validation
+  // always starts without this optimization.
+  const signatureFor=(f:Fixture,first:Score|undefined,fixed:Score|undefined,detailed:boolean,clubs:Edition['clubs'])=>{
+    const {score:_score,winner:_winner,kickoff:_kickoff,players:_players,detail:_detail,compact:_compact,source:_source,...pairing}=f
+    return JSON.stringify([pairing,first,fixed,detailed,strength(clubs[f.home]),strength(clubs[f.away])])
+  }
+  const committed=new Map<string,Fixture>()
+  if(modern&&!input.options.coaching&&previous&&prediction&&previous.date===input.date&&previous.options===input.options&&
+    (input.edits!==previous.edits||input.regenerations!==previous.regenerations)&&
+    previous.kickoffWindows===input.kickoffWindows&&previous.played===input.played&&previous.ratingAsOf===input.ratingAsOf&&
+    previous.packs===input.packs&&Object.keys(previous.settings).length===Object.keys(input.settings).length&&
+    Object.keys(input.settings).every(k=>input.settings[k]===previous.settings[k])){
+    const history=previous.ratingHistory
+    const lookup=history?.length?ratingLookup(history):undefined
+    const oldEntries:{f:Fixture;key:string;signature:string}[]=[]
+    for(const e of previous.editions){
+      const byId=new Map(e.fixtures.map(f=>[f.id,f]))
+      for(const f of e.fixtures){
+        if(!f.score||!serviceable(f,origin))continue
+        const key=matchKey(e,f.id)
+        const clubs=lookup?ratedClubs(f,e.clubs,previous.ratingAsOf?.[key]??f.date,history![0].date,lookup):e.clubs
+        const detailed=previous.settings[e.competition]==='detailed'&&(previous.options.realRosters===undefined||f.date>=origin)
+        oldEntries.push({f,key,signature:signatureFor(f,f.firstLeg?byId.get(f.firstLeg)?.score:undefined,previous.edits[key],detailed,clubs)})
+        committed.set(key,f)
+      }
+    }
+    const last=new Map<string,string>()
+    oldEntries.sort((a,b)=>compareResults(a.f.date,a.key,b.f.date,b.key))
+    for(const [index,{f,key,signature}] of oldEntries.entries()){
+      prior.set(key,{index,signature,homePrior:last.get(f.home),awayPrior:last.get(f.away)})
+      last.set(f.home,key);last.set(f.away,key)
+    }
+  }
   const emptyPlans={}
   for(let pass=0;pass<128;pass++){
     const pending=new Map<string,Entry>()
@@ -134,10 +169,11 @@ export function managedProjection(input:Inputs,previous:State|undefined,build:Bu
       const signature=JSON.stringify([f,first?.score,fixed,detailed,strength(clubs[f.home]),strength(clubs[f.away])])
       const before=prior.get(key)
       const homePrior=last.get(f.home),awayPrior=last.get(f.away)
-      const same=before?.signature===signature
+      const same=before?.signature===(pass===0&&committed.size?signatureFor(f,first?.score,fixed,!!detailed,clubs):signature)
       if(!same||before.index!==i)stable=false
-      if(canReuse&&same&&before.homePrior===homePrior&&before.awayPrior===awayPrior&&
-        !changed.has(f.home)&&!changed.has(f.away)){
+      if((canReuse||pass===0&&committed.size>0)&&cached.has(key)&&same&&before.homePrior===homePrior&&before.awayPrior===awayPrior&&
+        !changed.has(f.home)&&!changed.has(f.away)&&
+        (pass>0||cached.get(key)===committed.get(key))){
         ordered[i].settled=cached.get(key)
       }else{
         changed.add(f.home)

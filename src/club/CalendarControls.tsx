@@ -4,6 +4,7 @@ import {day} from '../engine/club/calendar'
 import {nextRatingBoundary} from '../engine/club/seasonalElo'
 import {scoreline,type CalendarView} from './calendarView'
 import type {Club} from './contract'
+import type {NationFlagIdentity} from '../components/NationFlag'
 import type {State,Command} from '../engine/club'
 import {lastCombinedDate} from './contract'
 import {validDate} from './database'
@@ -13,7 +14,7 @@ export const readable=(d:string)=>new Date(d+'T00:00:00Z').toLocaleDateString('e
 
 export type ScheduledGame={
   date:string; id:string; competition:string; title:string; home:string; away:string;
-  predetermined?:string; national:boolean; nationalType?:import('../types').CompetitionType; projected:boolean; projectedPairing?:boolean; homeClub?:Club; awayClub?:Club; homeNationId?:string; awayNationId?:string; season?:string
+  predetermined?:string; national:boolean; nationalType?:import('../types').CompetitionType; projected:boolean; projectedPairing?:boolean; homeClub?:Club; awayClub?:Club; homeNationId?:string; awayNationId?:string; homeNation?:NationFlagIdentity; awayNation?:NationFlagIdentity; season?:string
 }
 
 // Read only the fixtures the current draw can schedule. Rest periods and new
@@ -61,7 +62,7 @@ export function schedule(state:State,national:CalendarView|undefined,selected:st
     }
   }
   if(national) {
-    const {names,editions}=national
+    const {names,nationFlags,editions}=national
     for(const t of editions) {
       if(!t.active)continue
       competitions.set(t.id,t.name)
@@ -71,7 +72,7 @@ export function schedule(state:State,national:CalendarView|undefined,selected:st
           predetermined:m.predetermined?scoreline(m.predetermined):undefined,
           projectedPairing:!publishedPairing,
           projected:(!publishedDate&&(!m.fixtureDate||!!m.projectedFixtureDate))||date<state.date,
-          home:names[m.homeId]??m.homeId,away:names[m.awayId]??m.awayId,homeNationId:m.homeId,awayNationId:m.awayId})
+          home:names[m.homeId]??m.homeId,away:names[m.awayId]??m.awayId,homeNationId:m.homeId,awayNationId:m.awayId,homeNation:nationFlags?.[m.homeId],awayNation:nationFlags?.[m.awayId]})
       }
     }
   }

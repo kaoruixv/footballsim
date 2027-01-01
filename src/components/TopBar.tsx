@@ -27,6 +27,8 @@ const SCREEN_TITLES: Record<NavScreen, string> = {
 
 interface TopBarProps {
   timelineName?:string;
+  embedded?:boolean;
+  embeddedStatus?:React.ReactNode;
   state: TimelineState;
   activeScreen: NavScreen;
   onOpenStartPage?: () => void;
@@ -51,7 +53,7 @@ export const TopBar: React.FC<TopBarProps> = ({
   onSimDecade,
   onContinueAction,
   continueLabel,
-  saveButton, timelineName,
+  saveButton, timelineName, embedded=false, embeddedStatus,
 }) => {
   const date=onChangeDate&&state.nationalCalendar?.date;
   const [editingYear, setEditingYear] = useState(false);
@@ -75,14 +77,15 @@ export const TopBar: React.FC<TopBarProps> = ({
   const showScenario = timelineLabel.replace(/ \(\d+\)$/, '') !== state.scenarioName;
   const context = [timelineLabel, showScenario && state.scenarioName, activeNationsCount + ' nations'].filter(Boolean).join(' · ');
 
-  return <header className="command-bar">
+  return <header className={embedded?"command-bar club-command club-national-command":"command-bar"}>
     <div className="page-name">
-      <p title={context}>{context}</p>
+      {!embedded&&<p title={context}>{context}</p>}
       <h1 tabIndex={-1}>{activeScreen==='TOURNAMENT'&&!state.activeTournament?'International timeline':SCREEN_TITLES[activeScreen]}</h1>
+      {embedded&&embeddedStatus}
     </div>
     <div className="session-actions">
-      <ThemeToggle compact/>
-      {onOpenStartPage&&<button className="fm-btn" onClick={onOpenStartPage} aria-label={homeLabel} title={homeLabel}><Home size={16}/></button>}
+      {!embedded&&<ThemeToggle compact/>}
+      {onOpenStartPage&&<button className="fm-btn" onClick={onOpenStartPage} aria-label={homeLabel} title={homeLabel}>{embedded?<>{homeLabel}</>:<Home size={16}/>}</button>}
       {onOpenScenarios&&<button className="fm-btn" onClick={onOpenScenarios} aria-label="Scenarios" title="Scenarios"><RotateCcw size={15}/><span>Scenarios</span></button>}
       {saveButton}
     </div>

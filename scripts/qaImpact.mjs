@@ -5,7 +5,7 @@ import {pathToFileURL} from 'node:url';
 import {plan} from './qaPlan.mjs';
 
 export const coreChecks=[
-  'build','qa-ports','public-package','fixture-replay','club-150-integration','movement-coverage','club-table-insights',
+  'build','qa-ports','public-package','fixture-replay','replay-dedup-161','club-150-integration','movement-coverage','club-table-insights',
   'club-scoring-saves','club-lightweight','clubMatchBrowser','clubCompetitionBrowser',
   'clubLauncherBrowser','clubUiBrowser','clubBrowser','combined-catalogue',
   'national-shared-session','combined-worker-protocol','historical-club','historical-national',

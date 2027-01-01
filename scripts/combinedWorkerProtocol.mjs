@@ -99,6 +99,20 @@ try{
     assert.equal(JSON.stringify(current.snapshot),snapshot)
   }
   assert.equal(timelineReads,reads,'Warm national changes must not reload the full save')
+  // A missing worker base must restore the omitted prefix from the identical
+  // committed revision (no blind retry or replay of the simulated command).
+  await ask({kind:'open',id:'nonexistent'});
+  const afterEviction=runCommand(current.national.world,w=>({...w,scenarioName:w.scenarioName+' recovered'}));
+  const evictedPayload=nationalArchiveRequest(current.national.world,afterEviction);
+  assert(evictedPayload.archivePrefix>0);
+  const beforeRecovery=timelineReads;
+  const recovered=await ask({kind:'nationalChange',id:current.id,revision:current.revision,ackOnly:true,...evictedPayload});
+  assert.equal(timelineReads-beforeRecovery,1);
+  assert(recovered.some(m=>m.committed)&&recovered.some(m=>m.nationalSaved)&&!recovered.some(m=>m.error));
+  current=applyNationalReceipt(current,afterEviction,recovered.find(m=>m.nationalSaved).nationalSaved);
+  assert.equal(JSON.stringify(stores.timelines.get(current.id).national.world),JSON.stringify(current.national.world));
+  assert.equal(JSON.stringify(current.snapshot),snapshot);
+  console.log('PASS · evicted national worker base recovered from exact revision');
   // Compare the actual same worker handler's cold versus preceding-commit
   // national advance, restaging the exact same authoritative database.
   const initialRow=structuredClone(stores.timelines.get(current.id)),initialIndex=structuredClone(stores.list.get(current.id));
@@ -122,7 +136,7 @@ try{
     const final=batch.find(m=>m.timeline);
     assert(final);
     const result=restoreCombinedTransfer(final.timeline,batch.flatMap(m=>m.editions??[]),final.editionCount,final.reuse,prior);
-    result.calendar=final.reuseCalendar?prior.calendar:{names:batch.find(m=>m.names).names,editions:batch.flatMap(m=>m.competition?[m.competition]:[])};
+    result.calendar=final.reuseCalendar?prior.calendar:{names:batch.find(m=>m.names).names,nationFlags:batch.find(m=>m.names).nationFlags,editions:batch.flatMap(m=>m.competition?[m.competition]:[])};
     assert.equal(result.calendar.editions.length,final.competitionCount);
     return result;
   }

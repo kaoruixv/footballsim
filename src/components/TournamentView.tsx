@@ -5328,18 +5328,19 @@ const BracketMatchCard: React.FC<{
 }> = ({ match, nations, year, isFinal, onClick }) => {
   const h = match.homeId ? nations[match.homeId] : null;
   const a = match.awayId ? nations[match.awayId] : null;
-  const homeWon = match.played && match.winnerId === match.homeId;
-  const awayWon = match.played && match.winnerId === match.awayId;
+  const report=match.predetermined??match;
+  const homeWon = report.played && report.winnerId === match.homeId;
+  const awayWon = report.played && report.winnerId === match.awayId;
 
   const team=(nation:Nation|null)=><><NationFlag nation={nation} year={year} size="xs"/><span className="truncate">{nation?.name??'TBD'}</span></>
-  return <BracketCard final={isFinal} upset={match.isUpset}
-    heading={[match.fixtureDate,match.leg&&'Leg '+match.leg,match.resolution].filter(Boolean).join(' · ')}
+  return <BracketCard final={isFinal} upset={report.isUpset}
+    heading={[match.fixtureDate,match.leg&&'Leg '+match.leg,match.resolution,match.predetermined&&'Predetermined'].filter(Boolean).join(' · ')}
     game={{
       id:match.id,open:h&&a?onClick:undefined,
-      home:{team:team(h),won:homeWon,score:match.played?match.homeScore:null,penalty:match.homePen},
-      away:{team:team(a),won:awayWon,score:match.played?match.awayScore:null,penalty:match.awayPen},
-      decision:match.played && match.decidedBy && match.decidedBy !== 'REGULAR' &&
-        (match.decidedBy === 'REPLAY' ? `AET · Replay ${match.replayScore ?? ''}${match.replay?'':' · score only'}` : match.decidedBy.replace(/_/g, ' ')),
+      home:{team:team(h),won:homeWon,score:report.played?report.homeScore:null,penalty:report.homePen},
+      away:{team:team(a),won:awayWon,score:report.played?report.awayScore:null,penalty:report.awayPen},
+      decision:report.played && report.decidedBy && report.decidedBy !== 'REGULAR' &&
+        (report.decidedBy === 'REPLAY' ? `AET · Replay ${report.replayScore ?? ''}${report.replay?'':' · score only'}` : report.decidedBy.replace(/_/g, ' ')),
       goals:<BracketGoals match={match} className="border-t border-line bg-canvas px-2 py-1"/>
     }}/>
 };

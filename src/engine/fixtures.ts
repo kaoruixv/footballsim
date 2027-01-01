@@ -26,10 +26,12 @@ export function fixtureDue(m:Match,year:number,cmd:FixtureCommand){
   return !m.played && (!cmd.id||m.id===cmd.id) && fixtureYear(m,year)<=(cmd.maxYear??Infinity);
 }
 
-export function canPlayLeg(t:Tournament,m:Match){
+export function canPlayLeg(t:Tournament,m:Match,allowPrediction=false){
   if(m.leg===2 || (m.matchday===2 && (m.id.startsWith('UNL_') ||
-    m.stage==='QF' && t.knockoutMatches.some(x=>x.id.startsWith('QF_first_')))))
-    return fixtureTie(t,m).tie.first?.played===true;
+    m.stage==='QF' && t.knockoutMatches.some(x=>x.id.startsWith('QF_first_'))))){
+    const first=fixtureTie(t,m).tie.first;
+    return first?.played===true||allowPrediction&&!!first?.predetermined;
+  }
   return true;
 }
 
@@ -286,8 +288,13 @@ export function createFixtureEngine({
     // Keep the existing report generator, including replay and card rolls.
     // Only the two detached nations and private discipline ledger are touched.
     const scratch={...nations,[home]:{...nations[home]},[away]:{...nations[away]}};
+    // Aggregate rules need the first leg's provisional score, but only in
+    // this detached report generator; actual activation still requires it.
+    const first=(group?tieFor(group,m,conf):fixtureTie(t,m)).tie.first;
+    const predictionWorld=first?.predetermined?{...t,knockoutMatches:t.knockoutMatches.map(x=>x===first?first.predetermined!:x)}:t;
+    const predictionGroup=group&&first?.predetermined?{...group,matches:group.matches.map(x=>x===first?first.predetermined!:x)}:group;
     const report=withPrediction(t.id+'/'+m.id,revision,()=>
-      playFixture(t,slot,scratch,settings,group,conf,fixed).match);
+      playFixture(predictionWorld,slot,scratch,settings,predictionGroup,conf,fixed).match);
     if(!report.played)throw new Error('Could not resolve future fixture.');
     for(const result of report.replay?[report,report.replay]:[report]){
       delete result.effects;
@@ -315,7 +322,7 @@ export function createFixtureEngine({
       return {updatedTournament:input,updatedNations:source,playedCount};
     function play(m:Match,g?:TournamentGroup,conf?:Confederation){
       if(!due(m)) return m;
-      if(!canPlayLeg(t,m)) return m;
+      if(!canPlayLeg(t,m,future(m))) return m;
       return commit(m,g,conf);
     }
     function commit(m:Match,g?:TournamentGroup,conf?:Confederation){
@@ -416,12 +423,21 @@ export function createFixtureEngine({
       const fixtures=t.type==='AFCON'&&t.year===1957?
         t.knockoutMatches.filter(m=>m.stage!=='THIRD'||m.played||m.homeId&&m.awayId):t.knockoutMatches;
       let ko=propagateKnockoutWinners(fixtures);
+      // A projected entrant is ready for more predictions, but never for a
+      // live kickoff before the fixtures supplying its entrants are realised.
+      const playKnockout=(m:Match)=>{
+        if(!future(m)&&ko.some(x=>x.predetermined)){
+          const actual=propagateKnockoutWinners(ko,false).find(x=>x.id===m.id);
+          if(actual&&(actual.homeId!==m.homeId||actual.awayId!==m.awayId))return m;
+        }
+        return play(m);
+      };
       if(t.type==='CONCACAF_NATIONS_LEAGUE')ko=propagateCnlExtras(ko);
       let playedMovement=false;
       for(const leg of [1,2]){
         t={...t,knockoutMatches:ko};
         const before=playedCount;
-        ko=ko.map(m=>m.stage==='PLAYOFF'&&m.matchday===leg?play(m):m);
+        ko=ko.map(m=>m.stage==='PLAYOFF'&&m.matchday===leg?playKnockout(m):m);
         if(t.type==='CONCACAF_NATIONS_LEAGUE')ko=propagateCnlExtras(ko);
         if(playedCount>before){
           playedMovement=true;
@@ -436,14 +452,16 @@ export function createFixtureEngine({
           for(const leg of [1,2]){
             t={...t,knockoutMatches:ko};
             const before=playedCount;
-            ko=ko.map(m=>m.stage===stage&&m.matchday===leg?play(m):m);
+            ko=ko.map(m=>m.stage===stage&&m.matchday===leg?playKnockout(m):m);
             if(playedCount>before&&!['instant','all','window'].includes(mode)) break;
           }
           ko=propagateKnockoutWinners(ko);
-        }else ko=propagateKnockoutWinners(ko.map(m=>stages.includes(m.stage)?play(m):m));
+        }else ko=propagateKnockoutWinners(ko.map(m=>stages.includes(m.stage)?playKnockout(m):m));
         if(stage==='QF'&&ko.filter(m=>m.stage==='QF').every(m=>m.played)) t=applyStageTransitionCardAmnesty(t,'AFTER_QF');
         if(mode!=='all'&&mode!=='instant'&&mode!=='window') break;
       }
+      if(!playedCount&&input.status==='KNOCKOUT'&&cmd.firstUnplayed&&ko.length===input.knockoutMatches.length&&ko.every((m,i)=>m.homeId===input.knockoutMatches[i]?.homeId&&m.awayId===input.knockoutMatches[i]?.awayId&&m.predetermined===input.knockoutMatches[i]?.predetermined))
+        return {updatedTournament:input,updatedNations:source,playedCount};
       if(t.type==='CONCACAF_NATIONS_LEAGUE')ko=[...ko,...cnlPrelims({...t,knockoutMatches:ko},nations,g=>computeGroupStandings(g,nations,t.year,t.type))];
       t=updateLeagueMovement({...t,knockoutMatches:ko});
       if(!ko.some(m=>m.stage==='PLAYOFF'&&!m.played)&&ko.some(m=>m.stage==='FINAL'&&m.leg!==1&&m.played)&&!ko.some(m=>m.stage==='THIRD'&&!m.played&&m.homeId&&m.awayId))

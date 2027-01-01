@@ -408,13 +408,14 @@ export default function App({useSession=useTimeline,shared}:AppProps={}) {
     const updatedTournament=next.activeTournament!;
     if(updatedTournament.qualificationZones?.some(pendingReview))
       showToast('Review UEFA playoff eligibility before advancing.');
-    else if((state.nationalDate||state.nationalCalendar)&&playedCount)
+    else if((shared||state.nationalDate||state.nationalCalendar)&&playedCount)
       showToast(`${playedCount} fixtures simulated. Future results count after matchday.`);
     else if(cmd.mode==='group'&&cmd.group!==undefined){
       const groups=cmd.zone===undefined?t.groups:t.qualificationZones?.[cmd.zone]?.groups;
       showToast(`${groups?.[cmd.group]?.name} · ${playedCount} fixture${playedCount===1?'':'s'} played`);
     }
     else if(cmd.mode==='window') showToast(`${playedCount} fixtures played through ${state.currentYear}.`);
+    else if(!playedCount&&(shared||state.nationalCalendar)) showToast('No remaining ready fixtures. Reserved results count after matchday.');
     else if(cmd.id&&!playedCount) showToast('Complete the preceding fixture first.');
   };
   const handleSimQualMatchday=(zone:number,id?:string,day?:number)=>simulate({mode:'day',zone,id,day});
@@ -1065,7 +1066,7 @@ export default function App({useSession=useTimeline,shared}:AppProps={}) {
       />
 
       <div className="flex min-w-0 flex-1 flex-col">
-        {timeline.controls}
+        {!shared&&timeline.controls}
         {simulating&&<Modal title="Simulating" className="simulation-progress" onClose={()=>{}}>
           <span role="status">Simulating…</span>
         </Modal>}
@@ -1088,11 +1089,11 @@ export default function App({useSession=useTimeline,shared}:AppProps={}) {
         </Modal>}
         {preview&&<FastForward state={state} checkpoint={timeline.checkpoint} error={timeline.error} saving={timeline.saving}
           close={notice=>{setPreview(false);if(notice)showToast(notice)}}/>}
-        <TopBar timelineName={timeline.summary?.name}
+        <TopBar timelineName={timeline.summary?.name} embedded={!!shared} embeddedStatus={shared?timeline.controls:undefined}
           state={state}
           activeScreen={activeScreen}
           onOpenStartPage={shared?shared.back:()=>setShowStartPage(true)}
-          homeLabel={shared?"Return to clubs":undefined}
+          homeLabel={shared?"Return to club competitions":undefined}
           onOpenScenarios={shared?undefined:()=>setScenarioModalOpen(true)}
           onChangeYear={handleChangeYear}
           onChangeDate={state.nationalCalendar?handleChangeDate:undefined}
