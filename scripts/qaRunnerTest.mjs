@@ -269,6 +269,26 @@ try{
   assert.ok(run().includes(`${coreCount}/${coreCount} passed · 0 reused`));
   write('scripts/clubFixtureReplay.mjs','// changed fixture');git('commit','-qam','changed source assertion');
   assert.ok(run().includes(`${coreCount}/${coreCount} passed · 0 reused`));
+  // A test-only correction inside the npm international gate transfers
+  // already passing partial evidence only on a byte-identical artifact.
+  git('update-ref','-d','refs/remotes/origin/main');
+  write('package.json',JSON.stringify({version:'1.6.1',scripts:{'test:international:browser':'node scripts/drawChoiceBrowser.mjs'}}));
+  write('scripts/qaPlan.mjs',`export const plan=[['build','node','build.mjs'],['probe','node','probe.mjs'],['international-browser','npm','run','test:international:browser']];`);
+  write('scripts/drawChoiceBrowser.mjs',"throw Error('AssertionError');");
+  git('add','.');git('commit','-qm','partial international gate fixture');
+  assert.match(run(['--only=probe,international-browser'],1),/international-browser \(assertion\)/);
+  write('scripts/drawChoiceBrowser.mjs','// corrected isolated browser assertion');
+  git('commit','-qam','correct test-only international draw assertion');
+  const internationalFixed=run(['--full']);
+  assert.match(internationalFixed,/3\/3 passed · 2 reused/);
+  assert.match(internationalFixed,/\[3\/3\] international-browser/);
+  run(['--verify','--full']);
+  // Even a previously successful international gate cannot be carried over
+  // once its owned test script changes.
+  write('scripts/drawChoiceBrowser.mjs',"throw Error('AssertionError: deliberate');");
+  git('commit','-qam','change passing browser test');
+  assert.match(run(['--full'],1),/2\/3 passed · 2 reused/);
+  run(['--verify','--full'],1);
   console.log('PASS dependency reuse across rebuilt artifacts, and rejection of changed engine, manifest, and test inputs');
   console.log('PASS actual scoped runner, known failure escalation, full verification and baseline invalidation');
   console.log('PASS worktree locking, interruption, retry, rebuild, policy-only reuse, invalidation, permission stop and deployment guards');

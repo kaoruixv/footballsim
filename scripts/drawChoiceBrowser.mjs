@@ -42,24 +42,43 @@ try{
  }
  console.log((await p.locator('.cup-header').innerText()).slice(0,480))
  const option=cb('Use historical finals draw')
- assert.equal(await option.count(),0)
+ const paths=cb('Use historical intercontinental playoff draw')
+ // Draw choices are available before qualifying, and the historical start
+ // now selects historical later-round draws unless the user opts out.
+ const historicalStart=mode!=='historical'
+ await option.waitFor()
+ assert.equal(await option.isChecked(),historicalStart)
  if(mode==='round'){
    await click(/AFC .*direct/)
    const two=cb('Use historical Round 2 draw')
    const three=cb('Use historical Round 3 draw')
    await two.waitFor()
+   await three.waitFor()
+   assert.equal(await two.isChecked(),true)
+   assert.equal(await three.isChecked(),true)
+   // Configure both rounds before simulation; the engine automatically fills
+   // the historical opening results and preserves explicit opt-outs.
+   await two.uncheck()
+   await two.check()
+   await two.uncheck()
+   await three.uncheck()
    await click('Sim Matchday')
    await click('Sim Matchday')
    await btn(/Advance AFC .*Round 2/).waitFor()
    assert.equal(await two.isChecked(),false)
-   await two.check()
-   await two.uncheck()
    assert.equal(await three.isChecked(),false)
    await click(/Advance AFC .*Round 2/)
    await two.waitFor({state:'hidden'})
    assert.equal(await three.isChecked(),false)
    console.log((await p.locator('.cup-header').innerText()).slice(0,350))
  }else{
+   const wantHistorical=mode==='historical'
+   await paths.waitFor()
+   assert.equal(await paths.isChecked(),historicalStart)
+   if(wantHistorical){await paths.check();await option.check()}
+   else {await paths.uncheck();await option.uncheck()}
+   assert.equal(await paths.isChecked(),wantHistorical)
+   assert.equal(await option.isChecked(),wantHistorical)
    if(mode==='seeded'){
      // Check the four regions with a new draw after their opening stage.
      for(const [code,round] of [['AFC',2],['CONCACAF',2],['UEFA',2],['OFC',3]]){
@@ -67,7 +86,8 @@ try{
        if(code==='OFC')await click('Sim Zone')
        const control=cb('Use historical Round '+round+' draw')
        await control.waitFor()
-       assert.equal(await control.isChecked(),false,code)
+       assert.equal(await control.isChecked(),true,code)
+       await control.uncheck()
        await control.check()
        await control.uncheck()
      }
@@ -75,29 +95,24 @@ try{
    await click('Sim All Qualifiers')
    await btn(/Draw Qualification Playoffs/).waitFor()
    {
-     const paths=cb(/Use historical intercontinental playoff draw/)
      await paths.waitFor()
-     assert.equal(await paths.isChecked(),false)
-     await paths.check()
-     if(mode==='seeded')await paths.uncheck()
+     assert.equal(await paths.isChecked(),wantHistorical)
      await click(/Draw Qualification Playoffs/)
      assert.equal(await paths.count(),0)
-     assert.equal(await p.getByText('Historical paths ·',{exact:true}).count(),mode==='historical'?1:0)
+     assert.equal(await p.getByText('Historical paths ·',{exact:true}).count(),wantHistorical?1:0)
      assert.equal(await option.count(),0)
      await click('Sim All Playoffs')
    }
    console.log((await p.locator('.cup-header').innerText()).slice(0,500))
    await option.waitFor()
-   assert.equal(await option.isChecked(),false)
-   await option.check()
-   if(mode==='seeded') await option.uncheck()
-   else{
+   assert.equal(await option.isChecked(),wantHistorical)
+   if(wantHistorical){
      await p.waitForTimeout(1200)
      await p.getByTitle('Save and recovery').filter({hasText:/Saved \d/}).waitFor()
      await p.reload({waitUntil:'domcontentloaded'})
      await click(/Continue Saved Timeline/)
      await p.keyboard.press('Escape')
-     assert(await option.isChecked())
+     assert.equal(await option.isChecked(),true)
    }
    for(const width of [320,1360]){
      await p.setViewportSize({width,height:1000})
@@ -109,8 +124,8 @@ try{
    await btn('Sim Matchday').waitFor()
    assert.equal(await option.count(),0)
    console.log((await p.locator('.cup-header').innerText()).slice(0,350))
-   assert.equal(await p.locator('.cup-header').getByText('Historical finals draw',{exact:true}).count(),mode==='historical'?1:0)
-   if(mode==='historical')await p.getByText(/^Historical finals groups/).first().waitFor()
+   assert.equal(await p.locator('.cup-header').getByText('Historical finals draw',{exact:true}).count(),wantHistorical?1:0)
+   if(wantHistorical)await p.getByText(/^Historical finals groups/).first().waitFor()
  }
  assert.deepEqual(errors,[])
  await p.close()

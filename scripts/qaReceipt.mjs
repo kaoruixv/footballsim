@@ -109,10 +109,23 @@ function policyOnlyReduction(previous,current,name){
         ['scripts/combinedCalendarBrowser.mjs',[
           ['combinedCalendarBrowser','node','scripts/combinedCalendarBrowser.mjs'],
           ['combined-full','node','scripts/combinedCalendarBrowser.mjs','--full-scope']]],
-        ['scripts/clubBrowser.mjs',[['clubBrowser','node','scripts/clubBrowser.mjs']]]
+        ['scripts/clubBrowser.mjs',[['clubBrowser','node','scripts/clubBrowser.mjs']]],
+        ['scripts/drawChoiceBrowser.mjs',[['international-browser','npm','run','test:international:browser']]]
       ];
       return isolated.some(([test,affected])=>{
         const allowed=new Set([test,'scripts/qaReceipt.mjs','scripts/qaRunnerTest.mjs','STATUS.md']);
+        // This standalone browser script is executed inside the npm gate.
+        // Prove the package/registry mapping before preserving unrelated
+        // exact-artifact evidence; never transfer the corrected gate itself.
+        if(test==='scripts/drawChoiceBrowser.mjs'&&changed.includes(test)){
+          const scripts=JSON.parse(git('show',after+':package.json')).scripts??{};
+          const references=Object.entries(scripts).filter(([,cmd])=>cmd.includes(test));
+          const target='test:international:browser';
+          if(references.length!==1||references[0][0]!==target||
+             !scripts[target].split(' && ').includes('node '+test)||
+             Object.entries(scripts).some(([key,cmd])=>key!==target&&cmd.includes(target))||
+             newPlan.some(row=>row[0]!=='international-browser'&&row.some(arg=>arg===target||arg===test)))return false;
+        }
         return changed.includes(test)&&changed.every(path=>allowed.has(path))&&
           affected.every(gate=>newPlan.some(row=>same(row,gate)))&&!affected.some(([id])=>id===name);
       });

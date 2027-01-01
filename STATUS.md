@@ -1,5 +1,11 @@
 # Current project status (short handoff)
 
+## 1.6.1 international draw test correction · 2027-01-02
+
+- Prior host [receipt](../qa-club-elo-table/browser-jkQP4L/receipt.json) on `e0f3ca8f`: seven of eight affected checks passed, with only international-browser failing in drawChoiceBrowser (early historical finals checkbox now intentionally present). Updated the browser test to exercise early defaults, explicit opt-outs, persistence, historical vs seeded paths and finals without changing runtime code.
+- PASS targeted SSR 2018 AFC and both 2026 qualification-to-finals modes (early choices, round transition, playoff/finals path, save validation), browser script syntax, receipt/impact/runner policy regressions. New isolated test-only receipt transfer is restricted to exact unchanged artifact/toolchain/scope and the sole international npm gate; unrelated passed checks can carry forward from the direct parent, but the corrected international gate cannot. Browser rerun still mandatory in Mac terminal (sandbox localhost EPERM).
+- Next: `bash scripts/clubIntegratedBrowserQa.sh --only=international-browser` (eligible build pass can reuse), then `--full --parallel=3`. Prior 160 successful checks on `9dd9061e` do not automatically transfer across the runtime changes in `807dd3b9`. The seven current passed gates can reuse on this test-only revision if the artifact and environment still match. No deployment.
+
 ## 1.6.1 parallel release QA repair · 2027-01-01
 
 - Implementation `807dd3b9` on `codex/161-parallel-qa`. Exact prior host [receipt](../qa-club-elo-table/browser-Ech2tg/receipt.json) for `9dd9061e`: 160/167, seven failures. Fixed Workshop copy allowlist and bounded provenance for pinned current/older 1.6.1 policies (three reported failures), optional match-centre rivalry settings, stale V9 integration assertion and two temporal national browser scenarios. No game engine or saved-version changes; existing 167 gates preserved.
