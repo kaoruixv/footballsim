@@ -126,7 +126,7 @@ export type Options = MatchOptions & {
   russiaAccess?: 'from-2027-v1'
   domesticPolicy?: 'background-v1' | 'selective-v1' | 'selective-v2' | 'selective-v3' | 'selective-v4' | 'selective-v5' | 'selective-v6' | 'selective-v7' | 'selective-v8' | 'selective-v9'
   historicalCutoff?: string;
-  resultPolicy?: 'results-2026-v1'|'europe-v2'|'europe-open-v2'|'europe-v3'|'europe-open-v3'|'europe-v4'|'europe-open-v4';
+  resultPolicy?: 'results-2026-v1'|'europe-v2'|'europe-open-v2'|'europe-v3'|'europe-open-v3'|'europe-v4'|'europe-open-v4'|'europe-v5'|'europe-open-v5';
   gapFillPolicy?: 'deterministic-v1';
   // New saves serve existing suspensions on recorded played matches even when no individual report is available.
   suspensionPolicy?:'played-fixture-v1'
