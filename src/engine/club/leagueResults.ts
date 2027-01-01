@@ -16,6 +16,7 @@ import summerScores from './calendarResults.json'
 // builds use the wider private ledger. The save pins its choice at creation.
 export const privateCoverage=!import.meta.env.PROD||import.meta.env.MODE==='private'
 export const newResultPolicy=privateCoverage?'europe-v5':'europe-open-v5'
+export const resultPolicyForDate=(date:string)=>date<'2026-01-01'?(privateCoverage?'europe-v4':'europe-open-v4'):newResultPolicy
 type ScoreRow = (string|number)[]
 const results:Record<string,ScoreRow[]>={...seasonScores,...summerScores}
 

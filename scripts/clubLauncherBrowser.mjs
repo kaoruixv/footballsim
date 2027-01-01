@@ -272,6 +272,21 @@ try {
         return option && option.getBoundingClientRect().bottom<=button.getBoundingClientRect().top;
       }),'Long Russia opt-in label must not overlap the launch button')
       await pickDate(kickoff)
+      if(kickoff==='2025-07-01'){
+        await search.fill('ITA.4.a')
+        const projected=p.locator('[data-competition="ITA.4.a"]')
+        await projected.waitFor()
+        assert.match(await projected.getAttribute('title'),/Projected fixtures/)
+        await hit(projected.locator('xpath=ancestor::button'))
+        await count(1)
+        await pickDate('2025-12-25')
+        await projected.waitFor({state:'hidden'})
+        await count(0)
+        await pickDate(kickoff)
+        await count(1)
+        await click('Clear all')
+        await count(0)
+      }
       const requests=[]
       p.on('request',req=>{if(req.url().includes('/club-profiles/reputation/'))requests.push(req.url())})
       await search.fill('Arsenal')

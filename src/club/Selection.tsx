@@ -5,7 +5,7 @@ import {useEffect, useMemo, useState} from 'react';
 import {Plus, X, Check, Globe2, Search, SlidersHorizontal, ArrowRight, ChevronDown, Layers} from 'lucide-react';
 import {catalogueForDate, firstStartDate, lastStartDate, starts, type Catalogue, type Entry, type Level, type Settings, type Start} from './contract';
 import {generatedEntries, validDate, type ClubDatabase} from './database';
-import {hasFormat, opensLater, uefaBundle, resolveSelection} from './bridge';
+import {hasFormat, opensLater, earlyLeagueAvailable, uefaBundle, resolveSelection} from './bridge';
 import {ClubLink,ClubProfileProvider} from './profiles/context';
 import {CompetitionLogo} from '../components/CompetitionLogo';
 import competitionArtwork from '../data/competitionLogos.json';
@@ -116,7 +116,7 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
   const [filter,setFilter]=useState('all');
   const [selections,setSelections]=useState<Partial<Record<Start|typeof firstStartDate,Settings>>>({});
   const selectionKey=early?firstStartDate:anchor
-  const settings=useMemo(()=>selections[selectionKey]??{},[selections,selectionKey]);
+  const storedSettings=useMemo(()=>selections[selectionKey]??{},[selections,selectionKey]);
   function setSettings(next:Settings) {
     if(uefaBundle.some(code=>next[code])){
       for(const code of uefaBundle)next[code]??='background';
@@ -134,13 +134,16 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
   const entries=useMemo(()=>{
     if(data?.start!==anchor) return [];
     const catalogue:Catalogue["competitions"]=[...data.competitions,...generatedEntries(anchor,true)];
-    const available=early?catalogue.filter(entry=>entry.season==='2025-26'&&entry.results>0&&(entry.tier!==null||isEuropean(entry.competition))):catalogue
+    const available=early?catalogue.filter(entry=>entry.season==='2025-26'&&(entry.results>0&&(entry.tier!==null||isEuropean(entry.competition))||entry.tier!==null&&earlyLeagueAvailable(entry.competition,entry.season,entry.teams,date))):catalogue
     return available.map(entry=>({
       ...entry,
       playable:hasFormat(entry.competition,anchor),
       partial:!entry.ties&&opensLater(anchor,entry.season,entry.results,entry.competition),
     }));
-  },[data,anchor,early]);
+  },[data,anchor,early,date]);
+  // Changing a 2025 date may make a membership-only league ineligible.
+  // Do not silently launch a hidden selection.
+  const settings=useMemo(()=>early?Object.fromEntries(Object.entries(storedSettings).filter(([code])=>entries.some(e=>e.competition===code))):storedSettings,[early,storedSettings,entries]);
   // Some cup-only associations have no league in this anchor's index.
   const associations=useMemo(()=>{
     const labels:Record<string,string>={...data?.associations, UEFA:'UEFA', FIFA:'FIFA global competitions',AFC:'AFC',CAF:'CAF',CCAF:'Concacaf',CONM:'CONMEBOL',OFC:'OFC'}
@@ -290,7 +293,7 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
         className="competition-pick" onClick={()=>select(id,active?undefined:major.has(id)?'detailed':'background')}>
         <span className="competition-lines">
           {details.map(({entry,code,status,state})=><span className="competition-line" data-competition={code} key={code}
-            title={isEuropean(entry.competition)&&anchor===starts[0]?'Qualifying rounds, league phase and knockouts':early?entry.results+' dated fixtures':entry.status==='generated'?coverage(entry):entry.results+' results · '+coverage(entry)}>
+            title={isEuropean(entry.competition)&&anchor===starts[0]?'Qualifying rounds, league phase and knockouts':early?(entry.results?entry.results+' dated fixtures':'Projected fixtures; January membership only'):entry.status==='generated'?coverage(entry):entry.results+' results · '+coverage(entry)}>
             <CompetitionLogo code={code} size={42}/>
             <span className="competition-label">
               <strong>{entry.title}</strong>
@@ -524,7 +527,7 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
           {selected.some(e=>e.status==='generated' && e.competition!=='ENG.FA') && <p className="text-xs text-amber-ink">Generated cups use available divisions. Entry lists, byes and dates are approximate.</p>}
           {!!linked.length&&linked.length<=20&&<p>Starting simulation adds {linked.join(', ')} for cups and promotion.</p>}
           {anchor==='2026-07-01' && settings['ENG.FA'] && <p className="text-xs text-amber-ink">FA Cup rounds without a complete recorded draw depend on the available English divisions.</p>}
-          {early&&<p>For 2025 starts, choose a 2025/26 league or the UEFA bundle including qualifiers. The game uses January 2026 squads and ratings. You can play matches on your start date.</p>}
+          {early&&<p>For 2025 starts, choose a 2025/26 league or the UEFA bundle including qualifiers. Scoreless leagues with a complete supported membership are selectable before their projected opening day. The game uses January 2026 squads and ratings; calendar-year 2025 memberships are not available. You can play matches on your start date.</p>}
           <p>{privateCoverage?'Private results · ':'Public results · '}Only recorded results count before your start date. Missing scores can leave standings incomplete and later rounds on hold.
             {privateCoverage&&<> Scores from <a href="https://football-data.co.uk/data.php">Football-Data</a> and <a href="https://github.com/L1nu-X/open-matchday">open-matchday</a>.</>}
           </p>

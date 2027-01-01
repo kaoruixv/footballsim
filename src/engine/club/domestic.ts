@@ -1,4 +1,5 @@
 import {splitResults} from './leagueResults'
+import {earlyMembershipOpening} from './calendarOrigin'
 import {japanLeagueCup} from './japanLeagueCup'
 import {koreaCup} from './koreaCup'
 import {northAmericanLeague} from './northAmerican'
@@ -245,7 +246,11 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
     for(const f of maltaOpening.schedule)cal.game(e,{...f,source:'scheduled',publishedPairing:true,publishedDate:true},undefined,true)
     warning(e,'2025 opening phase results and January matchdays 15–16 restored from sourced records.')
   }
-  const missing = p && cal.input.start > opening && !p.results.some(r => r.counts)&&!recoverMalta
+  const earlyProjection=!!p&&!p.results.length&&
+    (cal.input.options.resultPolicy==='europe-v4'||cal.input.options.resultPolicy==='europe-open-v4')&&
+    earlyMembershipOpening(code,label,ids.length,cal.origin,rule)
+  if(earlyProjection)warning(e,'Projected 2025/26 schedule using January membership. No historical scores inferred.')
+  const missing = p && !earlyProjection && cal.input.start > opening && !p.results.some(r => r.counts)&&!recoverMalta
   if(rule.championship==='chinaRegional'&&wrongSize&&cal.input.options.afcDomesticPolicy){
     e.deferred=true
     warning(e,'Regional field has unresolved administrative vacancies; fixtures and classification withheld.')
@@ -253,7 +258,7 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
   }
   if(rule.championship==='indonesiaTriple'&&!wrongSize)return indonesiaTriple(cal,e,ids,rule,opening,closed,!!missing)
   if(rule.championship==='chinaRegional'&&!wrongSize)return chinaRegionalLeague(cal,e,ids,rule,opening,closed,!!missing)
-  const regularStart=missing?opening:opening<cal.input.start?cal.input.start:opening
+  const regularStart=missing||earlyProjection?opening:opening<cal.input.start?cal.input.start:opening
   const regularEndDate=rule.splitOn?finish+'-'+rule.splitOn:rule.split?
     day(closed,-Math.floor((Date.parse(closed)-Date.parse(regularStart))/259200000)):closed
   if (missing && !wrongSize && rule.provisional) {
@@ -320,7 +325,7 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
   // With no published template, schedule the remaining pairings after the
   // imported standings. Never project a second game over a recorded score.
   const cutoffOpt=cal.input.options.historicalCutoff
-  let floor=recorded&&!p?.scheduled?.length
+  let floor=earlyProjection?cal.origin:recorded&&!p?.scheduled?.length
     ?cutoffOpt??cal.input.start
     :cal.input.start
   if(cal.input.options.gapFillPolicy==='deterministic-v1'&&recorded&&!p?.scheduled?.length&&cutoffOpt&&cutoffOpt>cal.input.start){
