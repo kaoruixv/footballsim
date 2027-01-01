@@ -99,7 +99,7 @@ export function schedule(cal: Calendar, e: Edition, ids: string[], legs: number,
     if(!count)return
     // A verified regular season can run past the template's split date.
     // Preserve late games and fit only the residual unplayed pairings.
-    if((cal.input.options.resultPolicy==='europe-v3'||cal.input.options.resultPolicy==='europe-v4'||cal.input.options.resultPolicy==='europe-v5'||cal.input.options.resultPolicy==='europe-open-v5'||cal.input.options.resultPolicy==='europe-v6'||cal.input.options.resultPolicy==='europe-v7')&&stage==='league'&&cal.recordedLeagues.has(editionKey(e))&&to<day(from,count-1)){
+    if((cal.input.options.resultPolicy==='europe-v3'||cal.input.options.resultPolicy==='europe-v4'||cal.input.options.resultPolicy==='europe-v5'||cal.input.options.resultPolicy==='europe-open-v5'||cal.input.options.resultPolicy==='europe-v6'||cal.input.options.resultPolicy==='europe-v7'||cal.input.options.resultPolicy==='europe-v8'||cal.input.options.resultPolicy==='europe-open-v8')&&stage==='league'&&cal.recordedLeagues.has(editionKey(e))&&to<day(from,count-1)){
       to=day(from,3*count)
     }
     const span = (Date.parse(to) - Date.parse(from)) / 86400000
@@ -255,10 +255,10 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
     warning(e,'2025 opening phase results and January matchdays 15–16 restored from sourced records.')
   }
   const earlyProjection=!!p&&!p.results.length&&
-    (cal.input.options.resultPolicy==='europe-v4'||cal.input.options.resultPolicy==='europe-open-v4')&&
+    (cal.input.options.resultPolicy==='europe-v4'||cal.input.options.resultPolicy==='europe-open-v4'||cal.input.options.resultPolicy==='europe-v8'||cal.input.options.resultPolicy==='europe-open-v8')&&
     earlyMembershipOpening(code,label,ids.length,cal.origin,rule)
   if(earlyProjection)warning(e,'Projected 2025/26 schedule using January membership. No historical scores inferred.')
-  const recoveredBrazil=code==='BRA.1'&&label==='2026'&&cal.input.start==='2026-07-01'&&cal.input.options.resultPolicy==='europe-v7'&&
+  const recoveredBrazil=code==='BRA.1'&&label==='2026'&&cal.input.start==='2026-07-01'&&(cal.input.options.resultPolicy==='europe-v7'||cal.input.options.resultPolicy==='europe-v8')&&
     [...(cal.recordedLeagues.get(editionKey(e))?.values()??[])].filter(g=>g.date<'2026-07-01'&&g.source==='historical').length===177
   const missing = p && !earlyProjection && cal.input.start > opening && !p.results.some(r => r.counts)&&!recoverMalta&&!recoveredBrazil
   if(rule.championship==='chinaRegional'&&wrongSize&&cal.input.options.afcDomesticPolicy){

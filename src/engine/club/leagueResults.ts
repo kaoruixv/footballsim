@@ -17,8 +17,8 @@ import summerScores from './calendarResults.json'
 // The normal production build is shareable. Development and explicit local
 // builds use the wider private ledger. The save pins its choice at creation.
 export const privateCoverage=!import.meta.env.PROD||import.meta.env.MODE==='private'
-export const newResultPolicy=privateCoverage?'europe-v5':'europe-open-v5'
-export const resultPolicyForDate=(date:string)=>date<'2026-01-01'?(privateCoverage?'europe-v4':'europe-open-v4'):newResultPolicy
+export const newResultPolicy=privateCoverage?'europe-v8':'europe-open-v8'
+export const resultPolicyForDate=(_date:string)=>newResultPolicy
 type ScoreRow = (string|number)[]
 const results:Record<string,ScoreRow[]>={...seasonScores,...summerScores}
 
@@ -88,18 +88,29 @@ for(const [key,rows] of Object.entries(additionalV7)){
   currentV7[key]=[...prior,...rows.filter(row=>!seen.has(row.slice(0,3).join('/')))].sort(([a],[b])=>a<b?-1:a>b?1:0)
 }
 
+// V8 consolidates the two independently versioned ledgers. V6/V7 still
+// descend from V3 for exact replay, and V8 adds their audited occurrences to
+// V5 without replacing any retained V5 score. V6/V7 are private-only.
+const currentV8:Record<string,ScoreRow[]>={...currentV5}
+for(const ledger of [additionalV6,additionalV7])for(const [key,rows] of Object.entries(ledger)){
+  const prior=currentV8[key]??[]
+  const seen=new Set(prior.map(row=>row.slice(0,3).join('/')))
+  currentV8[key]=[...prior,...rows.filter(row=>!seen.has(row.slice(0,3).join('/')))].sort(([a],[b])=>a<b?-1:a>b?1:0)
+}
+
 export function splitResults(code:string,season:string,policy?:string){
   const archive:Record<string,ScoreRow[]>=splitScores
-  return policy==='europe-v3'||policy==='europe-v4'||policy==='europe-v5'||policy==='europe-v6'||policy==='europe-v7'?archive[code+'/'+season]??[]:[]
+  return policy==='europe-v3'||policy==='europe-v4'||policy==='europe-v5'||policy==='europe-v6'||policy==='europe-v7'||policy==='europe-v8'?archive[code+'/'+season]??[]:[]
 }
 
 export function leagueResults(code:string,season:string,policy:string=newResultPolicy){
   const key=code+'/'+season
   const archive=
     policy==='results-2026-v1'?results:
-    policy==='europe-open-v5'?openV5:
+    (policy==='europe-open-v5'||policy==='europe-open-v8')?openV5:
     policy==='europe-open-v4'?openV4:
     policy.startsWith('europe-open-')?open:
+    policy==='europe-v8'?currentV8:
     policy==='europe-v7'?currentV7:
     policy==='europe-v6'?currentV6:
     policy==='europe-v5'?currentV5:

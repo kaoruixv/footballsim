@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import {createServer} from 'vite'
+import v4 from '../src/engine/club/extraLeagueScoresV4.json' with {type:'json'}
+import v5 from '../src/engine/club/extraLeagueScoresV5.json' with {type:'json'}
+import openV4 from '../src/engine/club/publicLeagueScoresV4.json' with {type:'json'}
+import openV5 from '../src/engine/club/publicLeagueScoresV5.json' with {type:'json'}
 import supplement from '../src/engine/club/extraLeagueScoresV6.json' with {type:'json'}
 import agent1 from '../src/engine/club/extraLeagueScoresV7.json' with {type:'json'}
 const server=await createServer({optimizeDeps:{noDiscovery:true},server:{middlewareMode:true,hmr:false,ws:false},appType:'custom'})
@@ -9,9 +13,28 @@ try{
  const load=path=>server.ssrLoadModule('/src/club/'+path+'.ts')
  const {ClubDatabase}=await load('database')
  const {create,change,validate,storageCopy,currentEloPolicy,prepareSimulation}=await load('saves')
- const {leagueResults}=await server.ssrLoadModule('/src/engine/club/leagueResults.ts')
+ const {leagueResults,resultPolicyForDate}=await server.ssrLoadModule('/src/engine/club/leagueResults.ts')
  globalThis.fetch=async url=>new Response(await readFile('club-data/'+String(url).split('/clubs/')[1].replace(/catalogue\/(20\d\d-\d\d-\d\d)\.json$/,'$1/index.json')),{headers:{'Content-Type':'application/json'}})
  const db=new ClubDatabase()
+ // V8 deliberately unites two independently versioned branches. Exact V5,
+ // V6, V7 and public score rows remain unchanged and no private rows leak.
+ const oldKeys=new Set([...Object.keys(v4),...Object.keys(v5),...Object.keys(openV4),...Object.keys(openV5)])
+ const newKeys=new Set([...Object.keys(supplement),...Object.keys(agent1)])
+ let added=0
+ for(const key of new Set([...oldKeys,...newKeys])){
+   const [competition,season]=key.split('/')
+   const prev=leagueResults(competition,season,'europe-v5')
+   const rows=[...(supplement[key]??[]),...(agent1[key]??[])]
+   const merged=[...prev,...rows].sort(([a],[b])=>a<b?-1:a>b?1:0)
+   const keys=new Set(merged.map(r=>r.slice(0,3).join('/')))
+   assert.equal(keys.size,merged.length,key+' V8 occurrence collision')
+   assert.deepEqual(leagueResults(competition,season,'europe-v8'),merged,key+' V8 union')
+   assert.deepEqual(leagueResults(competition,season,'europe-open-v8'),leagueResults(competition,season,'europe-open-v5'),key+' public V8 isolation')
+   added+=rows.length
+ }
+ assert.equal(added,1152)
+ for(const date of ['2025-07-01','2026-01-01','2026-07-01','2027-01-01'])assert.equal(resultPolicyForDate(date),'europe-v8')
+ console.log('PASS V8 occurrence union',oldKeys.size,newKeys.size,added,'new private records; public archive unchanged')
  for(const [key,rows] of Object.entries(supplement)){
    const [competition,season]=key.split('/')
    const start=season==='2025-26'?'2026-01-01':'2026-07-01'
@@ -34,7 +57,7 @@ try{
    const {timeline,reserve}=await prepareSimulation(first,db)
    for(const date of [rows[Math.floor(rows.length/2)][0],start==='2026-01-01'?'2026-06-30':'2027-01-01']){
      const t=change(timeline,{type:'begin',startDate:date,reserve})
-     assert.equal(t.snapshot.simulation.state.options.resultPolicy,'europe-v7')
+     assert.equal(t.snapshot.simulation.state.options.resultPolicy,'europe-v8')
      const e=t.snapshot.simulation.state.editions.find(x=>x.competition===competition&&x.season===season)
      assert(e,key)
      for(const [day,home,away,hg,ag] of rows.filter(r=>r[0]<date)){
@@ -50,7 +73,7 @@ try{
    console.log('PASS',key,rows.length,'validated occurrences, cutoffs, save replay')
  }
  // Agent 1 independently confirmed corrections already made in V3.
- for(const policy of ['europe-v3','europe-v6','europe-v7']){
+ for(const policy of ['europe-v3','europe-v6','europe-v7','europe-v8']){
    const esp=leagueResults('ESP.1','2026-27',policy)
    assert.deepEqual(esp.filter(r=>r[1]==='d0526a0e5e78f5c686e7'&&r[2]==='3684f39506774935461a'),[['2026-12-09','d0526a0e5e78f5c686e7','3684f39506774935461a',0,5]])
    const rus=leagueResults('RUS.1','2026-27',policy)
@@ -77,7 +100,7 @@ try{
    const {timeline,reserve}=await prepareSimulation(first,db)
    for(const date of ['2026-09-15','2027-01-01']){
      const t=change(timeline,{type:'begin',startDate:date,reserve})
-     assert.equal(t.snapshot.simulation.state.options.resultPolicy,'europe-v7')
+     assert.equal(t.snapshot.simulation.state.options.resultPolicy,'europe-v8')
      const e=t.snapshot.simulation.state.editions.find(x=>x.competition===competition&&x.season===season)
      assert(e,key)
      const stage=competition==='ARG.1'?'Clausura':'league'

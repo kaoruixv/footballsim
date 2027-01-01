@@ -23,8 +23,10 @@ try {
     'europe-v4': 180,
     'europe-open-v5': 180,
     'europe-v5': 180,
+    'europe-open-v8': 180,
+    'europe-v8': 180,
   }
-  for (const policy of ['europe-open-v3', 'europe-v3', 'europe-open-v4', 'europe-v4', 'europe-open-v5', 'europe-v5']) {
+  for (const policy of ['europe-open-v3', 'europe-v3', 'europe-open-v4', 'europe-v4', 'europe-open-v5', 'europe-v5', 'europe-open-v8', 'europe-v8']) {
     const pack = loadPack('ENG.1')
     const verifiedRows = leagueResults('ENG.1', '2026-27', policy).filter(r => r[0] >= start && r[0] < cutoff)
     assert.equal(verifiedRows.length, eng1Expected[policy], `${policy}: expected ${eng1Expected[policy]} verified ENG.1 rows`)
@@ -67,7 +69,7 @@ try {
     if (policy === 'europe-open-v3') {
       assert(simulatedPre.length >= 90, `europe-open-v3: expected >= 90 deterministic gap matches, got ${simulatedPre.length}`)
       assert(simulatedPre.every(f => f.gapFallback === true), 'europe-open-v3: simulated gap matches must carry gapFallback=true')
-    } else if (policy === 'europe-open-v4' || policy === 'europe-v4' || policy === 'europe-open-v5' || policy === 'europe-v5') {
+    } else if (policy === 'europe-open-v4' || policy === 'europe-v4' || policy === 'europe-open-v5' || policy === 'europe-v5' || policy === 'europe-open-v8' || policy === 'europe-v8') {
       assert.equal(simulatedPre.length, 0, `${policy}: expected 0 simulated gap matches for ENG.1 through 2026-12-30, got ${simulatedPre.length}`)
     }
 
@@ -156,7 +158,9 @@ try {
   }
   for (const [code, spec] of Object.entries(expectedV5)) {
     const pack = loadPack(code)
-    for (const [policy, expectedHist] of [['europe-open-v5', spec.open], ['europe-v5', spec.priv]]) {
+    const policies=[['europe-open-v5', spec.open], ['europe-v5', spec.priv]]
+    if(['CRO.1','ENG.3','BLR.1'].includes(code))policies.push(['europe-open-v8',spec.open],['europe-v8',spec.priv])
+    for (const [policy, expectedHist] of policies) {
       const options = {
         domesticVersion: 7,
         domesticPolicy: 'selective-v9',
@@ -176,7 +180,7 @@ try {
       assert(pre.every(f => !!f.score), `${code} (${policy}): unplayed pre-cutoff league fixture`)
       assert(!pre.some(f => f.historicalUnknown), `${code} (${policy}): unexpected pre-cutoff historicalUnknown`)
     }
-    console.log(`PASS v5 ${code}/${spec.season}: open=${spec.open}, priv=${spec.priv}`)
+    console.log(`PASS ${code}/${spec.season}: ${policies.map(([policy])=>policy).join(", ")}; open=${spec.open}, priv=${spec.priv}`)
   }
 } finally {
   await server.close()

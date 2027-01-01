@@ -91,6 +91,7 @@ try{
   const firstNew=await preview(['ITA.4.a'])
   const newPrepared=await prepareSimulation(firstNew,db)
   const newSave=change(newPrepared.timeline,{type:'begin',startDate:'2025-07-01',reserve:newPrepared.reserve})
+  assert.equal(newSave.snapshot.simulation.state.options.resultPolicy,'europe-v8')
   assert(fixtures(newSave,'ITA.4.a').some(f=>f.date<anchor))
   const nextDate=fixtures(newSave,'ITA.4.a')[0].date
   const next=change(newSave,{type:'advance',through:nextDate})

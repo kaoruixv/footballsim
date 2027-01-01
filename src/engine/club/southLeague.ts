@@ -74,8 +74,8 @@ export function southLeague(cal:Calendar,e:Edition,ids:string[],year:number,rule
     return clubs(e.table)
   }
   function play(group:string[],stage:string,legs:number,from:string,to:string,template?:Pairing[][],base:Row[]=[]){
-    const actual=host==='ARG'&&year===2026&&stage==='Clausura'&&july&&cal.input.options.resultPolicy==='europe-v7'
-      ?leagueResults(e.competition,String(year),'europe-v7'):[]
+    const actual=host==='ARG'&&year===2026&&stage==='Clausura'&&july&&(cal.input.options.resultPolicy==='europe-v7'||cal.input.options.resultPolicy==='europe-v8')
+      ?leagueResults(e.competition,String(year),cal.input.options.resultPolicy):[]
     if(actual.length===240){
       for(const [d,h,a,hg,ag,round] of actual){
         const day=String(d),home=String(h),away=String(a)

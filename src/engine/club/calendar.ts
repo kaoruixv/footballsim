@@ -284,7 +284,7 @@ export class Calendar {
       // A published four-leg season can have the same home/away pair
       // twice. Match each occurrence to its own opening round in date order.
       const slots=new Map<string,number[]>()
-      if(rows&&rows.length&&(input.options.resultPolicy==='europe-v3'||input.options.resultPolicy==='europe-v4'||input.options.resultPolicy==='europe-v5'||input.options.resultPolicy==='europe-open-v5'||input.options.resultPolicy==='europe-v6'||input.options.resultPolicy==='europe-v7')&&p.scheduled?.length){
+      if(rows&&rows.length&&(input.options.resultPolicy==='europe-v3'||input.options.resultPolicy==='europe-v4'||input.options.resultPolicy==='europe-v5'||input.options.resultPolicy==='europe-open-v5'||input.options.resultPolicy==='europe-v6'||input.options.resultPolicy==='europe-v7'||input.options.resultPolicy==='europe-v8'||input.options.resultPolicy==='europe-open-v8')&&p.scheduled?.length){
         for(const game of [...p.scheduled].sort((a,b)=>a.round-b.round)){
           const key=game.home+'/'+game.away
           if(!slots.has(key))slots.set(key,[])
@@ -301,16 +301,16 @@ export class Calendar {
           // July core packs already include the first half of calendar-year leagues.
           // V6 includes one independently sourced award absent from the January
           // core (Podillya–Prykarpattia). No general pre-anchor backfill.
-          const openingAward=(input.options.resultPolicy==='europe-v6'||input.options.resultPolicy==='europe-v7')&&season==='UKR.2/2025-26'&&
+          const openingAward=(input.options.resultPolicy==='europe-v6'||input.options.resultPolicy==='europe-v7'||input.options.resultPolicy==='europe-v8')&&season==='UKR.2/2025-26'&&
             date==='2025-09-28'&&home==='1e4f11fc5575bfb6aa6d'&&away==='c448abfe78b148247dbf'&&hg===0&&ag===3
-          const brazilOpening=input.options.resultPolicy==='europe-v7'&&season==='BRA.1/2026'&&input.start==='2026-07-01'&&typeof date==='string'&&date<'2026-07-01'
+          const brazilOpening=(input.options.resultPolicy==='europe-v7'||input.options.resultPolicy==='europe-v8')&&season==='BRA.1/2026'&&input.start==='2026-07-01'&&typeof date==='string'&&date<'2026-07-01'
           if(typeof date!=='string'||date<input.start&&!openingAward&&!brazilOpening)continue
           check(typeof home==='string'&&typeof away==='string'&&typeof hg==='number'&&typeof ag==='number'&&p.clubs[home]&&p.clubs[away],'Invalid league result')
           // Generated calendars consume every meeting. Only a published
           // template needs lookup by directed pairing to replace a fixture.
           const key=home+'/'+away
           const round=slots.get(key)?.shift()
-          const pair=round!==undefined?pairing(home,away,round):!p.scheduled?.length&&(input.options.resultPolicy==='europe-v3'||input.options.resultPolicy==='europe-v4'||input.options.resultPolicy==='europe-v5'||input.options.resultPolicy==='europe-open-v5'||input.options.resultPolicy==='europe-v6'||input.options.resultPolicy==='europe-v7')?key+'/'+date:key
+          const pair=round!==undefined?pairing(home,away,round):!p.scheduled?.length&&(input.options.resultPolicy==='europe-v3'||input.options.resultPolicy==='europe-v4'||input.options.resultPolicy==='europe-v5'||input.options.resultPolicy==='europe-open-v5'||input.options.resultPolicy==='europe-v6'||input.options.resultPolicy==='europe-v7'||input.options.resultPolicy==='europe-v8'||input.options.resultPolicy==='europe-open-v8')?key+'/'+date:key
           if(date>=cutoff){
             // A provisional round may already have passed. Keep the actual
             // pairing playable, without copying its outcome into the save.
@@ -440,7 +440,7 @@ export class Calendar {
     check(home !== away, 'Self fixture')
     this.add(e, home)
     this.add(e, away)
-    const occurrence=recorded&&stage==='league'&&!plan.round&&(this.input.options.resultPolicy==='europe-v3'||this.input.options.resultPolicy==='europe-v4'||this.input.options.resultPolicy==='europe-v5'||this.input.options.resultPolicy==='europe-open-v5'||this.input.options.resultPolicy==='europe-v6'||this.input.options.resultPolicy==='europe-v7')
+    const occurrence=recorded&&stage==='league'&&!plan.round&&(this.input.options.resultPolicy==='europe-v3'||this.input.options.resultPolicy==='europe-v4'||this.input.options.resultPolicy==='europe-v5'||this.input.options.resultPolicy==='europe-open-v5'||this.input.options.resultPolicy==='europe-v6'||this.input.options.resultPolicy==='europe-v7'||this.input.options.resultPolicy==='europe-v8'||this.input.options.resultPolicy==='europe-open-v8')
       ?plan.date:undefined
     const id = plan.id ?? [encodeURIComponent(stage),encodeURIComponent(plan.round??occurrence??''),
       encodeURIComponent(plan.leg??''),encodeURIComponent(home),encodeURIComponent(away)].join(':')
