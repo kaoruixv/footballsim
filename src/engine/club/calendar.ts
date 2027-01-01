@@ -252,7 +252,7 @@ export class Calendar {
         const value = input.options.estimates?.[c.id] ?? estimate ?? c.estimate ?? previous?.estimate ?? 1450
         check(Number.isFinite(value), 'Invalid estimate')
         const entry=c.elo == null ? { ...c, estimate: value } : c
-        this.clubs[c.id] = usesCalibratedElo(input.options.eloPolicy)?calibratedClub(entry,input.start,input.options.eloPolicy):entry
+        this.clubs[c.id] = usesCalibratedElo(input.options.eloPolicy)?calibratedClub(entry,input.start,input.options.eloPolicy,calendarOrigin(input.start,input.options)):entry
       }
     }
     for (const p of input.packs) {

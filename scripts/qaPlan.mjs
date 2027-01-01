@@ -140,6 +140,7 @@ export const plan = [
   ["elo-v8-replay-hash", "node", "scripts/clubEloLegacyHash.mjs"],
   ["elo-v9-global", "node", "scripts/clubEloGlobal.mjs"],
   ["elo-v9-balance", "node", "scripts/clubEloV9.mjs"],
+  ["elo-v10-snapshots", "node", "scripts/clubEloV10.mjs"],
   ["elo-v7-replay", "node", "scripts/clubEloV2.mjs", "half-year-v7"],
   ["elo-v6-replay", "node", "scripts/clubEloV2.mjs", "half-year-v6"],
   ["elo-save-archive", "node", "scripts/clubEloArchiveBrowser.mjs"],
