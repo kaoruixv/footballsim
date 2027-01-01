@@ -21,8 +21,10 @@ try {
     'europe-v3': 170,
     'europe-open-v4': 180,
     'europe-v4': 180,
+    'europe-open-v5': 180,
+    'europe-v5': 180,
   }
-  for (const policy of ['europe-open-v3', 'europe-v3', 'europe-open-v4', 'europe-v4']) {
+  for (const policy of ['europe-open-v3', 'europe-v3', 'europe-open-v4', 'europe-v4', 'europe-open-v5', 'europe-v5']) {
     const pack = loadPack('ENG.1')
     const verifiedRows = leagueResults('ENG.1', '2026-27', policy).filter(r => r[0] >= start && r[0] < cutoff)
     assert.equal(verifiedRows.length, eng1Expected[policy], `${policy}: expected ${eng1Expected[policy]} verified ENG.1 rows`)
@@ -65,7 +67,7 @@ try {
     if (policy === 'europe-open-v3') {
       assert(simulatedPre.length >= 90, `europe-open-v3: expected >= 90 deterministic gap matches, got ${simulatedPre.length}`)
       assert(simulatedPre.every(f => f.gapFallback === true), 'europe-open-v3: simulated gap matches must carry gapFallback=true')
-    } else if (policy === 'europe-open-v4' || policy === 'europe-v4') {
+    } else if (policy === 'europe-open-v4' || policy === 'europe-v4' || policy === 'europe-open-v5' || policy === 'europe-v5') {
       assert.equal(simulatedPre.length, 0, `${policy}: expected 0 simulated gap matches for ENG.1 through 2026-12-30, got ${simulatedPre.length}`)
     }
 
@@ -141,6 +143,40 @@ try {
     const totalPlayed = e.table.reduce((sum, r) => sum + r.played, 0)
     assert.equal(totalPlayed, pre.length * 2, `${code}: standings played mismatch`)
     console.log(`PASS ${code} (${policy}): pre=${pre.length} (hist=${hist.length}, simGap=${simGap.length}), post=${post.length}`)
+  }
+
+  const expectedV5 = {
+    'AUT.2': {season: '2026-27', open: 128, priv: 128},
+    'BLR.1': {season: '2026', open: 240, priv: 240},
+    'KAZ.1': {season: '2026', open: 240, priv: 240},
+    'CRO.1': {season: '2026-27', open: 88, priv: 88},
+    'ROU.2': {season: '2026-27', open: 40, priv: 40},
+    'ENG.3': {season: '2026-27', open: 12, priv: 256},
+    'SCO.1': {season: '2026-27', open: 6, priv: 123},
+  }
+  for (const [code, spec] of Object.entries(expectedV5)) {
+    const pack = loadPack(code)
+    for (const [policy, expectedHist] of [['europe-open-v5', spec.open], ['europe-v5', spec.priv]]) {
+      const options = {
+        domesticVersion: 7,
+        domesticPolicy: 'selective-v9',
+        eloPolicy: 'half-year-v8',
+        fixturePolicy: 'future-template-v1',
+        historicalCutoff: cutoff,
+        resultPolicy: policy,
+        gapFillPolicy: 'deterministic-v1',
+      }
+      const init = create([pack], 42, {[code]: 'background'}, options)
+      const atDec31 = apply(init, {type: 'advance', through: '2026-12-30'})
+      const e = atDec31.editions.find(x => x.competition === code && x.season === spec.season)
+      assert(e, `Missing ${code}/${spec.season} under ${policy}`)
+      const pre = e.fixtures.filter(f => f.date < cutoff && f.stage === 'league')
+      const hist = pre.filter(f => f.source === 'historical')
+      assert.equal(hist.length, expectedHist, `${code} (${policy}): expected ${expectedHist} verified matches, got ${hist.length}`)
+      assert(pre.every(f => !!f.score), `${code} (${policy}): unplayed pre-cutoff league fixture`)
+      assert(!pre.some(f => f.historicalUnknown), `${code} (${policy}): unexpected pre-cutoff historicalUnknown`)
+    }
+    console.log(`PASS v5 ${code}/${spec.season}: open=${spec.open}, priv=${spec.priv}`)
   }
 } finally {
   await server.close()
