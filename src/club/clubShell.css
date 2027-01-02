@@ -138,8 +138,11 @@
  .club-match-actions .fm-btn{flex:1 1 110px;padding:6px;font-size:12px}
 }
 
-.club-schedule-row{display:grid;grid-template-columns:18px 18px 12px minmax(0,1fr) auto;align-items:center;gap:8px;min-height:44px;flex:1;min-width:0;padding:6px 8px;text-align:left}
+.club-schedule-row{display:grid;grid-template-columns:22px 14px minmax(0,1fr) auto;align-items:center;gap:8px;min-height:44px;flex:1;min-width:0;padding:6px 8px;text-align:left}
 .club-schedule-row>span:first-child{white-space:nowrap}
+.club-schedule-competition{display:block;color:var(--color-muted);font-size:11px;line-height:1.4;margin-top:3px}
+.club-schedule-scorers{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--color-muted);font-size:11px;line-height:1.5;margin-top:2px}
+.club-schedule-row .club-profile-link{max-width:100%}
 .history-modes button[aria-pressed=true]{background:var(--color-accent-ink);color:var(--color-surface);border-color:transparent}
 .club-schedule-row:hover{background:var(--color-inset)}
 .club-schedule-row .club-form .D{background:#eab340;color:#271b00}

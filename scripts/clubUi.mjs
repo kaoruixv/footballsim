@@ -87,12 +87,27 @@ try{
    assert.deepEqual(form.get(c)?.map(r=>r.result)??[],expected.map(r=>r.hg===r.ag?'D':(r.hg>r.ag)===(r.home===c)?'W':'L'));
  }
  // Shootouts decide a drawn match's displayed form, not an unequal leg's score.
- const {matchSummary,Schedule}=await server.ssrLoadModule('/src/club/profiles/Schedule.tsx');
+ const {matchSummary,Schedule,scheduleScorers,scheduleCompetitionTitle}=await server.ssrLoadModule('/src/club/profiles/Schedule.tsx');
  const firstLeg={...leg,date:'2026-06-01',score:{hg:1,ag:0},source:'simulated'};
  const secondLeg={...second,date:'2026-06-08',score:{hg:1,ag:0,kicks:[3,4]},winner:home,source:'simulated'};
  const drawOnPens={...leg,id:'penalty',leg:undefined,date:'2026-06-15',score:{hg:1,ag:1,kicks:[5,4]},winner:home,source:'historical'};
  const drawWithoutPens={...drawOnPens,id:'draw',date:'2026-06-22',score:{hg:1,ag:1},winner:undefined};
- const matchFixtures=[firstLeg,secondLeg,drawOnPens,drawWithoutPens];
+ const scorerFixture={...firstLeg,stage:'round-2',tie:'round-2.1',players:{goals:[
+   {teamId:home,scorerName:'Test Player',scorerId:'p1',minute:20},
+   {teamId:home,scorerName:'Test Player',scorerId:'p1',minute:81},
+   {teamId:home,scorerName:'Opponent Player',isOwnGoal:true,minute:88},
+   {teamId:away,scorerName:'Other Side',minute:33},
+   {teamId:home,scorerName:'',teamOnly:true,minute:42}
+ ]}};
+ assert.equal(scheduleScorers(home,scorerFixture,'2026-07-01'),'Test Player 20′, 81′; Opponent Player (OG) 88′');
+ assert.equal(scheduleScorers(away,scorerFixture),'Other Side 33′');
+ assert.equal(scheduleScorers(home,scorerFixture,scorerFixture.date),'');
+ assert.equal(scheduleScorers(home,{...scorerFixture,historicalUnknown:true}),'');
+ assert.equal(scheduleScorers(home,{...scorerFixture,counts:false}),'');
+ assert.equal(scheduleScorers(home,{...scorerFixture,players:undefined,compact:{scorers:[{teamId:home,name:'Archived Player'},{teamId:home,name:'Archived Player'}]}}),'Archived Player ×2');
+ assert.equal(scheduleCompetitionTitle('League Cup',scorerFixture),'League Cup · Round 2');
+ assert.equal(scheduleCompetitionTitle('Premier League',{...scorerFixture,stage:'league'}),'Premier League');
+ const matchFixtures=[scorerFixture,secondLeg,drawOnPens,drawWithoutPens];
  const matchEdition={...edition,fixtures:matchFixtures};
  for(const [club,expected] of [[home,['W','L','W','D']],[away,['L','W','L','D']]]){
    assert.deepEqual(recentForm(matchFixtures).get(club).map(r=>r.result),expected);
@@ -103,6 +118,12 @@ try{
  const summary=matchSummary(home,{edition:matchEdition,fixture:secondLeg});
  assert.equal(summary.score,'0–1');assert.equal(summary.extras,'Pens 4–3 · Agg 1–1');
  const scheduleHtml=element(Schedule,{id:home,record:{packs:[pack],current:[matchEdition],editions:[matchEdition],state:{date:'2026-07-01'},title:()=>pack.title},open(){}});
+ assert.match(scheduleHtml,/club-schedule-competition/);
+ assert.match(scheduleHtml,/competition-logo/);
+ assert.match(scheduleHtml,/Test Player 20′, 81′/);
+ assert.match(scheduleHtml,/Goalscorers:/);
+ assert.match(scheduleHtml,/Round 2/);
+ assert(!scheduleHtml.includes('Other Side'));
  assert.match(scheduleHtml,/0–1<\/b><span class="L">L<\/span>/);
  assert.match(scheduleHtml,/1–1<\/b><span class="W">W<\/span>/);
  assert.match(scheduleHtml,/1–1<\/b><span class="D">D<\/span>/);

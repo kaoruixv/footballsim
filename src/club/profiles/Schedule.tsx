@@ -1,4 +1,5 @@
 import {realisedScore} from '../realised'
+import {fixtureScorers} from '../../engine/club/lightweight'
 import {matchFormResult} from '../recentForm'
 import {useEffect,useMemo,useRef,useState} from 'react'
 import {ChevronDown} from 'lucide-react'
@@ -26,6 +27,31 @@ export function matchSummary(id:string,{edition,fixture:f}:Entry,pack?:Pack,firs
   const extras=s?[s.regulation&&'AET',s.kicks&&'Pens '+pair(...s.kicks),first&&'Agg '+pair(first.ag+s.hg,first.hg+s.ag)].filter(Boolean).join(' · '):''
   return {date,status,opponent,extras,venue:f.neutral?'N':home?'H':'A',
     result:s&&!pending?matchFormResult(s,home):undefined,score:s&&pair(s.hg,s.ag)}
+}
+
+// Display only retained goal events, never infer a scorer or minute from a score.
+export function scheduleScorers(id:string,f:Fixture,firstUnplayed?:string){
+  if(!f.counts||f.historicalUnknown||!realisedScore(f,firstUnplayed))return ''
+  const goals=f.compact?fixtureScorers(f).map(g=>({...g,minute:undefined})):
+    (f.players?.goals??[]).filter(g=>g.scorerName&&!g.teamOnly).map(g=>({teamId:g.teamId,name:g.scorerName,id:g.scorerId,ownGoal:g.isOwnGoal,minute:g.minute}))
+  const groups=new Map<string,{name:string;minutes:number[];count:number}>()
+  for(const g of goals){
+    if(g.teamId!==id||!g.name)continue
+    const key=JSON.stringify([g.id??g.name,!!g.ownGoal])
+    const group=groups.get(key)??{name:g.name+(g.ownGoal?' (OG)':''),minutes:[],count:0}
+    group.count++
+    if(typeof g.minute==='number'&&Number.isFinite(g.minute))group.minutes.push(g.minute)
+    groups.set(key,group)
+  }
+  return [...groups.values()].map(g=>g.name+(g.minutes.length?' '+g.minutes.sort((a,b)=>a-b).map(m=>m+'′').join(', '):g.count>1?' ×'+g.count:'')).join('; ')
+}
+
+const roundNames:Record<string,string>={QF:'Quarter-finals',SF:'Semi-finals',final:'Final',R128:'Round of 128',R64:'Round of 64',R32:'Round of 32',R16:'Round of 16',Q1:'First qualifying round',Q2:'Second qualifying round',Q3:'Third qualifying round',PO:'Playoffs'}
+export function scheduleCompetitionTitle(title:string,f:Fixture){
+  const stage=f.stage
+  if(!stage||stage==='league'||!f.tie&&!f.leg&&!Object.hasOwn(roundNames,stage))return title
+  const round=roundNames[stage]??stage.replace(/^round-(\d+)$/,'Round $1').replaceAll('-',' ').replace(/^./,c=>c.toUpperCase())
+  return title+' · '+round
 }
 
 export function Schedule({id,record,data,open,today}:{id:string;record:ReturnType<typeof clubProfileRecord>;data?:ProfileData;open:(m:Entry)=>void;today?:string}){
@@ -82,7 +108,8 @@ export function Schedule({id,record,data,open,today}:{id:string;record:ReturnTyp
         <h3 className="sticky top-0 z-10 bg-raised px-2 py-1.5 text-xs font-bold">{month?months.format(new Date(month+'-01')):'Date unknown'}</h3>
         <ul>{entries.map(m=>{
           const {edition:e,fixture:f,opponent,status,result,score,date,extras,venue}=m
-          const title=record.title(e.competition),name=opponent?.name??'Unknown'
+          const title=record.title(e.competition),competitionTitle=scheduleCompetitionTitle(title,f),name=opponent?.name??'Unknown'
+          const scorers=scheduleScorers(id,f,record.state?.date)
           const recorded=recordedVenue(data?.profile,e.competition,f)
           const ground=venue==='H'?referenceGround(data,date):undefined
           const active=expanded===m.key
@@ -90,9 +117,11 @@ export function Schedule({id,record,data,open,today}:{id:string;record:ReturnTyp
             <div className="flex items-center">
               <div className="club-schedule-row">
                 <span className="text-center tabular-nums">{date?.slice(-2)??'—'}</span>
-                <CompetitionLink code={e.competition} season={e.season} label={title}><span title={title}><CompetitionLogo code={e.competition} size={18}/><span className="sr-only">{title}</span></span></CompetitionLink>
                 <span className="text-muted">{venue}</span>
-                <span className="min-w-0"><ClubLink club={opponent} size={18}/><span className="hidden text-muted sm:block"><CompetitionLink code={e.competition} season={e.season} label={title}/></span></span>
+                <span className="min-w-0"><ClubLink club={opponent} size={20}/>
+                  <span className="club-schedule-competition"><CompetitionLink code={e.competition} season={e.season} label={title}><span className="inline-flex min-w-0 items-center gap-1.5"><CompetitionLogo code={e.competition} size={16}/><span className="min-w-0">{competitionTitle}</span></span></CompetitionLink></span>
+                  {scorers&&<span className="club-schedule-scorers" title={scorers}>{scorers}</span>}
+                </span>
                 <button type="button" aria-label={['Match details',name,date??'Date unknown',title,venue,status,result,score,extras].filter(Boolean).join(' · ')} onClick={()=>open(m)}
                   className="text-right tabular-nums hover:underline">{result?<span className="club-form items-center"><b>{score}</b><span className={result}>{result}</span></span>:
                   <span className={m===next?'font-bold text-accent-ink':'text-muted'}>{status}{score&&<b className="block">{score}</b>}</span>}
@@ -102,8 +131,9 @@ export function Schedule({id,record,data,open,today}:{id:string;record:ReturnTyp
                 <ChevronDown size={15} className={active?'rotate-180':''}/></button>
             </div>
             <div hidden={!active} className="px-3 pb-2 text-muted">
-              <p>{date??'Date unknown'} · <CompetitionLink code={e.competition} season={e.season} label={title}/> · <ClubLink club={opponent} crest={false}/> · {status}</p>
+              <p>{date??'Date unknown'} · <CompetitionLink code={e.competition} season={e.season} label={title}><span className="inline-flex items-center gap-1"><CompetitionLogo code={e.competition} size={16}/>{competitionTitle}</span></CompetitionLink> · <ClubLink club={opponent} crest={false}/> · {status}</p>
               <p>{[f.publishedPairing&&!f.publishedDate&&!f.score?'Provisional date':undefined,f.stage,f.round&&(f.projectedMatchday?'Projected round ':'Matchday ')+f.round,f.leg&&'Leg '+f.leg,extras,f.gapFallback&&'Simulated opening gap',f.originalDate&&'Moved from '+f.originalDate].filter(Boolean).join(' · ')}</p>
+              {scorers&&<p className="mt-1 break-words"><strong>Goalscorers:</strong> {scorers}</p>}
               {recorded?<a href={recorded.source} target="_blank" rel="noreferrer" className="underline">{recorded.name}</a>:
                 ground&&<p>Home ground reference · <GroundLink ground={ground}/> · Match venue unconfirmed</p>}
             </div>
