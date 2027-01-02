@@ -1,5 +1,12 @@
 # Current project status (short handoff)
 
+## 1.6.1 dated fixtures and postponements · 2027-01-02
+
+- Dedicated `codex/161-dated-fixtures` payload `9eac8331`, baseline verified release worktree `79833114`. January 2 is selectable in club/combined/standalone national modes; score cutoff remains exclusive. New V13 timelines pin `published-2027-v1`; old schedule and score policies unchanged.
+- Verified ENG.2 12 MD25 fixtures/results on January 1 and 12 announced MD26 fixtures on January 15–17; all 552 regular pairings preserved, no generated matches inside the complete published window. Later fixtures are projected, not historical. Pre-cutoff supplemental fixtures without verified scores remain unknown. Future fixed bookings that clash postpone deterministically; the first fixed booking keeps its date, historical scores never move, and the revised date is marked provisional. [Evidence and research contract](research/historical161/dated-fixtures-2027-v1.md).
+- PASS fixture sync (public/private, exact old fixture digest, exclusive cutoff, replay and synthetic clash), club start dates, standalone national dates, combined date parity, mixed calendar, Workshop/recovered integration, scoring saves, V13 Elo settlement, QA impact, production build and public package. Logs `/tmp/fs161-dated-final/`, `/tmp/fs161-dated-qa/`. Browser launcher tests updated but localhost port gate EPERM, no browser/full candidate QA claimed. Outstanding: research remaining 2026/27 schedules and Dec30–Jan1 score gaps, verify and version further schedule data, run affected host browser/full QA before integration/release. No deployment, push or merge.
+
+
 ## 1.6.1 Pages legacy-upgrade CI repair · 2027-01-02
 
 - Host [full receipt](../qa-club-elo-table/browser-4nggQh/receipt.json) for `76c36d9c`: **167/167 PASS**, eight reused. Owner pushed to main; GitHub Pages workflow 53215515691 failed in build job 164793907609, `nationalUpgrade.mjs:52` (old seeded-finals assertion). All 16 full national season shards and club-season passed; subsequent build steps and Pages publication did not run.
