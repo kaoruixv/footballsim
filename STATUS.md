@@ -1,3 +1,10 @@
+# 1.6.1 V15 owner Elo revisions · 2027-01-02
+
+- Dedicated branch `codex/161-elo-v15-manual`, published V14 baseline `4fb18827`. Exact owner CSV (SHA-256 `570f042fd55fbe5da8cfc8a550d68fb8d7253a9a086f4319c88f64d10688819e`) applies all 93 edits / 71 clubs / 16 associations, 2/7/19/65 per snapshot, delta −78 to +80. All 16,049 IDs, metadata, 8,120 unrated cells and raw/historical sources unchanged. These are explicit amendments of earlier manually approved priors, superseding dated/model values only for the edited V15 cells. All previous save policies remain immutable. No new >100 adjacent jump or worsened existing extreme. Byte-identical generator `python3 research/elo161/build-v15.py`; exact audit in `research/elo161/v15-audit.json`.
+- PASS 18 affected checks: V15 all 64,196 dates and owner priorities, V9/V11–V14, legacy replay hash, reserve/integration, QA classifier and receipt, provisional/scoring saves, fixture replay, combined feature pins, production build/public package, and both-anchor V15 selective advance to July 2028. Logs `/tmp/fs-v15-qa/`. 171 registered release gates; full host/browser QA remains required prior to publication. No separate BIH/other global hierarchy proposals applied, no deployment.
+
+---
+
 # 1.6.1 V14 global Elo release candidate · 2027-01-02
 
 - Dedicated branch `codex/161-elo-phase3-release`, published baseline `29ada914`, offline Phase 3 source `9ca68849`. V14 layers 3,305 rating cells / 2,008 clubs (891/995/531/888) onto V13; four cells across RS Berkane, Junior FC and Barracas Central held by combined temporal guard. 16,049 IDs, 8,120 unrated cells, all V13 and older policies, manual/dated locks, historical fixtures and seeded save behavior preserved. New saves default to V14. Source CSV gzip and audit under `research/elo161/`; byte-identical rebuild using `python3 research/elo161/build-v14.py`. Phase 3 unresolved evidence/concentration holds remain.

@@ -13,7 +13,7 @@ try{
  const saves=await server.ssrLoadModule('/src/club/saves.ts')
  const read=p=>JSON.parse(readFileSync(p)),path='src/engine/club/eloSnapshotsV12.json',rows=read(path),audit=read('research/elo161/v12-audit.json'),input=read('research/elo161/v12-reviewed-input.json'),base=read('src/engine/club/eloSnapshotsV10.json'),v8=read('src/engine/club/eloRatingsV8.json')
  const old='half-year-v11',next='half-year-v12'
- assert.equal(saves.currentEloPolicy,'half-year-v14');assert(saves.playableClubSave({eloPolicy:old}));assert(saves.playableClubSave({eloPolicy:next}))
+ assert.equal(saves.currentEloPolicy,'half-year-v15');assert(saves.playableClubSave({eloPolicy:old}));assert(saves.playableClubSave({eloPolicy:next}))
  assert.equal(createHash('sha256').update(readFileSync(path)).digest('hex'),audit.overlay_sha256)
  assert.equal(Object.keys(rows).length,1301);assert.equal(Object.keys(base).length,16049)
  const dates=['2025-07-01','2026-01-01','2026-07-01','2027-01-01'],counts=[0,0,0,0]

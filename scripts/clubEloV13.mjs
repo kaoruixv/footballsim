@@ -14,7 +14,7 @@ try{
  const read=p=>JSON.parse(readFileSync(p)),path='src/engine/club/eloSnapshotsV13.json',rows=read(path),audit=read('research/elo161/v13-audit.json'),base=read('src/engine/club/eloSnapshotsV10.json'),v8=read('src/engine/club/eloRatingsV8.json')
  const old='half-year-v12',next='half-year-v13',dates=['2025-07-01','2026-01-01','2026-07-01','2027-01-01'],counts=[0,0,0,0]
  const hash=p=>createHash('sha256').update(readFileSync(p)).digest('hex')
- assert.equal(saves.currentEloPolicy,'half-year-v14');assert(saves.playableClubSave({eloPolicy:old}));assert(saves.playableClubSave({eloPolicy:next}))
+ assert.equal(saves.currentEloPolicy,'half-year-v15');assert(saves.playableClubSave({eloPolicy:old}));assert(saves.playableClubSave({eloPolicy:next}))
  assert.equal(hash(path),audit.overlay_sha256)
  assert.equal(hash('research/elo161/v13-submitted.csv'),audit.source_sha256)
  assert.equal(hash('research/elo161/v13-row-audit.csv'),audit.audit_sha256)

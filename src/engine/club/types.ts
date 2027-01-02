@@ -107,7 +107,7 @@ export type Command =
 
 export type MatchOptions = {
   survivalPolicy?:'survival-race-v1'
-  eloPolicy?:'half-year-v1'|'half-year-v2'|'half-year-v3'|'half-year-v4'|'half-year-v5'|'half-year-v6'|'half-year-v7'|'half-year-v8'|'half-year-v9'|'half-year-v10'|'half-year-v11'|'half-year-v12'|'half-year-v13'|'half-year-v14'
+  eloPolicy?:'half-year-v1'|'half-year-v2'|'half-year-v3'|'half-year-v4'|'half-year-v5'|'half-year-v6'|'half-year-v7'|'half-year-v8'|'half-year-v9'|'half-year-v10'|'half-year-v11'|'half-year-v12'|'half-year-v13'|'half-year-v14'|'half-year-v15'
   scoringPolicy?:'club-goals-v1'|'club-goals-v2'|'club-goals-v3'|'club-goals-v4'|'club-goals-v5'|'club-goals-v6'
   extendedShapes?:true; gridPolicy?:'adaptive-v1'; eligibilityPolicy?:'final-parent-v1'; substitutionPolicy?:'starter-first-v1'; naturalPositions?:true; realRosters?:import('./realRosters').RealRosters; homeAdvantage?: number; goalRate?: number; chaos?: number }
 export type CupRule = {
