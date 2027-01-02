@@ -1,8 +1,8 @@
-// Regression for the actual three-lane release runner using a disposable repo.
+// Regression for the actual 3- and 10-lane release runner using a disposable repo.
 import assert from 'node:assert/strict';
 import {cpSync,mkdirSync,mkdtempSync,readFileSync,writeFileSync,rmSync,readdirSync} from 'node:fs';
 import {spawnSync,execFileSync} from 'node:child_process';
-import {tmpdir} from 'node:os';
+import {tmpdir,totalmem} from 'node:os';
 import {join} from 'node:path';
 
 const root=mkdtempSync(join(tmpdir(),'footballsim-parallel-'));
@@ -72,5 +72,27 @@ try{
   run(['--full','--verify'],1);
   assert.match(run(['--parallel=3'],1),/requires --full/);
   assert.match(run(['--full','--parallel=3','--verify'],1),/cannot be combined/);
-  console.log('Three-lane overlap, barriers, unified verification, failures, resume and tamper rejection passed.');
+  // Ten lightweight gates should overlap up to the memory-admission ceiling.
+  // On small hosts the same test verifies the reduced concurrency ceiling.
+  const names=Array.from({length:10},(_,i)=>'lane'+(i+1));
+  const capacity=Math.min(10,Math.floor(Math.max(5,Math.min(50,Math.floor(totalmem()/2**30*0.65)))/1.5));
+  write('scripts/qaPlan.mjs',`export const plan=[['build','node','probe.mjs','build'],...${JSON.stringify(names)}.map(name=>[name,'node','probe.mjs',name]),['performance','node','probe.mjs','performance']];`);
+  write('probe.mjs',`import assert from 'node:assert/strict';import fs from 'node:fs';import {setTimeout as delay} from 'node:timers/promises';
+    const names=${JSON.stringify(names)},first=names.slice(0,${capacity}),name=process.argv[2];
+    if(name==='build'){fs.mkdirSync('dist',{recursive:true});fs.writeFileSync('dist/index.html','artifact');fs.rmSync('markers',{recursive:true,force:true});fs.mkdirSync('markers');}
+    else if(name==='performance')assert(names.every(n=>fs.existsSync('markers/'+n+'-done')));
+    else {assert(process.env.QA_DIR.endsWith('/'+name));fs.writeFileSync('markers/'+name,'started');
+      if(first.includes(name)){for(let i=0;i<200&&!first.every(n=>fs.existsSync('markers/'+n));i++)await delay(20);assert(first.every(n=>fs.existsSync('markers/'+n)),'admitted lanes must overlap');}
+      await delay(30);fs.writeFileSync('markers/'+name+'-done','done');}`);
+  git('commit','-qam','ten-lane fixture');
+  assert.match(run(['--full','--parallel=10','--fresh']),/12\/12 passed/);
+  const tenIndex=JSON.parse(readFileSync(join(receipts,readdirSync(receipts).find(n=>n.endsWith('.json'))),'utf8'));
+  const ten=JSON.parse(readFileSync(join(receipts,tenIndex.latest,'receipt.json'),'utf8'));
+  assert.equal(ten.parallelism,10);
+  assert.equal(new Set(names.map(n=>ten.checks[n].shard)).size,capacity);
+  run(['--full','--verify']);
+  assert.match(run(['--full','--parallel=3']),/12 reused/);
+  assert.match(run(['--full','--parallel=11'],1),/Unknown option/);
+  assert.match(run(['--parallel=10'],1),/requires --full/);
+  console.log('Three- and ten-lane overlap, memory-aware admission, barriers, unified verification, failures, resume and tamper rejection passed.');
 }finally{rmSync(root,{recursive:true,force:true})}

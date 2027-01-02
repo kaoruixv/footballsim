@@ -1,5 +1,10 @@
 # Current project status (short handoff)
 
+## 1.6.1 selective receipt reuse and ten-lane QA · 2027-01-02
+
+- Dedicated `codex/161-qa-reuse` based on `29ada914`; runtime and build inputs unchanged. For the exact `0da5a35f` → `29ada914` V3-only repair, reviewed source-only and older/unpinned calendar-policy commands may reuse their own valid successes from the completed 165/167 host receipt. New build and all affected/unreviewed/browser/package gates remain mandatory. Exact hashed logs, host/configuration/registry, authoritative latest attempts and the complete required receipt are still verified. Later runtime/data changes invalidate the reviewed exception. QA-only descendants may retain exact-artifact evidence without changing any required gate.
+- New `--full --parallel=10` supports up to ten isolated lanes; conservative memory-weight admission and exclusive build/preflight/benchmark barriers retained. `--parallel=1..10` can resume the same receipt. Tested real three-/ten-lane overlap, resource admission, failure/resume, receipt verification and tamper rejection. Current active host deployment QA checkout not modified while its lock is held. No game or deployment changes by this workstream.
+
 ## 1.6.1 Dated fixtures release QA repair · 2027-01-02
 
 - Host [receipt](../qa-club-elo-table/browser-DW0b4N/receipt.json) on `0da5a35f`: **165/167 PASS**. Standalone launcher test matched two intentional launch controls; both must now match the chosen date and be enabled. Full combined January opening failed because a generated Swiss second-tier round reused a verified fixture's ID. Only colliding residual projected V3 occurrences receive a deterministic disambiguating suffix, preserving all published IDs, dates and directed-pair quotas; actual duplicate source fixtures still fail. No earlier schedule-pin changes.

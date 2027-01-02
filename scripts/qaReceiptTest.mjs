@@ -2,10 +2,29 @@ import assert from 'node:assert/strict';
 import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,rmSync,symlinkSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
+import {execFileSync} from 'node:child_process';
 import {plan,clubUpdatePlan,clubUpdateDeferred,optionalLegacyPlan,nightlyLegacyPlan} from './qaPlan.mjs';
-import {treeHash,reuse,save,result,verify,classify,outsideFailures} from './qaReceipt.mjs';
+import {treeHash,reuse,save,result,verify,classify,outsideFailures,reviewedV3RepairMatch} from './qaReceipt.mjs';
 
 import {classifyImpact,releaseGates} from './qaImpact.mjs';
+
+// In the real reviewed repair lineage, prove the narrow allowlist against
+// exact Git trees. Skip this historical fixture in shallow/later checkouts;
+// unrelated revisions must never qualify for this reviewed exception.
+const git=(...args)=>execFileSync('git',args,{encoding:'utf8',stdio:['ignore','pipe','ignore']}).trim();
+try{
+  const before=git('rev-parse','0da5a35f967c8e5228b8738fb401a2aeb588826c^{commit}'),after=git('rev-parse','HEAD');
+  const old={schema:2,candidate:before,tree:git('rev-parse',before+'^{tree}'),releaseScope:{base:'reviewed-baseline'},plan,env:{SEED:'19'}};
+  const now={...old,candidate:after,tree:git('rev-parse',after+'^{tree}')};
+  if(reviewedV3RepairMatch(old,now,'elo-v8-selective-v9')){
+    for(const id of ['qa-ports','club-domestic-mls','national-replay','elo-v12-selective-v9'])assert(reviewedV3RepairMatch(old,now,id),id);
+    for(const id of ['build','public-package','club-fixture-sync-161','standaloneNationalDatesBrowser','combined-full','elo-v13-selective-v9','startup-bulk-jul'])assert(!reviewedV3RepairMatch(old,now,id),id);
+    assert(!reviewedV3RepairMatch(old,{...now,env:{SEED:'20'}},'qa-ports'));
+    assert(!reviewedV3RepairMatch(old,{...now,tree:'wrong'},'qa-ports'));
+    assert(!reviewedV3RepairMatch(old,{...now,releaseScope:{base:'different'}},'qa-ports'));
+    console.log('Reviewed V3 engine-repair proof: exact trees, unaffected commands and negative cases passed');
+  }
+}catch(error){if(error instanceof assert.AssertionError)throw error;}
 
 const root=mkdtempSync(join(tmpdir(),'footballsim-qa-receipts-'));
 try{

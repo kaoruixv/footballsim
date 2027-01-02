@@ -1,6 +1,7 @@
 import {mkdtempSync,mkdirSync,readFileSync,appendFileSync,openSync,closeSync,existsSync} from 'node:fs';
 import {join,basename} from 'node:path';
 import {spawn} from 'node:child_process';
+import {totalmem} from 'node:os';
 import {plan} from './qaPlan.mjs';
 import {releaseGates} from './qaImpact.mjs';
 import {identity,treeHash,save,load,reuse,result,classify,verify,outsideFailures} from './qaReceipt.mjs';
@@ -15,7 +16,7 @@ for(const arg of args){
   if(arg==='--fresh')fresh=true;
   else if(arg==='--verify')verifyOnly=true;
   else if(arg==='--full')full=true;
-  else if(arg==='--parallel=3')jobs=3;
+  else if(/^--parallel=(?:[1-9]|10)$/.test(arg))jobs=Number(arg.split('=')[1]);
   else if(arg.startsWith('--only=')){
     for(const name of arg.slice(7).split(',')){
       if(!plan.some(([id])=>id===name))throw Error('Unknown check: '+name);
@@ -23,7 +24,7 @@ for(const arg of args){
     }
   }else if(!['--resume','--retry-failed'].includes(arg))throw Error('Unknown option: '+arg);
 }
-if(jobs===3&&(!full||verifyOnly||only.size))throw Error('--parallel=3 requires --full and cannot be combined with --verify or --only');
+if(jobs>1&&(!full||verifyOnly||only.size))throw Error('--parallel='+jobs+' requires --full and cannot be combined with --verify or --only');
 if(only.size&&(full||verifyOnly))throw Error('--only cannot be combined with --full or --verify');
 if(verifyOnly){
   if(!index.latest)throw Error('No QA receipt');
@@ -79,7 +80,7 @@ async function run(){
         save(file,receipt);
         const path=join(dir,name+'.log');
         const env={...process.env};
-        if(jobs===3){
+        if(jobs>1){
           env.QA_DIR=join(dir,'screenshots',name);
           mkdirSync(env.QA_DIR,{recursive:true});
           env.FOOTBALLSIM_QA_CACHE_DIR=join(dir,'vite-cache',name);
@@ -129,14 +130,32 @@ async function run(){
         'match-worker-protocol','match-worker-protocol-jan']);
       for(const entry of gates.filter(([name])=>prerequisites.has(name)))await gate(entry);
       const queue=gates.filter(([name])=>!prerequisites.has(name)&&!exclusive.has(name));
-      console.log('Parallel QA: 3 worker shards, '+queue.length+' queued gates');
-      let cursor=0,workerError;
-      async function worker(lane){
-        try{
-          while(!stopped&&cursor<queue.length)await gate(queue[cursor++],lane);
-        }catch(error){stopped=true;workerError??=error}
+      // Shards are a concurrency ceiling, not ten simultaneous multi-GB
+      // simulations. Conservative memory weights are admission estimates;
+      // keep the benchmark barriers and leave RAM for macOS/other apps.
+      const heaviest=new Set(['club-fixture-sync-161','combined-full']);
+      const heavy=new Set(['club-start-dates',
+        'historical-club','historical-national','club-150-integration','club-historical-completion-161',
+        'movement-coverage','opening-fixtures','combined-worker-protocol','club-domestic-expansion',
+        'club-domestic-uefa-july','club-gamma','club-americas-161','club-season-opening']);
+      const weight=([id,cmd,path])=>heaviest.has(id)?5:heavy.has(id)||path==='scripts/clubAdvance.mjs'?4:
+        /browser/i.test(id)||/Browser/.test(path??'')||['mobile','international-browser','national-browser','timelines-browser'].includes(id)?2.5:1.5;
+      const memoryBudget=Math.max(5,Math.min(jobs*5,Math.floor(totalmem()/2**30*0.65)));
+      console.log(`Parallel QA: ${jobs} worker shards, ${queue.length} queued gates · memory budget ${memoryBudget} GiB (estimated)`);
+      const active=new Map();let workerError,used=0;
+      while((queue.length&&!stopped)||active.size){
+        for(let lane=1;!stopped&&lane<=jobs&&queue.length;lane++){
+          if(active.has(lane))continue;
+          const at=queue.findIndex(entry=>weight(entry)+used<=memoryBudget);
+          if(at<0)break;
+          const [entry]=queue.splice(at,1),cost=weight(entry);used+=cost;
+          const promise=gate(entry,lane).catch(error=>{stopped=true;workerError??=error})
+            .finally(()=>{used-=cost;active.delete(lane)});
+          active.set(lane,promise);
+        }
+        if(active.size)await Promise.race(active.values());
+        else if(!stopped&&queue.length)throw Error('QA memory scheduler could not admit a gate');
       }
-      await Promise.all([1,2,3].map(worker));
       if(workerError)throw workerError;
       for(const entry of gates.filter(([name])=>exclusive.has(name)))await gate(entry);
     }

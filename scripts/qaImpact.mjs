@@ -31,7 +31,7 @@ const impact={
 const allIds=new Set(plan.map(([id])=>id));
 const known=(ids)=>ids.every(id=>allIds.has(id));
 const docs=new Set(['README.md','STATUS.md','TESTING.md','PERFORMANCE.md','ARCHITECTURE.md','AGENTS.md','src/data/changelog.ts']);
-const policy=new Set(['scripts/qaImpact.mjs','scripts/qaImpactTest.mjs','scripts/qaReceipt.mjs','scripts/qaReceiptTest.mjs','scripts/qaRun.mjs','scripts/qaRunnerTest.mjs','scripts/qaNightly.mjs','scripts/clubIntegratedBrowserQa.sh','.github/workflows/editions.yml']);
+const policy=new Set(['scripts/qaImpact.mjs','scripts/qaImpactTest.mjs','scripts/qaReceipt.mjs','scripts/qaReceiptTest.mjs','scripts/qaRun.mjs','scripts/qaRunnerTest.mjs','scripts/qaParallelTest.mjs','scripts/qaNightly.mjs','scripts/clubIntegratedBrowserQa.sh','.github/workflows/editions.yml']);
 const groupsFor=(path)=>{
   if(path==='scripts/clubStartupBench.mjs')return ['selection'];
   if(path==='scripts/matchActionTransferBench.mjs')return ['worker'];

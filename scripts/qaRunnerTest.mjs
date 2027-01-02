@@ -310,6 +310,23 @@ try{
   write('scripts/nationalUpgrade.mjs','// changed locally registered upgrade');
   git('commit','-qam','upgrade local correction');
   assert.match(run(['--full']),/2\/2 passed · 0 reused/);
+  // A QA-orchestration-only child changes no actual gate inputs. Keep valid
+  // passes from a completed failing full run, never the failed gate itself.
+  write('scripts/qaPlan.mjs',two);
+  write('probe.mjs',"import fs from 'node:fs';if(fs.existsSync('fail'))throw Error('AssertionError');");
+  git('commit','-qam','orchestration resume fixture');
+  write('fail','');assert.match(run(['--full','--fresh'],1),/1\/2 passed.*probe \(assertion\)/);
+  rmSync(join(cwd,'fail'));
+  const runner=readFileSync(join(cwd,'scripts/qaRun.mjs'),'utf8');
+  write('scripts/qaRun.mjs',runner+'\n// orchestration only');git('commit','-qam','runner-only improvement');
+  assert.match(run(['--full']),/2\/2 passed · 1 reused/);
+  run(['--full','--verify']);
+  // Main may advance to the already fully tested parent before the QA-only
+  // child is released, without changing host, gate commands or application.
+  git('update-ref','refs/remotes/origin/main','HEAD');
+  write('scripts/qaRun.mjs',runner+'\n// next runner-only improvement');git('commit','-qam','next QA-only child');
+  assert.match(run(['--full']),/2\/2 passed · 2 reused/);
+  run(['--full','--verify']);
   console.log('PASS dependency reuse across rebuilt artifacts, and rejection of changed engine, manifest, and test inputs');
   console.log('PASS actual scoped runner, known failure escalation, full verification and baseline invalidation');
   console.log('PASS worktree locking, interruption, retry, rebuild, policy-only reuse, invalidation, permission stop and deployment guards');

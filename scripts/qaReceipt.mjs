@@ -74,6 +74,84 @@ export function classify(log){
   return 'test';
 }
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+// The runner, proof verifier and wrapper execute outside individual gates.
+// These exact paths may change without altering a gate's application inputs.
+// Never treat an arbitrary test/helper or package/registry change as policy.
+const orchestrationPaths=new Set(['scripts/qaReceipt.mjs','scripts/qaReceiptTest.mjs',
+  'scripts/qaRun.mjs','scripts/qaRunnerTest.mjs','scripts/qaParallelTest.mjs',
+  'scripts/qaImpact.mjs','scripts/qaImpactTest.mjs','scripts/clubIntegratedBrowserQa.sh',
+  'TESTING.md','STATUS.md']);
+const changedPaths=(before,after)=>git('diff','--no-renames','--name-only','-z',before,after).split('\0').filter(Boolean);
+function orchestrationOnly(previous,current){
+  const before=previous?.identity,after=current?.identity;
+  if(!before||!after||before.candidate===after.candidate)return false;
+  const {candidate:a,tree:at,releaseScope:as,...ac}=before;
+  const {candidate:b,tree:bt,releaseScope:bs,...bc}=after;
+  if(!same(ac,bc)||before.schema!==2||!Array.isArray(ac.plan))return false;
+  // The successful full receipt of an already-published parent can be reused
+  // on its QA-only child, even if origin/main advanced to that parent.
+  if(!same(as,bs)&&!(previous.mode==='full'&&previous.state==='passed'&&current.mode==='full'&&bs?.base===a))return false;
+  try{
+    return git('rev-parse',a+'^{tree}')===at&&git('rev-parse',b+'^{tree}')===bt&&git('rev-parse','HEAD')===b&&
+      git('merge-base','--is-ancestor',a,b)===''&&changedPaths(a,b).every(path=>orchestrationPaths.has(path));
+  }catch{return false;}
+}
+
+// Reviewed V3 projected-round repair ONLY. Source tests in this list either
+// do not invoke the club calendar, or construct their state with no V3
+// schedule pin (including specifically pinned older Elo saves). The exact
+// commands, original tree and repaired tree are bound below. All V3/current
+// save tests, changed test scripts, built-output/browser/package checks and
+// any unreviewed dependency changes must execute on the new candidate.
+const v3RepairBefore='0da5a35f967c8e5228b8738fb401a2aeb588826c';
+const v3RepairAfter='29ada914e93c55f22332fc4f5c6c290eb4f28e00';
+const v3RepairUnchanged=new Set([
+  // Source-only data/rules/national tests and direct older/unpinned state creation.
+  'qa-ports','domestic-160','domestic-inventory','r3-registry','r4-reserve-framework',
+  'r5-qualification','r5-regulations','r5-rollover','r5-real-rollover','venue-replay',
+  'world-cup-qualification','global-clubs','global-club-integration','continental-fifa-integration',
+  'opening-fixtures','league-audit','league-engine','club-domestic-mexico-profile',
+  'club-north-american-cup-continental','club-domestic-north-american-cups','club-domestic-mls',
+  'club-domestic-continental','club-domestic-regional','club-afc-i5-more','club-east-depth-161',
+  'club-survival-race','club-depth-west-161','club-portugal-districts-161','club-italy-eccellenza-regions-161',
+  'club-italy-feeders-161','club-spain-feeders-161','club-austria-161','club-belgium-161','club-portugal-161',
+  'club-france-feeders-161','club-netherlands-feeders-161','club-uefa-feeder-pools','club-uefa-i5-opening',
+  'club-domestic-afc-more','club-domestic-afc','club-domestic-caf','caf-national-160','caf-july-archives-160',
+  'caf-angola-cup-160','caf-morocco-cup-160','caf-nigeria-prior-160','caf-rsa-opening-160',
+  'caf-tanzania-cup-160','caf-tunisia-cup-160','club-americas-161','club-domestic-nz-i5','club-domestic-uefa-july',
+  'club-federations','club-european-playoffs','club-russian-cup','club-russian-pyramid','club-phase-catalogue',
+  'club-federation-followup','club-association-rules','club-oberliga','club-gamma','club-scoring',
+  'shared-match-dynamics','unl','concacaf-nations-league','combined-catalogue','national-calendar',
+  'temporal-engine','temporal-save','temporal-club','temporal-club-effects','temporal-club-calendar',
+  'temporal-club-season','temporal-readers','combined-worker-protocol','european-cup-results','uefa-linked',
+  'national-season-starts','standalone-national-dates','historical-club','national-replay','reserve-catalogue',
+  'elo-v8-replay-hash','elo-v9-global','elo-v10-snapshots','elo-v7-replay','elo-v6-replay',
+  // The command arguments pin pre-V13 policies, not the current-policy default.
+  'elo-v8-legacy-compat','elo-v8-selective-v9','elo-v9-selective-v9','elo-v11-selective-v9','elo-v12-selective-v9',
+  'match-worker-protocol','match-worker-protocol-jan',
+]);
+const repairMemo=new Map();
+export function reviewedV3RepairMatch(previous,current,name){
+  if(!v3RepairUnchanged.has(name)||!previous||!current)return false;
+  const {candidate:a,tree:at,releaseScope:as,...ac}=previous;
+  const {candidate:b,tree:bt,releaseScope:bs,...bc}=current;
+  if(a!==v3RepairBefore||!as?.base||as.base!==bs?.base||previous.schema!==2||!same(ac,bc)||
+    !Array.isArray(ac.plan)||!ac.plan.some(row=>row[0]===name&&row[1]==='node'))return false;
+  const key=[a,at,b,bt].join(':');
+  if(!repairMemo.has(key)){
+    let safe=false;
+    try{
+      const reviewedPlan=git('show',v3RepairBefore+':scripts/qaPlan.mjs');
+      safe=git('rev-parse',a+'^{tree}')===at&&git('rev-parse',b+'^{tree}')===bt&&git('rev-parse','HEAD')===b&&
+        git('merge-base','--is-ancestor',v3RepairAfter,b)===''&&
+        git('show',b+':scripts/qaPlan.mjs')===reviewedPlan&&
+        changedPaths(v3RepairAfter,b).every(path=>orchestrationPaths.has(path));
+    }catch{}
+    repairMemo.set(key,safe);
+  }
+  return repairMemo.get(key);
+}
+const completedFull=r=>r?.mode==='full'&&['passed','failed'].includes(r.state)&&typeof r.finished==='string';
 // A direct policy-only reduction or isolated test-only correction may transfer
 // unchanged evidence. Shared gate commands must match exactly.
 const policyPaths=new Set(['scripts/qaPlan.mjs','scripts/qaReceipt.mjs',
@@ -270,9 +348,11 @@ function validDependencyEvidence(dir,current,name,check){
   if(!/^browser-[a-zA-Z0-9]+$/.test(proof.source??''))return false;
   const origin=join(dirname(dir),proof.source),prior=load(join(origin,'receipt.json'));
   const original=prior?.checks?.[name];
-  return prior?.state==='passed'&&prior.mode==='impact'&&prior.artifact===proof.artifact&&
-    prior.identity?.candidate===proof.candidate&&valid(origin,name,original)&&original.sha256===check.sha256&&
-    sourceDependencyMatch(prior.identity,current,name);
+  if(prior?.artifact!==proof.artifact||prior?.identity?.candidate!==proof.candidate||
+    !valid(origin,name,original)||original.sha256!==check.sha256)return false;
+  if(proof.kind==='reviewed-v3-round-repair')return completedFull(prior)&&!original.dependencyReuse&&
+    reviewedV3RepairMatch(prior.identity,current,name);
+  return !proof.kind&&prior.state==='passed'&&prior.mode==='impact'&&sourceDependencyMatch(prior.identity,current,name);
 }
 // One authoritative pointer per check. Never scan past a failure or interruption.
 export function reuse(dir,receipt,name,source){
@@ -283,14 +363,18 @@ export function reuse(dir,receipt,name,source){
   const check=previous?.checks?.[name];
   if(!previous?.artifact||previous.state==='invalid'||!valid(prior,name,check))return null;
   const exact=previous.artifact===receipt.artifact&&
-    (same(previous.identity,receipt.identity)||policyOnlyReduction(previous.identity,receipt.identity,name)||ciOnlyFullCorrection(previous,receipt));
+    (same(previous.identity,receipt.identity)||policyOnlyReduction(previous.identity,receipt.identity,name)||ciOnlyFullCorrection(previous,receipt)||orchestrationOnly(previous,receipt));
   // Cross-artifact reuse is only possible after a successful new build and
   // only from a completed release-scope receipt. Build/package/UI/browser
   // evidence never enters this branch. The current receipt remains exact.
   const dependencies=!exact&&receipt.mode==='impact'&&previous.state==='passed'&&previous.mode==='impact'&&
     valid(dir,'build',receipt.checks?.build)&&sourceDependencyMatch(previous.identity,receipt.identity,name);
-  if(!exact&&!dependencies)return null;
-  const transferred={...check,reusedFrom:source,...(dependencies?{dependencyReuse:{source,candidate:previous.identity.candidate,artifact:previous.artifact}}:{})};
+  const reviewed=!exact&&receipt.mode==='full'&&completedFull(previous)&&!check.dependencyReuse&&
+    valid(dir,'build',receipt.checks?.build)&&reviewedV3RepairMatch(previous.identity,receipt.identity,name);
+  if(!exact&&!dependencies&&!reviewed)return null;
+  const proof=dependencies||reviewed?{dependencyReuse:{source,candidate:previous.identity.candidate,artifact:previous.artifact,
+    ...(reviewed?{kind:'reviewed-v3-round-repair'}:{})}}:{};
+  const transferred={...check,reusedFrom:source,...proof};
   if(!validDependencyEvidence(dir,receipt.identity,name,transferred))return null;
   copyFileSync(join(prior,check.log),join(dir,check.log));
   return transferred;
