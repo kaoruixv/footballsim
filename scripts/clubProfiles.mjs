@@ -179,11 +179,18 @@ try{
  const low=ref({anchor:'2026-01-01',estimate:[5235,1595,'low','unknown',true]});
  for(const value of ['5,235','1,595','low confidence','Unknown','Model prior only','Fixed opening reference'])assert(low.includes(value));
  const {ClubProfile}=await server.ssrLoadModule('/src/club/profiles/ClubProfile.tsx');
- const {ClubProfileProvider,CompetitionLink}=await server.ssrLoadModule('/src/club/profiles/context.tsx');
+ const {ClubProfileProvider,CompetitionLink,AssociationLink}=await server.ssrLoadModule('/src/club/profiles/context.tsx');
  const {EntityDetails}=await server.ssrLoadModule('/src/club/profiles/EntityDetails.tsx');
- const {ALL_NATION_LIST,createBaseNations,modernAssociation}=await server.ssrLoadModule('/src/data/nations.ts');
+ const {ALL_NATION_LIST,createBaseNations,modernAssociation,modernAssociationLabel}=await server.ssrLoadModule('/src/data/nations.ts');
  assert.equal(modernAssociation('RUS')?.id,'russia');
  assert.equal(createBaseNations().rus_emp.name,'Russian Empire');
+ assert.equal(modernAssociationLabel('RUS','Russian Empire'),'Russia');
+ assert.equal(modernAssociationLabel('RUS'),'Russia');
+ assert.equal(modernAssociationLabel('BIH','Bosnia and Herzegovina'),'Bosnia and Herzegovina');
+ assert.equal(modernAssociationLabel('UEFA','UEFA'),'UEFA');
+ const associationLink=renderToStaticMarkup(React.createElement(ClubProfileProvider,null,React.createElement(AssociationLink,{code:'RUS',label:'Russian Empire'})));
+ assert.match(associationLink,/data-entity-id="RUS">Russia</);
+ assert(!associationLink.includes('Russian Empire'));
  for(const n of ALL_NATION_LIST.filter(n=>!n.isHistorical))assert.equal(modernAssociation(n.code)?.id,n.id,'modern association '+n.code);
  for(const start of ['2026-01-01','2026-07-01']){
    const russian=await pack(start,'RUS.1');

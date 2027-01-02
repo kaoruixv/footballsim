@@ -24,6 +24,14 @@ export function modernAssociation(code: string | undefined): Nation | undefined 
   return code ? modernAssociations.get(code) : undefined;
 }
 
+// Preserve valid catalogue aliases, but never let a stale club catalogue or
+// link label choose a defunct national team sharing the modern code.
+export function modernAssociationLabel(code: string | undefined, label?: string): string {
+  const modern = modernAssociation(code);
+  if (modern && (!label || HISTORICAL_NATIONS.some(n => n.code === code && n.name === label))) return modern.name;
+  return label ?? modern?.name ?? code ?? 'Unknown';
+}
+
 export function createBaseNations(): Record<string, Nation> {
   const map: Record<string, Nation> = {};
   for (const nation of ALL_NATION_LIST) {

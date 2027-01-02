@@ -103,7 +103,7 @@ export function versionFor(options: Options) {
   check(options.russiaAccess===undefined||options.russiaAccess==='from-2027-v1'&&options.domesticPolicy==='selective-v9'&&options.uefaPolicy==='linked-v1','Russia access requires a new linked UEFA timeline')
   check(options.globalPolicy===undefined||options.globalPolicy==='global-v1'&&options.domesticVersion===defaultDomesticVersion,'Invalid global club policy')
   check(options.reservePolicy===undefined||['reserves-v1','reserves-v2'].includes(options.reservePolicy)&&options.domesticPolicy==='selective-v9'&&
-    (options.eloPolicy==='half-year-v8'||options.eloPolicy==='half-year-v9'||options.eloPolicy==='half-year-v10'||options.eloPolicy==='half-year-v11'||options.eloPolicy==='half-year-v12'||(options.eloPolicy==='half-year-v13'||(options.eloPolicy==='half-year-v14'||options.eloPolicy==='half-year-v15'))),'Unsupported reserve policy')
+    (options.eloPolicy==='half-year-v8'||options.eloPolicy==='half-year-v9'||options.eloPolicy==='half-year-v10'||options.eloPolicy==='half-year-v11'||options.eloPolicy==='half-year-v12'||(options.eloPolicy==='half-year-v13'||(options.eloPolicy==='half-year-v14'||(options.eloPolicy==='half-year-v15'||options.eloPolicy==='half-year-v16')))),'Unsupported reserve policy')
   check(options.registryPolicy===undefined||['registry-v1','registry-v2'].includes(options.registryPolicy)&&options.domesticVersion===defaultDomesticVersion,'Invalid competition registry policy')
   check(options.movementPolicy===undefined||options.movementPolicy==='verified-movement-v1'&&options.domesticPolicy==='selective-v9','Invalid movement policy')
   check(options.geographyPolicy===undefined||['geography-v1','geography-v2'].includes(options.geographyPolicy)&&options.domesticPolicy==='selective-v9','Invalid geography policy')
@@ -191,7 +191,7 @@ function project(input:Inputs,previous?:State,verify?:State['ratingHistory'],fin
     }finally{endBuild?.()}
   }
   const run=(builder:typeof build,seed?:Map<string,Fixture>)=>input.options.coaching||usesMatchDynamics(input.options.scoringPolicy)?managedProjection(input,previous,builder,!input.options.eloPolicy,seed,trackedReport):builder(input)
-  check(input.options.eloPolicy===undefined||['half-year-v1','half-year-v2','half-year-v3','half-year-v4','half-year-v5','half-year-v6','half-year-v7','half-year-v8','half-year-v9','half-year-v10','half-year-v11','half-year-v12','half-year-v13','half-year-v14','half-year-v15'].includes(input.options.eloPolicy),'Unsupported club Elo policy')
+  check(input.options.eloPolicy===undefined||['half-year-v1','half-year-v2','half-year-v3','half-year-v4','half-year-v5','half-year-v6','half-year-v7','half-year-v8','half-year-v9','half-year-v10','half-year-v11','half-year-v12','half-year-v13','half-year-v14','half-year-v15','half-year-v16'].includes(input.options.eloPolicy),'Unsupported club Elo policy')
   if(!input.options.eloPolicy){detailedProgress=true;return run(build)}
   // Competitions are projected in dependency order (not date order).
   // Replay against the settlement ledger until every prior period agrees.
@@ -748,7 +748,7 @@ export function create(packs: Pack[], seed: number, settings: Settings, options:
   if((options.domesticVersion??defaultDomesticVersion)===defaultDomesticVersion&&packs.every(p=>p.fixtureRevision==='r2-v2'))
     options={fixturePolicy:'future-template-v1',...options}
   // V9 reduces artificial strength compression; keep every previous policy's chaos exactly.
-  if((options.eloPolicy==='half-year-v9'||options.eloPolicy==='half-year-v10'||options.eloPolicy==='half-year-v11'||options.eloPolicy==='half-year-v12'||(options.eloPolicy==='half-year-v13'||(options.eloPolicy==='half-year-v14'||options.eloPolicy==='half-year-v15')))&&options.chaos===undefined)options={...options,chaos:25}
+  if((options.eloPolicy==='half-year-v9'||options.eloPolicy==='half-year-v10'||options.eloPolicy==='half-year-v11'||options.eloPolicy==='half-year-v12'||(options.eloPolicy==='half-year-v13'||(options.eloPolicy==='half-year-v14'||(options.eloPolicy==='half-year-v15'||options.eloPolicy==='half-year-v16'))))&&options.chaos===undefined)options={...options,chaos:25}
   // Legacy short-term match variance; persisted with the save.
   if((options.eloPolicy==='half-year-v3'||options.eloPolicy==='half-year-v4'||options.eloPolicy==='half-year-v5'||options.eloPolicy==='half-year-v6'||options.eloPolicy==='half-year-v7'||options.eloPolicy==='half-year-v8')&&options.chaos===undefined)options={...options,chaos:55}
   if((options.domesticVersion??defaultDomesticVersion)===defaultDomesticVersion &&
@@ -823,7 +823,7 @@ function regularEdition(state:State,input:Inputs,e:Edition,games:Fixture[],batch
   const {options,settings}=input
   const code=e.competition
   if(!usesMatchDynamics(options.scoringPolicy)||options.domesticPolicy!=='selective-v9'||
-    (options.eloPolicy!=='half-year-v8'&&options.eloPolicy!=='half-year-v9'&&options.eloPolicy!=='half-year-v10'&&options.eloPolicy!=='half-year-v11'&&options.eloPolicy!=='half-year-v12'&&(options.eloPolicy!=='half-year-v13'&&(options.eloPolicy!=='half-year-v14'&&options.eloPolicy!=='half-year-v15')))||!state.ratingHistory?.length||options.coaching||
+    (options.eloPolicy!=='half-year-v8'&&options.eloPolicy!=='half-year-v9'&&options.eloPolicy!=='half-year-v10'&&options.eloPolicy!=='half-year-v11'&&options.eloPolicy!=='half-year-v12'&&(options.eloPolicy!=='half-year-v13'&&(options.eloPolicy!=='half-year-v14'&&(options.eloPolicy!=='half-year-v15'&&options.eloPolicy!=='half-year-v16'))))||!state.ratingHistory?.length||options.coaching||
     options.leagues||options.cups||options.regulations||state.invalidated.length||
     Object.keys(settings).length!==state.packs.length||Object.keys(state.settings).some(c=>settings[c]!==state.settings[c])||
     !e.table||e.complete||e.deferred||e.phaseTables||e.splits||e.periods||

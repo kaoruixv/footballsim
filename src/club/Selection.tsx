@@ -12,7 +12,7 @@ import {CompetitionLogo} from '../components/CompetitionLogo';
 import competitionArtwork from '../data/competitionLogos.json';
 import {bundledCrest} from './Crest';
 import {NationFlag} from '../components/NationFlag';
-import {modernAssociation} from '../data/nations';
+import {modernAssociation,modernAssociationLabel} from '../data/nations';
 import type {Confederation} from '../types';
 import './selection.css';
 import {playableClubSave,type Summary} from './saves';
@@ -162,9 +162,10 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
   // Some cup-only associations have no league in this anchor's index.
   const associations=useMemo(()=>{
     const labels:Record<string,string>={...data?.associations, UEFA:'UEFA', FIFA:'FIFA global competitions',AFC:'AFC',CAF:'CAF',CCAF:'Concacaf',CONM:'CONMEBOL',OFC:'OFC'}
+    for(const code of Object.keys(labels))labels[code]=modernAssociationLabel(code,labels[code])
     for(const entry of entries){
       const code=entry.competition.split('.')[0]
-      labels[code]??=modernAssociation(code)?.name??code
+      labels[code]??=modernAssociationLabel(code)
     }
     return labels
   },[data,entries]);

@@ -27,7 +27,7 @@ try{
     const progress=[]
     const next=changeCombined(opened,{type:'advance',through:'2027-06-30'},p=>progress.push(p))
     const state=next.snapshot.simulation.state
-    assert.equal(state.options.eloPolicy,'half-year-v15')
+    assert.equal(state.options.eloPolicy,'half-year-v16')
     assert.equal(state.options.geographyPolicy,'geography-v2')
     assert.equal(state.options.reservePolicy,'reserves-v2')
     assert.equal(state.options.chaos,25)

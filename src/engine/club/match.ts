@@ -128,7 +128,7 @@ export function matchRates(f:Sides & {stage?:string},home:number,away:number,see
   const gap = home - away + (f.neutral ? 0 : homeEdge(options))
   const random = randomFor(seed, key + '/score')
   // V9 better aligns score probabilities to the Elo settlement expectation.
-  let share = scoringShare(gap, chaos, (options.eloPolicy==='half-year-v9'||options.eloPolicy==='half-year-v10'||options.eloPolicy==='half-year-v11'||options.eloPolicy==='half-year-v12'||(options.eloPolicy==='half-year-v13'||(options.eloPolicy==='half-year-v14'||options.eloPolicy==='half-year-v15')))?1.06:1)
+  let share = scoringShare(gap, chaos, (options.eloPolicy==='half-year-v9'||options.eloPolicy==='half-year-v10'||options.eloPolicy==='half-year-v11'||options.eloPolicy==='half-year-v12'||(options.eloPolicy==='half-year-v13'||(options.eloPolicy==='half-year-v14'||(options.eloPolicy==='half-year-v15'||options.eloPolicy==='half-year-v16'))))?1.06:1)
   // Lower summer divisions show more lopsided results than the opening
   // ratings explain. Redistribute chances symmetrically, tapering at extreme
   // gaps. Keep the total and the score stream independent of this draw.

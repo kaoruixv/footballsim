@@ -1,6 +1,7 @@
 import {createContext,useCallback,useContext,useState,type ReactNode} from 'react';
 import {Crest,CrestVersion} from '../Crest';
 import {databaseVersion} from '../database';
+import {modernAssociationLabel} from '../../data/nations';
 import {useProfileData} from './data';
 import {Modal} from '../../components/Modal';
 import {deferredView} from '../../components/deferredView';
@@ -55,7 +56,8 @@ export function CompetitionLink({code,season,label,children}:{code?:string;seaso
   return <EntityLink target={code?{kind:'competition',code,season,label}:undefined}>{children??label}</EntityLink>;
 }
 export function AssociationLink({code,label,children}:{code?:string;label:string;children?:ReactNode}){
-  return <EntityLink target={code?{kind:'association',code,label}:undefined}>{children??label}</EntityLink>;
+  const display=modernAssociationLabel(code,label);
+  return <EntityLink target={code?{kind:'association',code,label:display}:undefined}>{children??display}</EntityLink>;
 }
 export function GroundLink({ground,children}:{ground:Ground;children?:ReactNode}){
   return <EntityLink target={{kind:'ground',ground}}>{children??ground.name}</EntityLink>;
