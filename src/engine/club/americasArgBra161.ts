@@ -30,7 +30,7 @@ function groupsForArgentina(cal:Calendar,e:Edition,ids:string[],year:number){
 // The 2026 draw was published 23 Dec 2025; no opening results are inferred.
 export function argentinaSecond161(cal:Calendar,e:Edition,ids:string[],year:number,rule:LeagueRule,_plan:Plan,p?:Pack){
   const key=editionKey(e), date=(md:string)=>dateFor(year,md)
-  const groups=groupsForArgentina(cal,e,ids,year)
+  const groups=cal.datedTemplate(e,ids)?.groups??groupsForArgentina(cal,e,ids,year)
   if(groups.some(g=>g.length!==18)){
     e.deferred=true
     warning(e,'Primera Nacional field is not two complete 18-club zones. Further admissions unavailable.')
@@ -55,7 +55,7 @@ export function argentinaSecond161(cal:Calendar,e:Edition,ids:string[],year:numb
   const dates=year===2026?dates2026:Array.from({length:36},(_,i)=>day(date('02-08'),7*i))
   let unknownOpening=false
   const missingPairs:Pairing[]=[]
-  rounds.forEach((round,i)=>{
+  if(!cal.applyDatedStage(e,'league',ids))rounds.forEach((round,i)=>{
     const at=dates[i]
     for(const pair of round){
       const result=historical.get(pair.home+'/'+pair.away)
@@ -82,6 +82,11 @@ export function argentinaSecond161(cal:Calendar,e:Edition,ids:string[],year:numb
   }
   if(!complete(e))return e
   const datesPlay=[date('10-31'),date('11-07'),date('11-21'),date('12-05')]
+  if(cal.datedTemplate(e,ids)?.stages.league){
+    const last=e.fixtures.filter(f=>f.stage==='league').reduce((v,f)=>f.date>v?f.date:v,'')
+    const shift=Math.max(0,Math.round((Date.parse(day(last,3))-Date.parse(datesPlay[0]))/86400000))
+    for(let i=0;i<datesPlay.length;i++)datesPlay[i]=day(datesPlay[i],shift)
+  }
   // Direct relegation is determined within zones. If the safety boundary
   // is level on points, AFA Art. 111 requires a deciding match.
   for(const [i,table] of tables.entries()){

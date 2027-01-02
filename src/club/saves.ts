@@ -38,7 +38,7 @@ export function create(name:string, start:Start, packs:Pack[], settings:Settings
     ...(!eloPolicy||playableClubSave({eloPolicy})?{domesticPolicy:'selective-v9' as const}:{}),
     ...((eloPolicy===currentEloPolicy||eloPolicy==='half-year-v12'||eloPolicy==='half-year-v11'||eloPolicy==='half-year-v10'||eloPolicy==='half-year-v9')?{geographyPolicy:'geography-v1' as const,movementPolicy:'verified-movement-v1' as const}:{}),
     ...((eloPolicy===currentEloPolicy||eloPolicy==='half-year-v12'||eloPolicy==='half-year-v11'||eloPolicy==='half-year-v10'||eloPolicy==='half-year-v9'||eloPolicy==='half-year-v8')?{reservePolicy:'reserves-v2' as const}:{}),
-    ...(eloPolicy===currentEloPolicy?{schedulePolicy:'published-2027-v2' as const,openingFallbackPolicy:'deterministic-v2' as const}:{}),
+    ...(eloPolicy===currentEloPolicy?{schedulePolicy:'published-2027-v3' as const,openingFallbackPolicy:'deterministic-v2' as const}:{}),
     ...(eloPolicy===currentEloPolicy||eloPolicy==='half-year-v12'?{geographyPolicy:'geography-v2' as const,rivalryPolicy:'city-derby-v2' as const,survivalPolicy:'survival-race-v1' as const}:{}),
     ...(playableClubSave({eloPolicy})?{scoringPolicy:experimental?experimentalScoringPolicy:currentScoringPolicy}:{})};
   validate(timeline);
@@ -68,7 +68,7 @@ export function validate(t:Timeline) {
   check(t.domesticPolicy===undefined||t.domesticPolicy==='selective-v9','Unsupported domestic save policy.');
   check(t.movementPolicy===undefined||t.movementPolicy==='verified-movement-v1'&&t.domesticPolicy==='selective-v9','Invalid movement policy');
   check(t.openingFallbackPolicy===undefined||t.openingFallbackPolicy==='deterministic-v2','Invalid opening fallback policy');
-  check(t.schedulePolicy===undefined||t.schedulePolicy==='published-2027-v1'||t.schedulePolicy==='published-2027-v2','Invalid dated schedule policy');
+  check(t.schedulePolicy===undefined||t.schedulePolicy==='published-2027-v1'||t.schedulePolicy==='published-2027-v2'||t.schedulePolicy==='published-2027-v3','Invalid dated schedule policy');
   check(t.survivalPolicy===undefined||t.survivalPolicy==='survival-race-v1'&&usesMatchDynamics(t.scoringPolicy),'Invalid survival race policy');
   check(t.rivalryPolicy===undefined||['city-derby-v1','city-derby-v2'].includes(t.rivalryPolicy)&&usesMatchDynamics(t.scoringPolicy),'Invalid city derby policy');
   check(t.geographyPolicy===undefined||['geography-v1','geography-v2'].includes(t.geographyPolicy)&&t.domesticPolicy==='selective-v9','Invalid geography policy');

@@ -1,5 +1,10 @@
 # Current project status (short handoff)
 
+## 1.6.1 Dated fixtures V3 and opening fallback · 2027-01-02
+
+- `codex/161-dated-fixtures` aligns fallback/form commit `6d5324dc` with V3 verified intake: 9,603 dated occurrences in 71 editions (9,586 January 1 onward; 3,066 confirmed / 6,520 provisional). New V13 saves pin V3 and deterministic opening fallback. Actual calendar-year schedule templates preserve counterfactual membership and mark substituted club slots projected; Argentina 2027 format and Mexico Clausura supported. Unpublished/held fixtures simulate by default; [research, scope and evidence](research/historical161/dated-fixtures-2027-v3.md).
+- PASS V3 source/phase regression across both cutoffs and result policies, Argentine/Mexican full-season progression, public/private 209-league opening audit, public Jan 2 (Belarus 240 projected fixtures), typecheck and production build. Full release QA requested before publishing; no claim of release gate/Pages pass yet. User authorized deployment only upon required QA success.
+
 ## 1.6.1 Gemini fixture import V2 · 2027-01-02
 
 - Dedicated `codex/161-dated-fixtures`, verified V2 payload `65def69c`, parent `8461dc1b`. Independently verified and reconciled 4,818 dated occurrences in 36 leagues (4,801 Jan 1 onward; 2,139 confirmed / 2,662 provisional), including all 50 playable submitted finals, 36 supplemental scores. All 552 Championship pairings; 12 MD25 games Jan 1. New V13 pin `published-2027-v2`; V1 and unpinned saves remain unchanged. Date grouping for 1,078 fixtures without verified matchday. Incomplete histories defer classification/movement without invented results. [Research, source evidence and remaining holds](research/historical161/dated-fixtures-2027-v2.md).

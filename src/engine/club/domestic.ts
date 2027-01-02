@@ -48,6 +48,7 @@ export function pilotRules(year: number,c4=true): Record<string, LeagueRule> {
 }
 
 export function schedule(cal: Calendar, e: Edition, ids: string[], legs: number, stage: string, start: string, end: string, pause?: LeagueRule['winterBreak'], futureOnly=false, template?:Pairing[][], projectedAfter?:number, openingGap?:{cutoff:string;target:number}) {
+  if(cal.applyDatedStage(e,stage,ids))return
   const historical = new Map<string, number>()
   for (const g of e.fixtures.filter(f => f.counts && f.stage === stage)) {
     const k = JSON.stringify([g.home, g.away])
@@ -282,7 +283,7 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
   // Série B's opening projection is enabled only with playable Série C,
   // so their verified sporting boundary can settle reciprocally.
   const projectedBrazilB=code==='BRA.2'&&missing&&projectedOpening161(p)
-  const supplemental=cal.input.options.schedulePolicy==='published-2027-v2'&&cal.hasSupplemental(e)
+  const supplemental=(cal.input.options.schedulePolicy==='published-2027-v2'||cal.input.options.schedulePolicy==='published-2027-v3')&&cal.hasSupplemental(e)
   if (missing && !wrongSize && rule.provisional&&!projectedBrazilB&&!supplemental) {
     e.deferred = true
     if(cal.input.options.fixturePolicy){
@@ -565,14 +566,15 @@ function mexicanLeague(cal:Calendar,e:Edition,ids:string[],year:number,rule:Leag
     rememberTable(e,stage,table)
     e.table=isOpening?table:standings(ids,fixtures,{},ranking,cal.input.seed,key,carried)
     if(fixtures.some(f=>!f.score))return e
+    const playoffEnd=cal.datedTemplate(e,ids)?.stages[stage]?fixtures.reduce((last,f)=>f.date>last?f.date:last,end):end
     const rank=new Map(table.map(r=>[r.club,r.rank]))
     let entrants=table.slice(0,8).map(r=>r.club)
     for(const [round,offset,returnOffset] of [['QF',6,13],['SF',17,20],['final',25,28]] as const){
       entrants.sort((a,b)=>rank.get(a)!-rank.get(b)!)
       const results=entrants.slice(0,entrants.length/2).map((high,i)=>{
         const low=entrants[entrants.length-1-i]
-        return cal.tie(e,stage+'-'+round,low,high,day(end,offset),2,false,
-          stage+'-'+round+'.'+(i+1),day(end,returnOffset),false,round==='final'?undefined:high,round!=='final')
+        return cal.tie(e,stage+'-'+round,low,high,day(playoffEnd,offset),2,false,
+          stage+'-'+round+'.'+(i+1),day(playoffEnd,returnOffset),false,round==='final'?undefined:high,round!=='final')
       })
       if(results.some(r=>!r))return e
       entrants=results.map(r=>r!.winner)

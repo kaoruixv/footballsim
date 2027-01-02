@@ -57,6 +57,11 @@ export function southLeague(cal:Calendar,e:Edition,ids:string[],year:number,rule
   const periods:NonNullable<Edition['periodChampions']>={}
   const regular=new Set(['Apertura','Clausura','Finalización','Intermedio A','Intermedio B','league'])
   const extra:Parameters<typeof standings>[1]=[]
+  const publishedArg=host==='ARG'&&year===2027&&!!cal.datedTemplate(e,ids)?.stages.Apertura&&!!cal.datedTemplate(e,ids)?.stages.Clausura
+  if(publishedArg){
+    cal.applyDatedStage(e,'Apertura',ids)
+    cal.applyDatedStage(e,'Clausura',ids)
+  }
   if(prior.length){
     warning(e,'Apertura carried from published tables. Individual opening fixtures unavailable.')
     if(host==='COL')for(const pair of opening.playoffs){
@@ -84,7 +89,7 @@ export function southLeague(cal:Calendar,e:Edition,ids:string[],year:number,rule
         cal.game(e,{date:day,home,away,stage,round:Number(round),counts:true,
           ...(score?{source:'historical' as const,score}:{source:'scheduled' as const,publishedPairing:true,publishedDate:true})},undefined,true)
       }
-    }else plan(cal,e,group,legs,stage,date(from),date(to),undefined,false,template)
+    }else if(!cal.applyDatedStage(e,stage,group))plan(cal,e,group,legs,stage,date(from),date(to),undefined,false,template)
     const rows=standings(group,e.fixtures.filter(f=>f.stage===stage),{},rule,seed,key+stage,base)
     rememberTable(e,stage,rows)
     annual()
@@ -110,11 +115,11 @@ export function southLeague(cal:Calendar,e:Edition,ids:string[],year:number,rule
   }
   e.periodChampions=periods
   const draw=shuffle(ids.slice().sort(),seed,key)
-  const groups=host!=='ARG'?[]:year===2026?['A','B'].map(g=>draw.filter(id=>south[e.competition].clubs[id].group===g)):[draw.slice(0,15),draw.slice(15)]
+  const groups=host!=='ARG'||publishedArg?[]:year===2026?['A','B'].map(g=>draw.filter(id=>south[e.competition].clubs[id].group===g)):[draw.slice(0,15),draw.slice(15)]
   const legs=host==='PAR'?2:1
   const known=year===2026?published(host).map(({home,away})=>({home,away})):[]
   const crossings=known.length?[known.slice(-30,-15),known.slice(-15)]:undefined
-  const rounds=host==='ARG'?argentina(groups,crossings):roundRobin(draw,legs)
+  const rounds=publishedArg?[]:host==='ARG'?argentina(groups,crossings):roundRobin(draw,legs)
   if(known.length){
     const homes=new Set(known.map(p=>p.home+'/'+p.away))
     for(const r of rounds)for(const p of r)if(!homes.has(p.home+'/'+p.away))[p.home,p.away]=[p.away,p.home]
@@ -138,9 +143,11 @@ export function southLeague(cal:Calendar,e:Edition,ids:string[],year:number,rule
     if(!closing&&prior.length)winner=opening.champions[host as keyof typeof opening.champions]
     else if(host==='ARG'||host==='COL'&&!closing||host==='VEN'&&year>=2027){
       const two=host!=='ARG'
-      let bracket=two?order.slice(0,8):zones[0].slice(0,8).flatMap((id,i)=>[id,zones[1][i]])
+      let bracket=publishedArg?order.slice(0,16):two?order.slice(0,8):zones[0].slice(0,8).flatMap((id,i)=>[id,zones[1][i]])
       const seeds=bracket.slice()
-      const first=date(closing?'11-01':'05-03')
+      const nominal=date(closing?'11-01':'05-03')
+      const lastPublished=publishedArg?e.fixtures.filter(f=>f.stage===stage).reduce((last,f)=>f.date>last?f.date:last,''):''
+      const first=lastPublished&&day(lastPublished,4)>nominal?day(lastPublished,4):nominal
       for(let n=0;bracket.length>1;n++){
         const size=bracket.length, pairs=bracket.slice(0,size/2).map((a,i)=>{
           const b=bracket[size-1-i]

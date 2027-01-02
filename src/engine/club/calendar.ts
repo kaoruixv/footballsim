@@ -5,7 +5,7 @@ import {expandedHistory,recordedCutoff,europeanStage,europeanPairs,europeanReser
 import {cupRecord,cupPairings} from './europeanCupHistory'
 import {calendarOrigin} from './calendarOrigin'
 import {leagueResults} from './leagueResults'
-import {datedLeagueFixtures} from './datedLeagueFixtures'
+import {datedLeagueFixtures,datedStageTemplate} from './datedLeagueFixtures'
 import {isRealised} from '../temporal'
 import {cafNational160Reservations} from './cafNational160'
 import {confirmedPro2027,pro2027} from './global/professional'
@@ -80,6 +80,33 @@ export class Calendar {
   private readonly verifiedDated = new Set<string>()
   private readonly supplementalEditions = new Set<string>()
   hasSupplemental(e:Edition){return this.supplementalEditions.has(editionKey(e))}
+  private readonly datedStages=new Set<string>()
+  datedTemplate(e:Edition,ids:string[]){
+    return datedStageTemplate(this.input.start,e.competition,e.season,this.input.options,ids)
+  }
+  // Real stage fixtures are booked first. Any club-slot substitutions caused
+  // by counterfactual promotion/relegation remain projections, never evidence.
+  applyDatedStage(e:Edition,stage:string,ids:string[]){
+    const key=editionKey(e)+'/'+stage
+    if(this.datedStages.has(key))return true
+    const template=this.datedTemplate(e,ids),rows=template?.stages[stage]
+    if(!rows||e.fixtures.some(f=>f.stage===stage))return false
+    this.datedStages.add(key)
+    for(const g of rows)if(g.published){
+      for(const id of [g.home,g.away])this.occupied.add(g.date,id)
+      const venue=this.input.options.venues?.[g.home]
+      if(venue)this.grounds.add(g.date+'/'+venue)
+    }
+    for(const g of rows.filter(g=>g.published)){
+      this.verifiedDated.add(editionKey(e)+'/'+(g.round??g.date)+'/'+g.home+'/'+g.away)
+      this.game(e,{date:g.date,round:g.round,home:g.home,away:g.away,stage,counts:true,publishedPairing:true,...(g.exact?{publishedDate:true as const}:{})},undefined,true)
+    }
+    for(const g of rows.filter(g=>!g.published))this.game(e,{date:g.date,round:g.round,home:g.home,away:g.away,stage,counts:true,projectedMatchday:true})
+    warning(e,'Published phase fixtures retained; individual kickoff dates may be provisional.')
+    if(template!.substituted)warning(e,'The simulated league field differs from the published field; fixtures involving replacement clubs are projected.')
+    return true
+  }
+
   // A complete consecutive block supersedes generated matchdays inside its
   // window. Only advance the projection floor when the earlier field and
   // every intervening matchday are fully accounted for.
@@ -407,7 +434,7 @@ export class Calendar {
           const record=recorded.get(slot)
           const actual=record?.date??rearranged.get(slot)
           if(!published)this.opening.set(season,published=new Map())
-          published.set(stage+'/'+pair+(p.tier?'/'+g.round:''),{date:actual??g.date,exact:input.options.schedulePolicy==='published-2027-v2'&&record?.source==='scheduled'?!!record.publishedDate:!!actual||!provisional.has(pair)})
+          published.set(stage+'/'+pair+(p.tier?'/'+g.round:''),{date:actual??g.date,exact:input.options.schedulePolicy!=='published-2027-v1'&&!!input.options.schedulePolicy&&record?.source==='scheduled'?!!record.publishedDate:!!actual||!provisional.has(pair)})
         }
         check(Object.keys(g).every(k => ['home', 'away', 'date', 'round'].includes(k)), 'Unexpected scheduled result')
       }
@@ -621,7 +648,7 @@ export class Calendar {
     const f: Fixture = { source: 'scheduled', counts: true, ...plan, id, date,
       ...(seedSide?{seededClub:(seedSide==='first')===(plan.leg===1)?home:away}:{}),
       ...(publication||publishedTie?{publishedPairing:true as const}:{}),
-      ...(!clash&&(publication?publication.exact:cutoff&&recorded&&(!verifiedDated||this.input.options.schedulePolicy!=='published-2027-v2'||plan.source==='historical'||plan.publishedDate))?{publishedDate:true as const}:{}),
+      ...(!clash&&(publication?publication.exact:cutoff&&recorded&&(!verifiedDated||this.input.options.schedulePolicy==='published-2027-v1'||!this.input.options.schedulePolicy||plan.source==='historical'||plan.publishedDate))?{publishedDate:true as const}:{}),
       ...(unknown?{historicalUnknown:true as const}:{}),
       ...(gapFill?{gapFallback:true as const}:{}) }
     if(f.deciding&&f.source==='historical'&&f.score&&!f.winner){

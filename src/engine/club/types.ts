@@ -123,7 +123,7 @@ export type Options = MatchOptions & {
 
   globalPolicy?: 'global-v1'
   fixturePolicy?: 'future-template-v1'
-  schedulePolicy?: 'published-2027-v1' | 'published-2027-v2'
+  schedulePolicy?: 'published-2027-v1' | 'published-2027-v2' | 'published-2027-v3'
   geographyPolicy?: 'geography-v1'|'geography-v2'
   rivalryPolicy?: 'city-derby-v1'|'city-derby-v2'
   movementPolicy?: 'verified-movement-v1'
