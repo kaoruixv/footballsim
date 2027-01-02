@@ -80,9 +80,13 @@ try {
       const start=p.getByLabel('Start date')
       const pickDate=value=>start.fill(value)
       assert.equal(await start.getAttribute('min'),'2025-07-01')
-      assert.equal(await start.getAttribute('max'),'2027-01-01')
-      await pickDate('2027-01-02')
-      await p.getByRole('alert').filter({hasText:'2027-01-01'}).waitFor()
+      assert.equal(await start.getAttribute('max'),'2027-01-02')
+      for(const d of ['2027-01-01','2027-01-02']){
+        await pickDate(d)
+        assert(await start.evaluate(el=>el.checkValidity()),d+' valid start date')
+      }
+      await pickDate('2027-01-03')
+      await p.getByRole('alert').filter({hasText:'2027-01-02'}).waitFor()
       await pickDate(date)
       const search=p.getByLabel('Search competitions')
       const count=n=>p.getByText('Selected competitions · '+n,{exact:true}).waitFor()

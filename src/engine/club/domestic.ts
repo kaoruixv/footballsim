@@ -47,7 +47,7 @@ export function pilotRules(year: number,c4=true): Record<string, LeagueRule> {
   return rules
 }
 
-export function schedule(cal: Calendar, e: Edition, ids: string[], legs: number, stage: string, start: string, end: string, pause?: LeagueRule['winterBreak'], futureOnly=false, template?:Pairing[][]) {
+export function schedule(cal: Calendar, e: Edition, ids: string[], legs: number, stage: string, start: string, end: string, pause?: LeagueRule['winterBreak'], futureOnly=false, template?:Pairing[][], projectedAfter?:number) {
   const historical = new Map<string, number>()
   for (const g of e.fixtures.filter(f => f.counts && f.stage === stage)) {
     const k = JSON.stringify([g.home, g.away])
@@ -127,7 +127,7 @@ export function schedule(cal: Calendar, e: Edition, ids: string[], legs: number,
       const t = i / Math.max(1,count-1)
       const date = available?.[Math.floor((available.length-1)*t)] ?? day(from,Math.floor(span*i/Math.max(1,count-1)))
       if(futureOnly&&date<cal.input.start)continue
-      for (const g of slots[offset + i]) cal.game(e, { ...g, date, stage, round: offset + i + 1 })
+      for (const g of slots[offset + i]) cal.game(e, { ...g, date, stage, round: (projectedAfter??0) + offset + i + 1, ...(projectedAfter?{projectedMatchday:true as const}:{}) })
     }
   }
   if (pause && !historical.size && pause.after < slots.length) {
@@ -334,6 +334,7 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
   }
   if (cal.input.date>=cal.input.start&&!p?.deductions?.length) for (const [id, r] of Object.entries(p?.standings ?? {})) if (ids.includes(id)) adjustments[id] = r.adjustment
   if(p?.opening)warning(e,'Published league fixtures. Round dates are provisional until individual dates are confirmed.')
+  else if(cal.input.options.schedulePolicy==='published-2027-v1'&&e.fixtures.some(f=>f.publishedPairing&&f.publishedDate&&!f.score))warning(e,'Verified published fixtures retained. Uncovered league dates are projected.')
   else warning(e, 'Generated league dates. Ties still level after the configured criteria use seeded lots.')
   // With no published template, schedule the remaining pairings after the
   // imported standings. Never project a second game over a recorded score.
@@ -348,13 +349,15 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
       floor=nextSlot<cal.input.start?cal.input.start:nextSlot<cutoffOpt?nextSlot:cutoffOpt
     }
   }
+  const verifiedRun=cal.input.options.schedulePolicy&&!p?.scheduled?.length?cal.verifiedLeagueRun(e,ids):undefined
+  if(verifiedRun&&day(verifiedRun.through,1)>floor)floor=day(verifiedRun.through,1)
   const start = opening < floor ? floor : opening
   if (rule.championship === 'periods') {
     return periodLeague(cal, e, ids, rule, opening, closed, adjustments)
   }
   const split = rule.split
   const cutoff = regularEndDate
-  schedule(cal, e, ids, rule.legs ?? 2, 'league', projectedBrazilB?opening:start, cutoff, rule.winterBreak,!!projectedBrazilB)
+  schedule(cal, e, ids, rule.legs ?? 2, 'league', projectedBrazilB?opening:start, cutoff, rule.winterBreak,!!projectedBrazilB,undefined,verifiedRun?.round)
   const ranking = { ...rule, ...cal.input.options.rankings?.[code], ...cal.regulation(code,label)?.ranking }
   const unresolved=rule.championship==='greekTie'?[] as string[][]:undefined
   const projected=projectedBrazilB?projectMissingRounds(cal,e,ids,rule.legs??2,'league'):[]

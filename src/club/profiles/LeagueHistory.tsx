@@ -98,7 +98,7 @@ export function LeagueHistory({edition:e,id,packs,state}:{edition:Edition;id:str
             <div className="flex flex-wrap items-center gap-1"><Crest club={e.clubs[c]} size={16}/><strong>{name(c)}</strong>
               {mode==='Elo'&&<span> · {point.values[c]?.toFixed(1)??'—'} Elo</span>}</div>
             {h&&<p>#{h.positions[c]} · {h.points[c]} pts · {h.played[c]} played</p>}
-            {games.map(f=><p key={f.id} className="text-muted">{f.stage&&f.stage!=='league'?f.stage.replaceAll('-',' ')+' · ':''}{f.round?'Matchday '+f.round+' · ':''}{name(f.home)} {f.score!.hg}–{f.score!.ag} {name(f.away)}</p>)}
+            {games.map(f=><p key={f.id} className="text-muted">{f.stage&&f.stage!=='league'?f.stage.replaceAll('-',' ')+' · ':''}{f.round?(f.projectedMatchday?'Projected round ':'Matchday ')+f.round+' · ':''}{name(f.home)} {f.score!.hg}–{f.score!.ag} {name(f.away)}</p>)}
             {h&&!games.length&&<p className="text-muted">No league match on this date</p>}
           </div>
         })}

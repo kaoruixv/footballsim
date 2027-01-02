@@ -102,7 +102,7 @@ export function Schedule({id,record,data,open,today}:{id:string;record:ReturnTyp
             </div>
             <div hidden={!active} className="px-3 pb-2 text-muted">
               <p>{date??'Date unknown'} · <CompetitionLink code={e.competition} season={e.season} label={title}/> · <ClubLink club={opponent} crest={false}/> · {status}</p>
-              <p>{[f.publishedPairing&&!f.publishedDate&&!f.score?'Provisional date':undefined,f.stage,f.round&&'Matchday '+f.round,f.leg&&'Leg '+f.leg,extras,f.originalDate&&'Moved from '+f.originalDate].filter(Boolean).join(' · ')}</p>
+              <p>{[f.publishedPairing&&!f.publishedDate&&!f.score?'Provisional date':undefined,f.stage,f.round&&(f.projectedMatchday?'Projected round ':'Matchday ')+f.round,f.leg&&'Leg '+f.leg,extras,f.originalDate&&'Moved from '+f.originalDate].filter(Boolean).join(' · ')}</p>
               {recorded?<a href={recorded.source} target="_blank" rel="noreferrer" className="underline">{recorded.name}</a>:
                 ground&&<p>Home ground reference · <GroundLink ground={ground}/> · Match venue unconfirmed</p>}
             </div>

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
+import {createHash} from 'node:crypto'
 import {createServer} from 'vite'
 
 const server = await createServer({
@@ -182,6 +183,124 @@ try {
     }
     console.log(`PASS ${code}/${spec.season}: ${policies.map(([policy])=>policy).join(", ")}; open=${spec.open}, priv=${spec.priv}`)
   }
+
+
+  // 3. Versioned calendar supplement: an opening day is an exclusive
+  // historical cutoff. January 1 schedules the real matchday; January 2
+  // imports its verified results. Continuing from January 1 must instead
+  // simulate those fixtures, never retroactively reveal the real outcomes.
+  const eng2Pack = loadPack('ENG.2')
+  const key = 'ENG.2/2026-27'
+  const published = JSON.parse(readFileSync('src/engine/club/datedLeagueScheduleV1.json', 'utf8'))[key]
+  const verified = JSON.parse(readFileSync('src/engine/club/datedLeagueScoresV1.json', 'utf8'))[key]
+  const md25 = published.filter(([date, round]) => date === '2027-01-01' && round === 25)
+  const md26 = published.filter(([date, round]) => date >= '2027-01-15' && date <= '2027-01-17' && round === 26)
+  assert.equal(published.length, 24)
+  assert.equal(md25.length, 12)
+  assert.equal(md26.length, 12)
+  assert.equal(verified.length, 12)
+  assert(verified.every(([date, round]) => date === '2027-01-01' && round === 25))
+  assert.deepEqual(new Set(md25.map(row => row.slice(0, 4).join('/'))),
+    new Set(verified.map(row => row.slice(0, 4).join('/'))))
+  const settings = {'ENG.2': 'background'}
+  const options = {
+    domesticVersion: 7,
+    domesticPolicy: 'selective-v9',
+    eloPolicy: 'half-year-v8',
+    fixturePolicy: 'future-template-v1',
+    historicalCutoff: '2027-01-01',
+    resultPolicy: 'europe-v8',
+    gapFillPolicy: 'deterministic-v1',
+  }
+  const kickoff = (opt, through) => apply(create([eng2Pack], 42, settings, opt), {type: 'advance', through})
+  const games = state => state.editions.find(e => e.competition === 'ENG.2' && e.season === '2026-27').fixtures.filter(f => f.counts && f.stage === 'league')
+  const invariant = state => {
+    const matches = games(state)
+    assert.equal(matches.length, 552)
+    assert.equal(new Set(matches.map(f => f.home + '/' + f.away)).size, 552)
+    const busy = new Set()
+    for (const f of matches) for (const id of [f.home, f.away]) {
+      const booking = f.date + '/' + id
+      assert(!busy.has(booking), 'Duplicate league booking ' + booking)
+      busy.add(booking)
+    }
+    assert(matches.filter(f => f.date >= state.date).every(f => !f.score))
+    return matches
+  }
+  const legacy = kickoff(options, '2026-12-31')
+  assert.equal(games(legacy).filter(f => f.date === '2027-01-01').length, 0)
+  assert.equal(createHash('sha256').update(JSON.stringify(games(legacy))).digest('hex'),
+    '22381723ed1633c5bb1a53b4fdfd741dfe8a76cd71ce47ceae6edfc38c2097b3',
+    'Unpinned legacy schedule changed from baseline 79833114')
+  clubEngine.validate(JSON.parse(JSON.stringify(legacy)), start, settings)
+  for (const resultPolicy of ['europe-v8', 'europe-open-v8']) {
+    const datedOptions = {...options, resultPolicy, schedulePolicy: 'published-2027-v1'}
+    const jan1 = kickoff(datedOptions, '2026-12-31')
+    assert.equal(jan1.date, '2027-01-01')
+    const jan1Games = invariant(jan1)
+    assert.equal(jan1Games.filter(f => f.date === jan1.date).length, 12)
+    // No extra projected league games between the two complete published
+    // rounds (the real January break), including weekends without league play.
+    assert.equal(jan1Games.filter(f => f.date >= '2027-01-01' && f.date <= '2027-01-17').length,24)
+    assert(jan1Games.filter(f=>f.date>'2027-01-17').every(f=>f.projectedMatchday&&f.round>26))
+    for (const [date, round, home, away] of published) {
+      const f = jan1Games.find(g => g.home === home && g.away === away)
+      assert(f && f.date === date && f.round === round, 'Missing published fixture ' + [date, round, home, away])
+      assert.equal(f.source, 'scheduled')
+      assert(f.publishedPairing && f.publishedDate && !f.score && !f.gapFallback && !f.historicalUnknown)
+    }
+    const saved = JSON.parse(JSON.stringify(jan1))
+    clubEngine.validate(saved, start, settings)
+    const continuation = apply(jan1, {type: 'advance', through: '2027-01-01'})
+    const resumed = apply(saved, {type: 'advance', through: '2027-01-01'})
+    assert.deepEqual(resumed.editions, continuation.editions)
+    const played = invariant(continuation)
+    assert.equal(played.filter(f => f.date === jan1.date && f.source === 'simulated' && f.score).length, 12)
+    const jan2 = kickoff({...datedOptions, historicalCutoff: '2027-01-02'}, '2027-01-01')
+    assert.equal(jan2.date, '2027-01-02')
+    const jan2Games = invariant(jan2)
+    for (const [date, round, home, away, hg, ag] of verified) {
+      const f = jan2Games.find(g => g.home === home && g.away === away)
+      assert(f && f.date === date && f.round === round, 'Missing verified MD25 result')
+      assert.equal(f.source, 'historical')
+      assert.deepEqual(f.score, {hg, ag})
+      assert(!f.gapFallback && !f.historicalUnknown)
+    }
+    for (const [date, round, home, away] of md26) {
+      const f = jan2Games.find(g => g.home === home && g.away === away)
+      assert(f && f.date === date && f.round === round && !f.score && f.source === 'scheduled')
+      assert(f.publishedPairing && f.publishedDate)
+    }
+    assert.deepEqual(new Set(jan2Games.map(f => f.home+'/'+f.away)),
+      new Set(jan1Games.map(f => f.home+'/'+f.away)))
+    const copy = JSON.parse(JSON.stringify(jan2))
+    clubEngine.validate(copy, start, settings)
+    const a = apply(jan2, {type: 'advance', through: '2027-01-17'})
+    const b = apply(copy, {type: 'advance', through: '2027-01-17'})
+    assert.deepEqual(a.editions, b.editions)
+    console.log('PASS ENG.2', resultPolicy, 'published MD25/26, exclusive cutoff, verified scores, 552 pairings and deterministic continuation')
+  }
+
+  // Two fixed future records sharing a club must not create a double
+  // booking. Keep the first date and give the second a deterministic
+  // projected replacement (the published date is no longer exact).
+  const {Calendar} = await server.ssrLoadModule('/src/engine/club/calendar.ts')
+  const clash = () => {
+    const cal = new Calendar({...legacy, options: {...legacy.options, schedulePolicy: 'published-2027-v1'}})
+    const [a, b, c] = Object.keys(eng2Pack.clubs).sort()
+    const one = cal.open('QA.League', 'Clash test league', '2026-27', [a, b])
+    const two = cal.open('QA.Cup', 'Clash test cup', '2026-27', [a, c])
+    const date = '2027-02-03'
+    const first = cal.game(one, {date, home: a, away: b, round: 1, stage: 'league', publishedPairing: true, publishedDate: true}, undefined, true)
+    const second = cal.game(two, {date, home: a, away: c, round: 1, stage: 'round-1', publishedPairing: true, publishedDate: true}, undefined, true)
+    assert.equal(first.date, date)
+    assert(first.publishedDate && !first.score)
+    assert(second.date > date && second.originalDate === date && !second.publishedDate && !second.score)
+    assert(second.publishedPairing)
+    return [first, second]
+  }
+  assert.deepEqual(clash(), clash(), 'Fixture-clash postponement must be deterministic')
+  console.log('PASS fixed fixture collision postponed to a deterministic future date')
 } finally {
   await server.close()
 }

@@ -1,7 +1,7 @@
 import type {LeagueRule,Options,Start} from './types'
 
 export const firstStartDate = '2025-07-01'
-export const lastStartDate = '2027-01-01'
+export const lastStartDate = '2027-01-02'
 
 // The catalogue identifies the season and the ratings snapshot. The calendar
 // may open earlier when a winter pack already contains dated first-half games.

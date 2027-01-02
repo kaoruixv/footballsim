@@ -137,7 +137,7 @@ export function settleRatings(state:State):RatingSettlement[] {
       }
       // Only a directly selected January 2027 historical opening uses the global
       // snapshot. Other timelines settle their own simulated or edited outcomes.
-      if(v10&&date==='2027-01-01'&&state.options.historicalCutoff===date)after=snapshotRating(id,date,state.options.eloPolicy)??after
+      if(v10&&date==='2027-01-01'&&(state.options.historicalCutoff===date||state.options.schedulePolicy==='published-2027-v1'&&state.options.historicalCutoff==='2027-01-02'))after=snapshotRating(id,date,state.options.eloPolicy)??after
       after=round(after)
       changes[id]={before,after,played}
       current.set(id,after)

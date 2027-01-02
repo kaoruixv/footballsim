@@ -18,7 +18,14 @@ try {
     await click('Start Date');
     const input=page.locator('#national-start-date');
     assert.equal(await input.getAttribute('min'),'2025-07-01');
-    assert.equal(await input.getAttribute('max'),'2027-01-01');
+    assert.equal(await input.getAttribute('max'),'2027-01-02');
+    for(const d of ['2027-01-01','2027-01-02']){
+      await input.fill(d);
+      assert(await input.evaluate(el=>el.checkValidity()),d+' valid start date');
+      assert(await page.getByRole('button',{name:'Launch '+d+' Simulation',exact:true}).isEnabled());
+    }
+    await input.fill('2027-01-03');
+    await page.getByRole('alert').filter({hasText:'2027-01-02'}).waitFor();
     await input.fill('2026-07-01');
     await click('Launch 2026-07-01 Simulation');
     await date('2026-07-01').waitFor({timeout:60000});

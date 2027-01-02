@@ -62,6 +62,13 @@ try{
   if(rating!==undefined)assert.equal(c.after,rating)
  }
  assert.deepEqual(settleRatings(end),end.ratingHistory)
+ const jan2=apply(create([pack],42,settings,{...options,historicalCutoff:'2027-01-02',resultPolicy:'europe-v8',schedulePolicy:'published-2027-v1'}),{type:'advance',through:'2027-01-01'})
+ assert.equal(jan2.date,'2027-01-02')
+ for(const [id,c] of Object.entries(jan2.ratingHistory.at(-1).changes)){
+  const rating=snapshotRating(id,dates[3],next)
+  if(rating!==undefined)assert.equal(c.after,rating)
+ }
+ assert.deepEqual(settleRatings(jan2),jan2.ratingHistory)
  const normal=apply(fresh,{type:'advance',through:dates[3]})
  assert.deepEqual(settleRatings(normal),normal.ratingHistory)
  console.log('PASS all 64,196 snapshot cells, audit hashes, V12/13 save pins and dated-observation priority, real opening and historical settlement, deterministic replay')

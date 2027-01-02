@@ -16,6 +16,7 @@ export type Summary = {
   geographyPolicy?:import('../engine/club/types').Options['geographyPolicy'];
   movementPolicy?:import('../engine/club/types').Options['movementPolicy'];
   survivalPolicy?:import('../engine/club/types').Options['survivalPolicy'];
+  schedulePolicy?:import('../engine/club/types').Options['schedulePolicy'];
   rivalryPolicy?:import('../engine/club/types').Options['rivalryPolicy'];
   reservePolicy?:import('../engine/club/types').Options['reservePolicy'];
   domesticPolicy?:'selective-v9';
@@ -35,6 +36,7 @@ export function create(name:string, start:Start, packs:Pack[], settings:Settings
     ...(!eloPolicy||playableClubSave({eloPolicy})?{domesticPolicy:'selective-v9' as const}:{}),
     ...((eloPolicy===currentEloPolicy||eloPolicy==='half-year-v12'||eloPolicy==='half-year-v11'||eloPolicy==='half-year-v10'||eloPolicy==='half-year-v9')?{geographyPolicy:'geography-v1' as const,movementPolicy:'verified-movement-v1' as const}:{}),
     ...((eloPolicy===currentEloPolicy||eloPolicy==='half-year-v12'||eloPolicy==='half-year-v11'||eloPolicy==='half-year-v10'||eloPolicy==='half-year-v9'||eloPolicy==='half-year-v8')?{reservePolicy:'reserves-v2' as const}:{}),
+    ...(eloPolicy===currentEloPolicy?{schedulePolicy:'published-2027-v1' as const}:{}),
     ...(eloPolicy===currentEloPolicy||eloPolicy==='half-year-v12'?{geographyPolicy:'geography-v2' as const,rivalryPolicy:'city-derby-v2' as const,survivalPolicy:'survival-race-v1' as const}:{}),
     ...(playableClubSave({eloPolicy})?{scoringPolicy:experimental?experimentalScoringPolicy:currentScoringPolicy}:{})};
   validate(timeline);
@@ -63,6 +65,7 @@ export function validate(t:Timeline) {
   check(t.scoringPolicy===undefined||supportedScoringPolicy(t.scoringPolicy),'Unsupported club scoring policy.');
   check(t.domesticPolicy===undefined||t.domesticPolicy==='selective-v9','Unsupported domestic save policy.');
   check(t.movementPolicy===undefined||t.movementPolicy==='verified-movement-v1'&&t.domesticPolicy==='selective-v9','Invalid movement policy');
+  check(t.schedulePolicy===undefined||t.schedulePolicy==='published-2027-v1','Invalid dated schedule policy');
   check(t.survivalPolicy===undefined||t.survivalPolicy==='survival-race-v1'&&usesMatchDynamics(t.scoringPolicy),'Invalid survival race policy');
   check(t.rivalryPolicy===undefined||['city-derby-v1','city-derby-v2'].includes(t.rivalryPolicy)&&usesMatchDynamics(t.scoringPolicy),'Invalid city derby policy');
   check(t.geographyPolicy===undefined||['geography-v1','geography-v2'].includes(t.geographyPolicy)&&t.domesticPolicy==='selective-v9','Invalid geography policy');
@@ -98,6 +101,7 @@ export function validate(t:Timeline) {
     const input=simulation.state;
     check(input.options.compactReports===t.compactReports,'Mismatched lightweight policy');
     check(input.options.movementPolicy===t.movementPolicy,'Mismatched movement policy');
+    check(input.options.schedulePolicy===t.schedulePolicy,'Mismatched dated schedule policy');
     check(input.options.survivalPolicy===t.survivalPolicy,'Mismatched survival race policy');
     check(input.options.rivalryPolicy===t.rivalryPolicy,'Mismatched city derby policy');
     check(input.options.geographyPolicy===t.geographyPolicy,'Mismatched geography policy');
@@ -248,7 +252,7 @@ export function change(t:Timeline, action:Command | {type:'begin';reserve?:Club[
     snapshot=begin(snapshot,t.seed,settings,action.reserve,t.eloPolicy,action.realRosters,
       adaptive&&action.realRosters!==undefined?'starter-first-v1':undefined,
       adaptive?'final-parent-v1':undefined,t.database===databaseVersion?'played-fixture-v1':undefined,cutoff??action.historicalCutoff,
-      previewDomesticPolicy(t),t.scoringPolicy,t.russiaAccess,t.qualificationPolicy,t.reservePolicy,t.geographyPolicy,t.compactReports,cutoff?resultPolicyForDate(cutoff):undefined,action.gapFillPolicy,t.movementPolicy,t.rivalryPolicy,t.survivalPolicy);
+      previewDomesticPolicy(t),t.scoringPolicy,t.russiaAccess,t.qualificationPolicy,t.reservePolicy,t.geographyPolicy,t.compactReports,cutoff?resultPolicyForDate(cutoff):undefined,action.gapFillPolicy,t.movementPolicy,t.rivalryPolicy,t.survivalPolicy,t.schedulePolicy);
     if(cutoff&&cutoff<t.start)date=engine.date(snapshot.simulation!.state);
     if(cutoff&&cutoff>t.start)return change({...t,snapshot},{type:'advance',through:day(cutoff,-1)},report);
   } else if (snapshot.simulation) {

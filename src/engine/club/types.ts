@@ -31,6 +31,7 @@ export type Fixture = Pairing & {
   regeneration?:number
   seededClub?:string
   publishedPairing?:true
+  projectedMatchday?:true
   historicalUnknown?: true;
   gapFallback?: true; publishedDate?: true; score?: Score; winner?: string; source: 'historical' | 'scheduled' | 'simulated' | 'edited'
   kickoff?:{morale:[number,number];survival?:[number,number];fatigue?:[number,number]; plans:Pick<import('../management').TeamPlan,'formation'|'grid'|'switchAt'|'late'|'tactics'>[]; rates:[number,number];extraRates?:[number,number]}
@@ -121,6 +122,7 @@ export type Options = MatchOptions & {
 
   globalPolicy?: 'global-v1'
   fixturePolicy?: 'future-template-v1'
+  schedulePolicy?: 'published-2027-v1'
   geographyPolicy?: 'geography-v1'|'geography-v2'
   rivalryPolicy?: 'city-derby-v1'|'city-derby-v2'
   movementPolicy?: 'verified-movement-v1'

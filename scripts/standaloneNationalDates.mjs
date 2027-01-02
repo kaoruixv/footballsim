@@ -13,7 +13,7 @@ try{
  const {startTimeline}=await server.ssrLoadModule('/src/engine/simulationContext.ts');
  const {normalizeTimelineState}=await server.ssrLoadModule('/src/save/normalize.ts');
  const clone=v=>JSON.parse(JSON.stringify(v));
- for(const date of ['2025-07-01','2025-09-10','2025-12-31','2026-01-01','2026-06-11','2026-07-01','2026-07-20','2026-12-31','2027-01-01']){
+ for(const date of ['2025-07-01','2025-09-10','2025-12-31','2026-01-01','2026-06-11','2026-07-01','2026-07-20','2026-12-31','2027-01-01','2027-01-02']){
   const dated=startDatedNational(date,undefined,42);validateTimeline(dated);
   assert.equal(dated.nationalCalendar.date,date);assert.equal(dated.nationalCalendar.cutoff,date);
   const anchor=date>='2026-07-01'?'2026-07-01':'2026-01-01';const combined=startCombinedNational(anchor,date,42);
@@ -27,7 +27,7 @@ try{
   validateTimeline(restored);assert.deepEqual(restored.nationalCalendar,dated.nationalCalendar);assert.deepEqual(normalizeTimelineState(restored).nationalCalendar,dated.nationalCalendar);
   const next=nextDatedNationalEvent(dated);if(next)assert(next>date);
  }
- for(const date of ['2025-06-30','2027-01-02','2026-02-31','foo']) assert.throws(()=>startDatedNational(date),/Unsupported/);
+ for(const date of ['2025-06-30','2027-01-03','2026-02-31','foo']) assert.throws(()=>startDatedNational(date),/Unsupported/);
  const date='2026-07-01';const start=startDatedNational(date,undefined,42);
  const t=start.ongoingTournaments.find(t=>t.type==='WORLD_CUP'&&!t.historicalIncomplete);assert(t);
  const fixture=getAllTournamentMatches(t).find(m=>!m.played&&m.homeId&&m.awayId&&nationalFixtureDate(t,m)>=date);assert(fixture);
@@ -59,5 +59,5 @@ try{
  assert.equal(nextYear.nationalCalendar.date,'2026-01-01');validateTimeline(nextYear);
  const annual=startTimeline(()=>createCustomYearState(1970),42);assert.equal(annual.nationalCalendar,undefined);
  const annualNext=simulateTimeline(annual,{kind:'skip',year:1971}).state;assert.equal(annualNext.currentYear,1971);assert.equal(annualNext.nationalCalendar,undefined);validateTimeline(annualNext);
- console.log('PASS 9 standalone launch cutoffs, shared replay parity, historical locks, future-result activation, save roundtrip, date/year progression and unchanged annual mode');
+ console.log('PASS 10 standalone launch cutoffs, shared replay parity, historical locks, future-result activation, save roundtrip, date/year progression and unchanged annual mode');
 }finally{await server.close();}

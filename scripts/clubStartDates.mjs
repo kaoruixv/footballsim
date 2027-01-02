@@ -87,6 +87,23 @@ try{
   assert.equal(russian.length,136)
   const spanish=leagueResults('ESP.1','2026-27')
   assert.equal(spanish.filter(r=>r[0]==='2026-12-09'&&r[3]===0&&r[4]===5).length,1)
+  // The supplemental 2027 schedule/score policy is independent of the
+  // immutable result ledgers checked above. MD25 is the first new score batch.
+  records['ENG.2/2026-27']=[...records['ENG.2/2026-27'],...[
+    ['a961ae49e9d0857ad238','53b843b279e3dd2207cd',2,1],
+    ['20e4d83a786fe070641c','c5c1d5e209df37930a02',1,2],
+    ['8c5763be59069e9fd37d','6d6c879b971c3b66a0b0',4,2],
+    ['16e07f6aa2a509012553','e9c489229e1293b3ac2b',1,1],
+    ['bd3ce3663d0e20fe2ad1','8a9000acc7eab436a23a',7,1],
+    ['0c6fb3d1333a5166edfa','4fb286eb15dbc01d4da4',2,0],
+    ['19cc87c0bc9845cab77b','9ee948023f799875d264',3,0],
+    ['94ba13589eaefe7957f6','0d978681194cf1812f53',2,1],
+    ['1cf30e23161dd70a4047','b042fd2b4a7782a1fd4b',3,1],
+    ['d7f3a1efbbc640c05dee','49ea2f601e9ba75dad2d',0,1],
+    ['0d12fa31985c2c1c2c5c','6d8747c79ccab3ac30e1',1,0],
+    ['f1af029686676a0f6787','d5adbcad20f5e5ce6f99',1,2],
+  ].map(row=>['2027-01-01',...row])]
+  assert.equal(lastStartDate,'2027-01-02')
   async function preview(date,codes){
     const start=catalogueForDate(date)
     const settings=Object.fromEntries(codes.map(c=>[c,'background']))
@@ -94,7 +111,7 @@ try{
     return create('Start test',start,packs,settings,91,currentEloPolicy)
   }
   const editions=t=>t.snapshot.simulation.state.editions
-  for(const date of [starts[0],'2026-03-15','2026-04-12','2026-05-09','2026-06-11','2026-06-30',starts[1],'2026-07-20','2026-09-20','2026-10-10','2026-12-25','2026-12-26',lastStartDate]){
+  for(const date of [starts[0],'2026-03-15','2026-04-12','2026-05-09','2026-06-11','2026-06-30',starts[1],'2026-07-20','2026-09-20','2026-10-10','2026-12-25','2026-12-26','2027-01-01',lastStartDate]){
     const anchor=catalogueForDate(date)
     const keys=Object.keys(records).filter(k=>k.endsWith(anchor===starts[0]?'/2025-26':'/2026-27')||
       k.endsWith('/2026')&&records[k].some(r=>r[0]>=anchor&&r[0]<=(anchor===starts[0]?'2026-06-30':'2026-12-31')))
@@ -137,6 +154,12 @@ try{
         assert(playable&&playable.date===date&&!playable.score&&!playable.historicalUnknown,key+' start day')
       }
     }
+    if(date==='2027-01-01'||date==='2027-01-02'){
+      const league=editions(t).find(e=>e.competition==='ENG.2')
+      const md25=league.fixtures.filter(f=>f.stage==='league'&&f.round===25&&f.date==='2027-01-01')
+      assert.equal(md25.length,12,'Championship MD25 published date')
+      assert(md25.every(f=>date==='2027-01-01'?f.source==='scheduled'&&!f.score:!!f.score&&f.source==='historical'))
+    }
     if(date==='2026-03-15'){
       const league=editions(t).find(e=>e.competition==='ENG.1')
       const today=league.fixtures.filter(f=>f.date===date)
@@ -152,7 +175,7 @@ try{
     }
     console.log('PASS',date,keys.length,'league calendars')
   }
-  for(const date of ['2026-06-11','2026-07-20','2026-12-25',lastStartDate]){
+  for(const date of ['2026-06-11','2026-07-20','2026-12-25','2027-01-01',lastStartDate]){
     const t=await preview(date,['ENG.1'])
     const shared=changeCombined(t,{type:'beginCombined',date,reserve:[]})
     assert.equal(shared.combinedStart,date)
@@ -174,7 +197,7 @@ try{
   assert.equal(old.snapshot.simulation.state.options.resultPolicy,undefined)
   const july=await preview(starts[1],['ENG.1'])
   assert.throws(()=>change(legacy,{type:'begin',startDate:'2025-06-30'}),/supported/)
-  for(const date of ['2025-12-31','2026-02-29','2026-06-30','2027-01-02','']){
+  for(const date of ['2025-12-31','2026-02-29','2026-06-30','2027-01-03','']){
     assert.throws(()=>change(july,{type:'begin',startDate:date}),/supported/)
   }
 }finally{

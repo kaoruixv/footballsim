@@ -1,3 +1,4 @@
+import {datedResultCount} from './datedLeagueFixtures'
 import additional from './extraLeagueScoresV3.json'
 import additionalV4 from './extraLeagueScoresV4.json'
 import additionalV5 from './extraLeagueScoresV5.json'
@@ -124,5 +125,5 @@ export function resultCount(code:string,season:string,start:string,date:string){
   if(code.startsWith('UEFA.'))return europeanResultCount(code,season,start,date)
   const games=[...leagueResults(code,season),...splitResults(code,season,newResultPolicy)]
   if(!games.length)return europeanCupResultCount(code,season,start,date)
-  return games.filter(([day])=>typeof day==='string'&&day>=start&&day<date).length
+  return games.filter(([day])=>typeof day==='string'&&day>=start&&day<date).length+datedResultCount(code,season,start,date)
 }

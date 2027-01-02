@@ -5,6 +5,7 @@ import {expandedHistory,recordedCutoff,europeanStage,europeanPairs,europeanReser
 import {cupRecord,cupPairings} from './europeanCupHistory'
 import {calendarOrigin} from './calendarOrigin'
 import {leagueResults} from './leagueResults'
+import {datedLeagueFixtures} from './datedLeagueFixtures'
 import {isRealised} from '../temporal'
 import {cafNational160Reservations} from './cafNational160'
 import {confirmedPro2027,pro2027} from './global/professional'
@@ -51,7 +52,7 @@ class DateMembership {
 
 type PublishedSlot = {date:string;exact:boolean}
 
-type RecordedGame = Pairing & {date:string} & (
+type RecordedGame = Pairing & {date:string;round?:number} & (
   | {source:'historical';score:{hg:number;ag:number}}
   | {source:'scheduled';publishedDate:true;publishedPairing:true}
 )
@@ -72,6 +73,39 @@ export class Calendar {
   // Both published reservations and projected games block either participant.
   // Entries only accumulate, so a single lookup covers both sources.
   private readonly occupied = new DateMembership()
+  // Reservations include the fixture itself; distinguish them from actual
+  // bookings before checking a published fixture for a duplicate.
+  private readonly materialized = new DateMembership()
+  private readonly materializedGrounds = new Set<string>()
+  private readonly verifiedDated = new Set<string>()
+  // A complete consecutive block supersedes generated matchdays inside its
+  // window. Only advance the projection floor when the earlier field and
+  // every intervening matchday are fully accounted for.
+  verifiedLeagueRun(e:Edition,ids:string[]){
+    if(ids.length%2)return
+    const key=editionKey(e)
+    const dated=e.fixtures.filter(f=>f.stage==='league'&&f.counts&&
+      this.verifiedDated.has(key+'/'+f.round+'/'+f.home+'/'+f.away))
+    if(!dated.length)return
+    const first=Math.min(...dated.map(f=>f.round!))
+    const firstDate=dated.filter(f=>f.round===first).map(f=>f.originalDate??f.date).sort()[0]
+    const prior=new Map(ids.map(id=>[id,0]))
+    for(const f of e.fixtures)if(f.stage==='league'&&f.counts&&f.date<firstDate){
+      for(const id of [f.home,f.away])prior.set(id,(prior.get(id)??0)+1)
+    }
+    if(ids.some(id=>prior.get(id)!==first-1))return
+    let round=first,through=''
+    for(;;round++){
+      const fixtures=dated.filter(f=>f.round===round)
+      const members=new Set(fixtures.flatMap(f=>[f.home,f.away]))
+      if(fixtures.length!==ids.length/2||ids.some(id=>!members.has(id)))break
+      for(const f of fixtures){
+        const date=f.originalDate??f.date
+        if(date>through)through=date
+      }
+    }
+    if(through)return {round:round-1,through}
+  }
   private readonly edits?: Inputs['edits']
   // Edition and fixture IDs already exist in the projection. Avoid retaining
   // a second full compound key for each fixture merely to validate edits.
@@ -109,7 +143,7 @@ export class Calendar {
     check((e.competition==='MAR.Cup'&&end>nominal&&end<=(Number(e.season.slice(0,4))+3)+'-07-01'||e.competition==='TAN.Cup'&&e.season==='2025-26'&&end==='2026-07-05'),'Invalid delayed edition window')
     e.calendarEnd=end
   }
-  private arrange(e:Edition,plan:Plan,key:string) {
+  private arrange(e:Edition,plan:Plan,key:string,notBefore?:string) {
     const {home,away,stage,date}=plan
     const europe=e.competition.startsWith('UEFA.')
     const qualifying=europe && /^(Q[123]|PO)/.test(stage)
@@ -130,6 +164,7 @@ export class Calendar {
     const earliest=expandedHistory(this.input.options)?this.origin:this.input.start
     if(earliest>floor)floor=earliest
     if(delay&&delay>floor)floor=delay
+    if(notBefore&&notBefore>floor)floor=notBefore
     if(previous){
       const rest=day(previous,2)
       if(rest>floor)floor=rest
@@ -139,7 +174,7 @@ export class Calendar {
     const busy=(d:string)=>this.occupied.busy(d,home,away)
     // When a published window conflicts with the rest target, preserve
     // the announced days rather than importing a later postponement.
-    const window=qualifying&&!delay&&plan.tie?this.publishedTies.get(editionKey(e)+'/'+plan.tie)?.[(plan.leg??1)-1]:undefined
+    const window=qualifying&&!delay&&!notBefore&&plan.tie?this.publishedTies.get(editionKey(e)+'/'+plan.tie)?.[(plan.leg??1)-1]:undefined
     if(window?.length){
       const available=window.filter(d=>d>=floor&&!busy(d)&&(!venue||!this.grounds.has(d+'/'+venue)))
       const rest=(d:string)=>busy(day(d,-1))||busy(day(d,1))?1:busy(day(d,-2))||busy(day(d,2))?2:3
@@ -154,13 +189,13 @@ export class Calendar {
     // may move across the weekend, a qualifier must stay in its own week.
     // A generated domestic final has no next round to displace. Check
     // the previous week before taking a protected European midweek.
-    const early=qualifying?2:europe?3:league?0:this.c455 && stage==='final'?7:5
+    const early=notBefore?0:qualifying?2:europe?3:league?0:this.c455 && stage==='final'?7:5
     // Align generated league matchdays around a common weekend. This leaves
     // both opponents the same spare date for a domestic cup or a rearrangement.
     const summerWindow=league && !europe && this.protected.size && date.slice(5)>='07-06' && date.slice(5)<='08-27'
     const anchor=summerWindow ? (Date.parse(date)-Date.parse(year+'-07-11'))/86400000 : 0
     const target=delay??(summerWindow?day(date,7*Math.round(anchor/7)-anchor):date)
-    const last=qualifying?day(date,2):end
+    const last=qualifying&&!notBefore?day(date,2):end
     let fallback='', preferred=false
     for(let i=0;;i++) {
       const forward=i?day(target,i):target
@@ -188,7 +223,7 @@ export class Calendar {
     // existing bookings, the previous-leg floor and the two-day rest minimum.
     // The shared qualifying round spans at most four days before its nominal
     // date (e.g. Monday instead of Thursday for the Europa League).
-    if(!fallback && qualifying && !delay && !window?.length) {
+    if(!fallback && qualifying && !delay && !notBefore && !window?.length) {
       for(const offset of [-3,-4]) {
         const d=day(date,offset), before=day(d,-1), after=day(d,1)
         if(d<floor || d>=end || busy(d)||busy(before)||busy(after)) continue
@@ -324,8 +359,31 @@ export class Calendar {
           const venue=input.options.venues?.[home]
           if(venue)this.grounds.add(date+'/'+venue)
         }
-        if(recorded.size)this.recordedLeagues.set(season,recorded)
       }
+      const dated=datedLeagueFixtures(input.start,p.competition,p.season,input.options)
+      for(const g of dated){
+        const {date,round,home,away,score}=g
+        validDate(date)
+        check(Number.isInteger(round)&&round>=1&&home!==away&&p.clubs[home]&&p.clubs[away],'Invalid supplemental league fixture')
+        const pair=home+'/'+away
+        const seenKey=season+'/'+round+'/'+pair
+        check(!this.verifiedDated.has(seenKey),'Duplicate supplemental league fixture '+seenKey)
+        this.verifiedDated.add(seenKey)
+        if(score)validateScore(score)
+        const slot=p.scheduled?.length?pairing(home,away,round):pair+'/'+date
+        const previous=recorded.get(slot)
+        if(previous?.source==='historical'){
+          check(previous.date===date&&(!score||previous.score.hg===score.hg&&previous.score.ag===score.ag),'Conflicting supplemental score '+seenKey)
+          recorded.set(slot,{...previous,round})
+        }else{
+          recorded.set(slot,score?{date,round,home,away,source:'historical',score}:
+            {date,round,home,away,source:'scheduled',publishedDate:true,publishedPairing:true})
+        }
+        for(const club of [home,away])this.occupied.add(date,club)
+        const venue=input.options.venues?.[home]
+        if(venue)this.grounds.add(date+'/'+venue)
+      }
+      if(recorded.size)this.recordedLeagues.set(season,recorded)
       const prefix=p.competition+'/'+p.season+'/'
       if(p.fixtureRevision&&p.start==='2026-07-01') for(const tie of p.ties??[]){
         if(!Array.isArray(tie)) {
@@ -473,6 +531,21 @@ export class Calendar {
     let date = plan.date
     validDate(date)
     if (recorded && !plan.score) check(date >= this.origin, 'Pre-start schedule without result')
+    const clashPolicy=this.input.options.schedulePolicy==='published-2027-v1'
+    const venue=!plan.neutral&&this.input.options.venues?.[home]
+    const clash=clashPolicy&&recorded&&!plan.score&&date>=(this.input.options.historicalCutoff??this.origin)&&
+      (this.materialized.busy(date,home,away)||!!venue&&this.materializedGrounds.has(date+'/'+venue)||
+        !!first&&date<=first.date)
+    if(clash){
+      // Fixed dates take precedence over projected matches. If two fixed
+      // future bookings conflict, keep the first and move the second forward.
+      // Historical scored fixtures never enter this path.
+      const floor=first&&first.date>=date?day(first.date,2):day(date,1)
+      date=this.arrange(e,plan,key,floor)
+      const {publishedDate:_publishedDate,...moved}=plan
+      plan=moved
+      warning(e,'Fixture postponed due to a calendar clash; replacement date projected.')
+    }
     if (!recorded) {
       check(date >= (expandedHistory(this.input.options)?this.origin:this.input.start), 'Cannot invent pre-start fixtures')
       const busy=(d:string)=>this.occupied.busy(d,home,away)
@@ -528,15 +601,20 @@ export class Calendar {
     }
     const ground=this.c45 && !plan.neutral && this.input.options.venues?.[home]
     if(ground) this.grounds.add(date+'/'+ground)
-    for (const c of [home, away]) this.occupied.add(date,c)
+    for (const c of [home, away]) {
+      this.occupied.add(date,c)
+      if(clashPolicy)this.materialized.add(date,c)
+    }
+    if(clashPolicy&&ground)this.materializedGrounds.add(date+'/'+ground)
     const cutoff=this.input.options.historicalCutoff
     const rawUnknown=!!cutoff&&!plan.score&&(date<cutoff||!recorded&&plan.date<cutoff)
-    const gapFill=rawUnknown&&this.input.options.gapFillPolicy==='deterministic-v1'&&date>=this.origin&&date<cutoff!
+    const verifiedDated=this.verifiedDated.has(edition+'/'+plan.round+'/'+home+'/'+away)
+    const gapFill=rawUnknown&&!verifiedDated&&this.input.options.gapFillPolicy==='deterministic-v1'&&date>=this.origin&&date<cutoff!
     const unknown=rawUnknown&&!gapFill
     const f: Fixture = { source: 'scheduled', counts: true, ...plan, id, date,
       ...(seedSide?{seededClub:(seedSide==='first')===(plan.leg===1)?home:away}:{}),
       ...(publication||publishedTie?{publishedPairing:true as const}:{}),
-      ...((publication?publication.exact:cutoff&&recorded)?{publishedDate:true as const}:{}),
+      ...(!clash&&(publication?publication.exact:cutoff&&recorded)?{publishedDate:true as const}:{}),
       ...(unknown?{historicalUnknown:true as const}:{}),
       ...(gapFill?{gapFallback:true as const}:{}) }
     if(f.deciding&&f.source==='historical'&&f.score&&!f.winner){
