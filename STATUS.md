@@ -1,3 +1,10 @@
+# 1.6.1 V16 pyramid Elo normalization · 2027-01-02
+
+- Dedicated branch `codex/161-elo-v16-review`, verified payload `22401832` from V15 `48cbd035`. Ten requested systems raised and sixteen lowered across playable and feeder tiers: 3,831 IDs / 13,076 cells (3,385/3,385/3,153/3,153); 13 explicitly owner-edited in-scope club series and all 8,120 unrated cells preserved. Constant club-specific shift from earliest rated date, tier taper, elite/dated-evidence attenuation, no newly inverted adjacent tier medians in cohorts of 5+, no new temporal jumps. New saves V16; all older models and source observations intact. Structural owner-directed estimates, not newly researched historical Elo. Exact hashes, cohort summaries and source dependencies in `research/elo161/v16-audit.json`; deterministic rebuild `python3 research/elo161/build-v16.py`. SRB.1 Jan27 median 1351→1428; GEO.1 unchanged. Modern association links/catalogue reject stale historical names; Russian Empire remains historical.
+- PASS 21 affected checks: V9, V11–V16 snapshots, V8 hash, reserve/integration/provisional, fixture/scoring/combined feature QA, profiles/UI, impact/receipt, both V16 starts to July 2028, build and public package. Logs `/tmp/fs-pyramid-v16.xq6Q6s/`. Launcher browser blocked by missing Playwright; full 173-gate QA pending. No merge, push or deployment.
+ 
+---
+
 # 1.6.1 V15 owner Elo revisions · 2027-01-02
 
 - Dedicated branch `codex/161-elo-v15-manual`, published V14 baseline `4fb18827`. Exact owner CSV (SHA-256 `570f042fd55fbe5da8cfc8a550d68fb8d7253a9a086f4319c88f64d10688819e`) applies all 93 edits / 71 clubs / 16 associations, 2/7/19/65 per snapshot, delta −78 to +80. All 16,049 IDs, metadata, 8,120 unrated cells and raw/historical sources unchanged. These are explicit amendments of earlier manually approved priors, superseding dated/model values only for the edited V15 cells. All previous save policies remain immutable. No new >100 adjacent jump or worsened existing extreme. Byte-identical generator `python3 research/elo161/build-v15.py`; exact audit in `research/elo161/v15-audit.json`.
