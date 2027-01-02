@@ -56,7 +56,7 @@ export type Fixture = {
   seededClub?:string
   publishedPairing?:true
   projectedMatchday?:true
-  historicalUnknown?:true; publishedDate?:true; neutral?:boolean;
+  historicalUnknown?:true; gapFallback?:true; publishedDate?:true; neutral?:boolean;
   compact?:import('../engine/club/lightweight').CompactReport;
   players?:import('../engine/management').PlayerReport;
   id:string; home:string; away:string; originalDate?:string; date?:string; counts:boolean;

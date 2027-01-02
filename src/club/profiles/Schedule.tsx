@@ -1,4 +1,5 @@
 import {realisedScore} from '../realised'
+import {matchFormResult} from '../recentForm'
 import {useEffect,useMemo,useRef,useState} from 'react'
 import {ChevronDown} from 'lucide-react'
 import {CompetitionLogo} from '../../components/CompetitionLogo'
@@ -24,7 +25,7 @@ export function matchSummary(id:string,{edition,fixture:f}:Entry,pack?:Pack,firs
   const first=f.firstLeg?edition.fixtures.find(g=>g.id===f.firstLeg&&!g.historicalUnknown&&g.counts)?.score:undefined
   const extras=s?[s.regulation&&'AET',s.kicks&&'Pens '+pair(...s.kicks),first&&'Agg '+pair(first.ag+s.hg,first.hg+s.ag)].filter(Boolean).join(' · '):''
   return {date,status,opponent,extras,venue:f.neutral?'N':home?'H':'A',
-    result:s&&!pending?s.hg===s.ag?'D':(s.hg>s.ag)===home?'W':'L':undefined,score:s&&pair(s.hg,s.ag)}
+    result:s&&!pending?matchFormResult(s,home):undefined,score:s&&pair(s.hg,s.ag)}
 }
 
 export function Schedule({id,record,data,open,today}:{id:string;record:ReturnType<typeof clubProfileRecord>;data?:ProfileData;open:(m:Entry)=>void;today?:string}){
@@ -102,7 +103,7 @@ export function Schedule({id,record,data,open,today}:{id:string;record:ReturnTyp
             </div>
             <div hidden={!active} className="px-3 pb-2 text-muted">
               <p>{date??'Date unknown'} · <CompetitionLink code={e.competition} season={e.season} label={title}/> · <ClubLink club={opponent} crest={false}/> · {status}</p>
-              <p>{[f.publishedPairing&&!f.publishedDate&&!f.score?'Provisional date':undefined,f.stage,f.round&&(f.projectedMatchday?'Projected round ':'Matchday ')+f.round,f.leg&&'Leg '+f.leg,extras,f.originalDate&&'Moved from '+f.originalDate].filter(Boolean).join(' · ')}</p>
+              <p>{[f.publishedPairing&&!f.publishedDate&&!f.score?'Provisional date':undefined,f.stage,f.round&&(f.projectedMatchday?'Projected round ':'Matchday ')+f.round,f.leg&&'Leg '+f.leg,extras,f.gapFallback&&'Simulated opening gap',f.originalDate&&'Moved from '+f.originalDate].filter(Boolean).join(' · ')}</p>
               {recorded?<a href={recorded.source} target="_blank" rel="noreferrer" className="underline">{recorded.name}</a>:
                 ground&&<p>Home ground reference · <GroundLink ground={ground}/> · Match venue unconfirmed</p>}
             </div>

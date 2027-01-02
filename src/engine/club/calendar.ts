@@ -614,8 +614,10 @@ export class Calendar {
     const cutoff=this.input.options.historicalCutoff
     const rawUnknown=!!cutoff&&!plan.score&&(date<cutoff||!recorded&&plan.date<cutoff)
     const verifiedDated=this.verifiedDated.has(edition+'/'+(plan.round??plan.publishedDayGroup??plan.date)+'/'+home+'/'+away)
-    const gapFill=rawUnknown&&!verifiedDated&&this.input.options.gapFillPolicy==='deterministic-v1'&&date>=this.origin&&date<cutoff!
-    const unknown=rawUnknown&&!gapFill
+    const fallbackPolicy=this.input.options.gapFillPolicy
+    // Verified scores always win. Only actual pre-kickoff dates may be simulated.
+    const gapFill=rawUnknown&&(fallbackPolicy==='deterministic-v2'||!verifiedDated&&fallbackPolicy==='deterministic-v1')&&date>=this.origin&&date<cutoff!
+    const unknown=rawUnknown&&!gapFill&&!(fallbackPolicy==='deterministic-v2'&&date>=cutoff!)
     const f: Fixture = { source: 'scheduled', counts: true, ...plan, id, date,
       ...(seedSide?{seededClub:(seedSide==='first')===(plan.leg===1)?home:away}:{}),
       ...(publication||publishedTie?{publishedPairing:true as const}:{}),

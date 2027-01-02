@@ -47,7 +47,7 @@ export function pilotRules(year: number,c4=true): Record<string, LeagueRule> {
   return rules
 }
 
-export function schedule(cal: Calendar, e: Edition, ids: string[], legs: number, stage: string, start: string, end: string, pause?: LeagueRule['winterBreak'], futureOnly=false, template?:Pairing[][], projectedAfter?:number) {
+export function schedule(cal: Calendar, e: Edition, ids: string[], legs: number, stage: string, start: string, end: string, pause?: LeagueRule['winterBreak'], futureOnly=false, template?:Pairing[][], projectedAfter?:number, openingGap?:{cutoff:string;target:number}) {
   const historical = new Map<string, number>()
   for (const g of e.fixtures.filter(f => f.counts && f.stage === stage)) {
     const k = JSON.stringify([g.home, g.away])
@@ -127,10 +127,18 @@ export function schedule(cal: Calendar, e: Edition, ids: string[], legs: number,
       const t = i / Math.max(1,count-1)
       const date = available?.[Math.floor((available.length-1)*t)] ?? day(from,Math.floor(span*i/Math.max(1,count-1)))
       if(futureOnly&&date<cal.input.start)continue
-      for (const g of slots[offset + i]) cal.game(e, { ...g, date, stage, round: (projectedAfter??0) + offset + i + 1, ...(projectedAfter?{projectedMatchday:true as const}:{}) })
+      for (const g of slots[offset + i]) cal.game(e, { ...g, date, stage, round: (projectedAfter??0) + offset + i + 1, ...(projectedAfter||openingGap?{projectedMatchday:true as const}:{}) })
     }
   }
-  if (pause && !historical.size && pause.after < slots.length) {
+  if(openingGap&&start<openingGap.cutoff&&openingGap.cutoff<=end){
+    // Reserve the verified future schedule first. Distribute only the missing
+    // earlier pairing quota into the pre-opening window, rather than spreading
+    // it across months already covered by real fixtures.
+    let past=0, n=0
+    while(n<slots.length&&past<openingGap.target)past+=slots[n++].length
+    window(start,day(openingGap.cutoff,-1),0,n)
+    window(openingGap.cutoff,end,n,slots.length-n)
+  }else if (pause && !historical.size && pause.after < slots.length) {
     if(cal.c45) cal.pause(e,start.slice(0,5)+pause.last,end.slice(0,5)+pause.resume)
     window(start, start.slice(0, 5) + pause.last, 0, pause.after)
     window(end.slice(0, 5) + pause.resume, end, pause.after, slots.length - pause.after)
@@ -344,7 +352,7 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
   let floor=earlyProjection?cal.origin:recorded&&!p?.scheduled?.length
     ?cutoffOpt??cal.input.start
     :cal.input.start
-  if(cal.input.options.gapFillPolicy==='deterministic-v1'&&recorded&&!p?.scheduled?.length&&cutoffOpt&&cutoffOpt>cal.input.start){
+  if(cal.input.options.gapFillPolicy&&recorded&&!p?.scheduled?.length&&cutoffOpt&&cutoffOpt>cal.input.start){
     const lastRecorded=e.fixtures.filter(f=>f.counts&&f.stage==='league'&&f.source==='historical').reduce((max,f)=>f.date>max?f.date:max,'')
     if(lastRecorded&&day(lastRecorded,7)<cutoffOpt){
       const nextSlot=day(lastRecorded,4)
@@ -352,6 +360,27 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
     }
   }
   const verifiedRun=cal.input.options.schedulePolicy&&!p?.scheduled?.length?cal.verifiedLeagueRun(e,ids):undefined
+  // A late isolated result is not evidence that every earlier round has
+  // been played. Estimate the covered portion of the regular season from
+  // its fixture quota, not the date of its last surviving record. Spread
+  // uncovered pairings over the corresponding earlier window. Keep a
+  // complete published run and sufficiently dense results authoritative.
+  if(cal.input.options.gapFillPolicy==='deterministic-v2'&&!verifiedRun&&recorded&&!p?.scheduled?.length&&cutoffOpt&&cutoffOpt>cal.origin){
+    const first=opening>cal.origin?opening:cal.origin
+    const span=(Date.parse(regularEndDate)-Date.parse(opening))/86400000
+    const quota=(rule.legs??2)*ids.length*(ids.length-1)/2
+    const past=e.fixtures.filter(f=>f.counts&&f.stage==='league'&&f.date<cutoffOpt).length
+    if(span>0&&quota>0&&first<cutoffOpt){
+      const elapsed=Math.min(1,Math.max(0,(Date.parse(cutoffOpt)-Date.parse(opening))/86400000/span))
+      // A two-round tolerance avoids inventing extra matches for ordinary
+      // postponements, uneven matchweeks or small template-date deviations.
+      if(quota*elapsed-past>=2*Math.floor(ids.length/2)){
+        const equivalent=day(opening,Math.floor(span*past/quota))
+        const earliest=equivalent>first?equivalent:first
+        if(earliest<floor)floor=earliest
+      }
+    }
+  }
   if(verifiedRun&&day(verifiedRun.through,1)>floor)floor=day(verifiedRun.through,1)
   const start = opening < floor ? floor : opening
   if (rule.championship === 'periods') {
@@ -362,11 +391,19 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
   // A partial supplement is not evidence of earlier results or complete standings.
   const regularQuota=ids.length*(ids.length-1)*(rule.legs??2)/2
   const known=e.fixtures.filter(f=>f.stage==='league'&&f.counts).length
-  const holdHistory=supplemental&&!p?.scheduled?.length&&known<regularQuota&&!verifiedRun
+  const holdHistory=supplemental&&cal.input.options.gapFillPolicy!=='deterministic-v2'&&!p?.scheduled?.length&&known<regularQuota&&!verifiedRun
   if(holdHistory){
     e.deferred=true
     warning(e,'Verified fixtures retained; incomplete fixture/result coverage prevents complete standings and movement.')
-  }else schedule(cal, e, ids, rule.legs ?? 2, 'league', projectedBrazilB?opening:start, cutoff, rule.winterBreak,!!projectedBrazilB,undefined,verifiedRun?.round)
+  }else {
+    const fillOpening=supplemental&&cal.input.options.gapFillPolicy==='deterministic-v2'&&!p?.scheduled?.length&&!verifiedRun&&cutoffOpt&&start<cutoffOpt&&cutoffOpt<=cutoff
+    // Use the actual season span and known score count to estimate missing
+    // pre-opening games. Published future fixtures already consume their quota.
+    const elapsed=fillOpening?Math.min(1,Math.max(0,(Date.parse(cutoffOpt)-Date.parse(opening))/Math.max(1,Date.parse(cutoff)-Date.parse(opening)))):0
+    const past=e.fixtures.filter(f=>f.stage==='league'&&f.counts&&f.date<(cutoffOpt??'')).length
+    const openingGap=fillOpening?{cutoff:cutoffOpt,target:Math.max(0,Math.round(regularQuota*elapsed)-past)}:undefined
+    schedule(cal, e, ids, rule.legs ?? 2, 'league', projectedBrazilB?opening:start, cutoff, rule.winterBreak,!!projectedBrazilB,undefined,verifiedRun?.round,openingGap)
+  }
   const ranking = { ...rule, ...cal.input.options.rankings?.[code], ...cal.regulation(code,label)?.ranking }
   const unresolved=rule.championship==='greekTie'?[] as string[][]:undefined
   const projected=projectedBrazilB?projectMissingRounds(cal,e,ids,rule.legs??2,'league'):[]

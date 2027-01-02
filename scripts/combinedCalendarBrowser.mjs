@@ -121,7 +121,7 @@ try {
       await click('Create Club + National timeline');
       await page.getByText('Saved · Revision 1',{exact:true}).waitFor();
       await page.getByText('2027-01-01 · Club + National',{exact:true}).waitFor();
-      await page.getByText('Club data snapshot · 1 July 2026 · Verified history only',{exact:true}).waitFor();
+      await page.getByText('Club data snapshot · 1 July 2026 · Verified history + simulated gaps',{exact:true}).waitFor();
       await page.locator('.schedule-row .club-crest img').first().waitFor();
       const pinned=page.getByRole('navigation',{name:'Pinned competitions'});
       assert.equal(await pinned.locator('[data-pin-code]').first().getAttribute('data-pin-code'),'ENG.1');

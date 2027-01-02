@@ -1,5 +1,6 @@
 import {clubLocality} from '../../engine/club/locality'
 import {Schedule} from './Schedule'
+import {matchFormResult} from '../recentForm'
 import {matchControls} from '../matchControls'
 import {deferredView} from '../../components/deferredView';
 import {ClubSquad} from './ClubSquad';
@@ -99,8 +100,8 @@ export function ClubProfile({club,scope,data}:{club:ProfileClub;scope:ProfileSco
     {section==='Overview'&&<>
       <ClubReputation id={club.id} start={reputationStart}/>
       <div className="rounded bg-inset p-3"><h3 className="font-bold">Recent form</h3>
-      <div className="club-form mt-2" aria-label="Last five dated results">{recent.map(({edition,fixture:f})=>{const [gf,ga]=f.home===club.id?[f.score!.hg,f.score!.ag]:[f.score!.ag,f.score!.hg];const result=gf>ga?'W':gf<ga?'L':'D';return <span key={edition.competition+'/'+f.id} className={result} title={f.date}>{result}</span>})}{!recent.length&&<span className="unknown">–</span>}</div>
-      <p className="mt-2 text-xs text-muted">Across loaded competitions, oldest to newest. Shootout draws count as draws.</p>
+      <div className="club-form mt-2" aria-label="Last five dated results">{recent.map(({edition,fixture:f})=>{const result=matchFormResult(f.score!,f.home===club.id);return <span key={edition.competition+'/'+f.id} className={result} title={f.date}>{result}</span>})}{!recent.length&&<span className="unknown">–</span>}</div>
+      <p className="mt-2 text-xs text-muted">Across loaded competitions, oldest to newest. Shootouts decide W/L only when the individual match is drawn.</p>
       {recent.length>0&&<details className="mt-2 text-sm"><summary className="cursor-pointer">Results behind this form</summary>{fixtureRows(recent)}</details>}</div>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">{[['Played',total.played],['Wins',total.won],['Draws',total.drawn],['Losses',total.lost],['Goals for',total.gf],['Goals against',total.ga],['Timeline honours',record.honours.length]].map(([label,n])=><div key={label} className="rounded border border-line p-2"><p className="text-xs text-muted">{label}</p><strong>{n}</strong></div>)}</div>
       <p className="text-xs text-muted">Statistics cover loaded timeline records only, not the club’s all-time record.</p>

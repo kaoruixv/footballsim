@@ -86,6 +86,26 @@ try{
    const expected=pack.results.filter(r=>r.counts&&(r.home===c||r.away===c)).sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id)).slice(-5);
    assert.deepEqual(form.get(c)?.map(r=>r.result)??[],expected.map(r=>r.hg===r.ag?'D':(r.hg>r.ag)===(r.home===c)?'W':'L'));
  }
+ // Shootouts decide a drawn match's displayed form, not an unequal leg's score.
+ const {matchSummary,Schedule}=await server.ssrLoadModule('/src/club/profiles/Schedule.tsx');
+ const firstLeg={...leg,date:'2026-06-01',score:{hg:1,ag:0},source:'simulated'};
+ const secondLeg={...second,date:'2026-06-08',score:{hg:1,ag:0,kicks:[3,4]},winner:home,source:'simulated'};
+ const drawOnPens={...leg,id:'penalty',leg:undefined,date:'2026-06-15',score:{hg:1,ag:1,kicks:[5,4]},winner:home,source:'historical'};
+ const drawWithoutPens={...drawOnPens,id:'draw',date:'2026-06-22',score:{hg:1,ag:1},winner:undefined};
+ const matchFixtures=[firstLeg,secondLeg,drawOnPens,drawWithoutPens];
+ const matchEdition={...edition,fixtures:matchFixtures};
+ for(const [club,expected] of [[home,['W','L','W','D']],[away,['L','W','L','D']]]){
+   assert.deepEqual(recentForm(matchFixtures).get(club).map(r=>r.result),expected);
+   assert.deepEqual(matchFixtures.map(fixture=>matchSummary(club,{edition:matchEdition,fixture}).result),expected);
+   assert.deepEqual(recentForm(matchFixtures,'2026-06-15').get(club).map(r=>r.result),expected.slice(0,2));
+   assert.equal(matchSummary(club,{edition:matchEdition,fixture:drawOnPens},undefined,'2026-06-15').result,undefined);
+ }
+ const summary=matchSummary(home,{edition:matchEdition,fixture:secondLeg});
+ assert.equal(summary.score,'0–1');assert.equal(summary.extras,'Pens 4–3 · Agg 1–1');
+ const scheduleHtml=element(Schedule,{id:home,record:{packs:[pack],current:[matchEdition],editions:[matchEdition],state:{date:'2026-07-01'},title:()=>pack.title},open(){}});
+ assert.match(scheduleHtml,/0–1<\/b><span class="L">L<\/span>/);
+ assert.match(scheduleHtml,/1–1<\/b><span class="W">W<\/span>/);
+ assert.match(scheduleHtml,/1–1<\/b><span class="D">D<\/span>/);
  const f=edition.fixtures.find(f=>f.score&&f.counts);
  const html=element(Competition,{timeline,db:{},modes:null,busy:false,back(){},fork(){},act(){},loadWorkshop(){}});
  for(const label of ['Club competitions','Coefficients','Settings','Form (5)','Recent results','club-crest','Competition Workshop','Pinned competitions','Manage pins','Unpin current competition','command-bar','side-rail'])assert(html.includes(label),label);

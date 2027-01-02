@@ -298,10 +298,10 @@ export function ClubApp({modes,national,timelineId,combined=false}:{modes:React.
           setProgress({label:'Loading linked competitions and rosters'});
           const {timeline,reserve,realRosters}=await prepareSimulation(initial,db,true);
           if(!combined){
-            const ready=await project(timeline,{type:'begin',reserve,realRosters,startDate:date,gapFillPolicy:date>start?'deterministic-v1':undefined});
+            const ready=await project(timeline,{type:'begin',reserve,realRosters,startDate:date});
             return commit(ready);
           }
-          return shared({kind:'create',timeline,action:{type:'beginCombined',date,reserve,realRosters,enableCnl,gapFillPolicy:date>start?'deterministic-v1':undefined}});
+          return shared({kind:'create',timeline,action:{type:'beginCombined',date,reserve,realRosters,enableCnl}});
         })}/>}
   </main></>;
 }

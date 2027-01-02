@@ -281,6 +281,56 @@ try {
     console.log('PASS ENG.2', resultPolicy, 'published MD25/26, exclusive cutoff, verified scores, 552 pairings and deterministic continuation')
   }
 
+  // New opening policy: even one late verified matchday must not push
+  // all the other matches after the selected Jan 1 kickoff.
+  for (const [code, minPast, expectedHistorical] of [['ENG.3', 18, 12], ['AUT.1', 12, 0], ['SCO.1', 15, 6], ['ENG.2', 24, 288]]) {
+    const pack = loadPack(code)
+    const field = {[code]: 'background'}
+    const opts = {...options, schedulePolicy: 'published-2027-v1', resultPolicy: 'europe-open-v8', gapFillPolicy: 'deterministic-v2'}
+    const atJan1 = apply(create([pack], 42, field, opts), {type: 'advance', through: '2026-12-31'})
+    const e = atJan1.editions.find(e => e.competition === code && e.season === pack.season)
+    const past = e.fixtures.filter(f => f.counts && f.stage === 'league' && f.date < atJan1.date)
+    const hist = past.filter(f => f.source === 'historical')
+    const fallback = past.filter(f => f.source === 'simulated')
+    assert.equal(hist.length, expectedHistorical, code + ': verified match count')
+    assert(past.every(f => f.score && !f.historicalUnknown), code + ': incomplete past matches')
+    assert(fallback.every(f => f.gapFallback), code + ': unlabeled projection')
+    assert(e.table.every(r => r.played >= minPast), code + ': sparse opening table ' + e.table.map(r => r.played).join(','))
+    assert(e.fixtures.filter(f => f.date >= atJan1.date).every(f => !f.score && !f.historicalUnknown), code + ': future result leakage')
+    assert.equal(e.table.reduce((sum,r)=>sum+r.played,0),past.length*2,code+': standings/fixture mismatch')
+    const bookings = new Set()
+    for(const f of e.fixtures)for(const id of [f.home,f.away]){
+      const booking=f.date+'/'+id
+      assert(!bookings.has(booking),code+': doubled booking '+booking)
+      bookings.add(booking)
+    }
+    for(const [date,home,away,hg,ag] of leagueResults(code,pack.season,opts.resultPolicy).filter(r=>r[0]>=start&&r[0]<atJan1.date)){
+      assert(past.some(f=>f.date===date&&f.home===home&&f.away===away&&f.source==='historical'&&f.score.hg===hg&&f.score.ag===ag),code+': lost verified score')
+    }
+    const saved=JSON.parse(JSON.stringify(atJan1))
+    clubEngine.validate(saved,start,field)
+    const next=apply(atJan1,{type:'advance',through:'2027-01-17'})
+    assert.deepEqual(next.editions,apply(saved,{type:'advance',through:'2027-01-17'}).editions,code+': nondeterministic continuation')
+    if(code==='ENG.2')assert.equal(e.fixtures.filter(f=>f.date>='2027-01-01'&&f.date<='2027-01-17').length,24,'Verified January window changed')
+    if(code==='ENG.3'){
+      assert.equal(e.fixtures.length,552,'League One must retain all 46 rounds')
+      assert.equal(new Set(e.fixtures.map(f=>f.home+'/'+f.away)).size,552,'League One duplicate pairing')
+      const finished=apply(atJan1,{type:'advance',through:'2027-06-30'}).editions.find(e=>e.competition===code&&e.season===pack.season)
+      assert(finished.complete&&finished.table.every(r=>r.played===46),'League One full-season completion')
+    }
+    console.log('PASS new opening fallback',code,'played',Math.min(...e.table.map(r=>r.played))+'–'+Math.max(...e.table.map(r=>r.played)),'historical',hist.length,'simulated',fallback.length)
+  }
+
+  // Test the actual new-save path without any opt-in from the caller.
+  const saves=await server.ssrLoadModule('/src/club/saves.ts')
+  const sparsePack=loadPack('ENG.3')
+  const newTimeline=saves.create('Opening fallback QA',start,[sparsePack],{'ENG.3':'background'},42,saves.currentEloPolicy)
+  const ready=saves.change(newTimeline,{type:'begin',startDate:'2027-01-01'})
+  assert.equal(ready.date,'2027-01-01')
+  assert.equal(ready.snapshot.simulation.state.options.gapFillPolicy,'deterministic-v2')
+  saves.validate(JSON.parse(JSON.stringify(ready)))
+  console.log('PASS default fallback pinned by save creation without UI opt-in')
+
   // Two fixed future records sharing a club must not create a double
   // booking. Keep the first date and give the second a deterministic
   // projected replacement (the published date is no longer exact).

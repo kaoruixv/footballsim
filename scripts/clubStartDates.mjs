@@ -127,7 +127,7 @@ try{
       const priorKnown=records[key].filter(r=>r[0]>=anchor&&r[0]<date)
       const supplemental=date>='2027-01-01'?(datedV2[key]??[]).filter(r=>r[0]>=anchor&&r[0]<date).map(([d,,h,a,hg,ag])=>[d,h,a,hg,ag]):[]
       const expected=[...priorKnown,...supplemental.filter(row=>!priorKnown.some(r=>r.join('/')===row.join('/')))]
-      assert(imported.every(f=>f.source==='historical'||f.historicalUnknown&&!f.score),key)
+      assert(imported.every(f=>f.score&&(f.source==='historical'||f.source==='simulated'&&f.gapFallback)&&!f.historicalUnknown),key+' past results must be verified or labeled simulated')
       assert.equal(imported.filter(g=>g.source==='historical').length,expected.length,key+' '+date)
       for(const [d,home,away,hg,ag] of expected){
         const game=imported.find(f=>f.home===home&&f.away===away&&f.date===d)
@@ -191,8 +191,14 @@ try{
   const unavailable=await preview('2026-12-25',['SWE.2','ENG.1'])
   const partial=await prepareSimulation(unavailable,db)
   const mixed=change(partial.timeline,{type:'begin',startDate:'2026-12-25',reserve:partial.reserve})
-  assert(editions(mixed).some(e=>e.fixtures.some(f=>f.historicalUnknown&&!f.score)))
-  assert(editions(mixed).flatMap(e=>e.fixtures).every(f=>f.date>=mixed.date||!f.score||f.source==='historical'))
+  assert(editions(mixed).some(e=>e.fixtures.some(f=>f.source==='simulated'&&f.gapFallback&&f.score)))
+  assert(editions(mixed).flatMap(e=>e.fixtures).every(f=>f.date>=mixed.date||!f.score||f.source==='historical'||f.source==='simulated'&&f.gapFallback))
+  // Legacy saved preview without the new pin still uses strict historical
+  // boundaries. Do not change its established results on reopening.
+  const {openingFallbackPolicy:_,...legacyPreview}=partial.timeline
+  const strict=change(legacyPreview,{type:'begin',startDate:'2026-12-25',reserve:partial.reserve})
+  assert(editions(strict).some(e=>e.fixtures.some(f=>f.historicalUnknown&&!f.score)))
+  assert(editions(strict).flatMap(e=>e.fixtures).every(f=>f.date>=strict.date||!f.score||f.source==='historical'))
   // The legacy cutoff still leaves unsupported scores unknown on replay.
   const legacy=await preview('2026-12-25',['ENG.1'])
   const old=change(legacy,{type:'begin',historicalCutoff:'2026-12-25'})
