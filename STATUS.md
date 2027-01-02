@@ -1,5 +1,11 @@
 # Current project status (short handoff)
 
+## 1.6.1 Dated fixtures release QA repair · 2027-01-02
+
+- Host [receipt](../qa-club-elo-table/browser-DW0b4N/receipt.json) on `0da5a35f`: **165/167 PASS**. Standalone launcher test matched two intentional launch controls; both must now match the chosen date and be enabled. Full combined January opening failed because a generated Swiss second-tier round reused a verified fixture's ID. Only colliding residual projected V3 occurrences receive a deterministic disambiguating suffix, preserving all published IDs, dates and directed-pair quotas; actual duplicate source fixtures still fail. No earlier schedule-pin changes.
+- PASS 20 Swiss seed/result-policy combinations (24 collisions, 180 matches and exact replay), full fixture-sync/V3 phase and startup regression, both anchors' fixture replay, club and standalone start dates, production build/typecheck and public package. The real combined worker with strict cloned storage creates the January 1 all-competition save (622 selected, 625 resolved packs, 861 editions), advances to April 1 and reopens with exact snapshot and verified provenance. Logs `/tmp/fs161-collision-qa/`.
+- Remaining: browser gates must run on the Mac host. Run `bash scripts/clubIntegratedBrowserQa.sh --only=standaloneNationalDatesBrowser,combined-full` then `bash scripts/clubIntegratedBrowserQa.sh --full --parallel=3 --deploy` if successful. Runtime artifact changed, so the previous host receipt cannot alone certify the new candidate. User approved deployment only after required QA success. No deployment yet.
+
 ## 1.6.1 Dated fixtures V3 and opening fallback · 2027-01-02
 
 - `codex/161-dated-fixtures` aligns fallback/form commit `6d5324dc` with V3 verified intake: 9,603 dated occurrences in 71 editions (9,586 January 1 onward; 3,066 confirmed / 6,520 provisional). New V13 saves pin V3 and deterministic opening fallback. Actual calendar-year schedule templates preserve counterfactual membership and mark substituted club slots projected; Argentina 2027 format and Mexico Clausura supported. Unpublished/held fixtures simulate by default; [research, scope and evidence](research/historical161/dated-fixtures-2027-v3.md).

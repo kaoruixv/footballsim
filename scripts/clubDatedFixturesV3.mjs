@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
+import {execFileSync} from 'node:child_process'
 import {createServer} from 'vite'
 import delta from '../src/engine/club/datedLeagueScheduleV3.json' with {type:'json'}
 import v2 from '../src/engine/club/datedLeagueScheduleV2.json' with {type:'json'}
@@ -46,6 +47,33 @@ try{
     }
     console.log('PASS V3',key,rows.length,'source fixtures across dates and policies')
   }
+  // In a four-leg league a generated round can share a number with a
+  // published meeting of the same home/away pair. IDs and source provenance
+  // must remain distinct without losing a match from the league quota.
+  const swiss={'SUI.2':'background'},swissPacks=await db.load(start,swiss)
+  let collisions=0
+  for(const seed of [0,1,2,3,7,11,19,23,42,99])for(const resultPolicy of ['europe-open-v8','europe-v8']){
+    const opts={...options,eloPolicy:'half-year-v13',resultPolicy,historicalCutoff:'2027-01-01'}
+    const snapshot=()=>create(swissPacks,seed,swiss,opts)
+    const state=snapshot(),matches=state.editions.find(e=>e.competition==='SUI.2'&&e.season==='2026-27').fixtures.filter(f=>f.stage==='league'&&f.counts)
+    assert.equal(matches.length,180)
+    assert.equal(new Set(matches.map(f=>f.id)).size,180)
+    const directed=new Map()
+    for(const f of matches){const pair=f.home+'/'+f.away;directed.set(pair,(directed.get(pair)??0)+1)}
+    assert(directed.size===90&&[...directed.values()].every(n=>n===2),'Swiss four-leg pairing quota')
+    for(const f of matches.filter(f=>f.id.endsWith(':projected'))){
+      collisions++
+      assert(f.projectedMatchday&&!f.publishedPairing&&!f.publishedDate&&!f.score)
+      const actual=matches.find(g=>g.id===f.id.slice(0,-':projected'.length))
+      assert(actual&&actual.publishedPairing&&actual.round===f.round&&actual.home===f.home&&actual.away===f.away)
+      const published=delta['SUI.2/2026-27'].find(([date,round,home,away])=>round===actual.round&&home===actual.home&&away===actual.away)
+      assert(published&&(actual.date===published[0]||actual.originalDate===published[0]))
+    }
+    const replay=snapshot().editions.find(e=>e.competition==='SUI.2'&&e.season==='2026-27').fixtures.filter(f=>f.stage==='league'&&f.counts)
+    assert.deepEqual(replay,matches,'Swiss fixture IDs and dates replay exactly')
+  }
+  assert(collisions>0,'Exercise projected round collision')
+  console.log('PASS Swiss four-leg source/projected IDs over 20 seed/policy combinations',collisions,'collisions')
   // Verify complete phase templates and the saved-policy/field guard. A
   // replacement club must remain projected, including against a real club.
   for(const [key,data] of Object.entries(stages)){
@@ -96,3 +124,7 @@ try{
     }
   }
 }finally{globalThis.fetch=original;await server.close()}
+
+// The real combined worker plus cloned strict-transaction storage, all enabled
+// competitions, exact January cutoff and V13 pins (not just anchor-date V9).
+execFileSync(process.execPath,['--expose-gc','scripts/clubStartupBench.mjs','2026-07-01','--all','--opening-date=2027-01-01'],{stdio:'inherit'})

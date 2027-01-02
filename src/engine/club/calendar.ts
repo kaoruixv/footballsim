@@ -532,16 +532,26 @@ export class Calendar {
     this.add(e, away)
     const occurrence=recorded&&stage==='league'&&!plan.round&&(this.input.options.resultPolicy==='europe-v3'||this.input.options.resultPolicy==='europe-v4'||this.input.options.resultPolicy==='europe-v5'||this.input.options.resultPolicy==='europe-open-v5'||this.input.options.resultPolicy==='europe-v6'||this.input.options.resultPolicy==='europe-v7'||this.input.options.resultPolicy==='europe-v8'||this.input.options.resultPolicy==='europe-open-v8')
       ?plan.date:undefined
-    const id = plan.id ?? [encodeURIComponent(stage),encodeURIComponent(plan.round??occurrence??''),
+    const baseId = plan.id ?? [encodeURIComponent(stage),encodeURIComponent(plan.round??occurrence??''),
       encodeURIComponent(plan.leg??''),encodeURIComponent(home),encodeURIComponent(away)].join(':')
-    const key = matchKey(e, id)
     const edition=editionKey(e)
     let ids=this.fixtureIds.get(edition)
     if(!ids)this.fixtureIds.set(edition,ids=new Set())
+    // In a partial published multi-leg league, the generated round number
+    // can coincide with a sourced round for another meeting of the same
+    // directed pair. Keep the real fixture's ID and disambiguate only the
+    // residual projected match. Never suppress a duplicate source fixture.
+    const projectedCollision=ids.has(baseId)&&this.input.options.schedulePolicy==='published-2027-v3'&&
+      stage==='league'&&!recorded&&!plan.id&&!plan.score&&!plan.publishedPairing&&
+      this.hasSupplemental(e)&&this.verifiedDated.has(edition+'/'+plan.round+'/'+home+'/'+away)&&
+      e.fixtures.some(f=>f.id===baseId&&(f.publishedPairing||f.source==='historical'))
+    const id=projectedCollision?baseId+':projected':baseId
+    if(projectedCollision)plan={...plan,projectedMatchday:true}
+    const key = matchKey(e, id)
     check(!ids.has(id),'Duplicate match '+key)
     ids.add(id)
     // A playoff can repeat a league pairing, even at the same ground.
-    const publication=!plan.score&&this.opening.get(edition)?.get(stage+'/'+home+'/'+away+
+    const publication=!projectedCollision&&!plan.score&&this.opening.get(edition)?.get(stage+'/'+home+'/'+away+
       (stage==='league'&&!e.competition.startsWith('UEFA.')?'/'+plan.round:''))
     const publishedTie=plan.tie&&this.publishedTies.has(edition+'/'+plan.tie)
     const seedSide=publishedTie&&plan.tie?openingSeed(plan.tie):undefined
@@ -549,7 +559,7 @@ export class Calendar {
       plan={...plan,date:publication.date}
       recorded=true
     }
-    if(this.cutoff&&!plan.score){
+    if(this.cutoff&&!plan.score&&!projectedCollision){
       const game=e.competition.startsWith('UEFA.')
         ?europeanStage(this.input.start,this.input.options,e,stage)?.byPair.get(home+'/'+away)
         :cupRecord(e.competition,e.season,stage,home,away,this.input.options.resultPolicy)
@@ -640,7 +650,7 @@ export class Calendar {
     if(clashPolicy&&ground)this.materializedGrounds.add(date+'/'+ground)
     const cutoff=this.input.options.historicalCutoff
     const rawUnknown=!!cutoff&&!plan.score&&(date<cutoff||!recorded&&plan.date<cutoff)
-    const verifiedDated=this.verifiedDated.has(edition+'/'+(plan.round??plan.publishedDayGroup??plan.date)+'/'+home+'/'+away)
+    const verifiedDated=!projectedCollision&&this.verifiedDated.has(edition+'/'+(plan.round??plan.publishedDayGroup??plan.date)+'/'+home+'/'+away)
     const fallbackPolicy=this.input.options.gapFillPolicy
     // Verified scores always win. Only actual pre-kickoff dates may be simulated.
     const gapFill=rawUnknown&&(fallbackPolicy==='deterministic-v2'||!verifiedDated&&fallbackPolicy==='deterministic-v1')&&date>=this.origin&&date<cutoff!

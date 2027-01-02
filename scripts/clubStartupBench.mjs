@@ -62,19 +62,31 @@ try{
   const {createHash}=await import('node:crypto')
   const start=process.argv.slice(2).find(a=>!a.startsWith('--'))??'2026-07-01', db=new ClubDatabase();
   const settings=process.argv.includes('--all')?Object.fromEntries([...(await db.index(start)).competitions,...generatedEntries(start,true)].filter(e=>hasFormat(e.competition,start)).map(e=>[e.competition,isFeederOnly(e.competition)?'database-only':'background'])):Object.fromEntries(['ENG.1','ESP.1','ITA.1','FRA.1','GER.1','POR.1','NED.1','BEL.1','SCO.1','AUT.1','SUI.1','CZE.1','POL.1','NOR.1','SWE.1'].map(c=>[c,'background']))
+  const openingDate=process.argv.find(a=>a.startsWith('--opening-date='))?.split('=')[1]??start;
   const stages=[];let last=performance.now(),cursor=requests.length;
   const mark=(name)=>{const now=performance.now(),batch=requests.slice(cursor);stages.push({name,ms:Math.round(now-last),requests:batch.length,bytes:batch.reduce((n,r)=>n+r.bytes,0)});last=now;cursor=requests.length;};
   const packs=await db.load(start,settings,undefined,true);mark('load')
-  const initial=saves.create('Startup bench',start,packs,settings,19,'half-year-v9',undefined,undefined,false,true);mark('create')
+  const initial=saves.create('Startup bench',start,packs,settings,19,openingDate!==start?saves.currentEloPolicy:'half-year-v9',undefined,undefined,false,true);mark('create')
   const {timeline,reserve,realRosters}=await saves.prepareSimulation(initial,db,true);mark('prepare')
   await load('club/combined.worker');mark('worker module');
-  const request=structuredClone({kind:'create',timeline,action:{type:'beginCombined',date:start,reserve,realRosters}});mark('request clone');
+  const request=structuredClone({kind:'create',timeline,action:{type:'beginCombined',date:openingDate,reserve,realRosters}});mark('request clone');
   const now=performance.now();await self.onmessage({data:request});assert(!messages.some(m=>m.error),JSON.stringify(messages.find(m=>m.error)));
   const terminal=messages.find(m=>m.timeline);const result=terminal.timeline;
   restoreCombinedTransfer(result,messages.flatMap(m=>m.editions??[]),terminal.editionCount,terminal.reuse);
   const stored=[...stores.timelines.values()][0];assert.deepEqual(result.snapshot,stored.snapshot);
+  if(openingDate!==start){
+    assert.equal(stored.date,openingDate);assert.equal(stored.combinedStart,openingDate);assert.equal(stored.revision,1);
+    assert.equal(stored.eloPolicy,saves.currentEloPolicy);assert.equal(stored.schedulePolicy,'published-2027-v3');
+    saves.validate(stored);
+    for(const edition of stored.snapshot.simulation.state.editions){
+      assert.equal(new Set(edition.fixtures.map(f=>f.id)).size,edition.fixtures.length,edition.competition+'/'+edition.season);
+      assert(edition.fixtures.every(f=>f.date<openingDate||!f.score),'Future result '+edition.competition);
+    }
+    assert(messages.some(m=>m.committed),'Missing combined save receipt');
+    console.log('PASS full V13 dated combined startup and committed snapshot',openingDate);
+  }
   const {saved,id,...stable}=stored;const hash=createHash('sha256').update(JSON.stringify(stable)).digest('hex');
-  console.log(JSON.stringify({start,selected:Object.keys(settings).length,packs:packs.length,editions:result.snapshot.simulation.state.editions.length,delay,stages,workerCompute:Math.round(marks.saving-now),save:Math.round(marks.committed-marks.saving),transfer:Math.round(performance.now()-marks.committed),hash,peakRSS:process.resourceUsage().maxRSS/1024}));
+  console.log(JSON.stringify({start,openingDate,selected:Object.keys(settings).length,packs:packs.length,editions:result.snapshot.simulation.state.editions.length,delay,stages,workerCompute:Math.round(marks.saving-now),save:Math.round(marks.committed-marks.saving),transfer:Math.round(performance.now()-marks.committed),hash,peakRSS:process.resourceUsage().maxRSS/1024}));
   if(process.argv.includes('--verify')){
     assert(process.argv.includes('--all'),'Use --all to exercise wide startup');
     const bulkRequests=requests.filter(r=>r.path.includes('/bulk/'));

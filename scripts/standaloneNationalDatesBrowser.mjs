@@ -22,7 +22,9 @@ try {
     for(const d of ['2027-01-01','2027-01-02']){
       await input.fill(d);
       assert(await input.evaluate(el=>el.checkValidity()),d+' valid start date');
-      assert(await page.getByRole('button',{name:'Launch '+d+' Simulation',exact:true}).isEnabled());
+      const launch=page.getByRole('button',{name:'Launch '+d+' Simulation',exact:true});
+      assert.equal(await launch.count(),2,'Both hero and setup launch controls should use the selected date');
+      for(const control of await launch.all())assert(await control.isEnabled());
     }
     await input.fill('2027-01-03');
     await page.getByRole('alert').filter({hasText:'2027-01-02'}).waitFor();
