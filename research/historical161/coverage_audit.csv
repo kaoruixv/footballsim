@@ -1,0 +1,147 @@
+competition_code,season,expected_fixtures,collected_fixtures,confirmed_dates,provisional_dates,missing_fixtures,coverage_status,notes
+ENG.1,2026/27,199,199,199,0,0,full,[PA] Premier League 2026/27; 199 remaining + 8 final results Dec 30-Jan 1 verified via ESPN/fixturedownload.
+ENG.2,2026/27,252,252,252,0,0,full,[PA] EFL Championship 2026/27; 252 remaining (incl. postponements) + 12 final results Jan 1 verified.
+ENG.3,2026/27,282,282,278,4,0,full,[PA] EFL League One 2026/27; remaining fixtures + 9 final results Jan 1 verified.
+ENG.4,2026/27,282,282,276,6,0,full,"[PA] EFL League Two 2026/27; remaining fixtures incl. 2 postponed Jan 1 matches (Colchester-Rotherham, Swindon-Crawley) + 8 final results."
+ENG.5,2026/27,261,261,259,2,0,full,[PA] National League 2026/27; remaining published fixtures via ESPN (next round starts Jan 2).
+GER.1,2026/27,180,180,180,0,0,full,[PA] Bundesliga 2026/27; MD 15-34 (180 remaining) verified via OpenLigaDB.
+GER.2,2026/27,162,162,162,0,0,full,[PA] 2. Bundesliga 2026/27; MD 17-34 (162 remaining) verified via OpenLigaDB.
+GER.3,2026/27,200,200,200,0,0,full,[PA] 3. Liga 2026/27; MD 19-38 (200 remaining) verified via OpenLigaDB.
+ESP.1,2026/27,208,208,208,0,0,full,[PA] LaLiga 2026/27; remaining fixtures verified via ESPN + fixturedownload matchdays.
+ESP.2,2026/27,253,253,253,0,0,full,[PA] LaLiga 2 2026/27; remaining fixtures verified via ESPN.
+ESP.3.1,2026/27,,37,37,0,,partial,"Expanded via approved Google Sports Data fallback (google_sports_data:ESP.3.1) + existing fixtures: MD 18-19 (Jan 2-9, 2027). Partial; remaining rounds through Jun 21, 2027 not yet in feed."
+ESP.3.2,2026/27,,14,14,0,,partial,"Fallback approved by user: Google Sports Data (google_sports_data:ESP.3.2). Partial window: Group B MD 18-19 (Jan 2-10, 2027); remaining rounds through Jun 21, 2027 not yet in feed."
+ITA.1,2026/27,220,220,220,0,0,full,[PA] Serie A 2026/27; MD 17-38 (220 remaining) verified via ESPN + fixturedownload matchdays.
+ITA.2,2026/27,190,190,190,0,0,full,[PA] Serie B 2026/27; remaining fixtures verified via ESPN.
+ITA.3.a,2026/27,,90,90,0,,partial,"Flashscore Serie C Group A fixtures (Rounds 20-28, Jan 2-Feb 22, 2027). Partial; Rounds 29-38 through Apr 25, 2027 not yet published in accessible snippet."
+ITA.3.b,2026/27,,115,115,0,,partial,"BetExplorer Serie C Group B fixtures (Rounds 20-30 full + 5 of Round 31, Jan 2-Mar 6, 2027). Partial; remaining Rounds 31-38 through Apr 25, 2027 not in snippet."
+ITA.3.c,2026/27,,90,90,0,,partial,"Flashscore USA Serie C Group C fixtures (Rounds 20-28, Jan 2-Feb 22, 2027). Partial; Rounds 29-38 through Apr 25, 2027 not yet published in accessible snippet."
+FRA.1,2026/27,180,180,180,0,0,full,[PA] Ligue 1 2026/27; 180 remaining fixtures verified via ESPN + fixturedownload matchdays.
+FRA.2,2026/27,171,171,171,0,0,full,[PA] Ligue 2 2026/27; 171 remaining fixtures verified via ESPN + fixturedownload matchdays.
+FRA.3,2026/27,,27,27,0,,partial,"Fallback approved by user: Google Sports Data (google_sports_data:FRA.3). Partial window: Ligue 3 / Championnat National MD 16-18 (Jan 14-30, 2027); season runs through May 21, 2027."
+POR.1,2026/27,165,165,165,0,0,full,[PA] Primeira Liga 2026/27; 165 remaining + 1 final result Dec 30 verified via ESPN + fixturedownload.
+POR.2,2026/27,,15,15,0,,partial,"Page 1 upcoming fixtures (2027-01-03 to 2027-01-17, 15 matches) verified via The Fishy (note: Dec 30 finals already in historical_results.csv); remaining 10 pages uncollected."
+POR.3.a,2026/27,,2,2,0,,partial,"Minimal snippet coverage (2 verified matches: Jan 3 & Jan 8, 2027 via Oddspedia/Soccerway). Full Liga 3 Group A schedule not exposed in bulk feeds or Google Sports Data."
+POR.3.b,2026/27,,1,1,0,,partial,"Minimal snippet coverage (1 verified match: Jan 10, 2027 via Sofascore). Full Liga 3 Group B schedule not exposed in bulk feeds or Google Sports Data."
+NED.1,2026/27,155,155,155,0,0,full,[PA] Eredivisie 2026/27; 155 remaining fixtures verified via ESPN + fixturedownload matchdays.
+NED.2,2026/27,180,180,180,0,0,full,[PA] Eerste Divisie 2026/27; 180 remaining fixtures verified via ESPN.
+NED.3,2026/27,,36,36,0,,partial,"Fallback approved by user: Google Sports Data (google_sports_data:NED.3). Partial window: Tweede Divisie MD 18-21 (Jan 9-30, 2027); season runs through Jun 13, 2027."
+BEL.1,2026/27,162,162,162,0,0,full,[PA] Belgian Pro League 2026/27; remaining published regular/phase fixtures via ESPN.
+BEL.2,2026/27,,19,19,0,,partial,"Fallback approved by user: Google Sports Data (google_sports_data:BEL.2). Partial window: MD 16-18 (Jan 15-30, 2027); season runs through May 15, 2027."
+BEL.3.ffa,2026/27,,24,24,0,,partial,"Flashscore National Division 1 ACFF fixtures (Rounds 18-22, Jan 10-Feb 14, 2027). Partial; season runs through May 10, 2027."
+BEL.3.vv,2026/27,,3,3,0,,partial,"Minimal snippet coverage (3 Round 17 matches on Jan 9, 2027 via LiveScore). Full Nationale 1 VV schedule through Apr 26, 2027 not exposed in bulk feeds or Google Sports Data."
+SCO.1,2026/27,105,75,75,0,30,partial,[PA] Scottish Premiership 2026/27; pre-split fixtures collected (75) + 6 final results Dec 30; post-split 30 fixtures TBD.
+SCO.2,2026/27,81,81,81,0,0,full,[PA] Scottish Championship 2026/27; remaining regular-season fixtures verified via ESPN.
+SCO.3,2026/27,80,80,80,0,0,full,"Full remaining 2026/27 regular-season schedule verified from official SPFL site (16 matchdays, 2027-01-02 to 2027-05-01, 80 fixtures)."
+SCO.4,2026/27,86,86,86,0,0,full,"Full remaining 2026/27 regular-season schedule verified from official SPFL site (16 full Saturdays + 1 Jan 16 match, 2027-01-02 to 2027-05-01, 81 fixtures)."
+AUT.1,2026/27,96,36,36,0,60,partial,[PA] Austrian Bundesliga 2026/27; pre-split fixtures collected (36); Championship/Relegation split rounds (60) TBD.
+AUT.2,2026/27,,4,4,0,,partial,"Fallback approved by user: Google Sports Data (google_sports_data:AUT.2). Partial window: MD 17 spring opener (Feb 26, 2027); remaining spring rounds not yet exposed."
+SUI.1,2026/27,90,18,18,0,72,partial,"[PA] Swiss Super League 2026/27; MD 19-21 (Jan 16-31, 2027) added from search/Wikipedia (18 fixtures). Remaining MD 22-33 & post-split rounds unavailable."
+SUI.2,2026/27,,18,18,0,,partial,"Fallback approved by user: Google Sports Data (google_sports_data:SUI.2). Partial window: Challenge League MD 19-22 (Jan 22-Feb 12, 2027); season runs through May 28, 2027."
+TUR.1,2026/27,162,162,162,0,0,full,[PA] Super Lig 2026/27; 162 remaining fixtures verified via ESPN + fixturedownload matchdays.
+TUR.2,2026/27,,20,20,0,,partial,"Fallback approved by user: Google Sports Data (google_sports_data:TUR.2). Partial window: MD 20-21 (Jan 8-17, 2027); remaining fixtures through May 24, 2027 not yet in feed."
+RUS.1,2026/27,104,104,104,0,0,full,"[PA] Russian Premier League 2026/27; post-winter-break remaining fixtures verified via ESPN (starts Feb 27, 2027)."
+RUS.2,2026/27,,27,27,0,,partial,"Fallback approved by user: Google Sports Data (google_sports_data:RUS.2). Partial window: MD 22-24 (Mar 5-19, 2027); remaining 83 of 117 spring matches through May 29, 2027 not yet in feed."
+POL.1,2026/27,144,11,11,0,133,partial,"[PA] Ekstraklasa 2026/27; MD 19-20 (Jan 29-Feb 5, 2027) added from search/Soccerway (11 fixtures). Remaining MD 20-34 not yet published/scraped."
+POL.2,2026/27,,9,9,0,,partial,"Fallback approved by user: Google Sports Data (google_sports_data:POL.2). Partial window: MD 19 spring opener (Feb 5-8, 2027); remaining spring fixtures through Jun 6, 2027 not yet in feed."
+CZE.1,2026/27,,2,2,0,,partial,2 rescheduled MD 18 fixtures (2027-04-30) verified via Global Sports Archive; Rounds 19-29 remain unavailable from direct non-Google browseable sources.
+CZE.2,2026/27,,12,8,0,,partial,"Fallback approved by user: Google Sports Data (google_sports_data:CZE.2). Partial window: 4 postponed MD 16 matches + 8 confirmed MD 17 spring opener matches (Mar 6, 2027); remaining spring rounds not yet in feed."
+GRE.1,2026/27,105,77,77,0,28,partial,[PA] Greek Super League 2026/27; pre-split fixtures collected (77); post-split Championship/Relegation TBD.
+GRE.2,2026/27,,32,32,0,,partial,"Fallback approved by user: Google Sports Data (google_sports_data:GRE.2). Partial window: Super League 2 MD 17-20 (Jan 9-30, 2027); season runs through Apr 11, 2027."
+DEN.1,2026/27,90,30,30,0,60,partial,[PA] Danish Superliga 2026/27; pre-split fixtures collected (30); Championship/Relegation split rounds (60) TBD.
+DEN.2,2026/27,96,12,12,0,84,partial,"[PA] Danish 1st Division 2026/27; MD 18-19 (Feb 19-28, 2027) added from search/Soccerway (12 fixtures). Remaining pre-split & promotion/relegation rounds pending."
+SWE.1,2027,240,240,240,0,0,full,[PA] Allsvenskan 2027 full calendar-year schedule (240 fixtures) verified via ESPN.
+SWE.2,2027,,88,88,0,,partial,"Flashscore Superettan 2027 calendar schedule (Rounds 1-11, Apr 4-Jun 6, 2027). Partial; Rounds 12-30 not yet published in accessible snippet."
+NOR.1,2027,240,240,240,0,0,full,[PA] Eliteserien 2027 full calendar-year schedule (240 fixtures) verified via ESPN.
+NOR.2,2027,,40,40,0,,partial,"Fallback approved by user: Google Sports Data (google_sports_data:NOR.2). Partial window: OBOS-ligaen 2027 MD 1-5 of 30 (Apr 3-28, 2027); season runs through Nov 28, 2027."
+CRO.1,2026/27,90,51,51,0,39,partial,"[PB] Croatian HNL 2026/27; MD 16 & 19-20 (ReadFootball, 11 matches) + MD 28-35 (Apr 3-May 15, 40 matches) via approved fallback google_sports_data:CRO.1. Total 51 of ~90 remaining fixtures; MD 21-27 & 36 pending."
+SRB.1,2026/27,,22,22,0,,partial,"[PB] Serbian SuperLiga 2026/27; MD 19-21 (The Fishy, 15 matches) + MD 26 Group A (Apr 3, 2027, 7 matches) via approved fallback google_sports_data:SRB.1. Total 22 matches; remaining regular & split rounds pending."
+UKR.1,2026/27,117,117,0,112,0,full,"Full remaining 2026/27 Ukrainian Premier League calendar verified from official UPL site: 112 provisional matchday-anchored fixtures (MD 17-30, 2027-02-27 to 2027-06-04) + 5 postponed matches (MD 2, 11, 13, 16x2)."
+ROU.1,2026/27,81,25,25,0,56,partial,"[PB] Romanian SuperLiga 2026/27; MD 19 & 21-23 (Jan 15-30, 2027) added from search/GlobalSportsArchive (25 fixtures). Remaining MD 24-30 & playoffs pending."
+SVK.1,2026/27,84,24,24,0,60,partial,"[PB] Slovak Nike Liga 2026/27; MD 19-22 (Feb 6-27, 2027) added from search/Flashscore (24 fixtures). Post-split Championship/Relegation groups not yet drawn."
+SVN.1,2026/27,,64,64,0,,partial,"[PB] Fallback approved by user: Google Sports Data (google_sports_data:SVN.1). Slovenian PrvaLiga 2026/27 MD 19-23 (24 matches, Jan 30-Feb 20) & MD 28-35 (40 matches, Apr 3-May 15); replaces 5 abbreviated fixtur.es MD 19 rows. MD 24-27 & MD 36 pending."
+HUN.1,2026/27,90,52,52,0,38,partial,"[PB] Hungarian NB I 2026/27; MD 19-20 (Flashscore, 12 matches) + MD 27-33 (Apr 3-May 22, 40 matches) via approved fallback google_sports_data:HUN.1. Total 52 of ~90 remaining fixtures; MD 21-26 & 2 final MD 33 matches pending."
+BUL.1,2026/27,,17,14,0,,partial,"Fallback approved by user: Google Sports Data (google_sports_data:BUL.1). 3 postponed MD 16 matches + 14 confirmed MD 18-19 (Feb 13-20, 2027); remaining rounds through May 30, 2027 not yet in feed."
+FIN.1,2027,,40,40,0,,partial,"Fallback approved by user: Google Sports Data (google_sports_data:FIN.1). 2027 Veikkausliiga Apr 2-May 14, 2027 (40 matches); season runs through Nov 8, 2027."
+ISL.1,2027,,0,0,0,,unavailable,"[PB] Calendar-year league (Besta deild karla 2027); verified unavailable on livesport.com (No match found), ksi.is (still 2026), and Google Sports Data (2026 completed season only)."
+IRL.1,2027,,40,40,0,,partial,"Fallback approved by user: Google Sports Data (google_sports_data:IRL.1). 2027 League of Ireland Premier Division MD 1-8 of 36 (Feb 4-Mar 19, 2027); season runs through Oct 29, 2027."
+NIR.1,2026/27,,16,16,0,,partial,"Fallback approved by user: Google Sports Data (google_sports_data:NIR.1). Partial window: MD 13/24-26 (Jan 2-23, 2027) + 1 Dec 30 final result; post-split fixtures TBD."
+WAL.1,2026/27,,9,9,0,,partial,"Fallback approved by user: Google Sports Data (google_sports_data:WAL.1). Partial window: MD 21/23 (Jan 4-23, 2027) + 8 Dec 31-Jan 1 final results; Phase 2 split TBD."
+ALB.1,2026/27,,20,20,0,,partial,"Fallback approved by user: Google Sports Data (google_sports_data:ALB.1). Kategoria Superiore MD 19-22 of 27 (Jan 13-30, 2027); season runs through May 31, 2027."
+BIH.1,2026/27,,20,20,0,,partial,"Fallback approved by user: Google Sports Data (google_sports_data:BIH.1). Premier League of Bosnia & Herzegovina MD 19-22 of 36 (Feb 6-28, 2027); season runs through May 30, 2027."
+MNE.1,2026/27,,20,20,0,,partial,"[PB] Fallback approved by user: Google Sports Data (google_sports_data:MNE.1) MD 20-22 (15 matches, Feb 20-28) + Tribuna MD 35 (5 matches, May 19, 2027). Total 20 matches; MD 23-34 & 36 pending."
+MKD.1,2026/27,,5,5,0,,partial,"Fallback approved by user: Google Sports Data (google_sports_data:MKD.1). Macedonian First Football League MD 19 (Feb 13, 2027); remaining rounds through May 31, 2027 not yet in feed."
+KOS.1,2026/27,,0,0,0,,unavailable,[PB] Kosovo Superliga 2026/27 spring schedule not yet published; Google Sports Data shows 40 completed first-half matches ending 2026-12-20 (MD 18 of 18).
+ISR.1,2026/27,,15,15,0,,partial,"[PB] Page 1 upcoming fixtures (2027-01-02 to 2027-01-16, 15 matches) verified via The Fishy; cross-checked against 365scores.com R17-18 (14 matching fixtures, 2 minor Jan 9/10 date variances retained as Jan 9 from The Fishy); remaining rounds uncollected."
+CYP.1,2026/27,,28,28,0,,partial,"Fallback approved by user: Google Sports Data (google_sports_data:CYP.1). Partial window: Group A MD 16-19 (Jan 2-19, 2027); championship/relegation rounds TBD."
+MLT.1,2026/27,,24,24,0,,partial,"Fallback approved by user: Google Sports Data (google_sports_data:MLT.1). Maltese Premier League Group A MD 1-4 of 11 (Jan 8-30, 2027); season runs through May 16, 2027."
+LUX.1,2026/27,,28,28,0,,partial,"Fallback approved by user: Google Sports Data (google_sports_data:LUX.1). MD 16-19 of 30 (Feb 7-28, 2027, 28 complete rows; 3 incomplete feed rows omitted to avoid inventing opponents)."
+GEO.1,2027,,110,110,0,,partial,"Crystalbet Erovnuli Liga 2027 Rounds 1-22 (110 fixtures, Feb 20-Jun 30, 2027) via livesport.com; replaces earlier 5-match Round 2 snippet from erovnuliliga.ge (pairings verified identical). Rounds 23-36 not yet published."
+ARM.1,2026/27,,1,0,0,,partial,"Fallback approved by user: Google Sports Data (google_sports_data:ARM.1). Only 1 postponed MD 13 match (FC Urartu v FC Ararat-Armenia, Nov 8, 2026) exposed; spring rounds not yet published."
+AZE.1,2026/27,,17,17,0,,partial,"[PB] Fallback approved by user: Google Sports Data (google_sports_data:AZE.1). Azerbaijan Premier League MD 17-19 (Jan 22-Feb 5, 2027, 17 matches); MD 20-33 pending through May 28, 2027."
+KAZ.1,2027,,40,40,0,,partial,"Fallback approved by user: Google Sports Data (google_sports_data:KAZ.1). 2027 Kazakhstan Premier League MD 1-5 of 30 (Mar 5-Apr 9, 2027); season runs through Oct 31, 2027."
+BLR.1,2027,,0,0,0,,unavailable,[PB] Calendar-year league (Belarusian Premier League 2027); verified unavailable on Google Sports Data (only completed 2026 season through 2026-12-05).
+MDA.1,2026/27,,3,3,0,,partial,[PB] 3 spring Relegation Group R1 fixtures (2027-03-06) verified via The Fishy (table=330) and cross-checked identical on livesport.com; remaining rounds not yet published.
+EST.1,2027,,0,0,0,,unavailable,[PB] Calendar-year league (Meistriliiga 2027); verified unavailable on Google Sports Data (returned only Euro 2028 qualifiers and a postponed 2026 women's match).
+LVA.1,2027,,0,0,0,,unavailable,"[PB] Calendar-year league (Virsliga 2027); verified zero 2027 pairings/dates on accessible sources. Google Sports Data shows only 1 postponed 2026 match (Riga FC v FC RFS, 2026-11-08, MD 36)."
+LTU.1,2027,,0,0,0,,unavailable,[PB] Calendar-year league (A Lyga 2027); verified unavailable on Google Sports Data (returned only national-team Euro 2028 qualifiers / 2026 Nations League).
+BRA.1,2027,380,380,380,0,0,full,[PC] Brasileirao Serie A 2027 full 380-match schedule verified via ESPN.
+BRA.2,2027,380,0,0,0,380,unavailable,[PC] ESPN calendar still on 2026 Serie B; 2027 schedule not yet published there.
+BRA.3,2027,,0,0,0,,unavailable,[PC] Not available via live bulk APIs in this run.
+ARG.1,2027,450,450,450,0,0,full,[PC] Liga Profesional Argentina 2027 published schedule (450 fixtures) verified via ESPN.
+ARG.2,2027,648,648,648,0,0,full,[PC] Primera Nacional Argentina 2027 published schedule (648 fixtures) verified via ESPN.
+MEX.1,2026/27,153,153,153,0,0,full,[PC] Liga MX Clausura 2027 regular season (17x9 = 153 fixtures) verified via ESPN; Liguilla TBD.
+MEX.2,2026/27,120,120,120,0,0,full,[PC] Liga de Expansion MX Clausura 2027 regular season (120 fixtures) verified via ESPN.
+USA.1,2027,,210,210,0,,partial,"[PC] MLS 2027 early-season window published on ESPN (210 fixtures, Feb-May 2027); remaining 2027 regular-season/playoff fixtures not yet published in bulk feed."
+USA.2,2027,,0,0,0,,unavailable,[PC] USL Championship 2027; ESPN calendar still on 2026.
+COL.1,2027,,10,10,0,,partial,[PC] Liga BetPlay 2027; only opening matchday (10 fixtures) published on ESPN so far.
+COL.2,2027,,0,0,0,,unavailable,[PC] Primera B 2027; ESPN calendar empty.
+CHI.1,2027,240,240,240,0,0,full,[PC] Chilean Primera Division 2027 full 240-match schedule verified via ESPN.
+CHI.2,2027,,0,0,0,,unavailable,[PC] Not available via live bulk APIs in this run.
+URU.1,2027,,8,8,0,,partial,[PC] Liga AUF Uruguaya 2027; only opening round (8 fixtures) published on ESPN so far.
+URU.2,2027,,0,0,0,,unavailable,[PC] Not available via live bulk APIs in this run.
+ECU.1,2027,240,240,240,0,0,full,[PC] LigaPro Ecuador 2027 full 240-match schedule verified via ESPN.
+ECU.2,2027,,0,0,0,,unavailable,[PC] Not available via live bulk APIs in this run.
+PER.1,2027,,0,0,0,,unavailable,[PC] ESPN calendar still on 2026 Liga 1.
+PER.2,2027,,0,0,0,,unavailable,[PC] Not available via live bulk APIs in this run.
+JPN.1,2026/27,181,181,178,3,0,full,[PC] J1 League 2026/27 transition season remaining fixtures (181) verified via ESPN.
+JPN.2,2026/27,,0,0,0,,unavailable,[PC] Not available via live bulk APIs in this run.
+JPN.3,2026/27,,0,0,0,,unavailable,[PC] Not available via live bulk APIs in this run.
+KOR.1,2027,,0,0,0,,unavailable,"2026 K League 1 season concluded Dec 12, 2026; 2027 schedule not yet published."
+KOR.2,2027,,0,0,0,,unavailable,[PC] Not available via live bulk APIs in this run.
+CHN.1,2027,,0,0,0,,unavailable,[PC] ESPN calendar still on 2026 CSL.
+CHN.2,2027,,0,0,0,,unavailable,[PC] Not available via live bulk APIs in this run.
+KSA.1,2026/27,156,156,156,0,0,full,[PC] Saudi Pro League 2026/27; 156 remaining + 6 final results Dec 31-Jan 1 verified via ESPN.
+KSA.2,2026/27,,16,16,0,,partial,"Fallback approved by user: Google Sports Data (google_sports_data:KSA.2). Partial window: MD 8/18-19 (Jan 4-19, 2027); remaining fixtures through May 23, 2027 not yet in feed."
+AUS.1,2026/27,101,101,101,0,0,full,[PC] A-League Men 2026/27 (bonus live feed); 101 remaining + 4 final results Dec 30-Jan 1 verified via ESPN.
+RSA.1,2026/27,129,129,128,1,0,full,[PC] South African Premiership 2026/27; full ESPN schedule preserved (128 confirmed + 1 postponed; removed 24 F.C.-suffix duplicates).
+PAR.1,2027,,12,12,0,,partial,[PC] Primera Division Paraguay 2027; only 12 fixtures published on ESPN so far.
+CAN.1,2027,,0,0,0,,unavailable,[PC] Unavailable via live bulk APIs in this run.
+BOL.1,2027,,0,0,0,,unavailable,[PC] ESPN calendar still on 2026.
+VEN.1,2027,,0,0,0,,unavailable,[PC] ESPN calendar still on 2026.
+EGY.1,2026/27,,26,26,0,,partial,"[PC] Egyptian Premier League 2026/27; MD 14-16 (Jan 4-31, 2027) added from search/Soccerway (26 fixtures). Remaining regular & phase 2 fixtures pending."
+MAR.1,2026/27,,8,8,0,,partial,"[PC] Moroccan Botola Pro 2026/27; MD 13 (Jan 2-3, 2027) added from search/365Scores (8 fixtures). Remaining rounds pending."
+ALG.1,2026/27,,0,0,0,,unavailable,[PC] Unavailable via live bulk APIs in this run.
+TUN.1,2026/27,,72,72,0,,partial,"[PC] Tunisian Ligue 1 2026/27; MD 13-21 (Jan 2-Mar 19, 2027) added from Flashscore (72 fixtures). Remaining rounds pending."
+GHA.1,2026/27,,15,8,0,,partial,Page 1 upcoming fixtures (2027-01-03: 8 confirmed 15:00 + 7 postponed placeholder 15:30 slots) verified via The Fishy; remaining 10 pages uncollected.
+NGA.1,2026/27,,0,0,0,,unavailable,[PC] ESPN calendar still on 2025-26.
+QAT.1,2026/27,,25,25,0,,partial,"Fallback approved by user: Google Sports Data (google_sports_data:QAT.1). Partial window: MD 13-17 (Jan 7-Feb 12, 2027); remaining fixtures through May 8, 2027 not yet in feed."
+UAE.1,2026/27,,20,20,0,,partial,"Fallback approved by user: Google Sports Data (google_sports_data:UAE.1). Partial window: MD 13-15 (Jan 2-24, 2027); remaining fixtures through May 16, 2027 not yet in feed."
+IRQ.1,2026/27,,0,0,0,,unavailable,[PC] Unavailable via live bulk APIs in this run.
+THA.1,2026/27,,0,0,0,,unavailable,[PC] ESPN calendar still on 2025-26.
+IDN.1,2026/27,,0,0,0,,unavailable,[PC] ESPN calendar still on 2025-26.
+VIE.1,2026/27,,0,0,0,,unavailable,[PC] Unavailable via live bulk APIs in this run.
+ENG.6.n,2026/27,,0,0,0,,unavailable,[PD] National League North; FWP reachable but bulk scraper blocked by policy in this run.
+ENG.6.s,2026/27,,0,0,0,,unavailable,[PD] National League South; FWP reachable but bulk scraper blocked by policy in this run.
+GER.4,2026/27,,0,0,0,,unavailable,[PD] Germany 5 Regionalliga groups; unavailable via live bulk APIs in this run.
+ESP.4,2026/27,,0,0,0,,unavailable,[PD] Spain 5 Segunda Federacion groups; unavailable via live bulk APIs in this run.
+ITA.4,2026/27,,0,0,0,,unavailable,[PD] Italy 9 Serie D groups; unavailable via live bulk APIs in this run.
+FRA.4,2026/27,,0,0,0,,unavailable,[PD] France 3 Championnat National 2 groups; unavailable via live bulk APIs in this run.
+POR.4,2026/27,,0,0,0,,unavailable,[PD] Portugal 4 Campeonato de Portugal groups; unavailable via live bulk APIs in this run.
+NED.4,2026/27,,0,0,0,,unavailable,[PD] Netherlands 2 Derde Divisie groups; unavailable via live bulk APIs in this run.
+ARG.3,2027,506,506,506,0,0,full,[PC] Argentina Primera B Metropolitana 2027 full published ESPN schedule (506 fixtures).
+CRC.1,2026/27,91,91,91,0,0,full,[EXTRA] Costa Rica Liga FPD 2026/27; full ESPN schedule (91 fixtures) + 1 final Dec 30 Apertura Grand Final result (Cartaginés 1-1 Saprissa).
+GUA.1,2026/27,132,132,126,6,0,full,[EXTRA] Guatemala Liga Nacional 2026/27 Clausura; full ESPN schedule (126 confirmed + 6 postponed).
+HON.1,2026/27,,6,6,0,,partial,[EXTRA] Honduras Liga Nacional 2026/27 Clausura; only opening 6 fixtures published on ESPN.
+IND.1,2026/27,94,94,94,0,0,full,[EXTRA] India Indian Super League (ISL) 2026/27; full ESPN schedule (94 fixtures). Note: distinct from Indonesia (IDN.1).
+IND.2,2026/27,65,65,65,0,0,full,[EXTRA] India I-League 2026/27; full ESPN schedule (65 fixtures).

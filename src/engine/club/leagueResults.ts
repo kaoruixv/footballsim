@@ -124,6 +124,6 @@ export function leagueResults(code:string,season:string,policy:string=newResultP
 export function resultCount(code:string,season:string,start:string,date:string){
   if(code.startsWith('UEFA.'))return europeanResultCount(code,season,start,date)
   const games=[...leagueResults(code,season),...splitResults(code,season,newResultPolicy)]
-  if(!games.length)return europeanCupResultCount(code,season,start,date)
+  if(!games.length)return europeanCupResultCount(code,season,start,date)+datedResultCount(code,season,start,date)
   return games.filter(([day])=>typeof day==='string'&&day>=start&&day<date).length+datedResultCount(code,season,start,date)
 }

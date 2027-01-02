@@ -52,9 +52,9 @@ class DateMembership {
 
 type PublishedSlot = {date:string;exact:boolean}
 
-type RecordedGame = Pairing & {date:string;round?:number} & (
+type RecordedGame = Pairing & {date:string;round?:number;publishedDayGroup?:string} & (
   | {source:'historical';score:{hg:number;ag:number}}
-  | {source:'scheduled';publishedDate:true;publishedPairing:true}
+  | {source:'scheduled';publishedDate?:true;publishedPairing:true}
 )
 
 // One temporary builder per projection. Neither a cursor nor a mutable cache
@@ -78,13 +78,15 @@ export class Calendar {
   private readonly materialized = new DateMembership()
   private readonly materializedGrounds = new Set<string>()
   private readonly verifiedDated = new Set<string>()
+  private readonly supplementalEditions = new Set<string>()
+  hasSupplemental(e:Edition){return this.supplementalEditions.has(editionKey(e))}
   // A complete consecutive block supersedes generated matchdays inside its
   // window. Only advance the projection floor when the earlier field and
   // every intervening matchday are fully accounted for.
   verifiedLeagueRun(e:Edition,ids:string[]){
     if(ids.length%2)return
     const key=editionKey(e)
-    const dated=e.fixtures.filter(f=>f.stage==='league'&&f.counts&&
+    const dated=e.fixtures.filter(f=>f.stage==='league'&&f.counts&&f.round!==undefined&&
       this.verifiedDated.has(key+'/'+f.round+'/'+f.home+'/'+f.away))
     if(!dated.length)return
     const first=Math.min(...dated.map(f=>f.round!))
@@ -362,22 +364,24 @@ export class Calendar {
       }
       const dated=datedLeagueFixtures(input.start,p.competition,p.season,input.options)
       for(const g of dated){
-        const {date,round,home,away,score}=g
+        const {date,round,home,away,score,exact}=g
+        this.supplementalEditions.add(season)
         validDate(date)
-        check(Number.isInteger(round)&&round>=1&&home!==away&&p.clubs[home]&&p.clubs[away],'Invalid supplemental league fixture')
+        check((round===undefined||Number.isInteger(round)&&round>=1)&&home!==away&&p.clubs[home]&&p.clubs[away],'Invalid supplemental league fixture')
         const pair=home+'/'+away
-        const seenKey=season+'/'+round+'/'+pair
+        const seenKey=season+'/'+(round??date)+'/'+pair
         check(!this.verifiedDated.has(seenKey),'Duplicate supplemental league fixture '+seenKey)
         this.verifiedDated.add(seenKey)
         if(score)validateScore(score)
-        const slot=p.scheduled?.length?pairing(home,away,round):pair+'/'+date
+        const slot=p.scheduled?.length?pairing(home,away,round??0):pair+'/'+date
         const previous=recorded.get(slot)
         if(previous?.source==='historical'){
           check(previous.date===date&&(!score||previous.score.hg===score.hg&&previous.score.ag===score.ag),'Conflicting supplemental score '+seenKey)
           recorded.set(slot,{...previous,round})
         }else{
-          recorded.set(slot,score?{date,round,home,away,source:'historical',score}:
-            {date,round,home,away,source:'scheduled',publishedDate:true,publishedPairing:true})
+          const group=round===undefined?{publishedDayGroup:date}:{}
+          recorded.set(slot,score?{date,round,home,away,...group,source:'historical',score}:
+            {date,round,home,away,...group,source:'scheduled',...(exact?{publishedDate:true as const}:{}),publishedPairing:true})
         }
         for(const club of [home,away])this.occupied.add(date,club)
         const venue=input.options.venues?.[home]
@@ -400,9 +404,10 @@ export class Calendar {
             p.competition==='ENG.FA'?'R3':p.competition==='ENG.EFL'||p.competition==='ESP.Supercup'?'SF':
             p.competition.endsWith('.Cup')?'round-1':'final'
           const slot=pairing(g.home,g.away,g.round)
-          const actual=recorded.get(slot)?.date??rearranged.get(slot)
+          const record=recorded.get(slot)
+          const actual=record?.date??rearranged.get(slot)
           if(!published)this.opening.set(season,published=new Map())
-          published.set(stage+'/'+pair+(p.tier?'/'+g.round:''),{date:actual??g.date,exact:!!actual||!provisional.has(pair)})
+          published.set(stage+'/'+pair+(p.tier?'/'+g.round:''),{date:actual??g.date,exact:input.options.schedulePolicy==='published-2027-v2'&&record?.source==='scheduled'?!!record.publishedDate:!!actual||!provisional.has(pair)})
         }
         check(Object.keys(g).every(k => ['home', 'away', 'date', 'round'].includes(k)), 'Unexpected scheduled result')
       }
@@ -531,7 +536,7 @@ export class Calendar {
     let date = plan.date
     validDate(date)
     if (recorded && !plan.score) check(date >= this.origin, 'Pre-start schedule without result')
-    const clashPolicy=this.input.options.schedulePolicy==='published-2027-v1'
+    const clashPolicy=!!this.input.options.schedulePolicy
     const venue=!plan.neutral&&this.input.options.venues?.[home]
     const clash=clashPolicy&&recorded&&!plan.score&&date>=(this.input.options.historicalCutoff??this.origin)&&
       (this.materialized.busy(date,home,away)||!!venue&&this.materializedGrounds.has(date+'/'+venue)||
@@ -608,13 +613,13 @@ export class Calendar {
     if(clashPolicy&&ground)this.materializedGrounds.add(date+'/'+ground)
     const cutoff=this.input.options.historicalCutoff
     const rawUnknown=!!cutoff&&!plan.score&&(date<cutoff||!recorded&&plan.date<cutoff)
-    const verifiedDated=this.verifiedDated.has(edition+'/'+plan.round+'/'+home+'/'+away)
+    const verifiedDated=this.verifiedDated.has(edition+'/'+(plan.round??plan.publishedDayGroup??plan.date)+'/'+home+'/'+away)
     const gapFill=rawUnknown&&!verifiedDated&&this.input.options.gapFillPolicy==='deterministic-v1'&&date>=this.origin&&date<cutoff!
     const unknown=rawUnknown&&!gapFill
     const f: Fixture = { source: 'scheduled', counts: true, ...plan, id, date,
       ...(seedSide?{seededClub:(seedSide==='first')===(plan.leg===1)?home:away}:{}),
       ...(publication||publishedTie?{publishedPairing:true as const}:{}),
-      ...(!clash&&(publication?publication.exact:cutoff&&recorded)?{publishedDate:true as const}:{}),
+      ...(!clash&&(publication?publication.exact:cutoff&&recorded&&(!verifiedDated||this.input.options.schedulePolicy!=='published-2027-v2'||plan.source==='historical'||plan.publishedDate))?{publishedDate:true as const}:{}),
       ...(unknown?{historicalUnknown:true as const}:{}),
       ...(gapFill?{gapFallback:true as const}:{}) }
     if(f.deciding&&f.source==='historical'&&f.score&&!f.winner){

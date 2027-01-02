@@ -1,0 +1,55 @@
+competition_code,season,stage,matchday,home_team,away_team,match_date,home_goals,away_goals,source_url
+AUS.1,2026/27,Regular Season,,Brisbane Roar FC,Perth Glory FC,2026-12-30,1,3,https://www.espn.com/soccer/match/_/gameId/401892111
+AUS.1,2026/27,Regular Season,,Central Coast Mariners FC,Melbourne City FC,2026-12-31,2,5,https://www.espn.com/soccer/match/_/gameId/401892110
+AUS.1,2026/27,Regular Season,,Auckland FC,Adelaide United FC,2027-01-01,1,2,https://www.espn.com/soccer/match/_/gameId/401892109
+AUS.1,2026/27,Regular Season,,Western Sydney Wanderers FC,Macarthur FC,2027-01-01,3,1,https://www.espn.com/soccer/match/_/gameId/401892108
+ENG.1,2026/27,Regular Season,18,Aston Villa,Liverpool,2026-12-30,2,5,https://www.espn.com/soccer/match/_/gameId/401879194
+ENG.1,2026/27,Regular Season,18,Coventry City,Brentford,2026-12-30,1,3,https://www.espn.com/soccer/match/_/gameId/401878730
+ENG.1,2026/27,Regular Season,18,Crystal Palace,AFC Bournemouth,2026-12-30,0,2,https://www.espn.com/soccer/match/_/gameId/401879193
+ENG.1,2026/27,Regular Season,18,Fulham,Arsenal,2026-12-30,1,2,https://www.espn.com/soccer/match/_/gameId/401879191
+ENG.1,2026/27,Regular Season,18,Ipswich Town,Chelsea,2026-12-30,0,4,https://www.espn.com/soccer/match/_/gameId/401879189
+ENG.1,2026/27,Regular Season,,Manchester United,Sunderland,2026-12-30,2,0,https://www.espn.com/soccer/match/_/gameId/401879188
+ENG.1,2026/27,Regular Season,,Newcastle United,Nottingham Forest,2026-12-30,2,2,https://www.espn.com/soccer/match/_/gameId/401879187
+ENG.1,2026/27,Regular Season,19,Leeds United,Everton,2027-01-01,3,1,https://www.espn.com/soccer/match/_/gameId/401879182
+ENG.2,2026/27,Regular Season,25,Birmingham City,Portsmouth,2027-01-01,2,1,https://www.espn.com/soccer/match/_/gameId/401879665
+ENG.2,2026/27,Regular Season,25,Bristol City,West Ham United,2027-01-01,1,2,https://www.espn.com/soccer/match/_/gameId/401879664
+ENG.2,2026/27,Regular Season,25,Burnley,Sheffield United,2027-01-01,4,2,https://www.espn.com/soccer/match/_/gameId/401879663
+ENG.2,2026/27,Regular Season,25,Derby County,Blackburn Rovers,2027-01-01,1,1,https://www.espn.com/soccer/match/_/gameId/401879662
+ENG.2,2026/27,Regular Season,25,Middlesbrough,Preston North End,2027-01-01,7,1,https://www.espn.com/soccer/match/_/gameId/401879661
+ENG.2,2026/27,Regular Season,25,Millwall,Wolverhampton Wanderers,2027-01-01,2,0,https://www.espn.com/soccer/match/_/gameId/401879660
+ENG.2,2026/27,Regular Season,25,Norwich City,Lincoln City,2027-01-01,3,0,https://www.espn.com/soccer/match/_/gameId/401879659
+ENG.2,2026/27,Regular Season,25,Southampton,Cardiff City,2027-01-01,2,1,https://www.espn.com/soccer/match/_/gameId/401879658
+ENG.2,2026/27,Regular Season,25,Swansea City,Charlton Athletic,2027-01-01,3,1,https://www.espn.com/soccer/match/_/gameId/401879657
+ENG.2,2026/27,Regular Season,25,Watford,Queens Park Rangers,2027-01-01,0,1,https://www.espn.com/soccer/match/_/gameId/401880562
+ENG.2,2026/27,Regular Season,25,West Bromwich Albion,Stoke City,2027-01-01,1,0,https://www.espn.com/soccer/match/_/gameId/401880563
+ENG.2,2026/27,Regular Season,25,Wrexham,Bolton Wanderers,2027-01-01,1,2,https://www.espn.com/soccer/match/_/gameId/401880564
+ENG.3,2026/27,Regular Season,,AFC Wimbledon,Peterborough United,2027-01-01,0,3,https://www.espn.com/soccer/match/_/gameId/401880025
+ENG.3,2026/27,Regular Season,,Barnsley,Notts County,2027-01-01,1,2,https://www.espn.com/soccer/match/_/gameId/401880024
+ENG.3,2026/27,Regular Season,,Blackpool,Doncaster Rovers,2027-01-01,2,2,https://www.espn.com/soccer/match/_/gameId/401880023
+ENG.3,2026/27,Regular Season,,Bromley,Stevenage,2027-01-01,1,2,https://www.espn.com/soccer/match/_/gameId/401880022
+ENG.3,2026/27,Regular Season,,Leyton Orient,Oxford United,2027-01-01,1,0,https://www.espn.com/soccer/match/_/gameId/401880020
+ENG.3,2026/27,Regular Season,,Reading,Milton Keynes Dons,2027-01-01,0,1,https://www.espn.com/soccer/match/_/gameId/401880018
+ENG.3,2026/27,Regular Season,,Sheffield Wednesday,Huddersfield Town,2027-01-01,1,1,https://www.espn.com/soccer/match/_/gameId/401880017
+ENG.3,2026/27,Regular Season,,Wigan Athletic,Bradford City,2027-01-01,1,1,https://www.espn.com/soccer/match/_/gameId/401880015
+ENG.3,2026/27,Regular Season,,Wycombe Wanderers,Leicester City,2027-01-01,0,2,https://www.espn.com/soccer/match/_/gameId/401880014
+ENG.4,2026/27,Regular Season,,Accrington Stanley,Shrewsbury Town,2027-01-01,1,0,https://www.espn.com/soccer/match/_/gameId/401880676
+ENG.4,2026/27,Regular Season,,Crewe Alexandra,Oldham Athletic,2027-01-01,1,2,https://www.espn.com/soccer/match/_/gameId/401880674
+ENG.4,2026/27,Regular Season,,Grimsby Town,Tranmere Rovers,2027-01-01,3,2,https://www.espn.com/soccer/match/_/gameId/401880672
+ENG.4,2026/27,Regular Season,,Newport County,Barnet,2027-01-01,2,0,https://www.espn.com/soccer/match/_/gameId/401880671
+ENG.4,2026/27,Regular Season,,Port Vale,Fleetwood Town,2027-01-01,0,1,https://www.espn.com/soccer/match/_/gameId/401880669
+ENG.4,2026/27,Regular Season,,Rochdale,Chesterfield,2027-01-01,0,2,https://www.espn.com/soccer/match/_/gameId/401880668
+ENG.4,2026/27,Regular Season,,Walsall,Cheltenham Town,2027-01-01,3,2,https://www.espn.com/soccer/match/_/gameId/401880666
+ENG.4,2026/27,Regular Season,,York City,Salford City,2027-01-01,1,2,https://www.espn.com/soccer/match/_/gameId/401880665
+KSA.1,2026/27,Regular Season,,Al Ettifaq,Al Fayha,2026-12-31,2,1,https://www.espn.com/soccer/match/_/gameId/401900844
+KSA.1,2026/27,Regular Season,,Al Ittihad,Al Taawoun,2026-12-31,2,2,https://www.espn.com/soccer/match/_/gameId/401900843
+KSA.1,2026/27,Regular Season,,Al Kholood,Al Hazem,2026-12-31,1,3,https://www.espn.com/soccer/match/_/gameId/401900842
+KSA.1,2026/27,Regular Season,,Abha,Al Fateh,2027-01-01,2,0,https://www.espn.com/soccer/match/_/gameId/401900845
+KSA.1,2026/27,Regular Season,,Al Nassr,Al Hilal,2027-01-01,0,1,https://www.espn.com/soccer/match/_/gameId/401900840
+KSA.1,2026/27,Regular Season,,Neom SC,Al Ahli,2027-01-01,2,2,https://www.espn.com/soccer/match/_/gameId/401900838
+POR.1,2026/27,Regular Season,,Estoril,Alverca,2026-12-30,1,1,https://www.espn.com/soccer/match/_/gameId/401885356
+SCO.1,2026/27,First Phase,21,Aberdeen,Motherwell,2026-12-30,1,1,https://www.espn.com/soccer/match/_/gameId/401878296
+SCO.1,2026/27,First Phase,21,Dundee United,Celtic,2026-12-30,1,2,https://www.espn.com/soccer/match/_/gameId/401878295
+SCO.1,2026/27,First Phase,21,Hibernian,St Mirren,2026-12-30,1,0,https://www.espn.com/soccer/match/_/gameId/401878294
+SCO.1,2026/27,First Phase,21,Kilmarnock,Falkirk,2026-12-30,2,1,https://www.espn.com/soccer/match/_/gameId/401878293
+SCO.1,2026/27,First Phase,21,Rangers,Dundee,2026-12-30,3,0,https://www.espn.com/soccer/match/_/gameId/401878292
+SCO.1,2026/27,First Phase,21,St Johnstone,Heart of Midlothian,2026-12-30,0,0,https://www.espn.com/soccer/match/_/gameId/401878291

@@ -274,7 +274,8 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
   // Série B's opening projection is enabled only with playable Série C,
   // so their verified sporting boundary can settle reciprocally.
   const projectedBrazilB=code==='BRA.2'&&missing&&projectedOpening161(p)
-  if (missing && !wrongSize && rule.provisional&&!projectedBrazilB) {
+  const supplemental=cal.input.options.schedulePolicy==='published-2027-v2'&&cal.hasSupplemental(e)
+  if (missing && !wrongSize && rule.provisional&&!projectedBrazilB&&!supplemental) {
     e.deferred = true
     if(cal.input.options.fixturePolicy){
       if(rule.championship==='periods'){
@@ -288,7 +289,7 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
     }else warning(e, 'No opening scores. Next season starts with this membership. No results or awards inferred.')
     return e
   }
-  if (wrongSize || missing&&!projectedBrazilB) {
+  if (wrongSize || missing&&!projectedBrazilB&&!supplemental) {
     warning(e, 'Incomplete membership or missing mid-season results. Table and progression unavailable.')
     return e
   }
@@ -334,6 +335,7 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
   }
   if (cal.input.date>=cal.input.start&&!p?.deductions?.length) for (const [id, r] of Object.entries(p?.standings ?? {})) if (ids.includes(id)) adjustments[id] = r.adjustment
   if(p?.opening)warning(e,'Published league fixtures. Round dates are provisional until individual dates are confirmed.')
+  else if(supplemental&&e.fixtures.some(f=>f.publishedPairing&&!f.score))warning(e,'Verified published fixtures retained; unconfirmed kickoff dates are provisional.')
   else if(cal.input.options.schedulePolicy==='published-2027-v1'&&e.fixtures.some(f=>f.publishedPairing&&f.publishedDate&&!f.score))warning(e,'Verified published fixtures retained. Uncovered league dates are projected.')
   else warning(e, 'Generated league dates. Ties still level after the configured criteria use seeded lots.')
   // With no published template, schedule the remaining pairings after the
@@ -357,13 +359,20 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
   }
   const split = rule.split
   const cutoff = regularEndDate
-  schedule(cal, e, ids, rule.legs ?? 2, 'league', projectedBrazilB?opening:start, cutoff, rule.winterBreak,!!projectedBrazilB,undefined,verifiedRun?.round)
+  // A partial supplement is not evidence of earlier results or complete standings.
+  const regularQuota=ids.length*(ids.length-1)*(rule.legs??2)/2
+  const known=e.fixtures.filter(f=>f.stage==='league'&&f.counts).length
+  const holdHistory=supplemental&&!p?.scheduled?.length&&known<regularQuota&&!verifiedRun
+  if(holdHistory){
+    e.deferred=true
+    warning(e,'Verified fixtures retained; incomplete fixture/result coverage prevents complete standings and movement.')
+  }else schedule(cal, e, ids, rule.legs ?? 2, 'league', projectedBrazilB?opening:start, cutoff, rule.winterBreak,!!projectedBrazilB,undefined,verifiedRun?.round)
   const ranking = { ...rule, ...cal.input.options.rankings?.[code], ...cal.regulation(code,label)?.ranking }
   const unresolved=rule.championship==='greekTie'?[] as string[][]:undefined
   const projected=projectedBrazilB?projectMissingRounds(cal,e,ids,rule.legs??2,'league'):[]
   e.table = standings(ids, [...projected,...e.fixtures], adjustments, ranking, cal.input.seed, editionKey(e),[],[],unresolved)
   if(projectedBrazilB)rememberTable(e,'league',e.table)
-  if (e.fixtures.some(f => !f.score)) return e
+  if (holdHistory||e.fixtures.some(f => !f.score)) return e
   if (split) {
     check(split.sizes.every(n => Number.isInteger(n) && n >= 2) && split.sizes.reduce((a, b) => a + b, 0) === ids.length, 'Bad split')
     if (split.positions) check(split.positions.length===split.sizes.length &&

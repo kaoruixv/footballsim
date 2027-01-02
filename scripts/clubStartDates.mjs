@@ -7,6 +7,7 @@ import extrasV5 from '../src/engine/club/extraLeagueScoresV5.json' with {type:'j
 import splits from '../src/engine/club/splitLeagueScoresV3.json' with {type:'json'}
 import extras from '../src/engine/club/extraLeagueScores.json' with {type:'json'}
 import scores from '../src/engine/club/startResults.json' with {type:'json'}
+import datedV2 from '../src/engine/club/datedLeagueScoresV2.json' with {type:'json'}
 import calendar from '../src/engine/club/calendarResults.json' with {type:'json'}
 
 const server=await createServer({optimizeDeps:{noDiscovery:true},server:{middlewareMode:true,hmr:false,ws:false},appType:'custom'})
@@ -123,7 +124,9 @@ try{
       const e=editions(t).find(e=>e.competition+'/'+e.season===key)
       assert(e,key)
       const imported=e.fixtures.filter(f=>f.date>=anchor&&f.date<date&&f.stage==='league')
-      const expected=records[key].filter(r=>r[0]>=anchor&&r[0]<date)
+      const priorKnown=records[key].filter(r=>r[0]>=anchor&&r[0]<date)
+      const supplemental=date>='2027-01-01'?(datedV2[key]??[]).filter(r=>r[0]>=anchor&&r[0]<date).map(([d,,h,a,hg,ag])=>[d,h,a,hg,ag]):[]
+      const expected=[...priorKnown,...supplemental.filter(row=>!priorKnown.some(r=>r.join('/')===row.join('/')))]
       assert(imported.every(f=>f.source==='historical'||f.historicalUnknown&&!f.score),key)
       assert.equal(imported.filter(g=>g.source==='historical').length,expected.length,key+' '+date)
       for(const [d,home,away,hg,ag] of expected){

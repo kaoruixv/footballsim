@@ -31,6 +31,7 @@ export type Fixture = Pairing & {
   regeneration?:number
   seededClub?:string
   publishedPairing?:true
+  publishedDayGroup?:string
   projectedMatchday?:true
   historicalUnknown?: true;
   gapFallback?: true; publishedDate?: true; score?: Score; winner?: string; source: 'historical' | 'scheduled' | 'simulated' | 'edited'
@@ -122,7 +123,7 @@ export type Options = MatchOptions & {
 
   globalPolicy?: 'global-v1'
   fixturePolicy?: 'future-template-v1'
-  schedulePolicy?: 'published-2027-v1'
+  schedulePolicy?: 'published-2027-v1' | 'published-2027-v2'
   geographyPolicy?: 'geography-v1'|'geography-v2'
   rivalryPolicy?: 'city-derby-v1'|'city-derby-v2'
   movementPolicy?: 'verified-movement-v1'

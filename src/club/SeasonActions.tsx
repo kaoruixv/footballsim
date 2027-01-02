@@ -16,7 +16,7 @@ export function SeasonActions({edition,act,firstUnplayed}:{firstUnplayed?:string
     {group?<><select aria-label="Competition round" className="fm-control min-w-0 max-w-full"
       value={JSON.stringify(group)} onChange={event=>select(event.target.value)}>
       {rounds.map(r=><option key={JSON.stringify(r)} value={JSON.stringify(r)}>
-        {r.stage}{r.round!=null?' · Round '+r.round:''}{r.leg?' · Leg '+r.leg:''}
+        {r.stage}{r.round!=null?' · Round '+r.round:r.publishedDayGroup?' · '+r.publishedDayGroup:''}{r.leg?' · Leg '+r.leg:''}
       </option>)}
     </select>
     <button className="fm-btn fm-btn-primary" onClick={()=>act({type:'simulateRound',competition,season,group})}>Play round</button>

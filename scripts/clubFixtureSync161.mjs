@@ -304,3 +304,6 @@ try {
 } finally {
   await server.close()
 }
+
+// Keep both immutable dated-schedule policies under the existing QA gate.
+await import('./clubDatedFixturesV2.mjs')
