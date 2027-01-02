@@ -1,3 +1,10 @@
+# 1.6.1 V14 global Elo release candidate · 2027-01-02
+
+- Dedicated branch `codex/161-elo-phase3-release`, published baseline `29ada914`, offline Phase 3 source `9ca68849`. V14 layers 3,305 rating cells / 2,008 clubs (891/995/531/888) onto V13; four cells across RS Berkane, Junior FC and Barracas Central held by combined temporal guard. 16,049 IDs, 8,120 unrated cells, all V13 and older policies, manual/dated locks, historical fixtures and seeded save behavior preserved. New saves default to V14. Source CSV gzip and audit under `research/elo161/`; byte-identical rebuild using `python3 research/elo161/build-v14.py`. Phase 3 unresolved evidence/concentration holds remain.
+- PASS production build/public package; V9–V14 snapshot checks, V8 legacy hash, reserve/integration, QA impact/receipt, V14 selective advance both anchors through 2028, provisional Elo/scoring saves, fixture replay, start dates, V3 fixture regression with real all-playable January V14 combined startup, combined feature policies; logs `/tmp/fs-v14-qa/` (20 targeted/build checks). V14 tests added to release registry (169 gates). Full release QA blocked by localhost EPERM and GitHub DNS unavailable; no push or deployment attempted. On host, run `bash scripts/clubIntegratedBrowserQa.sh --full --parallel=3 --deploy` from this checkout; verify exact Pages candidate.
+
+---
+
 # Current project status (short handoff)
 
 ## 1.6.1 selective receipt reuse and ten-lane QA · 2027-01-02

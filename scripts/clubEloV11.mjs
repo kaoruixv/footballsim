@@ -11,7 +11,7 @@ try{
  const {currentEloPolicy,playableClubSave}=await server.ssrLoadModule('/src/club/saves.ts')
  const read=p=>JSON.parse(readFileSync(p)),path='src/engine/club/eloSnapshotsV11.json',rows=read(path),audit=read('research/elo161/v11-audit.json'),input=read('research/elo161/v11-input.json'),base=read('src/engine/club/eloSnapshotsV10.json')
  const old='half-year-v10',next='half-year-v11'
- assert.equal(currentEloPolicy,'half-year-v13');assert(playableClubSave({eloPolicy:old}));assert(playableClubSave({eloPolicy:next}))
+ assert.equal(currentEloPolicy,'half-year-v14');assert(playableClubSave({eloPolicy:old}));assert(playableClubSave({eloPolicy:next}))
  assert.equal(createHash('sha256').update(readFileSync(path)).digest('hex'),audit.overlay_sha256)
  assert.equal(Object.keys(rows).length,410);assert.equal(Object.keys(base).length,16049)
  assert.equal(Object.keys(input.manual).length,41)
