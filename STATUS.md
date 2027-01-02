@@ -1,3 +1,10 @@
+# 1.6.1 fixture presentation and V16 release · 2027-01-02
+
+- Payload `46906aa6` on `codex/161-elo-v16-review` (V16 Elo `22401832`): club profile schedules put existing competition artwork directly beside names on all screen sizes, include knockout stage labels and retained scorers with recorded minutes, truncate inline summaries and reveal them in expanded fixture information. Inter is consistently configured for body and Tailwind sans utilities using the existing font import. Read-only UI; compact archived reports show names/counts without unavailable minutes; unknown and future results do not reveal scorers. No changes to saves, rating data or simulation.
+- PASS club UI (including new scorer/stage regressions), temporal readers, club profiles, TypeScript/production build and public package. Logs `/tmp/fs-v16-schedule-qa/`. Full 173-gate QA and browser visual checks remain mandatory: localhost port preflight fails EPERM; GitHub remote lookup fails DNS. Owner approved V16+UI deployment; on host run `bash scripts/clubIntegratedBrowserQa.sh --full --parallel=3 --deploy` from this checkout, then verify Pages. No push or live deployment in this environment.
+
+---
+
 # 1.6.1 V16 pyramid Elo normalization · 2027-01-02
 
 - Dedicated branch `codex/161-elo-v16-review`, verified payload `22401832` from V15 `48cbd035`. Ten requested systems raised and sixteen lowered across playable and feeder tiers: 3,831 IDs / 13,076 cells (3,385/3,385/3,153/3,153); 13 explicitly owner-edited in-scope club series and all 8,120 unrated cells preserved. Constant club-specific shift from earliest rated date, tier taper, elite/dated-evidence attenuation, no newly inverted adjacent tier medians in cohorts of 5+, no new temporal jumps. New saves V16; all older models and source observations intact. Structural owner-directed estimates, not newly researched historical Elo. Exact hashes, cohort summaries and source dependencies in `research/elo161/v16-audit.json`; deterministic rebuild `python3 research/elo161/build-v16.py`. SRB.1 Jan27 median 1351→1428; GEO.1 unchanged. Modern association links/catalogue reject stale historical names; Russian Empire remains historical.
